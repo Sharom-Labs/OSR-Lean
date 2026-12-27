@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules001To036
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.NonzeroLinears
@@ -227,8 +229,10 @@ theorem rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate_holds_of_
 theorem rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate_holds_real : rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate.HoldsForAllExponents .real :=
   rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_trig_derivatives Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate_holds_complex : rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate_holds_off_all_cuts : rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_derivatives Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate_holds_complex : rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate_holds_off_all_cuts
 
 /-- 4.1.1.1 #36: rewriting as another integral. -/
 theorem rubi04_01_01_01Rule036PowerOfLinearInProductOfSinAndCosRewriting_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
@@ -249,7 +253,7 @@ theorem rubi04_01_01_01Rule036PowerOfLinearInProductOfSinAndCosRewriting_holds_o
 theorem rubi04_01_01_01Rule036PowerOfLinearInProductOfSinAndCosRewriting_holds_real : rubi04_01_01_01Rule036PowerOfLinearInProductOfSinAndCosRewriting.HoldsForAllExponents .real :=
   rubi04_01_01_01Rule036PowerOfLinearInProductOfSinAndCosRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section04_01_01_01.real_sin_two_mul
 
-theorem rubi04_01_01_01Rule036PowerOfLinearInProductOfSinAndCosRewriting_holds_complex : rubi04_01_01_01Rule036PowerOfLinearInProductOfSinAndCosRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_01_01_01Rule036PowerOfLinearInProductOfSinAndCosRewriting_holds_complex : rubi04_01_01_01Rule036PowerOfLinearInProductOfSinAndCosRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_01Rule036PowerOfLinearInProductOfSinAndCosRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section04_01_01_01.complex_sin_two_mul
 
 end
@@ -312,15 +316,15 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_01_01_01Rule034PowerOfLinearInSinReduction_holds_complex : rubi04_01_01_01Rule034PowerOfLinearInSinReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi04_01_01_01Rule034PowerOfLinearInSinReduction_holds_complex : rubi04_01_01_01Rule034PowerOfLinearInSinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate) rfl []
     (by simp [rubi04_01_01_01Rule034PowerOfLinearInSinReduction, rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate]) (by simp)
-    rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate_holds_complex
+    rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_01_01_01Rule034PowerOfLinearInSinReduction_holds_real : rubi04_01_01_01Rule034PowerOfLinearInSinReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi04_01_01_01Rule034PowerOfLinearInSinReduction_holds_real : rubi04_01_01_01Rule034PowerOfLinearInSinReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate) rfl []
     (by simp [rubi04_01_01_01Rule034PowerOfLinearInSinReduction, rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate]) (by simp)
-    rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate_holds_real
+    rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_01_01_01Rule034PowerOfLinearInSinReduction_holds_real_integer_exponents : rubi04_01_01_01Rule034PowerOfLinearInSinReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_01_01_01Rule034PowerOfLinearInSinReductionNondegenerate) rfl []

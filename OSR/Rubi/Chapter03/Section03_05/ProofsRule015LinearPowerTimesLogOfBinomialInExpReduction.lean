@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules004To044AndUnreleasedRules041To043
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.ExponentialRules
@@ -70,8 +72,8 @@ theorem rubi03_05Rule015LinearPowerTimesLogOfBinomialInExpReductionRealForm_hold
       (Section03_05.hasDerivAt_linear_power_add_one K w.1) hΦ⟩
 
 /-- RUBI 3.5 #8, off the branch cuts. -/
-theorem rubi03_05Rule015LinearPowerTimesLogOfBinomialInExpReduction_holds_complex : rubi03_05Rule015LinearPowerTimesLogOfBinomialInExpReduction.HoldsForAllExponentsWithHeads rubi03_05Rule015LinearPowerTimesLogOfBinomialInExpReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule015LinearPowerTimesLogOfBinomialInExpReduction.heads])
+theorem rubi03_05Rule015LinearPowerTimesLogOfBinomialInExpReduction_holds_complex : rubi03_05Rule015LinearPowerTimesLogOfBinomialInExpReduction.HoldsForAllExponentsWithHeads rubi03_05Rule015LinearPowerTimesLogOfBinomialInExpReduction.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule015LinearPowerTimesLogOfBinomialInExpReduction.heads])
     (fun E _ => branchCutsAreThin_cons_of_varying (by decide) fun env hcs t hF => by
       obtain ⟨-, hv⟩ := hasNonzeroDerivativeNear_of_variesWithVariableUnderConditions hcs
         (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.pow (.var "F") (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))) (.var "n"))))

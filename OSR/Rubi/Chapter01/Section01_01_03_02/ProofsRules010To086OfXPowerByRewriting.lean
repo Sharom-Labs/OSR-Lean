@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersion4_16Rules074To075
 public import OSR.Toolkit.LocallyConstantFactor
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -21,7 +23,7 @@ theorem rubi01_01_03_02Rule010XPowerTimesBinomialPowerRewriting_holds_real : Cal
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule010XPowerTimesBinomialPowerRewriting.heads], fun E _ =>
     rubi01_01_03_02Rule010XPowerTimesBinomialPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_01_03_02Rule010XPowerTimesBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule010XPowerTimesBinomialPowerRewriting.heads rubi01_01_03_02Rule010XPowerTimesBinomialPowerRewriting .complex :=
+theorem rubi01_01_03_02Rule010XPowerTimesBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule010XPowerTimesBinomialPowerRewriting.heads rubi01_01_03_02Rule010XPowerTimesBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule010XPowerTimesBinomialPowerRewriting.heads], fun E _ =>
     rubi01_01_03_02Rule010XPowerTimesBinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -33,7 +35,7 @@ theorem rubi01_01_03_02Rule011XPowerTimesTwoBinomialPowersRewriting_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule011XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ =>
     rubi01_01_03_02Rule011XPowerTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_01_03_02Rule011XPowerTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule011XPowerTimesTwoBinomialPowersRewriting.heads rubi01_01_03_02Rule011XPowerTimesTwoBinomialPowersRewriting .complex :=
+theorem rubi01_01_03_02Rule011XPowerTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule011XPowerTimesTwoBinomialPowersRewriting.heads rubi01_01_03_02Rule011XPowerTimesTwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule011XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ =>
     rubi01_01_03_02Rule011XPowerTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -46,7 +48,7 @@ theorem rubi01_01_03_02Rule081XPowerTimesBinomialPowerRewriting_holds_real : Cal
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule081XPowerTimesBinomialPowerRewriting.heads], fun E _ =>
     rubi01_01_03_02Rule081XPowerTimesBinomialPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E)⟩
 
-theorem rubi01_01_03_02Rule081XPowerTimesBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule081XPowerTimesBinomialPowerRewriting.heads rubi01_01_03_02Rule081XPowerTimesBinomialPowerRewriting .complex :=
+theorem rubi01_01_03_02Rule081XPowerTimesBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule081XPowerTimesBinomialPowerRewriting.heads rubi01_01_03_02Rule081XPowerTimesBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule081XPowerTimesBinomialPowerRewriting.heads], fun E _ =>
     rubi01_01_03_02Rule081XPowerTimesBinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E)⟩
 
@@ -59,7 +61,7 @@ theorem rubi01_01_03_02Rule082XPowerTimesTwoBinomialPowersRewriting_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule082XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ =>
     rubi01_01_03_02Rule082XPowerTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E)⟩
 
-theorem rubi01_01_03_02Rule082XPowerTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule082XPowerTimesTwoBinomialPowersRewriting.heads rubi01_01_03_02Rule082XPowerTimesTwoBinomialPowersRewriting .complex :=
+theorem rubi01_01_03_02Rule082XPowerTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule082XPowerTimesTwoBinomialPowersRewriting.heads rubi01_01_03_02Rule082XPowerTimesTwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule082XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ =>
     rubi01_01_03_02Rule082XPowerTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E)⟩
 
@@ -72,7 +74,7 @@ theorem rubi01_01_03_02Rule085XPowerTimesBinomialPowerRewriting_holds_real : Cal
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule085XPowerTimesBinomialPowerRewriting.heads], fun E _ =>
     rubi01_01_03_02Rule085XPowerTimesBinomialPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E)⟩
 
-theorem rubi01_01_03_02Rule085XPowerTimesBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule085XPowerTimesBinomialPowerRewriting.heads rubi01_01_03_02Rule085XPowerTimesBinomialPowerRewriting .complex :=
+theorem rubi01_01_03_02Rule085XPowerTimesBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule085XPowerTimesBinomialPowerRewriting.heads rubi01_01_03_02Rule085XPowerTimesBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule085XPowerTimesBinomialPowerRewriting.heads], fun E _ =>
     rubi01_01_03_02Rule085XPowerTimesBinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E)⟩
 
@@ -85,7 +87,7 @@ theorem rubi01_01_03_02Rule086XPowerTimesTwoBinomialPowersRewriting_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule086XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ =>
     rubi01_01_03_02Rule086XPowerTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E)⟩
 
-theorem rubi01_01_03_02Rule086XPowerTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule086XPowerTimesTwoBinomialPowersRewriting.heads rubi01_01_03_02Rule086XPowerTimesTwoBinomialPowersRewriting .complex :=
+theorem rubi01_01_03_02Rule086XPowerTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule086XPowerTimesTwoBinomialPowersRewriting.heads rubi01_01_03_02Rule086XPowerTimesTwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule086XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ =>
     rubi01_01_03_02Rule086XPowerTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E)⟩
 

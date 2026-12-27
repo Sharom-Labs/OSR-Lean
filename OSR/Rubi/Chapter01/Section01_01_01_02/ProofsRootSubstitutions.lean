@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.SubstitutionDomain
 
@@ -49,6 +51,6 @@ theorem rubi01_01_01_02Rule010OneOverTwoSqrtsOfLinearSubstitution_holds_of_laws 
 
 theorem rubi01_01_01_02Rule010OneOverTwoSqrtsOfLinearSubstitution_holds_real : rubi01_01_01_02Rule010OneOverTwoSqrtsOfLinearSubstitution.HoldsForAllExponents .real := rubi01_01_01_02Rule010OneOverTwoSqrtsOfLinearSubstitution_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_01_01_02Rule010OneOverTwoSqrtsOfLinearSubstitution_holds_complex : rubi01_01_01_02Rule010OneOverTwoSqrtsOfLinearSubstitution.HoldsForAllExponents .complex := rubi01_01_01_02Rule010OneOverTwoSqrtsOfLinearSubstitution_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi01_01_01_02Rule010OneOverTwoSqrtsOfLinearSubstitution_holds_complex : rubi01_01_01_02Rule010OneOverTwoSqrtsOfLinearSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_01_02Rule010OneOverTwoSqrtsOfLinearSubstitution_holds_of_laws InterpretationLaws.complex .complex
 
 end OSR.Rubi

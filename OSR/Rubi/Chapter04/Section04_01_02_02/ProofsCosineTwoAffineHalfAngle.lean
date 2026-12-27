@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules032To047WithPowersOfCosAndLinearInSin
 public import OSR.Toolkit.RationalHalfAngle
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
@@ -55,7 +57,7 @@ private theorem cosine_with_two_affine_sines_half_angle_holds {𝕜 : Type} [RCL
 
 /-- Instance: `a=2, b=c=d=f=g=1, e=x=0, m=p=1/2`. -/
 theorem rubi04_01_02_02Rule036CosPowerTimesPowerOfLinearInSinTimesLinearInSinSubstitutionHalfAngleForm_holds_complex :
-    rubi04_01_02_02Rule036CosPowerTimesPowerOfLinearInSinTimesLinearInSinSubstitutionHalfAngleForm.HoldsForAllExponents .complex :=
+    rubi04_01_02_02Rule036CosPowerTimesPowerOfLinearInSinTimesLinearInSinSubstitutionHalfAngleForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   cosine_with_two_affine_sines_half_angle_holds InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 end OSR.Rubi

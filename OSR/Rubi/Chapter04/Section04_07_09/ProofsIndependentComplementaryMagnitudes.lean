@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules003To104
 public import OSR.Toolkit.IndependentMagnitudeProduct
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -73,7 +75,7 @@ example :
   norm_num [rubi04_07_09Rule090CombineIndependentMagnitudes, rubi04_07_09Rule090LinearPowerTimesTwoPowersOfLinearInSinRewriting, base, sqExpr, AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers,
     evalWithPowers, exprValue, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
-theorem rubi04_07_09Rule090CombineIndependentMagnitudes_holds_complex : rubi04_07_09Rule090CombineIndependentMagnitudes.HoldsForAllExponents .complex :=
+theorem rubi04_07_09Rule090CombineIndependentMagnitudes_holds_complex : rubi04_07_09Rule090CombineIndependentMagnitudes.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_09Rule090CombineIndependentMagnitudes_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex (fun t => Complex.sin_sq_add_cos_sq t)
 
 example :
@@ -134,7 +136,7 @@ example :
   norm_num [rubi04_07_09Rule091CombineIndependentMagnitudes, rubi04_07_09Rule091LinearPowerTimesTwoPowersOfLinearInCosRewriting, base, sqExpr, AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers,
     evalWithPowers, exprValue, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff, Complex.re_ofReal_mul, Complex.ofReal_cos, Complex.ofReal_sin, ← Complex.ofReal_div, Real.cos_pi_div_two]
 
-theorem rubi04_07_09Rule091CombineIndependentMagnitudes_holds_complex : rubi04_07_09Rule091CombineIndependentMagnitudes.HoldsForAllExponents .complex :=
+theorem rubi04_07_09Rule091CombineIndependentMagnitudes_holds_complex : rubi04_07_09Rule091CombineIndependentMagnitudes.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_09Rule091CombineIndependentMagnitudes_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex (fun t => Complex.sin_sq_add_cos_sq t)
 
 example :

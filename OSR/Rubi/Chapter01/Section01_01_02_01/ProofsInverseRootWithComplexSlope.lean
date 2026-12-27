@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_01_02_01.StatedRules002To033
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticRoot
@@ -54,8 +55,8 @@ def rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlope
 
 noncomputable def rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.heads : List HeadSemantics := []
 
-theorem rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot_holds_complex :
-    rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.heads .complex := by
+theorem rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot_holds_off_all_cuts :
+    rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.HoldsOffAllCutsWithHeads rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.heads .complex := by
   refine ⟨by simp [rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
@@ -83,6 +84,17 @@ theorem rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedS
   · intro u h hn
     simpa [FieldInterpretation.withHeadInterpretation, add_comm, one_mul] using A.arcsinh u h
 
+open OSR.Calculus in
+/-- `rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRootWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.withConstantsOffCut with id := "integration.rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRootWithConstantsOffCut" }
+
+/-- The heads of `rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRootWithConstantsOffCut`. -/
+noncomputable def rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRootWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.heads
+
+theorem rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRootWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRootWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRootWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.heads]) rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot_holds_off_all_cuts
+
 example :
     let env : String → ℂ := fun k => if k = "a" then 1 else if k = "b" then 1 + Complex.I else 0
     AllConditionsHold .complex .complex env rubi01_01_02_01Rule016OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.conditions ∧
@@ -101,8 +113,8 @@ def rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlope
 
 noncomputable def rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.heads : List HeadSemantics := []
 
-theorem rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot_holds_complex :
-    rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.heads .complex := by
+theorem rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot_holds_off_all_cuts :
+    rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.HoldsOffAllCutsWithHeads rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.heads .complex := by
   refine ⟨by simp [rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
@@ -128,6 +140,17 @@ theorem rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedS
     simpa [sub_eq_add_neg] using mem_slitPlane_of_rootDefined (E := E) h hn
   · intro u h hn
     simpa [FieldInterpretation.withHeadInterpretation, ← sub_eq_add_neg, neg_one_mul] using A.arcsin u h (by simpa [sub_eq_add_neg] using hn)
+
+open OSR.Calculus in
+/-- `rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRootWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.withConstantsOffCut with id := "integration.rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRootWithConstantsOffCut" }
+
+/-- The heads of `rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRootWithConstantsOffCut`. -/
+noncomputable def rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRootWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.heads
+
+theorem rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRootWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRootWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRootWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot.heads]) rubi01_01_02_01Rule017OneOverSqrtQuadraticBinomialClosedFormWithDefinedSlopeRoot_holds_off_all_cuts
 
 example :
     let env : String → ℂ := fun k => if k = "a" then 1 else if k = "b" then -1 + Complex.I else 0

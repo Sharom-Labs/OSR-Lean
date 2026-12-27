@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_11.StatedOffCutFactor
 public import OSR.Toolkit.ConstantMonomialScale
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -23,7 +25,7 @@ def rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingAwayFromB
 noncomputable def rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingAwayFromBranchCutsConstantScale.heads : List HeadSemantics := []
 
 theorem rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingAwayFromBranchCutsConstantScale_holds_complex :
-    rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingAwayFromBranchCutsConstantScale.HoldsForAllExponentsWithHeads rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingAwayFromBranchCutsConstantScale.heads .complex :=
+    rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingAwayFromBranchCutsConstantScale.HoldsForAllExponentsWithHeads rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingAwayFromBranchCutsConstantScale.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingAwayFromBranchCutsConstantScale.heads], fun E _ =>
     constant_monomial_scale_holds_complex E _⟩
 
@@ -43,7 +45,7 @@ def rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingAwayFromB
 noncomputable def rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingAwayFromBranchCutsConstantScale.heads : List HeadSemantics := []
 
 theorem rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingAwayFromBranchCutsConstantScale_holds_complex :
-    rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingAwayFromBranchCutsConstantScale.HoldsForAllExponentsWithHeads rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingAwayFromBranchCutsConstantScale.heads .complex :=
+    rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingAwayFromBranchCutsConstantScale.HoldsForAllExponentsWithHeads rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingAwayFromBranchCutsConstantScale.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingAwayFromBranchCutsConstantScale.heads], fun E _ =>
     constant_monomial_scale_holds_complex E _⟩
 

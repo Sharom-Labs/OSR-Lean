@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules128To149WithLogarithmsAndGeneralForms
 public import OSR.Toolkit.CutResultLaws
 public import OSR.Toolkit.FactorSlope
 public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.PowerIdentities
 import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules128To152OfXByExpansion -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanLogarithm
 import OSR.Toolkit.ArctanhParts
 import OSR.Toolkit.BranchCutConstants
@@ -88,8 +90,8 @@ theorem Section07_03_04.hasDerivAt_log_sub_log_div_sub {𝕜 : Type} [Nontrivial
   ring
 
 /-- Off the branch cuts of the logarithms in the result. -/
-theorem rubi07_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccothAndLinearInArctanhClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccothAndLinearInArctanhClosedForm.heads rubi07_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccothAndLinearInArctanhClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccothAndLinearInArctanhClosedForm.heads]) (fun E _ =>
+theorem rubi07_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccothAndLinearInArctanhClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccothAndLinearInArctanhClosedForm.heads rubi07_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccothAndLinearInArctanhClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccothAndLinearInArctanhClosedForm.heads]) (fun E _ =>
     branchCutsAreThin_cons_of_deriv (branchCutsAreThin_of_deriv fun env hc t ht => ?_) fun env hc t hF => ?_) fun E _ env hc t hF => ?_
   · have ic := InverseFunctionDerivativeLaws.complex_with_heads E
     simp only [rubi07_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccothAndLinearInArctanhClosedForm] at hc ht ⊢
@@ -280,8 +282,8 @@ theorem rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansion_hold
     ring
 
 /-- Off the branch cut of the logarithm in the integrand. -/
-theorem rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansionCopyFrom07_03_01_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansionCopyFrom07_03_01.heads rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansionCopyFrom07_03_01 .complex := by
-  refine holdsForAllExponentsWithHeads_sum_of_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansionCopyFrom07_03_01.heads])
+theorem rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansionCopyFrom07_03_01_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansionCopyFrom07_03_01.heads rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansionCopyFrom07_03_01 .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_sum_of_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansionCopyFrom07_03_01.heads])
     (fun E _ env hc t hF => frequently_quadratic_off_branch_cut (by decide) ?_ hF) fun E _ env hc t ht hcut => ?_
   · have hc := (InterpretationLaws.complexWithHeads E).allConditionsHold_of_conditions hc
     have ht := ((InterpretationLaws.complexWithHeads E).evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 hF.self_of_nhds
@@ -315,8 +317,8 @@ theorem rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansionCopyF
       ring
 
 /-- Off the branch cut of the logarithm in the integrand. -/
-theorem rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansion.heads rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansion .complex := by
-  refine holdsForAllExponentsWithHeads_sum_of_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansion.heads])
+theorem rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansion.heads rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansion .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_sum_of_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansion.heads])
     (fun E _ env hc t hF => frequently_quadratic_off_branch_cut (by decide) ?_ hF) fun E _ env hc t ht hcut => ?_
   · have hc := (InterpretationLaws.complexWithHeads E).allConditionsHold_of_conditions hc
     have ht := ((InterpretationLaws.complexWithHeads E).evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 hF.self_of_nhds
@@ -350,8 +352,8 @@ theorem rubi07_03_04Rule148LogOfQuadraticBinomialTimesArctanhOverXExpansion_hold
       ring
 
 /-- Off the branch cuts of the two logarithms. -/
-theorem rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansionCopyFrom07_03_01_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansionCopyFrom07_03_01.heads rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansionCopyFrom07_03_01 .complex := by
-  refine holdsForAllExponentsWithHeads_sum_of_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansionCopyFrom07_03_01.heads])
+theorem rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansionCopyFrom07_03_01_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansionCopyFrom07_03_01.heads rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansionCopyFrom07_03_01 .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_sum_of_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansionCopyFrom07_03_01.heads])
     (fun E _ => branchCutsAreThin_cons (branchCutsAreThin_of_deriv fun env _ t ht => ?_) fun env hc t hF =>
       frequently_quadratic_off_branch_cut (by decide) ?_ hF) fun E _ env hc t ht hcut => ?_
   · simp only [rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansionCopyFrom07_03_01] at ht ⊢
@@ -397,8 +399,8 @@ theorem rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansionCopyF
       ring
 
 /-- Off the branch cuts of the two logarithms. -/
-theorem rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansion.heads rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansion .complex := by
-  refine holdsForAllExponentsWithHeads_sum_of_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansion.heads])
+theorem rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansion.heads rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansion .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_sum_of_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansion.heads])
     (fun E _ => branchCutsAreThin_cons (branchCutsAreThin_of_deriv fun env _ t ht => ?_) fun env hc t hF =>
       frequently_quadratic_off_branch_cut (by decide) ?_ hF) fun E _ env hc t ht hcut => ?_
   · simp only [rubi07_03_04Rule149LogOfQuadraticBinomialTimesArccothOverXExpansion] at ht ⊢

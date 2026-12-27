@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRules064To065AndVersion4_16Rules056To057OfThreeLinearPowersInClosedFormPart2
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.EllipticRoot
@@ -213,7 +215,7 @@ private theorem frequently_three_affine_off_cut {E : HeadInterpretation ℂ} {en
   exact hvB
 
 theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedFormWithoutOrderComplex_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule064ThreeLinearPowersClosedFormWithoutOrderComplex.heads rubi01_01_01_03Rule064ThreeLinearPowersClosedFormWithoutOrderComplex .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule064ThreeLinearPowersClosedFormWithoutOrderComplex.heads rubi01_01_01_03Rule064ThreeLinearPowersClosedFormWithoutOrderComplex .complex := .of_off_all_cuts (by decide) <| by
   have guard {E : HeadInterpretation ℂ} {env : String → ℂ}
       (hc : ∀ c ∈ rubi01_01_01_03Rule064ThreeLinearPowersClosedFormWithoutOrderComplex.conditions, ConditionHoldsWithPowers
         (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c) :

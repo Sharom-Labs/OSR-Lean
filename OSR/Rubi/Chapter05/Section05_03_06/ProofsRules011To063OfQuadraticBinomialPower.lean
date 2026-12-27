@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules001To018OfExpOfArctanAndPowersOfQuadraticBinomial
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules019To040OfExpOfArctanTimesXPowersOrOfLinear
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules058To071OfExpOfArccotAndPowersOfQuadraticBinomial
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.ExponentialPowerQuadratic
@@ -58,8 +60,8 @@ theorem rubi05_03_06Rule011ExpOfArctanOverQuadraticBinomialToThreeHalvesClosedFo
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule011ExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads], fun E _ => rubi05_03_06Rule011ExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the inverse tangent. -/
-theorem rubi05_03_06Rule011ExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule011ExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads rubi05_03_06Rule011ExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule011ExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi05_03_06Rule011ExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule011ExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads rubi05_03_06Rule011ExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule011ExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_06Rule011ExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
 theorem rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (A : ArctanDerivativeLaws I) :
@@ -100,8 +102,8 @@ theorem rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction_holds
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction.heads], fun E _ => rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the inverse tangent. -/
-theorem rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction.heads rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction.heads rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
 theorem rubi05_03_06Rule019XTimesExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (A : ArctanDerivativeLaws I) :
@@ -140,8 +142,8 @@ theorem rubi05_03_06Rule019XTimesExpOfArctanOverQuadraticBinomialToThreeHalvesCl
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule019XTimesExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads], fun E _ => rubi05_03_06Rule019XTimesExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the inverse tangent. -/
-theorem rubi05_03_06Rule019XTimesExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule019XTimesExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads rubi05_03_06Rule019XTimesExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule019XTimesExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads]) (fun E _ => branchCutsAreThin_of_parameter_ne_zero_or_mem_slitPlane "a" (branchCutsAreThin_of_moves (by decide))
+theorem rubi05_03_06Rule019XTimesExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule019XTimesExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads rubi05_03_06Rule019XTimesExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule019XTimesExpOfArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads]) (fun E _ => branchCutsAreThin_of_parameter_ne_zero_or_mem_slitPlane "a" (branchCutsAreThin_of_moves (by decide))
       fun env h0 _ v hv e he => by
         obtain rfl := List.mem_singleton.1 he
         refine ⟨definedWithPowers_one_add_sq ((definedWithPowers_of_containsSubterm _ (by decide)).1 hv), ?_⟩
@@ -190,8 +192,8 @@ theorem rubi05_03_06Rule020XTimesQuadraticBinomialPowerTimesExpOfArctanReduction
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule020XTimesQuadraticBinomialPowerTimesExpOfArctanReduction.heads], fun E _ => rubi05_03_06Rule020XTimesQuadraticBinomialPowerTimesExpOfArctanReduction_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the inverse tangent. -/
-theorem rubi05_03_06Rule020XTimesQuadraticBinomialPowerTimesExpOfArctanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule020XTimesQuadraticBinomialPowerTimesExpOfArctanReduction.heads rubi05_03_06Rule020XTimesQuadraticBinomialPowerTimesExpOfArctanReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule020XTimesQuadraticBinomialPowerTimesExpOfArctanReduction.heads]) (fun E _ => branchCutsAreThin_of_parameter_ne_zero_or_mem_slitPlane "a" (branchCutsAreThin_of_moves (by decide))
+theorem rubi05_03_06Rule020XTimesQuadraticBinomialPowerTimesExpOfArctanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule020XTimesQuadraticBinomialPowerTimesExpOfArctanReduction.heads rubi05_03_06Rule020XTimesQuadraticBinomialPowerTimesExpOfArctanReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule020XTimesQuadraticBinomialPowerTimesExpOfArctanReduction.heads]) (fun E _ => branchCutsAreThin_of_parameter_ne_zero_or_mem_slitPlane "a" (branchCutsAreThin_of_moves (by decide))
       fun env h0 _ v hv e he => by
         obtain rfl := List.mem_singleton.1 he
         refine ⟨definedWithPowers_one_add_sq ((definedWithPowers_of_containsSubterm _ (by decide)).1 hv), ?_⟩
@@ -240,8 +242,8 @@ theorem rubi05_03_06Rule022XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanCl
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule022XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanClosedForm.heads], fun E _ => rubi05_03_06Rule022XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanClosedForm_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the inverse tangent. -/
-theorem rubi05_03_06Rule022XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule022XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanClosedForm.heads rubi05_03_06Rule022XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule022XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanClosedForm.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi05_03_06Rule022XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule022XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanClosedForm.heads rubi05_03_06Rule022XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule022XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanClosedForm.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_06Rule022XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanClosedForm_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
 theorem rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (A : ArctanDerivativeLaws I) :
@@ -283,8 +285,8 @@ theorem rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanRe
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction.heads], fun E _ => rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the inverse tangent. -/
-theorem rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction.heads rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction.heads rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
 theorem rubi05_03_06Rule058ExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (A : ArctanDerivativeLaws I) :
@@ -322,8 +324,8 @@ theorem rubi05_03_06Rule058ExpOfArccotOverQuadraticBinomialToThreeHalvesClosedFo
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule058ExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm.heads], fun E _ => rubi05_03_06Rule058ExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the inverse cotangent. -/
-theorem rubi05_03_06Rule058ExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule058ExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm.heads rubi05_03_06Rule058ExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule058ExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi05_03_06Rule058ExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule058ExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm.heads rubi05_03_06Rule058ExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule058ExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_06Rule058ExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
 theorem rubi05_03_06Rule059QuadraticBinomialPowerTimesExpOfArccotReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (A : ArctanDerivativeLaws I) :
@@ -364,8 +366,8 @@ theorem rubi05_03_06Rule059QuadraticBinomialPowerTimesExpOfArccotReduction_holds
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule059QuadraticBinomialPowerTimesExpOfArccotReduction.heads], fun E _ => rubi05_03_06Rule059QuadraticBinomialPowerTimesExpOfArccotReduction_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the inverse cotangent. -/
-theorem rubi05_03_06Rule059QuadraticBinomialPowerTimesExpOfArccotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule059QuadraticBinomialPowerTimesExpOfArccotReduction.heads rubi05_03_06Rule059QuadraticBinomialPowerTimesExpOfArccotReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule059QuadraticBinomialPowerTimesExpOfArccotReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi05_03_06Rule059QuadraticBinomialPowerTimesExpOfArccotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule059QuadraticBinomialPowerTimesExpOfArccotReduction.heads rubi05_03_06Rule059QuadraticBinomialPowerTimesExpOfArccotReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule059QuadraticBinomialPowerTimesExpOfArccotReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_06Rule059QuadraticBinomialPowerTimesExpOfArccotReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
 theorem rubi05_03_06Rule060XTimesExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (A : ArctanDerivativeLaws I) :
@@ -403,8 +405,8 @@ theorem rubi05_03_06Rule060XTimesExpOfArccotOverQuadraticBinomialToThreeHalvesCl
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule060XTimesExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm.heads], fun E _ => rubi05_03_06Rule060XTimesExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the inverse cotangent. -/
-theorem rubi05_03_06Rule060XTimesExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule060XTimesExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm.heads rubi05_03_06Rule060XTimesExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule060XTimesExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi05_03_06Rule060XTimesExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule060XTimesExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm.heads rubi05_03_06Rule060XTimesExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule060XTimesExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_06Rule060XTimesExpOfArccotOverQuadraticBinomialToThreeHalvesClosedForm_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
 theorem rubi05_03_06Rule061XTimesQuadraticBinomialPowerTimesExpOfArccotReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (A : ArctanDerivativeLaws I) :
@@ -445,8 +447,8 @@ theorem rubi05_03_06Rule061XTimesQuadraticBinomialPowerTimesExpOfArccotReduction
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule061XTimesQuadraticBinomialPowerTimesExpOfArccotReduction.heads], fun E _ => rubi05_03_06Rule061XTimesQuadraticBinomialPowerTimesExpOfArccotReduction_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the inverse cotangent. -/
-theorem rubi05_03_06Rule061XTimesQuadraticBinomialPowerTimesExpOfArccotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule061XTimesQuadraticBinomialPowerTimesExpOfArccotReduction.heads rubi05_03_06Rule061XTimesQuadraticBinomialPowerTimesExpOfArccotReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule061XTimesQuadraticBinomialPowerTimesExpOfArccotReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi05_03_06Rule061XTimesQuadraticBinomialPowerTimesExpOfArccotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule061XTimesQuadraticBinomialPowerTimesExpOfArccotReduction.heads rubi05_03_06Rule061XTimesQuadraticBinomialPowerTimesExpOfArccotReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule061XTimesQuadraticBinomialPowerTimesExpOfArccotReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_06Rule061XTimesQuadraticBinomialPowerTimesExpOfArccotReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
 theorem rubi05_03_06Rule063XSquaredTimesQuadraticBinomialPowerTimesExpOfArccotReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (A : ArctanDerivativeLaws I) :
@@ -487,8 +489,8 @@ theorem rubi05_03_06Rule063XSquaredTimesQuadraticBinomialPowerTimesExpOfArccotRe
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule063XSquaredTimesQuadraticBinomialPowerTimesExpOfArccotReduction.heads], fun E _ => rubi05_03_06Rule063XSquaredTimesQuadraticBinomialPowerTimesExpOfArccotReduction_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the inverse cotangent. -/
-theorem rubi05_03_06Rule063XSquaredTimesQuadraticBinomialPowerTimesExpOfArccotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule063XSquaredTimesQuadraticBinomialPowerTimesExpOfArccotReduction.heads rubi05_03_06Rule063XSquaredTimesQuadraticBinomialPowerTimesExpOfArccotReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule063XSquaredTimesQuadraticBinomialPowerTimesExpOfArccotReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi05_03_06Rule063XSquaredTimesQuadraticBinomialPowerTimesExpOfArccotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule063XSquaredTimesQuadraticBinomialPowerTimesExpOfArccotReduction.heads rubi05_03_06Rule063XSquaredTimesQuadraticBinomialPowerTimesExpOfArccotReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule063XSquaredTimesQuadraticBinomialPowerTimesExpOfArccotReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_06Rule063XSquaredTimesQuadraticBinomialPowerTimesExpOfArccotReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
 end OSR.Rubi

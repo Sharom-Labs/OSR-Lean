@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_05_01.StatedRules025To026AndUnreleasedRules033To034
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReciprocalRoots
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.SharedIntegrals
 import OSR.Toolkit.SlitRoots
@@ -108,7 +110,7 @@ theorem rubi07_05_01Rule025XPowerTimesQuadraticBinomialPowerTimesLinearInArcsech
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_01Rule025XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts.heads], fun E _ => rubi07_05_01Rule025XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts_holds_of_laws (.realWithHeads E) (ArccoshDerivativeLaws.real_with_heads E)
     (.real E) (fun _ h => h) fun _ => rfl⟩
 
-theorem rubi07_05_01Rule025XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule025XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts.heads rubi07_05_01Rule025XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts .complex :=
+theorem rubi07_05_01Rule025XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule025XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts.heads rubi07_05_01Rule025XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_01Rule025XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts.heads], fun E _ => rubi07_05_01Rule025XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts_holds_of_laws (.complexWithHeads E) (ArccoshDerivativeLaws.complex_with_heads E)
     (.complex E) (fun _ h => h) fun _ => rfl⟩
 
@@ -176,7 +178,7 @@ theorem rubi07_05_01Rule026XPowerTimesQuadraticBinomialPowerTimesLinearInArccsch
        try ring1)
 
 /-- Off the branch cut of `√(c² x²)`, which is the one of `√(-c² x²)`. -/
-theorem rubi07_05_01Rule026XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule026XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts.heads rubi07_05_01Rule026XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts .complex :=
+theorem rubi07_05_01Rule026XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule026XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts.heads rubi07_05_01Rule026XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_01Rule026XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts.heads], fun E _ => ⟨Section07_05_01.branchCutsAreThin_neg_sq (by decide),
     rubi07_05_01Rule026XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (.complex E)
       (fun _ h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).imp id fun h _ => squareRootDefinedAndNonzero_complex_iff_mem_slitPlane.2 (by
@@ -255,7 +257,7 @@ theorem rubi07_05_01UnreleasedRule033XPowerTimesQuadraticBinomialPowerTimesLinea
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_01UnreleasedRule033XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts.heads], fun E _ => rubi07_05_01UnreleasedRule033XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts_holds_of_laws (.realWithHeads E) (ArccoshDerivativeLaws.real_with_heads E)
     (.real E) (fun _ h => h) fun _ => rfl⟩
 
-theorem rubi07_05_01UnreleasedRule033XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01UnreleasedRule033XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts.heads rubi07_05_01UnreleasedRule033XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts .complex :=
+theorem rubi07_05_01UnreleasedRule033XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01UnreleasedRule033XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts.heads rubi07_05_01UnreleasedRule033XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_01UnreleasedRule033XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts.heads], fun E _ => rubi07_05_01UnreleasedRule033XPowerTimesQuadraticBinomialPowerTimesLinearInArcsechByParts_holds_of_laws (.complexWithHeads E) (ArccoshDerivativeLaws.complex_with_heads E)
     (.complex E) (fun _ h => h) fun _ => rfl⟩
 
@@ -323,7 +325,7 @@ theorem rubi07_05_01UnreleasedRule034XPowerTimesQuadraticBinomialPowerTimesLinea
        try ring1)
 
 /-- Off the branch cut of `√(c² x²)`, which is the one of `√(-c² x²)`. -/
-theorem rubi07_05_01UnreleasedRule034XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01UnreleasedRule034XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts.heads rubi07_05_01UnreleasedRule034XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts .complex :=
+theorem rubi07_05_01UnreleasedRule034XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01UnreleasedRule034XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts.heads rubi07_05_01UnreleasedRule034XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_01UnreleasedRule034XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts.heads], fun E _ => ⟨Section07_05_01.branchCutsAreThin_neg_sq (by decide),
     rubi07_05_01UnreleasedRule034XPowerTimesQuadraticBinomialPowerTimesLinearInArccschByParts_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (.complex E)
       (fun _ h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).imp id fun h _ => squareRootDefinedAndNonzero_complex_iff_mem_slitPlane.2 (by

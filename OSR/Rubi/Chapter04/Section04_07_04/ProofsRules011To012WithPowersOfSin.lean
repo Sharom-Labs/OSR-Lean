@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules001To017OfTwoPowersOfSinOrCos
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_07_04.Lemmas.DoubleAngle
 import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.RealPowerValues
@@ -200,7 +202,7 @@ theorem rubi04_07_04Rule012CosPowerTimesSinPowerReduction_holds_of_laws (I : Fie
 theorem rubi04_07_04Rule012CosPowerTimesSinPowerReduction_holds_real : rubi04_07_04Rule012CosPowerTimesSinPowerReduction.HoldsForAllExponents .real :=
   rubi04_07_04Rule012CosPowerTimesSinPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one Toolkit.real_linear_ne_zero_of_two_lt_or_lt_neg_two
 
-theorem rubi04_07_04Rule012CosPowerTimesSinPowerReduction_holds_complex : rubi04_07_04Rule012CosPowerTimesSinPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi04_07_04Rule012CosPowerTimesSinPowerReduction_holds_complex : rubi04_07_04Rule012CosPowerTimesSinPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_04Rule012CosPowerTimesSinPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
     Toolkit.complex_linear_ne_zero_of_two_lt_or_lt_neg_two
 
@@ -244,7 +246,7 @@ theorem rubi04_07_04Rule011TwoSinPowersClosedForm_holds_of_laws [CharZero 𝕜] 
     linear_combination -A * B * ((1 - 2 * s ^ 2) * hm + 2 * env "m" * h6)
   · exact ⟨⟨hv.1, by simpa using L.pow.shift_defined _ _ 1 hv.2⟩, mul_ne_zero (mul_ne_zero b0 g0) m0⟩
 
-theorem rubi04_07_04Rule011TwoSinPowersClosedForm_holds_complex : rubi04_07_04Rule011TwoSinPowersClosedForm.HoldsForAllExponents .complex := rubi04_07_04Rule011TwoSinPowersClosedForm_holds_of_laws InterpretationLaws.complex
+theorem rubi04_07_04Rule011TwoSinPowersClosedForm_holds_complex : rubi04_07_04Rule011TwoSinPowersClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_07_04Rule011TwoSinPowersClosedForm_holds_of_laws InterpretationLaws.complex
 
 end
 

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules001To025AndVersion4_16Rules002To012
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
@@ -29,7 +31,7 @@ theorem rubi01_02_01_01Rule025PowerOfQuadraticInLinearSubstitutionWithoutSelecti
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (by simp [rubi01_02_01_01Rule025PowerOfQuadraticInLinearSubstitutionWithoutSelection])
 
 theorem rubi01_02_01_01Rule025PowerOfQuadraticInLinearSubstitutionWithoutSelection_holds_complex :
-    rubi01_02_01_01Rule025PowerOfQuadraticInLinearSubstitutionWithoutSelection.HoldsForAllExponents .complex :=
+    rubi01_02_01_01Rule025PowerOfQuadraticInLinearSubstitutionWithoutSelection.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (by simp [rubi01_02_01_01Rule025PowerOfQuadraticInLinearSubstitutionWithoutSelection])
 
 theorem rubi01_02_01_01Rule025PowerOfQuadraticInLinearSubstitutionWithoutSelection_instance :

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_04_01.StatedRules028To031
 public import OSR.Toolkit.RealNestedPowerReduction
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 /-! # Flatten powers of secant and cosecant on their full real domain. -/
 
@@ -19,7 +21,7 @@ def rubi04_05_04_01Rule028SecPowerTimesQuadraticInSecRewritingAbsoluteBase : Cal
     none
 
 theorem rubi04_05_04_01Rule028SecPowerTimesQuadraticInSecRewritingAbsoluteBase_holds_real :
-    rubi04_05_04_01Rule028SecPowerTimesQuadraticInSecRewritingAbsoluteBase.HoldsForAllExponents .real := by
+    rubi04_05_04_01Rule028SecPowerTimesQuadraticInSecRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
   refine nestedRealPowerReduction_holds _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl ?_ (by decide)
   intro env x hx
   simp only [nestedTrigBase, TermIsDefined, exprValue, Function.update_self,
@@ -53,7 +55,7 @@ def rubi04_05_04_01Rule029CscPowerTimesQuadraticInCscRewritingAbsoluteBase : Cal
     none
 
 theorem rubi04_05_04_01Rule029CscPowerTimesQuadraticInCscRewritingAbsoluteBase_holds_real :
-    rubi04_05_04_01Rule029CscPowerTimesQuadraticInCscRewritingAbsoluteBase.HoldsForAllExponents .real := by
+    rubi04_05_04_01Rule029CscPowerTimesQuadraticInCscRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
   refine nestedRealPowerReduction_holds _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl ?_ (by decide)
   intro env x hx
   simp only [nestedTrigBase, TermIsDefined, exprValue, Function.update_self,
@@ -87,7 +89,7 @@ def rubi04_05_04_01Rule030SecPowerTimesQuadraticBinomialInSecRewritingAbsoluteBa
     none
 
 theorem rubi04_05_04_01Rule030SecPowerTimesQuadraticBinomialInSecRewritingAbsoluteBase_holds_real :
-    rubi04_05_04_01Rule030SecPowerTimesQuadraticBinomialInSecRewritingAbsoluteBase.HoldsForAllExponents .real := by
+    rubi04_05_04_01Rule030SecPowerTimesQuadraticBinomialInSecRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
   refine nestedRealPowerReduction_holds _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl ?_ (by decide)
   intro env x hx
   simp only [nestedTrigBase, TermIsDefined, exprValue, Function.update_self,
@@ -121,7 +123,7 @@ def rubi04_05_04_01Rule031CscPowerTimesQuadraticBinomialInCscRewritingAbsoluteBa
     none
 
 theorem rubi04_05_04_01Rule031CscPowerTimesQuadraticBinomialInCscRewritingAbsoluteBase_holds_real :
-    rubi04_05_04_01Rule031CscPowerTimesQuadraticBinomialInCscRewritingAbsoluteBase.HoldsForAllExponents .real := by
+    rubi04_05_04_01Rule031CscPowerTimesQuadraticBinomialInCscRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
   refine nestedRealPowerReduction_holds _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl ?_ (by decide)
   intro env x hx
   simp only [nestedTrigBase, TermIsDefined, exprValue, Function.update_self,

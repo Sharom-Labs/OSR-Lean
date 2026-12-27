@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_01.StatedRules002To015
 public import OSR.Toolkit.ExponentialBase
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.IntegralFunctionsAffine
@@ -70,7 +72,7 @@ theorem rubi02_01Rule002LinearPowerTimesExpPowerReductionWithDenominatorConditio
       (ExponentialBaseLaws.real E) (TrigAndExpLaws.realWithHeads E)⟩
 
 theorem rubi02_01Rule002LinearPowerTimesExpPowerReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule002LinearPowerTimesExpPowerReductionWithDenominatorConditions.heads rubi02_01Rule002LinearPowerTimesExpPowerReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule002LinearPowerTimesExpPowerReductionWithDenominatorConditions.heads rubi02_01Rule002LinearPowerTimesExpPowerReductionWithDenominatorConditions .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["g"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_01Rule002LinearPowerTimesExpPowerReductionWithDenominatorConditions.heads], fun E _ =>
     rubi02_01Rule002LinearPowerTimesExpPowerReductionWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (ExponentialBaseLaws.complex E) (TrigAndExpLaws.complexWithHeads E)⟩
@@ -112,7 +114,7 @@ theorem rubi02_01Rule003LinearPowerTimesExpPowerReductionWithDenominatorConditio
       (ExponentialBaseLaws.real E) (TrigAndExpLaws.realWithHeads E)⟩
 
 theorem rubi02_01Rule003LinearPowerTimesExpPowerReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule003LinearPowerTimesExpPowerReductionWithDenominatorConditions.heads rubi02_01Rule003LinearPowerTimesExpPowerReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule003LinearPowerTimesExpPowerReductionWithDenominatorConditions.heads rubi02_01Rule003LinearPowerTimesExpPowerReductionWithDenominatorConditions .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["g"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_01Rule003LinearPowerTimesExpPowerReductionWithDenominatorConditions.heads], fun E _ =>
     rubi02_01Rule003LinearPowerTimesExpPowerReductionWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (ExponentialBaseLaws.complex E) (TrigAndExpLaws.complexWithHeads E)⟩

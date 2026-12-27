@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_02.StatedRules001To011
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.WeightedIntegral
 
@@ -27,7 +29,7 @@ def rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingWithoutLogC
 theorem rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingWithoutLogCut_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads
       rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingWithoutLogCut.heads
-      rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingWithoutLogCut .complex := by
+      rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingWithoutLogCut .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingWithoutLogCut.heads], fun E _ => ⟨?_, ?_⟩⟩
   · exact branchCutsAreThin_of_moves (by decide)
   have L := InterpretationLaws.complexWithHeads E

@@ -8,7 +8,7 @@ import OSR.Rewrite
 /-!
 # A parameter in place of the root of a constant
 
-`holdsWithPrincipalValuesWithHeads_of_root_as_parameter`: write `s` for the root `√(b² - 4 a c)`.  The rule with the
+`holdsForAllExponentsWithHeads_of_root_as_parameter`: write `s` for the root `√(b² - 4 a c)`.  The rule with the
 parameter `s` and the condition `s² = b² - 4 a c` has no root of a constant, so the older statement of it is enough, and
 its proof is the older one with `s` for the root.
 -/
@@ -260,7 +260,7 @@ def _root_.OSR.Calculus.CalculusRule.withRootAsParameter (r : CalculusRule) (d :
   r.mapExpressions (·.replaceConstant (.app2 .root d (.int 2)) s)
     (.eq (.app2 .mul (.var s) (.var s)) d :: r.conditions.map (·.replaceConstant (.app2 .root d (.int 2)) s))
 
-/-- What `holdsWithPrincipalValuesWithHeads_of_root_as_parameter` needs of a rule; `decide` proves it. -/
+/-- What `holdsForAllExponentsWithHeads_of_root_as_parameter` needs of a rule; `decide` proves it. -/
 def _root_.OSR.Calculus.CalculusRule.canHaveRootAsParameter (r : CalculusRule) (d : Expr) (s : String) : Bool :=
   (decide (r.shape = .antideriv) || decide (r.shape = .antiderivRec) || decide (r.shape = .antiderivShared)) &&
   r.offCutComplex.isEmpty && r.excluded.isEmpty && !d.closed && !d.variesWith r.varyingVariables &&
@@ -270,18 +270,18 @@ def _root_.OSR.Calculus.CalculusRule.canHaveRootAsParameter (r : CalculusRule) (
 
 /-- **A parameter for a square root.**  If the older statement holds for the rule with a parameter `s`, `s² = d`,
 in place of `√d`, then the rule holds with principal values: `d` may be a negative real. -/
-theorem holdsWithPrincipalValuesWithHeads_of_root_as_parameter {r : CalculusRule} {hs : List HeadSemantics} (d : Expr) (s : String)
+theorem holdsForAllExponentsWithHeads_of_root_as_parameter {r : CalculusRule} {hs : List HeadSemantics} (d : Expr) (s : String)
     (hb : r.canHaveRootAsParameter d s = true)
     (hd : ∀ (E : HeadInterpretation ℂ) (env : String → ℂ), (∀ c ∈ r.conditions,
       ConditionHoldsWithPrincipalValues _ (PowerExtension.complexWithHeads E) .complex env c) →
         HasValueOffCuts _ (PowerExtension.complexWithHeads E) .complex [] env d)
-    (h : (r.withRootAsParameter d s).HoldsForAllExponentsWithHeads hs .complex) :
-    r.HoldsWithPrincipalValuesWithHeads hs .complex := by
+    (h : (r.withRootAsParameter d s).HoldsOffAllCutsWithHeads hs .complex) :
+    r.HoldsForAllExponentsWithHeads hs .complex := by
   simp only [CalculusRule.canHaveRootAsParameter, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, List.isEmpty_iff, Bool.not_eq_true',
     List.all_eq_true, List.contains_eq_mem, decide_eq_false_iff_not, decide_eq_true_eq] at hb
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hshape, hoff⟩, hex⟩, hclosed⟩, hvar⟩, hsv⟩, hsd⟩, hsF⟩, hsG⟩, hsC⟩, hno⟩ := hb
   have hno : (r.withRootAsParameter d s).hasNoConstantBases = true := hno
-  have h := holdsWithPrincipalValuesWithHeads_of_holdsForAllExponentsWithHeads hno h
+  have h := holdsForAllExponentsWithHeads_of_holdsOffAllCutsWithHeads hno h
   refine ⟨h.1, fun E hE => ?_⟩
   obtain ⟨-, -, h3⟩ := h.2 E hE
   have hV : (r.withRootAsParameter d s).varyingVariables = r.varyingVariables := by

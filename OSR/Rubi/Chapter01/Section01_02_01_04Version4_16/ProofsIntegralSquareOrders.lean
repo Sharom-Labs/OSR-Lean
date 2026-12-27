@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralSquareInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.LocallyConstantSquares
@@ -25,7 +27,7 @@ def rubi01_02_01_04Version4_16Rule002TwoLinearPowersTimesQuadraticPowerRewriting
 noncomputable def rubi01_02_01_04Version4_16Rule002TwoLinearPowersTimesQuadraticPowerRewritingIntegralSquareOrder.heads : List HeadSemantics := rubi01_02_01_04Version4_16Rule002TwoLinearPowersTimesQuadraticPowerRewriting.heads
 
 theorem rubi01_02_01_04Version4_16Rule002TwoLinearPowersTimesQuadraticPowerRewritingIntegralSquareOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_04Version4_16Rule002TwoLinearPowersTimesQuadraticPowerRewritingIntegralSquareOrder.heads rubi01_02_01_04Version4_16Rule002TwoLinearPowersTimesQuadraticPowerRewritingIntegralSquareOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_04Version4_16Rule002TwoLinearPowersTimesQuadraticPowerRewritingIntegralSquareOrder.heads rubi01_02_01_04Version4_16Rule002TwoLinearPowersTimesQuadraticPowerRewritingIntegralSquareOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_04Version4_16Rule002TwoLinearPowersTimesQuadraticPowerRewritingIntegralSquareOrder.heads, rubi01_02_01_04Version4_16Rule002TwoLinearPowersTimesQuadraticPowerRewriting.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_

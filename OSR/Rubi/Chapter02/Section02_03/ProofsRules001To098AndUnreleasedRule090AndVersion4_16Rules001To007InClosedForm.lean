@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules002To107AndUnreleasedRule094AndVersion4_16Rules002To003
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
@@ -8,6 +9,7 @@ public import OSR.Rubi.Chapter02.Section02_03.StatedVersion4_16Rules001To061With
 public import OSR.Toolkit.ExponentialRules
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
@@ -311,7 +313,7 @@ theorem rubi02_03Version4_16Rule006ExpTimesLogPowerTimesLinearInProductOfLinearA
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Version4_16Rule006ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads], fun E _ => rubi02_03Version4_16Rule006ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
     (ExponentialBaseLaws.real E) (.real E fun _ h _ he => List.mem_singleton.1 he ▸ h.2.2.2.2)⟩
 
-theorem rubi02_03Version4_16Rule006ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_complex : rubi02_03Version4_16Rule006ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.HoldsForAllExponentsWithHeads rubi02_03Version4_16Rule006ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads .complex :=
+theorem rubi02_03Version4_16Rule006ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_complex : rubi02_03Version4_16Rule006ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.HoldsForAllExponentsWithHeads rubi02_03Version4_16Rule006ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Version4_16Rule006ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide),
     rubi02_03Version4_16Rule006ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E) (.complex E _ _)⟩⟩
 
@@ -319,7 +321,7 @@ theorem rubi02_03Version4_16Rule007XPowerTimesExpTimesLogPowerTimesLinearInProdu
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Version4_16Rule007XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads], fun E _ => rubi02_03Version4_16Rule007XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
     (ExponentialBaseLaws.real E) (.real E fun _ h _ he => List.mem_singleton.1 he ▸ h.2.2.2.2)⟩
 
-theorem rubi02_03Version4_16Rule007XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_complex : rubi02_03Version4_16Rule007XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.HoldsForAllExponentsWithHeads rubi02_03Version4_16Rule007XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads .complex :=
+theorem rubi02_03Version4_16Rule007XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_complex : rubi02_03Version4_16Rule007XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.HoldsForAllExponentsWithHeads rubi02_03Version4_16Rule007XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Version4_16Rule007XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide),
     rubi02_03Version4_16Rule007XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E) (.complex E _ _)⟩⟩
 
@@ -327,7 +329,7 @@ theorem rubi02_03Rule007ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosed
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule007ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads], fun E _ => rubi02_03Rule007ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
     (ExponentialBaseLaws.real E) (.real E fun _ h _ he => List.mem_singleton.1 he ▸ h.2.2.2.2)⟩
 
-theorem rubi02_03Rule007ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_complex : rubi02_03Rule007ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.HoldsForAllExponentsWithHeads rubi02_03Rule007ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads .complex :=
+theorem rubi02_03Rule007ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_complex : rubi02_03Rule007ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.HoldsForAllExponentsWithHeads rubi02_03Rule007ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["v0", "v1"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule007ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide),
     rubi02_03Rule007ExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E) (.complex E _ _)⟩⟩
 
@@ -335,7 +337,7 @@ theorem rubi02_03Rule008XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearA
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule008XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads], fun E _ => rubi02_03Rule008XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
     (ExponentialBaseLaws.real E) (.real E fun _ h _ he => List.mem_singleton.1 he ▸ h.2.2.2.2)⟩
 
-theorem rubi02_03Rule008XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_complex : rubi02_03Rule008XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.HoldsForAllExponentsWithHeads rubi02_03Rule008XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads .complex :=
+theorem rubi02_03Rule008XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_complex : rubi02_03Rule008XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.HoldsForAllExponentsWithHeads rubi02_03Rule008XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["v0", "v1"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule008XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide),
     rubi02_03Rule008XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearAndLogClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E) (.complex E _ _)⟩⟩
 
@@ -344,38 +346,38 @@ theorem rubi02_03Rule008XPowerTimesExpTimesLogPowerTimesLinearInProductOfLinearA
 theorem rubi02_03Rule015LinearPowerTimesExpOfBinomialInLinearClosedForm_holds_real : rubi02_03Rule015LinearPowerTimesExpOfBinomialInLinearClosedForm.HoldsForAllExponents .real :=
   rubi02_03Rule015LinearPowerTimesExpOfBinomialInLinearClosedForm_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real TrigAndExpLaws.real (ExponentialBaseLaws.real .none)
 
-theorem rubi02_03Rule015LinearPowerTimesExpOfBinomialInLinearClosedForm_holds_complex : rubi02_03Rule015LinearPowerTimesExpOfBinomialInLinearClosedForm.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule015LinearPowerTimesExpOfBinomialInLinearClosedForm_holds_complex : rubi02_03Rule015LinearPowerTimesExpOfBinomialInLinearClosedForm.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   rubi02_03Rule015LinearPowerTimesExpOfBinomialInLinearClosedForm_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex TrigAndExpLaws.complex (ExponentialBaseLaws.complex .none)
 
 theorem rubi02_03Version4_16Rule001ExpPowerClosedForm_holds_real : rubi02_03Version4_16Rule001ExpPowerClosedForm.HoldsForAllExponents .real :=
   rubi02_03Version4_16Rule001ExpPowerClosedForm_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real (ExponentialBaseLaws.real .none)
 
-theorem rubi02_03Version4_16Rule001ExpPowerClosedForm_holds_complex : rubi02_03Version4_16Rule001ExpPowerClosedForm.HoldsForAllExponents .complex :=
+theorem rubi02_03Version4_16Rule001ExpPowerClosedForm_holds_complex : rubi02_03Version4_16Rule001ExpPowerClosedForm.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
   rubi02_03Version4_16Rule001ExpPowerClosedForm_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex (ExponentialBaseLaws.complex .none)
 
 theorem rubi02_03Rule098ExpOfLinearPowerClosedForm_holds_real : rubi02_03Rule098ExpOfLinearPowerClosedForm.HoldsForAllExponents .real :=
   rubi02_03Rule098ExpOfLinearPowerClosedForm_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real TrigAndExpLaws.real (ExponentialBaseLaws.real .none)
 
-theorem rubi02_03Rule098ExpOfLinearPowerClosedForm_holds_complex : rubi02_03Rule098ExpOfLinearPowerClosedForm.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule098ExpOfLinearPowerClosedForm_holds_complex : rubi02_03Rule098ExpOfLinearPowerClosedForm.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["d"] (by decide) <|
   rubi02_03Rule098ExpOfLinearPowerClosedForm_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex TrigAndExpLaws.complex (ExponentialBaseLaws.complex .none)
 
 theorem rubi02_03Rule018LinearPowerTimesExpOfBinomialInLinearReduction_holds_real : rubi02_03Rule018LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponents .real :=
   rubi02_03Rule018LinearPowerTimesExpOfBinomialInLinearReduction_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real TrigAndExpLaws.real (ExponentialBaseLaws.real .none)
 
-theorem rubi02_03Rule018LinearPowerTimesExpOfBinomialInLinearReduction_holds_complex : rubi02_03Rule018LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule018LinearPowerTimesExpOfBinomialInLinearReduction_holds_complex : rubi02_03Rule018LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   rubi02_03Rule018LinearPowerTimesExpOfBinomialInLinearReduction_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex TrigAndExpLaws.complex (ExponentialBaseLaws.complex .none)
 
 theorem rubi02_03Rule019LinearPowerTimesExpOfBinomialInLinearReduction_holds_real : rubi02_03Rule019LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponents .real :=
   rubi02_03Rule018LinearPowerTimesExpOfBinomialInLinearReduction_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real TrigAndExpLaws.real (ExponentialBaseLaws.real .none)
 
-theorem rubi02_03Rule019LinearPowerTimesExpOfBinomialInLinearReduction_holds_complex : rubi02_03Rule019LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule019LinearPowerTimesExpOfBinomialInLinearReduction_holds_complex : rubi02_03Rule019LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   rubi02_03Rule018LinearPowerTimesExpOfBinomialInLinearReduction_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex TrigAndExpLaws.complex (ExponentialBaseLaws.complex .none)
 
 theorem rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction_holds_real : rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponentsWithHeads rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction.heads], fun E _ => rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E)
     (PowerAlgebraLaws.real_with_heads E) (TrigAndExpLaws.realWithHeads E) (ExponentialBaseLaws.real E)⟩
 
-theorem rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction_holds_complex : rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponentsWithHeads rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction.heads .complex :=
+theorem rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction_holds_complex : rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponentsWithHeads rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction.heads], fun E _ => rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (PowerAlgebraLaws.complex_with_heads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E)⟩
 
@@ -383,7 +385,7 @@ theorem rubi02_03Rule021LinearPowerTimesExpOfBinomialInLinearReduction_holds_rea
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule021LinearPowerTimesExpOfBinomialInLinearReduction.heads], fun E _ => rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E)
     (PowerAlgebraLaws.real_with_heads E) (TrigAndExpLaws.realWithHeads E) (ExponentialBaseLaws.real E)⟩
 
-theorem rubi02_03Rule021LinearPowerTimesExpOfBinomialInLinearReduction_holds_complex : rubi02_03Rule021LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponentsWithHeads rubi02_03Rule021LinearPowerTimesExpOfBinomialInLinearReduction.heads .complex :=
+theorem rubi02_03Rule021LinearPowerTimesExpOfBinomialInLinearReduction_holds_complex : rubi02_03Rule021LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponentsWithHeads rubi02_03Rule021LinearPowerTimesExpOfBinomialInLinearReduction.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule021LinearPowerTimesExpOfBinomialInLinearReduction.heads], fun E _ => rubi02_03Rule020LinearPowerTimesExpOfBinomialInLinearReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (PowerAlgebraLaws.complex_with_heads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E)⟩
 
@@ -425,7 +427,7 @@ theorem rubi02_03Rule001ExpPowerClosedForm_holds_of_laws [CharZero 𝕜] (L : In
 theorem rubi02_03Rule001ExpPowerClosedForm_holds_real : rubi02_03Rule001ExpPowerClosedForm.HoldsForAllExponents .real :=
   (rubi02_03Rule001ExpPowerClosedForm_holds_of_laws InterpretationLaws.real (.real .none)).antiderivative_holds_of_no_integrals
 
-theorem rubi02_03Rule001ExpPowerClosedForm_holds_complex : rubi02_03Rule001ExpPowerClosedForm.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule001ExpPowerClosedForm_holds_complex : rubi02_03Rule001ExpPowerClosedForm.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["v0", "v1"] (by decide) <|
   (rubi02_03Rule001ExpPowerClosedForm_holds_of_laws InterpretationLaws.complex (.complex .none)).antiderivative_holds_of_no_integrals
 
 
@@ -468,7 +470,7 @@ theorem rubi02_03Rule004LinearPowerTimesLinearTimesExpClosedForm_holds_of_laws [
 theorem rubi02_03Rule004LinearPowerTimesLinearTimesExpClosedForm_holds_real : rubi02_03Rule004LinearPowerTimesLinearTimesExpClosedForm.HoldsForAllExponents .real :=
   (rubi02_03Rule004LinearPowerTimesLinearTimesExpClosedForm_holds_of_laws InterpretationLaws.real (.real .none)).antiderivative_holds_of_no_integrals
 
-theorem rubi02_03Rule004LinearPowerTimesLinearTimesExpClosedForm_holds_complex : rubi02_03Rule004LinearPowerTimesLinearTimesExpClosedForm.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule004LinearPowerTimesLinearTimesExpClosedForm_holds_complex : rubi02_03Rule004LinearPowerTimesLinearTimesExpClosedForm.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["v0", "v1"] (by decide) <|
   (rubi02_03Rule004LinearPowerTimesLinearTimesExpClosedForm_holds_of_laws InterpretationLaws.complex (.complex .none)).antiderivative_holds_of_no_integrals
 
 
@@ -502,7 +504,7 @@ theorem rubi02_03Rule009ExpClosedForm_holds_of_laws [CharZero 𝕜] (L : Interpr
 theorem rubi02_03Rule009ExpClosedForm_holds_real : rubi02_03Rule009ExpClosedForm.HoldsForAllExponents .real :=
   (rubi02_03Rule009ExpClosedForm_holds_of_laws InterpretationLaws.real (.real .none)).antiderivative_holds_of_no_integrals
 
-theorem rubi02_03Rule009ExpClosedForm_holds_complex : rubi02_03Rule009ExpClosedForm.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule009ExpClosedForm_holds_complex : rubi02_03Rule009ExpClosedForm.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   (rubi02_03Rule009ExpClosedForm_holds_of_laws InterpretationLaws.complex (.complex .none)).antiderivative_holds_of_no_integrals
 
 
@@ -548,7 +550,7 @@ theorem rubi02_03UnreleasedRule090LinearPowerTimesExpTimesLinearClosedForm_holds
 theorem rubi02_03UnreleasedRule090LinearPowerTimesExpTimesLinearClosedForm_holds_real : rubi02_03UnreleasedRule090LinearPowerTimesExpTimesLinearClosedForm.HoldsForAllExponents .real :=
   (rubi02_03UnreleasedRule090LinearPowerTimesExpTimesLinearClosedForm_holds_of_laws InterpretationLaws.real (.real .none)).antiderivative_holds_of_no_integrals
 
-theorem rubi02_03UnreleasedRule090LinearPowerTimesExpTimesLinearClosedForm_holds_complex : rubi02_03UnreleasedRule090LinearPowerTimesExpTimesLinearClosedForm.HoldsForAllExponents .complex :=
+theorem rubi02_03UnreleasedRule090LinearPowerTimesExpTimesLinearClosedForm_holds_complex : rubi02_03UnreleasedRule090LinearPowerTimesExpTimesLinearClosedForm.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
   (rubi02_03UnreleasedRule090LinearPowerTimesExpTimesLinearClosedForm_holds_of_laws InterpretationLaws.complex (.complex .none)).antiderivative_holds_of_no_integrals
 
 
@@ -580,7 +582,7 @@ theorem rubi02_03Rule043LinearTimesExpOfQuadraticClosedForm_holds_of_laws [CharZ
 theorem rubi02_03Rule043LinearTimesExpOfQuadraticClosedForm_holds_real : rubi02_03Rule043LinearTimesExpOfQuadraticClosedForm.HoldsForAllExponents .real :=
   (rubi02_03Rule043LinearTimesExpOfQuadraticClosedForm_holds_of_laws InterpretationLaws.real (.real .none)).antiderivative_holds_of_no_integrals
 
-theorem rubi02_03Rule043LinearTimesExpOfQuadraticClosedForm_holds_complex : rubi02_03Rule043LinearTimesExpOfQuadraticClosedForm.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule043LinearTimesExpOfQuadraticClosedForm_holds_complex : rubi02_03Rule043LinearTimesExpOfQuadraticClosedForm.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b", "c"] (by decide) <|
   (rubi02_03Rule043LinearTimesExpOfQuadraticClosedForm_holds_of_laws InterpretationLaws.complex (.complex .none)).antiderivative_holds_of_no_integrals
 
 end

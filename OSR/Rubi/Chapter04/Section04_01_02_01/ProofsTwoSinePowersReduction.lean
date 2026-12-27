@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules091To092OfTwoPowersOfLinearInSin
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -64,6 +66,6 @@ theorem rubi04_01_02_01Rule091TwoPowersOfLinearInSinReduction_holds_of_laws [Cha
 theorem rubi04_01_02_01Rule091TwoPowersOfLinearInSinReduction_holds_real : rubi04_01_02_01Rule091TwoPowersOfLinearInSinReduction.HoldsForAllExponents .real := rubi04_01_02_01Rule091TwoPowersOfLinearInSinReduction_holds_of_laws InterpretationLaws.real
 
 /-- Instance: `a=2, b=d=f=m=n=1, c=3, e=x=0`. -/
-theorem rubi04_01_02_01Rule091TwoPowersOfLinearInSinReduction_holds_complex : rubi04_01_02_01Rule091TwoPowersOfLinearInSinReduction.HoldsForAllExponents .complex := rubi04_01_02_01Rule091TwoPowersOfLinearInSinReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi04_01_02_01Rule091TwoPowersOfLinearInSinReduction_holds_complex : rubi04_01_02_01Rule091TwoPowersOfLinearInSinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_02_01Rule091TwoPowersOfLinearInSinReduction_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

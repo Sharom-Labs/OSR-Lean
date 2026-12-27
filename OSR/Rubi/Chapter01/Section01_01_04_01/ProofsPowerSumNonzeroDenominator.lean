@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_04_01.StatedRules001To015
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionDomain
 
@@ -77,7 +79,7 @@ private theorem power_sum_instance :
 
 /-- The recurrence has the same single denominator condition over ℂ. -/
 theorem rubi01_01_04_01Rule004PowerOfXPowerSumReductionNonzeroDenominator_holds_complex :
-    rubi01_01_04_01Rule004PowerOfXPowerSumReductionNonzeroDenominator.HoldsForAllExponents .complex :=
+    rubi01_01_04_01Rule004PowerOfXPowerSumReductionNonzeroDenominator.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_04_01Rule004PowerOfXPowerSumReductionNonzeroDenominator_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 private theorem power_sum_complex_instance :

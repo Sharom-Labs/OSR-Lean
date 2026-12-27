@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_02.StatedRules011To027
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -85,7 +87,7 @@ theorem rubi04_03_01_02Rule011SecPowerTimesPowerOfLinearInTanReduction_holds_of_
   subst eD1
   ring
 
-theorem rubi04_03_01_02Rule011SecPowerTimesPowerOfLinearInTanReduction_holds_complex : rubi04_03_01_02Rule011SecPowerTimesPowerOfLinearInTanReduction.HoldsForAllExponents .complex := rubi04_03_01_02Rule011SecPowerTimesPowerOfLinearInTanReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_03_01_02Rule011SecPowerTimesPowerOfLinearInTanReduction_holds_complex : rubi04_03_01_02Rule011SecPowerTimesPowerOfLinearInTanReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_03_01_02Rule011SecPowerTimesPowerOfLinearInTanReduction_holds_of_laws InterpretationLaws.complex .complex
 
 /-- `rubi04_03_01_02Rule015SecPowerTimesPowerOfLinearInTanReduction` where the denominators of the result are not zero. -/
 def rubi04_03_01_02Rule015SecPowerTimesPowerOfLinearInTanReductionNondegenerate : CalculusRule := {rubi04_03_01_02Rule015SecPowerTimesPowerOfLinearInTanReduction with
@@ -161,7 +163,7 @@ theorem rubi04_03_01_02Rule015SecPowerTimesPowerOfLinearInTanReductionNondegener
   field_simp
   ring
 
-theorem rubi04_03_01_02Rule015SecPowerTimesPowerOfLinearInTanReductionNondegenerate_holds_complex : rubi04_03_01_02Rule015SecPowerTimesPowerOfLinearInTanReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_03_01_02Rule015SecPowerTimesPowerOfLinearInTanReductionNondegenerate_holds_complex : rubi04_03_01_02Rule015SecPowerTimesPowerOfLinearInTanReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_03_01_02Rule015SecPowerTimesPowerOfLinearInTanReductionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end

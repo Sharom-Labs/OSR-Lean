@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules001To067
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReadsDerivative
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.SubstitutionPowers
@@ -135,7 +137,7 @@ def rubi09_03Rule008DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFu
 noncomputable def rubi09_03Rule008DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction.heads : List HeadSemantics := [OSR.Heads.derivative, OSR.Heads.differentiable]
 
 theorem rubi09_03Rule008DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule008DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction.heads rubi09_03Rule008DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule008DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction.heads rubi09_03Rule008DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule008DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction.heads, Heads.derivative, Heads.differentiable], fun E hE =>
     rubi09_03Rule008DerivativeTimesThreeFunctionPowersClosedForm_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_03Rule008DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction.heads]) hE)
       (Section09_03.productPowerDerivativeLaw_complex E) fun env hc => by
@@ -148,7 +150,7 @@ theorem rubi09_03Rule007DerivativeTimesFunctionPowerClosedForm_holds_real : Calc
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule007DerivativeTimesFunctionPowerClosedForm.heads, Heads.derivative], fun E hE =>
     rubi09_03Rule007DerivativeTimesFunctionPowerClosedForm_holds_of_laws (.realWithHeads E) (derivativeHeadHasItsMeaning_real (by simp [rubi09_03Rule007DerivativeTimesFunctionPowerClosedForm.heads]) hE)⟩
 
-theorem rubi09_03Rule007DerivativeTimesFunctionPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule007DerivativeTimesFunctionPowerClosedForm.heads rubi09_03Rule007DerivativeTimesFunctionPowerClosedForm .complex :=
+theorem rubi09_03Rule007DerivativeTimesFunctionPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule007DerivativeTimesFunctionPowerClosedForm.heads rubi09_03Rule007DerivativeTimesFunctionPowerClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule007DerivativeTimesFunctionPowerClosedForm.heads, Heads.derivative], fun E hE =>
     rubi09_03Rule007DerivativeTimesFunctionPowerClosedForm_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_03Rule007DerivativeTimesFunctionPowerClosedForm.heads]) hE)⟩
 

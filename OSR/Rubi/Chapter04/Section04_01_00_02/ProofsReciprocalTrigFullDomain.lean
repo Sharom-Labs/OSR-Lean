@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_02.StatedOffCutFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.ReciprocalPowerAcrossCut
 import OSR.Toolkit.ReciprocalTrigCutInstances
@@ -24,7 +26,7 @@ noncomputable def rubi04_01_00_02Rule015CosPowerTimesTanPowerRewritingFullSource
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_01_00_02Rule015CosPowerTimesTanPowerRewritingFullSourceDomain_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_02Rule015CosPowerTimesTanPowerRewritingFullSourceDomain.heads rubi04_01_00_02Rule015CosPowerTimesTanPowerRewritingFullSourceDomain .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_02Rule015CosPowerTimesTanPowerRewritingFullSourceDomain.heads rubi04_01_00_02Rule015CosPowerTimesTanPowerRewritingFullSourceDomain .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_01_00_02Rule015CosPowerTimesTanPowerRewritingFullSourceDomain.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
@@ -71,7 +73,7 @@ noncomputable def rubi04_01_00_02Rule031CscPowerTimesTanPowerRewritingFullSource
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_01_00_02Rule031CscPowerTimesTanPowerRewritingFullSourceDomain_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_02Rule031CscPowerTimesTanPowerRewritingFullSourceDomain.heads rubi04_01_00_02Rule031CscPowerTimesTanPowerRewritingFullSourceDomain .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_02Rule031CscPowerTimesTanPowerRewritingFullSourceDomain.heads rubi04_01_00_02Rule031CscPowerTimesTanPowerRewritingFullSourceDomain .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_01_00_02Rule031CscPowerTimesTanPowerRewritingFullSourceDomain.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

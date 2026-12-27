@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_13.StatedRules009To028WithFunctionsInPlaceOfConstants
 public import OSR.Toolkit.RewrittenFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,35 +18,35 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi04_01_13Rule009PowerOfSinOfQuadraticUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_13Rule009PowerOfSinOfQuadraticUnevaluatedFunctionVariables.heads
-    rubi04_01_13Rule009PowerOfSinOfQuadraticUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi04_01_13Rule009PowerOfSinOfQuadraticUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi04_01_13Rule009PowerOfSinOfQuadraticUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_13Rule009PowerOfSinOfQuadraticUnevaluatedFunctionVariables.heads
-    rubi04_01_13Rule009PowerOfSinOfQuadraticUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi04_01_13Rule009PowerOfSinOfQuadraticUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi04_01_13Rule010PowerOfCosOfQuadraticUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_13Rule010PowerOfCosOfQuadraticUnevaluatedFunctionVariables.heads
-    rubi04_01_13Rule010PowerOfCosOfQuadraticUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi04_01_13Rule010PowerOfCosOfQuadraticUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi04_01_13Rule010PowerOfCosOfQuadraticUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_13Rule010PowerOfCosOfQuadraticUnevaluatedFunctionVariables.heads
-    rubi04_01_13Rule010PowerOfCosOfQuadraticUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi04_01_13Rule010PowerOfCosOfQuadraticUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi04_01_13Rule027LinearPowerTimesPowerOfSinOfQuadraticUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_13Rule027LinearPowerTimesPowerOfSinOfQuadraticUnevaluatedFunctionVariables.heads
-    rubi04_01_13Rule027LinearPowerTimesPowerOfSinOfQuadraticUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi04_01_13Rule027LinearPowerTimesPowerOfSinOfQuadraticUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi04_01_13Rule027LinearPowerTimesPowerOfSinOfQuadraticUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_13Rule027LinearPowerTimesPowerOfSinOfQuadraticUnevaluatedFunctionVariables.heads
-    rubi04_01_13Rule027LinearPowerTimesPowerOfSinOfQuadraticUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi04_01_13Rule027LinearPowerTimesPowerOfSinOfQuadraticUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi04_01_13Rule028LinearPowerTimesPowerOfCosOfQuadraticUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_13Rule028LinearPowerTimesPowerOfCosOfQuadraticUnevaluatedFunctionVariables.heads
-    rubi04_01_13Rule028LinearPowerTimesPowerOfCosOfQuadraticUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi04_01_13Rule028LinearPowerTimesPowerOfCosOfQuadraticUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi04_01_13Rule028LinearPowerTimesPowerOfCosOfQuadraticUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_13Rule028LinearPowerTimesPowerOfCosOfQuadraticUnevaluatedFunctionVariables.heads
-    rubi04_01_13Rule028LinearPowerTimesPowerOfCosOfQuadraticUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi04_01_13Rule028LinearPowerTimesPowerOfCosOfQuadraticUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 end OSR.Rubi

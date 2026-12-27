@@ -13,35 +13,35 @@ import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 # Rules of section 4.1.9 with principal values, by rotating the parameters
 
 Each theorem follows from the old theorem of the rule for rotated parameters
-(`holdsWithPrincipalValuesWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
+(`holdsForAllExponentsWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
 -/
 
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-theorem rubi04_01_09Rule001PowerOfTrinomialInSinRewritingNondegenerate_holds_with_principal_values :
-    rubi04_01_09Rule001PowerOfTrinomialInSinRewritingNondegenerate.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated ["n", "n2", "p"]
+theorem rubi04_01_09Rule001PowerOfTrinomialInSinRewritingNondegenerate_holds_complex :
+    rubi04_01_09Rule001PowerOfTrinomialInSinRewritingNondegenerate.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["n", "n2", "p"]
     []
-    rubi04_01_09Rule001PowerOfTrinomialInSinRewritingNondegenerate_holds_complex (by decide)
+    rubi04_01_09Rule001PowerOfTrinomialInSinRewritingNondegenerate_holds_off_all_cuts (by decide)
 
-theorem rubi04_01_09Rule002PowerOfTrinomialInCosRewritingNondegenerate_holds_with_principal_values :
-    rubi04_01_09Rule002PowerOfTrinomialInCosRewritingNondegenerate.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated ["n", "n2", "p"]
+theorem rubi04_01_09Rule002PowerOfTrinomialInCosRewritingNondegenerate_holds_complex :
+    rubi04_01_09Rule002PowerOfTrinomialInCosRewritingNondegenerate.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["n", "n2", "p"]
     []
-    rubi04_01_09Rule002PowerOfTrinomialInCosRewritingNondegenerate_holds_complex (by decide)
+    rubi04_01_09Rule002PowerOfTrinomialInCosRewritingNondegenerate_holds_off_all_cuts (by decide)
 
-theorem rubi04_01_09Rule007SinPowerTimesPowerOfTrinomialInSinRewritingNondegenerate_holds_with_principal_values :
-    rubi04_01_09Rule007SinPowerTimesPowerOfTrinomialInSinRewritingNondegenerate.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated ["m", "n", "n2", "p"]
+theorem rubi04_01_09Rule007SinPowerTimesPowerOfTrinomialInSinRewritingNondegenerate_holds_complex :
+    rubi04_01_09Rule007SinPowerTimesPowerOfTrinomialInSinRewritingNondegenerate.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["m", "n", "n2", "p"]
     []
-    rubi04_01_09Rule007SinPowerTimesPowerOfTrinomialInSinRewritingNondegenerate_holds_complex (by decide)
+    rubi04_01_09Rule007SinPowerTimesPowerOfTrinomialInSinRewritingNondegenerate_holds_off_all_cuts (by decide)
 
-theorem rubi04_01_09Rule008CosPowerTimesPowerOfTrinomialInCosRewritingNondegenerate_holds_with_principal_values :
-    rubi04_01_09Rule008CosPowerTimesPowerOfTrinomialInCosRewritingNondegenerate.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated ["m", "n", "n2", "p"]
+theorem rubi04_01_09Rule008CosPowerTimesPowerOfTrinomialInCosRewritingNondegenerate_holds_complex :
+    rubi04_01_09Rule008CosPowerTimesPowerOfTrinomialInCosRewritingNondegenerate.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["m", "n", "n2", "p"]
     []
-    rubi04_01_09Rule008CosPowerTimesPowerOfTrinomialInCosRewritingNondegenerate_holds_complex (by decide)
+    rubi04_01_09Rule008CosPowerTimesPowerOfTrinomialInCosRewritingNondegenerate_holds_off_all_cuts (by decide)
 
 end OSR.Rubi

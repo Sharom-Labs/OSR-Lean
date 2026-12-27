@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules008To052
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.SlitRoots
 import OSR.FractionalPower.InverseFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 
 @[expose] public section
@@ -132,7 +134,7 @@ theorem rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClos
   linear_combination d * t ^ 2 * (sC - sU - qc)
 
 /-- RUBI 1.1.2.3 #61, over ℂ. -/
-theorem rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormWithoutSlopeSign_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormWithoutSlopeSign.heads rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormWithoutSlopeSign .complex :=
+theorem rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormWithoutSlopeSign_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormWithoutSlopeSign.heads rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormWithoutSlopeSign .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticE_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormWithoutSlopeSign_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (BranchCutPointLaws.complex E)
     (EllipticEHeadHasItsMeaning.complex hE) (SqrtOneSubDivLaw.complex E) InverseFunctionDerivativeLaws.complex.root⟩
@@ -192,7 +194,7 @@ theorem rubi01_01_02_03Rule052SqrtQuadraticBinomialOverSqrtQuadraticBinomialClos
   generalize I.root (a + -(b * c * d⁻¹)) 2 = A at *
   field_simp
 
-theorem rubi01_01_02_03Rule052SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormWithDefinedAmplitudeScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule052SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormWithDefinedAmplitudeScale.heads rubi01_01_02_03Rule052SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormWithDefinedAmplitudeScale .complex :=
+theorem rubi01_01_02_03Rule052SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormWithDefinedAmplitudeScale_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_03Rule052SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormWithDefinedAmplitudeScale.heads rubi01_01_02_03Rule052SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormWithDefinedAmplitudeScale .complex :=
   ⟨ellipticE_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_02_03Rule052SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormWithDefinedAmplitudeScale_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E)
     (EllipticEHeadHasItsMeaning.complex hE)
     (fun _ _ => ellipticEDefinedWhereIntegrandDefined_complex _)⟩

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules019To026OfPowerOfLinearInSinByReduction
 public import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules034To036OfPowerOfLinearInSin
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.Trigonometric
 
@@ -57,7 +59,7 @@ theorem rubi04_01_01_01Rule016PowerOfLinearInSinReductionWithWrittenDivisors_hol
   rubi04_01_01_01Rule016PowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_01_01Rule016PowerOfLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_01Rule016PowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_01Rule016PowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_01Rule016PowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 /-- The recurrence at every order for which its written divisors are nonzero. -/
@@ -115,7 +117,7 @@ theorem rubi04_01_01_01Rule019PowerOfLinearInSinReductionWithWrittenDivisors_hol
     Toolkit.real_trig_derivatives
 
 theorem rubi04_01_01_01Rule019PowerOfLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_01Rule019PowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_01Rule019PowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_01Rule019PowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Toolkit.complex_trig_derivatives
 
@@ -165,7 +167,7 @@ theorem rubi04_01_01_01Rule026PowerOfLinearInSinReductionWithWrittenDivisors_hol
     Toolkit.real_trig_derivatives
 
 theorem rubi04_01_01_01Rule026PowerOfLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_01Rule026PowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_01Rule026PowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_01Rule026PowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Toolkit.complex_trig_derivatives
 
@@ -215,7 +217,7 @@ theorem rubi04_01_01_01Rule034PowerOfLinearInSinReductionWithWrittenDivisors_hol
     Toolkit.real_trig_derivatives
 
 theorem rubi04_01_01_01Rule034PowerOfLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_01Rule034PowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_01Rule034PowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_01Rule034PowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Toolkit.complex_trig_derivatives
 

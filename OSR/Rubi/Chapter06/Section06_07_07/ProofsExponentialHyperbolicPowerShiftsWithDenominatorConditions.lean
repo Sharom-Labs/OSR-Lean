@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.ProofsRules008To012OfExp
 public import OSR.Rubi.Chapter06.Section06_07_07.ProofsRules017To018OfExpByReduction
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.Hyperbolic
 import OSR.Toolkit.LawsWithHeads
@@ -99,7 +101,7 @@ theorem rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions_h
       (TrigAndExpLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)⟩
 
 theorem rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions_holds_complex :
-    rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions.HoldsForAllExponentsWithHeads rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions.heads .complex :=
+    rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions.HoldsForAllExponentsWithHeads rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions.heads], fun E _ =>
     rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions_holds_of_laws _ _ (PowerDerivativeLaws.complexWithHeads E)
       (TrigAndExpLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)⟩
@@ -186,7 +188,7 @@ theorem rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions_h
       (TrigAndExpLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)⟩
 
 theorem rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions_holds_complex :
-    rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions.HoldsForAllExponentsWithHeads rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions.heads .complex :=
+    rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions.HoldsForAllExponentsWithHeads rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions.heads], fun E _ =>
     rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions_holds_of_laws _ _ (PowerDerivativeLaws.complexWithHeads E)
       (TrigAndExpLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)⟩
@@ -273,7 +275,7 @@ theorem rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions_h
       (TrigAndExpLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)⟩
 
 theorem rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions_holds_complex :
-    rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions.HoldsForAllExponentsWithHeads rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions.heads .complex :=
+    rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions.HoldsForAllExponentsWithHeads rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions.heads], fun E _ =>
     rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions_holds_of_laws _ _ (PowerDerivativeLaws.complexWithHeads E)
       (TrigAndExpLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)⟩

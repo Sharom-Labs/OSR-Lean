@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_02.StatedRules013To022
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralScaledMonomial
 import OSR.Toolkit.LocallyConstantSlope
 
@@ -23,7 +25,7 @@ def rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingIntegra
 noncomputable def rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingIntegralXPower.heads : List HeadSemantics := rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting.heads
 
 theorem rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingIntegralXPower.heads rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingIntegralXPower .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingIntegralXPower.heads rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingIntegralXPower.heads, rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting.heads], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules007To163AndUnreleasedRules148To161
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules113To114AndUnreleasedRules154To155OfXPowerAndQuadraticBinomialPowerByParts
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules003To010AndUnreleasedRules150To151OfXPowerAndLinearPowerByParts
 import OSR.Toolkit.ArctanLogarithm
@@ -102,8 +104,8 @@ theorem Section05_03_04.quadratic_coefficient_ne_zero_or_constant_pos {E : HeadI
     exact mul_ne_zero (pow_ne_zero 2 c0) fun f0 => h (by rw [hg, f0]; ring)
 
 /-- Off the branch cuts of the logarithm and the arctangent. -/
-theorem rubi05_03_04Rule148LogOfQuadraticBinomialTimesArctanOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule148LogOfQuadraticBinomialTimesArctanOverXExpansion.heads rubi05_03_04Rule148LogOfQuadraticBinomialTimesArctanOverXExpansion .complex := by
-  refine holdsForAllExponentsWithHeads_sum_of_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule148LogOfQuadraticBinomialTimesArctanOverXExpansion.heads, Heads.imaginaryUnit])
+theorem rubi05_03_04Rule148LogOfQuadraticBinomialTimesArctanOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule148LogOfQuadraticBinomialTimesArctanOverXExpansion.heads rubi05_03_04Rule148LogOfQuadraticBinomialTimesArctanOverXExpansion .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_sum_of_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule148LogOfQuadraticBinomialTimesArctanOverXExpansion.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_cons (fun env _ => Section05_03_04.branchCutsAreThin_arctan _ env (by simp)) fun env hc t hF =>
       frequently_quadratic_off_branch_cut (by decide) ?_ hF) fun E hE env hc t ht hcut => ?_
   · have hc := (InterpretationLaws.complexWithHeads E).allConditionsHold_of_conditions hc
@@ -143,8 +145,8 @@ theorem rubi05_03_04Rule148LogOfQuadraticBinomialTimesArctanOverXExpansion_holds
       ring
 
 /-- Off the branch cuts of the two logarithms and the arctangent. -/
-theorem rubi05_03_04Rule149LogOfQuadraticBinomialTimesArccotOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule149LogOfQuadraticBinomialTimesArccotOverXExpansion.heads rubi05_03_04Rule149LogOfQuadraticBinomialTimesArccotOverXExpansion .complex := by
-  refine holdsForAllExponentsWithHeads_sum_of_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule149LogOfQuadraticBinomialTimesArccotOverXExpansion.heads, Heads.imaginaryUnit])
+theorem rubi05_03_04Rule149LogOfQuadraticBinomialTimesArccotOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule149LogOfQuadraticBinomialTimesArccotOverXExpansion.heads rubi05_03_04Rule149LogOfQuadraticBinomialTimesArccotOverXExpansion .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_sum_of_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule149LogOfQuadraticBinomialTimesArccotOverXExpansion.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_cons (branchCutsAreThin_cons (fun env _ => Section05_03_04.branchCutsAreThin_arccot (by decide) env (by simp)) ?_) fun env hc t hF =>
       frequently_quadratic_off_branch_cut (by decide) ?_ hF) fun E hE env hc t ht hcut => ?_
   · refine branchCutsAreThin_of_deriv fun env _ t ht => ?_

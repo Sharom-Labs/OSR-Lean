@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules067To088WithExpOfArccoth
 public import OSR.Toolkit.NoCommonDomain
 import OSR.Rubi.Chapter07.Section07_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.IntegerLiterals
@@ -77,7 +79,7 @@ theorem Section07_03_06.exp_two_mul_int_mul_arctanh_eq_zpow {z : ℂ} (h1 : 1 + 
     Complex.exp_log h1, Complex.exp_log h2]
 
 /-- `rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting` over ℂ, off the branch cuts of `arctanh(c (a + b x))`. -/
-theorem rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting.heads rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting .complex := by
+theorem rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting.heads rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting.heads], fun E hE => ⟨?_, ?_⟩⟩
   · change BranchCutsAreThin _ _ "x" rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting.conditions rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting.body _
     refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t _ e he => ?_
@@ -135,6 +137,8 @@ theorem rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting_holds_comp
         congr 2
         field_simp
       · simp [rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting, evalWithPowers, assignmentWithIntegralValues, PowerExtension.complexWithHeads, Complex.cpow_neg_one, hk]
+
+theorem rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting.heads rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting .complex := .of_off_all_cuts (by decide) rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting_holds_off_all_cuts
 
 end
 

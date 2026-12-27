@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_05.StatedRules003To008AndUnreleasedRules008To010
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PolynomialEvenDivision
 import OSR.Toolkit.PolynomialReduction
@@ -78,7 +80,7 @@ theorem rubi01_02_02_05Rule007PolynomialInXSquaredTimesQuarticTrinomialPowerRedu
       (hE Heads.polynomialRemainder (by simp [rubi01_02_02_05Rule007PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_05Rule007PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_02_02_05Rule007PolynomialInXSquaredTimesQuarticTrinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Rule007PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads rubi01_02_02_05Rule007PolynomialInXSquaredTimesQuarticTrinomialPowerReduction .complex :=
+theorem rubi01_02_02_05Rule007PolynomialInXSquaredTimesQuarticTrinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Rule007PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads rubi01_02_02_05Rule007PolynomialInXSquaredTimesQuarticTrinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_05Rule007PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_02_05Rule007PolynomialInXSquaredTimesQuarticTrinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -157,7 +159,7 @@ theorem rubi01_02_02_05Rule008PolynomialInXSquaredTimesQuarticTrinomialPowerRedu
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_05Rule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_02_02_05Rule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads]) _ rfl)⟩⟩
 
-theorem rubi01_02_02_05Rule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Rule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads rubi01_02_02_05Rule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction .complex :=
+theorem rubi01_02_02_05Rule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Rule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads rubi01_02_02_05Rule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_05Rule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => ⟨excludedPointsAreIsolated_x _ _, rubi01_02_02_05Rule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -235,7 +237,7 @@ theorem rubi01_02_02_05UnreleasedRule008PolynomialInXSquaredTimesQuarticTrinomia
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_05UnreleasedRule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_02_02_05UnreleasedRule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads]) _ rfl)⟩⟩
 
-theorem rubi01_02_02_05UnreleasedRule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05UnreleasedRule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads rubi01_02_02_05UnreleasedRule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction .complex :=
+theorem rubi01_02_02_05UnreleasedRule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05UnreleasedRule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads rubi01_02_02_05UnreleasedRule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_05UnreleasedRule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => ⟨excludedPointsAreIsolated_x _ _, rubi01_02_02_05UnreleasedRule008PolynomialInXSquaredTimesQuarticTrinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)

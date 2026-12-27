@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRule085
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm -- shake: keep (proof discovery)
@@ -37,8 +38,8 @@ theorem rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBin
         simp [evalWithPowers, K.pow_two, K.pow_neg_one, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex]; field_simp)
 
 /-- RUBI 1.2.2.3 #98, over ℂ. -/
-theorem rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.heads rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
+theorem rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.heads rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
     (fun E _ => rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_branch_cuts_thin_complex E) fun E hE env hcs t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have R := EllipticRadicandLaws.complex E

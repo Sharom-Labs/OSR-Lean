@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
 import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsVersion4_16Rules010To023OfTwoLinearPowers -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
@@ -18,7 +20,7 @@ def rubi01_01_01_02Version4_16Rule022OneOverTwoSqrtsOfLinearRewriting.heads : Li
 
 /-- Instance: `a = c = b = 1`, `d = -1`, at `x = 0`. -/
 theorem rubi01_01_01_02Version4_16Rule022OneOverTwoSqrtsOfLinearRewriting_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule022OneOverTwoSqrtsOfLinearRewriting.heads rubi01_01_01_02Version4_16Rule022OneOverTwoSqrtsOfLinearRewriting .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule022OneOverTwoSqrtsOfLinearRewriting.heads rubi01_01_01_02Version4_16Rule022OneOverTwoSqrtsOfLinearRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_02Version4_16Rule022OneOverTwoSqrtsOfLinearRewriting.heads], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   have L := InterpretationLaws.complexWithHeads E

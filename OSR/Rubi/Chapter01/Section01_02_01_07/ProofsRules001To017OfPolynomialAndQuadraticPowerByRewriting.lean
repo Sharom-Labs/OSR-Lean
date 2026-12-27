@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_07.StatedRules001To032
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.PolynomialCoefficients
 import OSR.Toolkit.PolynomialReduction
 import OSR.Toolkit.ShiftedPowerProducts
@@ -21,7 +23,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluated.heads rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluated.heads, Heads.isPolynomial], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluated.heads rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluated .complex :=
+theorem rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluated.heads rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluated.heads, Heads.isPolynomial], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 end
@@ -111,7 +113,7 @@ theorem rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewri
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewritingNondegenerate.heads, rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads, Heads.isPolynomial],
       fun E _ => rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewritingNondegenerate_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewritingNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewritingNondegenerate.heads rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewritingNondegenerate .complex :=
+theorem rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewritingNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewritingNondegenerate.heads rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewritingNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewritingNondegenerate.heads, rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads, Heads.isPolynomial],
       fun E _ => rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewritingNondegenerate_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -146,7 +148,7 @@ theorem rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewri
       Heads.polynomialRemainder, Heads.identicallyEqual],
       fun E hE => rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl)⟩
 
-theorem rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting .complex :=
+theorem rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient,
       Heads.polynomialRemainder, Heads.identicallyEqual],
       fun E hE => rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_02_01_07Rule001LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl)⟩
@@ -187,7 +189,7 @@ theorem rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting_
       Heads.polynomialRemainder, Heads.identicallyEqual],
       fun E hE => rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl)⟩
 
-theorem rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting.heads rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting .complex :=
+theorem rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting.heads rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient,
       Heads.polynomialRemainder, Heads.identicallyEqual],
       fun E hE => rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_02_01_07Rule008XPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl)⟩
@@ -232,7 +234,7 @@ theorem rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewri
       Heads.polynomialRemainder, Heads.identicallyEqual],
       fun E hE => rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl)⟩
 
-theorem rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting .complex :=
+theorem rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient,
       Heads.polynomialRemainder, Heads.identicallyEqual],
       fun E hE => rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_02_01_07Rule009LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) _ rfl)⟩
@@ -254,7 +256,7 @@ theorem rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewri
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
       fun E _ => rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)⟩
 
-theorem rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewriting .complex :=
+theorem rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
       fun E _ => rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)⟩
 
@@ -319,7 +321,7 @@ theorem rubi01_02_01_07Rule003LinearPowerTimesPolynomialTimesQuadraticPowerClose
       (hE Heads.polynomialDegree (by simp [rubi01_02_01_07Rule003LinearPowerTimesPolynomialTimesQuadraticPowerClosedForm.heads]) _ rfl)⟩
 
 theorem rubi01_02_01_07Rule003LinearPowerTimesPolynomialTimesQuadraticPowerClosedForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule003LinearPowerTimesPolynomialTimesQuadraticPowerClosedForm.heads rubi01_02_01_07Rule003LinearPowerTimesPolynomialTimesQuadraticPowerClosedForm .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule003LinearPowerTimesPolynomialTimesQuadraticPowerClosedForm.heads rubi01_02_01_07Rule003LinearPowerTimesPolynomialTimesQuadraticPowerClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [rubi01_02_01_07Rule003LinearPowerTimesPolynomialTimesQuadraticPowerClosedForm.heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => antiderivative_of_quadratic_coefficients (OSR.Toolkit.PolynomialLawsNearPoint.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_02_01_07Rule003LinearPowerTimesPolynomialTimesQuadraticPowerClosedForm.heads]) _ rfl)

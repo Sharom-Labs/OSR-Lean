@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_04.StatedRules002To040
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LogarithmParts
 
@@ -45,7 +47,7 @@ private theorem binomial_log_factor_constant (a b c d e n p : ℂ)
 
 theorem rubi03_04Rule037PowerOfLogOfXPowerTimesLinearInLogOfBinomialPowerOverXReductionConstantBinomialLog_holds_complex :
     rubi03_04Rule037PowerOfLogOfXPowerTimesLinearInLogOfBinomialPowerOverXReductionConstantBinomialLog.HoldsForAllExponentsWithHeads
-      rubi03_04Rule037PowerOfLogOfXPowerTimesLinearInLogOfBinomialPowerOverXReductionConstantBinomialLog.heads .complex := by
+      rubi03_04Rule037PowerOfLogOfXPowerTimesLinearInLogOfBinomialPowerOverXReductionConstantBinomialLog.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi03_04Rule037PowerOfLogOfXPowerTimesLinearInLogOfBinomialPowerOverXReductionConstantBinomialLog.heads], fun E _ => ⟨?_, ?_⟩⟩
   · refine branchCutsAreThin_of_hasNonzeroDerivativeNear (x := "x") fun env cs t hF arg ha => ?_
     obtain rfl := List.mem_singleton.1 ha

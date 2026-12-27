@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 
 @[expose] public section
 
@@ -98,8 +100,8 @@ theorem rubi06_07_07Rule009ExpTimesSinhPowerRewriting_branch_cuts_thin_complex (
         rw [one_mul]; exact congrArg (fun y => -1 + Complex.exp y) (by ring)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi06_07_07Rule009ExpTimesSinhPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule009ExpTimesSinhPowerRewriting.heads rubi06_07_07Rule009ExpTimesSinhPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule009ExpTimesSinhPowerRewriting.heads]) rubi06_07_07Rule009ExpTimesSinhPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi06_07_07Rule009ExpTimesSinhPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule009ExpTimesSinhPowerRewriting.heads rubi06_07_07Rule009ExpTimesSinhPowerRewriting .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule009ExpTimesSinhPowerRewriting.heads]) rubi06_07_07Rule009ExpTimesSinhPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi06_07_07Rule009ExpTimesSinhPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi06_07_07Rule009ExpTimesSinhPowerRewriting]))
 
 theorem rubi06_07_07Rule010ExpTimesCoshPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -184,8 +186,8 @@ theorem rubi06_07_07Rule010ExpTimesCoshPowerRewriting_branch_cuts_thin_complex (
         rw [one_mul]; exact congrArg (fun y => 1 + Complex.exp y) (by ring)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi06_07_07Rule010ExpTimesCoshPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule010ExpTimesCoshPowerRewriting.heads rubi06_07_07Rule010ExpTimesCoshPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule010ExpTimesCoshPowerRewriting.heads]) rubi06_07_07Rule010ExpTimesCoshPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi06_07_07Rule010ExpTimesCoshPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule010ExpTimesCoshPowerRewriting.heads rubi06_07_07Rule010ExpTimesCoshPowerRewriting .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule010ExpTimesCoshPowerRewriting.heads]) rubi06_07_07Rule010ExpTimesCoshPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi06_07_07Rule010ExpTimesCoshPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi06_07_07Rule010ExpTimesCoshPowerRewriting]))
 
 theorem rubi06_07_07Rule023ExpTimesSechPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -277,8 +279,8 @@ theorem rubi06_07_07Rule023ExpTimesSechPowerRewriting_branch_cuts_thin_complex (
         rw [one_mul]; exact congrArg (fun y => 1 + Complex.exp y) (by ring)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi06_07_07Rule023ExpTimesSechPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule023ExpTimesSechPowerRewriting.heads rubi06_07_07Rule023ExpTimesSechPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule023ExpTimesSechPowerRewriting.heads]) rubi06_07_07Rule023ExpTimesSechPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi06_07_07Rule023ExpTimesSechPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule023ExpTimesSechPowerRewriting.heads rubi06_07_07Rule023ExpTimesSechPowerRewriting .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule023ExpTimesSechPowerRewriting.heads]) rubi06_07_07Rule023ExpTimesSechPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi06_07_07Rule023ExpTimesSechPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi06_07_07Rule023ExpTimesSechPowerRewriting]))
 
 theorem rubi06_07_07Rule024ExpTimesCschPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -377,8 +379,8 @@ theorem rubi06_07_07Rule024ExpTimesCschPowerRewriting_branch_cuts_thin_complex (
         exact congrArg (fun y => 1 + -1 * Complex.exp y) (by ring)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi06_07_07Rule024ExpTimesCschPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule024ExpTimesCschPowerRewriting.heads rubi06_07_07Rule024ExpTimesCschPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule024ExpTimesCschPowerRewriting.heads]) rubi06_07_07Rule024ExpTimesCschPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi06_07_07Rule024ExpTimesCschPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule024ExpTimesCschPowerRewriting.heads rubi06_07_07Rule024ExpTimesCschPowerRewriting .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule024ExpTimesCschPowerRewriting.heads]) rubi06_07_07Rule024ExpTimesCschPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi06_07_07Rule024ExpTimesCschPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi06_07_07Rule024ExpTimesCschPowerRewriting]))
 
 theorem rubi06_07_07Rule029ExpTimesPowerOfLinearInCoshRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -456,8 +458,8 @@ theorem rubi06_07_07Rule029ExpTimesPowerOfLinearInCoshRewriting_branch_cuts_thin
         exact congrArg Complex.cosh (by ring)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi06_07_07Rule029ExpTimesPowerOfLinearInCoshRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule029ExpTimesPowerOfLinearInCoshRewriting.heads rubi06_07_07Rule029ExpTimesPowerOfLinearInCoshRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule029ExpTimesPowerOfLinearInCoshRewriting.heads]) rubi06_07_07Rule029ExpTimesPowerOfLinearInCoshRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi06_07_07Rule029ExpTimesPowerOfLinearInCoshRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule029ExpTimesPowerOfLinearInCoshRewriting.heads rubi06_07_07Rule029ExpTimesPowerOfLinearInCoshRewriting .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule029ExpTimesPowerOfLinearInCoshRewriting.heads]) rubi06_07_07Rule029ExpTimesPowerOfLinearInCoshRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi06_07_07Rule029ExpTimesPowerOfLinearInCoshRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi06_07_07Rule029ExpTimesPowerOfLinearInCoshRewriting]))
 
 end OSR.Rubi

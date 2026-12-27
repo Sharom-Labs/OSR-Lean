@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralSquaredBase
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantSlope
@@ -47,7 +49,7 @@ theorem rubi01_02_02_01Version4_16Rule002QuarticTrinomialPowerRewritingIntegralS
   · linear_combination 1 * h5
 
 theorem rubi01_02_02_01Version4_16Rule002QuarticTrinomialPowerRewritingIntegralSquareOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Version4_16Rule002QuarticTrinomialPowerRewritingIntegralSquareOrder.heads rubi01_02_02_01Version4_16Rule002QuarticTrinomialPowerRewritingIntegralSquareOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Version4_16Rule002QuarticTrinomialPowerRewritingIntegralSquareOrder.heads rubi01_02_02_01Version4_16Rule002QuarticTrinomialPowerRewritingIntegralSquareOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_01Version4_16Rule002QuarticTrinomialPowerRewritingIntegralSquareOrder.heads, rubi01_02_02_01Version4_16Rule002QuarticTrinomialPowerRewriting.heads], fun E _ => ?_⟩
   exact rubi01_02_02_01Version4_16Rule002QuarticTrinomialPowerRewritingIntegralSquareOrder_holds_of_laws (InterpretationLaws.complexWithHeads E)
 

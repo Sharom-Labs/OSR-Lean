@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_04_02.StatedRules045To048
 public import OSR.Toolkit.SeparatePowerMagnitude
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain
 
@@ -69,7 +71,7 @@ example :
   exact ⟨1, by norm_num⟩
 
 theorem rubi04_05_04_02Rule045FactorScaleMagnitude_holds_complex :
-    rubi04_05_04_02Rule045FactorScaleMagnitude.HoldsForAllExponents .complex :=
+    rubi04_05_04_02Rule045FactorScaleMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   factor_scale_magnitude_with_two_weights InterpretationLaws.complex MagnitudePowerTransfer.complex
     (.pow (base "a" "b" (quadraticWeightTrig .sec)) (v "m")) (nestedQuadraticWeightTrig .sec) (quadraticTrigWeight .sec true)
 
@@ -112,7 +114,7 @@ example :
   exact ⟨1, by norm_num⟩
 
 theorem rubi04_05_04_02Rule046FactorScaleMagnitude_holds_complex :
-    rubi04_05_04_02Rule046FactorScaleMagnitude.HoldsForAllExponents .complex :=
+    rubi04_05_04_02Rule046FactorScaleMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   factor_scale_magnitude_with_two_weights InterpretationLaws.complex MagnitudePowerTransfer.complex
     (.pow (base "a" "b" (quadraticWeightTrig .csc)) (v "m")) (nestedQuadraticWeightTrig .csc) (quadraticTrigWeight .csc true)
 
@@ -155,7 +157,7 @@ example :
   exact ⟨1, by norm_num⟩
 
 theorem rubi04_05_04_02Rule047FactorScaleMagnitude_holds_complex :
-    rubi04_05_04_02Rule047FactorScaleMagnitude.HoldsForAllExponents .complex :=
+    rubi04_05_04_02Rule047FactorScaleMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   factor_scale_magnitude_with_two_weights InterpretationLaws.complex MagnitudePowerTransfer.complex
     (.pow (base "a" "b" (quadraticWeightTrig .sec)) (v "m")) (nestedQuadraticWeightTrig .sec) (quadraticTrigWeight .sec false)
 
@@ -198,7 +200,7 @@ example :
   exact ⟨1, by norm_num⟩
 
 theorem rubi04_05_04_02Rule048FactorScaleMagnitude_holds_complex :
-    rubi04_05_04_02Rule048FactorScaleMagnitude.HoldsForAllExponents .complex :=
+    rubi04_05_04_02Rule048FactorScaleMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   factor_scale_magnitude_with_two_weights InterpretationLaws.complex MagnitudePowerTransfer.complex
     (.pow (base "a" "b" (quadraticWeightTrig .csc)) (v "m")) (nestedQuadraticWeightTrig .csc) (quadraticTrigWeight .csc false)
 

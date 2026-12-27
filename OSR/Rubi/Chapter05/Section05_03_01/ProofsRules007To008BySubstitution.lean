@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_01.StatedRules003To008
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 
@@ -32,7 +34,7 @@ theorem rubi05_03_01Rule007PowerOfLinearInArctanOfXPowerSubstitution_holds_real 
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi05_03_01Rule007PowerOfLinearInArctanOfXPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi05_03_01Rule007PowerOfLinearInArctanOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule007PowerOfLinearInArctanOfXPowerSubstitution.heads rubi05_03_01Rule007PowerOfLinearInArctanOfXPowerSubstitution .complex :=
+theorem rubi05_03_01Rule007PowerOfLinearInArctanOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule007PowerOfLinearInArctanOfXPowerSubstitution.heads rubi05_03_01Rule007PowerOfLinearInArctanOfXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_01Rule007PowerOfLinearInArctanOfXPowerSubstitution.heads, Heads.denominator], fun E hE => rubi05_03_01Rule007PowerOfLinearInArctanOfXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi05_03_01Rule007PowerOfLinearInArctanOfXPowerSubstitution.heads]) _ rfl)⟩
@@ -51,7 +53,7 @@ theorem rubi05_03_01Rule008PowerOfLinearInArccotOfXPowerSubstitution_holds_real 
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi05_03_01Rule008PowerOfLinearInArccotOfXPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi05_03_01Rule008PowerOfLinearInArccotOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule008PowerOfLinearInArccotOfXPowerSubstitution.heads rubi05_03_01Rule008PowerOfLinearInArccotOfXPowerSubstitution .complex :=
+theorem rubi05_03_01Rule008PowerOfLinearInArccotOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule008PowerOfLinearInArccotOfXPowerSubstitution.heads rubi05_03_01Rule008PowerOfLinearInArccotOfXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_01Rule008PowerOfLinearInArccotOfXPowerSubstitution.heads, Heads.denominator], fun E hE => rubi05_03_01Rule008PowerOfLinearInArccotOfXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi05_03_01Rule008PowerOfLinearInArccotOfXPowerSubstitution.heads]) _ rfl)⟩

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules001To027ByExpansion
 import Mathlib.Tactic.NormNum.RealSqrt
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_04_03.ProofsLinearWeightedNestedRoot
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.IntegerLiterals
@@ -20,7 +22,7 @@ local notation "original" => rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQu
 local notation "copyRule" => rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03
 
 private theorem linear_nested_not_holds_real (useCopy : Bool) :
-    ¬ (if useCopy then copyRule else original).HoldsForAllExponents .real := by
+    ¬ (if useCopy then copyRule else original).HoldsOffAllCuts .real := by
   let v : String → ℝ := nestedLinearSample
   suffices ¬ AntiderivativeHoldsForAllExponents .real PowerExtension.real "x"
       (if useCopy then copyRule else original).conditions (copyRule).body (copyRule).result by
@@ -53,7 +55,7 @@ theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopy
     ¬ (copyRule).HoldsForAllExponents .real := linear_nested_not_holds_real true
 
 private theorem linear_nested_not_holds_complex (useCopy : Bool) :
-    ¬ (if useCopy then copyRule else original).HoldsForAllExponents .complex := by
+    ¬ (if useCopy then copyRule else original).HoldsOffAllCuts .complex := by
   let v : String → ℂ := nestedLinearSample
   suffices ¬ AntiderivativeHoldsForAllExponents .complex PowerExtension.complex "x"
       (if useCopy then copyRule else original).conditions (copyRule).body (copyRule).result by
@@ -87,9 +89,9 @@ private theorem linear_nested_not_holds_complex (useCopy : Bool) :
 
 /-- The same sample gives two slit-plane radicands and a zero denominator over ℂ. -/
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedForm_not_holds_complex :
-    ¬ (original).HoldsForAllExponents .complex := linear_nested_not_holds_complex false
+    ¬ (original).HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| linear_nested_not_holds_complex false
 /-- The copied formula also divides by zero at this complex source point, off both radicand cuts. -/
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03_not_holds_complex :
-    ¬ (copyRule).HoldsForAllExponents .complex := linear_nested_not_holds_complex true
+    ¬ (copyRule).HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| linear_nested_not_holds_complex true
 
 end OSR.Rubi

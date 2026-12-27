@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules073To078AndVersion4_16Rules061To066
 public import OSR.Toolkit.AppellF1Calc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 
@@ -61,7 +63,7 @@ theorem rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerate_
   ⟨appellF1_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
     (AppellF1DerivativeLaws.real (by simp [rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads, rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedForm.heads]) hE)⟩
 
-theorem rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerate .complex :=
+theorem rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨appellF1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (AppellF1DerivativeLaws.complex (by simp [rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads, rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedForm.heads]) hE)⟩
 
@@ -104,7 +106,7 @@ theorem rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNon
   ⟨appellF1_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
     (AppellF1DerivativeLaws.real (by simp [rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads, rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedForm.heads]) hE)⟩
 
-theorem rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerate .complex :=
+theorem rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨appellF1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (AppellF1DerivativeLaws.complex (by simp [rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads, rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedForm.heads]) hE)⟩
 
@@ -163,7 +165,7 @@ theorem rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormNondegenerate_
   ⟨appellF1_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
     (AppellF1DerivativeLaws.real (by simp [rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads, rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedForm.heads]) hE)⟩
 
-theorem rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormNondegenerate .complex :=
+theorem rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨appellF1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (AppellF1DerivativeLaws.complex (by simp [rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads, rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedForm.heads]) hE)⟩
 
@@ -222,7 +224,7 @@ theorem rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormNon
   ⟨appellF1_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
     (AppellF1DerivativeLaws.real (by simp [rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads, rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedForm.heads]) hE)⟩
 
-theorem rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormNondegenerate .complex :=
+theorem rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨appellF1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (AppellF1DerivativeLaws.complex (by simp [rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads, rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedForm.heads]) hE)⟩
 
@@ -286,7 +288,7 @@ theorem rubi01_01_01_03Rule076ThreeLinearPowersClosedForm_holds_real : CalculusR
   ⟨appellF1_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Rule076ThreeLinearPowersClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
     (AppellF1DerivativeLaws.real (by simp [rubi01_01_01_03Rule076ThreeLinearPowersClosedForm.heads]) hE)⟩
 
-theorem rubi01_01_01_03Rule076ThreeLinearPowersClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule076ThreeLinearPowersClosedForm.heads rubi01_01_01_03Rule076ThreeLinearPowersClosedForm .complex :=
+theorem rubi01_01_01_03Rule076ThreeLinearPowersClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule076ThreeLinearPowersClosedForm.heads rubi01_01_01_03Rule076ThreeLinearPowersClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨appellF1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Rule076ThreeLinearPowersClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (AppellF1DerivativeLaws.complex (by simp [rubi01_01_01_03Rule076ThreeLinearPowersClosedForm.heads]) hE)⟩
 
@@ -350,7 +352,7 @@ theorem rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedForm_holds_real 
   ⟨appellF1_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
     (AppellF1DerivativeLaws.real (by simp [rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedForm.heads]) hE)⟩
 
-theorem rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedForm.heads rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedForm .complex :=
+theorem rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedForm.heads rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨appellF1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (AppellF1DerivativeLaws.complex (by simp [rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedForm.heads]) hE)⟩
 
@@ -402,7 +404,7 @@ theorem rubi01_01_01_03Rule078ThreeLinearPowersClosedForm_holds_real : CalculusR
   ⟨appellF1_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Rule078ThreeLinearPowersClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
     (AppellF1DerivativeLaws.real (by simp [rubi01_01_01_03Rule078ThreeLinearPowersClosedForm.heads]) hE)⟩
 
-theorem rubi01_01_01_03Rule078ThreeLinearPowersClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule078ThreeLinearPowersClosedForm.heads rubi01_01_01_03Rule078ThreeLinearPowersClosedForm .complex :=
+theorem rubi01_01_01_03Rule078ThreeLinearPowersClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule078ThreeLinearPowersClosedForm.heads rubi01_01_01_03Rule078ThreeLinearPowersClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨appellF1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Rule078ThreeLinearPowersClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (AppellF1DerivativeLaws.complex (by simp [rubi01_01_01_03Rule078ThreeLinearPowersClosedForm.heads]) hE)⟩
 
@@ -454,7 +456,7 @@ theorem rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedForm_holds_real 
   ⟨appellF1_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
     (AppellF1DerivativeLaws.real (by simp [rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedForm.heads]) hE)⟩
 
-theorem rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedForm.heads rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedForm .complex :=
+theorem rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedForm.heads rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨appellF1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (AppellF1DerivativeLaws.complex (by simp [rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedForm.heads]) hE)⟩
 

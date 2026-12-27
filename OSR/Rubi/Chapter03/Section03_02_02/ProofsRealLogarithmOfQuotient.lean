@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_02.StatedRule016WithExchangedLogarithm
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ExchangedLogarithms

@@ -190,16 +190,16 @@ theorem cuts_are_thin_of_varying {r : CalculusRule} {w wF : Weight} {F : Expr} (
 end
 
 /-- **A rule with principal values from its old theorem, if the expressions on whose cuts it says nothing vary with the variable.** -/
-theorem holdsWithPrincipalValuesWithHeads_of_rotated_of_varying {hs : List HeadSemantics} {r : CalculusRule} (ex : List String)
-    (ω : List (String × Weight)) (h : r.HoldsForAllExponentsWithHeads hs .complex) (hr : r.canUseRotatedParameters ex ω = true)
+theorem holdsForAllExponentsWithHeads_of_rotated_of_varying {hs : List HeadSemantics} {r : CalculusRule} (ex : List String)
+    (ω : List (String × Weight)) (h : r.HoldsOffAllCutsWithHeads hs .complex) (hr : r.canUseRotatedParameters ex ω = true)
     (hw : r.cutsHaveWeights ex ω = true)
     (hvary : ∀ (E : HeadInterpretation ℂ) (env : String → ℂ),
       (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E)
         (PowerExtension.complexWithHeads E) .complex env c) →
       ∀ e ∈ r.offCutComplex, ∀ t, VariesNear (fun v => evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
         (PowerExtension.complexWithHeads E) (Function.update env r.x v) e) t)
-    (hex : r.excluded = [] ∨ r.excluded = [.var r.x]) : r.HoldsWithPrincipalValuesWithHeads hs .complex := by
-  refine holdsWithPrincipalValuesWithHeads_of_rotated_of_thin ex ω h hr (fun E hE hne env hc t => ?_) hex
+    (hex : r.excluded = [] ∨ r.excluded = [.var r.x]) : r.HoldsForAllExponentsWithHeads hs .complex := by
+  refine holdsForAllExponentsWithHeads_of_rotated_of_thin ex ω h hr (fun E hE hne env hc t => ?_) hex
   unfold CalculusRule.canUseRotatedParameters at hr
   unfold CalculusRule.cutsHaveWeights at hw
   split at hr

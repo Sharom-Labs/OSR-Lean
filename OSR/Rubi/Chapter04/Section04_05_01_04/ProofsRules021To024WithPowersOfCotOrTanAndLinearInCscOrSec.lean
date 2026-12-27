@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_04.StatedRules001To024
 public import OSR.Toolkit.MonomialPower
 public import OSR.Toolkit.ReductionScale
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.FactorReduction
 
 @[expose] public section
@@ -33,7 +35,7 @@ theorem rubi04_05_01_04Rule021CotPowerTimesPowerOfLinearInCscUnevaluated_holds_o
 theorem rubi04_05_01_04Rule021CotPowerTimesPowerOfLinearInCscUnevaluated_holds_real : rubi04_05_01_04Rule021CotPowerTimesPowerOfLinearInCscUnevaluated.HoldsForAllExponents .real :=
   rubi04_05_01_04Rule021CotPowerTimesPowerOfLinearInCscUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_05_01_04Rule021CotPowerTimesPowerOfLinearInCscUnevaluated_holds_complex : rubi04_05_01_04Rule021CotPowerTimesPowerOfLinearInCscUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_04Rule021CotPowerTimesPowerOfLinearInCscUnevaluated_holds_complex : rubi04_05_01_04Rule021CotPowerTimesPowerOfLinearInCscUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_04Rule021CotPowerTimesPowerOfLinearInCscUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules009To039AndVersion4_16Rules004To007
 public import OSR.Toolkit.LocallyConstantScale
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public section
@@ -35,8 +37,8 @@ theorem rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting_holds_real : 
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting.heads rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .mul (.var "d") (.var "x"))
+theorem rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting.heads rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting .complex :=
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .mul (.var "d") (.var "x"))
       (.app2 .mul (.var "d") (.var "x"))
       (.var "x")
       (.var "x")
@@ -44,5 +46,7 @@ theorem rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting_holds_complex
       (.var "m")
     (by decide) (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting.heads]) (fun E => powerOfProductSplits_mul_var (by decide))
     fun E => rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (equalValuesAwayFromCut_complex E _ _)
+
+theorem rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting.heads rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting .complex := .of_off_all_cuts (by decide) rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting_holds_off_all_cuts
 
 end OSR.Rubi

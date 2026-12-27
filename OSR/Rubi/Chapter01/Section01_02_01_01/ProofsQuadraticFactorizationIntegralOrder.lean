@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules007To012AndUnreleasedRule015
 import OSR.Toolkit.DefinedCondition
 
@@ -62,11 +63,24 @@ theorem rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.heads],
     fun E _ => quadratic_factorization_int (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder_holds_complex :
-    rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.HoldsForAllExponentsWithHeads
+theorem rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder_holds_off_all_cuts :
+    rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.HoldsOffAllCutsWithHeads
       rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.heads .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.heads],
     fun E _ => quadratic_factorization_int (InterpretationLaws.complexWithHeads E)⟩
+
+open OSR.Calculus in
+/-- `rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+@[expose]
+def rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrderWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.withConstantsOffCut with id := "integration.rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrderWithConstantsOffCut" }
+
+/-- The heads of `rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrderWithConstantsOffCut`. -/
+@[expose]
+noncomputable def rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrderWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.heads
+
+theorem rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrderWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrderWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrderWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.heads]) rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder_holds_off_all_cuts
 
 def quadraticFactorizationSample (k : String) : ℂ := if k = "c" ∨ k = "x" then 1 else 0
 

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedRules001To063
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.ReductionScale
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.SubstitutionDomain
 
@@ -68,7 +70,7 @@ theorem rubi01_04_03Rule030SqrtOfSumOfXPowerAndXOverProductOfXAndSqrtQuadraticBi
 
 /-- Instance: `a = b = d = 1`, `c = -1`, at `x = 2`. -/
 theorem rubi01_04_03Rule030SqrtOfSumOfXPowerAndXOverProductOfXAndSqrtQuadraticBinomialSubstitution_holds_complex :
-    (nested30).HoldsForAllExponents .complex :=
+    (nested30).HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_04_03Rule030SqrtOfSumOfXPowerAndXOverProductOfXAndSqrtQuadraticBinomialSubstitution_holds_of_laws
     InterpretationLaws.complex .complex .complex
 

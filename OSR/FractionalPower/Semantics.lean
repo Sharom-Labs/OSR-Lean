@@ -32,9 +32,9 @@ formulas, which shift such exponents by integers, never meet a zero base.
 At every defined power the value is the v1 integer power when the exponent is
 an integer (`evalWithPowers_eq_eval`).  Every other symbol keeps its v1 meaning.
 
-The statements of the extension (`CalculusRule.HoldsForAllExponents`) have exactly the shape of
+The statements of the extension (`CalculusRule.HoldsOffAllCuts`) have exactly the shape of
 the v1 statements (`CalculusRule.Holds`) with `evalF`/`DefinedWithPowers` in place of
-`eval`/`Defined`.  A theorem of `CalculusRule.HoldsForAllExponents r d` is a separate verification
+`eval`/`Defined`.  A theorem of `CalculusRule.HoldsOffAllCuts r d` is a separate verification
 record; it never changes the status of the v1 record of `r`.
 -/
 
@@ -343,7 +343,7 @@ end Statements
 
 /-- The statement of a calculus rule in a domain under the extension
 `fractional_powers/1`. -/
-def _root_.OSR.Calculus.CalculusRule.HoldsForAllExponents (r : CalculusRule) : Domain → Prop
+def _root_.OSR.Calculus.CalculusRule.HoldsOffAllCuts (r : CalculusRule) : Domain → Prop
   | .real => match r.shape with
     | .deriv => DerivativeHoldsForAllExponents FieldInterpretation.real PowerExtension.real r.x r.conditions r.body r.result
     | .limit => LimitHoldsForAllExponents FieldInterpretation.real PowerExtension.real r.x r.point r.body r.result

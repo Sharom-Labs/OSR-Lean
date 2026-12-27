@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_03.StatedRules003To021
 public import OSR.Rubi.Chapter03.Section03_01_03.StatedRules006To018
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LogarithmParts
 
 @[expose] public section
@@ -56,8 +58,8 @@ theorem rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting_bran
   exact mul_ne_zero h2 h3
 
 /-- Off the branch cut of the new root, over ℂ. -/
-theorem rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting_holds_complex : rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting.HoldsForAllExponentsWithHeads rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting.heads .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting.heads]) rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting_holds_complex : rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting.HoldsForAllExponentsWithHeads rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting.heads]) rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (fun _ h => h) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting]))
 
 /-- RUBI 3.1.3 #14 for `d1 d2 > 0`, over ℝ. -/

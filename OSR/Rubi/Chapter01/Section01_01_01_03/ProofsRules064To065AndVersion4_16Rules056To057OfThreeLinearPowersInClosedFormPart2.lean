@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules064To065AndVersion4_16Rules056To057
 import OSR.FractionalPower.PrincipalValues.Refutations
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.Hypergeometric2F1Calc
@@ -45,8 +46,8 @@ private theorem coincident_affine_sample_defined (E : HeadInterpretation ℂ) (n
 
 /-- With `a = b = c = d = f = m = 1`, `e = 3`, `n = (-1)`, `p = (-2)` and `x = 0`,
 all three bases of the integrand are positive, but `b c - a d = 0` in the result. -/
-theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_complex :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule064ThreeLinearPowersClosedForm.heads rubi01_01_01_03Rule064ThreeLinearPowersClosedForm .complex := by
+theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_off_all_cuts :
+    ¬ CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Rule064ThreeLinearPowersClosedForm.heads rubi01_01_01_03Rule064ThreeLinearPowersClosedForm .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let env := coincidentAffineSample (-1) (-2)
@@ -63,8 +64,8 @@ theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_complex :
     evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
     K.pow_neg_one, intValue?_eq_some_iff, PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff] at bad
 
-theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_with_principal_values :
-    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_01_01_03Rule064ThreeLinearPowersClosedForm.heads rubi01_01_01_03Rule064ThreeLinearPowersClosedForm .complex := by
+theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_complex :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule064ThreeLinearPowersClosedForm.heads rubi01_01_01_03Rule064ThreeLinearPowersClosedForm .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let env := coincidentAffineSample (-1) (-2)
@@ -83,8 +84,8 @@ theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_with_princip
 
 /-- With `a = b = c = d = f = m = 1`, `e = 3`, `n = (1 / 2)`, `p = (-7 / 2)` and `x = 0`,
 all three bases of the integrand are positive, but `b c - a d = 0` in the result. -/
-theorem rubi01_01_01_03Rule065ThreeLinearPowersClosedForm_not_holds_complex :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule065ThreeLinearPowersClosedForm.heads rubi01_01_01_03Rule065ThreeLinearPowersClosedForm .complex := by
+theorem rubi01_01_01_03Rule065ThreeLinearPowersClosedForm_not_holds_off_all_cuts :
+    ¬ CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Rule065ThreeLinearPowersClosedForm.heads rubi01_01_01_03Rule065ThreeLinearPowersClosedForm .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let env := coincidentAffineSample (1 / 2) (-7 / 2)
@@ -101,15 +102,18 @@ theorem rubi01_01_01_03Rule065ThreeLinearPowersClosedForm_not_holds_complex :
     evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
     K.pow_neg_one, intValue?_eq_some_iff, PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff] at bad
 
+theorem rubi01_01_01_03Rule065ThreeLinearPowersClosedForm_not_holds_complex :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule065ThreeLinearPowersClosedForm.heads rubi01_01_01_03Rule065ThreeLinearPowersClosedForm .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) rubi01_01_01_03Rule065ThreeLinearPowersClosedForm_not_holds_off_all_cuts
+
 /-- The same coincident-factor counterexample applies to the version 4.16 formula. -/
-theorem rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm_not_holds_complex :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm.heads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm .complex :=
-  rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_complex
+theorem rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm_not_holds_off_all_cuts :
+    ¬ CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm.heads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm .complex :=
+  rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_off_all_cuts
 
 /-- The same coincident-factor counterexample applies to the version 4.16 formula. -/
 theorem rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedForm_not_holds_complex :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedForm.heads rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedForm .complex :=
-  rubi01_01_01_03Rule065ThreeLinearPowersClosedForm_not_holds_complex
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedForm.heads rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedForm .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Rule065ThreeLinearPowersClosedForm_not_holds_off_all_cuts
 
 /-- The first determinant `bc-ad` in the hypergeometric argument. -/
 def threeAffineD : Expr :=
@@ -226,8 +230,8 @@ private theorem frequently_three_affine_off_cut {E : HeadInterpretation ℂ} {en
 
   exact hvB
 
-theorem rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAwayFromBranchCuts.heads rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAwayFromBranchCuts .complex := by
+theorem rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAwayFromBranchCuts.heads rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAwayFromBranchCuts .complex := by
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => ⟨?_, ?_⟩⟩
   · intro env hc t hF
     obtain ⟨hD, hΔ, -⟩ := three_affine_guard_of_conditions hc
@@ -285,8 +289,11 @@ theorem rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAwayFromBranchCuts_hold
         ring
       · field_simp
 
-theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule064ThreeLinearPowersClosedFormAwayFromBranchCuts.heads rubi01_01_01_03Rule064ThreeLinearPowersClosedFormAwayFromBranchCuts .complex := by
+theorem rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAwayFromBranchCuts.heads rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_off_all_cuts
+
+theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Rule064ThreeLinearPowersClosedFormAwayFromBranchCuts.heads rubi01_01_01_03Rule064ThreeLinearPowersClosedFormAwayFromBranchCuts .complex := by
   have guard {E : HeadInterpretation ℂ} {env : String → ℂ}
       (hc : ∀ c ∈ rubi01_01_01_03Rule064ThreeLinearPowersClosedFormAwayFromBranchCuts.conditions, ConditionHoldsWithPowers
         (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c) :
@@ -379,13 +386,16 @@ theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedFormAwayFromBranchCuts_hold
         field_simp [hc0, hl0]
       · field_simp
 
+theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule064ThreeLinearPowersClosedFormAwayFromBranchCuts.heads rubi01_01_01_03Rule064ThreeLinearPowersClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Rule064ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_off_all_cuts
+
 theorem rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedFormAwayFromBranchCuts.heads rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedFormAwayFromBranchCuts .complex :=
-  rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_complex
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedFormAwayFromBranchCuts.heads rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_off_all_cuts
 
 theorem rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormAwayFromBranchCuts.heads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormAwayFromBranchCuts .complex :=
-  rubi01_01_01_03Rule064ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_complex
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormAwayFromBranchCuts.heads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Rule064ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_off_all_cuts
 
 private def distinctAffineSample (n p : ℂ) (s : String) : ℂ :=
   if s = "c" then 2 else if s = "n" then n else if s = "p" then p else if s = "e" then 3 else 1

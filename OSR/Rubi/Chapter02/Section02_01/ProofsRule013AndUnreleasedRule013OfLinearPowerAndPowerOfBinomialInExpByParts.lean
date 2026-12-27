@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_01.StatedRule013AndUnreleasedRule013
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.SharedIntegrals
 
 @[expose] public section
@@ -47,7 +49,7 @@ theorem rubi02_01Rule013LinearPowerTimesPowerOfBinomialInExpByParts_holds_of_law
 theorem rubi02_01Rule013LinearPowerTimesPowerOfBinomialInExpByParts_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule013LinearPowerTimesPowerOfBinomialInExpByParts.heads rubi02_01Rule013LinearPowerTimesPowerOfBinomialInExpByParts .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_01Rule013LinearPowerTimesPowerOfBinomialInExpByParts.heads], fun E _ => rubi02_01Rule013LinearPowerTimesPowerOfBinomialInExpByParts_holds_of_laws (.realWithHeads E) ⟩
 
-theorem rubi02_01Rule013LinearPowerTimesPowerOfBinomialInExpByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule013LinearPowerTimesPowerOfBinomialInExpByParts.heads rubi02_01Rule013LinearPowerTimesPowerOfBinomialInExpByParts .complex :=
+theorem rubi02_01Rule013LinearPowerTimesPowerOfBinomialInExpByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule013LinearPowerTimesPowerOfBinomialInExpByParts.heads rubi02_01Rule013LinearPowerTimesPowerOfBinomialInExpByParts .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["g"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_01Rule013LinearPowerTimesPowerOfBinomialInExpByParts.heads], fun E _ => rubi02_01Rule013LinearPowerTimesPowerOfBinomialInExpByParts_holds_of_laws (.complexWithHeads E) ⟩
 
 theorem rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -83,7 +85,7 @@ theorem rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts_ho
 theorem rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts.heads rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts.heads], fun E _ => rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts_holds_of_laws (.realWithHeads E) ⟩
 
-theorem rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts.heads rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts .complex :=
+theorem rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts.heads rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["g"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts.heads], fun E _ => rubi02_01UnreleasedRule013LinearPowerTimesPowerOfBinomialInExpByParts_holds_of_laws (.complexWithHeads E) ⟩
 
 end

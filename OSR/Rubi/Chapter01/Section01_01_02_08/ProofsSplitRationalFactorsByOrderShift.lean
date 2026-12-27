@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules087To106WithPowersOfLinearAndQuadraticBinomial
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -62,7 +64,7 @@ example :
     Expr.closed, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_02_08Rule093XPowerTimesQuadraticBinomialPowerOverLinearExpansionWithDenominatorConditions_holds_complex :
-    rubi01_01_02_08Rule093XPowerTimesQuadraticBinomialPowerOverLinearExpansionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule093XPowerTimesQuadraticBinomialPowerOverLinearExpansionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule093XPowerTimesQuadraticBinomialPowerOverLinearExpansionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -118,7 +120,7 @@ example :
     Expr.closed, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionWithDenominatorConditions_holds_complex :
-    rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -177,7 +179,7 @@ example :
     Expr.closed, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_02_08Rule095XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions_holds_complex :
-    rubi01_01_02_08Rule095XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule095XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule095XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -232,7 +234,7 @@ example :
     Expr.closed, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_02_08Rule096XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions_holds_complex :
-    rubi01_01_02_08Rule096XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule096XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule096XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -291,7 +293,7 @@ example :
     Expr.closed, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_02_08Rule097XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions_holds_complex :
-    rubi01_01_02_08Rule097XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule097XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule097XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -350,7 +352,7 @@ example :
     Expr.closed, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_02_08Rule099XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions_holds_complex :
-    rubi01_01_02_08Rule099XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule099XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule099XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -409,7 +411,7 @@ example :
     Expr.closed, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_02_08Rule100XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions_holds_complex :
-    rubi01_01_02_08Rule100XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule100XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule100XPowerTimesLinearPowerOverQuadraticBinomialExpansionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
 example :

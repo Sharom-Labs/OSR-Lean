@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_01_00_03.StatedRules001To014
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
@@ -204,9 +206,11 @@ theorem rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate_holds_
 theorem rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate_holds_real : rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate.HoldsForAllExponents .real :=
   rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_trig_derivatives Toolkit.real_trig_quotients Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate_holds_complex : rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate_holds_off_all_cuts : rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
     Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate_holds_complex : rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -216,8 +220,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction_holds_complex : rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate) rfl [(.or (.ne (.var "a") (.int 0)) (.ne (.var "m") (.int 0)))]
+theorem OSR.Rubi.rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction_holds_complex : rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate) rfl [(.or (.ne (.var "a") (.int 0)) (.ne (.var "m") (.int 0)))]
     (by simp [rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction, rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate]) (by
       intro env h
       have h0 := h (.int (.app2 .mul (.int 2) (.var "m"))) (by simp [rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction])
@@ -231,10 +235,10 @@ theorem OSR.Rubi.rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction_holds_comp
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate_holds_complex
+    rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction_holds_real : rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate) rfl [(.or (.ne (.var "a") (.int 0)) (.ne (.var "m") (.int 0)))]
+theorem OSR.Rubi.rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction_holds_real : rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate) rfl [(.or (.ne (.var "a") (.int 0)) (.ne (.var "m") (.int 0)))]
     (by simp [rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction, rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate]) (by
       intro env h
       have h0 := h (.int (.app2 .mul (.int 2) (.var "m"))) (by simp [rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction])
@@ -247,7 +251,7 @@ theorem OSR.Rubi.rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction_holds_real
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate_holds_real
+    rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction_holds_real_integer_exponents : rubi04_01_00_03Rule008CscPowerTimesSecPowerReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_01_00_03Rule008CscPowerTimesSecPowerReductionNondegenerate) rfl [(.or (.ne (.var "a") (.int 0)) (.ne (.var "m") (.int 0)))]
@@ -326,7 +330,7 @@ theorem rubi04_01_00_03Rule007CscPowerTimesSecPowerReduction_holds_of_laws [Char
 theorem rubi04_01_00_03Rule007CscPowerTimesSecPowerReduction_holds_real : rubi04_01_00_03Rule007CscPowerTimesSecPowerReduction.HoldsForAllExponents .real :=
   rubi04_01_00_03Rule007CscPowerTimesSecPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_trig_derivatives Toolkit.real_trig_quotients
 
-theorem rubi04_01_00_03Rule007CscPowerTimesSecPowerReduction_holds_complex : rubi04_01_00_03Rule007CscPowerTimesSecPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi04_01_00_03Rule007CscPowerTimesSecPowerReduction_holds_complex : rubi04_01_00_03Rule007CscPowerTimesSecPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_00_03Rule007CscPowerTimesSecPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
 
 end

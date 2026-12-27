@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearRootArccosh
@@ -79,7 +81,7 @@ open OSR.Calculus OSR.Toolkit OSR.FractionalPower Filter Topology
 
 /-- Instance: `a = b = d = 1`, `c = -1`, at `x = 2`. -/
 theorem rubi01_01_01_02Rule009OneOverTwoSqrtsOfLinearClosedForm_holds_complex :
-    rubi01_01_01_02Rule009OneOverTwoSqrtsOfLinearClosedForm.HoldsForAllExponents .complex := by
+    rubi01_01_01_02Rule009OneOverTwoSqrtsOfLinearClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change AntiderivativeHoldsForAllExponents _ _ "x" rubi01_01_01_02Rule009OneOverTwoSqrtsOfLinearClosedForm.conditions
     rubi01_01_01_02Rule009OneOverTwoSqrtsOfLinearClosedForm.body rubi01_01_01_02Rule009OneOverTwoSqrtsOfLinearClosedForm.result
   have L := InterpretationLaws.complex

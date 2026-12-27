@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules022To059
 public import OSR.Toolkit.IntegralCutPointInstances
 public import OSR.Toolkit.OppositeBinomialChart
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -29,7 +31,7 @@ def rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewritingOppositeBinomial : 
 noncomputable def rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewritingOppositeBinomial.heads : List HeadSemantics := []
 
 theorem rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewritingOppositeBinomial_holds_complex :
-    rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewritingOppositeBinomial.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewritingOppositeBinomial.heads .complex := by
+    rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewritingOppositeBinomial.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewritingOppositeBinomial.heads .complex := .of_off_all_cuts (by decide) <| by
   opposite_binomial_chart rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewritingOppositeBinomial rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewritingOppositeBinomial.heads
     (fun _ _ z => z ^ 2)
 

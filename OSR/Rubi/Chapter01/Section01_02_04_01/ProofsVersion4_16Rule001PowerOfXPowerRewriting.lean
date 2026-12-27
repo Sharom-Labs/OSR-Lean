@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_04_01.StatedRules002To010AndVersion4_16Rule001
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter01.Section01_02_04_01.ProofsRules002To010AndVersion4_16Rule001OfPowerOfXPowerSumByRewriting -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -35,6 +37,6 @@ theorem rubi01_02_04_01Version4_16Rule001PowerOfXPowerRewriting_holds_of_laws [C
 
 theorem rubi01_02_04_01Version4_16Rule001PowerOfXPowerRewriting_holds_real : rubi01_02_04_01Version4_16Rule001PowerOfXPowerRewriting.HoldsForAllExponents .real := rubi01_02_04_01Version4_16Rule001PowerOfXPowerRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_04_01Version4_16Rule001PowerOfXPowerRewriting_holds_complex : rubi01_02_04_01Version4_16Rule001PowerOfXPowerRewriting.HoldsForAllExponents .complex := rubi01_02_04_01Version4_16Rule001PowerOfXPowerRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_04_01Version4_16Rule001PowerOfXPowerRewriting_holds_complex : rubi01_02_04_01Version4_16Rule001PowerOfXPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_04_01Version4_16Rule001PowerOfXPowerRewriting_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

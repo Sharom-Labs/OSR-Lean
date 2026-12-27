@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules033To035WithPowersOfQuadraticBinomialByReduction
 public import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules036To037WithPowersOfQuadraticBinomialByReduction
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules113To114AndUnreleasedRules154To155OfXPowerAndQuadraticBinomialPowerByParts
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.RetainedComplexCuts
@@ -80,8 +82,8 @@ theorem rubi05_03_04Rule033QuadraticBinomialPowerTimesLinearInArctanReductionWit
     rubi05_03_04Rule033QuadraticBinomialPowerTimesLinearInArctanReductionWithDenominatorConditions_holds_of_laws _ _ (InterpretationLaws.realWithHeads E).pow (ArctanDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_03_04Rule033QuadraticBinomialPowerTimesLinearInArctanReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule033QuadraticBinomialPowerTimesLinearInArctanReductionWithDenominatorConditions.heads rubi05_03_04Rule033QuadraticBinomialPowerTimesLinearInArctanReductionWithDenominatorConditions .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule033QuadraticBinomialPowerTimesLinearInArctanReductionWithDenominatorConditions.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule033QuadraticBinomialPowerTimesLinearInArctanReductionWithDenominatorConditions.heads rubi05_03_04Rule033QuadraticBinomialPowerTimesLinearInArctanReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule033QuadraticBinomialPowerTimesLinearInArctanReductionWithDenominatorConditions.heads])
     (fun _ _ => branchCutsAreThin_of_subset (by decide) (by simp)
       (Section05_03_04.branchCutsAreThin_arctan _)) fun E _ =>
     rubi05_03_04Rule033QuadraticBinomialPowerTimesLinearInArctanReductionWithDenominatorConditions_holds_of_laws _ _ (InterpretationLaws.complex_away_from_log_cut E).pow (ArctanDerivativeLaws.complex_away_from_log_cut E)
@@ -155,8 +157,8 @@ theorem rubi05_03_04Rule034QuadraticBinomialPowerTimesLinearInArccotReductionWit
     rubi05_03_04Rule034QuadraticBinomialPowerTimesLinearInArccotReductionWithDenominatorConditions_holds_of_laws _ _ (InterpretationLaws.realWithHeads E).pow (ArctanDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_03_04Rule034QuadraticBinomialPowerTimesLinearInArccotReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule034QuadraticBinomialPowerTimesLinearInArccotReductionWithDenominatorConditions.heads rubi05_03_04Rule034QuadraticBinomialPowerTimesLinearInArccotReductionWithDenominatorConditions .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule034QuadraticBinomialPowerTimesLinearInArccotReductionWithDenominatorConditions.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule034QuadraticBinomialPowerTimesLinearInArccotReductionWithDenominatorConditions.heads rubi05_03_04Rule034QuadraticBinomialPowerTimesLinearInArccotReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule034QuadraticBinomialPowerTimesLinearInArccotReductionWithDenominatorConditions.heads])
     (fun _ _ => branchCutsAreThin_of_subset (by decide) (by simp)
       (Section05_03_04.branchCutsAreThin_arccot (by decide))) fun E _ =>
     rubi05_03_04Rule034QuadraticBinomialPowerTimesLinearInArccotReductionWithDenominatorConditions_holds_of_laws _ _ (InterpretationLaws.complex_away_from_log_cut E).pow (ArctanDerivativeLaws.complex_away_from_log_cut E)
@@ -248,8 +250,8 @@ theorem rubi05_03_04Rule037QuadraticBinomialPowerTimesPowerOfLinearInArctanReduc
     rubi05_03_04Rule037QuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopyWithDenominatorConditions_holds_of_laws _ _ (InterpretationLaws.realWithHeads E).pow (ArctanDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_03_04Rule037QuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopyWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule037QuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopyWithDenominatorConditions.heads rubi05_03_04Rule037QuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopyWithDenominatorConditions .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule037QuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopyWithDenominatorConditions.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule037QuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopyWithDenominatorConditions.heads rubi05_03_04Rule037QuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopyWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule037QuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopyWithDenominatorConditions.heads])
     (fun _ _ => branchCutsAreThin_of_subset (by decide) (by simp)
       (Section05_03_04.branchCutsAreThin_arctan _)) fun E _ =>
     rubi05_03_04Rule037QuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopyWithDenominatorConditions_holds_of_laws _ _ (InterpretationLaws.complex_away_from_log_cut E).pow (ArctanDerivativeLaws.complex_away_from_log_cut E)
@@ -345,8 +347,8 @@ theorem rubi05_03_04Rule038QuadraticBinomialPowerTimesPowerOfLinearInArccotReduc
     rubi05_03_04Rule038QuadraticBinomialPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions_holds_of_laws _ _ (InterpretationLaws.realWithHeads E).pow (ArctanDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_03_04Rule038QuadraticBinomialPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule038QuadraticBinomialPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions.heads rubi05_03_04Rule038QuadraticBinomialPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule038QuadraticBinomialPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule038QuadraticBinomialPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions.heads rubi05_03_04Rule038QuadraticBinomialPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule038QuadraticBinomialPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions.heads])
     (fun _ _ => branchCutsAreThin_of_subset (by decide) (by simp)
       (Section05_03_04.branchCutsAreThin_arccot (by decide))) fun E _ =>
     rubi05_03_04Rule038QuadraticBinomialPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions_holds_of_laws _ _ (InterpretationLaws.complex_away_from_log_cut E).pow (ArctanDerivativeLaws.complex_away_from_log_cut E)

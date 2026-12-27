@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules025To056WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules022To029OfThreeLinearPowers
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.LinearPowerRuleCopies
 import Mathlib.Data.String.Basic
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_01_01_03.Lemmas
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rule027OfThreeLinearPowersByReduction
@@ -159,9 +161,12 @@ theorem rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_of_l
 theorem rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_real : rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .complex
+theorem rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_off_all_cuts : rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate.HoldsOffAllCuts .complex
   :=
   rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .complex
+  := .of_off_all_cuts (by decide) rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -253,7 +258,7 @@ theorem rubi01_01_01_03Rule033ThreeLinearPowersReductionNondegenerate_holds_real
   rubi01_01_01_03Rule033ThreeLinearPowersReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 theorem rubi01_01_01_03Rule033ThreeLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_03Rule033ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .complex
-  :=
+  := .of_off_all_cuts (by decide) <|
   rubi01_01_01_03Rule033ThreeLinearPowersReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 end
@@ -360,7 +365,7 @@ theorem rubi01_01_01_03Rule028ThreeLinearPowersReductionNondegenerate_holds_real
   rubi01_01_01_03Rule028ThreeLinearPowersReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 theorem rubi01_01_01_03Rule028ThreeLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_03Rule028ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .complex
-  :=
+  := .of_off_all_cuts (by decide) <|
   rubi01_01_01_03Rule028ThreeLinearPowersReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 end
@@ -449,9 +454,12 @@ theorem rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate_holds_of_l
 theorem rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate_holds_real : rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .complex
+theorem rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate_holds_off_all_cuts : rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate.HoldsOffAllCuts .complex
   :=
   rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .complex
+  := .of_off_all_cuts (by decide) rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -538,7 +546,7 @@ theorem rubi01_01_01_03Rule034ThreeLinearPowersReductionNondegenerate_holds_real
   rubi01_01_01_03Rule034ThreeLinearPowersReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 theorem rubi01_01_01_03Rule034ThreeLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_03Rule034ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .complex
-  :=
+  := .of_off_all_cuts (by decide) <|
   rubi01_01_01_03Rule034ThreeLinearPowersReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 end
@@ -583,7 +591,7 @@ theorem rubi01_01_01_03Rule029ThreeLinearPowersReductionSplitNumerator_holds_rea
   rubi01_01_01_03Rule029ThreeLinearPowersReductionSplitNumerator_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
 theorem rubi01_01_01_03Rule029ThreeLinearPowersReductionSplitNumerator_holds_complex : rubi01_01_01_03Rule029ThreeLinearPowersReductionSplitNumerator.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_03Rule029ThreeLinearPowersReductionSplitNumerator_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -616,7 +624,7 @@ theorem rubi01_01_01_03Rule031ThreeLinearPowersReductionSplitNumerator_holds_rea
   rubi01_01_01_03Rule031ThreeLinearPowersReductionSplitNumerator_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
 theorem rubi01_01_01_03Rule031ThreeLinearPowersReductionSplitNumerator_holds_complex : rubi01_01_01_03Rule031ThreeLinearPowersReductionSplitNumerator.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_03Rule031ThreeLinearPowersReductionSplitNumerator_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -658,7 +666,7 @@ theorem rubi01_01_01_03Rule027ThreeLinearPowersReductionWithoutDivision_holds_re
 
 theorem
   rubi01_01_01_03Rule027ThreeLinearPowersReductionWithoutDivision_holds_complex : rubi01_01_01_03Rule027ThreeLinearPowersReductionWithoutDivision.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_03Rule027ThreeLinearPowersReductionWithoutDivision_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -730,7 +738,7 @@ theorem rubi01_01_01_03Rule026ThreeLinearPowersReductionNondegenerate_holds_of_l
 theorem rubi01_01_01_03Rule026ThreeLinearPowersReductionNondegenerate_holds_real : rubi01_01_01_03Rule026ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .real :=
     rubi01_01_01_03Rule026ThreeLinearPowersReductionNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_01_03Rule026ThreeLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_03Rule026ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_03Rule026ThreeLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_03Rule026ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi01_01_01_03Rule026ThreeLinearPowersReductionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end
@@ -760,15 +768,15 @@ theorem OSR.Rubi.rubi01_01_01_03Rule030ThreeLinearPowersReduction_holds_complex_
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReductionNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_01_03Rule030ThreeLinearPowersReduction_holds_complex : rubi01_01_01_03Rule030ThreeLinearPowersReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_01_03Rule030ThreeLinearPowersReduction_holds_complex : rubi01_01_01_03Rule030ThreeLinearPowersReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate) rfl []
     (by simp [rubi01_01_01_03Rule030ThreeLinearPowersReduction, rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate]) (by simp)
-    rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_complex
+    rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_01_03Rule030ThreeLinearPowersReduction_holds_real : rubi01_01_01_03Rule030ThreeLinearPowersReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_01_03Rule030ThreeLinearPowersReduction_holds_real : rubi01_01_01_03Rule030ThreeLinearPowersReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate) rfl []
     (by simp [rubi01_01_01_03Rule030ThreeLinearPowersReduction, rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate]) (by simp)
-    rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_real
+    rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_01_03Rule030ThreeLinearPowersReduction_holds_real_integer_exponents : rubi01_01_01_03Rule030ThreeLinearPowersReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.app2 .add (.app2 .add (.var "m") (.var "n")) (.var "p")) (.int 1))) (.int 0))]
@@ -790,25 +798,25 @@ theorem OSR.Rubi.rubi01_01_01_03Rule030ThreeLinearPowersReduction_holds_real_int
         | grind)
     rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReductionNondegenerate_holds_real_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_01_03Rule032ThreeLinearPowersReduction_holds_complex : rubi01_01_01_03Rule032ThreeLinearPowersReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_01_03Rule032ThreeLinearPowersReduction_holds_complex : rubi01_01_01_03Rule032ThreeLinearPowersReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate) rfl []
     (by simp [rubi01_01_01_03Rule032ThreeLinearPowersReduction, rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate, rubi01_01_01_03Rule032ThreeLinearPowersReductionCopy]) (by simp)
-    rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate_holds_complex
+    rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_01_03Rule032ThreeLinearPowersReduction_holds_real : rubi01_01_01_03Rule032ThreeLinearPowersReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_01_03Rule032ThreeLinearPowersReduction_holds_real : rubi01_01_01_03Rule032ThreeLinearPowersReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate) rfl []
     (by simp [rubi01_01_01_03Rule032ThreeLinearPowersReduction, rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate, rubi01_01_01_03Rule032ThreeLinearPowersReductionCopy]) (by simp)
-    rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate_holds_real
+    rubi01_01_01_03Rule032ThreeLinearPowersReductionNondegenerate_holds_real.off_all_cuts_real
 
-theorem OSR.Rubi.rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReduction_holds_complex : rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReduction_holds_complex : rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate) rfl []
     (by simp [rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReduction, rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate, rubi01_01_01_03Rule030ThreeLinearPowersReduction]) (by simp)
-    rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_complex
+    rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReduction_holds_real : rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReduction_holds_real : rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate) rfl []
     (by simp [rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReduction, rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate, rubi01_01_01_03Rule030ThreeLinearPowersReduction]) (by simp)
-    rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_real
+    rubi01_01_01_03Rule030ThreeLinearPowersReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReduction_holds_real_integer_exponents : rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.app2 .add (.app2 .add (.var "m") (.var "n")) (.var "p")) (.int 1))) (.int 0))]

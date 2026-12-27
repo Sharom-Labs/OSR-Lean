@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules001To044
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.LinearCombinationOfIntegrals
 import OSR.Toolkit.Trigonometric
@@ -170,7 +172,7 @@ theorem rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondeg
 theorem rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate_holds_real : rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate.HoldsForAllExponents .real :=
   rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_trig_quotients Toolkit.real_sin_ne_zero_of_csc_defined
 
-theorem rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate_holds_complex : rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate_holds_off_all_cuts : rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_quotients Toolkit.complex_sin_ne_zero_of_csc_defined
 
 end
@@ -179,8 +181,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewriting_holds_complex : rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewriting.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate) rfl [(.ne (.pow (.var "g") (.app2 .add (.var "m") (.var "n"))) (.int 0))]
+theorem OSR.Rubi.rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewriting_holds_complex : rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate) rfl [(.ne (.pow (.var "g") (.app2 .add (.var "m") (.var "n"))) (.int 0))]
     (by simp [rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewriting, rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "m")) (by simp [rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewriting])
@@ -206,10 +208,10 @@ theorem OSR.Rubi.rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewrit
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate_holds_complex
+    rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewriting_holds_real : rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewriting.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate) rfl [(.ne (.pow (.var "g") (.app2 .add (.var "m") (.var "n"))) (.int 0))]
+theorem OSR.Rubi.rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewriting_holds_real : rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewriting.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate) rfl [(.ne (.pow (.var "g") (.app2 .add (.var "m") (.var "n"))) (.int 0))]
     (by simp [rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewriting, rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "m")) (by simp [rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewriting])
@@ -235,7 +237,7 @@ theorem OSR.Rubi.rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewrit
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate_holds_real
+    rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewriting_holds_real_integer_exponents : rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewriting.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate) rfl [(.ne (.pow (.var "g") (.app2 .add (.var "m") (.var "n"))) (.int 0))]

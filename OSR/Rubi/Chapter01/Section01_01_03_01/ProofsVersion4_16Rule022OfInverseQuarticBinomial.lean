@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules023To026AndVersion4_16Rule022
 public import OSR.Toolkit.RuleApplicability
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsRules023To024AndVersion4_16Rule022OfSqrtQuarticBinomialInClosedForm -- shake: keep (proof discovery)
 import OSR.Toolkit.EllipticReal
@@ -19,7 +21,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 /-- Both arcsine radicands stay on their principal branches wherever the inverse quartic square root is defined. -/
 theorem rubi01_01_03_01Version4_16Rule022OneOverSqrtQuarticBinomialClosedForm_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule022OneOverSqrtQuarticBinomialClosedForm.heads
-      rubi01_01_03_01Version4_16Rule022OneOverSqrtQuarticBinomialClosedForm .complex := by
+      rubi01_01_03_01Version4_16Rule022OneOverSqrtQuarticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE env hcs t hF => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules001To020OfTwoPowersOfLinearAndQuadraticPower
 public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules041To066OfTwoPowersOfLinearAndQuadraticPower
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -85,7 +87,7 @@ example :
     AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im]
 
-theorem rubi01_02_01_04Version4_16Rule003TransferPowerOnSharedRootMagnitude_holds_complex : rubi01_02_01_04Version4_16Rule003TransferPowerOnSharedRootMagnitude.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_04Version4_16Rule003TransferPowerOnSharedRootMagnitude_holds_complex : rubi01_02_01_04Version4_16Rule003TransferPowerOnSharedRootMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_04Version4_16Rule003TransferPowerOnSharedRootMagnitude_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :
@@ -149,7 +151,7 @@ example :
     AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im]
 
-theorem rubi01_02_01_04Version4_16Rule007TransferPowerOnSharedRootMagnitude_holds_complex : rubi01_02_01_04Version4_16Rule007TransferPowerOnSharedRootMagnitude.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_04Version4_16Rule007TransferPowerOnSharedRootMagnitude_holds_complex : rubi01_02_01_04Version4_16Rule007TransferPowerOnSharedRootMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_04Version4_16Rule007TransferPowerOnSharedRootMagnitude_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :
@@ -211,7 +213,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im]
   exact ⟨1, by norm_num⟩
 
-theorem rubi01_02_01_04Version4_16Rule044TransferPowerOnSharedRootMagnitude_holds_complex : rubi01_02_01_04Version4_16Rule044TransferPowerOnSharedRootMagnitude.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_04Version4_16Rule044TransferPowerOnSharedRootMagnitude_holds_complex : rubi01_02_01_04Version4_16Rule044TransferPowerOnSharedRootMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_04Version4_16Rule044TransferPowerOnSharedRootMagnitude_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :

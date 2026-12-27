@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_08.StatedRules002To026
 public import OSR.Toolkit.PolyLog
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_08.Lemmas
 import OSR.Toolkit.BranchCuts
@@ -89,7 +91,7 @@ theorem rubi08_08Rule013PolylogOfLinearOverLinearReduction_holdsAwayFromExcluded
     hO'.2.1 hO'.2.2 (Section08_08.hasDerivAt_polyLog_linear pl hc hz.self_of_nhds hD.self_of_nhds) H3
 
 /-- RUBI 8.8 #13, over ℂ off the branch cut of `ln(d + e x)`. -/
-theorem rubi08_08Rule013PolylogOfLinearOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule013PolylogOfLinearOverLinearReduction.heads rubi08_08Rule013PolylogOfLinearOverLinearReduction .complex :=
+theorem rubi08_08Rule013PolylogOfLinearOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule013PolylogOfLinearOverLinearReduction.heads rubi08_08Rule013PolylogOfLinearOverLinearReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_08Rule013PolylogOfLinearOverLinearReduction.heads, Heads.polyLog], fun E hE => ⟨branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (x := "x") (by decide)
       fun env hcs t _ e he => by
         obtain rfl := List.mem_singleton.1 he

@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_03.StatedRules005To008
 public import OSR.Toolkit.PolyLog
 import OSR.FractionalPower.WithExt

@@ -101,15 +101,15 @@ end
 /-- **A condition that a constant is off the cut.**  Over ℂ, a proof of the older statement for conditions `cs`, some of
 which say that a root or a power of a constant has a value, gives the rule whose conditions say that the constant is
 off the cut. -/
-theorem holdsForAllExponentsWithHeads_of_constants_off_cut {r : CalculusRule} {hs : List HeadSemantics} {cs : List Condition}
+theorem holdsOffAllCutsWithHeads_of_constants_off_cut {r : CalculusRule} {hs : List HeadSemantics} {cs : List Condition}
     (hc : (cs.all fun d => r.conditions.any fun c => c.impliesPowerIsDefined d) = true) (hn : ∀ h ∈ hs, h.sym ≠ offCutComplexSymbol)
-    (h : CalculusRule.HoldsForAllExponentsWithHeads hs {r with conditions := cs} .complex) :
-    r.HoldsForAllExponentsWithHeads (offCutComplex :: hs) .complex := by
+    (h : CalculusRule.HoldsOffAllCutsWithHeads hs {r with conditions := cs} .complex) :
+    r.HoldsOffAllCutsWithHeads (offCutComplex :: hs) .complex := by
   have key : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex (offCutComplex :: hs) →
       ConditionsImply _ (PowerExtension.complexWithHeads E) r.conditions cs := fun E hE env hr d hd => by
     obtain ⟨c, hm, hcd⟩ := List.any_eq_true.1 (List.all_eq_true.1 hc d hd)
     exact conditionHoldsWithPowers_of_impliesPowerIsDefined (hE offCutComplex (by simp) _ rfl) c d hcd (hr c hm)
-  refine CalculusRule.HoldsForAllExponentsWithHeads.complex_of_implied_conditions key
+  refine CalculusRule.HoldsOffAllCutsWithHeads.complex_of_implied_conditions key
     ⟨⟨by simpa [offCutComplex, List.mem_map] using ⟨fun g hg => hn g hg, h.1.1⟩, ?_⟩, fun E hE => h.2 E fun g hg => hE g (List.mem_cons_of_mem _ hg)⟩
   intro g hg
   rcases List.mem_cons.1 hg with rfl | hg

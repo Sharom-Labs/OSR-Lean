@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter08.Section08_10.StatedVersion4_16Rule003
 public import OSR.Toolkit.HypergeometricIntegrals
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 
@@ -206,7 +208,7 @@ theorem rubi08_10Version4_16Rule003BesselJClosedForm_holds_real :
     (fun n z h h0 => ((hJ [n, z]).2.1 h).imp id fun h => ⟨h0, h⟩) (.real E)
 
 theorem rubi08_10Version4_16Rule003BesselJClosedForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_10Version4_16Rule003BesselJClosedForm.heads rubi08_10Version4_16Rule003BesselJClosedForm .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_10Version4_16Rule003BesselJClosedForm.heads rubi08_10Version4_16Rule003BesselJClosedForm .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨Section08_10.pfq_allHeadsHaveMeaning_complex, fun E hE => ?_⟩
   have hg := hE Heads.gamma (.head _) _ rfl
   have hJ := hE Heads.besselJ (.tail _ (.head _)) _ rfl

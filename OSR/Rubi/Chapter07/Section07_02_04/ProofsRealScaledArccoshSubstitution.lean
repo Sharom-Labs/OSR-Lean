@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_04.StatedRules041To042
 public import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.InverseSecantSubstitution

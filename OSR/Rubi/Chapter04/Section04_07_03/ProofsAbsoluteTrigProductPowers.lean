@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_03.StatedRules001To024
 public import OSR.Toolkit.RealTrigProductPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 /-! # Products of trigonometric powers on the full real source domain. -/
 
@@ -18,7 +20,7 @@ def rubi04_07_03Rule003FunctionTimesTanPowerTimesSecPowerRewritingAbsoluteBases 
 def rubi04_07_03Rule003FunctionTimesTanPowerTimesSecPowerRewritingAbsoluteBases.heads : List HeadSemantics := []
 
 theorem rubi04_07_03Rule003FunctionTimesTanPowerTimesSecPowerRewritingAbsoluteBases_holds_real :
-    rubi04_07_03Rule003FunctionTimesTanPowerTimesSecPowerRewritingAbsoluteBases.HoldsForAllExponentsWithHeads rubi04_07_03Rule003FunctionTimesTanPowerTimesSecPowerRewritingAbsoluteBases.heads .real :=
+    rubi04_07_03Rule003FunctionTimesTanPowerTimesSecPowerRewritingAbsoluteBases.HoldsForAllExponentsWithHeads rubi04_07_03Rule003FunctionTimesTanPowerTimesSecPowerRewritingAbsoluteBases.heads .real := .of_off_all_cuts_real <|
   trigProductReduction_holds _ .tan .sec _ (Or.inl rfl) rfl rfl rfl (by decide)
 
 theorem rubi04_07_03Rule003FunctionTimesTanPowerTimesSecPowerRewritingAbsoluteBases_instance : TrigProductExample rubi04_07_03Rule003FunctionTimesTanPowerTimesSecPowerRewritingAbsoluteBases :=
@@ -31,7 +33,7 @@ def rubi04_07_03Rule004FunctionTimesTanPowerTimesCscPowerRewritingAbsoluteBases 
 def rubi04_07_03Rule004FunctionTimesTanPowerTimesCscPowerRewritingAbsoluteBases.heads : List HeadSemantics := []
 
 theorem rubi04_07_03Rule004FunctionTimesTanPowerTimesCscPowerRewritingAbsoluteBases_holds_real :
-    rubi04_07_03Rule004FunctionTimesTanPowerTimesCscPowerRewritingAbsoluteBases.HoldsForAllExponentsWithHeads rubi04_07_03Rule004FunctionTimesTanPowerTimesCscPowerRewritingAbsoluteBases.heads .real :=
+    rubi04_07_03Rule004FunctionTimesTanPowerTimesCscPowerRewritingAbsoluteBases.HoldsForAllExponentsWithHeads rubi04_07_03Rule004FunctionTimesTanPowerTimesCscPowerRewritingAbsoluteBases.heads .real := .of_off_all_cuts_real <|
   trigProductReduction_holds _ .tan .csc _ (Or.inl rfl) rfl rfl rfl (by decide)
 
 theorem rubi04_07_03Rule004FunctionTimesTanPowerTimesCscPowerRewritingAbsoluteBases_instance : TrigProductExample rubi04_07_03Rule004FunctionTimesTanPowerTimesCscPowerRewritingAbsoluteBases :=
@@ -44,7 +46,7 @@ def rubi04_07_03Rule005FunctionTimesCotPowerTimesSecPowerRewritingAbsoluteBases 
 def rubi04_07_03Rule005FunctionTimesCotPowerTimesSecPowerRewritingAbsoluteBases.heads : List HeadSemantics := []
 
 theorem rubi04_07_03Rule005FunctionTimesCotPowerTimesSecPowerRewritingAbsoluteBases_holds_real :
-    rubi04_07_03Rule005FunctionTimesCotPowerTimesSecPowerRewritingAbsoluteBases.HoldsForAllExponentsWithHeads rubi04_07_03Rule005FunctionTimesCotPowerTimesSecPowerRewritingAbsoluteBases.heads .real :=
+    rubi04_07_03Rule005FunctionTimesCotPowerTimesSecPowerRewritingAbsoluteBases.HoldsForAllExponentsWithHeads rubi04_07_03Rule005FunctionTimesCotPowerTimesSecPowerRewritingAbsoluteBases.heads .real := .of_off_all_cuts_real <|
   trigProductReduction_holds _ .cot .sec _ (Or.inr rfl) rfl rfl rfl (by decide)
 
 theorem rubi04_07_03Rule005FunctionTimesCotPowerTimesSecPowerRewritingAbsoluteBases_instance : TrigProductExample rubi04_07_03Rule005FunctionTimesCotPowerTimesSecPowerRewritingAbsoluteBases :=
@@ -57,7 +59,7 @@ def rubi04_07_03Rule006FunctionTimesCotPowerTimesCscPowerRewritingAbsoluteBases 
 def rubi04_07_03Rule006FunctionTimesCotPowerTimesCscPowerRewritingAbsoluteBases.heads : List HeadSemantics := []
 
 theorem rubi04_07_03Rule006FunctionTimesCotPowerTimesCscPowerRewritingAbsoluteBases_holds_real :
-    rubi04_07_03Rule006FunctionTimesCotPowerTimesCscPowerRewritingAbsoluteBases.HoldsForAllExponentsWithHeads rubi04_07_03Rule006FunctionTimesCotPowerTimesCscPowerRewritingAbsoluteBases.heads .real :=
+    rubi04_07_03Rule006FunctionTimesCotPowerTimesCscPowerRewritingAbsoluteBases.HoldsForAllExponentsWithHeads rubi04_07_03Rule006FunctionTimesCotPowerTimesCscPowerRewritingAbsoluteBases.heads .real := .of_off_all_cuts_real <|
   trigProductReduction_holds _ .cot .csc _ (Or.inr rfl) rfl rfl rfl (by decide)
 
 theorem rubi04_07_03Rule006FunctionTimesCotPowerTimesCscPowerRewritingAbsoluteBases_instance : TrigProductExample rubi04_07_03Rule006FunctionTimesCotPowerTimesCscPowerRewritingAbsoluteBases :=

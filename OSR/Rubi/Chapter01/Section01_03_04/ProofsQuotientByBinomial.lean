@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_04.StatedRules012To016
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.FlatSubstitution
@@ -89,7 +91,7 @@ theorem rubi01_03_04Rule013BinomialOverXPowerSumSubstitution_holds_of_laws {𝕜
 theorem rubi01_03_04Rule013BinomialOverXPowerSumSubstitution_holds_real : rubi01_03_04Rule013BinomialOverXPowerSumSubstitution.HoldsForAllExponentsWithHeads rubi01_03_04Rule013BinomialOverXPowerSumSubstitution.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_04Rule013BinomialOverXPowerSumSubstitution.heads], fun E _ => ⟨rubi01_03_04Rule013BinomialOverXPowerSumSubstitution_excluded_points_isolated (InterpretationLaws.realWithHeads E), rubi01_03_04Rule013BinomialOverXPowerSumSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E)⟩⟩
 
-theorem rubi01_03_04Rule013BinomialOverXPowerSumSubstitution_holds_complex : rubi01_03_04Rule013BinomialOverXPowerSumSubstitution.HoldsForAllExponentsWithHeads rubi01_03_04Rule013BinomialOverXPowerSumSubstitution.heads .complex :=
+theorem rubi01_03_04Rule013BinomialOverXPowerSumSubstitution_holds_complex : rubi01_03_04Rule013BinomialOverXPowerSumSubstitution.HoldsForAllExponentsWithHeads rubi01_03_04Rule013BinomialOverXPowerSumSubstitution.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_04Rule013BinomialOverXPowerSumSubstitution.heads], fun E _ => ⟨rubi01_03_04Rule013BinomialOverXPowerSumSubstitution_excluded_points_isolated (InterpretationLaws.complexWithHeads E), rubi01_03_04Rule013BinomialOverXPowerSumSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩⟩
 
 theorem rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution_excluded_points_isolated {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
@@ -170,7 +172,7 @@ theorem rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution_holds_of
 theorem rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution_holds_real : rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution.HoldsForAllExponentsWithHeads rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution.heads], fun E _ => ⟨rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution_excluded_points_isolated (InterpretationLaws.realWithHeads E), rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E)⟩⟩
 
-theorem rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution_holds_complex : rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution.HoldsForAllExponentsWithHeads rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution.heads .complex :=
+theorem rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution_holds_complex : rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution.HoldsForAllExponentsWithHeads rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution.heads], fun E _ => ⟨rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution_excluded_points_isolated (InterpretationLaws.complexWithHeads E), rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩⟩
 
 end OSR.Rubi

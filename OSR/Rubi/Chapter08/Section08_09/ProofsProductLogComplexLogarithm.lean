@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_09.StatedRules001To043
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_09.Lemmas
 import OSR.Rubi.Chapter08.Section08_09.ProofsRules014To042InClosedFormPart2
@@ -25,8 +27,8 @@ def rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWith
 
 noncomputable def rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithWrittenDivisors.heads : List HeadSemantics := [Heads.productLog]
 
-theorem rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithWrittenDivisors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithWrittenDivisors.heads rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithWrittenDivisors .complex := by
-  refine Section08_09.holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative rfl
+theorem rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithWrittenDivisors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithWrittenDivisors.heads rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithWrittenDivisors .complex := .of_off_all_cuts (by decide) <| by
+  refine Section08_09.holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative rfl
     (by simp [AllHeadsHaveMeaning, rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithWrittenDivisors.heads, Heads.productLog]) fun E hE env hcs t hF => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have wc := Section08_09.ProductLogarithmDerivativeLaws.complex (E := E) (hE.of_single_head (by simp [rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithWrittenDivisors.heads]))

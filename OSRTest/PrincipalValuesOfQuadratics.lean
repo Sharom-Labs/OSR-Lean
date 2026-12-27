@@ -9,7 +9,7 @@ import OSR.Toolkit.LinearCombinationRoots
 
 Section 1.2.1.1, rules 7 and 12: `√(b² - 4 a c)` for every discriminant.  Rule 7 is the theorem of the library.  The proof of
 rule 12 is the older one with a parameter `s`, `s² = b² - 4 a c`, in place of the root
-(`holdsWithPrincipalValuesWithHeads_of_root_as_parameter`).
+(`holdsForAllExponentsWithHeads_of_root_as_parameter`).
 -/
 
 noncomputable section
@@ -25,9 +25,9 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 private def disc : Expr := .app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))
 
 /-- Any discriminant, also a negative one: the theorem of the library. -/
-example : rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.HoldsWithPrincipalValuesWithHeads
+example : rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.HoldsForAllExponentsWithHeads
     rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.heads .complex :=
-  rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients_holds_with_principal_values
+  rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients_holds_complex
 
 theorem rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_parameter_holds [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" (rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.withRootAsParameter disc "s").conditions (rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.withRootAsParameter disc "s").body (rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.withRootAsParameter disc "s").result (rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.withRootAsParameter disc "s").integrals := by
@@ -98,8 +98,8 @@ theorem rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_parameter_h
 
 /-- Any discriminant, also a negative one. -/
 example :
-    rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.HoldsWithPrincipalValuesWithHeads rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_root_as_parameter disc "s" (by decide)
+    rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.heads .complex :=
+  holdsForAllExponentsWithHeads_of_root_as_parameter disc "s" (by decide)
     (fun _ _ _ => by simp [disc, HasValueOffCuts, Expr.closed, evalWithPowers])
     ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.heads], fun E _ => rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_parameter_holds (InterpretationLaws.complexWithHeads E)⟩
 

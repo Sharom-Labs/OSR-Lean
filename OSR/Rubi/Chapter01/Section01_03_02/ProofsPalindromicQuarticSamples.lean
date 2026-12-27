@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_02.ProofsPalindromicQuarticComplex
 public import OSR.Rubi.Chapter01.Section01_03_02.ProofsPalindromicQuarticReal -- shake: keep (the layout also finds the real proofs here)
 import OSR.FractionalPower.WithExt
@@ -111,7 +112,7 @@ theorem pal_complex_applies (E : HeadInterpretation ℂ) (positive square negati
   exact ⟨(pal_complex_cut_data E positive square σ v x hσ ha hb hD hR hk hΔ hxP hxQ).1, hx⟩
 
 private theorem pal_complex_refute (positive : Bool) :
-    ¬ (palindromicRule positive).HoldsForAllExponents .complex := by
+    ¬ (palindromicRule positive).HoldsOffAllCuts .complex := by
   let v := palindromicComplexSample positive false false
   have hRefute : ¬ AntiderivativeHoldsForAllExponents .complex PowerExtension.complex "x"
       (palindromicRule positive).conditions (palindromicRule positive).body (palindromicRule positive).result := by
@@ -145,13 +146,13 @@ private theorem pal_complex_refute (positive : Bool) :
   cases positive <;> exact hRefute
 
 /-- At `a=c=d=f=1`, `b=e=4i`, `g=-1`, `x=0`, the `arctan` argument is `2i`. -/
-theorem rubi01_03_02Rule017QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm_not_holds_complex :
-    ¬ rubi01_03_02Rule017QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm.HoldsForAllExponents .complex :=
+theorem rubi01_03_02Rule017QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm_not_holds_off_all_cuts :
+    ¬ rubi01_03_02Rule017QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm.HoldsOffAllCuts .complex :=
   pal_complex_refute true
 
 /-- At `a=d=f=1`, `b=e=4`, `c=3`, `g=-1`, `x=0`, the `arctanh` argument is `2`. -/
-theorem rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm_not_holds_complex :
-    ¬ rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm.HoldsForAllExponents .complex :=
+theorem rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm_not_holds_off_all_cuts :
+    ¬ rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm.HoldsOffAllCuts .complex :=
   pal_complex_refute false
 
 end OSR.Rubi

@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsLinearOverSqrtQuadraticSubstitutionComplex -- shake: keep (export reads the proof through this layout module)
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules059To083WithPowersOfLinear
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample

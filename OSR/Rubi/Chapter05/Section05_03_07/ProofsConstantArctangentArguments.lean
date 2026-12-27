@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanhParts
 import OSR.Toolkit.SubstitutionDomain
 
@@ -36,7 +38,7 @@ def rubi05_03_07Rule001ArctanOfBinomialReductionConstantArgument : CalculusRule 
 def rubi05_03_07Rule001ArctanOfBinomialReductionConstantArgument.heads : List HeadSemantics := []
 
 theorem rubi05_03_07Rule001ArctanOfBinomialReductionConstantArgument_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule001ArctanOfBinomialReductionConstantArgument.heads rubi05_03_07Rule001ArctanOfBinomialReductionConstantArgument .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule001ArctanOfBinomialReductionConstantArgument.heads rubi05_03_07Rule001ArctanOfBinomialReductionConstantArgument .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule001ArctanOfBinomialReductionConstantArgument.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -63,7 +65,7 @@ def rubi05_03_07Rule002ArccotOfBinomialReductionConstantArgument : CalculusRule 
 def rubi05_03_07Rule002ArccotOfBinomialReductionConstantArgument.heads : List HeadSemantics := []
 
 theorem rubi05_03_07Rule002ArccotOfBinomialReductionConstantArgument_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule002ArccotOfBinomialReductionConstantArgument.heads rubi05_03_07Rule002ArccotOfBinomialReductionConstantArgument .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule002ArccotOfBinomialReductionConstantArgument.heads rubi05_03_07Rule002ArccotOfBinomialReductionConstantArgument .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule002ArccotOfBinomialReductionConstantArgument.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -90,7 +92,7 @@ def rubi05_03_07Rule005XPowerTimesArctanOfBinomialReductionConstantArgument : Ca
 def rubi05_03_07Rule005XPowerTimesArctanOfBinomialReductionConstantArgument.heads : List HeadSemantics := []
 
 theorem rubi05_03_07Rule005XPowerTimesArctanOfBinomialReductionConstantArgument_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule005XPowerTimesArctanOfBinomialReductionConstantArgument.heads rubi05_03_07Rule005XPowerTimesArctanOfBinomialReductionConstantArgument .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule005XPowerTimesArctanOfBinomialReductionConstantArgument.heads rubi05_03_07Rule005XPowerTimesArctanOfBinomialReductionConstantArgument .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule005XPowerTimesArctanOfBinomialReductionConstantArgument.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -123,7 +125,7 @@ def rubi05_03_07Rule006XPowerTimesArccotOfBinomialReductionConstantArgument : Ca
 def rubi05_03_07Rule006XPowerTimesArccotOfBinomialReductionConstantArgument.heads : List HeadSemantics := []
 
 theorem rubi05_03_07Rule006XPowerTimesArccotOfBinomialReductionConstantArgument_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule006XPowerTimesArccotOfBinomialReductionConstantArgument.heads rubi05_03_07Rule006XPowerTimesArccotOfBinomialReductionConstantArgument .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule006XPowerTimesArccotOfBinomialReductionConstantArgument.heads rubi05_03_07Rule006XPowerTimesArccotOfBinomialReductionConstantArgument .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule006XPowerTimesArccotOfBinomialReductionConstantArgument.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -156,7 +158,7 @@ def rubi05_03_07Rule045ArctanOfTanhReductionConstantArgument : CalculusRule :=
 def rubi05_03_07Rule045ArctanOfTanhReductionConstantArgument.heads : List HeadSemantics := []
 
 theorem rubi05_03_07Rule045ArctanOfTanhReductionConstantArgument_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule045ArctanOfTanhReductionConstantArgument.heads rubi05_03_07Rule045ArctanOfTanhReductionConstantArgument .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule045ArctanOfTanhReductionConstantArgument.heads rubi05_03_07Rule045ArctanOfTanhReductionConstantArgument .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule045ArctanOfTanhReductionConstantArgument.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -183,7 +185,7 @@ def rubi05_03_07Rule046ArccotOfTanhReductionConstantArgument : CalculusRule :=
 def rubi05_03_07Rule046ArccotOfTanhReductionConstantArgument.heads : List HeadSemantics := []
 
 theorem rubi05_03_07Rule046ArccotOfTanhReductionConstantArgument_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule046ArccotOfTanhReductionConstantArgument.heads rubi05_03_07Rule046ArccotOfTanhReductionConstantArgument .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule046ArccotOfTanhReductionConstantArgument.heads rubi05_03_07Rule046ArccotOfTanhReductionConstantArgument .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule046ArccotOfTanhReductionConstantArgument.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -210,7 +212,7 @@ def rubi05_03_07Rule047ArctanOfCothReductionConstantArgument : CalculusRule :=
 def rubi05_03_07Rule047ArctanOfCothReductionConstantArgument.heads : List HeadSemantics := []
 
 theorem rubi05_03_07Rule047ArctanOfCothReductionConstantArgument_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule047ArctanOfCothReductionConstantArgument.heads rubi05_03_07Rule047ArctanOfCothReductionConstantArgument .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule047ArctanOfCothReductionConstantArgument.heads rubi05_03_07Rule047ArctanOfCothReductionConstantArgument .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule047ArctanOfCothReductionConstantArgument.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -237,7 +239,7 @@ def rubi05_03_07Rule048ArccotOfCothReductionConstantArgument : CalculusRule :=
 def rubi05_03_07Rule048ArccotOfCothReductionConstantArgument.heads : List HeadSemantics := []
 
 theorem rubi05_03_07Rule048ArccotOfCothReductionConstantArgument_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule048ArccotOfCothReductionConstantArgument.heads rubi05_03_07Rule048ArccotOfCothReductionConstantArgument .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule048ArccotOfCothReductionConstantArgument.heads rubi05_03_07Rule048ArccotOfCothReductionConstantArgument .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule048ArccotOfCothReductionConstantArgument.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   let I := FieldInterpretation.complex.withHeadInterpretation E

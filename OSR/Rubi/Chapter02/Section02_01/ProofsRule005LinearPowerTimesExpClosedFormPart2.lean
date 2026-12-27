@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter02.Section02_01.StatedRules004To007
 public import OSR.Rubi.Chapter08.Section08_06.Lemmas
 public import OSR.Rubi.Chapter08.Section08_06.LemmasGammaAndIncompleteGammaPowers
@@ -87,7 +87,7 @@ theorem rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_real : 
       (Section08_06.IncompleteGammaPowerLaws.real E) mem_realIncompleteGammaDomain_of_pos_int⟩
 
 /-- RUBI 2.1 #4 with the added condition, over ℂ. -/
-theorem rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.heads
+theorem rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.heads
     rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.heads, rubi02_01Rule005LinearPowerTimesExpClosedForm.heads, Heads.incompleteGamma],
     fun E hE => rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
@@ -95,6 +95,17 @@ theorem rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_complex
       (Section08_06.IncompleteGammaDerivativeLaws.complex (hE.of_single_head (by simp [rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.heads,
           rubi02_01Rule005LinearPowerTimesExpClosedForm.heads])))
       (Section08_06.IncompleteGammaPowerLaws.complex E) (fun k h => mem_incompleteGammaDomain_of_pos_int k h.2.2)⟩
+
+open OSR.Calculus in
+/-- `rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.withConstantsOffCut with id := "integration.rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerateWithConstantsOffCut" }
+
+/-- The heads of `rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerateWithConstantsOffCut`. -/
+noncomputable def rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.heads
+
+theorem rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerateWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.heads, rubi02_01Rule005LinearPowerTimesExpClosedForm.heads] <;> decide) rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_off_all_cuts
 
 end
 

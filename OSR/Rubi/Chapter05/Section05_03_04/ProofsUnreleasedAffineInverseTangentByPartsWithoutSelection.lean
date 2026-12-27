@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules007To163AndUnreleasedRules148To161
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.Nonconstant
 import OSR.Toolkit.SharedIntegrals
@@ -58,8 +60,8 @@ theorem rubi05_03_04UnreleasedRule148XPowerTimesLinearPowerTimesLinearInArctanBy
     fun E _ => rubi05_03_04UnreleasedRule148XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_03_04UnreleasedRule148XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04UnreleasedRule148XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions.heads rubi05_03_04UnreleasedRule148XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide)
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04UnreleasedRule148XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions.heads rubi05_03_04UnreleasedRule148XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide)
     (by simp [AllHeadsHaveMeaning, rubi05_03_04UnreleasedRule148XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions.heads])
     (fun _ _ => branchCutsAreThin_arctan (by decide) (by decide))
     fun E _ => rubi05_03_04UnreleasedRule148XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions_holds_of_laws (.complex_away_from_log_cut E)
@@ -111,8 +113,8 @@ theorem rubi05_03_04UnreleasedRule149XPowerTimesLinearPowerTimesLinearInArccotBy
     fun E _ => rubi05_03_04UnreleasedRule149XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_03_04UnreleasedRule149XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04UnreleasedRule149XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions.heads rubi05_03_04UnreleasedRule149XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide)
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04UnreleasedRule149XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions.heads rubi05_03_04UnreleasedRule149XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide)
     (by simp [AllHeadsHaveMeaning, rubi05_03_04UnreleasedRule149XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions.heads])
     (fun _ _ => branchCutsAreThin_arctan_inv (by decide) (by decide))
     fun E _ => rubi05_03_04UnreleasedRule149XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions_holds_of_laws (.complex_away_from_log_cut E)
@@ -159,8 +161,8 @@ theorem rubi05_03_04UnreleasedRule152QuadraticBinomialPowerTimesLinearInArctanBy
     fun E _ => rubi05_03_04UnreleasedRule152QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_03_04UnreleasedRule152QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04UnreleasedRule152QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions.heads rubi05_03_04UnreleasedRule152QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide)
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04UnreleasedRule152QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions.heads rubi05_03_04UnreleasedRule152QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide)
     (by simp [AllHeadsHaveMeaning, rubi05_03_04UnreleasedRule152QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions.heads])
     (fun _ _ => branchCutsAreThin_arctan (by decide) (by decide))
     fun E _ => rubi05_03_04UnreleasedRule152QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions_holds_of_laws (.complex_away_from_log_cut E)
@@ -212,8 +214,8 @@ theorem rubi05_03_04UnreleasedRule153QuadraticBinomialPowerTimesLinearInArccotBy
     fun E _ => rubi05_03_04UnreleasedRule153QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_03_04UnreleasedRule153QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04UnreleasedRule153QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions.heads rubi05_03_04UnreleasedRule153QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide)
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04UnreleasedRule153QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions.heads rubi05_03_04UnreleasedRule153QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide)
     (by simp [AllHeadsHaveMeaning, rubi05_03_04UnreleasedRule153QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions.heads])
     (fun _ _ => branchCutsAreThin_arctan_inv (by decide) (by decide))
     fun E _ => rubi05_03_04UnreleasedRule153QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions_holds_of_laws (.complex_away_from_log_cut E)

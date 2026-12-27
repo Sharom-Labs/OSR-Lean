@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter08.Section08_10.StatedVersion4_16Rules001To002
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.PowersOfSquares
@@ -68,7 +70,7 @@ theorem rubi08_10Version4_16Rule001BesselJClosedForm_holds_of_laws (K : PowerDer
 theorem rubi08_10Version4_16Rule001BesselJClosedForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_10Version4_16Rule001BesselJClosedForm.heads rubi08_10Version4_16Rule001BesselJClosedForm .real :=
   ⟨Section08_10.allHeadsHaveMeaning_real, fun E hE => rubi08_10Version4_16Rule001BesselJClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_10.BesselDerivativeLaws.real hE)⟩
 
-theorem rubi08_10Version4_16Rule001BesselJClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_10Version4_16Rule001BesselJClosedForm.heads rubi08_10Version4_16Rule001BesselJClosedForm .complex :=
+theorem rubi08_10Version4_16Rule001BesselJClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_10Version4_16Rule001BesselJClosedForm.heads rubi08_10Version4_16Rule001BesselJClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_10.allHeadsHaveMeaning_complex, fun E hE =>
     rubi08_10Version4_16Rule001BesselJClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_10.BesselDerivativeLaws.complex hE)⟩
 
@@ -105,7 +107,7 @@ theorem rubi08_10Version4_16Rule002BesselJReduction_holds_real : CalculusRule.Ho
   ⟨Section08_10.allHeadsHaveMeaning_real, fun E hE => rubi08_10Version4_16Rule002BesselJReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_10.BesselDerivativeLaws.real hE)
     two_ne_zero fun k (h : (0 : ℝ) < k) => by exact_mod_cast h⟩
 
-theorem rubi08_10Version4_16Rule002BesselJReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_10Version4_16Rule002BesselJReduction.heads rubi08_10Version4_16Rule002BesselJReduction .complex :=
+theorem rubi08_10Version4_16Rule002BesselJReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_10Version4_16Rule002BesselJReduction.heads rubi08_10Version4_16Rule002BesselJReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_10.allHeadsHaveMeaning_complex, fun E hE => rubi08_10Version4_16Rule002BesselJReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_10.BesselDerivativeLaws.complex hE)
     two_ne_zero fun k h => by
       have h1 : (0 : ℂ).re < (k : ℂ).re := h.2.2

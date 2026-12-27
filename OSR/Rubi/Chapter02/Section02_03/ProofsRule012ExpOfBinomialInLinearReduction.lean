@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter02.Section02_03.Lemmas
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
 import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
@@ -199,7 +201,7 @@ theorem rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate_hold
 theorem rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate_holds_real : rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate.HoldsForAllExponents .real :=
   rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section02_03.real_hasDerivAt_exponential_of_pos
 
-theorem rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate_holds_complex : rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate_holds_complex : rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section02_03.complex_hasDerivAt_exponential_of_pos
 
 end

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_05.StatedRules001To034
 public import OSR.Toolkit.PartialFractions
 public import OSR.Toolkit.PowersAsBinomialSums
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -26,12 +28,12 @@ def rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithPa
 noncomputable def rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithPairedAffineBinomialExpansion.heads : List HeadSemantics := [Heads.binomialSum]
 
 theorem rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithPairedAffineBinomialExpansion_holds_real :
-    rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithPairedAffineBinomialExpansion.HoldsForAllExponentsWithHeads rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithPairedAffineBinomialExpansion.heads .real :=
-  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+    rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithPairedAffineBinomialExpansion.HoldsForAllExponentsWithHeads rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithPairedAffineBinomialExpansion.heads .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomialSum {}
 
 theorem rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithPairedAffineBinomialExpansion_holds_complex :
-    rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithPairedAffineBinomialExpansion.HoldsForAllExponentsWithHeads rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithPairedAffineBinomialExpansion.heads .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+    rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithPairedAffineBinomialExpansion.HoldsForAllExponentsWithHeads rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithPairedAffineBinomialExpansion.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomialSum {}
 
 /-- A negative common order with distinct affine factors has only single-pole terms. -/
 def rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDistinctAffinePoles : CalculusRule :=
@@ -48,11 +50,11 @@ def rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDi
 noncomputable def rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDistinctAffinePoles.heads : List HeadSemantics := [Heads.binomial, Heads.finiteSum]
 
 theorem rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDistinctAffinePoles_holds_real :
-    rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDistinctAffinePoles.HoldsForAllExponentsWithHeads rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDistinctAffinePoles.heads .real :=
-  holdsForAllExponentsWithHeads_real_of_linear_partial_fractions "d" "e" "f" "g" "m" "m" {} (by decide)
+    rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDistinctAffinePoles.HoldsForAllExponentsWithHeads rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDistinctAffinePoles.heads .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_linear_partial_fractions "d" "e" "f" "g" "m" "m" {} (by decide)
 
 theorem rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDistinctAffinePoles_holds_complex :
-    rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDistinctAffinePoles.HoldsForAllExponentsWithHeads rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDistinctAffinePoles.heads .complex :=
-  holdsForAllExponentsWithHeads_complex_of_linear_partial_fractions "d" "e" "f" "g" "m" "m" {} (by decide)
+    rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDistinctAffinePoles.HoldsForAllExponentsWithHeads rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDistinctAffinePoles.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_linear_partial_fractions "d" "e" "f" "g" "m" "m" {} (by decide)
 
 end OSR.Rubi

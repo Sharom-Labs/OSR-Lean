@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRule084
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ConstantFactor
 
 @[expose] public section
@@ -88,7 +90,7 @@ theorem rubi04_01_02_01Rule084OneOverProductOfSqrtOfLinearInSinAndSqrtSinRewriti
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_02_01Rule084OneOverProductOfSqrtOfLinearInSinAndSqrtSinRewriting.heads], fun E _ =>
     rubi04_01_02_01Rule084OneOverProductOfSqrtOfLinearInSinAndSqrtSinRewriting_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) fun _ h => ⟨trivial, abs_pos.2 h⟩⟩
 
-theorem rubi04_01_02_01Rule084OneOverProductOfSqrtOfLinearInSinAndSqrtSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_01Rule084OneOverProductOfSqrtOfLinearInSinAndSqrtSinRewriting.heads rubi04_01_02_01Rule084OneOverProductOfSqrtOfLinearInSinAndSqrtSinRewriting .complex :=
+theorem rubi04_01_02_01Rule084OneOverProductOfSqrtOfLinearInSinAndSqrtSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_01Rule084OneOverProductOfSqrtOfLinearInSinAndSqrtSinRewriting.heads rubi04_01_02_01Rule084OneOverProductOfSqrtOfLinearInSinAndSqrtSinRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_02_01Rule084OneOverProductOfSqrtOfLinearInSinAndSqrtSinRewriting.heads], fun E _ =>
     rubi04_01_02_01Rule084OneOverProductOfSqrtOfLinearInSinAndSqrtSinRewriting_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) fun _ h => ⟨trivial, rfl, rfl, norm_pos_iff.2 h⟩⟩
 

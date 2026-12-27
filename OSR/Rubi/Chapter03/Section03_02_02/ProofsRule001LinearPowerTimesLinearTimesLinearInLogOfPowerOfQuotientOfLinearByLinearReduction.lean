@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_02.StatedRules001To019
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter03.Section03_02_02.ProofsRule001WithLinearPower
 import OSR.Toolkit.BranchCutShapes
@@ -40,8 +42,8 @@ theorem rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotie
       fun m (h : (-2 : ℝ) < m) => by linarith⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReduction.heads rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReduction.heads])
+theorem rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReduction.heads rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReduction.heads])
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E _ =>
       rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReduction_holds_of_laws _ _ (InterpretationLaws.complex_away_from_log_cut E).pow (LogDerivativeLaws.complex_away_from_log_cut E) (StrictOrderLaws.complex_away_from_log_cut E) fun m h e => by
         obtain rfl : m = -2 := eq_neg_of_add_eq_zero_left e

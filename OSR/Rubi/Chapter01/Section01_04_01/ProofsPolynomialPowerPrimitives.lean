@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules006To080
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EvenPolynomialPrimitives
 import OSR.Toolkit.ExcludedPoints
@@ -271,7 +273,7 @@ theorem rubi01_04_01Rule025PolynomialTimesPolynomialPowerClosedFormAwayFromZero_
   · exact hE Heads.derivative (by simp [rubi01_04_01Rule025PolynomialTimesPolynomialPowerClosedFormAwayFromZero.heads, rubi01_04_01Rule025PolynomialTimesPolynomialPowerClosedForm.heads]) _ rfl
   · exact agreeHeadHasItsMeaning_real (by simp [rubi01_04_01Rule025PolynomialTimesPolynomialPowerClosedFormAwayFromZero.heads, rubi01_04_01Rule025PolynomialTimesPolynomialPowerClosedForm.heads]) hE
 
-theorem rubi01_04_01Rule025PolynomialTimesPolynomialPowerClosedFormAwayFromZero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule025PolynomialTimesPolynomialPowerClosedFormAwayFromZero.heads rubi01_04_01Rule025PolynomialTimesPolynomialPowerClosedFormAwayFromZero .complex := by
+theorem rubi01_04_01Rule025PolynomialTimesPolynomialPowerClosedFormAwayFromZero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule025PolynomialTimesPolynomialPowerClosedFormAwayFromZero.heads rubi01_04_01Rule025PolynomialTimesPolynomialPowerClosedFormAwayFromZero .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_04_01Rule025PolynomialTimesPolynomialPowerClosedFormAwayFromZero.heads, rubi01_04_01Rule025PolynomialTimesPolynomialPowerClosedForm.heads, AllHeadsHaveMeaning, Heads.isPolynomial,
     Heads.polynomialCoefficient, Heads.polynomialDegree, Heads.derivative, Heads.agree], ?_⟩
   intro E hE
@@ -293,7 +295,7 @@ theorem rubi01_04_01Rule027PolynomialTimesTwoPolynomialPowersClosedFormAwayFromZ
   · exact hE Heads.derivative (by simp [rubi01_04_01Rule027PolynomialTimesTwoPolynomialPowersClosedFormAwayFromZero.heads, rubi01_04_01Rule027PolynomialTimesTwoPolynomialPowersClosedForm.heads]) _ rfl
   · exact agreeHeadHasItsMeaning_real (by simp [rubi01_04_01Rule027PolynomialTimesTwoPolynomialPowersClosedFormAwayFromZero.heads, rubi01_04_01Rule027PolynomialTimesTwoPolynomialPowersClosedForm.heads]) hE
 
-theorem rubi01_04_01Rule027PolynomialTimesTwoPolynomialPowersClosedFormAwayFromZero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule027PolynomialTimesTwoPolynomialPowersClosedFormAwayFromZero.heads rubi01_04_01Rule027PolynomialTimesTwoPolynomialPowersClosedFormAwayFromZero .complex := by
+theorem rubi01_04_01Rule027PolynomialTimesTwoPolynomialPowersClosedFormAwayFromZero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule027PolynomialTimesTwoPolynomialPowersClosedFormAwayFromZero.heads rubi01_04_01Rule027PolynomialTimesTwoPolynomialPowersClosedFormAwayFromZero .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_04_01Rule027PolynomialTimesTwoPolynomialPowersClosedFormAwayFromZero.heads, rubi01_04_01Rule027PolynomialTimesTwoPolynomialPowersClosedForm.heads, AllHeadsHaveMeaning, Heads.isPolynomial,
     Heads.polynomialCoefficient, Heads.polynomialDegree, Heads.derivative, Heads.agree], ?_⟩
   intro E hE

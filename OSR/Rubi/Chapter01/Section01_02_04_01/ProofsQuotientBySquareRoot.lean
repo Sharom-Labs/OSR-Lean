@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_04_01.StatedRules002To010AndVersion4_16Rule001
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.SquareRootCalc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.SquareRootSubstitution
@@ -73,6 +75,6 @@ theorem rubi01_02_04_01Rule004OneOverSqrtOfXPowerSumSubstitution_holds_of_laws {
 
 theorem rubi01_02_04_01Rule004OneOverSqrtOfXPowerSumSubstitution_holds_real : rubi01_02_04_01Rule004OneOverSqrtOfXPowerSumSubstitution.HoldsForAllExponents .real := rubi01_02_04_01Rule004OneOverSqrtOfXPowerSumSubstitution_holds_of_laws InterpretationLaws.real (.real _) InterpretationLawsNearPoint.real
 
-theorem rubi01_02_04_01Rule004OneOverSqrtOfXPowerSumSubstitution_holds_complex : rubi01_02_04_01Rule004OneOverSqrtOfXPowerSumSubstitution.HoldsForAllExponents .complex := rubi01_02_04_01Rule004OneOverSqrtOfXPowerSumSubstitution_holds_of_laws InterpretationLaws.complex (.complex _) InterpretationLawsNearPoint.complex
+theorem rubi01_02_04_01Rule004OneOverSqrtOfXPowerSumSubstitution_holds_complex : rubi01_02_04_01Rule004OneOverSqrtOfXPowerSumSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_04_01Rule004OneOverSqrtOfXPowerSumSubstitution_holds_of_laws InterpretationLaws.complex (.complex _) InterpretationLawsNearPoint.complex
 
 end OSR.Rubi

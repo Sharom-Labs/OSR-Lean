@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_02.StatedRules001To015
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Topology.Algebra.Polynomial
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.ReciprocalQuartic
@@ -290,8 +292,8 @@ theorem rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero_holds_real :
     rubi01_03_02Rule014PolynomialPowerSubstitution.heads]) _ rfl
   exact quartic_reciprocal_holds (PowerDerivativeLaws.realWithHeads E) hP hC hX
 
-theorem rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero_holds_complex :
-    rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero.HoldsForAllExponentsWithHeads
+theorem rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero_holds_off_all_cuts :
+    rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero.HoldsOffAllCutsWithHeads
       rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero.heads .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero.heads,
     rubi01_03_02Rule014PolynomialPowerSubstitution.heads, isPolynomial, polynomialCoefficient, polynomialDegree], ?_⟩
@@ -303,6 +305,10 @@ theorem rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero_holds_complex
   have hX := hE polynomialDegree (by simp [rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero.heads,
     rubi01_03_02Rule014PolynomialPowerSubstitution.heads]) _ rfl
   exact quartic_reciprocal_holds (PowerDerivativeLaws.complexWithHeads E) hP hC hX
+
+theorem rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero_holds_complex :
+    rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero.HoldsForAllExponentsWithHeads
+      rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero.heads .complex := .of_off_all_cuts (by decide) rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero_holds_off_all_cuts
 
 section Sample
 local notation "reciprocalRule" => rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero
@@ -535,7 +541,7 @@ private theorem reciprocal_sample_complex_heads (E : HeadInterpretation ℂ)
 
 /-- At `x=0`, `P4=1+4*x+4*x²+x⁴` and `p=-1`, the original reciprocal coordinate has a pole. -/
 theorem rubi01_03_02Rule014PolynomialPowerSubstitution_not_holds_complex :
-    ¬ rubi01_03_02Rule014PolynomialPowerSubstitution.HoldsForAllExponentsWithHeads rubi01_03_02Rule014PolynomialPowerSubstitution.heads .complex := by
+    ¬ rubi01_03_02Rule014PolynomialPowerSubstitution.HoldsForAllExponentsWithHeads rubi01_03_02Rule014PolynomialPowerSubstitution.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have hP := hE isPolynomial (by simp [rubi01_03_02Rule014PolynomialPowerSubstitution.heads]) _ rfl
@@ -551,7 +557,7 @@ theorem rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero_applies_compl
         ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation S) (PowerExtension.complexWithHeads S) v c) ∧
       ∀ᶠ x in 𝓝 (1 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation S) (PowerExtension.complexWithHeads S) (Function.update v "x" x)
         (undefinedAtZerosOf rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero.body rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero.excluded) := by
-  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero_holds_complex.1
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero_holds_off_all_cuts.1
   have hP := hE isPolynomial (by simp [rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero.heads, rubi01_03_02Rule014PolynomialPowerSubstitution.heads]) _ rfl
   have hC := hE polynomialCoefficient (by simp [rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero.heads, rubi01_03_02Rule014PolynomialPowerSubstitution.heads]) _ rfl
   have hX := hE polynomialDegree (by simp [rubi01_03_02Rule014PolynomialPowerSubstitutionAwayFromZero.heads, rubi01_03_02Rule014PolynomialPowerSubstitution.heads]) _ rfl

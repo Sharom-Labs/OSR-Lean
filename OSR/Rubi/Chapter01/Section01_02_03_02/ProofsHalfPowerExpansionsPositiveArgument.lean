@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsHalfPowerExpansionsOffCut
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.HalfPowerPositiveRange
 import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.RealPowers
@@ -30,8 +32,8 @@ def rubi01_02_03_02Rule023XPowerOverTrinomialExpansionPositiveArgument : Calculu
 noncomputable def rubi01_02_03_02Rule023XPowerOverTrinomialExpansionPositiveArgument.heads : List HeadSemantics := []
 
 theorem rubi01_02_03_02Rule023XPowerOverTrinomialExpansionPositiveArgument_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule023XPowerOverTrinomialExpansionPositiveArgument.heads rubi01_02_03_02Rule023XPowerOverTrinomialExpansionPositiveArgument .real := by
-  refine holdsForAllExponentsWithHeads_reduction_on_pos_x ⟨rfl, rfl, rfl, rfl⟩ (fun E => ?_) fun E => ?_
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule023XPowerOverTrinomialExpansionPositiveArgument.heads rubi01_02_03_02Rule023XPowerOverTrinomialExpansionPositiveArgument .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_reduction_on_pos_x ⟨rfl, rfl, rfl, rfl⟩ (fun E => ?_) fun E => ?_
   · refine branchCutsLeaveAPoint_x_of_trinomial E _ _ fun env hc ⟨t, hF⟩ => ?_
     have hn := hc (.eq (.var "n2") (.app2 .mul (.int 2) (.var "n"))) (by simp [rubi01_02_03_02Rule023XPowerOverTrinomialExpansionPositiveArgument, rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut])
     read_rule at hn
@@ -82,8 +84,8 @@ def rubi01_02_03_02Rule024XPowerOverTrinomialExpansionPositiveArgument : Calculu
 noncomputable def rubi01_02_03_02Rule024XPowerOverTrinomialExpansionPositiveArgument.heads : List HeadSemantics := []
 
 theorem rubi01_02_03_02Rule024XPowerOverTrinomialExpansionPositiveArgument_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule024XPowerOverTrinomialExpansionPositiveArgument.heads rubi01_02_03_02Rule024XPowerOverTrinomialExpansionPositiveArgument .real := by
-  refine holdsForAllExponentsWithHeads_reduction_on_pos_x ⟨rfl, rfl, rfl, rfl⟩ (fun E => ?_) fun E => ?_
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule024XPowerOverTrinomialExpansionPositiveArgument.heads rubi01_02_03_02Rule024XPowerOverTrinomialExpansionPositiveArgument .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_reduction_on_pos_x ⟨rfl, rfl, rfl, rfl⟩ (fun E => ?_) fun E => ?_
   · refine branchCutsLeaveAPoint_x_of_trinomial E _ _ fun env hc ⟨t, hF⟩ => ?_
     have hn := hc (.eq (.var "n2") (.app2 .mul (.int 2) (.var "n"))) (by simp [rubi01_02_03_02Rule024XPowerOverTrinomialExpansionPositiveArgument, rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut])
     read_rule at hn

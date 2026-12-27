@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_03_12.StatedRules001To010
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCutOpenMap
 import OSR.Toolkit.IntegerLiterals
@@ -172,7 +174,7 @@ theorem rubi04_03_12Rule001PowerOfTanOfQuadraticUnevaluated_holds_of_laws (I : F
 theorem rubi04_03_12Rule001PowerOfTanOfQuadraticUnevaluated_holds_real : rubi04_03_12Rule001PowerOfTanOfQuadraticUnevaluated.HoldsForAllExponents .real :=
   rubi04_03_12Rule001PowerOfTanOfQuadraticUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_03_12Rule001PowerOfTanOfQuadraticUnevaluated_holds_complex : rubi04_03_12Rule001PowerOfTanOfQuadraticUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_03_12Rule001PowerOfTanOfQuadraticUnevaluated_holds_complex : rubi04_03_12Rule001PowerOfTanOfQuadraticUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_12Rule001PowerOfTanOfQuadraticUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -190,7 +192,7 @@ theorem rubi04_03_12Rule002PowerOfCotOfQuadraticUnevaluated_holds_of_laws (I : F
 theorem rubi04_03_12Rule002PowerOfCotOfQuadraticUnevaluated_holds_real : rubi04_03_12Rule002PowerOfCotOfQuadraticUnevaluated.HoldsForAllExponents .real :=
   rubi04_03_12Rule002PowerOfCotOfQuadraticUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_03_12Rule002PowerOfCotOfQuadraticUnevaluated_holds_complex : rubi04_03_12Rule002PowerOfCotOfQuadraticUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_03_12Rule002PowerOfCotOfQuadraticUnevaluated_holds_complex : rubi04_03_12Rule002PowerOfCotOfQuadraticUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_12Rule002PowerOfCotOfQuadraticUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -209,7 +211,7 @@ theorem rubi04_03_12Rule009LinearPowerTimesPowerOfTanOfQuadraticUnevaluated_hold
 theorem rubi04_03_12Rule009LinearPowerTimesPowerOfTanOfQuadraticUnevaluated_holds_real : rubi04_03_12Rule009LinearPowerTimesPowerOfTanOfQuadraticUnevaluated.HoldsForAllExponents .real :=
   rubi04_03_12Rule009LinearPowerTimesPowerOfTanOfQuadraticUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_03_12Rule009LinearPowerTimesPowerOfTanOfQuadraticUnevaluated_holds_complex : rubi04_03_12Rule009LinearPowerTimesPowerOfTanOfQuadraticUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_03_12Rule009LinearPowerTimesPowerOfTanOfQuadraticUnevaluated_holds_complex : rubi04_03_12Rule009LinearPowerTimesPowerOfTanOfQuadraticUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_12Rule009LinearPowerTimesPowerOfTanOfQuadraticUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -221,7 +223,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi04_03_12Rule010LinearPowerTimesPowerOfCotOfQuadraticUnevaluated_holds_real : rubi04_03_12Rule010LinearPowerTimesPowerOfCotOfQuadraticUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi04_03_12Rule010LinearPowerTimesPowerOfCotOfQuadraticUnevaluated_holds_complex : rubi04_03_12Rule010LinearPowerTimesPowerOfCotOfQuadraticUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_03_12Rule010LinearPowerTimesPowerOfCotOfQuadraticUnevaluated_holds_complex : rubi04_03_12Rule010LinearPowerTimesPowerOfCotOfQuadraticUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 end

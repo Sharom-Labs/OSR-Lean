@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_05_01.StatedRules001To036
 public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Chapter05.Section05_05_01.ProofsRules001To020ByReduction -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.InverseSecantSubstitution
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.ReductionTwoIntegrals
@@ -59,7 +61,7 @@ theorem rubi05_05_01Rule001ArcsecReduction_holds_of_laws [CharZero 𝕜] (L : In
 theorem rubi05_05_01Rule001ArcsecReduction_holds_real_with_heads : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule001ArcsecReduction.heads rubi05_05_01Rule001ArcsecReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_01Rule001ArcsecReduction.heads], fun E _ => rubi05_05_01Rule001ArcsecReduction_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi05_05_01Rule001ArcsecReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule001ArcsecReduction.heads rubi05_05_01Rule001ArcsecReduction .complex :=
+theorem rubi05_05_01Rule001ArcsecReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule001ArcsecReduction.heads rubi05_05_01Rule001ArcsecReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_01Rule001ArcsecReduction.heads], fun E _ => rubi05_05_01Rule001ArcsecReduction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
 
 noncomputable def rubi05_05_01Rule002ArccscReduction.heads : List HeadSemantics := []
@@ -101,7 +103,7 @@ theorem rubi05_05_01Rule002ArccscReduction_holds_of_laws [CharZero 𝕜] (L : In
 theorem rubi05_05_01Rule002ArccscReduction_holds_real_with_heads : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule002ArccscReduction.heads rubi05_05_01Rule002ArccscReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_01Rule002ArccscReduction.heads], fun E _ => rubi05_05_01Rule002ArccscReduction_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi05_05_01Rule002ArccscReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule002ArccscReduction.heads rubi05_05_01Rule002ArccscReduction .complex :=
+theorem rubi05_05_01Rule002ArccscReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule002ArccscReduction.heads rubi05_05_01Rule002ArccscReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_01Rule002ArccscReduction.heads], fun E _ => rubi05_05_01Rule002ArccscReduction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
 
 noncomputable def rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction.heads : List HeadSemantics := []
@@ -158,7 +160,7 @@ theorem rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction_holds_of_laws [Cha
 theorem rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction_holds_real_with_heads : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction.heads rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction.heads], fun E _ => rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction.heads rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction .complex :=
+theorem rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction.heads rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction.heads], fun E _ => rubi05_05_01Rule007XPowerTimesLinearInArcsecReduction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
 
 noncomputable def rubi05_05_01Rule008XPowerTimesLinearInArccscReduction.heads : List HeadSemantics := []
@@ -215,7 +217,7 @@ theorem rubi05_05_01Rule008XPowerTimesLinearInArccscReduction_holds_of_laws [Cha
 theorem rubi05_05_01Rule008XPowerTimesLinearInArccscReduction_holds_real_with_heads : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule008XPowerTimesLinearInArccscReduction.heads rubi05_05_01Rule008XPowerTimesLinearInArccscReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_01Rule008XPowerTimesLinearInArccscReduction.heads], fun E _ => rubi05_05_01Rule008XPowerTimesLinearInArccscReduction_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi05_05_01Rule008XPowerTimesLinearInArccscReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule008XPowerTimesLinearInArccscReduction.heads rubi05_05_01Rule008XPowerTimesLinearInArccscReduction .complex :=
+theorem rubi05_05_01Rule008XPowerTimesLinearInArccscReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule008XPowerTimesLinearInArccscReduction.heads rubi05_05_01Rule008XPowerTimesLinearInArccscReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_01Rule008XPowerTimesLinearInArccscReduction.heads], fun E _ => rubi05_05_01Rule008XPowerTimesLinearInArccscReduction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
 
 end

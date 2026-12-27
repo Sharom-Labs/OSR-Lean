@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRule011
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerPowerShift
 import OSR.Toolkit.ReductionFormula
 
@@ -80,6 +82,6 @@ theorem rubi04_05_02_02Rule011CscTimesTwoPowersOfLinearInCscReduction_holds_of_l
 
 theorem rubi04_05_02_02Rule011CscTimesTwoPowersOfLinearInCscReduction_holds_real : rubi04_05_02_02Rule011CscTimesTwoPowersOfLinearInCscReduction.HoldsForAllExponents .real := rubi04_05_02_02Rule011CscTimesTwoPowersOfLinearInCscReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_05_02_02Rule011CscTimesTwoPowersOfLinearInCscReduction_holds_complex : rubi04_05_02_02Rule011CscTimesTwoPowersOfLinearInCscReduction.HoldsForAllExponents .complex := rubi04_05_02_02Rule011CscTimesTwoPowersOfLinearInCscReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi04_05_02_02Rule011CscTimesTwoPowersOfLinearInCscReduction_holds_complex : rubi04_05_02_02Rule011CscTimesTwoPowersOfLinearInCscReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_05_02_02Rule011CscTimesTwoPowersOfLinearInCscReduction_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

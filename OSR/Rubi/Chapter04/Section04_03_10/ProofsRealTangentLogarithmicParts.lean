@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules001To024AndUnreleasedRule027
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.Toolkit
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.RealPowers
@@ -178,7 +180,7 @@ def rubi04_03_10Rule001LinearPowerTimesTanReductionRealLogarithmicParts : Calcul
 def rubi04_03_10Rule001LinearPowerTimesTanReductionRealLogarithmicParts.heads : List HeadSemantics := []
 
 theorem rubi04_03_10Rule001LinearPowerTimesTanReductionRealLogarithmicParts_holds_real :
-    rubi04_03_10Rule001LinearPowerTimesTanReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule001LinearPowerTimesTanReductionRealLogarithmicParts.heads .real := by
+    rubi04_03_10Rule001LinearPowerTimesTanReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule001LinearPowerTimesTanReductionRealLogarithmicParts.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule001LinearPowerTimesTanReductionRealLogarithmicParts.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_10Rule001LinearPowerTimesTanReduction true false
 
@@ -190,7 +192,7 @@ def rubi04_03_10Rule002LinearPowerTimesTanReductionRealLogarithmicParts : Calcul
 def rubi04_03_10Rule002LinearPowerTimesTanReductionRealLogarithmicParts.heads : List HeadSemantics := []
 
 theorem rubi04_03_10Rule002LinearPowerTimesTanReductionRealLogarithmicParts_holds_real :
-    rubi04_03_10Rule002LinearPowerTimesTanReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule002LinearPowerTimesTanReductionRealLogarithmicParts.heads .real := by
+    rubi04_03_10Rule002LinearPowerTimesTanReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule002LinearPowerTimesTanReductionRealLogarithmicParts.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule002LinearPowerTimesTanReductionRealLogarithmicParts.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_10Rule002LinearPowerTimesTanReduction true false
 
@@ -202,7 +204,7 @@ def rubi04_03_10Rule003LinearPowerTimesTanReductionRealLogarithmicParts : Calcul
 def rubi04_03_10Rule003LinearPowerTimesTanReductionRealLogarithmicParts.heads : List HeadSemantics := []
 
 theorem rubi04_03_10Rule003LinearPowerTimesTanReductionRealLogarithmicParts_holds_real :
-    rubi04_03_10Rule003LinearPowerTimesTanReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule003LinearPowerTimesTanReductionRealLogarithmicParts.heads .real := by
+    rubi04_03_10Rule003LinearPowerTimesTanReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule003LinearPowerTimesTanReductionRealLogarithmicParts.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule003LinearPowerTimesTanReductionRealLogarithmicParts.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_10Rule003LinearPowerTimesTanReduction false false
 
@@ -214,7 +216,7 @@ def rubi04_03_10Rule004LinearPowerTimesTanReductionRealLogarithmicParts : Calcul
 def rubi04_03_10Rule004LinearPowerTimesTanReductionRealLogarithmicParts.heads : List HeadSemantics := []
 
 theorem rubi04_03_10Rule004LinearPowerTimesTanReductionRealLogarithmicParts_holds_real :
-    rubi04_03_10Rule004LinearPowerTimesTanReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule004LinearPowerTimesTanReductionRealLogarithmicParts.heads .real := by
+    rubi04_03_10Rule004LinearPowerTimesTanReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule004LinearPowerTimesTanReductionRealLogarithmicParts.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule004LinearPowerTimesTanReductionRealLogarithmicParts.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_10Rule004LinearPowerTimesTanReduction false false
 
@@ -226,7 +228,7 @@ def rubi04_03_10Rule017LinearPowerOverLinearInTanReductionRealLogarithmicParts :
 def rubi04_03_10Rule017LinearPowerOverLinearInTanReductionRealLogarithmicParts.heads : List HeadSemantics := []
 
 theorem rubi04_03_10Rule017LinearPowerOverLinearInTanReductionRealLogarithmicParts_holds_real :
-    rubi04_03_10Rule017LinearPowerOverLinearInTanReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule017LinearPowerOverLinearInTanReductionRealLogarithmicParts.heads .real := by
+    rubi04_03_10Rule017LinearPowerOverLinearInTanReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule017LinearPowerOverLinearInTanReductionRealLogarithmicParts.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule017LinearPowerOverLinearInTanReductionRealLogarithmicParts.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_10Rule017LinearPowerOverLinearInTanReduction true true
 
@@ -238,7 +240,7 @@ def rubi04_03_10Rule018LinearPowerOverLinearInTanReductionRealLogarithmicParts :
 def rubi04_03_10Rule018LinearPowerOverLinearInTanReductionRealLogarithmicParts.heads : List HeadSemantics := []
 
 theorem rubi04_03_10Rule018LinearPowerOverLinearInTanReductionRealLogarithmicParts_holds_real :
-    rubi04_03_10Rule018LinearPowerOverLinearInTanReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule018LinearPowerOverLinearInTanReductionRealLogarithmicParts.heads .real := by
+    rubi04_03_10Rule018LinearPowerOverLinearInTanReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule018LinearPowerOverLinearInTanReductionRealLogarithmicParts.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule018LinearPowerOverLinearInTanReductionRealLogarithmicParts.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_10Rule018LinearPowerOverLinearInTanReduction false true
 

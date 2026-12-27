@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_06.StatedRules001To022AndUnreleasedRule022AndVersion4_16Rules011To019
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReciprocalRootBase
 import OSR.Toolkit.ReciprocalRootPolynomial
 
@@ -47,7 +49,7 @@ theorem rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstituti
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower.heads, Heads.denominator, Heads.isPolynomial, Heads.polynomialDegree], fun E hE => rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) (hE Heads.denominator (by simp [rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower.heads]) _ rfl)
     (hE Heads.isPolynomial (by simp [rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower.heads]) _ rfl)⟩
 
-theorem rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower.heads rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower .complex :=
+theorem rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower.heads rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower.heads, Heads.denominator, Heads.isPolynomial, Heads.polynomialDegree], fun E hE => rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) (hE Heads.denominator (by simp [rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower.heads]) _ rfl)
     (hE Heads.isPolynomial (by simp [rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_02_03_06Rule016XPowerTimesPolynomialTimesTrinomialPowerSubstitutionScaleInsidePower.heads]) _ rfl)⟩
 

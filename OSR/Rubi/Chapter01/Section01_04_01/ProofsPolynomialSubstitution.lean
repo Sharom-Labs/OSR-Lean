@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules022To061
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.FlatSubstitution
 import OSR.Toolkit.SubstitutionDomain
@@ -77,7 +79,7 @@ theorem rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitutio
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree, Heads.identicallyEqual, Heads.derivative], fun E hE =>
     rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.derivative (by simp [rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution.heads rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution .complex :=
+theorem rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution.heads rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree, Heads.identicallyEqual, Heads.derivative], fun E hE =>
     rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.derivative (by simp [rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution.heads]) _ rfl)⟩
 
@@ -141,7 +143,7 @@ theorem rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstituti
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree, Heads.identicallyEqual, Heads.derivative], fun E hE =>
     rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.derivative (by simp [rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution.heads rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution .complex :=
+theorem rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution.heads rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree, Heads.identicallyEqual, Heads.derivative], fun E hE =>
     rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution.heads]) _ rfl) (hE Heads.derivative (by simp [rubi01_04_01Rule029PolynomialTimesPowerOfTrinomialInPolynomialSubstitution.heads]) _ rfl)⟩
 

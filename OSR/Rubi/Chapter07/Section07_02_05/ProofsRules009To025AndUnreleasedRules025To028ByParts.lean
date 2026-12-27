@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_05.StatedRules005To029AndUnreleasedRules023To029
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.SharedIntegrals
 
@@ -65,7 +67,7 @@ theorem rubi07_02_05Rule009TwoLinearPowersTimesPowerOfLinearInArccoshByParts_hol
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05Rule009TwoLinearPowersTimesPowerOfLinearInArccoshByParts.heads], fun E _ => rubi07_02_05Rule009TwoLinearPowersTimesPowerOfLinearInArccoshByParts_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)
       (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_05Rule009TwoLinearPowersTimesPowerOfLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule009TwoLinearPowersTimesPowerOfLinearInArccoshByParts.heads rubi07_02_05Rule009TwoLinearPowersTimesPowerOfLinearInArccoshByParts .complex :=
+theorem rubi07_02_05Rule009TwoLinearPowersTimesPowerOfLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule009TwoLinearPowersTimesPowerOfLinearInArccoshByParts.heads rubi07_02_05Rule009TwoLinearPowersTimesPowerOfLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05Rule009TwoLinearPowersTimesPowerOfLinearInArccoshByParts.heads], fun E _ => rubi07_02_05Rule009TwoLinearPowersTimesPowerOfLinearInArccoshByParts_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
@@ -118,7 +120,7 @@ theorem rubi07_02_05Rule010QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSq
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05Rule010QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts.heads], fun E _ => rubi07_02_05Rule010QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads
       E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_05Rule010QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule010QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts.heads rubi07_02_05Rule010QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts .complex :=
+theorem rubi07_02_05Rule010QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule010QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts.heads rubi07_02_05Rule010QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05Rule010QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts.heads], fun E _ => rubi07_02_05Rule010QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
@@ -158,7 +160,7 @@ theorem rubi07_02_05Rule014ThreeLinearPowersTimesLinearInArccoshByParts_holds_re
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05Rule014ThreeLinearPowersTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_05Rule014ThreeLinearPowersTimesLinearInArccoshByParts_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads
       E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_05Rule014ThreeLinearPowersTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule014ThreeLinearPowersTimesLinearInArccoshByParts.heads rubi07_02_05Rule014ThreeLinearPowersTimesLinearInArccoshByParts .complex :=
+theorem rubi07_02_05Rule014ThreeLinearPowersTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule014ThreeLinearPowersTimesLinearInArccoshByParts.heads rubi07_02_05Rule014ThreeLinearPowersTimesLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05Rule014ThreeLinearPowersTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_05Rule014ThreeLinearPowersTimesLinearInArccoshByParts_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
@@ -198,7 +200,7 @@ theorem rubi07_02_05Rule025TwoLinearPowersTimesLinearInArccoshByParts_holds_real
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05Rule025TwoLinearPowersTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_05Rule025TwoLinearPowersTimesLinearInArccoshByParts_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads
       E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_05Rule025TwoLinearPowersTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule025TwoLinearPowersTimesLinearInArccoshByParts.heads rubi07_02_05Rule025TwoLinearPowersTimesLinearInArccoshByParts .complex :=
+theorem rubi07_02_05Rule025TwoLinearPowersTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule025TwoLinearPowersTimesLinearInArccoshByParts.heads rubi07_02_05Rule025TwoLinearPowersTimesLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05Rule025TwoLinearPowersTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_05Rule025TwoLinearPowersTimesLinearInArccoshByParts_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
@@ -251,7 +253,7 @@ theorem rubi07_02_05UnreleasedRule025TwoLinearPowersTimesPowerOfLinearInArccoshB
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05UnreleasedRule025TwoLinearPowersTimesPowerOfLinearInArccoshByParts.heads], fun E _ => rubi07_02_05UnreleasedRule025TwoLinearPowersTimesPowerOfLinearInArccoshByParts_holds_of_laws (.realWithHeads E)
       (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_05UnreleasedRule025TwoLinearPowersTimesPowerOfLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05UnreleasedRule025TwoLinearPowersTimesPowerOfLinearInArccoshByParts.heads rubi07_02_05UnreleasedRule025TwoLinearPowersTimesPowerOfLinearInArccoshByParts .complex :=
+theorem rubi07_02_05UnreleasedRule025TwoLinearPowersTimesPowerOfLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05UnreleasedRule025TwoLinearPowersTimesPowerOfLinearInArccoshByParts.heads rubi07_02_05UnreleasedRule025TwoLinearPowersTimesPowerOfLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05UnreleasedRule025TwoLinearPowersTimesPowerOfLinearInArccoshByParts.heads], fun E _ => rubi07_02_05UnreleasedRule025TwoLinearPowersTimesPowerOfLinearInArccoshByParts_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
@@ -305,7 +307,7 @@ theorem rubi07_02_05UnreleasedRule026QuadraticPowerTimesPowerOfLinearInArccoshOv
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05UnreleasedRule026QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts.heads], fun E _ => rubi07_02_05UnreleasedRule026QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts_holds_of_laws (.realWithHeads E)
       (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_05UnreleasedRule026QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05UnreleasedRule026QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts.heads rubi07_02_05UnreleasedRule026QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts .complex :=
+theorem rubi07_02_05UnreleasedRule026QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05UnreleasedRule026QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts.heads rubi07_02_05UnreleasedRule026QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05UnreleasedRule026QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts.heads], fun E _ => rubi07_02_05UnreleasedRule026QuadraticPowerTimesPowerOfLinearInArccoshOverLinearSquaredByParts_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
@@ -346,7 +348,7 @@ theorem rubi07_02_05UnreleasedRule027ThreeLinearPowersTimesLinearInArccoshByPart
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05UnreleasedRule027ThreeLinearPowersTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_05UnreleasedRule027ThreeLinearPowersTimesLinearInArccoshByParts_holds_of_laws (.realWithHeads E)
       (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_05UnreleasedRule027ThreeLinearPowersTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05UnreleasedRule027ThreeLinearPowersTimesLinearInArccoshByParts.heads rubi07_02_05UnreleasedRule027ThreeLinearPowersTimesLinearInArccoshByParts .complex :=
+theorem rubi07_02_05UnreleasedRule027ThreeLinearPowersTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05UnreleasedRule027ThreeLinearPowersTimesLinearInArccoshByParts.heads rubi07_02_05UnreleasedRule027ThreeLinearPowersTimesLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05UnreleasedRule027ThreeLinearPowersTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_05UnreleasedRule027ThreeLinearPowersTimesLinearInArccoshByParts_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
@@ -387,7 +389,7 @@ theorem rubi07_02_05UnreleasedRule028TwoLinearPowersTimesLinearInArccoshByParts_
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05UnreleasedRule028TwoLinearPowersTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_05UnreleasedRule028TwoLinearPowersTimesLinearInArccoshByParts_holds_of_laws (.realWithHeads E)
       (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_05UnreleasedRule028TwoLinearPowersTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05UnreleasedRule028TwoLinearPowersTimesLinearInArccoshByParts.heads rubi07_02_05UnreleasedRule028TwoLinearPowersTimesLinearInArccoshByParts .complex :=
+theorem rubi07_02_05UnreleasedRule028TwoLinearPowersTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05UnreleasedRule028TwoLinearPowersTimesLinearInArccoshByParts.heads rubi07_02_05UnreleasedRule028TwoLinearPowersTimesLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05UnreleasedRule028TwoLinearPowersTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_05UnreleasedRule028TwoLinearPowersTimesLinearInArccoshByParts_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 

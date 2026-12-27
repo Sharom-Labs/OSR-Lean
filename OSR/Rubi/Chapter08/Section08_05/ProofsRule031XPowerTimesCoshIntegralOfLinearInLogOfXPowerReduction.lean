@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_05.StatedRules001To031
 public import OSR.Toolkit.IntegralFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_05.Lemmas
 import OSR.Rubi.Stated.Common
@@ -76,8 +78,8 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- `rubi08_05Rule031XPowerTimesCoshIntegralOfLinearInLogOfXPowerReduction` over ℂ, off the branch cuts. -/
-theorem rubi08_05Rule031XPowerTimesCoshIntegralOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule031XPowerTimesCoshIntegralOfLinearInLogOfXPowerReduction.heads rubi08_05Rule031XPowerTimesCoshIntegralOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) Section08_05.coshIntegral_allHeadsHaveMeaning_complex
+theorem rubi08_05Rule031XPowerTimesCoshIntegralOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule031XPowerTimesCoshIntegralOfLinearInLogOfXPowerReduction.heads rubi08_05Rule031XPowerTimesCoshIntegralOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) Section08_05.coshIntegral_allHeadsHaveMeaning_complex
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_05Rule031XPowerTimesCoshIntegralOfLinearInLogOfXPowerReduction]) (by simp [rubi08_05Rule031XPowerTimesCoshIntegralOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let H := Section08_05.coshIntegral_derivativeLaws_complex hE

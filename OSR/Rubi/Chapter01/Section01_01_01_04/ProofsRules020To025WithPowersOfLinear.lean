@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules017To036WithPowersOfLinear
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 
 @[expose] public section
@@ -19,8 +21,8 @@ open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
 /-- 1.1.1.4 #24 fails over `ℝ` at `e = 0`, `m = -3`, with `1` for every other parameter: the
 integrand is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction_not_holds_real : ¬rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction.HoldsForAllExponents .real := by
-  show ¬rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction.HoldsForAllExponents .real
+theorem rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction_not_holds_real : ¬rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction.HoldsForAllExponents .real := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts_real <| by
+  show ¬rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction.HoldsOffAllCuts .real
   intro h
   obtain ⟨Φ, hΦ⟩ := RealCounterexample.exists_result_defined_at_one
     rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction h (by simp [rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction, List.lookup])
@@ -113,7 +115,7 @@ theorem rubi01_01_01_04Rule023TwoSqrtsOfLinearOverProductOfLinearAndSqrtLinearEx
 
 theorem rubi01_01_01_04Rule023TwoSqrtsOfLinearOverProductOfLinearAndSqrtLinearExpansion_holds_real : rubi01_01_01_04Rule023TwoSqrtsOfLinearOverProductOfLinearAndSqrtLinearExpansion.HoldsForAllExponents .real := rubi01_01_01_04Rule023TwoSqrtsOfLinearOverProductOfLinearAndSqrtLinearExpansion_holds_of_laws InterpretationLawsNearPoint.real
 
-theorem rubi01_01_01_04Rule023TwoSqrtsOfLinearOverProductOfLinearAndSqrtLinearExpansion_holds_complex : rubi01_01_01_04Rule023TwoSqrtsOfLinearOverProductOfLinearAndSqrtLinearExpansion.HoldsForAllExponents .complex := rubi01_01_01_04Rule023TwoSqrtsOfLinearOverProductOfLinearAndSqrtLinearExpansion_holds_of_laws InterpretationLawsNearPoint.complex
+theorem rubi01_01_01_04Rule023TwoSqrtsOfLinearOverProductOfLinearAndSqrtLinearExpansion_holds_complex : rubi01_01_01_04Rule023TwoSqrtsOfLinearOverProductOfLinearAndSqrtLinearExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_01_04Rule023TwoSqrtsOfLinearOverProductOfLinearAndSqrtLinearExpansion_holds_of_laws InterpretationLawsNearPoint.complex
 
 end
 
@@ -203,7 +205,7 @@ theorem rubi01_01_01_04Rule020LinearPowerTimesThreeSqrtsOfLinearReduction_holds_
 
 theorem rubi01_01_01_04Rule020LinearPowerTimesThreeSqrtsOfLinearReduction_holds_real : rubi01_01_01_04Rule020LinearPowerTimesThreeSqrtsOfLinearReduction.HoldsForAllExponents .real := rubi01_01_01_04Rule020LinearPowerTimesThreeSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi01_01_01_04Rule020LinearPowerTimesThreeSqrtsOfLinearReduction_holds_complex : rubi01_01_01_04Rule020LinearPowerTimesThreeSqrtsOfLinearReduction.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_04Rule020LinearPowerTimesThreeSqrtsOfLinearReduction_holds_complex : rubi01_01_01_04Rule020LinearPowerTimesThreeSqrtsOfLinearReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi01_01_01_04Rule020LinearPowerTimesThreeSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.complex .complex .complex
 
 theorem rubi01_01_01_04Rule022LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) (E : QuadraticRadicandNonzeroLaw I) :
@@ -279,7 +281,7 @@ theorem rubi01_01_01_04Rule022LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearRedu
 
 theorem rubi01_01_01_04Rule022LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction_holds_real : rubi01_01_01_04Rule022LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction.HoldsForAllExponents .real := rubi01_01_01_04Rule022LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi01_01_01_04Rule022LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction_holds_complex : rubi01_01_01_04Rule022LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_04Rule022LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction_holds_complex : rubi01_01_01_04Rule022LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi01_01_01_04Rule022LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReduction_holds_of_laws InterpretationLaws.complex .complex .complex
 
 end

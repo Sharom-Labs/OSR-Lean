@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules005To041AndVersion4_16Rule006
 public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Chapter01.Section01_02_03_02.Lemmas.Provenance -- shake: keep (proof discovery)
@@ -14,6 +15,7 @@ import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules015To016OfXPowerAndTrino
 import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules019To020OfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules023To025OfXPowerAndTrinomialByExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules026To027OfXPower -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.PowerWeight
 
 @[expose] public section
@@ -57,6 +59,6 @@ theorem rubi01_02_03_02Rule027XPowerTimesTrinomialPowerSubstitution_holds_of_law
 
 theorem rubi01_02_03_02Rule027XPowerTimesTrinomialPowerSubstitution_holds_real : rubi01_02_03_02Rule027XPowerTimesTrinomialPowerSubstitution.HoldsForAllExponents .real := rubi01_02_03_02Rule027XPowerTimesTrinomialPowerSubstitution_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_03_02Rule027XPowerTimesTrinomialPowerSubstitution_holds_complex : rubi01_02_03_02Rule027XPowerTimesTrinomialPowerSubstitution.HoldsForAllExponents .complex := rubi01_02_03_02Rule027XPowerTimesTrinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_03_02Rule027XPowerTimesTrinomialPowerSubstitution_holds_complex : rubi01_02_03_02Rule027XPowerTimesTrinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_03_02Rule027XPowerTimesTrinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

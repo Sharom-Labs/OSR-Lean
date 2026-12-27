@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules084To128WithRootsOfQuadraticAndGeneralForms
 public import OSR.Toolkit.LocallyConstantFactor
 public import OSR.Toolkit.SquareRootCalc
 public import OSR.Toolkit.SubstitutionBoundaryTerm
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.SquareRootSubstitution
 
@@ -40,6 +42,6 @@ theorem rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitution_hol
 
 theorem rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitution_holds_real : rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitution.HoldsForAllExponents .real := rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitution_holds_of_laws InterpretationLaws.real (.real _) (.realWithHeads FieldInterpretation.real.ext) NonintegerPowerImpliesAllPowers.real
 
-theorem rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitution_holds_complex : rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitution.HoldsForAllExponents .complex := rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitution_holds_of_laws InterpretationLaws.complex (.complex _) (.complexWithHeads FieldInterpretation.complex.ext) NonintegerPowerImpliesAllPowers.complex
+theorem rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitution_holds_complex : rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitution_holds_of_laws InterpretationLaws.complex (.complex _) (.complexWithHeads FieldInterpretation.complex.ext) NonintegerPowerImpliesAllPowers.complex
 
 end OSR.Rubi

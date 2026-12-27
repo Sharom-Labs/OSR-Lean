@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules003To058
 public import OSR.Toolkit.PolyLog
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
@@ -67,7 +69,7 @@ theorem rubi03_03Rule058PolylogOfLinearTimesPowerOfLinearInLogOfLinearPowerOverL
       (PolyLogDerivativeLaws.real (hE.of_single_head (by simp [rubi03_03Rule058PolylogOfLinearTimesPowerOfLinearInLogOfLinearPowerOverLinearSubstitution.heads])))⟩
 
 /-- RUBI 3.3 #48, over ℂ. -/
-theorem rubi03_03Rule058PolylogOfLinearTimesPowerOfLinearInLogOfLinearPowerOverLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule058PolylogOfLinearTimesPowerOfLinearInLogOfLinearPowerOverLinearSubstitution.heads rubi03_03Rule058PolylogOfLinearTimesPowerOfLinearInLogOfLinearPowerOverLinearSubstitution .complex :=
+theorem rubi03_03Rule058PolylogOfLinearTimesPowerOfLinearInLogOfLinearPowerOverLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule058PolylogOfLinearTimesPowerOfLinearInLogOfLinearPowerOverLinearSubstitution.heads rubi03_03Rule058PolylogOfLinearTimesPowerOfLinearInLogOfLinearPowerOverLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi03_03Rule058PolylogOfLinearTimesPowerOfLinearInLogOfLinearPowerOverLinearSubstitution.heads, Heads.polyLog],
     fun E hE => rubi03_03Rule058PolylogOfLinearTimesPowerOfLinearInLogOfLinearPowerOverLinearSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi03_03Rule058PolylogOfLinearTimesPowerOfLinearInLogOfLinearPowerOverLinearSubstitution.heads])))⟩

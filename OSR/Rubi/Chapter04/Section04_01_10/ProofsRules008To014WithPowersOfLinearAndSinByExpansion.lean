@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules001To037
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.WeakerConditions
@@ -233,7 +235,7 @@ theorem rubi04_01_10Rule014LinearPowerTimesSinSquaredExpansion_holds_of_laws (I 
 theorem rubi04_01_10Rule014LinearPowerTimesSinSquaredExpansion_holds_real : rubi04_01_10Rule014LinearPowerTimesSinSquaredExpansion.HoldsForAllExponents .real :=
   rubi04_01_10Rule014LinearPowerTimesSinSquaredExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_01_10Rule014LinearPowerTimesSinSquaredExpansion_holds_complex : rubi04_01_10Rule014LinearPowerTimesSinSquaredExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_01_10Rule014LinearPowerTimesSinSquaredExpansion_holds_complex : rubi04_01_10Rule014LinearPowerTimesSinSquaredExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_10Rule014LinearPowerTimesSinSquaredExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end

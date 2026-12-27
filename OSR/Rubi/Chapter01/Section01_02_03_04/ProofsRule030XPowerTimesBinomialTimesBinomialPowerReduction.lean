@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules027To038OfXPowerTimesBinomialTimesPower
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.SymbolicDerivative.RealLaws
@@ -214,8 +216,10 @@ theorem rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNond
 theorem rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate_holds_real : rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate_holds_complex : rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate_holds_off_all_cuts : rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate_holds_complex : rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -223,8 +227,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReduction_holds_complex : rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "f")) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "n")) (.var "p")) (.var "m")) (.int 1))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReduction_holds_complex : rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "f")) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "n")) (.var "p")) (.var "m")) (.int 1))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1))) (.int 0))]
     (by simp [rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReduction, rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.var "n2") (.app2 .mul (.int 2) (.var "n"))) (by simp [rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReduction])
@@ -245,10 +249,10 @@ theorem OSR.Rubi.rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerRedu
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate_holds_complex
+    rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReduction_holds_real : rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "f")) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "n")) (.var "p")) (.var "m")) (.int 1))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReduction_holds_real : rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "f")) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "n")) (.var "p")) (.var "m")) (.int 1))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1))) (.int 0))]
     (by simp [rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReduction, rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.var "n2") (.app2 .mul (.int 2) (.var "n"))) (by simp [rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReduction])
@@ -268,7 +272,7 @@ theorem OSR.Rubi.rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerRedu
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate_holds_real
+    rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReduction_holds_real_integer_exponents : rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_02_03_04Rule030XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "f")) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "n")) (.var "p")) (.var "m")) (.int 1))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1)))) (.int 1))) (.int 0))]

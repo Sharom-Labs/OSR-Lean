@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_02.StatedRules001To018OfPowersOfFresnelSAndFresnelC
 public import OSR.Toolkit.RealLogarithmicIntegralParts
 import OSR.Toolkit.ErrorIntegrals

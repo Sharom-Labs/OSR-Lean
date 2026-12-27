@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BinomialQuotient
 import OSR.Toolkit.EulerShiftCovers
 import OSR.Toolkit.InverseTangentSubstitution
@@ -44,8 +46,8 @@ def rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionPositiveBase : Cal
 def rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionPositiveBase.heads : List HeadSemantics := []
 
 theorem rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionPositiveBase_holds_real :
-    rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionPositiveBase.heads .real := by
-  refine holdsForAllExponentsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩
+    rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionPositiveBase.heads .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionPositiveBase.heads]) ?_ ?_
   · intro E env hc _
     have L := InterpretationLaws.realWithHeads E

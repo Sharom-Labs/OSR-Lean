@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.Nonconstant
 public import OSR.Rubi.Chapter01.Section01_03_03.StatedRules022To023
 import Mathlib.Analysis.Complex.CauchyIntegral
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocallyConstantBases
@@ -75,7 +77,7 @@ private theorem extraction_sample_body (four : Bool) :
     intValue_complex_four, h₁, h₂, h₃, h₄, extractionSampleBase] at hx ⊢ <;> simp [show x ≠ 0 from h0, hx]
 
 private theorem extraction_sample_refutes (four : Bool) :
-    ¬ (extractionOriginal four).HoldsForAllExponents .complex := by
+    ¬ (extractionOriginal four).HoldsOffAllCuts .complex := by
   cases four <;> apply not_reductionHoldsForAllExponents_of_result_not_defined extractionSample (-1)
     (extraction_sample_guards .none _) (extraction_sample_body _)
   all_goals
@@ -90,11 +92,11 @@ private theorem extraction_sample_refutes (four : Bool) :
 
 /-- At `x=-1` the source is positive but the extracted power of `x` has exponent `1/2`. -/
 theorem rubi01_03_03Rule022PowerOfXPowerSumRewriting_not_holds_complex :
-    ¬ rubi01_03_03Rule022PowerOfXPowerSumRewriting.HoldsForAllExponents .complex := extraction_sample_refutes false
+    ¬ rubi01_03_03Rule022PowerOfXPowerSumRewriting.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| extraction_sample_refutes false
 
 /-- The four-term form has the same obstruction at `x=-1`. -/
 theorem rubi01_03_03Rule023PowerOfXPowerSumRewriting_not_holds_complex :
-    ¬ rubi01_03_03Rule023PowerOfXPowerSumRewriting.HoldsForAllExponents .complex := extraction_sample_refutes true
+    ¬ rubi01_03_03Rule023PowerOfXPowerSumRewriting.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| extraction_sample_refutes true
 
 
 section Charts
@@ -339,7 +341,7 @@ def extractionChart (four : Bool) (s q : ℤ) (suffix : String) : CalculusRule :
 
 private theorem extraction_chart_holds (four : Bool) (s q : ℤ) (suffix : String)
     (hs : s ≠ 0) (hq : q ≠ 0) :
-    (extractionChart four s q suffix).HoldsForAllExponentsWithHeads extractionHeads .complex := by
+    (extractionChart four s q suffix).HoldsOffAllCutsWithHeads extractionHeads .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, extractionHeads, Heads.nonconstant, Heads.nonconstantSymbol], fun E hE => ?_⟩
   cases four <;> exact ⟨extraction_thin E hE _ s q hs hq, extraction_reduction E _ s q _⟩
 
@@ -471,7 +473,7 @@ def rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPP.heads : List Head
 
 theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPP_holds_complex :
     rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPP.HoldsForAllExponentsWithHeads
-      rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPP.heads .complex :=
+      rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPP.heads .complex := .of_off_all_cuts (by decide) <|
   extraction_chart_holds false 1 1 "ComplexChartPP" (by decide) (by decide)
 
 theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPP_applies_complex (E : HeadInterpretation ℂ)
@@ -491,7 +493,7 @@ def rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPN.heads : List Head
 
 theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPN_holds_complex :
     rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPN.HoldsForAllExponentsWithHeads
-      rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPN.heads .complex :=
+      rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPN.heads .complex := .of_off_all_cuts (by decide) <|
   extraction_chart_holds false 1 (-1) "ComplexChartPN" (by decide) (by decide)
 
 theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPN_applies_complex (E : HeadInterpretation ℂ)
@@ -511,7 +513,7 @@ def rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNP.heads : List Head
 
 theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNP_holds_complex :
     rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNP.HoldsForAllExponentsWithHeads
-      rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNP.heads .complex :=
+      rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNP.heads .complex := .of_off_all_cuts (by decide) <|
   extraction_chart_holds false (-1) 1 "ComplexChartNP" (by decide) (by decide)
 
 theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNP_applies_complex (E : HeadInterpretation ℂ)
@@ -531,7 +533,7 @@ def rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNN.heads : List Head
 
 theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNN_holds_complex :
     rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNN.HoldsForAllExponentsWithHeads
-      rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNN.heads .complex :=
+      rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNN.heads .complex := .of_off_all_cuts (by decide) <|
   extraction_chart_holds false (-1) (-1) "ComplexChartNN" (by decide) (by decide)
 
 theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNN_applies_complex (E : HeadInterpretation ℂ)
@@ -551,7 +553,7 @@ def rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPP.heads : List Head
 
 theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPP_holds_complex :
     rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPP.HoldsForAllExponentsWithHeads
-      rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPP.heads .complex :=
+      rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPP.heads .complex := .of_off_all_cuts (by decide) <|
   extraction_chart_holds true 1 1 "ComplexChartPP" (by decide) (by decide)
 
 theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPP_applies_complex (E : HeadInterpretation ℂ)
@@ -571,7 +573,7 @@ def rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPN.heads : List Head
 
 theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPN_holds_complex :
     rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPN.HoldsForAllExponentsWithHeads
-      rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPN.heads .complex :=
+      rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPN.heads .complex := .of_off_all_cuts (by decide) <|
   extraction_chart_holds true 1 (-1) "ComplexChartPN" (by decide) (by decide)
 
 theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPN_applies_complex (E : HeadInterpretation ℂ)
@@ -591,7 +593,7 @@ def rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNP.heads : List Head
 
 theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNP_holds_complex :
     rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNP.HoldsForAllExponentsWithHeads
-      rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNP.heads .complex :=
+      rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNP.heads .complex := .of_off_all_cuts (by decide) <|
   extraction_chart_holds true (-1) 1 "ComplexChartNP" (by decide) (by decide)
 
 theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNP_applies_complex (E : HeadInterpretation ℂ)
@@ -611,7 +613,7 @@ def rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNN.heads : List Head
 
 theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNN_holds_complex :
     rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNN.HoldsForAllExponentsWithHeads
-      rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNN.heads .complex :=
+      rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNN.heads .complex := .of_off_all_cuts (by decide) <|
   extraction_chart_holds true (-1) (-1) "ComplexChartNN" (by decide) (by decide)
 
 theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNN_applies_complex (E : HeadInterpretation ℂ)
@@ -797,7 +799,7 @@ private theorem extraction_constant_reduction (E : HeadInterpretation ℂ) (four
     rw [mul_assoc, ← mul_assoc ((constChartDen s v z)⁻¹), inv_mul_cancel₀ hN, one_mul]
 
 private theorem extraction_constant_holds (four : Bool) (s : ℤ) (suffix : String) (hs : s ≠ 0) :
-    (extractionConstantChart four s suffix).HoldsForAllExponentsWithHeads [] .complex := by
+    (extractionConstantChart four s suffix).HoldsOffAllCutsWithHeads [] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   have hthin : BranchCutsAreThin (I E) (K E) "x" (extractionConstantChart four s suffix).conditions
       (extractionBody four) [signedBase s (.var "x")] := by
@@ -922,7 +924,7 @@ def rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP.heads : List He
 
 theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP_holds_complex :
     rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP.HoldsForAllExponentsWithHeads
-      rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP.heads .complex :=
+      rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP.heads .complex := .of_off_all_cuts (by decide) <|
   extraction_constant_holds false 1 "ComplexConstantP" (by decide)
 
 theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP_applies_complex (E : HeadInterpretation ℂ) :
@@ -941,7 +943,7 @@ def rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN.heads : List He
 
 theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN_holds_complex :
     rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN.HoldsForAllExponentsWithHeads
-      rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN.heads .complex :=
+      rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN.heads .complex := .of_off_all_cuts (by decide) <|
   extraction_constant_holds false (-1) "ComplexConstantN" (by decide)
 
 theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN_applies_complex (E : HeadInterpretation ℂ) :
@@ -960,7 +962,7 @@ def rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP.heads : List He
 
 theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP_holds_complex :
     rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP.HoldsForAllExponentsWithHeads
-      rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP.heads .complex :=
+      rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP.heads .complex := .of_off_all_cuts (by decide) <|
   extraction_constant_holds true 1 "ComplexConstantP" (by decide)
 
 theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP_applies_complex (E : HeadInterpretation ℂ) :
@@ -979,7 +981,7 @@ def rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN.heads : List He
 
 theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN_holds_complex :
     rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN.HoldsForAllExponentsWithHeads
-      rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN.heads .complex :=
+      rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN.heads .complex := .of_off_all_cuts (by decide) <|
   extraction_constant_holds true (-1) "ComplexConstantN" (by decide)
 
 theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN_applies_complex (E : HeadInterpretation ℂ) :

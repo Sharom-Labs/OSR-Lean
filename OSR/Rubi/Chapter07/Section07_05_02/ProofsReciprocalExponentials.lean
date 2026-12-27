@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_05_02.StatedRules001To032
 import OSR.FractionalPower.ComplexArccosh
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter07.InverseHyperbolicExpPowers
 import OSR.Toolkit.ExponentialInverseHyperbolic
 
@@ -44,7 +46,7 @@ theorem rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent_holds
   rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.real ArccoshDerivativeLaws.real
     (ExponentialOfInverseHyperbolicLaws.realWithHeads _) fun z n _ => real_exp_pow_unrestricted (Real.arcosh z) n
 
-theorem rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex :=
+theorem rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.complex ArccoshDerivativeLaws.complex
     (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) exp_arccosh_pow_unrestricted_complex
 
@@ -79,7 +81,7 @@ theorem rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent_holds
   rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real
     (ExponentialOfInverseHyperbolicLaws.realWithHeads _) fun z n _ => real_exp_pow_unrestricted (Real.arsinh z) n
 
-theorem rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex :=
+theorem rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) exp_arcsinh_pow_unrestricted_complex
 
@@ -114,7 +116,7 @@ theorem rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExp
   rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.real ArccoshDerivativeLaws.real
     (ExponentialOfInverseHyperbolicLaws.realWithHeads _) fun z n _ => real_exp_pow_unrestricted (Real.arcosh z) n
 
-theorem rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex :=
+theorem rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.complex ArccoshDerivativeLaws.complex
     (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) exp_arccosh_pow_unrestricted_complex
 
@@ -149,7 +151,7 @@ theorem rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExp
   rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real
     (ExponentialOfInverseHyperbolicLaws.realWithHeads _) fun z n _ => real_exp_pow_unrestricted (Real.arsinh z) n
 
-theorem rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex :=
+theorem rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) exp_arcsinh_pow_unrestricted_complex
 

@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_04.StatedRules017To021
 public import OSR.Rubi.Chapter01.Section01_03_04.StatedPolynomialAbsoluteValues
 public import OSR.Toolkit.CutResultLaws
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LinearCombinationPolynomials
@@ -90,8 +92,8 @@ theorem rubi01_03_04Rule017PolynomialOverPolynomialReduction_result_hasDerivAt_i
     ring
 
 /-- Off the branch cut of the logarithm. -/
-theorem rubi01_03_04Rule017PolynomialOverPolynomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_04Rule017PolynomialOverPolynomialReduction.heads rubi01_03_04Rule017PolynomialOverPolynomialReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi01_03_04Rule017PolynomialOverPolynomialReduction.heads, isPolynomial, polynomialCoefficient, polynomialDegree, Heads.constant, Heads.derivative])
+theorem rubi01_03_04Rule017PolynomialOverPolynomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_04Rule017PolynomialOverPolynomialReduction.heads rubi01_03_04Rule017PolynomialOverPolynomialReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi01_03_04Rule017PolynomialOverPolynomialReduction.heads, isPolynomial, polynomialCoefficient, polynomialDegree, Heads.constant, Heads.derivative])
     (fun E hE => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       have L := InterpretationLaws.complexWithHeads E
       have hc := L.allConditionsHold_of_conditions hcs
@@ -268,8 +270,8 @@ theorem rubi01_03_04Rule019PolynomialOverPolynomialReduction_result_hasDerivAt_i
     ring
 
 /-- Off the branch cut of the logarithm. -/
-theorem rubi01_03_04Rule019PolynomialOverPolynomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_04Rule019PolynomialOverPolynomialReduction.heads rubi01_03_04Rule019PolynomialOverPolynomialReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi01_03_04Rule019PolynomialOverPolynomialReduction.heads, isPolynomial, polynomialCoefficient, polynomialDegree, Heads.derivative])
+theorem rubi01_03_04Rule019PolynomialOverPolynomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_04Rule019PolynomialOverPolynomialReduction.heads rubi01_03_04Rule019PolynomialOverPolynomialReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi01_03_04Rule019PolynomialOverPolynomialReduction.heads, isPolynomial, polynomialCoefficient, polynomialDegree, Heads.derivative])
     (fun E hE => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       have L := InterpretationLaws.complexWithHeads E
       have hc := L.allConditionsHold_of_conditions hcs

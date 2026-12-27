@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules001To025AndVersion4_16Rules002To012
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantRatios
 
@@ -34,7 +36,7 @@ theorem rubi01_02_01_01Version4_16Rule002OneOverSqrtQuadraticRewriting_holds_of_
 theorem rubi01_02_01_01Version4_16Rule002OneOverSqrtQuadraticRewriting_holds_real : rubi01_02_01_01Version4_16Rule002OneOverSqrtQuadraticRewriting.HoldsForAllExponents .real :=
   rubi01_02_01_01Version4_16Rule002OneOverSqrtQuadraticRewriting_holds_of_laws (InterpretationLaws.real)
 
-theorem rubi01_02_01_01Version4_16Rule002OneOverSqrtQuadraticRewriting_holds_complex : rubi01_02_01_01Version4_16Rule002OneOverSqrtQuadraticRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_01Version4_16Rule002OneOverSqrtQuadraticRewriting_holds_complex : rubi01_02_01_01Version4_16Rule002OneOverSqrtQuadraticRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_01Version4_16Rule002OneOverSqrtQuadraticRewriting_holds_of_laws (InterpretationLaws.complex)
 
 theorem rubi01_02_01_01Rule003QuadraticPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -78,8 +80,8 @@ theorem rubi01_02_01_01Rule003QuadraticPowerRewriting_branch_cuts_thin_complex (
       slope_values [rubi01_02_01_01Rule003QuadraticPowerRewriting]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_01Rule003QuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule003QuadraticPowerRewriting.heads rubi01_02_01_01Rule003QuadraticPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule003QuadraticPowerRewriting.heads]) rubi01_02_01_01Rule003QuadraticPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_01Rule003QuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule003QuadraticPowerRewriting.heads rubi01_02_01_01Rule003QuadraticPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule003QuadraticPowerRewriting.heads]) rubi01_02_01_01Rule003QuadraticPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_01Rule003QuadraticPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_01Rule003QuadraticPowerRewriting]))
 
 theorem rubi01_02_01_01Rule021QuadraticPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -173,8 +175,8 @@ theorem rubi01_02_01_01Rule021QuadraticPowerRewriting_branch_cuts_thin_complex (
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_01Rule021QuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule021QuadraticPowerRewriting.heads rubi01_02_01_01Rule021QuadraticPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule021QuadraticPowerRewriting.heads]) rubi01_02_01_01Rule021QuadraticPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_01Rule021QuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule021QuadraticPowerRewriting.heads rubi01_02_01_01Rule021QuadraticPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule021QuadraticPowerRewriting.heads]) rubi01_02_01_01Rule021QuadraticPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_01Rule021QuadraticPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_01Rule021QuadraticPowerRewriting]))
 
 theorem rubi01_02_01_01UnreleasedRule013QuadraticPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -268,8 +270,8 @@ theorem rubi01_02_01_01UnreleasedRule013QuadraticPowerRewriting_branch_cuts_thin
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_01UnreleasedRule013QuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01UnreleasedRule013QuadraticPowerRewriting.heads rubi01_02_01_01UnreleasedRule013QuadraticPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_01UnreleasedRule013QuadraticPowerRewriting.heads]) rubi01_02_01_01UnreleasedRule013QuadraticPowerRewriting_branch_cuts_thin_complex
+theorem rubi01_02_01_01UnreleasedRule013QuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01UnreleasedRule013QuadraticPowerRewriting.heads rubi01_02_01_01UnreleasedRule013QuadraticPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_01UnreleasedRule013QuadraticPowerRewriting.heads]) rubi01_02_01_01UnreleasedRule013QuadraticPowerRewriting_branch_cuts_thin_complex
       (.inl rfl)
     fun E => rubi01_02_01_01UnreleasedRule013QuadraticPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
       (by simp [rubi01_02_01_01UnreleasedRule013QuadraticPowerRewriting]))

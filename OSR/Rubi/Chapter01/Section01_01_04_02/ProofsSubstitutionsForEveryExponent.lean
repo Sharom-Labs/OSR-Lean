@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_04_02.StatedRules001To018
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowerOfPower
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.EulerShiftCovers
@@ -92,8 +94,8 @@ def rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents 
 /-- The heads `rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents` uses, with their registered meanings. -/
 def rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents.heads : List HeadSemantics := []
 
-theorem rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable_holds_real : rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.heads .real := by
-  refine holdsForAllExponentsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.heads]) (fun E env hc ⟨t, ht⟩ => ?_) fun E => ?_
+theorem rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable_holds_real : rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.heads .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.heads]) (fun E env hc ⟨t, ht⟩ => ?_) fun E => ?_
   · have L := InterpretationLaws.realWithHeads E
     have hc := L.allConditionsHold_of_conditions hc
     have h := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 ht.self_of_nhds
@@ -120,7 +122,7 @@ theorem rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionSmallExpone
   read_rule at hc
   exact isPowerOfPowerAt_real_of_small_exponent n0 (hc.1.elim le_of_lt fun h => h.ge) (hc.2.elim le_of_lt fun h => h.ge) hn hs
 
-theorem rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents_holds_complex : rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents.heads .complex := by
+theorem rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents_holds_complex : rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents.heads], fun E _ => ⟨?_, ?_⟩⟩
   · refine branchCutsAreThin_of_defined_near_and_varying fun env hc t hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -139,7 +141,7 @@ def rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionSquareSample : 
   if v = "n" then 2 else if v = "m" then 0 else if v = "b" then 0 else 1
 
 /-- Over ℂ at `n = 2`, `m = 0`, `b = 0`, all other parameters 1 and `x = i`: the integrand has a value, but `y = x^n` is `-1`, and the new integrand contains `(-1)^(-1/2)`, which has none. -/
-theorem rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable_not_holds_complex : ¬rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.heads .complex := fun h => by
+theorem rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable_not_holds_complex : ¬rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| fun h => by
   have L := InterpretationLaws.complexWithHeads (functionsEqualOne ℂ)
   refine not_substitutionHoldsForAllExponents_of_new_integrand_undefined (x := "x") rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionSquareSample Complex.I (fun k hk => ?_) ?_ (fun h => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)
   · simp only [rubi01_01_04_02Rule006XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk
@@ -223,8 +225,8 @@ def rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents 
 /-- The heads `rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents` uses, with their registered meanings. -/
 def rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents.heads : List HeadSemantics := []
 
-theorem rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable_holds_real : rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.heads .real := by
-  refine holdsForAllExponentsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.heads]) (fun E env hc ⟨t, ht⟩ => ?_) fun E => ?_
+theorem rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable_holds_real : rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.heads .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.heads]) (fun E env hc ⟨t, ht⟩ => ?_) fun E => ?_
   · have L := InterpretationLaws.realWithHeads E
     have hc := L.allConditionsHold_of_conditions hc
     have h := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 ht.self_of_nhds
@@ -251,7 +253,7 @@ theorem rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionSmallExpone
   read_rule at hc
   exact isPowerOfPowerAt_real_of_small_exponent n0 (hc.1.elim le_of_lt fun h => h.ge) (hc.2.elim le_of_lt fun h => h.ge) hn hs
 
-theorem rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents_holds_complex : rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents.heads .complex := by
+theorem rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents_holds_complex : rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionSmallExponents.heads], fun E _ => ⟨?_, ?_⟩⟩
   · refine branchCutsAreThin_of_defined_near_and_varying fun env hc t hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -270,7 +272,7 @@ def rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionSquareSample : 
   if v = "n" then 2 else if v = "b" then 0 else 1
 
 /-- Over ℂ at `n = 2`, `b = 0`, all other parameters 1 and `x = i`: the integrand has a value, but `y = x^(m + 1)` is `-1`, and the new integrand contains `(-1)^(1/2)`, which has none. -/
-theorem rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable_not_holds_complex : ¬rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.heads .complex := fun h => by
+theorem rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable_not_holds_complex : ¬rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| fun h => by
   have L := InterpretationLaws.complexWithHeads (functionsEqualOne ℂ)
   refine not_substitutionHoldsForAllExponents_of_new_integrand_undefined (x := "x") rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionSquareSample Complex.I (fun k hk => ?_) ?_ (fun h => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)
   · simp only [rubi01_01_04_02Rule014XPowerTimesPowerOfXPowerSumSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk

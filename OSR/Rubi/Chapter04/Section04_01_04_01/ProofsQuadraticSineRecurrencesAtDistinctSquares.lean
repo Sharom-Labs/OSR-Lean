@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_04_01.ProofsRule012PowerOfLinearInSinTimesQuadraticInSinReduction
 public import OSR.Rubi.Chapter04.Section04_01_04_01.ProofsRule013PowerOfLinearInSinTimesQuadraticBinomialInSinReduction
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section
@@ -58,7 +60,7 @@ theorem rubi04_01_04_01Rule012PowerOfLinearInSinTimesQuadraticInSinReductionWith
     Toolkit.real_trig_derivatives
 
 theorem rubi04_01_04_01Rule012PowerOfLinearInSinTimesQuadraticInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_04_01Rule012PowerOfLinearInSinTimesQuadraticInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_04_01Rule012PowerOfLinearInSinTimesQuadraticInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_04_01Rule012PowerOfLinearInSinTimesQuadraticInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Toolkit.complex_trig_derivatives
 
@@ -109,7 +111,7 @@ theorem rubi04_01_04_01Rule013PowerOfLinearInSinTimesQuadraticBinomialInSinReduc
     Toolkit.real_trig_derivatives
 
 theorem rubi04_01_04_01Rule013PowerOfLinearInSinTimesQuadraticBinomialInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_04_01Rule013PowerOfLinearInSinTimesQuadraticBinomialInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_04_01Rule013PowerOfLinearInSinTimesQuadraticBinomialInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_04_01Rule013PowerOfLinearInSinTimesQuadraticBinomialInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Toolkit.complex_trig_derivatives
 

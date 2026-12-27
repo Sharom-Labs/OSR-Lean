@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_02.StatedRules001To034AndVersion4_16Rules022To026
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.RealPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
@@ -129,7 +131,7 @@ def rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedFormRealRationalS
 def rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedFormRealRationalSubstitution.heads : List HeadSemantics := []
 
 theorem rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedFormRealRationalSubstitution_holds_real :
-    rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedFormRealRationalSubstitution.HoldsForAllExponentsWithHeads rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedFormRealRationalSubstitution.heads .real :=
+    rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedFormRealRationalSubstitution.HoldsForAllExponentsWithHeads rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedFormRealRationalSubstitution.heads .real := .of_off_all_cuts_real <|
   ⟨by simp [rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedFormRealRationalSubstitution.heads, AllHeadsHaveMeaning],
     fun E _ => RealRationalSecant.chart_holds E rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedForm true⟩
 
@@ -153,7 +155,7 @@ def rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedFormRealRationalS
 def rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedFormRealRationalSubstitution.heads : List HeadSemantics := []
 
 theorem rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedFormRealRationalSubstitution_holds_real :
-    rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedFormRealRationalSubstitution.HoldsForAllExponentsWithHeads rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedFormRealRationalSubstitution.heads .real :=
+    rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedFormRealRationalSubstitution.HoldsForAllExponentsWithHeads rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedFormRealRationalSubstitution.heads .real := .of_off_all_cuts_real <|
   ⟨by simp [rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedFormRealRationalSubstitution.heads, AllHeadsHaveMeaning],
     fun E _ => RealRationalSecant.chart_holds E rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedForm false⟩
 

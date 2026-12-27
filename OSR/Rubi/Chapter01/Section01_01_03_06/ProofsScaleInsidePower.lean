@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedRules003To036
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReciprocalRootBase
 import OSR.Toolkit.ReciprocalRootSubstitution
 
@@ -43,7 +45,7 @@ theorem rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitutionScaleIns
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitutionScaleInsidePower.heads, Heads.denominator], fun E hE => rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitutionScaleInsidePower_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitutionScaleInsidePower.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitutionScaleInsidePower_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitutionScaleInsidePower.heads rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitutionScaleInsidePower .complex :=
+theorem rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitutionScaleInsidePower_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitutionScaleInsidePower.heads rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitutionScaleInsidePower .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitutionScaleInsidePower.heads, Heads.denominator], fun E hE => rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitutionScaleInsidePower_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitutionScaleInsidePower.heads]) _ rfl)⟩
 

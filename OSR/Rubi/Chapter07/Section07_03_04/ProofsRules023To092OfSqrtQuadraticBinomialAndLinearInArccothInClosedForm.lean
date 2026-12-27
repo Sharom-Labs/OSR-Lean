@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules023To092
 public import OSR.Toolkit.SqrtRatio
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ErrorIntegrals
@@ -72,7 +74,7 @@ theorem rubi07_03_04Rule023LinearInArctanhOverSqrtQuadraticBinomialClosedForm_ho
     2 * (I.root d 2)⁻¹ * b * W * I.arctan (sqrtRatio I (-c * t)) * R.i_sq
 
 /-- RUBI 7.3.1 #37, over ℂ. -/
-theorem rubi07_03_04Rule023LinearInArctanhOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule023LinearInArctanhOverSqrtQuadraticBinomialClosedForm.heads rubi07_03_04Rule023LinearInArctanhOverSqrtQuadraticBinomialClosedForm .complex :=
+theorem rubi07_03_04Rule023LinearInArctanhOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule023LinearInArctanhOverSqrtQuadraticBinomialClosedForm.heads rubi07_03_04Rule023LinearInArctanhOverSqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule023LinearInArctanhOverSqrtQuadraticBinomialClosedForm.heads, Heads.polyLog, Heads.imaginaryUnit],
     fun E hE => by
       have pl := PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi07_03_04Rule023LinearInArctanhOverSqrtQuadraticBinomialClosedForm.heads]))
@@ -131,7 +133,7 @@ theorem rubi07_03_04Rule024LinearInArccothOverSqrtQuadraticBinomialClosedForm_ho
     2 * (I.root d 2)⁻¹ * b * W * I.arctan (sqrtRatio I (-c * t)) * R.i_sq
 
 /-- RUBI 7.3.1 #38, over ℂ. -/
-theorem rubi07_03_04Rule024LinearInArccothOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule024LinearInArccothOverSqrtQuadraticBinomialClosedForm.heads rubi07_03_04Rule024LinearInArccothOverSqrtQuadraticBinomialClosedForm .complex :=
+theorem rubi07_03_04Rule024LinearInArccothOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule024LinearInArccothOverSqrtQuadraticBinomialClosedForm.heads rubi07_03_04Rule024LinearInArccothOverSqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule024LinearInArccothOverSqrtQuadraticBinomialClosedForm.heads, Heads.polyLog, Heads.imaginaryUnit],
     fun E hE => by
       have pl := PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi07_03_04Rule024LinearInArccothOverSqrtQuadraticBinomialClosedForm.heads]))
@@ -190,7 +192,7 @@ theorem rubi07_03_04Rule092LinearInArccothOverProductOfXAndSqrtQuadraticBinomial
   ring
 
 /-- RUBI 7.3.1 #104, over ℂ. -/
-theorem rubi07_03_04Rule092LinearInArccothOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule092LinearInArccothOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads rubi07_03_04Rule092LinearInArccothOverProductOfXAndSqrtQuadraticBinomialClosedForm .complex :=
+theorem rubi07_03_04Rule092LinearInArccothOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule092LinearInArccothOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads rubi07_03_04Rule092LinearInArccothOverProductOfXAndSqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule092LinearInArccothOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads, Heads.polyLog],
     fun E hE => by
       have pl := PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi07_03_04Rule092LinearInArccothOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads]))

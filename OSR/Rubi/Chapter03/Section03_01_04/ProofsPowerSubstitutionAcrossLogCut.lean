@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_04.StatedRules001To032
 public import OSR.Toolkit.IntegralCutPointInstances
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.LawsWithHeads
@@ -28,7 +30,7 @@ def rubi03_01_04Rule005XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSu
 noncomputable def rubi03_01_04Rule005XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionAcrossLogCut.heads : List HeadSemantics := []
 
 theorem rubi03_01_04Rule005XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionAcrossLogCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_04Rule005XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionAcrossLogCut.heads rubi03_01_04Rule005XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionAcrossLogCut .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_04Rule005XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionAcrossLogCut.heads rubi03_01_04Rule005XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionAcrossLogCut .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi03_01_04Rule005XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionAcrossLogCut.heads], fun E _ env hcs t hF => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

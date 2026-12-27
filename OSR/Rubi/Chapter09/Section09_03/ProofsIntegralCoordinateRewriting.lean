@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.ProofsRules044To065ByRewriting
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LogarithmicDerivative
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.SubstitutionPowers
@@ -24,7 +26,7 @@ def rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingIntegralXPower : Calc
 noncomputable def rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingIntegralXPower.heads : List HeadSemantics := rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts.heads
 
 theorem rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingIntegralXPower.heads rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingIntegralXPower .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingIntegralXPower.heads rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingIntegralXPower.heads, rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reduction_holds_of_factor_derivative_zero (by decide) fun env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E

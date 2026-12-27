@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules058To081AndUnreleasedRules070To072AndVersion4_16Rules001To004WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules030To069WithPowersOfLinear
 public import OSR.Toolkit.BasePowers
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRules056To069AndVersion4_16Rule053 -- shake: keep (proof discovery)
 
 @[expose] public section
@@ -38,7 +40,7 @@ theorem rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewriting_holds_of_laws 
 
 theorem rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewriting_holds_real : rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewriting.HoldsForAllExponents .real := rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewriting_holds_of_laws InterpretationLaws.real .real .real .real
 
-theorem rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewriting_holds_complex : rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewriting_holds_complex : rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewriting_holds_of_laws InterpretationLaws.complex .complex .complex .complex
 
 theorem rubi01_01_01_03Version4_16Rule050TwoLinearPowersTimesXPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (S : PositiveScaleLaws I P) (U : PowerDefinedOfPositiveScaleLaw I P)
@@ -65,7 +67,7 @@ theorem rubi01_01_01_03Version4_16Rule050TwoLinearPowersTimesXPowerRewriting_hol
 theorem rubi01_01_01_03Version4_16Rule050TwoLinearPowersTimesXPowerRewriting_holds_real : rubi01_01_01_03Version4_16Rule050TwoLinearPowersTimesXPowerRewriting.HoldsForAllExponents .real :=
     rubi01_01_01_03Version4_16Rule050TwoLinearPowersTimesXPowerRewriting_holds_of_laws InterpretationLaws.real .real .real .real
 
-theorem rubi01_01_01_03Version4_16Rule050TwoLinearPowersTimesXPowerRewriting_holds_complex : rubi01_01_01_03Version4_16Rule050TwoLinearPowersTimesXPowerRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_03Version4_16Rule050TwoLinearPowersTimesXPowerRewriting_holds_complex : rubi01_01_01_03Version4_16Rule050TwoLinearPowersTimesXPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi01_01_01_03Version4_16Rule050TwoLinearPowersTimesXPowerRewriting_holds_of_laws InterpretationLaws.complex .complex .complex .complex
 
 end OSR.Rubi

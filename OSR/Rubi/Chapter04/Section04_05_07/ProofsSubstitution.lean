@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_07.StatedRules005To031
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSubstitution
 
 @[expose] public section
@@ -118,7 +120,7 @@ theorem rubi04_05_07Rule005TanPowerTimesPowerOfSecSquaredSubstitution_holds_of_l
 
 theorem rubi04_05_07Rule005TanPowerTimesPowerOfSecSquaredSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_05_07Rule005TanPowerTimesPowerOfSecSquaredSubstitution .real := rubi04_05_07Rule005TanPowerTimesPowerOfSecSquaredSubstitution_holds_of_laws InterpretationLaws.real nonzeroDerivativeMapsAreOpen_real
 
-theorem rubi04_05_07Rule005TanPowerTimesPowerOfSecSquaredSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_07Rule005TanPowerTimesPowerOfSecSquaredSubstitution .complex :=
+theorem rubi04_05_07Rule005TanPowerTimesPowerOfSecSquaredSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_07Rule005TanPowerTimesPowerOfSecSquaredSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_07Rule005TanPowerTimesPowerOfSecSquaredSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 end OSR.Rubi

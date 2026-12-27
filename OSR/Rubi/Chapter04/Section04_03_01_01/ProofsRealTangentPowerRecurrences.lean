@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_01.StatedRules001To015
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.RealPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section
@@ -121,7 +123,7 @@ def rubi04_03_01_01Rule008PowerOfLinearInTanReductionRealQuadratic : CalculusRul
 def rubi04_03_01_01Rule008PowerOfLinearInTanReductionRealQuadratic.heads : List HeadSemantics := []
 
 theorem rubi04_03_01_01Rule008PowerOfLinearInTanReductionRealQuadratic_holds_real :
-    rubi04_03_01_01Rule008PowerOfLinearInTanReductionRealQuadratic.HoldsForAllExponentsWithHeads rubi04_03_01_01Rule008PowerOfLinearInTanReductionRealQuadratic.heads .real :=
+    rubi04_03_01_01Rule008PowerOfLinearInTanReductionRealQuadratic.HoldsForAllExponentsWithHeads rubi04_03_01_01Rule008PowerOfLinearInTanReductionRealQuadratic.heads .real := .of_off_all_cuts_real <|
   ⟨by simp [rubi04_03_01_01Rule008PowerOfLinearInTanReductionRealQuadratic.heads, AllHeadsHaveMeaning],
     fun E _ => RealTangentPowerRecurrence.chart_holds E rubi04_03_01_01Rule008PowerOfLinearInTanReduction false⟩
 
@@ -145,7 +147,7 @@ def rubi04_03_01_01Rule009PowerOfLinearInTanReductionRealQuadratic : CalculusRul
 def rubi04_03_01_01Rule009PowerOfLinearInTanReductionRealQuadratic.heads : List HeadSemantics := []
 
 theorem rubi04_03_01_01Rule009PowerOfLinearInTanReductionRealQuadratic_holds_real :
-    rubi04_03_01_01Rule009PowerOfLinearInTanReductionRealQuadratic.HoldsForAllExponentsWithHeads rubi04_03_01_01Rule009PowerOfLinearInTanReductionRealQuadratic.heads .real :=
+    rubi04_03_01_01Rule009PowerOfLinearInTanReductionRealQuadratic.HoldsForAllExponentsWithHeads rubi04_03_01_01Rule009PowerOfLinearInTanReductionRealQuadratic.heads .real := .of_off_all_cuts_real <|
   ⟨by simp [rubi04_03_01_01Rule009PowerOfLinearInTanReductionRealQuadratic.heads, AllHeadsHaveMeaning],
     fun E _ => RealTangentPowerRecurrence.chart_holds E rubi04_03_01_01Rule009PowerOfLinearInTanReduction true⟩
 

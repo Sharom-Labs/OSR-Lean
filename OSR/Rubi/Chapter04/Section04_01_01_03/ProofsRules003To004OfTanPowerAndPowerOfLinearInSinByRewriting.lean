@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules001To028
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.LinearCombinationOfIntegrals
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.ReductionFormula
@@ -273,7 +275,7 @@ theorem rubi04_01_01_03Rule004TanPowerTimesPowerOfLinearInSinRewriting_holds_of_
 
 theorem rubi04_01_01_03Rule004TanPowerTimesPowerOfLinearInSinRewriting_holds_real : rubi04_01_01_03Rule004TanPowerTimesPowerOfLinearInSinRewriting.HoldsForAllExponents .real := rubi04_01_01_03Rule004TanPowerTimesPowerOfLinearInSinRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_01_01_03Rule004TanPowerTimesPowerOfLinearInSinRewriting_holds_complex : rubi04_01_01_03Rule004TanPowerTimesPowerOfLinearInSinRewriting.HoldsForAllExponents .complex := rubi04_01_01_03Rule004TanPowerTimesPowerOfLinearInSinRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi04_01_01_03Rule004TanPowerTimesPowerOfLinearInSinRewriting_holds_complex : rubi04_01_01_03Rule004TanPowerTimesPowerOfLinearInSinRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_01_03Rule004TanPowerTimesPowerOfLinearInSinRewriting_holds_of_laws InterpretationLaws.complex
 
 end
 

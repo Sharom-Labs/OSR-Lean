@@ -8,7 +8,7 @@ import Mathlib.Data.String.Basic
 /-!
 # Substitution rules off their branch cuts
 
-`holdsForAllExponentsWithHeads_awayFromBranchCuts` for the shape `antiderivSubst`, whose result has antiderivatives at the values of
+`holdsOffAllCutsWithHeads_awayFromBranchCuts` for the shape `antiderivSubst`, whose result has antiderivatives at the values of
 other expressions.
 -/
 
@@ -52,7 +52,7 @@ theorem substitutionHoldsForAllExponents_awayFromBranchCuts (hF : hasLogarithmFr
   refine ⟨h3.mono fun v => (definedWithPowers_and_arguments_of_complexAwayFromLogCut G).1 hG, ?_⟩
   simpa only [evalWithPowers_undefinedOnBranchCutsOf] using h4
 
-/-- What `holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution` asks of a rule besides its proof; `by decide` shows it. -/
+/-- What `holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution` asks of a rule besides its proof; `by decide` shows it. -/
 def satisfiesOffCutSubstitutionRequirements (r : CalculusRule) : Bool :=
   decide (r.shape = .antiderivSubst) && r.excluded.isEmpty && !r.offCutComplex.isEmpty &&
     hasLogarithmFreeBinderBodies r.body && hasLogarithmFreeBinderBodies r.result && r.integrals.all (hasLogarithmFreeBinderBodies ·.2) &&
@@ -60,12 +60,12 @@ def satisfiesOffCutSubstitutionRequirements (r : CalculusRule) : Bool :=
     allLogarithmArgumentsAreListed r.offCutComplex r.body && r.conditions.all isLogarithmFreeCondition
 
 /-- **A substitution rule off its branch cuts over ℂ**, from a proof in `complexAwayFromLogCut`. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution {hs : List HeadSemantics} {r : CalculusRule} (hr : satisfiesOffCutSubstitutionRequirements r = true)
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution {hs : List HeadSemantics} {r : CalculusRule} (hr : satisfiesOffCutSubstitutionRequirements r = true)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.offCutComplex)
     (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs →
-      r.HoldsAwayFromExcludedPointsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E)) : r.HoldsForAllExponentsWithHeads hs .complex := by
+      r.HoldsAwayFromExcludedPointsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E)) : r.HoldsOffAllCutsWithHeads hs .complex := by
   refine ⟨hsup, fun E hE => ?_⟩
   have h1 := hthin E hE
   have h2 := h E hE

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRule094
 import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.FractionalPower.WithExt

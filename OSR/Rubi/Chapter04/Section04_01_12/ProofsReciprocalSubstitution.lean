@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules055To094OfPowerTimesPowersOfSinOrCosOfBinomial
 public import OSR.Toolkit.SubstitutionDomain
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule055XPowerTimesPowerOfSinOfBinomialReduction -- shake: keep (proof discovery)
@@ -7,6 +8,7 @@ import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule056XPowerTimesPowerOfCosOfBi
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule057XPowerTimesPowerOfSinOfBinomialReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule058XPowerTimesPowerOfCosOfBinomialReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules059To070OfXPowerBySubstitution -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
@@ -40,7 +42,7 @@ theorem rubi04_01_12Rule059XPowerTimesPowerOfLinearInSinOfBinomialSubstitution_h
   rw [L.pow.pow_int, L.pow.pow_int, inv_zpow, inv_inv, zpow_add₀ x0, zpow_neg, zpow_ofNat]
   field_simp
 
-theorem rubi04_01_12Rule059XPowerTimesPowerOfLinearInSinOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_12Rule059XPowerTimesPowerOfLinearInSinOfBinomialSubstitution .complex := rubi04_01_12Rule059XPowerTimesPowerOfLinearInSinOfBinomialSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
+theorem rubi04_01_12Rule059XPowerTimesPowerOfLinearInSinOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_12Rule059XPowerTimesPowerOfLinearInSinOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <| rubi04_01_12Rule059XPowerTimesPowerOfLinearInSinOfBinomialSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 theorem rubi04_01_12Rule060XPowerTimesPowerOfLinearInCosOfBinomialSubstitution_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜) :
     SubstitutionHoldsForAllExponents I P "x" rubi04_01_12Rule060XPowerTimesPowerOfLinearInCosOfBinomialSubstitution.conditions rubi04_01_12Rule060XPowerTimesPowerOfLinearInCosOfBinomialSubstitution.body rubi04_01_12Rule060XPowerTimesPowerOfLinearInCosOfBinomialSubstitution.result rubi04_01_12Rule060XPowerTimesPowerOfLinearInCosOfBinomialSubstitution.integrals rubi04_01_12Rule060XPowerTimesPowerOfLinearInCosOfBinomialSubstitution.substs := by
@@ -65,6 +67,6 @@ theorem rubi04_01_12Rule060XPowerTimesPowerOfLinearInCosOfBinomialSubstitution_h
   rw [L.pow.pow_int, L.pow.pow_int, inv_zpow, inv_inv, zpow_add₀ x0, zpow_neg, zpow_ofNat]
   field_simp
 
-theorem rubi04_01_12Rule060XPowerTimesPowerOfLinearInCosOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_12Rule060XPowerTimesPowerOfLinearInCosOfBinomialSubstitution .complex := rubi04_01_12Rule060XPowerTimesPowerOfLinearInCosOfBinomialSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
+theorem rubi04_01_12Rule060XPowerTimesPowerOfLinearInCosOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_12Rule060XPowerTimesPowerOfLinearInCosOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <| rubi04_01_12Rule060XPowerTimesPowerOfLinearInCosOfBinomialSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 end OSR.Rubi

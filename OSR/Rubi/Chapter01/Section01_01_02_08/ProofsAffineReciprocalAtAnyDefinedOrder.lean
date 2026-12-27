@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules107To126WithSqrtOfQuadraticBinomialAndGeneralForms
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -57,7 +59,7 @@ example :
     exprValue, Expr.closed, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_02_08Rule110XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithSameBase_holds_complex :
-    rubi01_01_02_08Rule110XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithSameBase.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule110XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithSameBase.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule110XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithSameBase_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -110,7 +112,7 @@ example :
   exact ⟨1, by norm_num⟩
 
 theorem rubi01_01_02_08Rule125XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithSameBase_holds_complex :
-    rubi01_01_02_08Rule125XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithSameBase.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule125XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithSameBase.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule125XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithSameBase_holds_of_laws InterpretationLaws.complex
 
 example :

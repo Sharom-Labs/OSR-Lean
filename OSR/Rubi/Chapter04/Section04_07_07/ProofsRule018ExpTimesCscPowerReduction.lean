@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules001To042
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -159,7 +160,7 @@ theorem rubi04_07_07Rule018ExpTimesCscPowerReduction_not_holds_real : ¬rubi04_0
 /-- 4.7.7 #18 fails over `ℂ` at `F = 2`, `b = c = 1`, `d = 1`, `n = 3`, `a = e = 0`: the result
   divides by
 `e`. -/
-theorem rubi04_07_07Rule018ExpTimesCscPowerReduction_not_holds_complex : ¬rubi04_07_07Rule018ExpTimesCscPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi04_07_07Rule018ExpTimesCscPowerReduction_not_holds_off_all_cuts : ¬rubi04_07_07Rule018ExpTimesCscPowerReduction.HoldsOffAllCuts .complex :=
   by
   let env : String → ℂ := fun s => if s = "F" then 2 else if s = "b" ∨ s = "c" then 1 else
     if s = "d" then 1 else if s = "n" then 3 else 0

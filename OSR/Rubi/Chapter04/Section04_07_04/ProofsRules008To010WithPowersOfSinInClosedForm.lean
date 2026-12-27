@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules001To017OfTwoPowersOfSinOrCos
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_07_04.Lemmas.DoubleAngle
 import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.SubstitutionDomain
@@ -135,7 +137,7 @@ theorem rubi04_07_04Rule008CosPowerTimesSinPowerClosedForm_holds_of_laws [CharZe
 
 theorem rubi04_07_04Rule008CosPowerTimesSinPowerClosedForm_holds_real : rubi04_07_04Rule008CosPowerTimesSinPowerClosedForm.HoldsForAllExponents .real := rubi04_07_04Rule008CosPowerTimesSinPowerClosedForm_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_07_04Rule008CosPowerTimesSinPowerClosedForm_holds_complex : rubi04_07_04Rule008CosPowerTimesSinPowerClosedForm.HoldsForAllExponents .complex := rubi04_07_04Rule008CosPowerTimesSinPowerClosedForm_holds_of_laws InterpretationLaws.complex
+theorem rubi04_07_04Rule008CosPowerTimesSinPowerClosedForm_holds_complex : rubi04_07_04Rule008CosPowerTimesSinPowerClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_07_04Rule008CosPowerTimesSinPowerClosedForm_holds_of_laws InterpretationLaws.complex
 
 /-- `rubi04_07_04Rule009TwoSinPowersClosedForm`, for ℝ and ℂ. -/
 theorem rubi04_07_04Rule009TwoSinPowersClosedForm_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -181,7 +183,7 @@ theorem rubi04_07_04Rule009TwoSinPowersClosedForm_holds_of_laws [CharZero 𝕜] 
 
 theorem rubi04_07_04Rule009TwoSinPowersClosedForm_holds_real : rubi04_07_04Rule009TwoSinPowersClosedForm.HoldsForAllExponents .real := rubi04_07_04Rule009TwoSinPowersClosedForm_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_07_04Rule009TwoSinPowersClosedForm_holds_complex : rubi04_07_04Rule009TwoSinPowersClosedForm.HoldsForAllExponents .complex := rubi04_07_04Rule009TwoSinPowersClosedForm_holds_of_laws InterpretationLaws.complex
+theorem rubi04_07_04Rule009TwoSinPowersClosedForm_holds_complex : rubi04_07_04Rule009TwoSinPowersClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_07_04Rule009TwoSinPowersClosedForm_holds_of_laws InterpretationLaws.complex
 
 /-- `rubi04_07_04Rule010CosPowerTimesSinPowerClosedForm`, for ℝ and ℂ. -/
 theorem rubi04_07_04Rule010CosPowerTimesSinPowerClosedForm_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -217,7 +219,7 @@ theorem rubi04_07_04Rule010CosPowerTimesSinPowerClosedForm_holds_of_laws [CharZe
     linear_combination A * B * (1 - 2 * s ^ 2) * hm
   · exact ⟨⟨hv.1, by simpa using L.pow.shift_defined _ _ 1 hv.2⟩, mul_ne_zero (mul_ne_zero b0 g0) m0⟩
 
-theorem rubi04_07_04Rule010CosPowerTimesSinPowerClosedForm_holds_complex : rubi04_07_04Rule010CosPowerTimesSinPowerClosedForm.HoldsForAllExponents .complex := rubi04_07_04Rule010CosPowerTimesSinPowerClosedForm_holds_of_laws InterpretationLaws.complex
+theorem rubi04_07_04Rule010CosPowerTimesSinPowerClosedForm_holds_complex : rubi04_07_04Rule010CosPowerTimesSinPowerClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_07_04Rule010CosPowerTimesSinPowerClosedForm_holds_of_laws InterpretationLaws.complex
 
 end
 

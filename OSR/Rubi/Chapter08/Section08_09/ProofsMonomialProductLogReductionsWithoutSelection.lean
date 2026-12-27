@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_09.Lemmas
 public import OSR.Rubi.Chapter08.Section08_09.StatedRules001To043
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 
@@ -54,7 +56,7 @@ theorem rubi08_09Rule004PowerOfProductLogOfXPowerReductionWithoutSelection_holds
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule004PowerOfProductLogOfXPowerReductionWithoutSelection_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule004PowerOfProductLogOfXPowerReductionWithoutSelection.heads rubi08_09Rule004PowerOfProductLogOfXPowerReductionWithoutSelection .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule004PowerOfProductLogOfXPowerReductionWithoutSelection.heads rubi08_09Rule004PowerOfProductLogOfXPowerReductionWithoutSelection .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule004PowerOfProductLogOfXPowerReductionWithoutSelection_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 
@@ -101,7 +103,7 @@ theorem rubi08_09Rule005PowerOfProductLogOfXPowerReductionWithDenominatorConditi
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule005PowerOfProductLogOfXPowerReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule005PowerOfProductLogOfXPowerReductionWithDenominatorConditions.heads rubi08_09Rule005PowerOfProductLogOfXPowerReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule005PowerOfProductLogOfXPowerReductionWithDenominatorConditions.heads rubi08_09Rule005PowerOfProductLogOfXPowerReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule005PowerOfProductLogOfXPowerReductionWithDenominatorConditions_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 
@@ -147,7 +149,7 @@ theorem rubi08_09Rule007XPowerTimesPowerOfProductLogOfXPowerReductionWithDenomin
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule007XPowerTimesPowerOfProductLogOfXPowerReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule007XPowerTimesPowerOfProductLogOfXPowerReductionWithDenominatorConditions.heads rubi08_09Rule007XPowerTimesPowerOfProductLogOfXPowerReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule007XPowerTimesPowerOfProductLogOfXPowerReductionWithDenominatorConditions.heads rubi08_09Rule007XPowerTimesPowerOfProductLogOfXPowerReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule007XPowerTimesPowerOfProductLogOfXPowerReductionWithDenominatorConditions_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 
@@ -196,7 +198,7 @@ theorem rubi08_09Rule008XPowerTimesPowerOfProductLogOfXPowerReductionWithDenomin
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule008XPowerTimesPowerOfProductLogOfXPowerReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule008XPowerTimesPowerOfProductLogOfXPowerReductionWithDenominatorConditions.heads rubi08_09Rule008XPowerTimesPowerOfProductLogOfXPowerReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule008XPowerTimesPowerOfProductLogOfXPowerReductionWithDenominatorConditions.heads rubi08_09Rule008XPowerTimesPowerOfProductLogOfXPowerReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule008XPowerTimesPowerOfProductLogOfXPowerReductionWithDenominatorConditions_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 

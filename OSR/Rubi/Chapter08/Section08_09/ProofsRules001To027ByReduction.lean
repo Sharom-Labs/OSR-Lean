@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter08.Section08_09.Lemmas
 public import OSR.Rubi.Chapter08.Section08_09.StatedRules001To043
 public import OSR.Toolkit.ErrorFunctions
@@ -60,7 +61,7 @@ theorem rubi08_09Rule001PowerOfProductLogOfLinearReduction_holds_real :
     (Section08_09.strictOrderLaws_realWithHeads E)⟩
 
 theorem rubi08_09Rule001PowerOfProductLogOfLinearReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule001PowerOfProductLogOfLinearReduction.heads rubi08_09Rule001PowerOfProductLogOfLinearReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule001PowerOfProductLogOfLinearReduction.heads rubi08_09Rule001PowerOfProductLogOfLinearReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule001PowerOfProductLogOfLinearReduction_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)
     (Section08_09.strictOrderLaws_complexWithHeads E)⟩
@@ -96,7 +97,7 @@ theorem rubi08_09Rule002PowerOfProductLogOfLinearReduction_holds_real :
   ⟨Section08_09.allHeadsHaveMeaning_productLog_real, fun E hE => rubi08_09Rule002PowerOfProductLogOfLinearReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule002PowerOfProductLogOfLinearReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule002PowerOfProductLogOfLinearReduction.heads rubi08_09Rule002PowerOfProductLogOfLinearReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule002PowerOfProductLogOfLinearReduction.heads rubi08_09Rule002PowerOfProductLogOfLinearReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule002PowerOfProductLogOfLinearReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 
 theorem rubi08_09Rule004PowerOfProductLogOfXPowerReduction_holds_of_laws (K : PowerDerivativeLaws I P) (wc : Section08_09.ProductLogarithmDerivativeLaws I W D) :
@@ -130,7 +131,7 @@ theorem rubi08_09Rule004PowerOfProductLogOfXPowerReduction_holds_real :
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule004PowerOfProductLogOfXPowerReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule004PowerOfProductLogOfXPowerReduction.heads rubi08_09Rule004PowerOfProductLogOfXPowerReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule004PowerOfProductLogOfXPowerReduction.heads rubi08_09Rule004PowerOfProductLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule004PowerOfProductLogOfXPowerReduction_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 
@@ -176,7 +177,7 @@ theorem rubi08_09Rule005PowerOfProductLogOfXPowerReduction_holds_real :
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule005PowerOfProductLogOfXPowerReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule005PowerOfProductLogOfXPowerReduction.heads rubi08_09Rule005PowerOfProductLogOfXPowerReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule005PowerOfProductLogOfXPowerReduction.heads rubi08_09Rule005PowerOfProductLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule005PowerOfProductLogOfXPowerReduction_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 
@@ -216,7 +217,7 @@ theorem rubi08_09Rule007XPowerTimesPowerOfProductLogOfXPowerReduction_holds_real
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule007XPowerTimesPowerOfProductLogOfXPowerReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule007XPowerTimesPowerOfProductLogOfXPowerReduction.heads rubi08_09Rule007XPowerTimesPowerOfProductLogOfXPowerReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule007XPowerTimesPowerOfProductLogOfXPowerReduction.heads rubi08_09Rule007XPowerTimesPowerOfProductLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule007XPowerTimesPowerOfProductLogOfXPowerReduction_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 
@@ -270,7 +271,7 @@ theorem rubi08_09Rule008XPowerTimesPowerOfProductLogOfXPowerReduction_holds_real
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE) (Section08_09.strictOrderLaws_realWithHeads E)⟩
 
 theorem rubi08_09Rule008XPowerTimesPowerOfProductLogOfXPowerReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule008XPowerTimesPowerOfProductLogOfXPowerReduction.heads rubi08_09Rule008XPowerTimesPowerOfProductLogOfXPowerReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule008XPowerTimesPowerOfProductLogOfXPowerReduction.heads rubi08_09Rule008XPowerTimesPowerOfProductLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule008XPowerTimesPowerOfProductLogOfXPowerReduction_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE) (Section08_09.strictOrderLaws_complexWithHeads E)⟩
 
@@ -302,7 +303,7 @@ theorem rubi08_09Rule009XPowerTimesProductLogPowerExpansion_holds_real :
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule009XPowerTimesProductLogPowerExpansion_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule009XPowerTimesProductLogPowerExpansion.heads rubi08_09Rule009XPowerTimesProductLogPowerExpansion .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule009XPowerTimesProductLogPowerExpansion.heads rubi08_09Rule009XPowerTimesProductLogPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule009XPowerTimesProductLogPowerExpansion_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 
@@ -355,7 +356,7 @@ theorem rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedFormCorrected_hol
     (fun _ hz => Heads.hasDerivAt_realProductLog hz)⟩
 
 theorem rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedFormCorrected_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedFormCorrected.heads rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedFormCorrected .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedFormCorrected.heads rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedFormCorrected .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedFormCorrected_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)
     (fun u => ⟨Complex.hasDerivAt_exp u, Complex.exp_ne_zero u⟩)
@@ -381,7 +382,7 @@ theorem rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedForm_not_holds_re
 
 /-- 8.9 #11 fails over `ℂ` at `a = 0`, `b = d = 1`, at `x = 0`: the integrand
 `1/(1 + W(x))` is defined there, and the result `x/W(x)` is `0/0`. -/
-theorem rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedForm_not_holds_complex : ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedForm.heads rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedForm .complex := by
+theorem rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedForm_not_holds_complex : ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedForm.heads rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedForm .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
   rintro ⟨hsup, h⟩
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning HeadSemantics.complex rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedForm.heads hsup
   exact rubi08_09Rule011OneOverLinearInProductLogOfLinearClosedForm_not_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)
@@ -427,7 +428,7 @@ theorem rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReductio
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReductionCorrected_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReductionCorrected.heads rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReductionCorrected .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReductionCorrected.heads rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReductionCorrected .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReductionCorrected_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 
@@ -468,7 +469,7 @@ theorem rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReductio
 
 /-- 8.9 #12 fails over `ℂ` at `a = e` and `b = d = 2`, at `x = 0`: the integrand is `1/4` there,
 and the derivative of the result is `2 - 1/4`.  RUBI's first term `d x` should be `x / d`. -/
-theorem rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReduction_not_holds_complex : ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReduction.heads rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReduction .complex := by
+theorem rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReduction_not_holds_complex : ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReduction.heads rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReduction .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
   rintro ⟨hsup, h⟩
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning HeadSemantics.complex rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReduction.heads hsup
   exact rubi08_09Rule012ProductLogOfLinearOverLinearInProductLogOfLinearReduction_not_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)
@@ -509,7 +510,7 @@ theorem rubi08_09Rule013PowerOfProductLogOfLinearOverLinearInProductLogOfLinearR
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule013PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule013PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReduction.heads rubi08_09Rule013PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule013PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReduction.heads rubi08_09Rule013PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule013PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReduction_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 
@@ -549,7 +550,7 @@ theorem rubi08_09Rule017PowerOfProductLogOfLinearOverLinearInProductLogOfLinearR
     (Section08_09.strictOrderLaws_realWithHeads E)⟩
 
 theorem rubi08_09Rule017PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule017PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReduction.heads rubi08_09Rule017PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule017PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReduction.heads rubi08_09Rule017PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule017PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReduction_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)
     (Section08_09.strictOrderLaws_complexWithHeads E)⟩
@@ -586,7 +587,7 @@ theorem rubi08_09Rule022PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerC
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule022PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule022PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule022PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule022PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule022PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule022PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 
@@ -623,7 +624,7 @@ theorem rubi08_09Rule026PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerR
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule026PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule026PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerReduction.heads rubi08_09Rule026PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule026PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerReduction.heads rubi08_09Rule026PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule026PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerReduction_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 
@@ -665,7 +666,7 @@ theorem rubi08_09Rule027PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerR
     (Section08_09.strictOrderLaws_realWithHeads E)⟩
 
 theorem rubi08_09Rule027PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule027PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerReduction.heads rubi08_09Rule027PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule027PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerReduction.heads rubi08_09Rule027PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule027PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerReduction_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)
     (Section08_09.strictOrderLaws_complexWithHeads E)⟩
@@ -772,14 +773,25 @@ theorem rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProdu
     (Section08_09.ProductLogarithmDerivativeLaws.real fun g hg => hE g (by simp_all [rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads, rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads]))
     (SquareRootLaws.real E) (Section08_09.root_pi_mul_real E) (ErfDerivativeLaws.real E) fun z => ⟨(h [z]).1, (h [z]).2.2 trivial⟩
 
-theorem rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm .complex := by
+theorem rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm .complex := by
   refine ⟨rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_allHeadsHaveMeaning_complex, fun E hE => ?_⟩
   have h := hE Heads.erfi (by simp [rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads, rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads]) _ rfl
   simp only [HeadInterpretation.GivesMeaning, Heads.erfi] at h
   exact rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Section08_09.ProductLogarithmDerivativeLaws.complex fun g hg => hE g (by simp_all [rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads, rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads]))
     (SquareRootLaws.complex E) (Section08_09.root_pi_mul_complex E) (ErfDerivativeLaws.complex E) fun z => ⟨(h [z]).1, (h [z]).2.2 trivial⟩
+
+open OSR.Calculus in
+/-- `rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.withConstantsOffCut with id := "integration.rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut" }
+
+/-- The heads of `rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut`. -/
+noncomputable def rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads
+
+theorem rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut_holds_complex : OSR.Rubi.rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads] <;> decide) rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_off_all_cuts
 
 theorem rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_of_laws [CharZero 𝕜] {W : 𝕜 → 𝕜} {D : Set 𝕜}
     (K : PowerDerivativeLaws I P) (wc : Section08_09.ProductLogarithmDerivativeLaws I W D) (rc : SquareRootLaws I)
@@ -851,14 +863,25 @@ theorem rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProdu
     (Section08_09.ProductLogarithmDerivativeLaws.real fun g hg => hE g (by simp_all [rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads, rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads]))
     (SquareRootLaws.real E) (Section08_09.root_pi_mul_real E) (ErfDerivativeLaws.real E) fun z => ⟨(h [z]).1, (h [z]).2.2 trivial⟩
 
-theorem rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm .complex := by
+theorem rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm .complex := by
   refine ⟨rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_allHeadsHaveMeaning_complex, fun E hE => ?_⟩
   have h := hE Heads.erf (by simp [rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads, rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads]) _ rfl
   simp only [HeadInterpretation.GivesMeaning, Heads.erf] at h
   exact rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Section08_09.ProductLogarithmDerivativeLaws.complex fun g hg => hE g (by simp_all [rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads, rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads]))
     (SquareRootLaws.complex E) (Section08_09.root_pi_mul_complex E) (ErfDerivativeLaws.complex E) fun z => ⟨(h [z]).1, (h [z]).2.2 trivial⟩
+
+open OSR.Calculus in
+/-- `rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.withConstantsOffCut with id := "integration.rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut" }
+
+/-- The heads of `rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut`. -/
+noncomputable def rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads
+
+theorem rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut_holds_complex : OSR.Rubi.rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads] <;> decide) rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_off_all_cuts
 
 end
 

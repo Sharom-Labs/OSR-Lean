@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
 public import OSR.Toolkit.RationalHalfAngle
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
@@ -61,7 +63,7 @@ theorem rubi04_01_01_02Rule031OneOverProductOfSqrtCosAndSqrtOfLinearInSinSubstit
 
 /-- At `a=2, b=f=1, g=-1, e=π, x=0`, both radicands are positive and the new coordinate is -1. -/
 theorem rubi04_01_01_02Rule031OneOverProductOfSqrtCosAndSqrtOfLinearInSinSubstitutionHalfAngleForm_holds_complex :
-    rubi04_01_01_02Rule031OneOverProductOfSqrtCosAndSqrtOfLinearInSinSubstitutionHalfAngleForm.HoldsForAllExponents .complex :=
+    rubi04_01_01_02Rule031OneOverProductOfSqrtCosAndSqrtOfLinearInSinSubstitutionHalfAngleForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   sqrt_cos_sin_half_angle_holds InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 end OSR.Rubi

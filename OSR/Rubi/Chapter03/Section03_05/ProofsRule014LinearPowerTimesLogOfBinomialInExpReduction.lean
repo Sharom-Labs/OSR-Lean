@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.StatedRule014
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.PolyLog
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCutPolyLog
@@ -78,8 +80,8 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- `rubi03_05Rule014LinearPowerTimesLogOfBinomialInExpReduction` over ℂ, off the branch cuts. -/
-theorem rubi03_05Rule014LinearPowerTimesLogOfBinomialInExpReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule014LinearPowerTimesLogOfBinomialInExpReduction.heads rubi03_05Rule014LinearPowerTimesLogOfBinomialInExpReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule014LinearPowerTimesLogOfBinomialInExpReduction.heads, Heads.polyLog])
+theorem rubi03_05Rule014LinearPowerTimesLogOfBinomialInExpReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule014LinearPowerTimesLogOfBinomialInExpReduction.heads rubi03_05Rule014LinearPowerTimesLogOfBinomialInExpReduction .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule014LinearPowerTimesLogOfBinomialInExpReduction.heads, Heads.polyLog])
     (fun E _ => branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (x := "x") (by decide) fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have he' := ne_zero_of_conditionHoldsWithPowers hcs "e" (by simp [rubi03_05Rule014LinearPowerTimesLogOfBinomialInExpReduction])

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionDomain
 
@@ -59,6 +61,6 @@ private theorem linear_powers_reduction [CharZero K] (L : InterpretationLaws I P
 
 /-- Instance: `a=c=d=1`, `b=-1`, `n=1/2`, `m=3/2`, at `x=0`. -/
 theorem rubi01_01_01_02Rule018TwoLinearPowersReductionSeparatePowers_holds_complex :
-    (rule18).HoldsForAllExponents .complex := linear_powers_reduction InterpretationLaws.complex
+    (rule18).HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| linear_powers_reduction InterpretationLaws.complex
 
 end OSR.Rubi

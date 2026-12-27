@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_04.ProofsBalancedWeightedLogarithmPower
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LogarithmParts
 
 @[expose] public section
@@ -87,7 +89,7 @@ private theorem balanced_weight_log_eq (a b c n p : ℂ) (h : (b = 0 ∨ n = 0) 
   rcases h with (hb | hn) | hp <;> simp [*]
 
 theorem rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionConstantLogPower_holds_complex :
-    rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionConstantLogPower.HoldsForAllExponents .complex := by
+    rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionConstantLogPower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change AntiderivativeHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _
   intro env hc t hF
   simp [rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionConstantLogPower, rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReduction,
@@ -129,7 +131,7 @@ theorem rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPower
     PowerExtension.complex, Complex.mem_slitPlane_iff, Expr.closed]
 
 theorem rubi03_01_04Rule017XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionConstantLogPower_holds_complex :
-    rubi03_01_04Rule017XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionConstantLogPower.HoldsForAllExponents .complex := by
+    rubi03_01_04Rule017XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionConstantLogPower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change ReductionHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _ _
   intro env hc t hF
   simp [rubi03_01_04Rule017XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionConstantLogPower, rubi03_01_04Rule017XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReduction,

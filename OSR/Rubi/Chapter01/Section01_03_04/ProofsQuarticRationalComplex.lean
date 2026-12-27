@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_04.ProofsQuarticTrinomialRationalReal
 import OSR.FractionalPower.LiteralPowers
 import OSR.FractionalPower.WithExt
@@ -383,32 +384,32 @@ theorem quartic_rational_complex_charts_cover (trinomial : Bool) (E : HeadInterp
 
 def rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormComplexForm.heads : List HeadSemantics := []
 
-theorem rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormComplexForm_holds_complex :
-    rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormComplexForm.HoldsForAllExponentsWithHeads
+theorem rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormComplexForm_holds_off_all_cuts :
+    rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormComplexForm.HoldsOffAllCutsWithHeads
       rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormComplexForm.heads .complex :=
   ⟨by simp [rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormComplexForm.heads, AllHeadsHaveMeaning],
     fun E _ => ⟨quartic_rational_cuts_thin true E 1 (by norm_num), quartic_rational_holds_chart true E 1⟩⟩
 
 def rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormNegativeComplexForm.heads : List HeadSemantics := []
 
-theorem rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormNegativeComplexForm_holds_complex :
-    rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormNegativeComplexForm.HoldsForAllExponentsWithHeads
+theorem rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormNegativeComplexForm_holds_off_all_cuts :
+    rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormNegativeComplexForm.HoldsOffAllCutsWithHeads
       rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormNegativeComplexForm.heads .complex :=
   ⟨by simp [rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormNegativeComplexForm.heads, AllHeadsHaveMeaning],
     fun E _ => ⟨quartic_rational_cuts_thin true E (-1) (by norm_num), quartic_rational_holds_chart true E (-1)⟩⟩
 
 def rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedFormComplexForm.heads : List HeadSemantics := []
 
-theorem rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedFormComplexForm_holds_complex :
-    rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedFormComplexForm.HoldsForAllExponentsWithHeads
+theorem rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedFormComplexForm_holds_off_all_cuts :
+    rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedFormComplexForm.HoldsOffAllCutsWithHeads
       rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedFormComplexForm.heads .complex :=
   ⟨by simp [rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedFormComplexForm.heads, AllHeadsHaveMeaning],
     fun E _ => ⟨quartic_rational_cuts_thin false E 1 (by norm_num), quartic_rational_holds_chart false E 1⟩⟩
 
 def rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedFormNegativeComplexForm.heads : List HeadSemantics := []
 
-theorem rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedFormNegativeComplexForm_holds_complex :
-    rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedFormNegativeComplexForm.HoldsForAllExponentsWithHeads
+theorem rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedFormNegativeComplexForm_holds_off_all_cuts :
+    rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedFormNegativeComplexForm.HoldsOffAllCutsWithHeads
       rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedFormNegativeComplexForm.heads .complex :=
   ⟨by simp [rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedFormNegativeComplexForm.heads, AllHeadsHaveMeaning],
     fun E _ => ⟨quartic_rational_cuts_thin false E (-1) (by norm_num), quartic_rational_holds_chart false E (-1)⟩⟩

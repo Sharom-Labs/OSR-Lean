@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To012WithPowersOfLinearInArccotOrArctan
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 
 /-! # Splitting the reciprocal of an affine factor -/
@@ -54,7 +56,7 @@ theorem rubi05_03_04Rule005XPowerTimesPowerOfLinearInArctanOverLinearExpansionWi
     rubi05_03_04Rule005XPowerTimesPowerOfLinearInArctanOverLinearExpansionWithNonzeroConstantTerm_holds_of_laws _ _ (PowerDerivativeLaws.realWithHeads E)⟩
 
 theorem rubi05_03_04Rule005XPowerTimesPowerOfLinearInArctanOverLinearExpansionWithNonzeroConstantTerm_holds_complex :
-    rubi05_03_04Rule005XPowerTimesPowerOfLinearInArctanOverLinearExpansionWithNonzeroConstantTerm.HoldsForAllExponentsWithHeads rubi05_03_04Rule005XPowerTimesPowerOfLinearInArctanOverLinearExpansionWithNonzeroConstantTerm.heads .complex :=
+    rubi05_03_04Rule005XPowerTimesPowerOfLinearInArctanOverLinearExpansionWithNonzeroConstantTerm.HoldsForAllExponentsWithHeads rubi05_03_04Rule005XPowerTimesPowerOfLinearInArctanOverLinearExpansionWithNonzeroConstantTerm.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_04Rule005XPowerTimesPowerOfLinearInArctanOverLinearExpansionWithNonzeroConstantTerm.heads], fun E _ =>
     rubi05_03_04Rule005XPowerTimesPowerOfLinearInArctanOverLinearExpansionWithNonzeroConstantTerm_holds_of_laws _ _ (PowerDerivativeLaws.complexWithHeads E)⟩
 

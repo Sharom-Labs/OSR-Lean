@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules001To074
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules003To066
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules019To020
@@ -7,6 +8,7 @@ public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules027To028
 public import OSR.Toolkit.ReciprocalSubstitution
 public import OSR.Toolkit.RootSubstitution
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule029XPowerTimesSinhOfBinomialReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule030XPowerTimesCoshOfBinomialReduction -- shake: keep (proof discovery)
@@ -91,7 +93,7 @@ theorem rubi06_01_12Rule005PowerOfLinearInSinhOfBinomialSubstitution_holds_of_la
     ⟨hv, .mul_inv_sq_of_reciprocal_substitution K hv (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _ (.app2 _ (.var rfl)
       (.app2 _ (.var rfl) (.variable_pow_of_reciprocal_substitution R)))))) (.var rfl) (by decide))⟩
 
-theorem rubi06_01_12Rule005PowerOfLinearInSinhOfBinomialSubstitution_holds_complex : rubi06_01_12Rule005PowerOfLinearInSinhOfBinomialSubstitution.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule005PowerOfLinearInSinhOfBinomialSubstitution_holds_complex : rubi06_01_12Rule005PowerOfLinearInSinhOfBinomialSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule005PowerOfLinearInSinhOfBinomialSubstitution_holds_of_laws PowerDerivativeLaws.complex PowersOfReciprocalsLaw.complex
 
 theorem rubi06_01_12Rule006PowerOfLinearInCoshOfBinomialSubstitution_holds_of_laws (K : PowerDerivativeLaws I P) (R : PowersOfReciprocalsLaw P) :
@@ -102,7 +104,7 @@ theorem rubi06_01_12Rule006PowerOfLinearInCoshOfBinomialSubstitution_holds_of_la
     ⟨hv, .mul_inv_sq_of_reciprocal_substitution K hv (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _ (.app2 _ (.var rfl)
       (.app2 _ (.var rfl) (.variable_pow_of_reciprocal_substitution R)))))) (.var rfl) (by decide))⟩
 
-theorem rubi06_01_12Rule006PowerOfLinearInCoshOfBinomialSubstitution_holds_complex : rubi06_01_12Rule006PowerOfLinearInCoshOfBinomialSubstitution.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule006PowerOfLinearInCoshOfBinomialSubstitution_holds_complex : rubi06_01_12Rule006PowerOfLinearInCoshOfBinomialSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule006PowerOfLinearInCoshOfBinomialSubstitution_holds_of_laws PowerDerivativeLaws.complex PowersOfReciprocalsLaw.complex
 
 theorem rubi06_01_12Rule049XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_of_laws (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P) (R : PowersOfReciprocalsLaw P) :
@@ -113,7 +115,7 @@ theorem rubi06_01_12Rule049XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_
     ⟨hv, .mul_right_swapped (.variable_pow_of_reciprocal_substitution K A R hv) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _
       (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.variable_pow_of_reciprocal_substitution R)))))) (.var rfl) (by decide))⟩
 
-theorem rubi06_01_12Rule049XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_complex : rubi06_01_12Rule049XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule049XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_complex : rubi06_01_12Rule049XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule049XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex PowersOfReciprocalsLaw.complex
 
 theorem rubi06_01_12Rule050XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_of_laws (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P) (R : PowersOfReciprocalsLaw P) :
@@ -124,7 +126,7 @@ theorem rubi06_01_12Rule050XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_
     ⟨hv, .mul_right_swapped (.variable_pow_of_reciprocal_substitution K A R hv) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.app1 _
       (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.variable_pow_of_reciprocal_substitution R)))))) (.var rfl) (by decide))⟩
 
-theorem rubi06_01_12Rule050XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_complex : rubi06_01_12Rule050XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule050XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_complex : rubi06_01_12Rule050XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule050XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex PowersOfReciprocalsLaw.complex
 
 /-! ## Integration by parts, #27 #28 -/
@@ -195,7 +197,7 @@ theorem rubi06_01_12Rule027XPowerTimesSinhOfBinomialReduction_holds_of_laws (K :
 theorem rubi06_01_12Rule027XPowerTimesSinhOfBinomialReduction_holds_real : rubi06_01_12Rule027XPowerTimesSinhOfBinomialReduction.HoldsForAllExponents .real :=
   rubi06_01_12Rule027XPowerTimesSinhOfBinomialReduction_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real Section06_01_12.PosProduct.real_without_heads TrigAndExpLaws.real
 
-theorem rubi06_01_12Rule027XPowerTimesSinhOfBinomialReduction_holds_complex : rubi06_01_12Rule027XPowerTimesSinhOfBinomialReduction.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule027XPowerTimesSinhOfBinomialReduction_holds_complex : rubi06_01_12Rule027XPowerTimesSinhOfBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule027XPowerTimesSinhOfBinomialReduction_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex Section06_01_12.PosProduct.complex_without_heads TrigAndExpLaws.complex
 
 theorem rubi06_01_12Rule028XPowerTimesCoshOfBinomialReduction_holds_of_laws (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P) (T : Section06_01_12.PosProduct I P) (fc : TrigAndExpLaws I) :
@@ -215,7 +217,7 @@ theorem rubi06_01_12Rule028XPowerTimesCoshOfBinomialReduction_holds_of_laws (K :
 theorem rubi06_01_12Rule028XPowerTimesCoshOfBinomialReduction_holds_real : rubi06_01_12Rule028XPowerTimesCoshOfBinomialReduction.HoldsForAllExponents .real :=
   rubi06_01_12Rule028XPowerTimesCoshOfBinomialReduction_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real Section06_01_12.PosProduct.real_without_heads TrigAndExpLaws.real
 
-theorem rubi06_01_12Rule028XPowerTimesCoshOfBinomialReduction_holds_complex : rubi06_01_12Rule028XPowerTimesCoshOfBinomialReduction.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule028XPowerTimesCoshOfBinomialReduction_holds_complex : rubi06_01_12Rule028XPowerTimesCoshOfBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule028XPowerTimesCoshOfBinomialReduction_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex Section06_01_12.PosProduct.complex_without_heads TrigAndExpLaws.complex
 
 /-! ## `x^(n-1) sinh(a + b x^n)^p cosh(a + b x^n)`, #73 #74 -/
@@ -250,7 +252,7 @@ theorem rubi06_01_12Rule073XPowerTimesPowerOfSinhOfBinomialTimesCoshOfBinomialCl
 
 theorem rubi06_01_12Rule073XPowerTimesPowerOfSinhOfBinomialTimesCoshOfBinomialClosedForm_holds_real : rubi06_01_12Rule073XPowerTimesPowerOfSinhOfBinomialTimesCoshOfBinomialClosedForm.HoldsForAllExponents .real := rubi06_01_12Rule073XPowerTimesPowerOfSinhOfBinomialTimesCoshOfBinomialClosedForm_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi06_01_12Rule073XPowerTimesPowerOfSinhOfBinomialTimesCoshOfBinomialClosedForm_holds_complex : rubi06_01_12Rule073XPowerTimesPowerOfSinhOfBinomialTimesCoshOfBinomialClosedForm.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule073XPowerTimesPowerOfSinhOfBinomialTimesCoshOfBinomialClosedForm_holds_complex : rubi06_01_12Rule073XPowerTimesPowerOfSinhOfBinomialTimesCoshOfBinomialClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule073XPowerTimesPowerOfSinhOfBinomialTimesCoshOfBinomialClosedForm_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 theorem rubi06_01_12Rule074XPowerTimesPowerOfCoshOfBinomialTimesSinhOfBinomialClosedForm_holds_of_laws (K : PowerDerivativeLaws I P) (fc : TrigAndExpLaws I) :
@@ -268,7 +270,7 @@ theorem rubi06_01_12Rule074XPowerTimesPowerOfCoshOfBinomialTimesSinhOfBinomialCl
 
 theorem rubi06_01_12Rule074XPowerTimesPowerOfCoshOfBinomialTimesSinhOfBinomialClosedForm_holds_real : rubi06_01_12Rule074XPowerTimesPowerOfCoshOfBinomialTimesSinhOfBinomialClosedForm.HoldsForAllExponents .real := rubi06_01_12Rule074XPowerTimesPowerOfCoshOfBinomialTimesSinhOfBinomialClosedForm_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi06_01_12Rule074XPowerTimesPowerOfCoshOfBinomialTimesSinhOfBinomialClosedForm_holds_complex : rubi06_01_12Rule074XPowerTimesPowerOfCoshOfBinomialTimesSinhOfBinomialClosedForm.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule074XPowerTimesPowerOfCoshOfBinomialTimesSinhOfBinomialClosedForm_holds_complex : rubi06_01_12Rule074XPowerTimesPowerOfCoshOfBinomialTimesSinhOfBinomialClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule074XPowerTimesPowerOfCoshOfBinomialTimesSinhOfBinomialClosedForm_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 /-! ## The substitution `x → (e x)^(-1/k)`, #51 #52 -/
@@ -360,7 +362,7 @@ theorem rubi06_01_12Rule051XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_
     (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E) (.real E) (.realWithHeads E) (.realWithHeads E)
     (hE Heads.denominator (by simp [rubi06_01_12Rule051XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads]) _ rfl) (.realWithHeads E)⟩
 
-theorem rubi06_01_12Rule051XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule051XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads rubi06_01_12Rule051XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution .complex :=
+theorem rubi06_01_12Rule051XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule051XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads rubi06_01_12Rule051XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule051XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads, Heads.denominator], fun E hE => rubi06_01_12Rule051XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (.complex E) (.complexWithHeads E)
     (.complexWithHeads E) (hE Heads.denominator (by simp [rubi06_01_12Rule051XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads]) _ rfl) (.complexWithHeads E)⟩
@@ -408,7 +410,7 @@ theorem rubi06_01_12Rule052XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_
     (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E) (.real E) (.realWithHeads E) (.realWithHeads E)
     (hE Heads.denominator (by simp [rubi06_01_12Rule052XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads]) _ rfl) (.realWithHeads E)⟩
 
-theorem rubi06_01_12Rule052XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule052XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads rubi06_01_12Rule052XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution .complex :=
+theorem rubi06_01_12Rule052XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule052XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads rubi06_01_12Rule052XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule052XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads, Heads.denominator], fun E hE => rubi06_01_12Rule052XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (.complex E) (.complexWithHeads E)
     (.complexWithHeads E) (hE Heads.denominator (by simp [rubi06_01_12Rule052XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads]) _ rfl) (.complexWithHeads E)⟩
@@ -428,7 +430,7 @@ theorem Section06_01_12.hasDerivAt_scaled_pow_mul_pow_inv_zero (K : PowerDerivat
   ring
 
 /-- Off the cut of `(1/x)^m`, that is where `x` is not a negative real number. -/
-theorem rubi06_01_12Rule053XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule053XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads rubi06_01_12Rule053XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution .complex := by
+theorem rubi06_01_12Rule053XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule053XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads rubi06_01_12Rule053XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule053XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   have K := PowerDerivativeLaws.complexWithHeads E
   have A := PowerAlgebraLaws.complex_with_heads E
@@ -459,7 +461,7 @@ theorem rubi06_01_12Rule053XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_
     field_simp
 
 /-- Off the cut of `(1/x)^m`, that is where `x` is not a negative real number. -/
-theorem rubi06_01_12Rule054XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule054XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads rubi06_01_12Rule054XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution .complex := by
+theorem rubi06_01_12Rule054XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule054XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads rubi06_01_12Rule054XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule054XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   have K := PowerDerivativeLaws.complexWithHeads E
   have A := PowerAlgebraLaws.complex_with_heads E
@@ -491,7 +493,7 @@ theorem rubi06_01_12Rule054XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_
 
 /-! ## `cosh(d x^n) / x` over ℂ, #20 -/
 
-theorem rubi06_01_12Rule020CoshOfXPowerOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule020CoshOfXPowerOverXClosedForm.heads rubi06_01_12Rule020CoshOfXPowerOverXClosedForm .complex := by
+theorem rubi06_01_12Rule020CoshOfXPowerOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule020CoshOfXPowerOverXClosedForm.heads rubi06_01_12Rule020CoshOfXPowerOverXClosedForm .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule020CoshOfXPowerOverXClosedForm.heads, Heads.coshIntegral], fun E hE =>
     ⟨branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi06_01_12Rule020CoshOfXPowerOverXClosedForm]) (by simp [rubi06_01_12Rule020CoshOfXPowerOverXClosedForm]) (by decide)
       (by decide), ?_⟩⟩

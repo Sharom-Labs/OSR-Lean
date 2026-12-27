@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules002To018
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.Provenance
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationRoots
@@ -242,7 +244,7 @@ theorem rubi01_03_01Rule014LinearPowerTimesCubicPowerUnevaluated_holds_of_laws (
 theorem rubi01_03_01Rule014LinearPowerTimesCubicPowerUnevaluated_holds_real : rubi01_03_01Rule014LinearPowerTimesCubicPowerUnevaluated.HoldsForAllExponents .real :=
   rubi01_03_01Rule014LinearPowerTimesCubicPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_03_01Rule014LinearPowerTimesCubicPowerUnevaluated_holds_complex : rubi01_03_01Rule014LinearPowerTimesCubicPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_03_01Rule014LinearPowerTimesCubicPowerUnevaluated_holds_complex : rubi01_03_01Rule014LinearPowerTimesCubicPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_03_01Rule014LinearPowerTimesCubicPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -299,7 +301,7 @@ theorem rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate_hold
 theorem rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate_holds_real : rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate.HoldsForAllExponents .real :=
   rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate_holds_complex : rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate_holds_off_all_cuts : rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -332,8 +334,8 @@ theorem OSR.Rubi.rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting_holds_co
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting_holds_complex : rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate) rfl [(.ne (.app2 .mul (.pow (.int 3) (.app2 .mul (.int 3) (.var "p"))) (.pow (.var "a") (.app2 .mul (.int 2) (.var "p")))) (.int 0))]
+theorem OSR.Rubi.rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting_holds_complex : rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate) rfl [(.ne (.app2 .mul (.pow (.int 3) (.app2 .mul (.int 3) (.var "p"))) (.pow (.var "a") (.app2 .mul (.int 2) (.var "p")))) (.int 0))]
     (by simp [rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting, rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.var "d"))) (.int 0)) (by simp [rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting])
@@ -354,10 +356,10 @@ theorem OSR.Rubi.rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting_holds_co
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate_holds_complex
+    rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting_holds_real : rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate) rfl [(.ne (.app2 .mul (.pow (.int 3) (.app2 .mul (.int 3) (.var "p"))) (.pow (.var "a") (.app2 .mul (.int 2) (.var "p")))) (.int 0))]
+theorem OSR.Rubi.rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting_holds_real : rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate) rfl [(.ne (.app2 .mul (.pow (.int 3) (.app2 .mul (.int 3) (.var "p"))) (.pow (.var "a") (.app2 .mul (.int 2) (.var "p")))) (.int 0))]
     (by simp [rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting, rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.int 4) (.pow (.var "b") (.int 3))) (.app2 .mul (.app2 .mul (.int 27) (.pow (.var "a") (.int 2))) (.var "d"))) (.int 0)) (by simp [rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting])
@@ -377,7 +379,7 @@ theorem OSR.Rubi.rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting_holds_re
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate_holds_real
+    rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting_holds_real_integer_exponents : rubi01_03_01Rule012LinearPowerTimesCubicPowerRewriting.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate) rfl [(.ne (.app2 .mul (.pow (.int 3) (.app2 .mul (.int 3) (.var "p"))) (.pow (.var "a") (.app2 .mul (.int 2) (.var "p")))) (.int 0))]
@@ -541,7 +543,7 @@ theorem rubi01_03_01Rule004CubicPowerRewritingNondegenerate_holds_of_laws [CharZ
 
 theorem rubi01_03_01Rule004CubicPowerRewritingNondegenerate_holds_real : rubi01_03_01Rule004CubicPowerRewritingNondegenerate.HoldsForAllExponents .real := rubi01_03_01Rule004CubicPowerRewritingNondegenerate_holds_of_laws InterpretationLawsNearPoint.real
 
-theorem rubi01_03_01Rule004CubicPowerRewritingNondegenerate_holds_complex : rubi01_03_01Rule004CubicPowerRewritingNondegenerate.HoldsForAllExponents .complex := rubi01_03_01Rule004CubicPowerRewritingNondegenerate_holds_of_laws InterpretationLawsNearPoint.complex
+theorem rubi01_03_01Rule004CubicPowerRewritingNondegenerate_holds_off_all_cuts : rubi01_03_01Rule004CubicPowerRewritingNondegenerate.HoldsOffAllCuts .complex := rubi01_03_01Rule004CubicPowerRewritingNondegenerate_holds_of_laws InterpretationLawsNearPoint.complex
 
 /-- RUBI 1.3.1 #15, with 4 b^3 d + 27 a^2 d^2 ≥ 0, -9 a d^2 + √(3) d √(4 b^3 d + 27 a^2 d^2) > 0. -/
 def rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingNondegenerate : CalculusRule where
@@ -679,7 +681,7 @@ theorem rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingNondegenerate_hold
 
 theorem rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingNondegenerate_holds_real : rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingNondegenerate.HoldsForAllExponents .real := rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingNondegenerate_holds_of_laws InterpretationLawsNearPoint.real
 
-theorem rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingNondegenerate_holds_complex : rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingNondegenerate.HoldsForAllExponents .complex := rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingNondegenerate_holds_of_laws InterpretationLawsNearPoint.complex
+theorem rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingNondegenerate_holds_off_all_cuts : rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingNondegenerate.HoldsOffAllCuts .complex := rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingNondegenerate_holds_of_laws InterpretationLawsNearPoint.complex
 
 theorem rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting.conditions rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting.body rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting.result rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting.integrals := by
@@ -729,7 +731,7 @@ theorem rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting_holds_of_laws [Ch
 
 theorem rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting_holds_real : rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting.HoldsForAllExponents .real := rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting_holds_of_laws InterpretationLawsNearPoint.real
 
-theorem rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting_holds_complex : rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting.HoldsForAllExponents .complex := rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting_holds_of_laws InterpretationLawsNearPoint.complex
+theorem rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting_holds_complex : rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_03_01Rule018LinearPowerTimesCubicPowerRewriting_holds_of_laws InterpretationLawsNearPoint.complex
 
 end
 

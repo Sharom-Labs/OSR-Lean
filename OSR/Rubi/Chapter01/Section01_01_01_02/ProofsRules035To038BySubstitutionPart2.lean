@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules035To038
 public import OSR.Toolkit.LinearCombinationPolynomials
 import Mathlib.Data.String.Basic

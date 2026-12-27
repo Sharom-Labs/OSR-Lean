@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules001To085
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules012To083AndUnreleasedRule072
 public import OSR.Toolkit.ImaginaryVariable
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -36,7 +38,7 @@ theorem rubi04_07_05Rule077FunctionTimesPowerOfLinearInCosAndSinRewriting_holds_
   rw [e]
   exact ⟨⟨hF.1, b0, hF.2⟩, rfl⟩
 
-theorem rubi04_07_05Rule077FunctionTimesPowerOfLinearInCosAndSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule077FunctionTimesPowerOfLinearInCosAndSinRewriting.heads rubi04_07_05Rule077FunctionTimesPowerOfLinearInCosAndSinRewriting .complex :=
+theorem rubi04_07_05Rule077FunctionTimesPowerOfLinearInCosAndSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule077FunctionTimesPowerOfLinearInCosAndSinRewriting.heads rubi04_07_05Rule077FunctionTimesPowerOfLinearInCosAndSinRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule077FunctionTimesPowerOfLinearInCosAndSinRewriting.heads], fun E _ => rubi04_07_05Rule077FunctionTimesPowerOfLinearInCosAndSinRewriting_holds_of_laws (.complexWithHeads E) (.complexWithHeads E)⟩
 
 theorem rubi04_07_05Rule012SinPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (D : DenominatorHeadHasItsMeaning I) :
@@ -66,7 +68,7 @@ theorem rubi04_07_05Rule012SinPowerRewriting_holds_real : CalculusRule.HoldsForA
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule012SinPowerRewriting.heads, Heads.denominator], fun E hE =>
     rubi04_07_05Rule012SinPowerRewriting_holds_of_laws (.realWithHeads E) (hE Heads.denominator (by simp [rubi04_07_05Rule012SinPowerRewriting.heads]) _ rfl)⟩
 
-theorem rubi04_07_05Rule012SinPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule012SinPowerRewriting.heads rubi04_07_05Rule012SinPowerRewriting .complex :=
+theorem rubi04_07_05Rule012SinPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule012SinPowerRewriting.heads rubi04_07_05Rule012SinPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule012SinPowerRewriting.heads, Heads.denominator], fun E hE =>
     rubi04_07_05Rule012SinPowerRewriting_holds_of_laws (.complexWithHeads E) (hE Heads.denominator (by simp [rubi04_07_05Rule012SinPowerRewriting.heads]) _ rfl)⟩
 

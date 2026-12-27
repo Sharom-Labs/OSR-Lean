@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_04.StatedConstantFactor
 public import OSR.Toolkit.IntegralScaleInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter03.Section03_01_04.ProofsConstantFactor
 import OSR.Toolkit.IntegralPowerQuotient
 import OSR.Toolkit.LocallyConstantOffCut
@@ -26,8 +28,8 @@ noncomputable def rubi03_01_04Rule008XPowerTimesBinomialPowerTimesPowerOfLinearI
   rubi03_01_04Rule008XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewriting.heads
 
 theorem rubi03_01_04Rule008XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingIntegralScaleOrder_holds_complex :
-    rubi03_01_04Rule008XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingIntegralScaleOrder.HoldsForAllExponentsWithHeads rubi03_01_04Rule008XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingIntegralScaleOrder.heads .complex := by
-  obtain ⟨hs, -⟩ := rubi03_01_04Rule008XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewriting_holds_complex
+    rubi03_01_04Rule008XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingIntegralScaleOrder.HoldsForAllExponentsWithHeads rubi03_01_04Rule008XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingIntegralScaleOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, -⟩ := rubi03_01_04Rule008XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewriting_holds_off_all_cuts
   refine ⟨hs, fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_integral_power_quotient (.app2 .mul (.var "f") (.var "x"))

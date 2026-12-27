@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRule036WithFunctionsInPlaceOfConstants
 public import OSR.Toolkit.RewrittenFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,11 +18,11 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi06_07_07Rule036ExpTimesPowerOfFunctionOfLinearUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule036ExpTimesPowerOfFunctionOfLinearUnevaluatedFunctionVariables.heads
-    rubi06_07_07Rule036ExpTimesPowerOfFunctionOfLinearUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi06_07_07Rule036ExpTimesPowerOfFunctionOfLinearUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
-theorem rubi06_07_07Rule036ExpTimesPowerOfFunctionOfLinearUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule036ExpTimesPowerOfFunctionOfLinearUnevaluatedFunctionVariables.heads
+theorem rubi06_07_07Rule036ExpTimesPowerOfFunctionOfLinearUnevaluatedFunctionVariables_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi06_07_07Rule036ExpTimesPowerOfFunctionOfLinearUnevaluatedFunctionVariables.heads
     rubi06_07_07Rule036ExpTimesPowerOfFunctionOfLinearUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 end OSR.Rubi

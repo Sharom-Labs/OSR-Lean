@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules008To040
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules001To033
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedQuotientByRoot
@@ -7,6 +8,7 @@ public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LocallyConstantFactor
 public import OSR.Toolkit.PowerIdentities
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
@@ -56,10 +58,10 @@ theorem rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitution_hold
 
 theorem rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitution_holds_real : rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitution.HoldsForAllExponents .real := rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitution_holds_of_laws InterpretationLaws.real .real .real NonintegerPowerImpliesAllPowers.real
 
-theorem rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitution_holds_complex : rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitution.HoldsForAllExponents .complex := rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex NonintegerPowerImpliesAllPowers.complex
+theorem rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitution_holds_complex : rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex NonintegerPowerImpliesAllPowers.complex
 
-theorem rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.heads rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.heads rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_condition_near (.ne (.var "b") (.int 0)) (branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_)
       fun env hc hb v hF e he => ?_
     · obtain rfl := List.mem_singleton.1 he
@@ -203,7 +205,7 @@ theorem rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution_hold
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution.heads, Heads.denominator], fun E hE =>
     rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E) (hE Heads.denominator (by simp [rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution.heads rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution .complex :=
+theorem rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution.heads rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution.heads, Heads.denominator], fun E hE =>
     rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (hE Heads.denominator (by simp [rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution.heads]) _ rfl)⟩
 

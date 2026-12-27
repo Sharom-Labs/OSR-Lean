@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_01.StatedRule014
 public import OSR.Toolkit.MonomialPower
 import OSR.Toolkit.FactorReduction

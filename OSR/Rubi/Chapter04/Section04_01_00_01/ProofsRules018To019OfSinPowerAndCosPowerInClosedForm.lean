@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_01.StatedRules018To019
 public import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.LawsWithHeads
@@ -236,7 +238,7 @@ private theorem rubi04_01_00_01Rule018CosPowerTimesSinPowerClosedFormNondegenera
 
 /-- Instance: `a=b=f=1, e=π/4, x=0, m=n=1/2, k=0`. -/
 theorem rubi04_01_00_01Rule018CosPowerTimesSinPowerClosedFormNondegenerateAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_01Rule018CosPowerTimesSinPowerClosedFormNondegenerateAwayFromBranchCuts.heads rubi04_01_00_01Rule018CosPowerTimesSinPowerClosedFormNondegenerateAwayFromBranchCuts .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_01Rule018CosPowerTimesSinPowerClosedFormNondegenerateAwayFromBranchCuts.heads rubi04_01_00_01Rule018CosPowerTimesSinPowerClosedFormNondegenerateAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   let R := rubi04_01_00_01Rule018CosPowerTimesSinPowerClosedFormNondegenerateAwayFromBranchCuts
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE =>
     ⟨rubi04_01_00_01Rule018CosPowerTimesSinPowerClosedFormNondegenerateAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
@@ -295,7 +297,7 @@ private theorem rubi04_01_00_01Rule019SinPowerTimesCosPowerClosedFormNondegenera
 
 /-- Instance: `a=b=f=1, e=π/4, x=0, m=n=1/2, k=0`. -/
 theorem rubi04_01_00_01Rule019SinPowerTimesCosPowerClosedFormNondegenerateAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_01Rule019SinPowerTimesCosPowerClosedFormNondegenerateAwayFromBranchCuts.heads rubi04_01_00_01Rule019SinPowerTimesCosPowerClosedFormNondegenerateAwayFromBranchCuts .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_01Rule019SinPowerTimesCosPowerClosedFormNondegenerateAwayFromBranchCuts.heads rubi04_01_00_01Rule019SinPowerTimesCosPowerClosedFormNondegenerateAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   let R := rubi04_01_00_01Rule019SinPowerTimesCosPowerClosedFormNondegenerateAwayFromBranchCuts
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE =>
     ⟨rubi04_01_00_01Rule019SinPowerTimesCosPowerClosedFormNondegenerateAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩

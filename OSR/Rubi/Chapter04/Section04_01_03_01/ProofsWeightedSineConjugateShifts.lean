@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules002To013WithPowersOfLinearInSin
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -96,7 +98,7 @@ theorem rubi04_01_03_01Rule007TwoPowersOfLinearInSinTimesLinearInSinReductionWit
   rubi04_01_03_01Rule007TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_03_01Rule007TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_03_01Rule007TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_03_01Rule007TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_03_01Rule007TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 /-- Only the domain of the written recurrence and its algebraic relations are needed. -/
@@ -177,7 +179,7 @@ theorem rubi04_01_03_01Rule008TwoPowersOfLinearInSinTimesLinearInSinReductionWit
   rubi04_01_03_01Rule008TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_03_01Rule008TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_03_01Rule008TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_03_01Rule008TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_03_01Rule008TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 /-- Only the domain of the written recurrence and its algebraic relations are needed. -/
@@ -259,7 +261,7 @@ theorem rubi04_01_03_01Rule008TwoPowersOfLinearInSinTimesLinearInSinReductionLis
   rubi04_01_03_01Rule008TwoPowersOfLinearInSinTimesLinearInSinReductionListCopyWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_03_01Rule008TwoPowersOfLinearInSinTimesLinearInSinReductionListCopyWithWrittenDivisors_holds_complex :
-    rubi04_01_03_01Rule008TwoPowersOfLinearInSinTimesLinearInSinReductionListCopyWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_03_01Rule008TwoPowersOfLinearInSinTimesLinearInSinReductionListCopyWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_03_01Rule008TwoPowersOfLinearInSinTimesLinearInSinReductionListCopyWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 /-- Only the domain of the written recurrence and its algebraic relations are needed. -/
@@ -347,7 +349,7 @@ theorem rubi04_01_03_01Rule010TwoPowersOfLinearInSinTimesLinearInSinReductionWit
   rubi04_01_03_01Rule010TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_03_01Rule010TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_03_01Rule010TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_03_01Rule010TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_03_01Rule010TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 /-- Only the domain of the written recurrence and its algebraic relations are needed. -/
@@ -408,7 +410,7 @@ theorem rubi04_01_03_01Rule011TwoPowersOfLinearInSinTimesLinearInSinReductionWit
   rubi04_01_03_01Rule011TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_03_01Rule011TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_03_01Rule011TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_03_01Rule011TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_03_01Rule011TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

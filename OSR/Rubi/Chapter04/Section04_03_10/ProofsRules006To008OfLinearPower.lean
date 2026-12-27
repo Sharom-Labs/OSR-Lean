@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules005To028
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
@@ -35,7 +37,7 @@ theorem rubi04_03_10Rule007LinearPowerTimesPowerOfLinearInTanUnevaluated_holds_o
 theorem rubi04_03_10Rule007LinearPowerTimesPowerOfLinearInTanUnevaluated_holds_real : rubi04_03_10Rule007LinearPowerTimesPowerOfLinearInTanUnevaluated.HoldsForAllExponents .real :=
   rubi04_03_10Rule007LinearPowerTimesPowerOfLinearInTanUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_03_10Rule007LinearPowerTimesPowerOfLinearInTanUnevaluated_holds_complex : rubi04_03_10Rule007LinearPowerTimesPowerOfLinearInTanUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_03_10Rule007LinearPowerTimesPowerOfLinearInTanUnevaluated_holds_complex : rubi04_03_10Rule007LinearPowerTimesPowerOfLinearInTanUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_10Rule007LinearPowerTimesPowerOfLinearInTanUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -134,10 +136,13 @@ theorem rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate_holds_
   rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
     Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate_holds_complex : rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate.HoldsForAllExponents
+theorem rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate_holds_off_all_cuts : rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate.HoldsOffAllCuts
   .complex :=
   rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate_holds_complex : rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate.HoldsForAllExponents
+  .complex := .of_off_all_cuts (by decide) rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -202,7 +207,7 @@ theorem rubi04_03_10Rule008LinearPowerOverLinearInTanReduction_holds_of_laws [Ch
   subst eD1 eD2 eD3
   ring
 
-theorem rubi04_03_10Rule008LinearPowerOverLinearInTanReduction_holds_complex : rubi04_03_10Rule008LinearPowerOverLinearInTanReduction.HoldsForAllExponents .complex := rubi04_03_10Rule008LinearPowerOverLinearInTanReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_03_10Rule008LinearPowerOverLinearInTanReduction_holds_complex : rubi04_03_10Rule008LinearPowerOverLinearInTanReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_03_10Rule008LinearPowerOverLinearInTanReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end
 
@@ -210,12 +215,12 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_03_10Rule006LinearPowerTimesTanPowerReduction_holds_complex : rubi04_03_10Rule006LinearPowerTimesTanPowerReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi04_03_10Rule006LinearPowerTimesTanPowerReduction_holds_complex : rubi04_03_10Rule006LinearPowerTimesTanPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate) rfl []
     (by simp [rubi04_03_10Rule006LinearPowerTimesTanPowerReduction, rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate]) (by simp)
-    rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate_holds_complex
+    rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_03_10Rule006LinearPowerTimesTanPowerReduction_holds_real : rubi04_03_10Rule006LinearPowerTimesTanPowerReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi04_03_10Rule006LinearPowerTimesTanPowerReduction_holds_real : rubi04_03_10Rule006LinearPowerTimesTanPowerReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate) rfl []
     (by simp [rubi04_03_10Rule006LinearPowerTimesTanPowerReduction, rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate]) (by simp)
-    rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate_holds_real
+    rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate_holds_real.off_all_cuts_real

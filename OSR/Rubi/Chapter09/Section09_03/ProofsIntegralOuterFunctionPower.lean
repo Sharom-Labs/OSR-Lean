@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.ProofsRules040To042ByRewriting
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.IntegralProductPower
 import OSR.Toolkit.LogarithmicDerivative
@@ -25,7 +27,7 @@ noncomputable def rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewriti
 
 set_option maxHeartbeats 800000 in
 theorem rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingIntegralOuterOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingIntegralOuterOrder.heads rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingIntegralOuterOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingIntegralOuterOrder.heads rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingIntegralOuterOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingIntegralOuterOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let P := PowerExtension.complexWithHeads E
   let L := InterpretationLaws.complexWithHeads E
@@ -59,7 +61,7 @@ noncomputable def rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewriting
 
 set_option maxHeartbeats 800000 in
 theorem rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingIntegralOuterOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingIntegralOuterOrder.heads rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingIntegralOuterOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingIntegralOuterOrder.heads rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingIntegralOuterOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingIntegralOuterOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let P := PowerExtension.complexWithHeads E
   let L := InterpretationLaws.complexWithHeads E
@@ -92,7 +94,7 @@ noncomputable def rubi09_03Rule042FunctionTimesFunctionPowerRewritingIntegralOut
 
 set_option maxHeartbeats 800000 in
 theorem rubi09_03Rule042FunctionTimesFunctionPowerRewritingIntegralOuterOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule042FunctionTimesFunctionPowerRewritingIntegralOuterOrder.heads rubi09_03Rule042FunctionTimesFunctionPowerRewritingIntegralOuterOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule042FunctionTimesFunctionPowerRewritingIntegralOuterOrder.heads rubi09_03Rule042FunctionTimesFunctionPowerRewritingIntegralOuterOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi09_03Rule042FunctionTimesFunctionPowerRewritingIntegralOuterOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let P := PowerExtension.complexWithHeads E
   let L := InterpretationLaws.complexWithHeads E

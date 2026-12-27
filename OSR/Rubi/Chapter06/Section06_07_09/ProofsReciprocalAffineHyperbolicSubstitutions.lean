@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules029To050WithProductsOfHyperbolicFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealRule
 
 @[expose] public section
@@ -54,7 +56,7 @@ theorem rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalD
   (reciprocal_hyperbolic_substitutions PowerDerivativeLaws.real).1
 
 /-- The reciprocal substitution over the complexes. -/
-theorem rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_complex : rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .complex :=
+theorem rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_complex : rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   (reciprocal_hyperbolic_substitutions PowerDerivativeLaws.complex).1
 
 /-- The reciprocal substitution over the reals. -/
@@ -62,7 +64,7 @@ theorem rubi06_07_09Rule050PowerOfCoshOfOneOverLinearSubstitutionWithReciprocalD
   (reciprocal_hyperbolic_substitutions PowerDerivativeLaws.real).2
 
 /-- The reciprocal substitution over the complexes. -/
-theorem rubi06_07_09Rule050PowerOfCoshOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_complex : rubi06_07_09Rule050PowerOfCoshOfOneOverLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .complex :=
+theorem rubi06_07_09Rule050PowerOfCoshOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_complex : rubi06_07_09Rule050PowerOfCoshOfOneOverLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   (reciprocal_hyperbolic_substitutions PowerDerivativeLaws.complex).2
 
 end OSR.Rubi

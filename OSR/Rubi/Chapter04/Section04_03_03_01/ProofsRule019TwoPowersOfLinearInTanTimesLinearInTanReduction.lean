@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_03_03_01.StatedRules001To031
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.SymbolicDerivative.RealLaws
@@ -196,8 +198,10 @@ theorem rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionLis
 theorem rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate_holds_real : rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate.HoldsForAllExponents .real :=
   rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.hasDerivAt_real_fieldInterpretation_tan_linear
 
-theorem rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate_holds_complex : rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate_holds_off_all_cuts : rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.hasDerivAt_complex_fieldInterpretation_tan_linear
+
+theorem rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate_holds_complex : rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate_holds_off_all_cuts
 
 end
 
@@ -207,8 +211,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopy_holds_complex : rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopy.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "c") (.int 2)) (.pow (.var "d") (.int 2)))) (.int 0))]
+theorem OSR.Rubi.rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopy_holds_complex : rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "c") (.int 2)) (.pow (.var "d") (.int 2)))) (.int 0))]
     (by simp [rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopy, rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)) (by simp [rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopy])
@@ -225,10 +229,10 @@ theorem OSR.Rubi.rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanRed
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate_holds_complex
+    rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopy_holds_real : rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopy.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "c") (.int 2)) (.pow (.var "d") (.int 2)))) (.int 0))]
+theorem OSR.Rubi.rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopy_holds_real : rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopy.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "c") (.int 2)) (.pow (.var "d") (.int 2)))) (.int 0))]
     (by simp [rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopy, rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)) (by simp [rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopy])
@@ -244,7 +248,7 @@ theorem OSR.Rubi.rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanRed
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate_holds_real
+    rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopy_holds_real_integer_exponents : rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopy.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_03_03_01Rule019TwoPowersOfLinearInTanTimesLinearInTanReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "c") (.int 2)) (.pow (.var "d") (.int 2)))) (.int 0))]

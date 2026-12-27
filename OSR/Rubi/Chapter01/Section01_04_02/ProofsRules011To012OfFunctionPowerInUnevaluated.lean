@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_02.StatedRules011To012
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -35,7 +37,7 @@ theorem rubi01_04_02Rule011FunctionPowerUnevaluated_holds_of_laws [CharZero 𝕜
 theorem rubi01_04_02Rule011FunctionPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_02Rule011FunctionPowerUnevaluated.heads rubi01_04_02Rule011FunctionPowerUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_02Rule011FunctionPowerUnevaluated.heads], fun E _ => rubi01_04_02Rule011FunctionPowerUnevaluated_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_04_02Rule011FunctionPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_02Rule011FunctionPowerUnevaluated.heads rubi01_04_02Rule011FunctionPowerUnevaluated .complex :=
+theorem rubi01_04_02Rule011FunctionPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_02Rule011FunctionPowerUnevaluated.heads rubi01_04_02Rule011FunctionPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_02Rule011FunctionPowerUnevaluated.heads], fun E _ => rubi01_04_02Rule011FunctionPowerUnevaluated_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -53,7 +55,7 @@ theorem rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated_holds_of_laws [Ch
 theorem rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated.heads rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated.heads], fun E _ => rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated.heads rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated .complex :=
+theorem rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated.heads rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated.heads], fun E _ => rubi01_04_02Rule012XPowerTimesFunctionPowerUnevaluated_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end

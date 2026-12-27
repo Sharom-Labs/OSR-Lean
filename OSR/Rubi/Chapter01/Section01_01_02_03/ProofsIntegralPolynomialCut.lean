@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSlope
 
 @[expose] public section
@@ -24,7 +26,7 @@ def rubi01_01_02_03Rule009TwoQuadraticBinomialPowersRewritingIntegralPolynomialO
 noncomputable def rubi01_01_02_03Rule009TwoQuadraticBinomialPowersRewritingIntegralPolynomialOrder.heads : List HeadSemantics := rubi01_01_02_03Rule009TwoQuadraticBinomialPowersRewriting.heads
 
 theorem rubi01_01_02_03Rule009TwoQuadraticBinomialPowersRewritingIntegralPolynomialOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule009TwoQuadraticBinomialPowersRewritingIntegralPolynomialOrder.heads rubi01_01_02_03Rule009TwoQuadraticBinomialPowersRewritingIntegralPolynomialOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule009TwoQuadraticBinomialPowersRewritingIntegralPolynomialOrder.heads rubi01_01_02_03Rule009TwoQuadraticBinomialPowersRewritingIntegralPolynomialOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule009TwoQuadraticBinomialPowersRewritingIntegralPolynomialOrder.heads, rubi01_01_02_03Rule009TwoQuadraticBinomialPowersRewriting.heads], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

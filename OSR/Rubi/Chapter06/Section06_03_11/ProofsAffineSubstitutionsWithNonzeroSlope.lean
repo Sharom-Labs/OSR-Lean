@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter06.Section06_03_11.StatedRules001To020
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
@@ -20,7 +22,7 @@ def rubi06_03_11Rule005PowerOfLinearInTanhOfBinomialInLinearSubstitutionWithNonz
 theorem rubi06_03_11Rule005PowerOfLinearInTanhOfBinomialInLinearSubstitutionWithNonzeroSlope_holds_real : rubi06_03_11Rule005PowerOfLinearInTanhOfBinomialInLinearSubstitutionWithNonzeroSlope.HoldsForAllExponents .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
-theorem rubi06_03_11Rule005PowerOfLinearInTanhOfBinomialInLinearSubstitutionWithNonzeroSlope_holds_complex : rubi06_03_11Rule005PowerOfLinearInTanhOfBinomialInLinearSubstitutionWithNonzeroSlope.HoldsForAllExponents .complex :=
+theorem rubi06_03_11Rule005PowerOfLinearInTanhOfBinomialInLinearSubstitutionWithNonzeroSlope_holds_complex : rubi06_03_11Rule005PowerOfLinearInTanhOfBinomialInLinearSubstitutionWithNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 def rubi06_03_11Rule006PowerOfLinearInCothOfBinomialInLinearSubstitutionWithNonzeroSlope : CalculusRule := { rubi06_03_11Rule006PowerOfLinearInCothOfBinomialInLinearSubstitution with
@@ -31,7 +33,7 @@ def rubi06_03_11Rule006PowerOfLinearInCothOfBinomialInLinearSubstitutionWithNonz
 theorem rubi06_03_11Rule006PowerOfLinearInCothOfBinomialInLinearSubstitutionWithNonzeroSlope_holds_real : rubi06_03_11Rule006PowerOfLinearInCothOfBinomialInLinearSubstitutionWithNonzeroSlope.HoldsForAllExponents .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
-theorem rubi06_03_11Rule006PowerOfLinearInCothOfBinomialInLinearSubstitutionWithNonzeroSlope_holds_complex : rubi06_03_11Rule006PowerOfLinearInCothOfBinomialInLinearSubstitutionWithNonzeroSlope.HoldsForAllExponents .complex :=
+theorem rubi06_03_11Rule006PowerOfLinearInCothOfBinomialInLinearSubstitutionWithNonzeroSlope_holds_complex : rubi06_03_11Rule006PowerOfLinearInCothOfBinomialInLinearSubstitutionWithNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 end OSR.Rubi

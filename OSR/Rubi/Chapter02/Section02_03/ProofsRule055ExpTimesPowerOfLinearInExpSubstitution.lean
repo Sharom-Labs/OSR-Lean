@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter02.Section02_03.StatedRule055
 public import OSR.Toolkit.ExponentialRules
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
@@ -98,8 +99,8 @@ theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected_holds_co
       show ∀ p, (PowerExtension.complexWithHeads E).powDefined _ p from fun p => .inl h3]
 
 /-- RUBI 2.3 #95 with a locally constant factor, over ℂ. -/
-theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected_holds_complex :
-    rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected.HoldsForAllExponentsWithHeads rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected.heads .complex := by
+theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected_holds_off_all_cuts :
+    rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected.HoldsOffAllCutsWithHeads rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected.heads .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected.heads], fun E _ => ⟨?_, ?_⟩⟩
   · refine branchCutsAreThin_of_hasNonzeroDerivativeNear (x := "x") fun env hcs t hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -119,5 +120,16 @@ theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected_holds_co
       ⟨hX.hasDerivAt_pow (TrigAndExpLaws.complexWithHeads E) (hq v), mul_ne_zero (hX.pow_ne_zero (TrigAndExpLaws.complexWithHeads E) _)
         (mul_ne_zero hL (mul_ne_zero (mul_ne_zero he hd) (inv_ne_zero hs)))⟩⟩
   · exact rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected_holds_complex_with_heads_aux E
+
+open OSR.Calculus in
+/-- `rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrectedWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected.withConstantsOffCut with id := "integration.rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrectedWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrectedWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrectedWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected.heads
+
+theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrectedWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrectedWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrectedWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected.heads]) rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected_holds_off_all_cuts
 
 end OSR.Rubi

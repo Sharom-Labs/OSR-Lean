@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules009To046AndUnreleasedRules045To046
 public import OSR.Toolkit.ImaginaryVariable
 public import OSR.Toolkit.LinearCombination
@@ -61,7 +62,7 @@ theorem rubi04_07_07Rule011ExpTimesTanPowerRewriting_holds_of_laws [CharZero �
   rw [mul_zpow, mul_zpow, inv_zpow]
   ring
 
-theorem rubi04_07_07Rule011ExpTimesTanPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule011ExpTimesTanPowerRewriting.heads rubi04_07_07Rule011ExpTimesTanPowerRewriting .complex :=
+theorem rubi04_07_07Rule011ExpTimesTanPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_07_07Rule011ExpTimesTanPowerRewriting.heads rubi04_07_07Rule011ExpTimesTanPowerRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule011ExpTimesTanPowerRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_07Rule011ExpTimesTanPowerRewriting.heads]) rubi04_07_07Rule011ExpTimesTanPowerRewriting (by decide)
       (by decide) (rubi04_07_07Rule011ExpTimesTanPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
@@ -105,7 +106,7 @@ theorem rubi04_07_07Rule012ExpTimesCotPowerRewriting_holds_of_laws [CharZero �
   rw [mul_zpow, mul_zpow, inv_zpow]
   ring
 
-theorem rubi04_07_07Rule012ExpTimesCotPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule012ExpTimesCotPowerRewriting.heads rubi04_07_07Rule012ExpTimesCotPowerRewriting .complex :=
+theorem rubi04_07_07Rule012ExpTimesCotPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_07_07Rule012ExpTimesCotPowerRewriting.heads rubi04_07_07Rule012ExpTimesCotPowerRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule012ExpTimesCotPowerRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_07Rule012ExpTimesCotPowerRewriting.heads]) rubi04_07_07Rule012ExpTimesCotPowerRewriting (by decide)
       (by decide) (rubi04_07_07Rule012ExpTimesCotPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩

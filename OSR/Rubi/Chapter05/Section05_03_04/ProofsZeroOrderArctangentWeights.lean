@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules007To163AndUnreleasedRules148To161
 public import OSR.Toolkit.ZeroOrderArctangent
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
@@ -25,7 +27,7 @@ def rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansionZeroOrder : C
 noncomputable def rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansionZeroOrder.heads : List HeadSemantics := []
 
 theorem rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansionZeroOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansionZeroOrder.heads rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansionZeroOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansionZeroOrder.heads rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansionZeroOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansionZeroOrder.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansionZeroOrder, rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansion] at hc hF ⊢
@@ -62,7 +64,7 @@ def rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansionZeroOrder : C
 noncomputable def rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansionZeroOrder.heads : List HeadSemantics := []
 
 theorem rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansionZeroOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansionZeroOrder.heads rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansionZeroOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansionZeroOrder.heads rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansionZeroOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansionZeroOrder.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansionZeroOrder, rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansion] at hc hF ⊢

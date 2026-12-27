@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.ProofsRules032To042ByRewriting
 public import OSR.Rubi.Chapter05.Section05_03_06.ProofsReciprocalPowers
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078WithFunctionFactor
 public import OSR.Toolkit.ArbitraryFactor
 public import OSR.Toolkit.NoInstance
 public import OSR.Toolkit.WithoutHeads
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -20,39 +22,39 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewritingFunctionFactor.heads
-    rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting_holds_real)
+    rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewritingFunctionFactor.heads
-    rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting_holds_complex)
+    rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting_holds_off_all_cuts)
 
 theorem rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor.heads
-    rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewriting_holds_complex)
+    rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewriting_holds_off_all_cuts)
 
 theorem rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor.heads
-    rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewriting_holds_real)
+    rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor.heads
-    rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewriting_holds_complex)
+    rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewriting_holds_off_all_cuts)
 
 theorem rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewritingFunctionFactor.heads
-    rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewriting_holds_real)
+    rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewritingFunctionFactor.heads
-    rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewriting_holds_complex)
+    rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewriting_holds_off_all_cuts)
 
 /-- Over ℝ no `a`, `c`, and `d` meet the conditions. -/
 theorem rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor_no_real_instance : rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor.NoRealInstance [] := by

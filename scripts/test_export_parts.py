@@ -330,7 +330,7 @@ def main(argv: list[str]) -> int:
     notes.write_text(good, encoding="utf-8")
     compare("a note changed", {f"status/{four}"})
 
-    edit(proofs, f"theorem {two}_holds_complex : {two}.HoldsForAllExponents .complex :=\n  reductionHoldsForAllExponents_self (by decide)\n", "")
+    edit(proofs, f"theorem {two}_holds_complex : {two}.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|\n  reductionHoldsForAllExponents_self (by decide)\n", "")
     build()
     compare("a theorem removed", {f"status/{six}"})
 

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules109To127WithPowersOfQuadraticBinomial
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.Nonconstant
@@ -91,8 +93,8 @@ theorem rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBi
       (inverseFunctionDerivativeLaws_realWithHeads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReduction.heads rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReduction.heads])
+theorem rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReduction.heads rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ =>
       rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) (inverseFunctionDerivativeLaws_complexAwayFromLogCut E)
@@ -170,8 +172,8 @@ theorem rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBi
 
 /-- Off the branch cuts, over ℂ. -/
 theorem rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionCopyFrom07_03_01_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionCopyFrom07_03_01.heads rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionCopyFrom07_03_01 .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionCopyFrom07_03_01.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionCopyFrom07_03_01.heads rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionCopyFrom07_03_01 .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionCopyFrom07_03_01.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ =>
       rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionCopyFrom07_03_01_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complex_away_from_log_cut E)
@@ -247,8 +249,8 @@ theorem rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBi
 
 /-- Off the branch cuts, over ℂ. -/
 theorem rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionListCopy_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionListCopy.heads rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionListCopy .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionListCopy.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionListCopy.heads rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionListCopy .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionListCopy.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ =>
       rubi07_03_04Rule127PowerOfLinearInArctanhTimesLogOfLinearOverQuadraticBinomialReductionListCopy_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)

@@ -1,8 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules062To085WithPowersOfLinearAndXAndQuadraticBinomial
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules087To106WithPowersOfLinearAndQuadraticBinomial
-public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.ReductionFormula
 
@@ -112,11 +112,22 @@ example :
   have h : (2 : ℝ) * (j : ℝ) = 1 := by linear_combination -2 * hj
   exact (show (2 : ℤ) * j ≠ 1 by omega) (by exact_mod_cast h)
 
-theorem rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads
+theorem rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads
       rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads], fun E _ =>
     rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_of_laws (InterpretationLaws.complexWithHeads E) transfer_complex⟩
+
+open OSR.Calculus in
+/-- `rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.withConstantsOffCut with id := "integration.rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut" }
+
+/-- The heads of `rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut`. -/
+noncomputable def rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads
+
+theorem rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads]) rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_off_all_cuts
 
 example :
     let env : String → ℂ := fun k =>
@@ -211,11 +222,22 @@ example :
   have h : (2 : ℝ) * (j : ℝ) = 1 := by linear_combination -2 * hj
   exact (show (2 : ℤ) * j ≠ 1 by omega) (by exact_mod_cast h)
 
-theorem rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads
+theorem rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads
       rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads], fun E _ =>
     rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_of_laws (InterpretationLaws.complexWithHeads E) transfer_complex⟩
+
+open OSR.Calculus in
+/-- `rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.withConstantsOffCut with id := "integration.rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut" }
+
+/-- The heads of `rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut`. -/
+noncomputable def rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads
+
+theorem rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads]) rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_off_all_cuts
 
 example :
     let env : String → ℂ := fun k =>

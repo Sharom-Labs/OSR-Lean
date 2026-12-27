@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules041To047OfExpOfArctanhOfLinear
 public import OSR.Toolkit.NoCommonDomain
 import OSR.Rubi.Chapter07.Section07_03_06.ProofsRules030To047ByRewriting -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutResult
 
 @[expose] public section
@@ -70,9 +72,9 @@ def rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts : Ca
 
 def rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
-theorem rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts.heads rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts.heads])
+theorem rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts.heads rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t _ e he => ?_) fun E _ env hcs t hF hD => ?_
   · have ha : env "a" ≠ 0 := by
       have h := hcs _ (List.mem_of_getElem? (i := 1) rfl)
@@ -108,6 +110,9 @@ theorem rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts_
     u * Complex.exp (n * ComplexFunctions.arctanh (t⁻¹ * a⁻¹))
   rw [← mul_inv_rev, hn, key]
   ring
+
+theorem rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts.heads rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts_holds_off_all_cuts
 
 theorem rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts_no_common_real_domain :
     rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts.NoCommonRealDomain rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts.heads :=

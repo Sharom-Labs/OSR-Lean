@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules001To036
 public import OSR.Toolkit.SubstitutionDomain
 import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules001To003WithPowersOfSin -- shake: keep (proof discovery)
@@ -8,6 +9,7 @@ import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules006To013OfPowersOfSinAnd
 import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules015To018WithPowersOfLinearInSin -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules019To026OfPowerOfLinearInSinByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules027To040OfLinearInSin -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSubstitution
 
 @[expose] public section
@@ -95,7 +97,7 @@ theorem rubi04_01_01_01Rule018OneOverSqrtOfLinearInSinSubstitution_holds_of_laws
       | (clear * - q0 rel0 p1 p2 p3 cj n1 hB0 hD0 rs1; grind)
       | grind
 
-theorem rubi04_01_01_01Rule018OneOverSqrtOfLinearInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_01_01Rule018OneOverSqrtOfLinearInSinSubstitution .complex :=
+theorem rubi04_01_01_01Rule018OneOverSqrtOfLinearInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_01_01Rule018OneOverSqrtOfLinearInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_01Rule018OneOverSqrtOfLinearInSinSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 end OSR.Rubi

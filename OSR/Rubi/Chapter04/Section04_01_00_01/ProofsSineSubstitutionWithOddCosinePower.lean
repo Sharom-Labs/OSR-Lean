@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_01.StatedRules002To029
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.MonomialCarry
 
 @[expose] public section
@@ -62,7 +64,7 @@ theorem rubi04_01_00_01Rule003SinPowerTimesCosPowerSubstitutionWithoutSelection_
 theorem rubi04_01_00_01Rule003SinPowerTimesCosPowerSubstitutionWithoutSelection_holds_real : CalculusRule.HoldsForAllExponents rubi04_01_00_01Rule003SinPowerTimesCosPowerSubstitutionWithoutSelection .real :=
   rubi04_01_00_01Rule003SinPowerTimesCosPowerSubstitutionWithoutSelection_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_01_00_01Rule003SinPowerTimesCosPowerSubstitutionWithoutSelection_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_00_01Rule003SinPowerTimesCosPowerSubstitutionWithoutSelection .complex :=
+theorem rubi04_01_00_01Rule003SinPowerTimesCosPowerSubstitutionWithoutSelection_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_00_01Rule003SinPowerTimesCosPowerSubstitutionWithoutSelection .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_00_01Rule003SinPowerTimesCosPowerSubstitutionWithoutSelection_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 /-- At m = 0 and n = 3 the residual integral is a quadratic in the sine variable. -/

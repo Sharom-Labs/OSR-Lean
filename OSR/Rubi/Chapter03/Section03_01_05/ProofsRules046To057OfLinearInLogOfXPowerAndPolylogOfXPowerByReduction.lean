@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_05.StatedRules046To058
 public import OSR.Toolkit.PolyLog
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCutPolyLog
@@ -159,8 +161,8 @@ theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerRed
 
 /-- RUBI 3.1.5 #40 with the added condition, over ℂ off the branch cut of `ln(c x^n)`. -/
 theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads
-    rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide)
+    rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide)
     (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads, Heads.polyLog])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E hE => rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (InterpretationLaws.complex_away_from_log_cut E).alg
@@ -176,8 +178,8 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- `rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction` over ℂ, off the branch cuts. -/
-theorem rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads, Heads.polyLog])
+theorem rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads, Heads.polyLog])
     (fun E _ => branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (x := "x") (by decide) fun env hcs t hF e he => by
       have hd := ne_zero_of_conditionHoldsWithPowers hcs "d" (by simp [rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction])
       have hf := ne_zero_of_conditionHoldsWithPowers hcs "f" (by simp [rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction])
@@ -194,8 +196,8 @@ theorem rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXRedu
       (PolyLogDerivativeLaws.complex_away_from_log_cut (hE.of_single_head (by simp [rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads]))) one_sub_mem_polyLogPlane
 
 /-- `rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction` over ℂ, off the branch cuts. -/
-theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads, Heads.polyLog])
+theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads, Heads.polyLog])
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction]) (by simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (InterpretationLaws.complex_away_from_log_cut E).alg (LogDerivativeLaws.complex_away_from_log_cut E)

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_03.StatedRules010To018
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.EllipticPiFactor
@@ -41,8 +43,8 @@ theorem rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSi
     simp [evalWithPowers, K.pow_neg_one, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, ha, hb, hc, hd, he', hf, hg]; ring
 
 /-- RUBI 4.1.2.3 #10, over ℂ. -/
-theorem rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm.heads rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
+theorem rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm.heads rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
     (fun E _ => rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm_branch_cuts_thin_complex E) fun E hE env hcs t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have hv : ∀ n φ m, E.head ⟨"rubi1", "EllipticPi"⟩ [n, φ, m] = _ :=
@@ -180,8 +182,8 @@ theorem rubi04_01_02_03Rule018SqrtOfLinearInSinOverProductOfSinAndSqrtOfLinearIn
     simp [evalWithPowers, K.pow_neg_one, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, ha, hb, hc, hd, he', hf]; ring
 
 /-- RUBI 4.1.2.3 #18, over ℂ. -/
-theorem rubi04_01_02_03Rule018SqrtOfLinearInSinOverProductOfSinAndSqrtOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_03Rule018SqrtOfLinearInSinOverProductOfSinAndSqrtOfLinearInSinClosedForm.heads rubi04_01_02_03Rule018SqrtOfLinearInSinOverProductOfSinAndSqrtOfLinearInSinClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi04_01_02_03Rule018SqrtOfLinearInSinOverProductOfSinAndSqrtOfLinearInSinClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
+theorem rubi04_01_02_03Rule018SqrtOfLinearInSinOverProductOfSinAndSqrtOfLinearInSinClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_02_03Rule018SqrtOfLinearInSinOverProductOfSinAndSqrtOfLinearInSinClosedForm.heads rubi04_01_02_03Rule018SqrtOfLinearInSinOverProductOfSinAndSqrtOfLinearInSinClosedForm .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi04_01_02_03Rule018SqrtOfLinearInSinOverProductOfSinAndSqrtOfLinearInSinClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
     (fun E _ => rubi04_01_02_03Rule018SqrtOfLinearInSinOverProductOfSinAndSqrtOfLinearInSinClosedForm_branch_cuts_thin_complex E) fun E hE env hcs t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have hv : ∀ n φ m, E.head ⟨"rubi1", "EllipticPi"⟩ [n, φ, m] = _ :=

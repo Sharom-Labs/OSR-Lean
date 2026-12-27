@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRules001To065
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedSymbolicExponents
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.SubstitutionDomain
@@ -46,7 +48,7 @@ theorem rubi01_01_02_04Rule004XPowerTimesTwoQuadraticBinomialPowersSubstitution_
   read_rule at hc
   exact InterpretationLaws.real.pow_eq_mul_sq_pow_of_odd hc h
 
-theorem rubi01_01_02_04Rule004XPowerTimesTwoQuadraticBinomialPowersSubstitution_holds_complex : rubi01_01_02_04Rule004XPowerTimesTwoQuadraticBinomialPowersSubstitution.HoldsForAllExponents .complex := by
+theorem rubi01_01_02_04Rule004XPowerTimesTwoQuadraticBinomialPowersSubstitution_holds_complex : rubi01_01_02_04Rule004XPowerTimesTwoQuadraticBinomialPowersSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine rubi01_01_02_04Rule004XPowerTimesTwoQuadraticBinomialPowersSubstitution_holds_of_laws InterpretationLaws.complex (fun env hc v h => ?_)
   simp only [rubi01_01_02_04Rule004XPowerTimesTwoQuadraticBinomialPowersSubstitution] at hc
   read_rule at hc
@@ -58,8 +60,8 @@ theorem rubi01_01_02_04Rule004XPowerTimesTwoQuadraticBinomialPowersSubstitutionR
   read_rule at hc
   exact pow_eq_mul_sq_pow_real FieldInterpretation.real.ext hc h
 
-theorem rubi01_01_02_04Rule065XPowerTimesTwoQuadraticBinomialPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule065XPowerTimesTwoQuadraticBinomialPowersSubstitution.heads rubi01_01_02_04Rule065XPowerTimesTwoQuadraticBinomialPowersSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_04Rule065XPowerTimesTwoQuadraticBinomialPowersSubstitution.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_02_04Rule065XPowerTimesTwoQuadraticBinomialPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule065XPowerTimesTwoQuadraticBinomialPowersSubstitution.heads rubi01_01_02_04Rule065XPowerTimesTwoQuadraticBinomialPowersSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_04Rule065XPowerTimesTwoQuadraticBinomialPowersSubstitution.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     exact hasNonzeroDerivativeNear_of_varying_base _ hc (by decide) (.of_forall fun v => by simp [TermIsDefined])

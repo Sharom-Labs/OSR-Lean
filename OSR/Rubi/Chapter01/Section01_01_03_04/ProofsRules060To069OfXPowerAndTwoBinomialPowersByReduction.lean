@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules002To081AndVersion4_16Rule071
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.RootSubstitution
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 
@@ -35,7 +37,7 @@ theorem rubi01_01_03_04Rule060XPowerTimesTwoBinomialPowersSubstitution_holds_rea
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_03_04Rule060XPowerTimesTwoBinomialPowersSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_04Rule060XPowerTimesTwoBinomialPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule060XPowerTimesTwoBinomialPowersSubstitution.heads rubi01_01_03_04Rule060XPowerTimesTwoBinomialPowersSubstitution .complex :=
+theorem rubi01_01_03_04Rule060XPowerTimesTwoBinomialPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule060XPowerTimesTwoBinomialPowersSubstitution.heads rubi01_01_03_04Rule060XPowerTimesTwoBinomialPowersSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule060XPowerTimesTwoBinomialPowersSubstitution.heads, Heads.denominator], fun E hE => rubi01_01_03_04Rule060XPowerTimesTwoBinomialPowersSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_03_04Rule060XPowerTimesTwoBinomialPowersSubstitution.heads]) _ rfl)⟩
@@ -108,7 +110,7 @@ theorem rubi01_01_03_04Rule065XPowerTimesTwoBinomialPowersReduction_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule065XPowerTimesTwoBinomialPowersReduction.heads], fun E _ =>
     rubi01_01_03_04Rule065XPowerTimesTwoBinomialPowersReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (.realWithHeads E)⟩
 
-theorem rubi01_01_03_04Rule065XPowerTimesTwoBinomialPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule065XPowerTimesTwoBinomialPowersReduction.heads rubi01_01_03_04Rule065XPowerTimesTwoBinomialPowersReduction .complex :=
+theorem rubi01_01_03_04Rule065XPowerTimesTwoBinomialPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule065XPowerTimesTwoBinomialPowersReduction.heads rubi01_01_03_04Rule065XPowerTimesTwoBinomialPowersReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule065XPowerTimesTwoBinomialPowersReduction.heads], fun E _ =>
     rubi01_01_03_04Rule065XPowerTimesTwoBinomialPowersReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complexWithHeads E)⟩
 
@@ -170,7 +172,7 @@ theorem rubi01_01_03_04Rule066XPowerTimesTwoBinomialPowersReduction_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule066XPowerTimesTwoBinomialPowersReduction.heads], fun E _ =>
     rubi01_01_03_04Rule066XPowerTimesTwoBinomialPowersReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (.realWithHeads E)⟩
 
-theorem rubi01_01_03_04Rule066XPowerTimesTwoBinomialPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule066XPowerTimesTwoBinomialPowersReduction.heads rubi01_01_03_04Rule066XPowerTimesTwoBinomialPowersReduction .complex :=
+theorem rubi01_01_03_04Rule066XPowerTimesTwoBinomialPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule066XPowerTimesTwoBinomialPowersReduction.heads rubi01_01_03_04Rule066XPowerTimesTwoBinomialPowersReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule066XPowerTimesTwoBinomialPowersReduction.heads], fun E _ =>
     rubi01_01_03_04Rule066XPowerTimesTwoBinomialPowersReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complexWithHeads E)⟩
 
@@ -235,7 +237,7 @@ theorem rubi01_01_03_04Rule067XPowerTimesTwoBinomialPowersReduction_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule067XPowerTimesTwoBinomialPowersReduction.heads], fun E _ =>
     rubi01_01_03_04Rule067XPowerTimesTwoBinomialPowersReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (.realWithHeads E)⟩
 
-theorem rubi01_01_03_04Rule067XPowerTimesTwoBinomialPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule067XPowerTimesTwoBinomialPowersReduction.heads rubi01_01_03_04Rule067XPowerTimesTwoBinomialPowersReduction .complex :=
+theorem rubi01_01_03_04Rule067XPowerTimesTwoBinomialPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule067XPowerTimesTwoBinomialPowersReduction.heads rubi01_01_03_04Rule067XPowerTimesTwoBinomialPowersReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule067XPowerTimesTwoBinomialPowersReduction.heads], fun E _ =>
     rubi01_01_03_04Rule067XPowerTimesTwoBinomialPowersReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complexWithHeads E)⟩
 
@@ -307,7 +309,7 @@ theorem rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionNondegenerate
     rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionNondegenerate_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionNondegenerate.heads rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionNondegenerate .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionNondegenerate.heads rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionNondegenerate.heads, rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReduction.heads], fun E _ =>
     rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionNondegenerate_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -383,7 +385,7 @@ theorem rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionNondegenerate
     rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionNondegenerate_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionNondegenerate.heads rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionNondegenerate .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionNondegenerate.heads rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionNondegenerate.heads, rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReduction.heads], fun E _ =>
     rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionNondegenerate_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

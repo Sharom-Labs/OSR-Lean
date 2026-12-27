@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_04_01.StatedRules001To027
 public import OSR.Toolkit.IntegerExponents
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.Toolkit.IntegerPowerSteps
@@ -162,8 +164,10 @@ theorem rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduc
 theorem rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_real : rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction.HoldsForAllExponents .real :=
   rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq_eq_one_add_cot_sq Toolkit.hasDerivAt_real_csc_linear_and_cot_linear
 
-theorem rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_complex : rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction.HoldsForAllExponents .complex :=
+theorem rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_off_all_cuts : rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction.HoldsOffAllCuts .complex :=
   rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_cot_defined_of_csc_defined Toolkit.complex_csc_sq_eq_one_add_cot_sq Toolkit.hasDerivAt_complex_csc_linear_and_cot_linear
+
+theorem rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_complex : rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_off_all_cuts
 
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.SymbolicDerivative Filter Topology
@@ -190,7 +194,7 @@ theorem rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduc
   rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_of_laws_integer_exponents IntegerExponentLaws.real TrigAndExpLaws.real rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_real
 
 theorem rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_complex_integer_exponents : rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction.Holds .complex :=
-  rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_of_laws_integer_exponents IntegerExponentLaws.complex TrigAndExpLaws.complex rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_complex
+  rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_of_laws_integer_exponents IntegerExponentLaws.complex TrigAndExpLaws.complex rubi04_05_04_01Rule015PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_off_all_cuts
 
 end
 
@@ -236,9 +240,11 @@ theorem rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNond
 theorem rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate_holds_real : rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate.HoldsForAllExponents .real :=
   rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq_eq_one_add_cot_sq Toolkit.hasDerivAt_real_csc_linear_and_cot_linear
 
-theorem rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate_holds_complex : rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate_holds_off_all_cuts : rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_cot_defined_of_csc_defined
     Toolkit.complex_csc_sq_eq_one_add_cot_sq Toolkit.hasDerivAt_complex_csc_linear_and_cot_linear
+
+theorem rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate_holds_complex : rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -246,8 +252,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReduction_holds_complex : rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReduction_holds_complex : rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int 0))]
     (by simp [rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReduction, rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate]) (by
       intro env h
       have h0 := h (.int (.app2 .mul (.int 2) (.var "m"))) (by simp [rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReduction])
@@ -262,10 +268,10 @@ theorem OSR.Rubi.rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscRedu
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate_holds_complex
+    rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReduction_holds_real : rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReduction_holds_real : rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int 0))]
     (by simp [rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReduction, rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate]) (by
       intro env h
       have h0 := h (.int (.app2 .mul (.int 2) (.var "m"))) (by simp [rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReduction])
@@ -279,7 +285,7 @@ theorem OSR.Rubi.rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscRedu
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate_holds_real
+    rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReduction_holds_real_integer_exponents : rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_05_04_01Rule016PowerOfLinearInCscTimesQuadraticInCscReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int 0))]

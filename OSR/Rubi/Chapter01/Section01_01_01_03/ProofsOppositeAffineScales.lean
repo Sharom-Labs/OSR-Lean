@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules007To080AndUnreleasedRules071To073AndVersion4_16Rules007To068
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.OppositeAffineChart
 
 @[expose] public section
@@ -32,10 +34,13 @@ def rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOpposite
 
 noncomputable def rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine.heads : List HeadSemantics := []
 
-theorem rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine .complex := by
+theorem rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine .complex := by
   opposite_affine_chart rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine.heads (fun e => e "c") "d" "n"
     (fun e => -1 * (e "c")⁻¹)
+
+theorem rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine_holds_off_all_cuts
 
 def rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine : CalculusRule where
   id := "integration.rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p:65"
@@ -52,10 +57,13 @@ def rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine : 
 
 noncomputable def rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine.heads : List HeadSemantics := []
 
-theorem rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine .complex := by
+theorem rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine .complex := by
   opposite_affine_chart rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine.heads (fun e => e "c") "d" "n"
     (fun e => (-1 * e "b") * (e "b" * e "c" + -1 * (e "a" * e "d"))⁻¹)
+
+theorem rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine_holds_off_all_cuts
 
 def rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine : CalculusRule where
   id := "integration.rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p:67"
@@ -72,10 +80,13 @@ def rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine : 
 
 noncomputable def rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine.heads : List HeadSemantics := []
 
-theorem rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine .complex := by
+theorem rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine .complex := by
   opposite_affine_chart rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine.heads (fun e => e "e") "f" "p"
     (fun e => (-1 * e "b") * (e "b" * e "e" + -1 * (e "a" * e "f"))⁻¹)
+
+theorem rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine_holds_off_all_cuts
 
 def rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine : CalculusRule where
   id := "integration.rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p:68"
@@ -92,10 +103,13 @@ def rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine : 
 
 noncomputable def rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine.heads : List HeadSemantics := []
 
-theorem rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine .complex := by
+theorem rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine .complex := by
   opposite_affine_chart rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine.heads (fun e => e "c") "d" "n"
     (fun e => (-1 * e "b") * (e "b" * e "c" + -1 * (e "a" * e "d"))⁻¹)
+
+theorem rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine_holds_off_all_cuts
 
 noncomputable def oppositeAffineEnv (scaled direct : Bool) : String → ℂ :=
   let β : ℂ := if direct then 1 else 2
@@ -183,8 +197,8 @@ def rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewritingOppositeAffine : Ca
 noncomputable def rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewritingOppositeAffine.heads : List HeadSemantics := []
 
 theorem rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewritingOppositeAffine_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewritingOppositeAffine .complex :=
-  rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine_holds_complex
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewritingOppositeAffine .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewritingOppositeAffine_holds_off_all_cuts
 
 theorem rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewritingOppositeAffine_crosses_old_cut :
     IntegralCutPointInstance rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewritingOppositeAffine
@@ -213,8 +227,8 @@ def rubi01_01_01_03Rule077ThreeLinearPowersRewritingOppositeAffine : CalculusRul
 noncomputable def rubi01_01_01_03Rule077ThreeLinearPowersRewritingOppositeAffine.heads : List HeadSemantics := []
 
 theorem rubi01_01_01_03Rule077ThreeLinearPowersRewritingOppositeAffine_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule077ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Rule077ThreeLinearPowersRewritingOppositeAffine .complex :=
-  rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine_holds_complex
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule077ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Rule077ThreeLinearPowersRewritingOppositeAffine .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingOppositeAffine_holds_off_all_cuts
 
 theorem rubi01_01_01_03Rule077ThreeLinearPowersRewritingOppositeAffine_crosses_old_cut :
     IntegralCutPointInstance rubi01_01_01_03Rule077ThreeLinearPowersRewritingOppositeAffine
@@ -243,8 +257,8 @@ def rubi01_01_01_03Rule079ThreeLinearPowersRewritingOppositeAffine : CalculusRul
 noncomputable def rubi01_01_01_03Rule079ThreeLinearPowersRewritingOppositeAffine.heads : List HeadSemantics := []
 
 theorem rubi01_01_01_03Rule079ThreeLinearPowersRewritingOppositeAffine_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule079ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Rule079ThreeLinearPowersRewritingOppositeAffine .complex :=
-  rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine_holds_complex
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule079ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Rule079ThreeLinearPowersRewritingOppositeAffine .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingOppositeAffine_holds_off_all_cuts
 
 theorem rubi01_01_01_03Rule079ThreeLinearPowersRewritingOppositeAffine_crosses_old_cut :
     IntegralCutPointInstance rubi01_01_01_03Rule079ThreeLinearPowersRewritingOppositeAffine
@@ -273,8 +287,8 @@ def rubi01_01_01_03Rule080ThreeLinearPowersRewritingOppositeAffine : CalculusRul
 noncomputable def rubi01_01_01_03Rule080ThreeLinearPowersRewritingOppositeAffine.heads : List HeadSemantics := []
 
 theorem rubi01_01_01_03Rule080ThreeLinearPowersRewritingOppositeAffine_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule080ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Rule080ThreeLinearPowersRewritingOppositeAffine .complex :=
-  rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine_holds_complex
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule080ThreeLinearPowersRewritingOppositeAffine.heads rubi01_01_01_03Rule080ThreeLinearPowersRewritingOppositeAffine .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingOppositeAffine_holds_off_all_cuts
 
 theorem rubi01_01_01_03Rule080ThreeLinearPowersRewritingOppositeAffine_crosses_old_cut :
     IntegralCutPointInstance rubi01_01_01_03Rule080ThreeLinearPowersRewritingOppositeAffine

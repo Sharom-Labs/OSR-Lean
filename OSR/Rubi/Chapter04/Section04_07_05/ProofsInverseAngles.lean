@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedInverseAngles
 public import OSR.Toolkit.InverseAngles
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSubstitution
 import OSR.Toolkit.VariesTrigonometricSquares
 
@@ -76,12 +78,12 @@ theorem rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero_branch_cuts_thin_
     (hasNonzeroDerivativeNear_cosine_square (E := E) (t := t) (a := env "c") (b := env "d") (by simp_all)).congr fun v => by
       slope_values [rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero]⟩
 
-theorem rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero .real :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero.heads]) rfl
+theorem rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero .real := .of_off_all_cuts_real <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero.heads]) rfl
 
 /-- Over ℂ, off the branch cuts of the inverse tangent. -/
-theorem rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero .complex :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero.heads]) rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero_branch_cuts_thin_complex
+theorem rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero .complex := .of_off_all_cuts (by decide) <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero.heads]) rubi04_07_05Rule001SinPowerSubstitutionWhereCosNonzero_branch_cuts_thin_complex
 
 theorem rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero_excluded_points_isolated {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜)
     (AT : TrigOfMultipleArctanTanLaws I P) {F' : Expr}
@@ -151,12 +153,12 @@ theorem rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero_branch_cuts_th
     (hasNonzeroDerivativeNear_cosine_square (E := E) (t := t) (a := env "c") (b := env "d") (by simp_all)).congr fun v => by
       slope_values [rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero]⟩
 
-theorem rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero.heads rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero .real :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => left_ne_zero_of_mul h) rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero.heads]) rfl
+theorem rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero.heads rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero .real := .of_off_all_cuts_real <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => left_ne_zero_of_mul h) rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero.heads]) rfl
 
 /-- Over ℂ, off the branch cuts of the inverse tangent. -/
-theorem rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero.heads rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero .complex :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => left_ne_zero_of_mul h) rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero.heads]) rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero_branch_cuts_thin_complex
+theorem rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero.heads rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero .complex := .of_off_all_cuts (by decide) <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => left_ne_zero_of_mul h) rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero.heads]) rubi04_07_05Rule002CosPowerSubstitutionWhereSinCosNonzero_branch_cuts_thin_complex
 
 theorem rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero_excluded_points_isolated {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜)
     (AT : TrigOfMultipleArctanTanLaws I P) {F' : Expr}
@@ -231,12 +233,12 @@ theorem rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero_branch_cuts_thin_
     (hasNonzeroDerivativeNear_cosine_square (E := E) (t := t) (a := env "c") (b := env "d") (by simp_all)).congr fun v => by
       slope_values [rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero]⟩
 
-theorem rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero .real :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero.heads]) rfl
+theorem rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero .real := .of_off_all_cuts_real <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero.heads]) rfl
 
 /-- Over ℂ, off the branch cuts of the inverse tangent. -/
-theorem rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero .complex :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero.heads]) rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero_branch_cuts_thin_complex
+theorem rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero .complex := .of_off_all_cuts (by decide) <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero.heads]) rubi04_07_05Rule003SinPowerSubstitutionWhereCosNonzero_branch_cuts_thin_complex
 
 theorem rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero_excluded_points_isolated {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜)
     (AT : TrigOfMultipleArctanTanLaws I P) {F' : Expr}
@@ -311,12 +313,12 @@ theorem rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero_branch_cuts_thin_
     (hasNonzeroDerivativeNear_cosine_square (E := E) (t := t) (a := env "c") (b := env "d") (by simp_all)).congr fun v => by
       slope_values [rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero]⟩
 
-theorem rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero .real :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero.heads]) rfl
+theorem rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero .real := .of_off_all_cuts_real <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero.heads]) rfl
 
 /-- Over ℂ, off the branch cuts of the inverse tangent. -/
-theorem rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero .complex :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero.heads]) rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero_branch_cuts_thin_complex
+theorem rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero .complex := .of_off_all_cuts (by decide) <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero.heads]) rubi04_07_05Rule004CosPowerSubstitutionWhereCosNonzero_branch_cuts_thin_complex
 
 theorem rubi04_07_05Rule005SinPowerSubstitutionWhereSinNonzero_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜)
     (AS : TrigOfMultipleArcsinArccosLaws I)
@@ -434,8 +436,8 @@ theorem rubi04_07_05Rule005SinPowerSubstitutionAwayFromBranchCuts_branch_cuts_th
       slope_values [rubi04_07_05Rule005SinPowerSubstitutionAwayFromBranchCuts]⟩
 
 /-- Off the branch cut of the square root, over ℂ. -/
-theorem rubi04_07_05Rule005SinPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule005SinPowerSubstitutionAwayFromBranchCuts.heads rubi04_07_05Rule005SinPowerSubstitutionAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule005SinPowerSubstitutionAwayFromBranchCuts.heads]) rubi04_07_05Rule005SinPowerSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
+theorem rubi04_07_05Rule005SinPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule005SinPowerSubstitutionAwayFromBranchCuts.heads rubi04_07_05Rule005SinPowerSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule005SinPowerSubstitutionAwayFromBranchCuts.heads]) rubi04_07_05Rule005SinPowerSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
     fun E => rubi04_07_05Rule005SinPowerSubstitutionAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex (.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_05Rule005SinPowerSubstitutionAwayFromBranchCuts]))
 
@@ -555,8 +557,8 @@ theorem rubi04_07_05Rule006CosPowerSubstitutionAwayFromBranchCuts_branch_cuts_th
       slope_values [rubi04_07_05Rule006CosPowerSubstitutionAwayFromBranchCuts]⟩
 
 /-- Off the branch cut of the square root, over ℂ. -/
-theorem rubi04_07_05Rule006CosPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule006CosPowerSubstitutionAwayFromBranchCuts.heads rubi04_07_05Rule006CosPowerSubstitutionAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule006CosPowerSubstitutionAwayFromBranchCuts.heads]) rubi04_07_05Rule006CosPowerSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
+theorem rubi04_07_05Rule006CosPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule006CosPowerSubstitutionAwayFromBranchCuts.heads rubi04_07_05Rule006CosPowerSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule006CosPowerSubstitutionAwayFromBranchCuts.heads]) rubi04_07_05Rule006CosPowerSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
     fun E => rubi04_07_05Rule006CosPowerSubstitutionAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex (.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_05Rule006CosPowerSubstitutionAwayFromBranchCuts]))
 
@@ -624,12 +626,12 @@ theorem rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero_branch_cuts_thin_
       slope_values [rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero]
       rw [mul_add, mul_assoc (1 * 2⁻¹ : ℂ) (env "d") v]⟩
 
-theorem rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero .real :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero.heads]) rfl
+theorem rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero .real := .of_off_all_cuts_real <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero.heads]) rfl
 
 /-- Over ℂ, off the branch cuts of the inverse tangent. -/
-theorem rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero .complex :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero.heads]) rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero_branch_cuts_thin_complex
+theorem rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero.heads rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero .complex := .of_off_all_cuts (by decide) <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero.heads]) rubi04_07_05Rule007SinPowerSubstitutionWhereCosNonzero_branch_cuts_thin_complex
 
 theorem rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero_excluded_points_isolated {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜)
     (AT : TrigOfMultipleArctanTanLaws I P) {F' : Expr}
@@ -700,12 +702,12 @@ theorem rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero_branch_cuts_th
       slope_values [rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero]
       rw [mul_add, mul_assoc (1 * 2⁻¹ : ℂ) (env "d") v]⟩
 
-theorem rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero.heads rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero .real :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => left_ne_zero_of_mul h) rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero.heads]) rfl
+theorem rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero.heads rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero .real := .of_off_all_cuts_real <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => left_ne_zero_of_mul h) rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero.heads]) rfl
 
 /-- Over ℂ, off the branch cuts of the inverse tangent. -/
-theorem rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero.heads rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero .complex :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => left_ne_zero_of_mul h) rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero.heads]) rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero_branch_cuts_thin_complex
+theorem rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero.heads rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero .complex := .of_off_all_cuts (by decide) <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => left_ne_zero_of_mul h) rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero.heads]) rubi04_07_05Rule008CosPowerSubstitutionWhereSinCosNonzero_branch_cuts_thin_complex
 
 theorem rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_excluded_points_isolated {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜)
     (AT : TrigOfMultipleArctanTanLaws I P) {F' : Expr}
@@ -770,12 +772,12 @@ theorem rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_b
     (hasNonzeroDerivativeNear_cosine_square (E := E) (t := t) (a := env "c") (b := env "d") (by simp_all)).congr fun v => by
       slope_values [rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero]⟩
 
-theorem rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero .real :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads]) rfl
+theorem rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero .real := .of_off_all_cuts_real <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads]) rfl
 
 /-- Over ℂ, off the branch cuts of the inverse tangent. -/
-theorem rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero .complex :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads]) rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_branch_cuts_thin_complex
+theorem rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero .complex := .of_off_all_cuts (by decide) <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads]) rubi04_07_05Rule009PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_branch_cuts_thin_complex
 
 theorem rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜)
     (AS : TrigOfMultipleArcsinArccosLaws I)
@@ -893,8 +895,8 @@ theorem rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionAwayFromBranchCut
       slope_values [rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionAwayFromBranchCuts]⟩
 
 /-- Off the branch cut of the square root, over ℂ. -/
-theorem rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionAwayFromBranchCuts.heads rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionAwayFromBranchCuts.heads]) rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
+theorem rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionAwayFromBranchCuts.heads rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionAwayFromBranchCuts.heads]) rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
     fun E => rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex (.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_05Rule010PowerOfLinearInSinAndCosSubstitutionAwayFromBranchCuts]))
 
@@ -962,11 +964,11 @@ theorem rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_b
       slope_values [rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero]
       rw [mul_add, mul_assoc (1 * 2⁻¹ : ℂ) (env "d") v]⟩
 
-theorem rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero .real :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads]) rfl
+theorem rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero .real := .of_off_all_cuts_real <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads]) rfl
 
 /-- Over ℂ, off the branch cuts of the inverse tangent. -/
-theorem rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero .complex :=
-  (holdsForAllExponentsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads]) rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_branch_cuts_thin_complex
+theorem rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero .complex := .of_off_all_cuts (by decide) <|
+  (holdsOffAllCutsWithHeads_of_tangent_substitution ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero.heads]) rubi04_07_05Rule011PowerOfLinearInSinAndCosSubstitutionWhereCosNonzero_branch_cuts_thin_complex
 
 end OSR.Rubi

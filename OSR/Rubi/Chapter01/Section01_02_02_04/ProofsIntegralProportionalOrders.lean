@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralRescaledBaseInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantSlope
 
@@ -97,7 +99,7 @@ theorem rubi01_02_02_04Rule005TwoXPowersTimesQuarticTrinomialPowerRewritingInteg
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem rubi01_02_02_04Rule005TwoXPowersTimesQuarticTrinomialPowerRewritingIntegralAffineOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_04Rule005TwoXPowersTimesQuarticTrinomialPowerRewritingIntegralAffineOrder.heads rubi01_02_02_04Rule005TwoXPowersTimesQuarticTrinomialPowerRewritingIntegralAffineOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_04Rule005TwoXPowersTimesQuarticTrinomialPowerRewritingIntegralAffineOrder.heads rubi01_02_02_04Rule005TwoXPowersTimesQuarticTrinomialPowerRewritingIntegralAffineOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_04Rule005TwoXPowersTimesQuarticTrinomialPowerRewritingIntegralAffineOrder.heads, rubi01_02_02_04Rule005TwoXPowersTimesQuarticTrinomialPowerRewriting.heads], fun E _ => ?_⟩
   exact rubi01_02_02_04Rule005TwoXPowersTimesQuarticTrinomialPowerRewritingIntegralAffineOrder_holds_of_laws (InterpretationLaws.complexWithHeads E)
 
@@ -184,7 +186,7 @@ theorem rubi01_02_02_04Rule006TwoXPowersTimesQuarticBinomialPowerRewritingIntegr
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem rubi01_02_02_04Rule006TwoXPowersTimesQuarticBinomialPowerRewritingIntegralAffineOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_04Rule006TwoXPowersTimesQuarticBinomialPowerRewritingIntegralAffineOrder.heads rubi01_02_02_04Rule006TwoXPowersTimesQuarticBinomialPowerRewritingIntegralAffineOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_04Rule006TwoXPowersTimesQuarticBinomialPowerRewritingIntegralAffineOrder.heads rubi01_02_02_04Rule006TwoXPowersTimesQuarticBinomialPowerRewritingIntegralAffineOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_04Rule006TwoXPowersTimesQuarticBinomialPowerRewritingIntegralAffineOrder.heads, rubi01_02_02_04Rule006TwoXPowersTimesQuarticBinomialPowerRewriting.heads], fun E _ => ?_⟩
   exact rubi01_02_02_04Rule006TwoXPowersTimesQuarticBinomialPowerRewritingIntegralAffineOrder_holds_of_laws (InterpretationLaws.complexWithHeads E)
 

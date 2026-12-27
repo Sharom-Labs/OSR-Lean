@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules005To028
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.ReductionFormula
@@ -174,7 +176,7 @@ def rubi04_03_10Rule008LinearPowerOverLinearInTanReductionRealRemainder : Calcul
 def rubi04_03_10Rule008LinearPowerOverLinearInTanReductionRealRemainder.heads : List HeadSemantics := []
 
 theorem rubi04_03_10Rule008LinearPowerOverLinearInTanReductionRealRemainder_holds_real :
-    rubi04_03_10Rule008LinearPowerOverLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads rubi04_03_10Rule008LinearPowerOverLinearInTanReductionRealRemainder.heads .real := by
+    rubi04_03_10Rule008LinearPowerOverLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads rubi04_03_10Rule008LinearPowerOverLinearInTanReductionRealRemainder.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule008LinearPowerOverLinearInTanReductionRealRemainder.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_10Rule008LinearPowerOverLinearInTanReduction .lower
 
@@ -197,7 +199,7 @@ def rubi04_03_10Rule010LinearPowerOverLinearInTanReductionRealRemainder : Calcul
 def rubi04_03_10Rule010LinearPowerOverLinearInTanReductionRealRemainder.heads : List HeadSemantics := []
 
 theorem rubi04_03_10Rule010LinearPowerOverLinearInTanReductionRealRemainder_holds_real :
-    rubi04_03_10Rule010LinearPowerOverLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads rubi04_03_10Rule010LinearPowerOverLinearInTanReductionRealRemainder.heads .real := by
+    rubi04_03_10Rule010LinearPowerOverLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads rubi04_03_10Rule010LinearPowerOverLinearInTanReductionRealRemainder.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule010LinearPowerOverLinearInTanReductionRealRemainder.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_10Rule010LinearPowerOverLinearInTanReduction .raise
 

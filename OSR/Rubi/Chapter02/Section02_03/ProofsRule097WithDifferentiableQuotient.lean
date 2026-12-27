@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter02.Section02_03.StatedRule097WithDifferentiableQuotient
 public import OSR.Toolkit.BasePowers
 public import OSR.Toolkit.FactorOfArbitraryFunction
@@ -44,7 +45,7 @@ theorem Section02_03.cpow_mul_defined {F n v : ℂ} (hn : PowerExtension.complex
     · exact .inl h
     · exact .inr ⟨h0, i * j, by push_cast; ring⟩
 
-theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads
     rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.heads
     rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.heads,
@@ -93,5 +94,16 @@ theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiable
   let u := E.fn "u" [t]
   change A * B⁻¹ * (u * B) = u * A
   linear_combination A * u * inv_mul_cancel₀ (show B ≠ 0 from k2)
+
+open OSR.Calculus in
+/-- `rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.withConstantsOffCut with id := "integration.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.heads
+
+theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.heads] <;> decide) rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables_holds_off_all_cuts
 
 end OSR.Rubi

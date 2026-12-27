@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRule039
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedForm -- shake: keep (proof discovery)
 import OSR.Rubi.Stated.Common
@@ -19,7 +21,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Filter Topology
 
 /-- RUBI 4.1.3.1 #39, over ℂ. -/
-theorem rubi04_01_03_01Rule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedForm.heads rubi04_01_03_01Rule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedForm .complex := by
+theorem rubi04_01_03_01Rule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedForm.heads rubi04_01_03_01Rule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedForm .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨ellipticPi_allHeadsHaveMeaning_complex, fun E hE env hcs t hF => ?_⟩
   have K := PowerDerivativeLaws.complexWithHeads E
   have R := EllipticRadicandLaws.complex E

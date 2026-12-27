@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_13.StatedRule005
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.RootLeaves
@@ -37,7 +39,7 @@ theorem rubi01_01_02_13Rule005PolynomialTimesXPowerTimesLinearPowerTimesQuadrati
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_02_13Rule005PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_13Rule005PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_13Rule005PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads rubi01_01_02_13Rule005PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution .complex :=
+theorem rubi01_01_02_13Rule005PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_13Rule005PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads rubi01_01_02_13Rule005PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_13Rule005PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads, Heads.isPolynomial, Heads.denominator], fun E hE => rubi01_01_02_13Rule005PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_02_13Rule005PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads]) _ rfl)⟩

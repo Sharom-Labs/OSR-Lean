@@ -2,7 +2,9 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules018To033OfTwoPowersOfSinOrCos
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
@@ -87,7 +89,7 @@ theorem rubi04_07_04Rule020CosTimesSinPowerReduction_holds_of_laws (I : FieldInt
 theorem rubi04_07_04Rule020CosTimesSinPowerReduction_holds_real : rubi04_07_04Rule020CosTimesSinPowerReduction.HoldsForAllExponents .real :=
   rubi04_07_04Rule020CosTimesSinPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real PositiveAddOneNonzeroLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi04_07_04Rule020CosTimesSinPowerReduction_holds_complex : rubi04_07_04Rule020CosTimesSinPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi04_07_04Rule020CosTimesSinPowerReduction_holds_complex : rubi04_07_04Rule020CosTimesSinPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_04Rule020CosTimesSinPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex PositiveAddOneNonzeroLaws.complex
     TrigAndExpLaws.complex StrictOrderLaws.complex
 
@@ -161,7 +163,7 @@ theorem rubi04_07_04Rule021SinTimesSinPowerReduction_holds_of_laws (I : FieldInt
 theorem rubi04_07_04Rule021SinTimesSinPowerReduction_holds_real : rubi04_07_04Rule021SinTimesSinPowerReduction.HoldsForAllExponents .real :=
   rubi04_07_04Rule021SinTimesSinPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real PositiveAddOneNonzeroLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi04_07_04Rule021SinTimesSinPowerReduction_holds_complex : rubi04_07_04Rule021SinTimesSinPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi04_07_04Rule021SinTimesSinPowerReduction_holds_complex : rubi04_07_04Rule021SinTimesSinPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_04Rule021SinTimesSinPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex PositiveAddOneNonzeroLaws.complex
     TrigAndExpLaws.complex StrictOrderLaws.complex
 
@@ -236,7 +238,7 @@ theorem rubi04_07_04Rule022CosTimesSinPowerReduction_holds_of_laws (I : FieldInt
 theorem rubi04_07_04Rule022CosTimesSinPowerReduction_holds_real : rubi04_07_04Rule022CosTimesSinPowerReduction.HoldsForAllExponents .real :=
   rubi04_07_04Rule022CosTimesSinPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_07_04Rule022CosTimesSinPowerReduction_holds_complex : rubi04_07_04Rule022CosTimesSinPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi04_07_04Rule022CosTimesSinPowerReduction_holds_complex : rubi04_07_04Rule022CosTimesSinPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_04Rule022CosTimesSinPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 end

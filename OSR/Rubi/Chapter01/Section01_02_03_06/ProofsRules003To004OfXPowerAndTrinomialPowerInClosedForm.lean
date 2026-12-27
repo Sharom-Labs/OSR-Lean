@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_03_06.StatedRules003To008
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.IntegerPowers
@@ -271,8 +273,10 @@ theorem rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormN
 theorem rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate_holds_real : rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate.HoldsForAllExponents .real :=
   rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_pow_add_mul_intCast
 
-theorem rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate_holds_complex : rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate_holds_off_all_cuts : rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_pow_add_mul_intCast
+
+theorem rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate_holds_complex : rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate_holds_off_all_cuts
 
 omit [CharZero 𝕜] in
 /-- 1.2.3.6 #4: the same with `e = 0`. -/
@@ -317,8 +321,10 @@ theorem rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNo
 theorem rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate_holds_real : rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate.HoldsForAllExponents .real :=
   rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_pow_add_mul_intCast
 
-theorem rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate_holds_complex : rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate_holds_off_all_cuts : rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_pow_add_mul_intCast
+
+theorem rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate_holds_complex : rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate_holds_off_all_cuts
 
 end
 
@@ -346,8 +352,8 @@ theorem OSR.Rubi.rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerCl
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedForm_holds_complex : rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedForm.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "g")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedForm_holds_complex : rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "g")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
     (by simp [rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedForm, rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1)))) (.int 0)) (by simp [rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedForm])
@@ -364,10 +370,10 @@ theorem OSR.Rubi.rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerCl
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate_holds_complex
+    rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedForm_holds_real : rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedForm.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "g")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedForm_holds_real : rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedForm.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "g")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
     (by simp [rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedForm, rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1)))) (.int 0)) (by simp [rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedForm])
@@ -383,7 +389,7 @@ theorem OSR.Rubi.rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerCl
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate_holds_real
+    rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedForm_holds_real_integer_exponents : rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedForm.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_02_03_06Rule003XPowerTimesTrinomialTimesTrinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "g")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
@@ -424,8 +430,8 @@ theorem OSR.Rubi.rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClo
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedForm_holds_complex : rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedForm.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "g")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedForm_holds_complex : rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "g")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
     (by simp [rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedForm, rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1)) (.int 0)) (by simp [rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedForm])
@@ -442,10 +448,10 @@ theorem OSR.Rubi.rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClo
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate_holds_complex
+    rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedForm_holds_real : rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedForm.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "g")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedForm_holds_real : rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedForm.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "g")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
     (by simp [rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedForm, rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1)) (.int 0)) (by simp [rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedForm])
@@ -461,7 +467,7 @@ theorem OSR.Rubi.rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClo
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate_holds_real
+    rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedForm_holds_real_integer_exponents : rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedForm.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_02_03_06Rule004XPowerTimesBinomialTimesTrinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "g")) (.app2 .add (.var "m") (.int 1))) (.int 0))]

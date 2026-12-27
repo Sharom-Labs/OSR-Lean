@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To013OfTwoPowersOfLinearInSin
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Chapter04.Section04_01_02.Lemmas
 import OSR.Toolkit.CarriedIntegrand
@@ -185,7 +187,7 @@ theorem rubi04_01_02_01Rule006TwoPowersOfLinearInSinReduction_holds_of_laws [Cha
 
 theorem rubi04_01_02_01Rule006TwoPowersOfLinearInSinReduction_holds_real : rubi04_01_02_01Rule006TwoPowersOfLinearInSinReduction.HoldsForAllExponents .real := rubi04_01_02_01Rule006TwoPowersOfLinearInSinReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi04_01_02_01Rule006TwoPowersOfLinearInSinReduction_holds_complex : rubi04_01_02_01Rule006TwoPowersOfLinearInSinReduction.HoldsForAllExponents .complex := rubi04_01_02_01Rule006TwoPowersOfLinearInSinReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_01_02_01Rule006TwoPowersOfLinearInSinReduction_holds_complex : rubi04_01_02_01Rule006TwoPowersOfLinearInSinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_02_01Rule006TwoPowersOfLinearInSinReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end
 
@@ -266,7 +268,7 @@ theorem rubi04_01_02_01Rule005SqrtOfLinearInSinTimesPowerOfLinearInSinClosedForm
       env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 5) rfl))⟩,
     ((rubi04_01_02_01Rule005SqrtOfLinearInSinTimesPowerOfLinearInSinClosedForm_holds_of_laws (InterpretationLaws.realWithHeads E)).holds_away_from_excluded_expression _).antiderivative_holds_of_no_integrals⟩⟩
 
-theorem rubi04_01_02_01Rule005SqrtOfLinearInSinTimesPowerOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_01Rule005SqrtOfLinearInSinTimesPowerOfLinearInSinClosedForm.heads rubi04_01_02_01Rule005SqrtOfLinearInSinTimesPowerOfLinearInSinClosedForm .complex :=
+theorem rubi04_01_02_01Rule005SqrtOfLinearInSinTimesPowerOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_01Rule005SqrtOfLinearInSinTimesPowerOfLinearInSinClosedForm.heads rubi04_01_02_01Rule005SqrtOfLinearInSinTimesPowerOfLinearInSinClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by
       simp [AllHeadsHaveMeaning, rubi04_01_02_01Rule005SqrtOfLinearInSinTimesPowerOfLinearInSinClosedForm.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_const_add_mul_sin (TrigAndExpLaws.complexWithHeads E)
         (by decide) (by decide) (by decide)

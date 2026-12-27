@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01.Lemmas
 public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules001To026WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
@@ -184,8 +186,10 @@ theorem rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClo
 theorem rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate_holds_real : rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate.HoldsForAllExponents .real :=
   rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate_holds_complex : rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate_holds_off_all_cuts : rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate_holds_complex : rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate_holds_off_all_cuts
 
 end
 
@@ -212,8 +216,8 @@ theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadrati
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedForm_holds_complex : rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedForm.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.var "c") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2))) (.int 0))]
+theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedForm_holds_complex : rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.var "c") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2))) (.int 0))]
     (by simp [rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedForm, rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.var "g")) (.app2 .add (.app2 .add (.var "m") (.var "p")) (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2)))) (.int 0)) (by simp [rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedForm])
@@ -229,10 +233,10 @@ theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadrati
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate_holds_complex
+    rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedForm_holds_real : rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedForm.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.var "c") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2))) (.int 0))]
+theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedForm_holds_real : rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedForm.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.var "c") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2))) (.int 0))]
     (by simp [rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedForm, rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.var "g")) (.app2 .add (.app2 .add (.var "m") (.var "p")) (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2)))) (.int 0)) (by simp [rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedForm])
@@ -247,7 +251,7 @@ theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadrati
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate_holds_real
+    rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedForm_holds_real_integer_exponents : rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedForm.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.var "c") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2))) (.int 0))]

@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_04.StatedRules017To021
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.PolynomialDerivative
@@ -80,7 +82,7 @@ theorem rubi01_03_04Rule018PolynomialTimesPolynomialPowerReduction_holds_real : 
       (hE Heads.constant (by simp [rubi01_03_04Rule018PolynomialTimesPolynomialPowerReduction.heads]) _ rfl)
       (hE Heads.derivative (by simp [rubi01_03_04Rule018PolynomialTimesPolynomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_03_04Rule018PolynomialTimesPolynomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_04Rule018PolynomialTimesPolynomialPowerReduction.heads rubi01_03_04Rule018PolynomialTimesPolynomialPowerReduction .complex :=
+theorem rubi01_03_04Rule018PolynomialTimesPolynomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_04Rule018PolynomialTimesPolynomialPowerReduction.heads rubi01_03_04Rule018PolynomialTimesPolynomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_04Rule018PolynomialTimesPolynomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree, Heads.constant, Heads.derivative],
     fun E hE => rubi01_03_04Rule018PolynomialTimesPolynomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_03_04Rule018PolynomialTimesPolynomialPowerReduction.heads]) _ rfl)
@@ -136,7 +138,7 @@ theorem rubi01_03_04Rule020PolynomialTimesPolynomialPowerReduction_holds_real : 
       (hE Heads.polynomialDegree (by simp [rubi01_03_04Rule020PolynomialTimesPolynomialPowerReduction.heads]) _ rfl)
       (hE Heads.derivative (by simp [rubi01_03_04Rule020PolynomialTimesPolynomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_03_04Rule020PolynomialTimesPolynomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_04Rule020PolynomialTimesPolynomialPowerReduction.heads rubi01_03_04Rule020PolynomialTimesPolynomialPowerReduction .complex :=
+theorem rubi01_03_04Rule020PolynomialTimesPolynomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_04Rule020PolynomialTimesPolynomialPowerReduction.heads rubi01_03_04Rule020PolynomialTimesPolynomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_04Rule020PolynomialTimesPolynomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree, Heads.derivative],
     fun E hE => rubi01_03_04Rule020PolynomialTimesPolynomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_03_04Rule020PolynomialTimesPolynomialPowerReduction.heads]) _ rfl)
@@ -197,7 +199,7 @@ theorem rubi01_03_04Rule021PolynomialTimesPolynomialPowerReduction_holds_real : 
       (hE Heads.polynomialDegree (by simp [rubi01_03_04Rule021PolynomialTimesPolynomialPowerReduction.heads]) _ rfl)
       (hE Heads.derivative (by simp [rubi01_03_04Rule021PolynomialTimesPolynomialPowerReduction.heads]) _ rfl)⟩⟩
 
-theorem rubi01_03_04Rule021PolynomialTimesPolynomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_04Rule021PolynomialTimesPolynomialPowerReduction.heads rubi01_03_04Rule021PolynomialTimesPolynomialPowerReduction .complex :=
+theorem rubi01_03_04Rule021PolynomialTimesPolynomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_04Rule021PolynomialTimesPolynomialPowerReduction.heads rubi01_03_04Rule021PolynomialTimesPolynomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_04Rule021PolynomialTimesPolynomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree, Heads.derivative],
     fun E hE => ⟨excludedPointsAreIsolated_x _ _, rubi01_03_04Rule021PolynomialTimesPolynomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_03_04Rule021PolynomialTimesPolynomialPowerReduction.heads]) _ rfl)

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules021To024
 public import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.Hypergeometric2F1Exp
@@ -88,7 +90,7 @@ theorem rubi04_07_07Rule021ExpTimesSecPowerClosedFormNondegenerate_holds_of_laws
 
 /-- RUBI 4.7.7 #19 for `n < 0` and `n/2 - i b c Log[F]/(2 e)` that is not `0, -1, -2, …`, over ℂ. -/
 theorem rubi04_07_07Rule021ExpTimesSecPowerClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule021ExpTimesSecPowerClosedFormNondegenerate.heads rubi04_07_07Rule021ExpTimesSecPowerClosedFormNondegenerate .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule021ExpTimesSecPowerClosedFormNondegenerate.heads rubi04_07_07Rule021ExpTimesSecPowerClosedFormNondegenerate .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule021ExpTimesSecPowerClosedFormNondegenerate.heads, rubi04_07_07Rule021ExpTimesSecPowerClosedForm.heads, Heads.imaginaryUnit,
       Heads.hypergeometric2F1],
     fun E hE => by
@@ -162,7 +164,7 @@ theorem rubi04_07_07Rule022ExpTimesSecPowerClosedFormNondegenerate_holds_of_laws
 
 /-- RUBI 4.7.7 #20 for `n < 0` and `n/2 - i b c Log[F]/(2 e)` that is not `0, -1, -2, …`, over ℂ. -/
 theorem rubi04_07_07Rule022ExpTimesSecPowerClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule022ExpTimesSecPowerClosedFormNondegenerate.heads rubi04_07_07Rule022ExpTimesSecPowerClosedFormNondegenerate .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule022ExpTimesSecPowerClosedFormNondegenerate.heads rubi04_07_07Rule022ExpTimesSecPowerClosedFormNondegenerate .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule022ExpTimesSecPowerClosedFormNondegenerate.heads, rubi04_07_07Rule022ExpTimesSecPowerClosedForm.heads, Heads.imaginaryUnit,
       Heads.hypergeometric2F1],
     fun E hE => by
@@ -242,8 +244,8 @@ theorem rubi04_07_07Rule023ExpTimesCscPowerClosedFormNondegenerate_holds_of_laws
     ring_nf
 
 /-- RUBI 4.7.7 #21 for `n < 0` and `n/2 - i b c Log[F]/(2 e)` that is not `0, -1, -2, …`, over ℂ. -/
-theorem rubi04_07_07Rule023ExpTimesCscPowerClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule023ExpTimesCscPowerClosedFormNondegenerate.heads rubi04_07_07Rule023ExpTimesCscPowerClosedFormNondegenerate .complex :=
+theorem rubi04_07_07Rule023ExpTimesCscPowerClosedFormNondegenerate_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi04_07_07Rule023ExpTimesCscPowerClosedFormNondegenerate.heads rubi04_07_07Rule023ExpTimesCscPowerClosedFormNondegenerate .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule023ExpTimesCscPowerClosedFormNondegenerate.heads, rubi04_07_07Rule023ExpTimesCscPowerClosedForm.heads, Heads.imaginaryUnit,
       Heads.hypergeometric2F1],
     fun E hE => by
@@ -320,8 +322,8 @@ theorem rubi04_07_07Rule024ExpTimesCscPowerClosedFormNondegenerate_holds_of_laws
     ring_nf
 
 /-- RUBI 4.7.7 #22 for `n < 0` and `n/2 - i b c Log[F]/(2 e)` that is not `0, -1, -2, …`, over ℂ. -/
-theorem rubi04_07_07Rule024ExpTimesCscPowerClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule024ExpTimesCscPowerClosedFormNondegenerate.heads rubi04_07_07Rule024ExpTimesCscPowerClosedFormNondegenerate .complex :=
+theorem rubi04_07_07Rule024ExpTimesCscPowerClosedFormNondegenerate_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi04_07_07Rule024ExpTimesCscPowerClosedFormNondegenerate.heads rubi04_07_07Rule024ExpTimesCscPowerClosedFormNondegenerate .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule024ExpTimesCscPowerClosedFormNondegenerate.heads, rubi04_07_07Rule024ExpTimesCscPowerClosedForm.heads, Heads.imaginaryUnit,
       Heads.hypergeometric2F1],
     fun E hE => by

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter03.Section03_01_01.ProofsRules001To003OfPowerOfLinearInLogOfXPowerByReduction
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.ExponentialRules
@@ -143,10 +144,10 @@ private theorem log_power_cut_thin (E : HeadInterpretation ℂ) (cs : List Condi
     · have hc0 := Complex.slitPlane_ne_zero hC
       exact Or.inl ((((HasNonzeroDerivativeNear.var t).pow hN hn).const_mul hc0).congr heval)
 
-theorem rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut_holds_complex :
-    rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut.HoldsForAllExponentsWithHeads
+theorem rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut_holds_off_all_cuts :
+    rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut.HoldsOffAllCutsWithHeads
       rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut.heads .complex := by
-  apply holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning,
+  apply holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning,
     rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut.heads])
   · refine fun E _ => log_power_cut_thin E _ fun env h => ?_
     have hc := h _ List.mem_cons_self
@@ -161,10 +162,21 @@ theorem rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut_
     exact descending_log_power_reduction (InterpretationLaws.complex_away_from_log_cut E).pow
       (LogDerivativeLaws.complex_away_from_log_cut E) env (by simp [rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionWithoutOrderTests])
 
+open OSR.Calculus in
+/-- `rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCutWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut.withConstantsOffCut with id := "integration.rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCutWithConstantsOffCut" }
+
+/-- The heads of `rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCutWithConstantsOffCut`. -/
+noncomputable def rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCutWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut.heads
+
+theorem rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCutWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCutWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCutWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut.heads]) rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut_holds_off_all_cuts
+
 theorem rubi03_01_01Rule003PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut_holds_complex :
     rubi03_01_01Rule003PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut.HoldsForAllExponentsWithHeads
-      rubi03_01_01Rule003PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut.heads .complex := by
-  apply holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning,
+      rubi03_01_01Rule003PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut.heads .complex := .of_off_all_cuts (by decide) <| by
+  apply holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning,
     rubi03_01_01Rule003PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut.heads])
   · refine fun E _ => log_power_cut_thin E _ fun env h => Or.inl ?_
     have hc := h _ List.mem_cons_self
@@ -185,7 +197,7 @@ def rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionConstantIntegrand : Ca
     description := "Integrate the constant logarithm power, including when its logarithm is on the complex cut" }
 
 theorem rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionConstantIntegrand_holds_complex :
-    rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionConstantIntegrand.HoldsForAllExponents .complex := by
+    rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionConstantIntegrand.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change AntiderivativeHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _
   intro env hc t hF
   log_reduction_simp rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionConstantIntegrand

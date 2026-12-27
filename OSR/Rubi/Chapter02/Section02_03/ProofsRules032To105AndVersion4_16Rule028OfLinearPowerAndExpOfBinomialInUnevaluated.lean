@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules032To105AndVersion4_16Rule028
 public import OSR.Toolkit.LinearCombinationFunctions
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
@@ -18,13 +20,13 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluated.heads rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluated.heads rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluated .complex :=
+theorem rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluated.heads rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluated .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["v0", "v1"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluated.heads rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluated.heads rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluated .complex :=
+theorem rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluated.heads rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluated .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["v0", "v1"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 end
@@ -53,7 +55,7 @@ theorem rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewriting_holds_of
   rw [L.pow_exp _ _ h3 hF1, L.pow_exp _ _ h5 hG1, L.fn.exp_add]
   exact ⟨⟨h1, ⟨h2, hF1⟩, h4, hG1⟩, by ring⟩
 
-theorem rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewriting.heads rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewriting .complex :=
+theorem rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewriting.heads rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewriting.heads], fun E _ => rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewriting_holds_of_laws (LogarithmDefinedOffZeroLaws.complexWithHeads E)⟩
 
 /-- RUBI 2.3 #104, with F > 0, G > 0. -/
@@ -95,7 +97,7 @@ theorem rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegene
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate.heads, rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewriting.heads],
       fun E _ => rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate_holds_of_laws (InverseFunctionLawsNearPoint.realWithHeads E)⟩
 
-theorem rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate.heads rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate .complex :=
+theorem rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate.heads rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate.heads, rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewriting.heads],
       fun E _ => rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate_holds_of_laws (InverseFunctionLawsNearPoint.complexWithHeads E)⟩
 

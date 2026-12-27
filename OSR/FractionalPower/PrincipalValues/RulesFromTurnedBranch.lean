@@ -8,7 +8,7 @@ public import OSR.FractionalPower.PrincipalValues.TurnedBranchTransfer
 /-!
 # The statement of a rule with principal values, from the turned branches
 
-`holdsWithPrincipalValuesWithHeads_of_turned` is `holdsOnDomain_of_turned` for the whole statement of a rule, with its branch cuts and
+`holdsForAllExponentsWithHeads_of_turned` is `holdsOnDomain_of_turned` for the whole statement of a rule, with its branch cuts and
 excluded points.  An old proof for every interpretation with `InterpretationLaws` proves its last hypothesis, with
 `InterpretationLaws.turned`.
 -/
@@ -70,9 +70,9 @@ theorem holdsOnDomainOffBranchCuts_of_turned {r : CalculusRule} {ks : List Expr}
 
 end
 
-/-- `holdsWithPrincipalValuesWithHeads_of_turned` for a rule whose conditions make the exponents `ks` of `x` integers, wherever those of `x` in the
+/-- `holdsForAllExponentsWithHeads_of_turned` for a rule whose conditions make the exponents `ks` of `x` integers, wherever those of `x` in the
 integrand are: `n / 2`, say. -/
-theorem holdsWithPrincipalValuesWithHeads_of_turned_of_integers {hs : List HeadSemantics} {r : CalculusRule} (ks : List Expr) (hr : r.canUseTurnedBranch ks = true)
+theorem holdsForAllExponentsWithHeads_of_turned_of_integers {hs : List HeadSemantics} {r : CalculusRule} (ks : List Expr) (hr : r.canUseTurnedBranch ks = true)
     (hks : ∀ E : HeadInterpretation ℂ, ∀ env, (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) .complex env c) → IntegersFollow E r.x r.residualIntegralHoles r.restrictedBody ks env)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
@@ -81,7 +81,7 @@ theorem holdsWithPrincipalValuesWithHeads_of_turned_of_integers {hs : List HeadS
     (hex : r.excluded = [] ∨ r.excluded = [.var r.x])
     (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → ∀ δ : ℝ, 0 < δ → δ < 1 →
       r.HoldsForIntegrandWithPowers _ (PowerExtension.turned E δ) r.restrictedBody) :
-    r.HoldsWithPrincipalValuesWithHeads hs .complex :=
+    r.HoldsForAllExponentsWithHeads hs .complex :=
   ⟨hsup, fun E hE => holdsOnDomainOffBranchCuts_of_turned hr (hks E) (fun hne => hthin hne E) (fun hne δ _ _ => by
     rw [hex.resolve_left hne]
     intro env _ t _ e he
@@ -93,31 +93,31 @@ theorem holdsWithPrincipalValuesWithHeads_of_turned_of_integers {hs : List HeadS
     exact h0.mono fun v hv => ⟨trivial, by simpa only [evalWithPowers, Function.update_self] using hv⟩) (h E hE)⟩
 
 /-- **A rule with principal values from its proof for every branch.** -/
-theorem holdsWithPrincipalValuesWithHeads_of_turned {hs : List HeadSemantics} {r : CalculusRule} (hr : r.canUseTurnedBranch = true)
+theorem holdsForAllExponentsWithHeads_of_turned {hs : List HeadSemantics} {r : CalculusRule} (hr : r.canUseTurnedBranch = true)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : r.offCutComplex ≠ [] → ∀ E : HeadInterpretation ℂ, BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditionsWithoutConstantBases r.partsWithoutConstantBases r.offCutComplex)
     (hex : r.excluded = [] ∨ r.excluded = [.var r.x])
     (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → ∀ δ : ℝ, 0 < δ → δ < 1 →
       r.HoldsForIntegrandWithPowers _ (PowerExtension.turned E δ) r.restrictedBody) :
-    r.HoldsWithPrincipalValuesWithHeads hs .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned_of_integers [] hr (fun _ _ _ => integersFollow_nil) hsup hthin hex h
+    r.HoldsForAllExponentsWithHeads hs .complex :=
+  holdsForAllExponentsWithHeads_of_turned_of_integers [] hr (fun _ _ _ => integersFollow_nil) hsup hthin hex h
 
 /-- The same for a rule without heads, cuts, and excluded points. -/
-theorem holdsWithPrincipalValues_of_turned {r : CalculusRule} (hr : r.canBeTurned r.body = true)
+theorem holdsForAllExponents_of_turned {r : CalculusRule} (hr : r.canBeTurned r.body = true)
     (h : ∀ δ : ℝ, 0 < δ → δ < 1 →
       r.HoldsForIntegrandWithPowers _ (PowerExtension.turned FieldInterpretation.complex.ext δ) r.body) :
-    r.HoldsWithPrincipalValues .complex :=
+    r.HoldsForAllExponents .complex :=
   holdsOnDomain_of_turned (E := FieldInterpretation.complex.ext) hr (fun _ _ => integersFollow_nil) h
 
-/-- `holdsWithPrincipalValuesWithHeads_of_turned_of_integers` for a rule without heads, cuts, and excluded points. -/
-theorem holdsWithPrincipalValues_of_turned_of_integers {r : CalculusRule} (ks : List Expr) (hr : r.canBeTurned r.body ks = true)
+/-- `holdsForAllExponentsWithHeads_of_turned_of_integers` for a rule without heads, cuts, and excluded points. -/
+theorem holdsForAllExponents_of_turned_of_integers {r : CalculusRule} (ks : List Expr) (hr : r.canBeTurned r.body ks = true)
     (hks : ∀ env, (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation FieldInterpretation.complex.ext)
       (PowerExtension.complexWithHeads FieldInterpretation.complex.ext) .complex env c) →
         IntegersFollow FieldInterpretation.complex.ext r.x r.residualIntegralHoles r.body ks env)
     (h : ∀ δ : ℝ, 0 < δ → δ < 1 →
       r.HoldsForIntegrandWithPowers _ (PowerExtension.turned FieldInterpretation.complex.ext δ) r.body) :
-    r.HoldsWithPrincipalValues .complex :=
+    r.HoldsForAllExponents .complex :=
   holdsOnDomain_of_turned (E := FieldInterpretation.complex.ext) hr hks h
 
 end OSR.FractionalPower

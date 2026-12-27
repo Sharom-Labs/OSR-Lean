@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPowersOfBinomial
 import OSR.Toolkit.ReductionFormula
@@ -21,8 +22,8 @@ def rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut : CalculusRul
     conditions := .ne (.app2 .root r (.int 2)) (.int 0) :: rubi01_02_03_03Rule025BinomialOverTrinomialExpansion.conditions }
 
 /-- Instance: `a = c = e = 1`, `d = b = -1`, `n = 2`, `n2 = 4`, at `x = 1`. -/
-theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut_holds_complex :
-    rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut.HoldsForAllExponents .complex := by
+theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut_holds_off_all_cuts :
+    rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut.HoldsOffAllCuts .complex := by
   refine InterpretationLaws.complex.reduction_holds (derivative% rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut) rfl (by decide) fun env hc x hF => ?_
   simp only [rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut, rubi01_02_03_03Rule025BinomialOverTrinomialExpansion] at hc hF ⊢
   read_rule at hc hF ⊢

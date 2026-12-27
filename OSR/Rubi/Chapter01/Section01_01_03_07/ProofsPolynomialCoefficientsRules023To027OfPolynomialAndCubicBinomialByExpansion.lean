@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRules002To048
 public import OSR.Toolkit.LinearCombinationPolynomials
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.CubeRootConstants
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PolynomialCoefficients
@@ -61,7 +63,7 @@ theorem rubi01_01_03_07Rule023PolynomialOverCubicBinomialExpansion_holds_real : 
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_07Rule023PolynomialOverCubicBinomialExpansion.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_01_03_07Rule023PolynomialOverCubicBinomialExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_07Rule023PolynomialOverCubicBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule023PolynomialOverCubicBinomialExpansion.heads rubi01_01_03_07Rule023PolynomialOverCubicBinomialExpansion .complex :=
+theorem rubi01_01_03_07Rule023PolynomialOverCubicBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule023PolynomialOverCubicBinomialExpansion.heads rubi01_01_03_07Rule023PolynomialOverCubicBinomialExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_07Rule023PolynomialOverCubicBinomialExpansion.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_03_07Rule023PolynomialOverCubicBinomialExpansion_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -124,7 +126,7 @@ theorem rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansion_holds_real : 
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansion.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansion.heads rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansion .complex :=
+theorem rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansion.heads rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansion.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansion_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -187,7 +189,7 @@ theorem rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansion_holds_real : 
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansion.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansion.heads rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansion .complex :=
+theorem rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansion.heads rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansion.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansion_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)

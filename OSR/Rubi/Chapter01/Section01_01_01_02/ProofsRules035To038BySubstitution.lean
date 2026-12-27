@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules035To038
 public import OSR.Toolkit.LinearCombinationPolynomials
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.CubeRootSubstitution
 
@@ -212,7 +214,7 @@ theorem rubi01_01_01_02Rule038OneOverProductOfLinearAndLinearToTwoThirdsSubstitu
     inv_neg]
   ring
 
-theorem rubi01_01_01_02Rule035OneOverProductOfLinearAndCubeRootOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule035OneOverProductOfLinearAndCubeRootOfLinearSubstitution.heads rubi01_01_01_02Rule035OneOverProductOfLinearAndCubeRootOfLinearSubstitution .complex :=
+theorem rubi01_01_01_02Rule035OneOverProductOfLinearAndCubeRootOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule035OneOverProductOfLinearAndCubeRootOfLinearSubstitution.heads rubi01_01_01_02Rule035OneOverProductOfLinearAndCubeRootOfLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_02Rule035OneOverProductOfLinearAndCubeRootOfLinearSubstitution.heads], fun E _ => ⟨by
     refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t _ e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -233,7 +235,7 @@ theorem rubi01_01_01_02Rule035OneOverProductOfLinearAndCubeRootOfLinearSubstitut
           Function.update_of_ne, Function.update_self] at h
         exact ⟨Complex.slitPlane_ne_zero h, Complex.hasDerivAt_log h⟩⟩⟩
 
-theorem rubi01_01_01_02Rule036OneOverProductOfLinearAndCubeRootOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule036OneOverProductOfLinearAndCubeRootOfLinearSubstitution.heads rubi01_01_01_02Rule036OneOverProductOfLinearAndCubeRootOfLinearSubstitution .complex :=
+theorem rubi01_01_01_02Rule036OneOverProductOfLinearAndCubeRootOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule036OneOverProductOfLinearAndCubeRootOfLinearSubstitution.heads rubi01_01_01_02Rule036OneOverProductOfLinearAndCubeRootOfLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_02Rule036OneOverProductOfLinearAndCubeRootOfLinearSubstitution.heads], fun E _ => ⟨by
     refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t _ e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -254,7 +256,7 @@ theorem rubi01_01_01_02Rule036OneOverProductOfLinearAndCubeRootOfLinearSubstitut
           Function.update_of_ne, Function.update_self] at h
         exact ⟨Complex.slitPlane_ne_zero h, Complex.hasDerivAt_log h⟩⟩⟩
 
-theorem rubi01_01_01_02Rule037OneOverProductOfLinearAndLinearToTwoThirdsSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule037OneOverProductOfLinearAndLinearToTwoThirdsSubstitution.heads rubi01_01_01_02Rule037OneOverProductOfLinearAndLinearToTwoThirdsSubstitution .complex :=
+theorem rubi01_01_01_02Rule037OneOverProductOfLinearAndLinearToTwoThirdsSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule037OneOverProductOfLinearAndLinearToTwoThirdsSubstitution.heads rubi01_01_01_02Rule037OneOverProductOfLinearAndLinearToTwoThirdsSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_02Rule037OneOverProductOfLinearAndLinearToTwoThirdsSubstitution.heads], fun E _ => ⟨by
     refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t _ e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -275,7 +277,7 @@ theorem rubi01_01_01_02Rule037OneOverProductOfLinearAndLinearToTwoThirdsSubstitu
           Function.update_of_ne, Function.update_self] at h
         exact ⟨Complex.slitPlane_ne_zero h, Complex.hasDerivAt_log h⟩⟩⟩
 
-theorem rubi01_01_01_02Rule038OneOverProductOfLinearAndLinearToTwoThirdsSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule038OneOverProductOfLinearAndLinearToTwoThirdsSubstitution.heads rubi01_01_01_02Rule038OneOverProductOfLinearAndLinearToTwoThirdsSubstitution .complex :=
+theorem rubi01_01_01_02Rule038OneOverProductOfLinearAndLinearToTwoThirdsSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule038OneOverProductOfLinearAndLinearToTwoThirdsSubstitution.heads rubi01_01_01_02Rule038OneOverProductOfLinearAndLinearToTwoThirdsSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_02Rule038OneOverProductOfLinearAndLinearToTwoThirdsSubstitution.heads], fun E _ => ⟨by
     refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t _ e he => ?_
     obtain rfl := List.mem_singleton.1 he

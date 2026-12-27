@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules128To149WithLogarithmsAndGeneralForms
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules150To161WithLogarithmsOfQuadraticBinomialAndX
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanhParts
 import OSR.Toolkit.CutThinQuadratic
 import OSR.Toolkit.InverseTangentSubstitution
@@ -45,8 +47,8 @@ theorem rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhRed
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01.heads], fun E _ => rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01.heads rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01 .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01.heads])
+theorem rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01.heads rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01 .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01.heads])
     (fun E _ env hc t hF => frequently_quadratic_off_branch_cut (by decide) (by
       have hc := (InterpretationLaws.complexWithHeads E).allConditionsHold_of_conditions hc
       simp only [rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01] at hc
@@ -77,8 +79,8 @@ theorem rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhRed
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction.heads], fun E _ => rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction.heads rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction.heads])
+theorem rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction.heads rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction.heads])
     (fun E _ env hc t hF => frequently_quadratic_off_branch_cut (by decide) (by
       have hc := (InterpretationLaws.complexWithHeads E).allConditionsHold_of_conditions hc
       simp only [rubi07_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction] at hc
@@ -111,8 +113,8 @@ theorem rubi07_03_04Rule147LinearInLogOfQuadraticBinomialTimesLinearInArccothRed
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule147LinearInLogOfQuadraticBinomialTimesLinearInArccothReduction.heads], fun E _ => rubi07_03_04Rule147LinearInLogOfQuadraticBinomialTimesLinearInArccothReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi07_03_04Rule147LinearInLogOfQuadraticBinomialTimesLinearInArccothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule147LinearInLogOfQuadraticBinomialTimesLinearInArccothReduction.heads rubi07_03_04Rule147LinearInLogOfQuadraticBinomialTimesLinearInArccothReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule147LinearInLogOfQuadraticBinomialTimesLinearInArccothReduction.heads])
+theorem rubi07_03_04Rule147LinearInLogOfQuadraticBinomialTimesLinearInArccothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule147LinearInLogOfQuadraticBinomialTimesLinearInArccothReduction.heads rubi07_03_04Rule147LinearInLogOfQuadraticBinomialTimesLinearInArccothReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule147LinearInLogOfQuadraticBinomialTimesLinearInArccothReduction.heads])
     (fun E _ env hc t hF => frequently_quadratic_off_branch_cut (by decide) (by
       have hc := (InterpretationLaws.complexWithHeads E).allConditionsHold_of_conditions hc
       simp only [rubi07_03_04Rule147LinearInLogOfQuadraticBinomialTimesLinearInArccothReduction] at hc
@@ -148,8 +150,8 @@ theorem rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearI
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01.heads], fun E _ => rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01.heads rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01 .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01.heads])
+theorem rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01.heads rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01 .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01.heads])
     (fun E _ env hc t hF => frequently_quadratic_off_branch_cut (by decide) (by
       have hc := (InterpretationLaws.complexWithHeads E).allConditionsHold_of_conditions hc
       simp only [rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReductionCopyFrom07_03_01] at hc
@@ -185,8 +187,8 @@ theorem rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearI
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction.heads], fun E _ => rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction.heads rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction.heads])
+theorem rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction.heads rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction.heads])
     (fun E _ env hc t hF => frequently_quadratic_off_branch_cut (by decide) (by
       have hc := (InterpretationLaws.complexWithHeads E).allConditionsHold_of_conditions hc
       simp only [rubi07_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhReduction] at hc
@@ -224,8 +226,8 @@ theorem rubi07_03_04Rule155XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearI
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule155XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothReduction.heads], fun E _ => rubi07_03_04Rule155XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi07_03_04Rule155XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule155XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothReduction.heads rubi07_03_04Rule155XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule155XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothReduction.heads])
+theorem rubi07_03_04Rule155XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule155XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothReduction.heads rubi07_03_04Rule155XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule155XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothReduction.heads])
     (fun E _ env hc t hF => frequently_quadratic_off_branch_cut (by decide) (by
       have hc := (InterpretationLaws.complexWithHeads E).allConditionsHold_of_conditions hc
       simp only [rubi07_03_04Rule155XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothReduction] at hc
@@ -272,8 +274,8 @@ theorem rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLine
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReductionCopyFrom07_03_01.heads], fun E _ => rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReductionCopyFrom07_03_01_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReductionCopyFrom07_03_01_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReductionCopyFrom07_03_01.heads rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReductionCopyFrom07_03_01 .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReductionCopyFrom07_03_01.heads])
+theorem rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReductionCopyFrom07_03_01_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReductionCopyFrom07_03_01.heads rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReductionCopyFrom07_03_01 .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReductionCopyFrom07_03_01.heads])
     (fun E _ env hc t hF => frequently_quadratic_off_branch_cut (by decide) (by
       have hc := (InterpretationLaws.complexWithHeads E).allConditionsHold_of_conditions hc
       simp only [rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReductionCopyFrom07_03_01] at hc
@@ -320,8 +322,8 @@ theorem rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLine
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReduction.heads], fun E _ => rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReduction.heads rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReduction.heads])
+theorem rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReduction.heads rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReduction.heads])
     (fun E _ env hc t hF => frequently_quadratic_off_branch_cut (by decide) (by
       have hc := (InterpretationLaws.complexWithHeads E).allConditionsHold_of_conditions hc
       simp only [rubi07_03_04Rule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReduction] at hc
@@ -369,8 +371,8 @@ theorem rubi07_03_04Rule161XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLine
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule161XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArccothReduction.heads], fun E _ => rubi07_03_04Rule161XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArccothReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi07_03_04Rule161XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArccothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule161XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArccothReduction.heads rubi07_03_04Rule161XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArccothReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule161XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArccothReduction.heads])
+theorem rubi07_03_04Rule161XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArccothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule161XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArccothReduction.heads rubi07_03_04Rule161XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArccothReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule161XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArccothReduction.heads])
     (fun E _ env hc t hF => frequently_quadratic_off_branch_cut (by decide) (by
       have hc := (InterpretationLaws.complexWithHeads E).allConditionsHold_of_conditions hc
       simp only [rubi07_03_04Rule161XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArccothReduction] at hc

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRule039
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.EllipticPi
@@ -128,7 +130,7 @@ def rubi04_01_03_01Rule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClo
 /-- The inherited elliptic integral of the third kind. -/
 def rubi04_01_03_01Rule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedFormPositiveSumComplex.heads : List HeadSemantics := [Heads.ellipticPi]
 
-theorem rubi04_01_03_01Rule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedFormPositiveSumComplex_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedFormPositiveSumComplex.heads rubi04_01_03_01Rule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedFormPositiveSumComplex .complex := by
+theorem rubi04_01_03_01Rule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedFormPositiveSumComplex_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedFormPositiveSumComplex.heads rubi04_01_03_01Rule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedFormPositiveSumComplex .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨ellipticPi_allHeadsHaveMeaning_complex, fun E hE env hcs t hF => ?_⟩
   have K := PowerDerivativeLaws.complexWithHeads E
   have R := EllipticRadicandLaws.complex E

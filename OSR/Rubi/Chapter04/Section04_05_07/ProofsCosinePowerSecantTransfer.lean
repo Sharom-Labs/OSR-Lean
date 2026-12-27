@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_07.StatedRules005To031
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -64,7 +66,7 @@ theorem rubi04_05_07Rule017CosPowerTimesPowerOfBinomialInSecRewritingWithoutSele
   rubi04_05_07Rule017CosPowerTimesPowerOfBinomialInSecRewritingWithoutSelectionTests_holds_of_laws InterpretationLaws.real
 
 
-theorem rubi04_05_07Rule017CosPowerTimesPowerOfBinomialInSecRewritingWithoutSelectionTests_holds_complex : rubi04_05_07Rule017CosPowerTimesPowerOfBinomialInSecRewritingWithoutSelectionTests.HoldsForAllExponents .complex :=
+theorem rubi04_05_07Rule017CosPowerTimesPowerOfBinomialInSecRewritingWithoutSelectionTests_holds_complex : rubi04_05_07Rule017CosPowerTimesPowerOfBinomialInSecRewritingWithoutSelectionTests.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_07Rule017CosPowerTimesPowerOfBinomialInSecRewritingWithoutSelectionTests_holds_of_laws InterpretationLaws.complex
 
 

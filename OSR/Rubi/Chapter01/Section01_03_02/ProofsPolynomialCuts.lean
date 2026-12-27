@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_02.StatedRules001To015
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.LocallyConstantPowers
@@ -18,8 +20,8 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Heads OSR.Rubi.Stated.Common Polynomial Filter Topology
 
-theorem rubi01_03_02Rule001FunctionTimesPolynomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule001FunctionTimesPolynomialPowerRewriting.heads rubi01_03_02Rule001FunctionTimesPolynomialPowerRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_03_02Rule001FunctionTimesPolynomialPowerRewriting])
+theorem rubi01_03_02Rule001FunctionTimesPolynomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule001FunctionTimesPolynomialPowerRewriting.heads rubi01_03_02Rule001FunctionTimesPolynomialPowerRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_03_02Rule001FunctionTimesPolynomialPowerRewriting])
     (by simp [AllHeadsHaveMeaning, rubi01_03_02Rule001FunctionTimesPolynomialPowerRewriting.heads, isPolynomial, polynomialCoefficient, polynomialDegree]) fun E hE env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E
   have hP := hE isPolynomial (by simp [rubi01_03_02Rule001FunctionTimesPolynomialPowerRewriting.heads]) _ rfl

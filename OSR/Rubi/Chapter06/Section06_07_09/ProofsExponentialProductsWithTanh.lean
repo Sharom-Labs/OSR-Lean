@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules029To050WithProductsOfHyperbolicFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombination
 
 @[expose] public section
@@ -63,7 +65,7 @@ theorem rubi06_07_09Rule045SinhTimesTanhRewritingWithoutSlopeTest_holds_real :
   rubi06_07_09Rule045SinhTimesTanhRewritingWithoutSlopeTest_holds_of_laws .real
 
 theorem rubi06_07_09Rule045SinhTimesTanhRewritingWithoutSlopeTest_holds_complex :
-    rubi06_07_09Rule045SinhTimesTanhRewritingWithoutSlopeTest.HoldsForAllExponents .complex :=
+    rubi06_07_09Rule045SinhTimesTanhRewritingWithoutSlopeTest.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_07_09Rule045SinhTimesTanhRewritingWithoutSlopeTest_holds_of_laws .complex
 
 /-- The exponential product identity does not compare the affine slopes. -/
@@ -90,7 +92,7 @@ theorem rubi06_07_09Rule048CoshTimesTanhRewritingWithoutSlopeTest_holds_real :
   rubi06_07_09Rule048CoshTimesTanhRewritingWithoutSlopeTest_holds_of_laws .real
 
 theorem rubi06_07_09Rule048CoshTimesTanhRewritingWithoutSlopeTest_holds_complex :
-    rubi06_07_09Rule048CoshTimesTanhRewritingWithoutSlopeTest.HoldsForAllExponents .complex :=
+    rubi06_07_09Rule048CoshTimesTanhRewritingWithoutSlopeTest.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_07_09Rule048CoshTimesTanhRewritingWithoutSlopeTest_holds_of_laws .complex
 
 end OSR.Rubi

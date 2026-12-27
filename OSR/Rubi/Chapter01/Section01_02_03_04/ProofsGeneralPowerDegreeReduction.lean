@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules001To022OfXPowerTimesPowersOfBinomialAndTrinomial
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BinomialPowerDegree
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionDomain
@@ -155,7 +157,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im]
 
 theorem rubi01_02_03_04Rule019GeneralTrinomialPowerDegreeReduction_holds_complex :
-    rubi01_02_03_04Rule019GeneralTrinomialPowerDegreeReduction.HoldsForAllExponents .complex :=
+    rubi01_02_03_04Rule019GeneralTrinomialPowerDegreeReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   GeneralPowerDegreeReduction.holds InterpretationLaws.complex false
 
 example :
@@ -196,7 +198,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im]
 
 theorem rubi01_02_03_04Rule020GeneralBinomialPowerDegreeReduction_holds_complex :
-    rubi01_02_03_04Rule020GeneralBinomialPowerDegreeReduction.HoldsForAllExponents .complex :=
+    rubi01_02_03_04Rule020GeneralBinomialPowerDegreeReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   GeneralPowerDegreeReduction.holds InterpretationLaws.complex true
 
 example :

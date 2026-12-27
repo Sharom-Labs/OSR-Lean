@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules001To042
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.IntegralFunctionsAffine
 import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.Trigonometric
@@ -84,7 +86,7 @@ theorem rubi04_07_07Rule017ExpTimesSecPowerReductionWithWrittenDivisors_holds_re
 
 theorem rubi04_07_07Rule017ExpTimesSecPowerReductionWithWrittenDivisors_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule017ExpTimesSecPowerReductionWithWrittenDivisors.heads
-      rubi04_07_07Rule017ExpTimesSecPowerReductionWithWrittenDivisors .complex :=
+      rubi04_07_07Rule017ExpTimesSecPowerReductionWithWrittenDivisors .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule017ExpTimesSecPowerReductionWithWrittenDivisors.heads], fun E _ =>
     rubi04_07_07Rule017ExpTimesSecPowerReductionWithWrittenDivisors_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -155,7 +157,7 @@ theorem rubi04_07_07Rule018ExpTimesCscPowerReductionWithWrittenDivisors_holds_re
 
 theorem rubi04_07_07Rule018ExpTimesCscPowerReductionWithWrittenDivisors_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule018ExpTimesCscPowerReductionWithWrittenDivisors.heads
-      rubi04_07_07Rule018ExpTimesCscPowerReductionWithWrittenDivisors .complex :=
+      rubi04_07_07Rule018ExpTimesCscPowerReductionWithWrittenDivisors .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule018ExpTimesCscPowerReductionWithWrittenDivisors.heads], fun E _ =>
     rubi04_07_07Rule018ExpTimesCscPowerReductionWithWrittenDivisors_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

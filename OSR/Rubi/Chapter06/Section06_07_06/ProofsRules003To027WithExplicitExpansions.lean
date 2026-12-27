@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_06.StatedRules003To027WithExplicitExpansions
 public import OSR.Toolkit.PowersAsExponentialSums
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -14,35 +16,35 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected.heads
-    rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_hyperbolic_exponentials {}
+    rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_hyperbolic_exponentials {}
 
 theorem rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected.heads
-    rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_hyperbolic_exponentials {}
+    rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_hyperbolic_exponentials {}
 
 theorem rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewritingCorrected.heads
-    rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewritingCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_hyperbolic_exponentials {}
+    rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewritingCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_hyperbolic_exponentials {}
 
 theorem rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewritingCorrected.heads
-    rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_hyperbolic_exponentials {}
+    rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_hyperbolic_exponentials {}
 
 theorem rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewritingCorrected.heads
-    rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewritingCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_hyperbolic_exponentials {}
+    rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewritingCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_hyperbolic_exponentials {}
 
 theorem rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewritingCorrected.heads
-    rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_hyperbolic_exponentials {}
+    rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_hyperbolic_exponentials {}
 
 theorem rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected.heads
-    rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_hyperbolic_exponentials {}
+    rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_hyperbolic_exponentials {}
 
 theorem rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected.heads
-    rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_hyperbolic_exponentials {}
+    rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_hyperbolic_exponentials {}
 
 end OSR.Rubi

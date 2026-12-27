@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_01.ProofsRule001TanPowerReduction
 public import OSR.Rubi.Chapter04.Section04_03_01_01.ProofsRules002To005OfTanPower
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.MonomialCarry
 import OSR.Toolkit.Trigonometric
 
@@ -56,7 +58,7 @@ theorem rubi04_03_01_01Rule001TanPowerReductionListCopyWithWrittenDivisors_holds
   rubi04_03_01_01Rule001TanPowerReductionListCopyWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.hasDerivAt_real_fieldInterpretation_tan_linear
 
 
-theorem rubi04_03_01_01Rule001TanPowerReductionListCopyWithWrittenDivisors_holds_complex : rubi04_03_01_01Rule001TanPowerReductionListCopyWithWrittenDivisors.HoldsForAllExponents .complex :=
+theorem rubi04_03_01_01Rule001TanPowerReductionListCopyWithWrittenDivisors_holds_complex : rubi04_03_01_01Rule001TanPowerReductionListCopyWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_01_01Rule001TanPowerReductionListCopyWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.hasDerivAt_complex_fieldInterpretation_tan_linear
 
 
@@ -127,7 +129,7 @@ theorem rubi04_03_01_01Rule002TanPowerReductionWithWrittenDivisors_holds_real : 
 
 
 theorem rubi04_03_01_01Rule002TanPowerReductionWithWrittenDivisors_holds_complex : rubi04_03_01_01Rule002TanPowerReductionWithWrittenDivisors.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_01_01Rule002TanPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 
@@ -178,7 +180,7 @@ theorem rubi04_03_01_01Rule005TanPowerSubstitutionWithWrittenDivisors_holds_real
   rubi04_03_01_01Rule005TanPowerSubstitutionWithWrittenDivisors_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real
 
 
-theorem rubi04_03_01_01Rule005TanPowerSubstitutionWithWrittenDivisors_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_01_01Rule005TanPowerSubstitutionWithWrittenDivisors .complex :=
+theorem rubi04_03_01_01Rule005TanPowerSubstitutionWithWrittenDivisors_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_01_01Rule005TanPowerSubstitutionWithWrittenDivisors .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_01_01Rule005TanPowerSubstitutionWithWrittenDivisors_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 

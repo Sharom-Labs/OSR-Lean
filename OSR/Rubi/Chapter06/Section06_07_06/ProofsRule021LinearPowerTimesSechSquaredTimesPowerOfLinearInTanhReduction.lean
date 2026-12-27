@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_06.StatedRules001To024
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter06.Section06_07_06.Lemmas.DerivativeValues
 import OSR.SymbolicDerivative.OneIntegral
@@ -617,9 +619,11 @@ theorem rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhRe
 theorem rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate_holds_real : rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate.HoldsForAllExponents .real :=
   rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate_holds_complex : rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate_holds_off_all_cuts : rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate.HoldsOffAllCuts .complex :=
   rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
+
+theorem rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate_holds_complex : rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate_holds_off_all_cuts
 
 end
 
@@ -645,8 +649,8 @@ theorem OSR.Rubi.rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinea
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopy_holds_complex : rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopy.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "n") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopy_holds_complex : rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "n") (.int 1))) (.int 0))]
     (by simp [rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopy, rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.var "n") (.int (-1))) (by simp [rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopy])
@@ -661,10 +665,10 @@ theorem OSR.Rubi.rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinea
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate_holds_complex
+    rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopy_holds_real : rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopy.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "n") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopy_holds_real : rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopy.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "n") (.int 1))) (.int 0))]
     (by simp [rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopy, rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.var "n") (.int (-1))) (by simp [rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopy])
@@ -678,7 +682,7 @@ theorem OSR.Rubi.rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinea
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate_holds_real
+    rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopy_holds_real_integer_exponents : rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopy.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi06_07_06Rule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "n") (.int 1))) (.int 0))]

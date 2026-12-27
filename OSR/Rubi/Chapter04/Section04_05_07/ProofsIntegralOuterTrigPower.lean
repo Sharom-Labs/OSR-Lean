@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_07.StatedOffCutFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.IntegralProductPower
 import OSR.Toolkit.LocallyConstantSlope
@@ -24,7 +26,7 @@ noncomputable def rubi04_05_07Rule004SecPowerRewritingIntegralOuterOrder.heads :
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_05_07Rule004SecPowerRewritingIntegralOuterOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_07Rule004SecPowerRewritingIntegralOuterOrder.heads rubi04_05_07Rule004SecPowerRewritingIntegralOuterOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_07Rule004SecPowerRewritingIntegralOuterOrder.heads rubi04_05_07Rule004SecPowerRewritingIntegralOuterOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_05_07Rule004SecPowerRewritingIntegralOuterOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let P := PowerExtension.complexWithHeads E
   let L := InterpretationLaws.complexWithHeads E
@@ -59,7 +61,7 @@ noncomputable def rubi04_05_07Rule007FunctionTimesSecPowerRewritingIntegralOuter
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_05_07Rule007FunctionTimesSecPowerRewritingIntegralOuterOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_07Rule007FunctionTimesSecPowerRewritingIntegralOuterOrder.heads rubi04_05_07Rule007FunctionTimesSecPowerRewritingIntegralOuterOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_07Rule007FunctionTimesSecPowerRewritingIntegralOuterOrder.heads rubi04_05_07Rule007FunctionTimesSecPowerRewritingIntegralOuterOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_05_07Rule007FunctionTimesSecPowerRewritingIntegralOuterOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let P := PowerExtension.complexWithHeads E
   let L := InterpretationLaws.complexWithHeads E

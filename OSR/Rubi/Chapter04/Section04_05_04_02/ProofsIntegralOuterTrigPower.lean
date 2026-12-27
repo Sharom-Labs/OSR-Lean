@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_04_02.StatedOffCutFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.IntegralProductPower
 import OSR.Toolkit.LocallyConstantSlope
@@ -25,7 +27,7 @@ noncomputable def rubi04_05_04_02Rule045PowerOfLinearInSecTimesSecPowerTimesQuad
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_05_04_02Rule045PowerOfLinearInSecTimesSecPowerTimesQuadraticInSecRewritingIntegralOuterOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_04_02Rule045PowerOfLinearInSecTimesSecPowerTimesQuadraticInSecRewritingIntegralOuterOrder.heads rubi04_05_04_02Rule045PowerOfLinearInSecTimesSecPowerTimesQuadraticInSecRewritingIntegralOuterOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_04_02Rule045PowerOfLinearInSecTimesSecPowerTimesQuadraticInSecRewritingIntegralOuterOrder.heads rubi04_05_04_02Rule045PowerOfLinearInSecTimesSecPowerTimesQuadraticInSecRewritingIntegralOuterOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_05_04_02Rule045PowerOfLinearInSecTimesSecPowerTimesQuadraticInSecRewritingIntegralOuterOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let P := PowerExtension.complexWithHeads E
   let L := InterpretationLaws.complexWithHeads E
@@ -69,7 +71,7 @@ noncomputable def rubi04_05_04_02Rule048PowerOfLinearInCscTimesCscPowerTimesQuad
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_05_04_02Rule048PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscRewritingIntegralOuterOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_04_02Rule048PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscRewritingIntegralOuterOrder.heads rubi04_05_04_02Rule048PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscRewritingIntegralOuterOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_04_02Rule048PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscRewritingIntegralOuterOrder.heads rubi04_05_04_02Rule048PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscRewritingIntegralOuterOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_05_04_02Rule048PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscRewritingIntegralOuterOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let P := PowerExtension.complexWithHeads E
   let L := InterpretationLaws.complexWithHeads E
@@ -113,7 +115,7 @@ noncomputable def rubi04_05_04_02Rule047PowerOfLinearInSecTimesSecPowerTimesQuad
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_05_04_02Rule047PowerOfLinearInSecTimesSecPowerTimesQuadraticBinomialInSecRewritingIntegralOuterOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_04_02Rule047PowerOfLinearInSecTimesSecPowerTimesQuadraticBinomialInSecRewritingIntegralOuterOrder.heads rubi04_05_04_02Rule047PowerOfLinearInSecTimesSecPowerTimesQuadraticBinomialInSecRewritingIntegralOuterOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_04_02Rule047PowerOfLinearInSecTimesSecPowerTimesQuadraticBinomialInSecRewritingIntegralOuterOrder.heads rubi04_05_04_02Rule047PowerOfLinearInSecTimesSecPowerTimesQuadraticBinomialInSecRewritingIntegralOuterOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_05_04_02Rule047PowerOfLinearInSecTimesSecPowerTimesQuadraticBinomialInSecRewritingIntegralOuterOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let P := PowerExtension.complexWithHeads E
   let L := InterpretationLaws.complexWithHeads E
@@ -157,7 +159,7 @@ noncomputable def rubi04_05_04_02Rule046PowerOfLinearInCscTimesCscPowerTimesQuad
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_05_04_02Rule046PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscRewritingIntegralOuterOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_04_02Rule046PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscRewritingIntegralOuterOrder.heads rubi04_05_04_02Rule046PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscRewritingIntegralOuterOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_04_02Rule046PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscRewritingIntegralOuterOrder.heads rubi04_05_04_02Rule046PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscRewritingIntegralOuterOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_05_04_02Rule046PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscRewritingIntegralOuterOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let P := PowerExtension.complexWithHeads E
   let L := InterpretationLaws.complexWithHeads E

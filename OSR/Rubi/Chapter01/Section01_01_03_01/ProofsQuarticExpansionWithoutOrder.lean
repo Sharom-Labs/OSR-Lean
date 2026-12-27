@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051
 public import OSR.Toolkit.QuarticOrderExpansion
 import OSR.Toolkit.BranchCutShapes
@@ -113,7 +114,7 @@ private theorem quartic_expansion_integral_holds [CharZero 𝕜] (L : Interpreta
     exact hF.1
   exact ⟨hc.2,hF,quartic_coordinate_of_integer L k (L.pow.ne_zero _ _ hn) hk⟩
 
-theorem rubi01_01_03_01Rule014OneOverBinomialExpansionWithoutOrder_holds_complex : rubi01_01_03_01Rule014OneOverBinomialExpansionWithoutOrder.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule014OneOverBinomialExpansionWithoutOrder.heads .complex :=
+theorem rubi01_01_03_01Rule014OneOverBinomialExpansionWithoutOrder_holds_off_all_cuts : rubi01_01_03_01Rule014OneOverBinomialExpansionWithoutOrder.HoldsOffAllCutsWithHeads rubi01_01_03_01Rule014OneOverBinomialExpansionWithoutOrder.heads .complex :=
   ⟨by simp [AllHeadsHaveMeaning,rubi01_01_03_01Rule014OneOverBinomialExpansionWithoutOrder.heads,rubi01_01_03_01Rule014OneOverBinomialExpansion.heads],
     fun E _ => quartic_expansion_integral_holds (InterpretationLawsNearPoint.complexWithHeads E)⟩
 
@@ -137,7 +138,7 @@ theorem rubi01_01_03_01Rule014OneOverBinomialExpansionGeneralRealOrder_holds_rea
   ·
     exact hPos hF.1 hc.2
 
-theorem rubi01_01_03_01Rule014OneOverBinomialExpansionGeneralComplexOrder_holds_complex : rubi01_01_03_01Rule014OneOverBinomialExpansionGeneralComplexOrder.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule014OneOverBinomialExpansionGeneralComplexOrder.heads .complex := by
+theorem rubi01_01_03_01Rule014OneOverBinomialExpansionGeneralComplexOrder_holds_off_all_cuts : rubi01_01_03_01Rule014OneOverBinomialExpansionGeneralComplexOrder.HoldsOffAllCutsWithHeads rubi01_01_03_01Rule014OneOverBinomialExpansionGeneralComplexOrder.heads .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning,rubi01_01_03_01Rule014OneOverBinomialExpansionGeneralComplexOrder.heads,rubi01_01_03_01Rule014OneOverBinomialExpansion.heads], fun E _ => ?_⟩
   refine ⟨branchCutsAreThin_of_moves (by decide),?_⟩
   let L := InterpretationLawsNearPoint.complexWithHeads E

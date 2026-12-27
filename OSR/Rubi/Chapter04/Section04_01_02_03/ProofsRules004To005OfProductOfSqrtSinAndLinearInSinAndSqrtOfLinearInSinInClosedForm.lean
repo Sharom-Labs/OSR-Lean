@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_03.StatedRules004To005
 public import OSR.Toolkit.SlitRoots
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.EllipticReal
@@ -278,7 +280,7 @@ theorem rubi04_01_02_03Rule004SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSi
 
 /-- RUBI 4.1.2.3 #4 for real `a`, over ℂ. -/
 theorem rubi04_01_02_03Rule004SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_03Rule004SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedFormNondegenerate.heads
-    rubi04_01_02_03Rule004SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedFormNondegenerate .complex :=
+    rubi04_01_02_03Rule004SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticE_allHeadsHaveMeaning_complex, fun E hE => rubi04_01_02_03Rule004SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedFormNondegenerate_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E)
     (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (BranchCutPointLaws.complex E)

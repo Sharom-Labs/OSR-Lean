@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules020To060
 public import OSR.Toolkit.ImaginaryVariable
 public import OSR.Toolkit.MonomialPower
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.FactorReduction
 import OSR.Toolkit.ReductionScale
 
@@ -303,7 +305,7 @@ theorem rubi04_03_02_01Rule020PowerOfLinearInTanTimesLinearInTanExpansion_holds_
   refine eq_of_eq_add_mul_sub (-(P.pow (a + b * I.tan (e + f * x)) m * d * I.tan (e + f * x))) hq1 ?_
   ring
 
-theorem rubi04_03_02_01Rule020PowerOfLinearInTanTimesLinearInTanExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_02_01Rule020PowerOfLinearInTanTimesLinearInTanExpansion.heads rubi04_03_02_01Rule020PowerOfLinearInTanTimesLinearInTanExpansion .complex :=
+theorem rubi04_03_02_01Rule020PowerOfLinearInTanTimesLinearInTanExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_02_01Rule020PowerOfLinearInTanTimesLinearInTanExpansion.heads rubi04_03_02_01Rule020PowerOfLinearInTanTimesLinearInTanExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_02_01Rule020PowerOfLinearInTanTimesLinearInTanExpansion.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_03_02_01Rule020PowerOfLinearInTanTimesLinearInTanExpansion.heads]) rubi04_03_02_01Rule020PowerOfLinearInTanTimesLinearInTanExpansion (by decide) (by decide)
       (rubi04_03_02_01Rule020PowerOfLinearInTanTimesLinearInTanExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E))⟩

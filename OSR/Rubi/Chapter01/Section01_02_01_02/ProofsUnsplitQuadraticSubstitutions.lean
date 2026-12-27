@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To022WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules059To083WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
@@ -83,11 +85,11 @@ def rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitution
 def rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic.heads : List HeadSemantics := []
 
 /-- Instance: `a=-1`, `b=2`, `c=d=e=1`, at `x=i`. -/
-theorem rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads
       rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic.heads
       rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts (e := linearRadicand) (es := [quadraticRadicand]) (by decide)
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts (e := linearRadicand) (es := [quadraticRadicand]) (by decide)
     (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic.heads]) ?_ ?_
   · intro E
     refine thin_cuts fun env hc => ?_
@@ -127,6 +129,11 @@ theorem rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitu
   field_simp
   linear_combination -hs
 
+theorem rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads
+      rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic.heads
+      rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic .complex := .of_off_all_cuts (by decide) rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic_holds_off_all_cuts
+
 /-- Carry the quadratic's scale inside the square root rather than splitting principal roots. -/
 def rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic : CalculusRule :=
   { rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitution with
@@ -138,11 +145,11 @@ def rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadrati
 def rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic.heads : List HeadSemantics := []
 
 /-- Instance: `a=-1`, `b=2`, `c=d=e=1`, at `x=i`. -/
-theorem rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads
       rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic.heads
       rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts (e := linearRadicand) (es := [quadraticRadicand]) (by decide)
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts (e := linearRadicand) (es := [quadraticRadicand]) (by decide)
     (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic.heads]) ?_ ?_
   · intro E
     refine thin_cuts fun env hc => ?_
@@ -182,6 +189,11 @@ theorem rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuad
   field_simp
   linear_combination -hs
 
+theorem rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads
+      rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic.heads
+      rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic .complex := .of_off_all_cuts (by decide) rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic_holds_off_all_cuts
+
 /-- The normalized substitution for the 4.16 copy. -/
 def rubi01_02_01_02Version4_16Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic : CalculusRule := { rubi01_02_01_02Version4_16Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitution with
   id := rubi01_02_01_02Version4_16Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitution.id ++ "UnsplitQuadratic"
@@ -193,9 +205,9 @@ def rubi01_02_01_02Version4_16Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticS
 
 /-- Instance: `a=-1`, `b=2`, `c=d=e=1`, at `x=i`. -/
 theorem rubi01_02_01_02Version4_16Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi01_02_01_02Version4_16Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic.heads rubi01_02_01_02Version4_16Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic .complex := by
+    rubi01_02_01_02Version4_16Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic.heads rubi01_02_01_02Version4_16Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic.heads], fun E hE => ?_⟩
-  obtain ⟨hthin, h⟩ := rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic_holds_complex.2 E hE
+  obtain ⟨hthin, h⟩ := rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic_holds_off_all_cuts.2 E hE
   have hc (env : String → ℂ) (h : ∀ c ∈ rubi01_02_01_02Version4_16Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic.conditions,
       ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c) :
       ∀ c ∈ rubi01_02_01_02Rule017OneOverProductOfSqrtLinearAndSqrtQuadraticSubstitutionUnsplitQuadratic.conditions,
@@ -217,9 +229,9 @@ def rubi01_02_01_02Version4_16Rule063SqrtLinearOverSqrtQuadraticSubstitutionUnsp
 
 /-- Instance: `a=-1`, `b=2`, `c=d=e=1`, at `x=i`. -/
 theorem rubi01_02_01_02Version4_16Rule063SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi01_02_01_02Version4_16Rule063SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic.heads rubi01_02_01_02Version4_16Rule063SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic .complex := by
+    rubi01_02_01_02Version4_16Rule063SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic.heads rubi01_02_01_02Version4_16Rule063SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule063SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic.heads], fun E hE => ?_⟩
-  obtain ⟨hthin, h⟩ := rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic_holds_complex.2 E hE
+  obtain ⟨hthin, h⟩ := rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic_holds_off_all_cuts.2 E hE
   have hc (env : String → ℂ) (h : ∀ c ∈ rubi01_02_01_02Version4_16Rule063SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic.conditions,
       ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c) :
       ∀ c ∈ rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitutionUnsplitQuadratic.conditions,

@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_09.StatedRules009To026
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.MonomialCarry
 import OSR.Toolkit.SubstitutionRule
@@ -76,7 +78,7 @@ theorem rubi04_03_09Rule009SinPowerTimesPowerOfTrinomialInTanSubstitution_holds_
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_09Rule009SinPowerTimesPowerOfTrinomialInTanSubstitution.heads], fun E _ =>
     rubi04_03_09Rule009SinPowerTimesPowerOfTrinomialInTanSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_03_09Rule009SinPowerTimesPowerOfTrinomialInTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule009SinPowerTimesPowerOfTrinomialInTanSubstitution.heads rubi04_03_09Rule009SinPowerTimesPowerOfTrinomialInTanSubstitution .complex :=
+theorem rubi04_03_09Rule009SinPowerTimesPowerOfTrinomialInTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule009SinPowerTimesPowerOfTrinomialInTanSubstitution.heads rubi04_03_09Rule009SinPowerTimesPowerOfTrinomialInTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_09Rule009SinPowerTimesPowerOfTrinomialInTanSubstitution.heads], fun E _ =>
     rubi04_03_09Rule009SinPowerTimesPowerOfTrinomialInTanSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 

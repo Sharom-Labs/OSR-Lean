@@ -159,7 +159,7 @@ def headSymbols : Expr → List OpenMathSymbol
   | .bind s _ b a => (s :: b.headSymbols ++ a.headSymbols).eraseDups
 
 /-- Whether the expression is in the v1 fragment (none of the core v2
-constructors).  The v1 statements (`Holds`, `HoldsForAllExponents`) are only meaningful for
+constructors).  The v1 statements (`Holds`, `HoldsOffAllCuts`) are only meaningful for
 such expressions; the exporter refuses them for any other rule. -/
 def isV1 : Expr → Bool
   | .var _ | .int _ | .const _ => true

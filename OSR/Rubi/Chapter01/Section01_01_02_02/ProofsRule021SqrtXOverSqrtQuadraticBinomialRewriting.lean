@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules002To037
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.AddedTerm
 import OSR.Toolkit.BranchCutResult
@@ -115,8 +117,8 @@ theorem rubi01_01_02_02Rule021SqrtXOverSqrtQuadraticBinomialRewritingAwayFromBra
   field_simp
   ring
 
-theorem rubi01_01_02_02Rule021SqrtXOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule021SqrtXOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads rubi01_01_02_02Rule021SqrtXOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule021SqrtXOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads])
+theorem rubi01_01_02_02Rule021SqrtXOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule021SqrtXOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads rubi01_01_02_02Rule021SqrtXOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule021SqrtXOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads])
     (fun E _ => by
       change BranchCutsAreThin _ _ "x" rubi01_01_02_02Rule021SqrtXOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts.conditions rubi01_01_02_02Rule021SqrtXOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts.body _
       refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t _ e he => ?_

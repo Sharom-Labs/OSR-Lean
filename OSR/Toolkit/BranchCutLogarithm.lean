@@ -398,19 +398,19 @@ theorem antiderivativeHoldsForAllExponents_awayFromBranchCuts (hF : hasLogarithm
   simp only [evalWithPowers_complexAwayFromLogCut] at h2
   simpa only [evalWithPowers_undefinedOnBranchCutsOf] using h2
 
-/-- What `holdsForAllExponentsWithHeads_awayFromBranchCuts` asks of a rule besides its proof; `by decide` shows it. -/
+/-- What `holdsOffAllCutsWithHeads_awayFromBranchCuts` asks of a rule besides its proof; `by decide` shows it. -/
 def satisfiesOffCutRequirements (r : CalculusRule) : Bool :=
   decide (r.shape = .antideriv ∨ r.shape = .antiderivRec) && r.excluded.isEmpty &&
     !r.offCutComplex.isEmpty && hasLogarithmFreeBinderBodies r.body && hasLogarithmFreeBinderBodies r.result &&
     r.integrals.all (hasLogarithmFreeBinderBodies ·.2) && allLogarithmArgumentsAreListed r.offCutComplex r.body && r.conditions.all isLogarithmFreeCondition
 
 /-- **A rule off its branch cuts over ℂ**, from a proof in `complexAwayFromLogCut`. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts {hs : List HeadSemantics} {r : CalculusRule} (hr : satisfiesOffCutRequirements r = true)
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts {hs : List HeadSemantics} {r : CalculusRule} (hr : satisfiesOffCutRequirements r = true)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.offCutComplex)
     (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs →
-      r.HoldsAwayFromExcludedPointsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E)) : r.HoldsForAllExponentsWithHeads hs .complex := by
+      r.HoldsAwayFromExcludedPointsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E)) : r.HoldsOffAllCutsWithHeads hs .complex := by
   refine ⟨hsup, fun E hE => ?_⟩
   have h1 := hthin E hE
   have h2 := h E hE

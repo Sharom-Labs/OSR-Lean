@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -60,7 +62,7 @@ example :
     DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, exprValue, FieldInterpretation.real,
     PowerExtension.real, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Real.one_rpow, Complex.one_cpow]
 
-theorem rubi01_01_03_01Rule052CombinePairedMagnitudes_holds_complex : rubi01_01_03_01Rule052CombinePairedMagnitudes.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_01Rule052CombinePairedMagnitudes_holds_complex : rubi01_01_03_01Rule052CombinePairedMagnitudes.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_01Rule052CombinePairedMagnitudes_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :

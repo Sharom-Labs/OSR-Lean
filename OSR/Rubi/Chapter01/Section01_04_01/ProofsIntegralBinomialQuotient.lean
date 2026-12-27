@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules026To057
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -20,7 +22,7 @@ def rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting
 noncomputable def rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingIntegralOrder.heads : List HeadSemantics := []
 
 theorem rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingIntegralOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingIntegralOrder.heads rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingIntegralOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingIntegralOrder.heads rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingIntegralOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingIntegralOrder.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_

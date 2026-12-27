@@ -2,7 +2,9 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_02.StatedRules003To024
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.HyperbolicDerivatives
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowerSteps
@@ -191,7 +193,7 @@ theorem rubi07_03_02Rule007XPowerTimesPowerOfLinearInArctanhOfXPowerReduction_ho
   rubi07_03_02Rule007XPowerTimesPowerOfLinearInArctanhOfXPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real PowerAlgebraLaws.real
     StrictOrderLaws.real
 
-theorem rubi07_03_02Rule007XPowerTimesPowerOfLinearInArctanhOfXPowerReduction_holds_complex : rubi07_03_02Rule007XPowerTimesPowerOfLinearInArctanhOfXPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi07_03_02Rule007XPowerTimesPowerOfLinearInArctanhOfXPowerReduction_holds_complex : rubi07_03_02Rule007XPowerTimesPowerOfLinearInArctanhOfXPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_03_02Rule007XPowerTimesPowerOfLinearInArctanhOfXPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     PowerAlgebraLaws.complex StrictOrderLaws.complex
 

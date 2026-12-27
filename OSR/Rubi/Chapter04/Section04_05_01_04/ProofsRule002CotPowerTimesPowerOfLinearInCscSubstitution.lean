@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_04.StatedRules001To024
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.MonomialCarry
 
 @[expose] public section
@@ -94,7 +96,7 @@ theorem rubi04_05_01_04Rule002CotPowerTimesPowerOfLinearInCscSubstitution_holds_
 theorem rubi04_05_01_04Rule002CotPowerTimesPowerOfLinearInCscSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_05_01_04Rule002CotPowerTimesPowerOfLinearInCscSubstitution .real :=
   rubi04_05_01_04Rule002CotPowerTimesPowerOfLinearInCscSubstitution_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_05_01_04Rule002CotPowerTimesPowerOfLinearInCscSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_01_04Rule002CotPowerTimesPowerOfLinearInCscSubstitution .complex :=
+theorem rubi04_05_01_04Rule002CotPowerTimesPowerOfLinearInCscSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_01_04Rule002CotPowerTimesPowerOfLinearInCscSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_04Rule002CotPowerTimesPowerOfLinearInCscSubstitution_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end

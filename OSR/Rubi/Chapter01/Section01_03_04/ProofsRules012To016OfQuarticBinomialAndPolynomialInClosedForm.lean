@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_04.StatedRules012To016
 import Mathlib.Tactic.TypeStar
 import OSR.FractionalPower.LiteralPowers
@@ -92,7 +93,7 @@ theorem rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm_not_holds_re
 
 /-- At `(a,b,c,d,e,f,g) = (1,-1,2,-1,3,-2,-1)` and `x = 0` the conditions
 hold and the denominator is `-1`, but the printed arctangents require `√(-2)`. -/
-theorem rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm_not_holds_complex : ¬rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm.HoldsForAllExponents .complex := by
+theorem rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm_not_holds_off_all_cuts : ¬rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm.HoldsOffAllCuts .complex := by
   have K := PowerDerivativeLaws.complex
   apply not_antiderivativeHoldsForAllExponents_of_result_not_defined negativeLeadingSample15 (0 : ℂ)
   · intro c hc
@@ -152,7 +153,7 @@ theorem rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm_not_holds_rea
 
 /-- At `(a,c,d,e,f,g) = (1,3,-1,4,-5,-2)` and `x = 0` the conditions
 hold and the denominator is `-1`, but the printed arctangents require `√(-11/6)`. -/
-theorem rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm_not_holds_complex : ¬rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm.HoldsForAllExponents .complex := by
+theorem rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm_not_holds_off_all_cuts : ¬rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm.HoldsOffAllCuts .complex := by
   have K := PowerDerivativeLaws.complex
   apply not_antiderivativeHoldsForAllExponents_of_result_not_defined negativeLeadingSample16 (0 : ℂ)
   · intro c hc

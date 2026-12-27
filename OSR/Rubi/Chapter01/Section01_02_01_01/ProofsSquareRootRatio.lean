@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedSquareRootRatio
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.QuotientByRoot
@@ -17,8 +19,8 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-theorem rubi01_02_01_01Rule022QuadraticPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule022QuadraticPowerSubstitutionAwayFromBranchCuts.heads rubi01_02_01_01Rule022QuadraticPowerSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule022QuadraticPowerSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_02_01_01Rule022QuadraticPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule022QuadraticPowerSubstitutionAwayFromBranchCuts.heads rubi01_02_01_01Rule022QuadraticPowerSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule022QuadraticPowerSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     simp only [List.mem_cons, List.not_mem_nil, or_false] at he
     rcases he with rfl | rfl
@@ -40,8 +42,8 @@ theorem rubi01_02_01_01Rule022QuadraticPowerSubstitutionAwayFromBranchCuts_holds
   simp only [e]
   exact ⟨⟨.inr h1, h2, h3⟩, ⟨⟨h4, h5⟩, h6⟩, ⟨.inr h7, h4, h9⟩, h10⟩
 
-theorem rubi01_02_01_01Rule023QuadraticPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule023QuadraticPowerSubstitutionAwayFromBranchCuts.heads rubi01_02_01_01Rule023QuadraticPowerSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule023QuadraticPowerSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_02_01_01Rule023QuadraticPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule023QuadraticPowerSubstitutionAwayFromBranchCuts.heads rubi01_02_01_01Rule023QuadraticPowerSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule023QuadraticPowerSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     simp only [List.mem_cons, List.not_mem_nil, or_false] at he
     rcases he with rfl | rfl
@@ -63,8 +65,8 @@ theorem rubi01_02_01_01Rule023QuadraticPowerSubstitutionAwayFromBranchCuts_holds
   simp only [e]
   exact ⟨⟨.inr h1, h2, h3⟩, ⟨⟨h4, h5⟩, h6⟩, ⟨.inr h7, h4, h9⟩, h10⟩
 
-theorem rubi01_02_01_01UnreleasedRule018QuadraticPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01UnreleasedRule018QuadraticPowerSubstitutionAwayFromBranchCuts.heads rubi01_02_01_01UnreleasedRule018QuadraticPowerSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts_of_admits ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_01UnreleasedRule018QuadraticPowerSubstitutionAwayFromBranchCuts.heads, Heads.denominator]) (fun E => ?_) fun E hE => ?_
+theorem rubi01_02_01_01UnreleasedRule018QuadraticPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01UnreleasedRule018QuadraticPowerSubstitutionAwayFromBranchCuts.heads rubi01_02_01_01UnreleasedRule018QuadraticPowerSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts_of_admits ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_01UnreleasedRule018QuadraticPowerSubstitutionAwayFromBranchCuts.heads, Heads.denominator]) (fun E => ?_) fun E hE => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     simp only [List.mem_cons, List.not_mem_nil, or_false] at he
     rcases he with rfl | rfl

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules005To086
 public import OSR.Toolkit.AffineMagnitudeReduction
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -35,7 +37,7 @@ example :
     RealFunctions.csc, ComplexFunctions.csc]
 
 theorem rubi04_05_01_02Rule042NormalizeAffineMagnitude_holds_complex :
-    rubi04_05_01_02Rule042NormalizeAffineMagnitude.HoldsForAllExponents .complex :=
+    rubi04_05_01_02Rule042NormalizeAffineMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   weighted_affine_magnitude_reduction_holds InterpretationLaws.complex AffineMagnitudeLaws.complex
     (.app1 .csc (add (v "e") (mul (v "f") (v "x")))) (.pow (mul (v "d") (.app1 .csc (add (v "e") (mul (v "f") (v "x"))))) (v "n"))
 

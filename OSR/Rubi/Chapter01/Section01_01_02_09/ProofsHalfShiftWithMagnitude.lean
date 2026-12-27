@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To027WithPowersOfLinearAndQuadraticBinomial
 public import OSR.Toolkit.MagnitudeHalfShift
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -51,7 +53,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff, ComplexFunctions.sqrt, intValue?_eq_some_iff]
   exact ⟨1, by norm_num⟩
 
-theorem rubi01_01_02_09Rule023HalfShiftWithMagnitude_holds_complex : rubi01_01_02_09Rule023HalfShiftWithMagnitude.HoldsForAllExponents .complex :=
+theorem rubi01_01_02_09Rule023HalfShiftWithMagnitude_holds_complex : rubi01_01_02_09Rule023HalfShiftWithMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_09Rule023HalfShiftWithMagnitude_holds_of_laws InterpretationLaws.complex half_shift_complex
 
 example :

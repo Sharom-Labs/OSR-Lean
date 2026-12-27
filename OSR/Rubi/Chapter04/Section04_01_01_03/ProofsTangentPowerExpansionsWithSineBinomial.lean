@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_03.ProofsRules024To072OfLinearInSinByExpansion
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section
@@ -58,7 +60,7 @@ theorem rubi04_01_01_03Rule009TanFourthPowerTimesPowerOfLinearInSinExpansionWith
     Toolkit.real_trig_derivatives Toolkit.real_trig_quotients
 
 theorem rubi04_01_01_03Rule009TanFourthPowerTimesPowerOfLinearInSinExpansionWithoutSelectionTests_holds_complex :
-    rubi04_01_01_03Rule009TanFourthPowerTimesPowerOfLinearInSinExpansionWithoutSelectionTests.HoldsForAllExponents .complex :=
+    rubi04_01_01_03Rule009TanFourthPowerTimesPowerOfLinearInSinExpansionWithoutSelectionTests.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_03Rule009TanFourthPowerTimesPowerOfLinearInSinExpansionWithoutSelectionTests_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
 
@@ -137,7 +139,7 @@ theorem rubi04_01_01_03Rule012PowerOfLinearInSinOverTanFourthPowerExpansionWithW
     Toolkit.real_trig_derivatives Toolkit.real_trig_quotients
 
 theorem rubi04_01_01_03Rule012PowerOfLinearInSinOverTanFourthPowerExpansionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_03Rule012PowerOfLinearInSinOverTanFourthPowerExpansionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_03Rule012PowerOfLinearInSinOverTanFourthPowerExpansionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_03Rule012PowerOfLinearInSinOverTanFourthPowerExpansionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
 
@@ -199,7 +201,7 @@ theorem rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansionWithWrittenDivisor
     Toolkit.real_trig_derivatives Toolkit.real_trig_quotients
 
 theorem rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
 
@@ -266,7 +268,7 @@ theorem rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionWithWrittenDivisor
     Toolkit.real_trig_derivatives Toolkit.real_trig_quotients
 
 theorem rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
 

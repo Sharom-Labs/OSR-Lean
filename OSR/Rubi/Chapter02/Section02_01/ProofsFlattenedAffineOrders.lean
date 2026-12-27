@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_01.StatedUnreleasedRule014AndVersion4_16Rule011
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter02.Section02_01.ProofsRule006AndUnreleasedRule014
 import OSR.Toolkit.BranchCutShapes
@@ -25,7 +27,7 @@ def rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingAllOr
 def rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingAllOrdersOffBaseCut.heads : List HeadSemantics := []
 
 theorem rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingAllOrdersOffBaseCut_holds_complex :
-    rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingAllOrdersOffBaseCut.HoldsForAllExponentsWithHeads rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingAllOrdersOffBaseCut.heads .complex := by
+    rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingAllOrdersOffBaseCut.HoldsForAllExponentsWithHeads rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingAllOrdersOffBaseCut.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["g"] (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingAllOrdersOffBaseCut.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   let O := IsRestrictionOffBranchCuts.complex E rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewriting.body rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingAllOrdersOffBaseCut.offCutComplex
   refine rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewriting_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
@@ -54,7 +56,7 @@ theorem rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingD
   exact pos_or_ne_zero_of_pow_pow_defined_real h.1.1 h.1.2 hcs
 
 theorem rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingDefinedFlattenedOrder_holds_complex :
-    rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingDefinedFlattenedOrder.HoldsForAllExponentsWithHeads rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingDefinedFlattenedOrder.heads .complex := by
+    rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingDefinedFlattenedOrder.HoldsForAllExponentsWithHeads rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingDefinedFlattenedOrder.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["g"] (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingDefinedFlattenedOrder.heads], fun E _ => ?_⟩
   refine rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewriting_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     ⟨fun _ => rfl, fun _ h => ⟨h, by simp⟩⟩ fun env hcs v h => ?_

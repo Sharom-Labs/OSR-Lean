@@ -16,59 +16,59 @@ import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule048XOverProductOfCubicBin
 # Rules of section 1.1.3.4 with principal values, by rotating the parameters
 
 Each theorem follows from the old theorem of the rule for rotated parameters
-(`holdsWithPrincipalValuesWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
+(`holdsForAllExponentsWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
 -/
 
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_with_principal_values :
-    rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsWithPrincipalValuesWithHeads rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex :
+    rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("a", [([], -18)]), ("d", [([], 18)]), ("x", [([], -6)])]
-    rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_with_principal_values :
-    rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsWithPrincipalValuesWithHeads rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex :
+    rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("a", [([], -18)]), ("d", [([], 18)]), ("x", [([], -6)])]
-    rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionAnyCoefficients_holds_with_principal_values :
-    rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionAnyCoefficients.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated []
+theorem rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionAnyCoefficients_holds_complex :
+    rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionAnyCoefficients.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated []
     [("a", [([], -18)]), ("c", [([], -18)]), ("x", [([], -6)])]
-    rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionAnyCoefficients_holds_complex (by decide)
+    rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionAnyCoefficients_holds_off_all_cuts (by decide)
 
-theorem rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitution_holds_with_principal_values :
-    rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitution.HoldsWithPrincipalValuesWithHeads rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitution.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitution_holds_complex :
+    rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitution.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitution.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("a", [([], -9)]), ("c", [([], -9)]), ("x", [([], -3)])]
-    rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitution_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitution_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitutionNegativeRatio_holds_with_principal_values :
-    rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitutionNegativeRatio.HoldsWithPrincipalValuesWithHeads rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitutionNegativeRatio.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitutionNegativeRatio_holds_complex :
+    rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitutionNegativeRatio.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitutionNegativeRatio.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("a", [([], -9)]), ("c", [([], -9)]), ("x", [([], -3)])]
-    rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitutionNegativeRatio_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitutionNegativeRatio_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_with_principal_values :
-    rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsWithPrincipalValuesWithHeads rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex :
+    rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("b", [([], 18)]), ("d", [([], 18)]), ("x", [([], -6)])]
-    rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder_holds_with_principal_values :
-    rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated ["m", "n", "p"]
+theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder_holds_complex :
+    rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["m", "n", "p"]
     []
-    rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder_holds_complex (by decide)
+    rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder_holds_off_all_cuts (by decide)
 
-theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate_holds_with_principal_values :
-    rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated ["m", "n", "p"]
+theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate_holds_complex :
+    rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["m", "n", "p"]
     []
-    rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate_holds_complex (by decide)
+    rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate_holds_off_all_cuts (by decide)
 
 end OSR.Rubi

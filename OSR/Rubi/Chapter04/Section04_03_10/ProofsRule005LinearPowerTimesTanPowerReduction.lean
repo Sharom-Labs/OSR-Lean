@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules005To028
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.RealLaws
 import OSR.SymbolicDerivative.TwoIntegrals
@@ -242,8 +244,10 @@ theorem rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerat
 theorem rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate_holds_real : rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate.HoldsForAllExponents .real :=
   rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.hasDerivAt_real_fieldInterpretation_tan_linear
 
-theorem rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate_holds_complex : rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate_holds_off_all_cuts : rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.hasDerivAt_complex_fieldInterpretation_tan_linear
+
+theorem rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate_holds_complex : rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate_holds_off_all_cuts
 
 end
 
@@ -251,8 +255,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy_holds_complex : rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]
+theorem OSR.Rubi.rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy_holds_complex : rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]
     (by simp [rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy, rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.gt (.var "n") (.int 1)) (by simp [rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy])
@@ -265,10 +269,10 @@ theorem OSR.Rubi.rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy_ho
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate_holds_complex
+    rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy_holds_real : rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]
+theorem OSR.Rubi.rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy_holds_real : rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]
     (by simp [rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy, rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.gt (.var "n") (.int 1)) (by simp [rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy])
@@ -280,7 +284,7 @@ theorem OSR.Rubi.rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy_ho
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate_holds_real
+    rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy_holds_real_integer_exponents : rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopy.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_03_10Rule005LinearPowerTimesTanPowerReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]

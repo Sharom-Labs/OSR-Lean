@@ -2,6 +2,7 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_05.StatedRules001To032
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style

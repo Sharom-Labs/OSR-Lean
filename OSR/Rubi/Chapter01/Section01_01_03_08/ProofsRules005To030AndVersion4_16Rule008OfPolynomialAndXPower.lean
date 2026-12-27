@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_08.StatedRules005To030AndVersion4_16Rule008
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialPowerQuadratic
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
@@ -25,13 +27,13 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluated.heads rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluated.heads, Heads.isPolynomial], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluated.heads rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluated .complex :=
+theorem rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluated.heads rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluated.heads, Heads.isPolynomial], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi01_01_03_08Rule018XPowerTimesPolynomialOverBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule018XPowerTimesPolynomialOverBinomialUnevaluated.heads rubi01_01_03_08Rule018XPowerTimesPolynomialOverBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_08Rule018XPowerTimesPolynomialOverBinomialUnevaluated.heads, Heads.isPolynomial], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi01_01_03_08Rule018XPowerTimesPolynomialOverBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule018XPowerTimesPolynomialOverBinomialUnevaluated.heads rubi01_01_03_08Rule018XPowerTimesPolynomialOverBinomialUnevaluated .complex :=
+theorem rubi01_01_03_08Rule018XPowerTimesPolynomialOverBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule018XPowerTimesPolynomialOverBinomialUnevaluated.heads rubi01_01_03_08Rule018XPowerTimesPolynomialOverBinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_08Rule018XPowerTimesPolynomialOverBinomialUnevaluated.heads, Heads.isPolynomial], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 end
@@ -85,7 +87,7 @@ theorem rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriti
 theorem rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting.heads rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting.heads, Heads.isPolynomial], fun E _ => rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)⟩
 
-theorem rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting.heads rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting .complex :=
+theorem rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting.heads rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting.heads, Heads.isPolynomial],
       fun E _ => rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)⟩
 
@@ -117,7 +119,7 @@ theorem rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPower
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialCoefficient],
       fun E hE => rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting.heads rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting .complex :=
+theorem rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting.heads rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialCoefficient],
       fun E hE => rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_08Version4_16Rule008XPowerTimesPolynomialTimesBinomialPowerRewriting.heads]) _ rfl)⟩
 
@@ -209,7 +211,7 @@ theorem rubi01_01_03_08Rule011XSquaredTimesPolynomialOverQuarticBinomialToThreeH
       (hE Heads.polynomialDegree (by simp [rubi01_01_03_08Rule011XSquaredTimesPolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads]) _ rfl)⟩
 
 theorem rubi01_01_03_08Rule011XSquaredTimesPolynomialOverQuarticBinomialToThreeHalvesClosedForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule011XSquaredTimesPolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads rubi01_01_03_08Rule011XSquaredTimesPolynomialOverQuarticBinomialToThreeHalvesClosedForm .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule011XSquaredTimesPolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads rubi01_01_03_08Rule011XSquaredTimesPolynomialOverQuarticBinomialToThreeHalvesClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [rubi01_01_03_08Rule011XSquaredTimesPolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => antiderivative_of_x_squared_times_quartic_coefficients (OSR.Toolkit.PolynomialLawsNearPoint.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_01_03_08Rule011XSquaredTimesPolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads]) _ rfl)
@@ -273,7 +275,7 @@ theorem rubi01_01_03_08Rule008XPowerTimesPolynomialTimesBinomialPowerReduction_h
       (hE Heads.isPolynomial (by simp [rubi01_01_03_08Rule008XPowerTimesPolynomialTimesBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.derivative (by simp [rubi01_01_03_08Rule008XPowerTimesPolynomialTimesBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_08Rule008XPowerTimesPolynomialTimesBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule008XPowerTimesPolynomialTimesBinomialPowerReduction.heads rubi01_01_03_08Rule008XPowerTimesPolynomialTimesBinomialPowerReduction .complex :=
+theorem rubi01_01_03_08Rule008XPowerTimesPolynomialTimesBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule008XPowerTimesPolynomialTimesBinomialPowerReduction.heads rubi01_01_03_08Rule008XPowerTimesPolynomialTimesBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_08Rule008XPowerTimesPolynomialTimesBinomialPowerReduction.heads, Heads.isPolynomial, Heads.derivative],
     fun E hE => binomial_power_integration_by_parts (PolynomialLawsNearPoint.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_01_03_08Rule008XPowerTimesPolynomialTimesBinomialPowerReduction.heads]) _ rfl)

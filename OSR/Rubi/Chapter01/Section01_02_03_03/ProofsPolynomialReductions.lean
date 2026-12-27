@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPowersOfBinomial
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules039To067AndVersion4_16Rules011To012WithPowersOfBinomialAndTrinomial
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.PolynomialReduction
@@ -103,7 +105,7 @@ theorem rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReduction_holds_of
 theorem rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReduction_holds_real : CalculusRule.HoldsForAllExponents rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReduction .real :=
   rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReduction .complex :=
+theorem rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReduction_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_02_03_03Rule039TwoBinomialPowersReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P)
@@ -187,7 +189,7 @@ theorem rubi01_02_03_03Rule039TwoBinomialPowersReduction_holds_of_laws [CharZero
 theorem rubi01_02_03_03Rule039TwoBinomialPowersReduction_holds_real : CalculusRule.HoldsForAllExponents rubi01_02_03_03Rule039TwoBinomialPowersReduction .real :=
   rubi01_02_03_03Rule039TwoBinomialPowersReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_03_03Rule039TwoBinomialPowersReduction_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_03_03Rule039TwoBinomialPowersReduction .complex :=
+theorem rubi01_02_03_03Rule039TwoBinomialPowersReduction_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_03_03Rule039TwoBinomialPowersReduction .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_03_03Rule039TwoBinomialPowersReduction_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

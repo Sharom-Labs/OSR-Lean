@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.HalfPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01.Lemmas
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules001To025AndVersion4_16Rules002To012
 public import OSR.Toolkit.QuadraticRuleCopies
@@ -8,6 +9,7 @@ public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.IntervalBounds
@@ -417,7 +419,7 @@ theorem rubi01_02_01_01Rule013QuadraticPowerUnevaluated_holds_of_laws (I : Field
 theorem rubi01_02_01_01Rule013QuadraticPowerUnevaluated_holds_real : rubi01_02_01_01Rule013QuadraticPowerUnevaluated.HoldsForAllExponents .real :=
   rubi01_02_01_01Rule013QuadraticPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_01_01Rule013QuadraticPowerUnevaluated_holds_complex : rubi01_02_01_01Rule013QuadraticPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_01Rule013QuadraticPowerUnevaluated_holds_complex : rubi01_02_01_01Rule013QuadraticPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_01Rule013QuadraticPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- 1.2.1.1 #6: closed form. -/
@@ -463,7 +465,7 @@ theorem rubi01_02_01_01Rule016OneOverQuadraticToThreeHalvesClosedForm_holds_of_l
 theorem rubi01_02_01_01Rule016OneOverQuadraticToThreeHalvesClosedForm_holds_real : rubi01_02_01_01Rule016OneOverQuadraticToThreeHalvesClosedForm.HoldsForAllExponents .real :=
   rubi01_02_01_01Rule016OneOverQuadraticToThreeHalvesClosedForm_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real HalfIntegerPowerLaws.real InverseFunctionDerivativeLaws.real
 
-theorem rubi01_02_01_01Rule016OneOverQuadraticToThreeHalvesClosedForm_holds_complex : rubi01_02_01_01Rule016OneOverQuadraticToThreeHalvesClosedForm.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_01Rule016OneOverQuadraticToThreeHalvesClosedForm_holds_complex : rubi01_02_01_01Rule016OneOverQuadraticToThreeHalvesClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_01Rule016OneOverQuadraticToThreeHalvesClosedForm_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex HalfIntegerPowerLaws.complex
     InverseFunctionDerivativeLaws.complex
 
@@ -537,7 +539,7 @@ theorem rubi01_02_01_01Rule017QuadraticPowerReductionNondegenerate_holds_real : 
   rubi01_02_01_01Rule017QuadraticPowerReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 theorem rubi01_02_01_01Rule017QuadraticPowerReductionNondegenerate_holds_complex : rubi01_02_01_01Rule017QuadraticPowerReductionNondegenerate.HoldsForAllExponents .complex
-  :=
+  := .of_off_all_cuts (by decide) <|
   rubi01_02_01_01Rule017QuadraticPowerReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 end
@@ -551,7 +553,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi01_02_01_01Rule025PowerOfQuadraticInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_02_01_01Rule025PowerOfQuadraticInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi01_02_01_01Rule025PowerOfQuadraticInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_01_01Rule025PowerOfQuadraticInLinearSubstitution .complex :=
+theorem rubi01_02_01_01Rule025PowerOfQuadraticInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_01_01Rule025PowerOfQuadraticInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
@@ -611,7 +613,7 @@ theorem rubi01_02_01_01Rule014QuadraticPowerReductionNondegenerate_holds_of_laws
 theorem rubi01_02_01_01Rule014QuadraticPowerReductionNondegenerate_holds_real : rubi01_02_01_01Rule014QuadraticPowerReductionNondegenerate.HoldsForAllExponents .real :=
     rubi01_02_01_01Rule014QuadraticPowerReductionNondegenerate_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_02_01_01Rule014QuadraticPowerReductionNondegenerate_holds_complex : rubi01_02_01_01Rule014QuadraticPowerReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_01Rule014QuadraticPowerReductionNondegenerate_holds_complex : rubi01_02_01_01Rule014QuadraticPowerReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi01_02_01_01Rule014QuadraticPowerReductionNondegenerate_holds_of_laws InterpretationLaws.complex .complex
 
 theorem rubi01_02_01_01Rule015QuadraticPowerReduction_holds_of_laws [CharZero ð•œ] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) :
@@ -648,7 +650,7 @@ theorem rubi01_02_01_01Rule015QuadraticPowerReduction_holds_of_laws [CharZero ð
 
 theorem rubi01_02_01_01Rule015QuadraticPowerReduction_holds_real : rubi01_02_01_01Rule015QuadraticPowerReduction.HoldsForAllExponents .real := rubi01_02_01_01Rule015QuadraticPowerReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_02_01_01Rule015QuadraticPowerReduction_holds_complex : rubi01_02_01_01Rule015QuadraticPowerReduction.HoldsForAllExponents .complex := rubi01_02_01_01Rule015QuadraticPowerReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi01_02_01_01Rule015QuadraticPowerReduction_holds_complex : rubi01_02_01_01Rule015QuadraticPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_01_01Rule015QuadraticPowerReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end
 
@@ -836,7 +838,7 @@ theorem rubi01_02_01_01Rule007OneOverQuadraticRewritingNondegenerate_holds_of_la
 
 theorem rubi01_02_01_01Rule007OneOverQuadraticRewritingNondegenerate_holds_real : rubi01_02_01_01Rule007OneOverQuadraticRewritingNondegenerate.HoldsForAllExponents .real := rubi01_02_01_01Rule007OneOverQuadraticRewritingNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_01_01Rule007OneOverQuadraticRewritingNondegenerate_holds_complex : rubi01_02_01_01Rule007OneOverQuadraticRewritingNondegenerate.HoldsForAllExponents .complex := rubi01_02_01_01Rule007OneOverQuadraticRewritingNondegenerate_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_01_01Rule007OneOverQuadraticRewritingNondegenerate_holds_complex : rubi01_02_01_01Rule007OneOverQuadraticRewritingNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_01_01Rule007OneOverQuadraticRewritingNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end
 

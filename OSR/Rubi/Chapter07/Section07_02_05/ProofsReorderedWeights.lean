@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_05.StatedRules001To034
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -34,7 +36,7 @@ theorem rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewriting
   rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests_holds_of_laws .real
 
 theorem rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests_holds_complex :
-    rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests.HoldsForAllExponents .complex :=
+    rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests_holds_of_laws .complex
 
 end OSR.Rubi

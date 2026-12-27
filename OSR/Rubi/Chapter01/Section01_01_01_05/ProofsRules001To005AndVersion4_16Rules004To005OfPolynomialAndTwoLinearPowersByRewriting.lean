@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_05.StatedRules001To007AndUnreleasedRules006To008AndVersion4_16Rules004To005
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.SubstitutionRule
 
@@ -19,13 +21,13 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluated.heads rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluated.heads, Heads.isPolynomial], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluated.heads rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluated .complex :=
+theorem rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluated.heads rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluated.heads, Heads.isPolynomial], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluated.heads rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluated.heads, Heads.isPolynomial, Heads.polynomialDegree], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluated.heads rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluated .complex :=
+theorem rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluated.heads rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluated.heads, Heads.isPolynomial, Heads.polynomialDegree], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 end
@@ -80,7 +82,7 @@ theorem rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting_hold
 theorem rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting.heads rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting.heads, Heads.isPolynomial], fun E _ => rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting.heads rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting .complex :=
+theorem rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting.heads rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting.heads, Heads.isPolynomial], fun E _ => rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P] :
@@ -117,7 +119,7 @@ theorem rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting_holds_of_l
 theorem rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting.heads rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting.heads, Heads.isPolynomial], fun E _ => rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)⟩
 
-theorem rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting.heads rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting .complex :=
+theorem rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting.heads rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting.heads, Heads.isPolynomial], fun E _ => rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)⟩
 
 theorem rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P)
@@ -149,7 +151,7 @@ theorem rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting_holds_real
       Heads.polynomialRemainder, Heads.identicallyEqual],
       fun E hE => rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting.heads rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting .complex :=
+theorem rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting.heads rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient,
       Heads.polynomialRemainder, Heads.identicallyEqual],
       fun E hE => rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_01_01_05Rule003PolynomialTimesTwoLinearPowersRewriting.heads]) _ rfl)⟩
@@ -183,7 +185,7 @@ theorem rubi01_01_01_05Version4_16Rule004PolynomialTimesLinearPowerOverLinearRew
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05Version4_16Rule004PolynomialTimesLinearPowerOverLinearRewriting.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
       fun E _ => rubi01_01_01_05Version4_16Rule004PolynomialTimesLinearPowerOverLinearRewriting_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)⟩
 
-theorem rubi01_01_01_05Version4_16Rule004PolynomialTimesLinearPowerOverLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Version4_16Rule004PolynomialTimesLinearPowerOverLinearRewriting.heads rubi01_01_01_05Version4_16Rule004PolynomialTimesLinearPowerOverLinearRewriting .complex :=
+theorem rubi01_01_01_05Version4_16Rule004PolynomialTimesLinearPowerOverLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Version4_16Rule004PolynomialTimesLinearPowerOverLinearRewriting.heads rubi01_01_01_05Version4_16Rule004PolynomialTimesLinearPowerOverLinearRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05Version4_16Rule004PolynomialTimesLinearPowerOverLinearRewriting.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
       fun E _ => rubi01_01_01_05Version4_16Rule004PolynomialTimesLinearPowerOverLinearRewriting_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)⟩
 

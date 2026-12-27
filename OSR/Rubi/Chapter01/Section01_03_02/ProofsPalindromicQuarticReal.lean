@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_02.ProofsPalindromicQuartic
 public import OSR.Toolkit.RuleApplicability
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.NormNum.RealSqrt
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.IntegerLiterals
 
@@ -150,7 +152,7 @@ private theorem palindromic_real_log_semantics (square : Bool) (v : String → �
     simp_all
 
 private theorem palindromic_real_log_holds (square : Bool) (suffix : String) :
-    (palindromicRealVariant square suffix).HoldsForAllExponents .real := by
+    (palindromicRealVariant square suffix).HoldsOffAllCuts .real := by
   change AntiderivativeHoldsForAllExponents .real PowerExtension.real "x" (palindromicRealVariant square suffix).conditions
     (palindromicRule false).body (palindromicRealResult square)
   intro v hc t ht
@@ -180,11 +182,11 @@ private theorem palindromic_real_log_holds (square : Bool) (suffix : String) :
   exact hd'.congr_of_eventuallyEq (hf.mono fun x hx => (hsem x (palRoot_pos ⟨hx.1, hx.2.2⟩) hx.2.1).2)
 
 theorem rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedFormRealLogarithms_holds_real :
-    rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedFormRealLogarithms.HoldsForAllExponents .real :=
+    rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedFormRealLogarithms.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   palindromic_real_log_holds false _
 
 theorem rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedFormRealSquare_holds_real :
-    rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedFormRealSquare.HoldsForAllExponents .real :=
+    rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedFormRealSquare.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   palindromic_real_log_holds true _
 
 /-- At zero both source factors equal one; the negative guard includes both discriminant cases. -/

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules009To032
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.HalfAngleSubstitution
 import OSR.Toolkit.SubstitutionValues
 
@@ -38,6 +40,6 @@ theorem rubi04_01_10Rule009SinOverSqrtLinearSubstitution_holds_of_laws {𝕜 : T
 
 theorem rubi04_01_10Rule009SinOverSqrtLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_01_10Rule009SinOverSqrtLinearSubstitution .real := rubi04_01_10Rule009SinOverSqrtLinearSubstitution_holds_of_laws InterpretationLaws.real nonzeroDerivativeMapsAreOpen_real (halfAngleLaws_real (E := .none)).shift
 
-theorem rubi04_01_10Rule009SinOverSqrtLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_10Rule009SinOverSqrtLinearSubstitution .complex := rubi04_01_10Rule009SinOverSqrtLinearSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex (halfAngleLaws_complex (E := .none)).shift
+theorem rubi04_01_10Rule009SinOverSqrtLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_10Rule009SinOverSqrtLinearSubstitution .complex := .of_off_all_cuts (by decide) <| rubi04_01_10Rule009SinOverSqrtLinearSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex (halfAngleLaws_complex (E := .none)).shift
 
 end OSR.Rubi

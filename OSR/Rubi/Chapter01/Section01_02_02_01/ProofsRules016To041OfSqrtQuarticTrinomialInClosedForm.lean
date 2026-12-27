@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules014To041
 public import OSR.Toolkit.SlitRoots
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -615,7 +616,7 @@ theorem rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate
   · rw [o3]; field_simp
 
 /-- RUBI 1.2.2.1 #15 for `a > 0` and `c < 0`, over ℂ. -/
-theorem rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate.heads
+theorem rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate.heads
     rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate .complex :=
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E)

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules021To022OfXPowerByRewriting
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantBases
 
 /-! # Factoring out the monomial scale on the slit plane -/
@@ -22,8 +24,8 @@ def rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrecte
 def rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrectedAwayFromMonomialCut.heads : List HeadSemantics := []
 
 theorem rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrectedAwayFromMonomialCut_holds_complex :
-    rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrectedAwayFromMonomialCut.HoldsForAllExponentsWithHeads rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrectedAwayFromMonomialCut.heads .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts
+    rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrectedAwayFromMonomialCut.HoldsForAllExponentsWithHeads rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrectedAwayFromMonomialCut.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts
     (r := rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrectedAwayFromMonomialCut) (e := .var "x") (es := []) (ps := [])
     (by decide) (by simp [rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrectedAwayFromMonomialCut.heads, AllHeadsHaveMeaning]) ?_ (.inl rfl) ?_
   · intro E
@@ -81,8 +83,8 @@ def rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrecte
 def rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrectedAwayFromMonomialCut.heads : List HeadSemantics := []
 
 theorem rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrectedAwayFromMonomialCut_holds_complex :
-    rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrectedAwayFromMonomialCut.HoldsForAllExponentsWithHeads rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrectedAwayFromMonomialCut.heads .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts
+    rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrectedAwayFromMonomialCut.HoldsForAllExponentsWithHeads rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrectedAwayFromMonomialCut.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts
     (r := rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrectedAwayFromMonomialCut) (e := .var "x") (es := []) (ps := [])
     (by decide) (by simp [rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrectedAwayFromMonomialCut.heads, AllHeadsHaveMeaning]) ?_ (.inl rfl) ?_
   · intro E

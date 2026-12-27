@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_09.StatedRules051To052WithAssumedExpansion
 public import OSR.Toolkit.AssumedExpansions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,19 +18,19 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion.heads
-    rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion.heads
-    rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluatedAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluatedAssumedExpansion.heads
-    rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluatedAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluatedAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluatedAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluatedAssumedExpansion.heads
-    rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluatedAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluatedAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 end OSR.Rubi

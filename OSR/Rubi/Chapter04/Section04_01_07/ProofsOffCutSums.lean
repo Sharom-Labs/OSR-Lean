@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedOffCutSums
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSums
 import OSR.Toolkit.Nonconstant
 
@@ -50,8 +52,8 @@ theorem rubi04_01_07Rule076PowerOfQuadraticBinomialInLinearInSinAndCosRewritingA
       slope_values [rubi04_01_07Rule076PowerOfQuadraticBinomialInLinearInSinAndCosRewritingAwayFromBranchCuts]
       linear_combination (-1 * (env "c" * (FieldInterpretation.complex.withHeadInterpretation E).sin (env "e" + env "f" * v) + env "d" * (FieldInterpretation.complex.withHeadInterpretation E).cos (env "e" + env "f" * v)) ^ 2) * hκ⟩
 
-theorem rubi04_01_07Rule076PowerOfQuadraticBinomialInLinearInSinAndCosRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule076PowerOfQuadraticBinomialInLinearInSinAndCosRewritingAwayFromBranchCuts.heads rubi04_01_07Rule076PowerOfQuadraticBinomialInLinearInSinAndCosRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_07Rule076PowerOfQuadraticBinomialInLinearInSinAndCosRewritingAwayFromBranchCuts.heads]) rubi04_01_07Rule076PowerOfQuadraticBinomialInLinearInSinAndCosRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_07Rule076PowerOfQuadraticBinomialInLinearInSinAndCosRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule076PowerOfQuadraticBinomialInLinearInSinAndCosRewritingAwayFromBranchCuts.heads rubi04_01_07Rule076PowerOfQuadraticBinomialInLinearInSinAndCosRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_07Rule076PowerOfQuadraticBinomialInLinearInSinAndCosRewritingAwayFromBranchCuts.heads]) rubi04_01_07Rule076PowerOfQuadraticBinomialInLinearInSinAndCosRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_07Rule076PowerOfQuadraticBinomialInLinearInSinAndCosRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_07Rule076PowerOfQuadraticBinomialInLinearInSinAndCosRewritingAwayFromBranchCuts]))
 
 end OSR.Rubi

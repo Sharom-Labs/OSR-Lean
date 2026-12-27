@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.OffCutComplex
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules002To081AndVersion4_16Rule071
 public import OSR.Toolkit.IntegralCutPointInstances
 public import OSR.Toolkit.OppositeBinomialChart
 import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -31,7 +33,7 @@ def rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.
 noncomputable def rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.withDefinedPowers.heads : List HeadSemantics := []
 
 theorem rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.withDefinedPowers_holds_complex :
-    rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.withDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.withDefinedPowers.heads .complex := by
+    rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.withDefinedPowers.HoldsOffAllCutsWithHeads rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.withDefinedPowers.heads .complex := by
   opposite_binomial_chart rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.withDefinedPowers rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.withDefinedPowers.heads
     (fun E env z => (PowerExtension.complexWithHeads E).pow z (env "n"))
 
@@ -68,8 +70,8 @@ def rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial 
 noncomputable def rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
 
 theorem rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial_holds_complex :
-    rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_of_constants_off_cut (cs := rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.withDefinedPowers.conditions) (by decide) (by simp [rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.withDefinedPowers.heads])
+    rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.heads .complex := .of_off_all_cuts (by decide) <|
+  OSR.FractionalPower.holdsOffAllCutsWithHeads_of_constants_off_cut (cs := rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.withDefinedPowers.conditions) (by decide) (by simp [rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.withDefinedPowers.heads])
     rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.withDefinedPowers_holds_complex
 
 end OSR.Rubi

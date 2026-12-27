@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_03.StatedRules001To024
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteRatios
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantPowers
@@ -111,8 +113,8 @@ def rubi04_07_03Rule009FunctionTimesTanPowerRewritingAwayFromBranchCuts : Calcul
 def rubi04_07_03Rule009FunctionTimesTanPowerRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = 0`, `b = c = 1`, `m = 1/2`, `x = π/4`, and `u` is identically `1`. -/
-theorem rubi04_07_03Rule009FunctionTimesTanPowerRewritingAwayFromBranchCuts_holds_complex : rubi04_07_03Rule009FunctionTimesTanPowerRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_07_03Rule009FunctionTimesTanPowerRewritingAwayFromBranchCuts.heads .complex := by
-  refine holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi04_07_03Rule009FunctionTimesTanPowerRewritingAwayFromBranchCuts.heads]) ?_ ?_
+theorem rubi04_07_03Rule009FunctionTimesTanPowerRewritingAwayFromBranchCuts_holds_complex : rubi04_07_03Rule009FunctionTimesTanPowerRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_07_03Rule009FunctionTimesTanPowerRewritingAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_one_integral_reduction_off_cuts ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi04_07_03Rule009FunctionTimesTanPowerRewritingAwayFromBranchCuts.heads]) ?_ ?_
   · intro E
     let I := FieldInterpretation.complex.withHeadInterpretation E
     let L := InterpretationLaws.complexWithHeads E
@@ -224,8 +226,8 @@ def rubi04_07_03Rule010FunctionTimesCotPowerRewritingAwayFromBranchCuts : Calcul
 def rubi04_07_03Rule010FunctionTimesCotPowerRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = 0`, `b = c = 1`, `m = 1/2`, `x = π/4`, and `u` is identically `1`. -/
-theorem rubi04_07_03Rule010FunctionTimesCotPowerRewritingAwayFromBranchCuts_holds_complex : rubi04_07_03Rule010FunctionTimesCotPowerRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_07_03Rule010FunctionTimesCotPowerRewritingAwayFromBranchCuts.heads .complex := by
-  refine holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi04_07_03Rule010FunctionTimesCotPowerRewritingAwayFromBranchCuts.heads]) ?_ ?_
+theorem rubi04_07_03Rule010FunctionTimesCotPowerRewritingAwayFromBranchCuts_holds_complex : rubi04_07_03Rule010FunctionTimesCotPowerRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_07_03Rule010FunctionTimesCotPowerRewritingAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_one_integral_reduction_off_cuts ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi04_07_03Rule010FunctionTimesCotPowerRewritingAwayFromBranchCuts.heads]) ?_ ?_
   · intro E
     let I := FieldInterpretation.complex.withHeadInterpretation E
     let L := InterpretationLaws.complexWithHeads E

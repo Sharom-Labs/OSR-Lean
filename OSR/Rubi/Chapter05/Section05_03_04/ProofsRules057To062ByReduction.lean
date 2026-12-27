@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules007To163AndUnreleasedRules148To161
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules113To114AndUnreleasedRules154To155OfXPowerAndQuadraticBinomialPowerByParts
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules003To010AndUnreleasedRules150To151OfXPowerAndLinearPowerByParts
 import OSR.Toolkit.CutResultLaws
@@ -44,8 +46,8 @@ theorem Section05_03_04.inv_I_add_and_inv_I_sub {u : ℂ} (h : 1 + u ^ 2 ≠ 0) 
     linear_combination Complex.I_sq
 
 /-- Off the branch cut of the arctangent. -/
-theorem rubi05_03_04Rule057XTimesPowerOfLinearInArctanOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule057XTimesPowerOfLinearInArctanOverQuadraticBinomialReduction.heads rubi05_03_04Rule057XTimesPowerOfLinearInArctanOverQuadraticBinomialReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule057XTimesPowerOfLinearInArctanOverQuadraticBinomialReduction.heads, Heads.imaginaryUnit])
+theorem rubi05_03_04Rule057XTimesPowerOfLinearInArctanOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule057XTimesPowerOfLinearInArctanOverQuadraticBinomialReduction.heads rubi05_03_04Rule057XTimesPowerOfLinearInArctanOverQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule057XTimesPowerOfLinearInArctanOverQuadraticBinomialReduction.heads, Heads.imaginaryUnit])
     (fun E _ env _ => Section05_03_04.branchCutsAreThin_arctan _ env (by simp)) fun E hE env hc t hF => ?_
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_04Rule057XTimesPowerOfLinearInArctanOverQuadraticBinomialReduction.heads) (by simp [rubi05_03_04Rule057XTimesPowerOfLinearInArctanOverQuadraticBinomialReduction.heads]) hE
   replace hi : (complexAwayFromLogCut E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -82,8 +84,8 @@ theorem rubi05_03_04Rule057XTimesPowerOfLinearInArctanOverQuadraticBinomialReduc
   ring
 
 /-- Off the branch cut of the arctangent. -/
-theorem rubi05_03_04Rule058XTimesPowerOfLinearInArccotOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule058XTimesPowerOfLinearInArccotOverQuadraticBinomialReduction.heads rubi05_03_04Rule058XTimesPowerOfLinearInArccotOverQuadraticBinomialReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule058XTimesPowerOfLinearInArccotOverQuadraticBinomialReduction.heads, Heads.imaginaryUnit])
+theorem rubi05_03_04Rule058XTimesPowerOfLinearInArccotOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule058XTimesPowerOfLinearInArccotOverQuadraticBinomialReduction.heads rubi05_03_04Rule058XTimesPowerOfLinearInArccotOverQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule058XTimesPowerOfLinearInArccotOverQuadraticBinomialReduction.heads, Heads.imaginaryUnit])
     (fun E _ env _ => Section05_03_04.branchCutsAreThin_arccot (by decide) env (by simp)) fun E hE env hc t hF => ?_
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_04Rule058XTimesPowerOfLinearInArccotOverQuadraticBinomialReduction.heads) (by simp [rubi05_03_04Rule058XTimesPowerOfLinearInArccotOverQuadraticBinomialReduction.heads]) hE
   replace hi : (complexAwayFromLogCut E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -125,8 +127,8 @@ theorem rubi05_03_04Rule058XTimesPowerOfLinearInArccotOverQuadraticBinomialReduc
   ring
 
 /-- Off the branch cut of the arctangent. -/
-theorem rubi05_03_04Rule061PowerOfLinearInArctanOverProductOfXAndQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule061PowerOfLinearInArctanOverProductOfXAndQuadraticBinomialReduction.heads rubi05_03_04Rule061PowerOfLinearInArctanOverProductOfXAndQuadraticBinomialReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule061PowerOfLinearInArctanOverProductOfXAndQuadraticBinomialReduction.heads, Heads.imaginaryUnit])
+theorem rubi05_03_04Rule061PowerOfLinearInArctanOverProductOfXAndQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule061PowerOfLinearInArctanOverProductOfXAndQuadraticBinomialReduction.heads rubi05_03_04Rule061PowerOfLinearInArctanOverProductOfXAndQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule061PowerOfLinearInArctanOverProductOfXAndQuadraticBinomialReduction.heads, Heads.imaginaryUnit])
     (fun E _ env _ => Section05_03_04.branchCutsAreThin_arctan _ env (by simp)) fun E hE env hc t hF => ?_
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_04Rule061PowerOfLinearInArctanOverProductOfXAndQuadraticBinomialReduction.heads) (by simp [rubi05_03_04Rule061PowerOfLinearInArctanOverProductOfXAndQuadraticBinomialReduction.heads]) hE
   replace hi : (complexAwayFromLogCut E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -162,8 +164,8 @@ theorem rubi05_03_04Rule061PowerOfLinearInArctanOverProductOfXAndQuadraticBinomi
   ring
 
 /-- Off the branch cut of the arctangent. -/
-theorem rubi05_03_04Rule062PowerOfLinearInArccotOverProductOfXAndQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule062PowerOfLinearInArccotOverProductOfXAndQuadraticBinomialReduction.heads rubi05_03_04Rule062PowerOfLinearInArccotOverProductOfXAndQuadraticBinomialReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule062PowerOfLinearInArccotOverProductOfXAndQuadraticBinomialReduction.heads, Heads.imaginaryUnit])
+theorem rubi05_03_04Rule062PowerOfLinearInArccotOverProductOfXAndQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule062PowerOfLinearInArccotOverProductOfXAndQuadraticBinomialReduction.heads rubi05_03_04Rule062PowerOfLinearInArccotOverProductOfXAndQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule062PowerOfLinearInArccotOverProductOfXAndQuadraticBinomialReduction.heads, Heads.imaginaryUnit])
     (fun E _ env _ => Section05_03_04.branchCutsAreThin_arccot (by decide) env (by simp)) fun E hE env hc t hF => ?_
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_04Rule062PowerOfLinearInArccotOverProductOfXAndQuadraticBinomialReduction.heads) (by simp [rubi05_03_04Rule062PowerOfLinearInArccotOverProductOfXAndQuadraticBinomialReduction.heads]) hE
   replace hi : (complexAwayFromLogCut E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi

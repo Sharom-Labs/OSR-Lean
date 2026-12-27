@@ -18,65 +18,65 @@ import OSR.Rubi.Chapter02.Section02_03.ProofsRules072To097OfLinearInExpAndLinear
 # Rules of section 02.03 with principal values for the roots of constants
 
 Each theorem uses the proof for every interpretation with the laws, for the turned branch
-(`holdsWithPrincipalValuesWithHeads_of_turned`).
+(`holdsForAllExponentsWithHeads_of_turned`).
 -/
 
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-theorem rubi02_03Rule003PolynomialTimesExpRewriting_holds_with_principal_values :
-    rubi02_03Rule003PolynomialTimesExpRewriting.HoldsWithPrincipalValuesWithHeads rubi02_03Rule003PolynomialTimesExpRewriting.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi02_03Rule003PolynomialTimesExpRewriting_holds_complex.1 (fun h => absurd rfl h) (.inl rfl)
+theorem rubi02_03Rule003PolynomialTimesExpRewriting_holds_complex :
+    rubi02_03Rule003PolynomialTimesExpRewriting.HoldsForAllExponentsWithHeads rubi02_03Rule003PolynomialTimesExpRewriting.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi02_03Rule003PolynomialTimesExpRewriting_holds_off_all_cuts.1 (fun h => absurd rfl h) (.inl rfl)
     fun E hE δ h0 h1 => rubi02_03Rule003PolynomialTimesExpRewriting_holds_of_laws ((InterpretationLaws.turned_of_pos E h0 h1))
 
-theorem rubi02_03Rule006PolynomialTimesLinearPowerTimesExpRewriting_holds_with_principal_values :
-    rubi02_03Rule006PolynomialTimesLinearPowerTimesExpRewriting.HoldsWithPrincipalValuesWithHeads rubi02_03Rule006PolynomialTimesLinearPowerTimesExpRewriting.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi02_03Rule006PolynomialTimesLinearPowerTimesExpRewriting_holds_complex.1 (fun h => absurd rfl h) (.inl rfl)
+theorem rubi02_03Rule006PolynomialTimesLinearPowerTimesExpRewriting_holds_complex :
+    rubi02_03Rule006PolynomialTimesLinearPowerTimesExpRewriting.HoldsForAllExponentsWithHeads rubi02_03Rule006PolynomialTimesLinearPowerTimesExpRewriting.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi02_03Rule006PolynomialTimesLinearPowerTimesExpRewriting_holds_off_all_cuts.1 (fun h => absurd rfl h) (.inl rfl)
     fun E hE δ h0 h1 => rubi02_03Rule006PolynomialTimesLinearPowerTimesExpRewriting_holds_of_laws ((InterpretationLaws.turned_of_pos E h0 h1))
 
-theorem rubi02_03Rule029ExpOfBinomialInLinearOverLinearExpansionNondegenerate_holds_with_principal_values :
-    rubi02_03Rule029ExpOfBinomialInLinearOverLinearExpansionNondegenerate.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi02_03Rule029ExpOfBinomialInLinearOverLinearExpansionNondegenerate_holds_of_laws _ _ (PowerDerivativeLaws.turned _ δ)
+theorem rubi02_03Rule029ExpOfBinomialInLinearOverLinearExpansionNondegenerate_holds_complex :
+    rubi02_03Rule029ExpOfBinomialInLinearOverLinearExpansionNondegenerate.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 => rubi02_03Rule029ExpOfBinomialInLinearOverLinearExpansionNondegenerate_holds_of_laws _ _ (PowerDerivativeLaws.turned _ δ)
 
-theorem rubi02_03Rule033PolynomialTimesExpOfBinomialInLinearRewriting_holds_with_principal_values :
-    rubi02_03Rule033PolynomialTimesExpOfBinomialInLinearRewriting.HoldsWithPrincipalValuesWithHeads rubi02_03Rule033PolynomialTimesExpOfBinomialInLinearRewriting.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi02_03Rule033PolynomialTimesExpOfBinomialInLinearRewriting_holds_complex.1 (fun h => absurd rfl h) (.inl rfl)
+theorem rubi02_03Rule033PolynomialTimesExpOfBinomialInLinearRewriting_holds_complex :
+    rubi02_03Rule033PolynomialTimesExpOfBinomialInLinearRewriting.HoldsForAllExponentsWithHeads rubi02_03Rule033PolynomialTimesExpOfBinomialInLinearRewriting.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi02_03Rule033PolynomialTimesExpOfBinomialInLinearRewriting_holds_off_all_cuts.1 (fun h => absurd rfl h) (.inl rfl)
     fun E hE δ h0 h1 => rubi02_03Rule033PolynomialTimesExpOfBinomialInLinearRewriting_holds_of_laws ((InterpretationLaws.turned_of_pos E h0 h1))
 
-theorem rubi02_03Rule072LinearPowerOverLinearInExpExpansionNondegenerate_holds_with_principal_values :
-    rubi02_03Rule072LinearPowerOverLinearInExpExpansionNondegenerate.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi02_03Rule072LinearPowerOverLinearInExpExpansionNondegenerate_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+theorem rubi02_03Rule072LinearPowerOverLinearInExpExpansionNondegenerate_holds_complex :
+    rubi02_03Rule072LinearPowerOverLinearInExpExpansionNondegenerate.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 => rubi02_03Rule072LinearPowerOverLinearInExpExpansionNondegenerate_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
 
-theorem rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionAnyCoefficients_holds_with_principal_values :
-    rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionAnyCoefficients.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionAnyCoefficients_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+theorem rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionAnyCoefficients_holds_complex :
+    rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionAnyCoefficients.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 => rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionAnyCoefficients_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
 
-theorem rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionNondegenerate_holds_with_principal_values :
-    rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionNondegenerate.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionNondegenerate_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+theorem rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionNondegenerate_holds_complex :
+    rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionNondegenerate.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 => rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionNondegenerate_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
 
-theorem rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionAnyCoefficients_holds_with_principal_values :
-    rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionAnyCoefficients.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionAnyCoefficients_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+theorem rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionAnyCoefficients_holds_complex :
+    rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionAnyCoefficients.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 => rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionAnyCoefficients_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
 
-theorem rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionNondegenerate_holds_with_principal_values :
-    rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionNondegenerate.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionNondegenerate_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+theorem rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionNondegenerate_holds_complex :
+    rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionNondegenerate.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 => rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionNondegenerate_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
 
-theorem rubi02_03Rule075XPowerOverLinearInExpAndExpOfFunctionByParts_holds_with_principal_values :
-    rubi02_03Rule075XPowerOverLinearInExpAndExpOfFunctionByParts.HoldsWithPrincipalValuesWithHeads rubi02_03Rule075XPowerOverLinearInExpAndExpOfFunctionByParts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi02_03Rule075XPowerOverLinearInExpAndExpOfFunctionByParts_holds_complex.1 (fun h => absurd rfl h) (.inl rfl)
+theorem rubi02_03Rule075XPowerOverLinearInExpAndExpOfFunctionByParts_holds_complex :
+    rubi02_03Rule075XPowerOverLinearInExpAndExpOfFunctionByParts.HoldsForAllExponentsWithHeads rubi02_03Rule075XPowerOverLinearInExpAndExpOfFunctionByParts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi02_03Rule075XPowerOverLinearInExpAndExpOfFunctionByParts_holds_off_all_cuts.1 (fun h => absurd rfl h) (.inl rfl)
     fun E hE δ h0 h1 => rubi02_03Rule075XPowerOverLinearInExpAndExpOfFunctionByParts_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)
 
-theorem rubi02_03Version4_16Rule003PolynomialTimesExpRewriting_holds_with_principal_values :
-    rubi02_03Version4_16Rule003PolynomialTimesExpRewriting.HoldsWithPrincipalValuesWithHeads rubi02_03Version4_16Rule003PolynomialTimesExpRewriting.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi02_03Version4_16Rule003PolynomialTimesExpRewriting_holds_complex.1 (fun h => absurd rfl h) (.inl rfl)
+theorem rubi02_03Version4_16Rule003PolynomialTimesExpRewriting_holds_complex :
+    rubi02_03Version4_16Rule003PolynomialTimesExpRewriting.HoldsForAllExponentsWithHeads rubi02_03Version4_16Rule003PolynomialTimesExpRewriting.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi02_03Version4_16Rule003PolynomialTimesExpRewriting_holds_off_all_cuts.1 (fun h => absurd rfl h) (.inl rfl)
     fun E hE δ h0 h1 => rubi02_03Version4_16Rule003PolynomialTimesExpRewriting_holds_of_laws ((InterpretationLaws.turned_of_pos E h0 h1))
 
-theorem rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluated_holds_with_principal_values :
-    rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluated.HoldsWithPrincipalValuesWithHeads rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluated.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluated_holds_complex.1 (fun h => absurd rfl h) (.inl rfl)
+theorem rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluated_holds_complex :
+    rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluated.HoldsForAllExponentsWithHeads rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluated.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluated_holds_off_all_cuts.1 (fun h => absurd rfl h) (.inl rfl)
     fun E hE δ h0 h1 => rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluated_holds_of_laws ((InterpretationLaws.turned_of_pos E h0 h1))
 
 end OSR.Rubi

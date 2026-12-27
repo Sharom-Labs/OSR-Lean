@@ -4,6 +4,7 @@ public import OSR.Calculus
 public import OSR.Expr
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Registry
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules051To072AndUnreleasedRules071To072
 public import OSR.Toolkit.LinearCombination
@@ -11,6 +12,7 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionDerivative
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -67,7 +69,7 @@ theorem rubi07_03_07Rule067ArctanhOfFunctionReductionDifferentiableFunction_hold
           (by simp [rubi07_03_07Rule067ArctanhOfFunctionReductionDifferentiableFunction.heads]) hE)⟩
 
 theorem rubi07_03_07Rule067ArctanhOfFunctionReductionDifferentiableFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule067ArctanhOfFunctionReductionDifferentiableFunction.heads
-    rubi07_03_07Rule067ArctanhOfFunctionReductionDifferentiableFunction .complex :=
+    rubi07_03_07Rule067ArctanhOfFunctionReductionDifferentiableFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule067ArctanhOfFunctionReductionDifferentiableFunction.heads, Heads.derivative, Heads.differentiable],
     fun E hE => rubi07_03_07Rule067ArctanhOfFunctionReductionDifferentiableFunction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)
         (.arctanh_complex E)
@@ -134,7 +136,7 @@ theorem rubi07_03_07Rule068ArccothOfFunctionReductionDifferentiableFunction_hold
           (by simp [rubi07_03_07Rule068ArccothOfFunctionReductionDifferentiableFunction.heads]) hE)⟩
 
 theorem rubi07_03_07Rule068ArccothOfFunctionReductionDifferentiableFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule068ArccothOfFunctionReductionDifferentiableFunction.heads
-    rubi07_03_07Rule068ArccothOfFunctionReductionDifferentiableFunction .complex :=
+    rubi07_03_07Rule068ArccothOfFunctionReductionDifferentiableFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule068ArccothOfFunctionReductionDifferentiableFunction.heads, Heads.derivative, Heads.differentiable],
     fun E hE => rubi07_03_07Rule068ArccothOfFunctionReductionDifferentiableFunction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)
         (.arctanh_complex E)

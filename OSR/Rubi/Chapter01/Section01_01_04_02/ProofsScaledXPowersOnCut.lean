@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_04_02.StatedRules005To019
 public import OSR.Toolkit.ScaledXCutInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_04_02.ProofsRules005To019OfXPowerAndPowerOfXPowerSumByRewriting
 
 @[expose] public section
@@ -22,8 +24,8 @@ def rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers : 
 noncomputable def rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewriting.heads
 
 theorem rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers_holds_complex :
-    rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewriting_holds_complex
+    rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut_of_integral_m E "c" "k" (by decide) (by decide) [_] (by
     simp only [List.mem_singleton]; rintro d rfl; analytic_power_expression)
@@ -45,8 +47,8 @@ def rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers : 
 noncomputable def rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewriting.heads
 
 theorem rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers_holds_complex :
-    rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewriting_holds_complex
+    rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut_of_integral_m E "c" "k" (by decide) (by decide) [_] (by
     simp only [List.mem_singleton]; rintro d rfl; analytic_power_expression)

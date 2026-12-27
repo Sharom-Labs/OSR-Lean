@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_03Version4_16.StatedLocallyConstantFactor
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.ReciprocalOfLinear
@@ -83,8 +85,8 @@ private theorem rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExp
       slope_values [rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting]; ring
     simpa only [heq] using normalized_monomial_varies_or_off_cut (b := env "c" * (env "d")⁻¹) (HasNonzeroDerivativeNear.sq t)
 
-theorem rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIndependentScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIndependentScale.heads rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIndependentScale .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIndependentScale.heads]) rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIndependentScale_branch_cuts_thin_complex
+theorem rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIndependentScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIndependentScale.heads rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIndependentScale .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIndependentScale.heads]) rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIndependentScale_branch_cuts_thin_complex
       (.inl rfl)
     fun E => rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIndependentScale_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
       (by simp [rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIndependentScale]))
@@ -159,8 +161,8 @@ private theorem rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOf
       slope_values [rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting]
     simpa only [heq] using normalized_monomial_varies_or_off_cut (b := env "c") (((HasNonzeroDerivativeNear.var t).const_mul (c := env "d") hc).inv (hn.mono fun _ hw => mul_ne_zero hc hw))
 
-theorem rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewritingIndependentScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewritingIndependentScale.heads rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewritingIndependentScale .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewritingIndependentScale.heads]) rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewritingIndependentScale_branch_cuts_thin_complex
+theorem rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewritingIndependentScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewritingIndependentScale.heads rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewritingIndependentScale .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewritingIndependentScale.heads]) rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewritingIndependentScale_branch_cuts_thin_complex
       (.inl rfl)
     fun E => rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewritingIndependentScale_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
       (by simp [rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewritingIndependentScale]))

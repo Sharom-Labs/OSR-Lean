@@ -8,7 +8,7 @@ public import OSR.Toolkit.LocallyConstantScale
 /-!
 # Locally constant factors off a branch cut
 
-`holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits` proves a rule over ℂ in which `u ^ m` becomes `v ^ m` for a base `u = c v`, and the
+`holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits` proves a rule over ℂ in which `u ^ m` becomes `v ^ m` for a base `u = c v`, and the
 branch cut of `v` is left out (`CalculusRule.offCutComplex`).
 -/
 
@@ -87,7 +87,7 @@ theorem InterpretationLaws.allConditionsHold_of_conditions_with_heads {𝕜 : Ty
   | c :: _, h => ⟨(L.conditionHoldsWithPowers_iff_conditionHolds env c).1 (h c (by simp)), L.allConditionsHold_of_conditions_with_heads fun d hd => h d (by simp [hd])⟩
 
 /-- **A rule with the branch cut of `v` left out**, for a base `u = c v` of its integrand. -/
-theorem holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits {hs : List HeadSemantics} {r : CalculusRule} (u u' v v' c m : Expr)
+theorem holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits {hs : List HeadSemantics} {r : CalculusRule} (u u' v v' c m : Expr)
     (hr : (decide (r.shape = .antiderivRec) && r.excluded.isEmpty && decide (r.x = "x") &&
       decide (r.offCutComplex = [v]) && variesWithVariableUnderConditions r.conditions "x" u && containsSubterm u r.body &&
       checkNonzeroConstantWithPower r.conditions c m) = true)
@@ -95,7 +95,7 @@ theorem holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits {hs : List
     (hsp : ∀ E : HeadInterpretation ℂ, PowerOfProductSplits (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
       r.conditions u u' v v' c)
     (h : ∀ E : HeadInterpretation ℂ, ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
-      r.conditions (undefinedOnBranchCutsOf r.body [v]) r.result r.integrals) : CalculusRule.HoldsForAllExponentsWithHeads hs r .complex := by
+      r.conditions (undefinedOnBranchCutsOf r.body [v]) r.result r.integrals) : CalculusRule.HoldsOffAllCutsWithHeads hs r .complex := by
   simp only [Bool.and_eq_true, decide_eq_true_eq, List.isEmpty_iff] at hr
   obtain ⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h8⟩ := hr
   refine ⟨hsup, fun E _ => ?_⟩

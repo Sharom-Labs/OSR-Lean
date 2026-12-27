@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRule035
 public import OSR.Toolkit.RuleApplicability
 import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)

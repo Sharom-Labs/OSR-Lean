@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules006To021WithPowersOfLinear
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRules001To025
@@ -143,8 +145,8 @@ open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
 /-- 1.1.1.3 #12 fails over `ℝ` at `p = 1 / 2`, with `1` for every other parameter: the integrand
 is defined near `x = 1`, and the result is not defined at `x = 1`. -/
-theorem rubi01_01_01_03Version4_16Rule012LinearPowerOverTwoLinearsExpansion_not_holds_real : ¬rubi01_01_01_03Version4_16Rule012LinearPowerOverTwoLinearsExpansion.HoldsForAllExponents .real := by
-  show ¬rubi01_01_01_03Version4_16Rule012LinearPowerOverTwoLinearsExpansion.HoldsForAllExponents .real
+theorem rubi01_01_01_03Version4_16Rule012LinearPowerOverTwoLinearsExpansion_not_holds_real : ¬rubi01_01_01_03Version4_16Rule012LinearPowerOverTwoLinearsExpansion.HoldsForAllExponents .real := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts_real <| by
+  show ¬rubi01_01_01_03Version4_16Rule012LinearPowerOverTwoLinearsExpansion.HoldsOffAllCuts .real
   intro h
   obtain ⟨Φ, hΦ⟩ := RealCounterexample.exists_result_defined_at_one
     rubi01_01_01_03Version4_16Rule012LinearPowerOverTwoLinearsExpansion h (by simp [rubi01_01_01_03Version4_16Rule012LinearPowerOverTwoLinearsExpansion, List.lookup])
@@ -178,7 +180,7 @@ theorem rubi01_01_01_03Version4_16Rule011LinearPowerOverTwoLinearsUnevaluated_ho
 theorem rubi01_01_01_03Version4_16Rule011LinearPowerOverTwoLinearsUnevaluated_holds_real : rubi01_01_01_03Version4_16Rule011LinearPowerOverTwoLinearsUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_01_03Version4_16Rule011LinearPowerOverTwoLinearsUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_01_03Version4_16Rule011LinearPowerOverTwoLinearsUnevaluated_holds_complex : rubi01_01_01_03Version4_16Rule011LinearPowerOverTwoLinearsUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_03Version4_16Rule011LinearPowerOverTwoLinearsUnevaluated_holds_complex : rubi01_01_01_03Version4_16Rule011LinearPowerOverTwoLinearsUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_03Version4_16Rule011LinearPowerOverTwoLinearsUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -232,7 +234,7 @@ theorem rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReductionNonde
 theorem rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReductionNondegenerate_holds_real : rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReductionNondegenerate_holds_complex : rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReductionNondegenerate_holds_complex : rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -260,15 +262,15 @@ theorem OSR.Rubi.rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReduc
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReductionNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReduction_holds_complex : rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_01_03Rule014LinearPowerOverTwoLinearsReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReduction_holds_complex : rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_01_03Rule014LinearPowerOverTwoLinearsReductionNondegenerate) rfl []
     (by simp [rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReduction, rubi01_01_01_03Rule014LinearPowerOverTwoLinearsReductionNondegenerate, rubi01_01_01_03Rule014LinearPowerOverTwoLinearsReduction]) (by simp)
-    rubi01_01_01_03Rule014LinearPowerOverTwoLinearsReductionNondegenerate_holds_complex
+    rubi01_01_01_03Rule014LinearPowerOverTwoLinearsReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReduction_holds_real : rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_01_03Rule014LinearPowerOverTwoLinearsReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReduction_holds_real : rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_01_03Rule014LinearPowerOverTwoLinearsReductionNondegenerate) rfl []
     (by simp [rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReduction, rubi01_01_01_03Rule014LinearPowerOverTwoLinearsReductionNondegenerate, rubi01_01_01_03Rule014LinearPowerOverTwoLinearsReduction]) (by simp)
-    rubi01_01_01_03Rule014LinearPowerOverTwoLinearsReductionNondegenerate_holds_real
+    rubi01_01_01_03Rule014LinearPowerOverTwoLinearsReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReduction_holds_real_integer_exponents : rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0)), (.ne (.app2 .mul (.var "b") (.var "d")) (.int 0))]

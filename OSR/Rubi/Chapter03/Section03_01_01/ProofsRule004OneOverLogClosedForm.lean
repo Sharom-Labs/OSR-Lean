@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter03.Section03_01_01.StatedRule004
 public import OSR.Toolkit.LogIntegral
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCuts
@@ -51,7 +53,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- `rubi03_01_01Rule004OneOverLogClosedForm` over ℂ, off the branch cuts. -/
-theorem rubi03_01_01Rule004OneOverLogClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_01Rule004OneOverLogClosedForm.heads rubi03_01_01Rule004OneOverLogClosedForm .complex := by
+theorem rubi03_01_01Rule004OneOverLogClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_01Rule004OneOverLogClosedForm.heads rubi03_01_01Rule004OneOverLogClosedForm .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨logIntegral_allHeadsHaveMeaning_complex, fun E hE => ⟨?_, ?_⟩⟩
   · change BranchCutsAreThin _ _ "x" rubi03_01_01Rule004OneOverLogClosedForm.conditions rubi03_01_01Rule004OneOverLogClosedForm.body _
     refine BranchCutsAreThin.cons (branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (x := "x") (by decide) fun env hcs t hF e he => ?_)

@@ -223,8 +223,8 @@ theorem conditionHoldsWithPowers_of_isKeptBy (H : ConditionsHoldForConstants E e
 end
 
 /-- **A rule with principal values whose conditions keep its constants off their cuts.** -/
-theorem holdsWithPrincipalValuesWithHeads_of_keepsConstants {r : CalculusRule} {hs : List HeadSemantics} (hr : r.keepsConstants = true)
-    (hm : offCutComplex ∈ hs) (h : r.HoldsForAllExponentsWithHeads hs .complex) : r.HoldsWithPrincipalValuesWithHeads hs .complex := by
+theorem holdsForAllExponentsWithHeads_of_keepsConstants {r : CalculusRule} {hs : List HeadSemantics} (hr : r.keepsConstants = true)
+    (hm : offCutComplex ∈ hs) (h : r.HoldsOffAllCutsWithHeads hs .complex) : r.HoldsForAllExponentsWithHeads hs .complex := by
   simp only [CalculusRule.keepsConstants, Bool.and_eq_true, Bool.not_eq_true', decide_eq_false_iff_not] at hr
   obtain ⟨⟨⟨⟨hs, hk⟩, b1⟩, b2⟩, b3⟩ := hr
   refine ⟨h.1, fun E hE => ?_⟩
@@ -247,11 +247,11 @@ theorem holdsWithPrincipalValuesWithHeads_of_keepsConstants {r : CalculusRule} {
 
 /-- **The rule with further conditions.**  If the conditions `cs` in front keep the constants off their cuts, the older theorem of the
 rule `s` without them gives the rule with principal values. -/
-theorem holdsWithPrincipalValuesWithHeads_of_further_conditions {r : CalculusRule} {hs : List HeadSemantics} (cs : List Condition)
+theorem holdsForAllExponentsWithHeads_of_further_conditions {r : CalculusRule} {hs : List HeadSemantics} (cs : List Condition)
     (hc : (cs.all fun c => r.conditions.any fun d => decide (d = c)) = true) (hn : ∀ h ∈ hs, h.sym ≠ offCutComplexSymbol)
-    (hr : r.keepsConstants = true) (h : CalculusRule.HoldsForAllExponentsWithHeads hs {r with conditions := cs} .complex) :
-    r.HoldsWithPrincipalValuesWithHeads (offCutComplex :: hs) .complex := by
-  refine holdsWithPrincipalValuesWithHeads_of_keepsConstants hr (by simp) (CalculusRule.HoldsForAllExponentsWithHeads.complex_of_implied_conditions
+    (hr : r.keepsConstants = true) (h : CalculusRule.HoldsOffAllCutsWithHeads hs {r with conditions := cs} .complex) :
+    r.HoldsForAllExponentsWithHeads (offCutComplex :: hs) .complex := by
+  refine holdsForAllExponentsWithHeads_of_keepsConstants hr (by simp) (CalculusRule.HoldsOffAllCutsWithHeads.complex_of_implied_conditions
     (fun E _ env hh c hm => ?_) ⟨⟨by simpa [offCutComplex, List.mem_map] using ⟨fun g hg => hn g hg, h.1.1⟩, ?_⟩,
       fun E hE => h.2 E fun g hg => hE g (List.mem_cons_of_mem _ hg)⟩)
   · obtain ⟨d, hd, he⟩ := List.any_eq_true.1 (List.all_eq_true.1 hc c hm)

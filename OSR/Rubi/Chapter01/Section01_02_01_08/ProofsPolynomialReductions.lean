@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_08.StatedRules001To003
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ConstantRemainder
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
@@ -89,7 +91,7 @@ theorem rubi01_02_01_08Rule003PolynomialTimesTwoLinearPowersTimesQuadraticPowerE
       (hE Heads.polynomialQuotient (by simp [rubi01_02_01_08Rule003PolynomialTimesTwoLinearPowersTimesQuadraticPowerExpansion.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_02_01_08Rule003PolynomialTimesTwoLinearPowersTimesQuadraticPowerExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_02_01_08Rule003PolynomialTimesTwoLinearPowersTimesQuadraticPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_08Rule003PolynomialTimesTwoLinearPowersTimesQuadraticPowerExpansion.heads rubi01_02_01_08Rule003PolynomialTimesTwoLinearPowersTimesQuadraticPowerExpansion .complex :=
+theorem rubi01_02_01_08Rule003PolynomialTimesTwoLinearPowersTimesQuadraticPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_08Rule003PolynomialTimesTwoLinearPowersTimesQuadraticPowerExpansion.heads rubi01_02_01_08Rule003PolynomialTimesTwoLinearPowersTimesQuadraticPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_08Rule003PolynomialTimesTwoLinearPowersTimesQuadraticPowerExpansion.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_01_08Rule003PolynomialTimesTwoLinearPowersTimesQuadraticPowerExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E)

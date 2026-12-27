@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules019To020
 public import OSR.Toolkit.IntegralFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_05.Lemmas
 import OSR.Rubi.Stated.Common
@@ -43,7 +45,7 @@ theorem rubi06_01_12Rule019SinhOfXPowerOverXClosedForm_holds_real : CalculusRule
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_real, fun E hE => rubi06_01_12Rule019SinhOfXPowerOverXClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E)
     (Section08_05.sinhIntegral_derivativeLaws_real hE) (fun _ => trivial) (fun _ => trivial)⟩
 
-theorem rubi06_01_12Rule019SinhOfXPowerOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule019SinhOfXPowerOverXClosedForm.heads rubi06_01_12Rule019SinhOfXPowerOverXClosedForm .complex :=
+theorem rubi06_01_12Rule019SinhOfXPowerOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule019SinhOfXPowerOverXClosedForm.heads rubi06_01_12Rule019SinhOfXPowerOverXClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi06_01_12Rule019SinhOfXPowerOverXClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Section08_05.sinhIntegral_derivativeLaws_complex hE) (fun _ => trivial) (fun _ => trivial)⟩
 

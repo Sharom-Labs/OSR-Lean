@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules078To088AndUnreleasedRules129To137AndVersion4_16Rules001To002WithRootsOfQuadratic
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules085To088WithPowersOfLinear -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsUnreleasedRules129To130AndVersion4_16Rules119To128 -- shake: keep (proof discovery)
@@ -81,8 +82,8 @@ theorem rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosed
     or_self]
     simp only [hm, k0, r0, w0, hu, mul_eq_zero, not_false_eq_true, true_and, or_self]
 
-theorem rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate, rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -127,9 +128,9 @@ theorem rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadr
     BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.conditions rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.body rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.offCutComplex :=
   fun env hc => rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_thin E env fun c h => hc c (.tail _ h)
 
-theorem rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
+theorem rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.heads], fun E hE =>
-    ⟨rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_thin E, fun env hc => (rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_holds_complex.2 E hE).2 env fun c h => hc c (.tail _ h)⟩⟩
+    ⟨rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_thin E, fun env hc => (rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts.2 E hE).2 env fun c h => hc c (.tail _ h)⟩⟩
 
 /-- At `a = 1/3`, `b = -1`, `c = e = 1`, `d = 0` the conditions of both rules hold, and the integrand is defined near `x = -1`. -/
 theorem rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_instance_complex (E : HeadInterpretation ℂ) : ∃ env : String → ℂ,
@@ -212,13 +213,13 @@ theorem rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosed
 
 /-- The printed rule fails over ℂ at `a = 1/3`, `b = -1`, `c = e = 1`, `d = 0` and `x = -1`: the integrand is defined there, and the printed antiderivative jumps across the cut of
 `ln(d + e x)`, because no other term jumps there. -/
-theorem rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_complex : ¬rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsForAllExponents .complex := fun h => by
+theorem rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_off_all_cuts : ¬rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsOffAllCuts .complex := fun h => by
   obtain ⟨env, hc, hF, hG⟩ := rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
   exact hG _ (h env (fun c h => hc c (.tail _ h)) (-1) hF).2
 
 /-- The printed rule fails over ℂ at `a = 1/3`, `b = -1`, `c = e = 1`, `d = 0` and `x = -1`: the integrand is defined there, and the printed antiderivative jumps across the cut of
 `ln(d + e x)`, because no other term jumps there. -/
-theorem rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_complex : ¬rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsForAllExponents .complex := fun h => by
+theorem rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_off_all_cuts : ¬rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsOffAllCuts .complex := fun h => by
   obtain ⟨env, hc, hF, hG⟩ := rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
   exact hG _ (h env hc (-1) hF).2
 
@@ -278,8 +279,8 @@ theorem rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosed
     or_self]
     simp only [hm, k0, r0, w0, hu, mul_eq_zero, not_false_eq_true, true_and, or_self]
 
-theorem rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate, rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -324,9 +325,9 @@ theorem rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadr
     BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.conditions rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.body rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.offCutComplex :=
   fun env hc => rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_thin E env fun c h => hc c (.tail _ h)
 
-theorem rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
+theorem rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate.heads], fun E hE =>
-    ⟨rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_thin E, fun env hc => (rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_holds_complex.2 E hE).2 env fun c h => hc c (.tail _ h)⟩⟩
+    ⟨rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_thin E, fun env hc => (rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts.2 E hE).2 env fun c h => hc c (.tail _ h)⟩⟩
 
 /-- At `a = 1/3`, `b = 1`, `c = e = 1`, `d = 0` the conditions of both rules hold, and the integrand is defined near `x = -1`. -/
 theorem rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_instance_complex (E : HeadInterpretation ℂ) : ∃ env : String → ℂ,
@@ -405,13 +406,13 @@ theorem rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosed
 
 /-- The printed rule fails over ℂ at `a = 1/3`, `b = 1`, `c = e = 1`, `d = 0` and `x = -1`: the integrand is defined there, and the printed antiderivative jumps across the cut of
 `ln(d + e x)`, because no other term jumps there. -/
-theorem rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_complex : ¬rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsForAllExponents .complex := fun h => by
+theorem rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_off_all_cuts : ¬rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsOffAllCuts .complex := fun h => by
   obtain ⟨env, hc, hF, hG⟩ := rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
   exact hG _ (h env (fun c h => hc c (.tail _ h)) (-1) hF).2
 
 /-- The printed rule fails over ℂ at `a = 1/3`, `b = 1`, `c = e = 1`, `d = 0` and `x = -1`: the integrand is defined there, and the printed antiderivative jumps across the cut of
 `ln(d + e x)`, because no other term jumps there. -/
-theorem rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_complex : ¬rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsForAllExponents .complex := fun h => by
+theorem rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_off_all_cuts : ¬rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsOffAllCuts .complex := fun h => by
   obtain ⟨env, hc, hF, hG⟩ := rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
   exact hG _ (h env hc (-1) hF).2
 

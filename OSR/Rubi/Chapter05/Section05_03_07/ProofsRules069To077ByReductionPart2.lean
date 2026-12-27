@@ -1,12 +1,14 @@
 module
 
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules069To077ByReduction
 public import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules071To072OfLinearPowerByReduction
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules003To079AndUnreleasedRules076To079
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules071To072
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Nonconstant
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules069To077ByReduction
 import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules071To072OfLinearPowerByReduction
@@ -34,8 +36,8 @@ noncomputable def rubi05_03_07Rule069ArctanOfFunctionReductionNonconstantFunctio
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
 theorem rubi05_03_07Rule069ArctanOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule069ArctanOfFunctionReductionNonconstantFunction.heads
-    rubi05_03_07Rule069ArctanOfFunctionReductionNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule069ArctanOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
+    rubi05_03_07Rule069ArctanOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule069ArctanOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi05_03_07Rule069ArctanOfFunctionReductionNonconstantFunction.heads]) hE
@@ -78,8 +80,8 @@ noncomputable def rubi05_03_07Rule070ArccotOfFunctionReductionNonconstantFunctio
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
 theorem rubi05_03_07Rule070ArccotOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule070ArccotOfFunctionReductionNonconstantFunction.heads
-    rubi05_03_07Rule070ArccotOfFunctionReductionNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule070ArccotOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
+    rubi05_03_07Rule070ArccotOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule070ArccotOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi05_03_07Rule070ArccotOfFunctionReductionNonconstantFunction.heads]) hE
@@ -127,8 +129,8 @@ noncomputable def rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionRed
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
 theorem rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionNonconstantFunction.heads
-    rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
+    rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionNonconstantFunction.heads]) hE
@@ -171,8 +173,8 @@ noncomputable def rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionRed
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
 theorem rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionNonconstantFunction.heads
-    rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
+    rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionNonconstantFunction.heads]) hE
@@ -220,8 +222,8 @@ noncomputable def rubi05_03_07Rule073FunctionTimesLinearInArctanOfFunctionByPart
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
 theorem rubi05_03_07Rule073FunctionTimesLinearInArctanOfFunctionByPartsNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule073FunctionTimesLinearInArctanOfFunctionByPartsNonconstantFunction.heads
-    rubi05_03_07Rule073FunctionTimesLinearInArctanOfFunctionByPartsNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule073FunctionTimesLinearInArctanOfFunctionByPartsNonconstantFunction.heads, Heads.derivative,
+    rubi05_03_07Rule073FunctionTimesLinearInArctanOfFunctionByPartsNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule073FunctionTimesLinearInArctanOfFunctionByPartsNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi05_03_07Rule073FunctionTimesLinearInArctanOfFunctionByPartsNonconstantFunction.heads]) hE
@@ -265,8 +267,8 @@ noncomputable def rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReduction
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
 theorem rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionNonconstantFunction.heads
-    rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
+    rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionNonconstantFunction.heads]) hE
@@ -323,8 +325,8 @@ noncomputable def rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReduction
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
 theorem rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionNonconstantFunction.heads
-    rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
+    rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionNonconstantFunction.heads]) hE

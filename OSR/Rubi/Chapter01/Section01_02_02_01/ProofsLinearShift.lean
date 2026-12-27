@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRule043AndUnreleasedRule019
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.QuarticPolynomials
 import OSR.Toolkit.ReciprocalPowers
 import OSR.Toolkit.SubstitutionDomain
@@ -56,7 +58,7 @@ theorem rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution_holds_real :
     rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution.heads rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution .complex :=
+theorem rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution.heads rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree], fun E hE =>
     rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_02_02_01UnreleasedRule019PolynomialPowerSubstitution.heads]) _ rfl)⟩

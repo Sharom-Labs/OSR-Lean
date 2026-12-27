@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_03_04.Lemmas.ReductionConditions
 public import OSR.Toolkit.ExpressionAbbreviations
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsVersion4_16Rules029To051OfXPower
 import OSR.Toolkit.Algebraic
@@ -310,7 +312,7 @@ theorem rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNond
 theorem rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerate_holds_real : rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section01_01_03_04.real_scaled_pow_add
 
-theorem rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerate_holds_complex : rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerate_holds_complex : rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section01_01_03_04.complex_scaled_pow_add
 
 /-- #16 without order conditions: at `a = 1`, `e = -1`, `n = 1/2`, `p = -3`, `b = c = d = m = 0`
@@ -337,8 +339,8 @@ theorem rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionAnyE
   exact hI.elim (by norm_num) (Toolkit.not_intCast_of_not_dvd 1 2 (by norm_num) (by norm_num))
 
 /-- The same constants over `ℂ`, where the powers are principal. -/
-theorem rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionAnyExponentOrder_not_holds_complex :
-    ¬rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionAnyExponentOrder.HoldsForAllExponents .complex := by
+theorem rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionAnyExponentOrder_not_holds_off_all_cuts :
+    ¬rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionAnyExponentOrder.HoldsOffAllCuts .complex := by
   intro h
   let env : String → ℂ := fun s => if s = "a" then 1 else if s = "e" then -1 else if s = "n" then
     1/2 else if s = "p" then -3 else 0

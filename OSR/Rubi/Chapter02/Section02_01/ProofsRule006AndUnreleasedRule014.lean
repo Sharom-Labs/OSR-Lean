@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_01.StatedRules002To015
 public import OSR.Rubi.Chapter02.Section02_01.StatedUnreleasedRule014AndVersion4_16Rule011
 public import OSR.Rubi.Chapter02.Section02_01.StatedUnreleasedRule014
 public import OSR.Toolkit.ExponentialRules
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
@@ -46,7 +48,7 @@ theorem rubi02_01Rule006ExpOverSqrtLinearSubstitution_holds_of_laws (K : PowerDe
 
 theorem rubi02_01Rule006ExpOverSqrtLinearSubstitution_holds_real : rubi02_01Rule006ExpOverSqrtLinearSubstitution.HoldsForAllExponents .real := rubi02_01Rule006ExpOverSqrtLinearSubstitution_holds_of_laws PowerDerivativeLaws.real (SquareRootLaws.real .none)
 
-theorem rubi02_01Rule006ExpOverSqrtLinearSubstitution_holds_complex : rubi02_01Rule006ExpOverSqrtLinearSubstitution.HoldsForAllExponents .complex :=
+theorem rubi02_01Rule006ExpOverSqrtLinearSubstitution_holds_complex : rubi02_01Rule006ExpOverSqrtLinearSubstitution.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["g"] (by decide) <|
   rubi02_01Rule006ExpOverSqrtLinearSubstitution_holds_of_laws PowerDerivativeLaws.complex (SquareRootLaws.complex .none)
 
 /-- RUBI 2.1 #14, where the power of `d + e x` in the result has a value. -/
@@ -79,7 +81,7 @@ theorem rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingN
       simp [rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingNondegenerate, rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewriting, DefinedWithPowers, evalWithPowers] at h
       exact pos_or_ne_zero_of_pow_pow_defined_real h.1.1 h.1.2 hcs.2.2.2⟩
 
-theorem rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewriting_holds_complex : rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewriting.HoldsForAllExponentsWithHeads rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewriting.heads .complex :=
+theorem rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewriting_holds_complex : rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewriting.HoldsForAllExponentsWithHeads rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewriting.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["g"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewriting.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), by
     have O := IsRestrictionOffBranchCuts.complex E rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewriting.body rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewriting.offCutComplex
     refine rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewriting_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)

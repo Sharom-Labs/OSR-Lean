@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules018To033OfTwoPowersOfSinOrCos
 public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.MiscellaneousTrigonometric
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_07_04.Lemmas.DoubleAngle
 import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules001To005OfProductsOfSinAndCosPowers
 import OSR.Toolkit.BranchCutOpenMap
@@ -134,7 +136,7 @@ theorem rubi04_07_04Rule023SinTimesSinPowerReduction_holds_of_laws (I : FieldInt
 theorem rubi04_07_04Rule023SinTimesSinPowerReduction_holds_real : rubi04_07_04Rule023SinTimesSinPowerReduction.HoldsForAllExponents .real :=
   rubi04_07_04Rule023SinTimesSinPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_07_04Rule023SinTimesSinPowerReduction_holds_complex : rubi04_07_04Rule023SinTimesSinPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi04_07_04Rule023SinTimesSinPowerReduction_holds_complex : rubi04_07_04Rule023SinTimesSinPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_04Rule023SinTimesSinPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 end
@@ -310,8 +312,8 @@ theorem rubi04_07_04Rule024CosOverSqrtSinClosedForm_branch_cuts_thin_complex (E 
 
 /-- Off the branch cut of the logarithm in the result. -/
 theorem rubi04_07_04Rule024CosOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule024CosOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate.heads rubi04_07_04Rule024CosOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi04_07_04Rule024CosOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule024CosOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate.heads rubi04_07_04Rule024CosOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi04_07_04Rule024CosOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate.heads])
     (fun E _ => rubi04_07_04Rule024CosOverSqrtSinClosedForm_branch_cuts_thin_complex E) fun E _ env hc t hF => ?_
   simp only [rubi04_07_04Rule024CosOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate, rubi04_07_04Rule024CosOverSqrtSinClosedForm, Toolkit.sumExpression, Toolkit.productExpression, powerExpression, rootExpression, variableExpression, integerExpression,
     forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
@@ -373,8 +375,8 @@ theorem rubi04_07_04Rule025SinOverSqrtSinClosedForm_branch_cuts_thin_complex (E 
 
 /-- Off the branch cut of the logarithm in the result. -/
 theorem rubi04_07_04Rule025SinOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule025SinOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate.heads rubi04_07_04Rule025SinOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi04_07_04Rule025SinOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule025SinOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate.heads rubi04_07_04Rule025SinOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi04_07_04Rule025SinOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate.heads])
     (fun E _ => rubi04_07_04Rule025SinOverSqrtSinClosedForm_branch_cuts_thin_complex E) fun E _ env hc t hF => ?_
   simp only [rubi04_07_04Rule025SinOverSqrtSinClosedFormAwayFromBranchCutsNondegenerate, rubi04_07_04Rule025SinOverSqrtSinClosedForm, Toolkit.sumExpression, Toolkit.productExpression, powerExpression, rootExpression, variableExpression, integerExpression,
     forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢

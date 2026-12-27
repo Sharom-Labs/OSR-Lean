@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules001To037
 public import OSR.Rubi.Chapter04.Section04_03_03_01.StatedRules001To031
 public import OSR.Toolkit.RuleApplicability
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.HalfAngleSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombination
@@ -53,7 +55,7 @@ theorem rubi04_01_10Rule022LinearPowerTimesPowerOfLinearInSinUnevaluated_holds_o
 theorem rubi04_01_10Rule022LinearPowerTimesPowerOfLinearInSinUnevaluated_holds_real : rubi04_01_10Rule022LinearPowerTimesPowerOfLinearInSinUnevaluated.HoldsForAllExponents .real :=
   rubi04_01_10Rule022LinearPowerTimesPowerOfLinearInSinUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_01_10Rule022LinearPowerTimesPowerOfLinearInSinUnevaluated_holds_complex : rubi04_01_10Rule022LinearPowerTimesPowerOfLinearInSinUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_01_10Rule022LinearPowerTimesPowerOfLinearInSinUnevaluated_holds_complex : rubi04_01_10Rule022LinearPowerTimesPowerOfLinearInSinUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_10Rule022LinearPowerTimesPowerOfLinearInSinUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -127,7 +129,7 @@ theorem rubi04_01_10Rule023LinearPowerTimesPowerOfLinearInSinRewriting_holds_rea
       Real.sin_neg, neg_sq] at h
     exact h)
 
-theorem rubi04_01_10Rule023LinearPowerTimesPowerOfLinearInSinRewriting_holds_complex : rubi04_01_10Rule023LinearPowerTimesPowerOfLinearInSinRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_01_10Rule023LinearPowerTimesPowerOfLinearInSinRewriting_holds_complex : rubi04_01_10Rule023LinearPowerTimesPowerOfLinearInSinRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_10Rule023LinearPowerTimesPowerOfLinearInSinRewriting_holds_of_laws InterpretationLaws.complex half_angle_square_complex (fun u => by
     have h := half_angle_square_complex (-u)
     rw [Complex.sin_neg, show -u * 2⁻¹ + (Real.pi : ℂ) * 4⁻¹ = -(u * 2⁻¹ - (Real.pi : ℂ) * 4⁻¹) by ring,

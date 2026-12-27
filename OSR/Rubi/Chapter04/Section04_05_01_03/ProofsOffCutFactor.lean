@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_03.StatedOffCutFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantTrigonometric
 
 @[expose] public section
@@ -91,8 +93,8 @@ theorem rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAwayFromBr
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts.heads rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts.heads]) rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts.heads rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts.heads]) rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts]))
 
 end OSR.Rubi

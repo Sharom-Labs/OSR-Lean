@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 public import OSR.Toolkit.CosecantReduction
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantTrigonometric
 import OSR.Toolkit.RealRootSigns
@@ -91,7 +93,7 @@ theorem rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReduction_holds_of_l
 
 theorem rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReduction_holds_real : rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReduction.HoldsForAllExponents .real := rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReduction_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReduction_holds_complex : rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReduction_holds_complex : rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReduction_holds_of_laws InterpretationLaws.complex .complex .complex
 
 end
@@ -242,8 +244,8 @@ theorem rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranc
 /-- Instance: `a = 2`, `b = d = f = 1`, `e = π/2 − 1`, and `x = 1`.
 The two source radicands are `3` and `1`, and the new radicand is `3`. -/
 theorem rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts.heads rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts.heads rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts.heads])
     rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (Or.inl rfl)
     fun E => rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts_holds_of_laws E
@@ -317,8 +319,8 @@ theorem rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranc
 /-- Instance: `a = 2`, `b = d = f = 1`, `e = π/2 − 1`, and `x = 1`.
 The two source radicands are `3` and `1`, and the new radicand is `3`. -/
 theorem rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts.heads rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts.heads rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts.heads])
     rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (Or.inl rfl)
     fun E => rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts_holds_of_laws E

@@ -73,7 +73,7 @@ unsafe def tests : MetaM Unit := do
   mustFail { row "test.bad" `bad with noCommonDomain := [.real] } "does not exist"
   mustFail { row "test.good" `good with noCommonDomain := [.real] } "never both have a value"
   mustFail (row "test.off_cut_half_wrong" `offCutHalfWrong) "expected exactly"
-  mustFail (row "test.off_cut_unproved" `offCutUnproved) "needs a HoldsForAllExponentsWithHeads proof"
+  mustFail (row "test.off_cut_unproved" `offCutUnproved) "needs a HoldsOffAllCutsWithHeads proof"
   mustFail (row "test.wrong_type" `wrongType) "expected exactly"
   mustFail (row "test.wrong_module" `wrongModule) "is declared in OSRTest.Discovery.Elsewhere"
   mustFail (row "test.no_doc" `noDoc) "has no docstring"

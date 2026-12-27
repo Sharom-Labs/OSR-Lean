@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules032To079WithSinOrCosOfFunctionOrReciprocal
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealRule
 
 @[expose] public section
@@ -46,7 +48,7 @@ theorem rubi04_07_09Rule047PowerOfSinOfOneOverLinearSubstitutionWithReciprocalDi
   rubi04_07_09Rule047PowerOfSinOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_of_laws PowerDerivativeLaws.real
 
 /-- The reciprocal substitution over the complexes. -/
-theorem rubi04_07_09Rule047PowerOfSinOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_complex : rubi04_07_09Rule047PowerOfSinOfOneOverLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .complex :=
+theorem rubi04_07_09Rule047PowerOfSinOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_complex : rubi04_07_09Rule047PowerOfSinOfOneOverLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_09Rule047PowerOfSinOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_of_laws PowerDerivativeLaws.complex
 
 /-- The reciprocal change of variable needs only the written nonzero divisor. -/
@@ -83,7 +85,7 @@ theorem rubi04_07_09Rule048PowerOfCosOfOneOverLinearSubstitutionWithReciprocalDi
   rubi04_07_09Rule048PowerOfCosOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_of_laws PowerDerivativeLaws.real
 
 /-- The reciprocal substitution over the complexes. -/
-theorem rubi04_07_09Rule048PowerOfCosOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_complex : rubi04_07_09Rule048PowerOfCosOfOneOverLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .complex :=
+theorem rubi04_07_09Rule048PowerOfCosOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_complex : rubi04_07_09Rule048PowerOfCosOfOneOverLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_09Rule048PowerOfCosOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_of_laws PowerDerivativeLaws.complex
 
 /-- The reciprocal change of variable needs only the written nonzero divisor. -/
@@ -125,7 +127,7 @@ theorem rubi04_07_09Rule049PowerOfSinOfQuotientOfLinearByLinearSubstitutionWithR
   rubi04_07_09Rule049PowerOfSinOfQuotientOfLinearByLinearSubstitutionWithReciprocalDivisor_holds_of_laws PowerDerivativeLaws.real
 
 /-- The reciprocal substitution over the complexes. -/
-theorem rubi04_07_09Rule049PowerOfSinOfQuotientOfLinearByLinearSubstitutionWithReciprocalDivisor_holds_complex : rubi04_07_09Rule049PowerOfSinOfQuotientOfLinearByLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .complex :=
+theorem rubi04_07_09Rule049PowerOfSinOfQuotientOfLinearByLinearSubstitutionWithReciprocalDivisor_holds_complex : rubi04_07_09Rule049PowerOfSinOfQuotientOfLinearByLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_09Rule049PowerOfSinOfQuotientOfLinearByLinearSubstitutionWithReciprocalDivisor_holds_of_laws PowerDerivativeLaws.complex
 
 /-- The reciprocal change of variable needs only the written nonzero divisor. -/
@@ -167,7 +169,7 @@ theorem rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitutionWithR
   rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitutionWithReciprocalDivisor_holds_of_laws PowerDerivativeLaws.real
 
 /-- The reciprocal substitution over the complexes. -/
-theorem rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitutionWithReciprocalDivisor_holds_complex : rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .complex :=
+theorem rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitutionWithReciprocalDivisor_holds_complex : rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitutionWithReciprocalDivisor_holds_of_laws PowerDerivativeLaws.complex
 
 end OSR.Rubi

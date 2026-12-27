@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules022To106AndUnreleasedRule107AndVersion4_16Rules004To030
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter02.Section02_03.ProofsRules059To091AndUnreleasedRule107OfExpOfSquareOfLinearInLogOfLinearPowerByRewriting
 import OSR.Toolkit.BranchCutShapes
@@ -25,7 +27,7 @@ def rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingAllOrde
 def rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingAllOrdersOffBaseCut.heads : List HeadSemantics := []
 
 theorem rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingAllOrdersOffBaseCut_holds_complex :
-    rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingAllOrdersOffBaseCut.HoldsForAllExponentsWithHeads rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingAllOrdersOffBaseCut.heads .complex := by
+    rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingAllOrdersOffBaseCut.HoldsForAllExponentsWithHeads rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingAllOrdersOffBaseCut.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingAllOrdersOffBaseCut.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   let O := IsRestrictionOffBranchCuts.complex E rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewriting.body rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingAllOrdersOffBaseCut.offCutComplex
   refine rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewriting_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
@@ -54,7 +56,7 @@ theorem rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingDef
   exact pos_or_ne_zero_of_pow_pow_defined_real h.1.2.1 h.1.2.2 hcs
 
 theorem rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingDefinedFlattenedOrder_holds_complex :
-    rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingDefinedFlattenedOrder.HoldsForAllExponentsWithHeads rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingDefinedFlattenedOrder.heads .complex := by
+    rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingDefinedFlattenedOrder.HoldsForAllExponentsWithHeads rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingDefinedFlattenedOrder.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingDefinedFlattenedOrder.heads], fun E _ => ?_⟩
   refine rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewriting_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     ⟨fun _ => rfl, fun _ h => ⟨h, by simp⟩⟩ fun env hcs v h => ?_

@@ -12,29 +12,29 @@ import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 # Rules of section 2.3 with principal values, by rotating the parameters
 
 Each theorem follows from the old theorem of the rule for rotated parameters
-(`holdsWithPrincipalValuesWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
+(`holdsForAllExponentsWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
 -/
 
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate_holds_with_principal_values :
-    rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated ["a", "b", "c", "d", "m"]
+theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate_holds_complex :
+    rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["a", "b", "c", "d", "m"]
     []
-    rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate_holds_complex (by decide)
+    rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate_holds_off_all_cuts (by decide)
 
-theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate_holds_with_principal_values :
-    rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated ["n", "v"]
+theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate_holds_complex :
+    rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["n", "v"]
     [("a", [([], 1)])]
-    rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate_holds_complex (by decide)
+    rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate_holds_off_all_cuts (by decide)
 
-theorem rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate_holds_with_principal_values :
-    rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate.HoldsWithPrincipalValuesWithHeads rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["v", "w"]
+theorem rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate_holds_complex :
+    rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate.HoldsForAllExponentsWithHeads rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["v", "w"]
     []
-    rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi02_03Rule105FunctionTimesTwoFactorsOfExpOfFunctionRewritingNondegenerate_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
 end OSR.Rubi

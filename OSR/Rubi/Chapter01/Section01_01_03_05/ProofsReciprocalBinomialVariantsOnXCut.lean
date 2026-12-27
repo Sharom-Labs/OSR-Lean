@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_05.StatedLocallyConstantFactor
 public import OSR.Toolkit.ReciprocalCutInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsLocallyConstantFactor
 import OSR.Toolkit.IntegralPowerOrdersAtXCut
 import OSR.Toolkit.RetainedComplexCuts
@@ -27,8 +29,8 @@ noncomputable def rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralProd
 
 theorem rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralProductOrder_holds_complex :
     rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralProductOrder.HoldsForAllExponentsWithHeads
-      rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralProductOrder.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_03_05Rule019ThreeBinomialPowersRewriting_holds_complex
+      rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralProductOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_03_05Rule019ThreeBinomialPowersRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine reduction_holds_removing_x_cut_of_analytic_power_expressions (by decide)

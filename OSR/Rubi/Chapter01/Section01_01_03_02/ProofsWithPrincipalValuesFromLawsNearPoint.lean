@@ -21,14 +21,14 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-theorem rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionAnyCoefficients_holds_with_principal_values :
-    rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionAnyCoefficients.HoldsWithPrincipalValuesWithHeads rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionAnyCoefficients.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionAnyCoefficients_holds_complex.1 (fun h => absurd rfl h) (.inl rfl)
+theorem rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionAnyCoefficients_holds_complex :
+    rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionAnyCoefficients.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionAnyCoefficients.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionAnyCoefficients_holds_off_all_cuts.1 (fun h => absurd rfl h) (.inl rfl)
     fun E _ δ h0 h1 => rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionAnyCoefficients_holds_of_laws (InterpretationLawsNearPoint.turned E h0 h1)
 
-theorem rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionNondegenerate_holds_with_principal_values :
-    rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionNondegenerate.HoldsWithPrincipalValuesWithHeads rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionNondegenerate.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionNondegenerate_holds_complex.1 (fun h => absurd rfl h) (.inl rfl)
+theorem rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionNondegenerate_holds_complex :
+    rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionNondegenerate.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionNondegenerate_holds_off_all_cuts.1 (fun h => absurd rfl h) (.inl rfl)
     fun E _ δ h0 h1 => rubi01_01_03_02Rule050XFourthPowerOverSqrtBinomialExpansionNondegenerate_holds_of_laws (InterpretationLawsNearPoint.turned E h0 h1)
 
 end OSR.Rubi

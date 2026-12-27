@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules002To081AndVersion4_16Rule071
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LogarithmicDerivative
 import OSR.Toolkit.MonomialFactorSlope
 import OSR.Toolkit.SubstitutionDomain
@@ -26,7 +28,7 @@ def rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingIntegralResultExp
 def rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingIntegralResultExponent.heads : List HeadSemantics := []
 
 /-- Instance: `m = n = 2`, `p = q = 1/2`, `k(p) = 0`, unit coefficients, at `x = -1`. -/
-theorem rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingIntegralResultExponent_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingIntegralResultExponent.heads rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingIntegralResultExponent .complex := by
+theorem rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingIntegralResultExponent_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingIntegralResultExponent.heads rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingIntegralResultExponent .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingIntegralResultExponent.heads], fun E _ => ?_⟩
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers, CalculusRule.HoldsAwayFromExcludedPointsWithPowers,
     CalculusRule.HoldsForIntegrandWithPowers, rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingIntegralResultExponent, rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewriting]

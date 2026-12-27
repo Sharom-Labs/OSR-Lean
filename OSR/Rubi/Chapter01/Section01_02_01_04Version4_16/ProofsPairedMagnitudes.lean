@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedLocallyConstantFactor
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -58,7 +60,7 @@ example :
     evalWithPowers, exprValue, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff,
     Complex.div_re, Complex.div_im, Real.one_rpow, Complex.one_cpow]
 
-theorem rubi01_02_01_04Version4_16Rule053CombinePairedMagnitudes_holds_complex : rubi01_02_01_04Version4_16Rule053CombinePairedMagnitudes.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_04Version4_16Rule053CombinePairedMagnitudes_holds_complex : rubi01_02_01_04Version4_16Rule053CombinePairedMagnitudes.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_04Version4_16Rule053CombinePairedMagnitudes_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :
@@ -114,7 +116,7 @@ example :
     evalWithPowers, exprValue, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff,
     Complex.div_re, Complex.div_im, Real.one_rpow, Complex.one_cpow]
 
-theorem rubi01_02_01_04Version4_16Rule054CombinePairedMagnitudes_holds_complex : rubi01_02_01_04Version4_16Rule054CombinePairedMagnitudes.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_04Version4_16Rule054CombinePairedMagnitudes_holds_complex : rubi01_02_01_04Version4_16Rule054CombinePairedMagnitudes.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_04Version4_16Rule054CombinePairedMagnitudes_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :
@@ -171,7 +173,7 @@ example :
     evalWithPowers, exprValue, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff,
     Complex.div_re, Complex.div_im, Real.one_rpow, Complex.one_cpow]
 
-theorem rubi01_02_01_04Version4_16Rule067CombinePairedMagnitudes_holds_complex : rubi01_02_01_04Version4_16Rule067CombinePairedMagnitudes.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_04Version4_16Rule067CombinePairedMagnitudes_holds_complex : rubi01_02_01_04Version4_16Rule067CombinePairedMagnitudes.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_04Version4_16Rule067CombinePairedMagnitudes_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :

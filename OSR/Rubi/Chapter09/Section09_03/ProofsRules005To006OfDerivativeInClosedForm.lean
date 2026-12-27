@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.Nonconstant
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules001To067
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LogAbs
@@ -56,8 +58,8 @@ def rubi09_03Rule005DerivativeOverFunctionClosedFormNonconstantFunction : Calcul
 
 noncomputable def rubi09_03Rule005DerivativeOverFunctionClosedFormNonconstantFunction.heads : List HeadSemantics := [OSR.Heads.derivative, OSR.Heads.nonconstant]
 
-theorem rubi09_03Rule005DerivativeOverFunctionClosedFormNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule005DerivativeOverFunctionClosedFormNonconstantFunction.heads rubi09_03Rule005DerivativeOverFunctionClosedFormNonconstantFunction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_03Rule005DerivativeOverFunctionClosedFormNonconstantFunction, rubi09_03Rule005DerivativeOverFunctionClosedForm])
+theorem rubi09_03Rule005DerivativeOverFunctionClosedFormNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule005DerivativeOverFunctionClosedFormNonconstantFunction.heads rubi09_03Rule005DerivativeOverFunctionClosedFormNonconstantFunction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_03Rule005DerivativeOverFunctionClosedFormNonconstantFunction, rubi09_03Rule005DerivativeOverFunctionClosedForm])
     (by simp [AllHeadsHaveMeaning, rubi09_03Rule005DerivativeOverFunctionClosedFormNonconstantFunction.heads, Heads.derivative, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t hF e he => ?_) fun E hE env hc t hF hC => ?_
   all_goals
@@ -127,8 +129,8 @@ def rubi09_03Rule006DerivativeOverTwoFunctionsClosedFormNonconstantFunction : Ca
 
 noncomputable def rubi09_03Rule006DerivativeOverTwoFunctionsClosedFormNonconstantFunction.heads : List HeadSemantics := [OSR.Heads.derivative, OSR.Heads.nonconstant]
 
-theorem rubi09_03Rule006DerivativeOverTwoFunctionsClosedFormNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule006DerivativeOverTwoFunctionsClosedFormNonconstantFunction.heads rubi09_03Rule006DerivativeOverTwoFunctionsClosedFormNonconstantFunction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_03Rule006DerivativeOverTwoFunctionsClosedFormNonconstantFunction, rubi09_03Rule006DerivativeOverTwoFunctionsClosedForm])
+theorem rubi09_03Rule006DerivativeOverTwoFunctionsClosedFormNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule006DerivativeOverTwoFunctionsClosedFormNonconstantFunction.heads rubi09_03Rule006DerivativeOverTwoFunctionsClosedFormNonconstantFunction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_03Rule006DerivativeOverTwoFunctionsClosedFormNonconstantFunction, rubi09_03Rule006DerivativeOverTwoFunctionsClosedForm])
     (by simp [AllHeadsHaveMeaning, rubi09_03Rule006DerivativeOverTwoFunctionsClosedFormNonconstantFunction.heads, Heads.derivative, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t hF e he => ?_) fun E hE env hc t hF hC => ?_
   all_goals

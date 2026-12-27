@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules006To078WithFunctionsInPlaceOfConstants
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules014To039WithDifferentiableQuotient
 public import OSR.Toolkit.FactorOfArbitraryFunction
@@ -21,7 +22,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingDifferentiableQuotientFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
     rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingDifferentiableQuotientFunctionVariables.heads
-    rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingDifferentiableQuotientFunctionVariables .complex := by
+    rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingDifferentiableQuotientFunctionVariables .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingDifferentiableQuotientFunctionVariables.heads,
       OSR.Heads.differentiable], fun E hE => ?_⟩
   have dd := differentiableHeadHasItsMeaning_complex (E := E) (l :=
@@ -76,7 +77,7 @@ theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingDiff
     linear_combination (a + b * E.fn "v" [t]) ^ m * E.fn "u" [t] *
       (c + d * E.fn "v" [t]) ^ n * mul_inv_cancel₀ h
 
-theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads
     rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads
     rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads,
@@ -120,5 +121,16 @@ theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiable
       simp only [FieldInterpretation.withHeadInterpretation, mul_one, one_mul] at e ⊢
       linear_combination E.fn "u" [t] * e⟩
   exact ⟨L.pow.ne_zero _ _ h.2.2, L.pow.ne_zero _ _ h.1.2.2, by ring⟩
+
+open OSR.Calculus in
+/-- `rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.withConstantsOffCut with id := "integration.rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut" }
+
+/-- The heads of `rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut`. -/
+noncomputable def rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads
+
+theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads] <;> decide) rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables_holds_off_all_cuts
 
 end OSR.Rubi

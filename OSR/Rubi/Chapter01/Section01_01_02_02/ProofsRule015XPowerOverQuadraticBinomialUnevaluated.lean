@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules001To033
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LogAbs
@@ -39,7 +41,7 @@ theorem rubi01_01_02_02Rule015XPowerOverQuadraticBinomialUnevaluated_holds_of_la
 theorem rubi01_01_02_02Rule015XPowerOverQuadraticBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule015XPowerOverQuadraticBinomialUnevaluated.heads rubi01_01_02_02Rule015XPowerOverQuadraticBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule015XPowerOverQuadraticBinomialUnevaluated.heads], fun E _ => rubi01_01_02_02Rule015XPowerOverQuadraticBinomialUnevaluated_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_01_02_02Rule015XPowerOverQuadraticBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule015XPowerOverQuadraticBinomialUnevaluated.heads rubi01_01_02_02Rule015XPowerOverQuadraticBinomialUnevaluated .complex :=
+theorem rubi01_01_02_02Rule015XPowerOverQuadraticBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule015XPowerOverQuadraticBinomialUnevaluated.heads rubi01_01_02_02Rule015XPowerOverQuadraticBinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule015XPowerOverQuadraticBinomialUnevaluated.heads], fun E _ => rubi01_01_02_02Rule015XPowerOverQuadraticBinomialUnevaluated_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end
@@ -108,7 +110,7 @@ private theorem rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAwayFromBr
       simp [exprValue, evalWithPowers, evalArgumentsWithPowers, (InterpretationLaws.complexWithHeads E).pow.pow_two]⟩
 
 /-- Instance: `a = -2`, `b = k(a,b) = 1`, near `x = 1+I`. -/
-theorem rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAwayFromBranchCuts.heads rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAwayFromBranchCuts .complex := by
+theorem rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAwayFromBranchCuts.heads rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAwayFromBranchCuts.heads, AllHeadsHaveMeaning], fun E _ => ⟨rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
   change AntiderivativeHoldsForAllExponents _ _ "x" rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAwayFromBranchCuts.body rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAwayFromBranchCuts.offCutComplex) rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAwayFromBranchCuts.result
   intro env hc t ht

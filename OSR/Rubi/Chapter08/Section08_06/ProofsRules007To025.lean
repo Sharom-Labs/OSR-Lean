@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_06.LemmasGammaAndIncompleteGammaPowers
 public import OSR.Rubi.Chapter08.Section08_06.ProofsRules001To017
 public import OSR.Rubi.Chapter08.Section08_06.StatedRules010To020
 public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.ExcludedPoints
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutBody
 import OSR.Toolkit.BranchCutShapes
@@ -91,7 +93,7 @@ theorem rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormNondegenerate_holds_
 
 /-- RUBI 8.6 #6 with the added condition, over ℂ. -/
 theorem rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormNondegenerate.heads
-    rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormNondegenerate .complex :=
+    rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormNondegenerate.heads, rubi08_06Rule007XPowerTimesIncompleteGammaClosedForm.heads, Heads.incompleteGamma],
     fun E hE => rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
       (Section08_06.IncompleteGammaDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormNondegenerate.heads,
@@ -127,7 +129,7 @@ theorem rubi08_06Rule008LinearPowerTimesIncompleteGammaSubstitution_holds_real :
       (Section08_06.IncompleteGammaDerivativeLaws.real (hE.of_single_head (by simp [rubi08_06Rule008LinearPowerTimesIncompleteGammaSubstitution.heads])))⟩
 
 /-- RUBI 8.6 #7, over ℂ. -/
-theorem rubi08_06Rule008LinearPowerTimesIncompleteGammaSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule008LinearPowerTimesIncompleteGammaSubstitution.heads rubi08_06Rule008LinearPowerTimesIncompleteGammaSubstitution .complex :=
+theorem rubi08_06Rule008LinearPowerTimesIncompleteGammaSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule008LinearPowerTimesIncompleteGammaSubstitution.heads rubi08_06Rule008LinearPowerTimesIncompleteGammaSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule008LinearPowerTimesIncompleteGammaSubstitution.heads, Heads.incompleteGamma],
     fun E hE => rubi08_06Rule008LinearPowerTimesIncompleteGammaSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (Section08_06.IncompleteGammaDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_06Rule008LinearPowerTimesIncompleteGammaSubstitution.heads])))⟩
@@ -175,7 +177,7 @@ theorem rubi08_06Rule009IncompleteGammaOverLinearExpansion_holds_real : Calculus
       (Section08_06.IncompleteGammaPowerLaws.real E)⟩
 
 /-- RUBI 8.6 #8, over ℂ. -/
-theorem rubi08_06Rule009IncompleteGammaOverLinearExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule009IncompleteGammaOverLinearExpansion.heads rubi08_06Rule009IncompleteGammaOverLinearExpansion .complex :=
+theorem rubi08_06Rule009IncompleteGammaOverLinearExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule009IncompleteGammaOverLinearExpansion.heads rubi08_06Rule009IncompleteGammaOverLinearExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule009IncompleteGammaOverLinearExpansion.heads, Heads.incompleteGamma],
     fun E hE => rubi08_06Rule009IncompleteGammaOverLinearExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
       (Section08_06.IncompleteGammaDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_06Rule009IncompleteGammaOverLinearExpansion.heads])))
@@ -226,7 +228,7 @@ theorem rubi08_06Rule010LinearPowerTimesIncompleteGammaReduction_holds_real : Ca
       (Section08_06.IncompleteGammaPowerLaws.real E)⟩
 
 /-- RUBI 8.6 #23, over ℂ. -/
-theorem rubi08_06Rule010LinearPowerTimesIncompleteGammaReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule010LinearPowerTimesIncompleteGammaReduction.heads rubi08_06Rule010LinearPowerTimesIncompleteGammaReduction .complex :=
+theorem rubi08_06Rule010LinearPowerTimesIncompleteGammaReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule010LinearPowerTimesIncompleteGammaReduction.heads rubi08_06Rule010LinearPowerTimesIncompleteGammaReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule010LinearPowerTimesIncompleteGammaReduction.heads, Heads.incompleteGamma],
     fun E hE => rubi08_06Rule010LinearPowerTimesIncompleteGammaReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
       (Section08_06.IncompleteGammaDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_06Rule010LinearPowerTimesIncompleteGammaReduction.heads])))
@@ -258,7 +260,7 @@ theorem rubi08_06Rule015PolygammaClosedFormNondegenerate_holds_real : CalculusRu
 
 /-- RUBI 8.6 #13 with the added condition, over ℂ. -/
 theorem rubi08_06Rule015PolygammaClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule015PolygammaClosedFormNondegenerate.heads
-    rubi08_06Rule015PolygammaClosedFormNondegenerate .complex :=
+    rubi08_06Rule015PolygammaClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule015PolygammaClosedFormNondegenerate.heads, rubi08_06Rule015PolygammaClosedForm.heads, Heads.polyGamma],
     fun E hE => rubi08_06Rule015PolygammaClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (Section08_06.PolyGammaDerivativeLaws.complex (by simp [rubi08_06Rule015PolygammaClosedFormNondegenerate.heads, rubi08_06Rule015PolygammaClosedForm.heads]) hE)
@@ -299,7 +301,7 @@ theorem rubi08_06Rule016LinearPowerTimesPolygammaReductionNondegenerate_holds_re
 
 /-- RUBI 8.6 #14 with the added condition, over ℂ. -/
 theorem rubi08_06Rule016LinearPowerTimesPolygammaReductionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule016LinearPowerTimesPolygammaReductionNondegenerate.heads
-    rubi08_06Rule016LinearPowerTimesPolygammaReductionNondegenerate .complex :=
+    rubi08_06Rule016LinearPowerTimesPolygammaReductionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule016LinearPowerTimesPolygammaReductionNondegenerate.heads, rubi08_06Rule016LinearPowerTimesPolygammaReduction.heads, Heads.polyGamma],
     fun E hE => rubi08_06Rule016LinearPowerTimesPolygammaReductionNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (Section08_06.PolyGammaDerivativeLaws.complex (by simp [rubi08_06Rule016LinearPowerTimesPolygammaReductionNondegenerate.heads, rubi08_06Rule016LinearPowerTimesPolygammaReduction.heads]) hE)
@@ -332,7 +334,7 @@ theorem rubi08_06Rule019GammaPowerTimesPolygammaClosedForm_holds_real : Calculus
           [rubi08_06Rule019GammaPowerTimesPolygammaClosedForm.heads]) hE)⟩
 
 /-- RUBI 8.6 #17, over ℂ. -/
-theorem rubi08_06Rule019GammaPowerTimesPolygammaClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule019GammaPowerTimesPolygammaClosedForm.heads rubi08_06Rule019GammaPowerTimesPolygammaClosedForm .complex :=
+theorem rubi08_06Rule019GammaPowerTimesPolygammaClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule019GammaPowerTimesPolygammaClosedForm.heads rubi08_06Rule019GammaPowerTimesPolygammaClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule019GammaPowerTimesPolygammaClosedForm.heads, Heads.gamma, Heads.polyGamma],
     fun E hE => rubi08_06Rule019GammaPowerTimesPolygammaClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (Section08_06.GammaDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_06Rule019GammaPowerTimesPolygammaClosedForm.heads]))) (Section08_06.PolyGammaDerivativeLaws.complex (by
@@ -367,7 +369,7 @@ theorem rubi08_06Rule020GammaPowerTimesPolygammaClosedForm_holds_real : Calculus
           [rubi08_06Rule020GammaPowerTimesPolygammaClosedForm.heads]) hE)⟩
 
 /-- RUBI 8.6 #24, over ℂ. -/
-theorem rubi08_06Rule020GammaPowerTimesPolygammaClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule020GammaPowerTimesPolygammaClosedForm.heads rubi08_06Rule020GammaPowerTimesPolygammaClosedForm .complex :=
+theorem rubi08_06Rule020GammaPowerTimesPolygammaClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule020GammaPowerTimesPolygammaClosedForm.heads rubi08_06Rule020GammaPowerTimesPolygammaClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule020GammaPowerTimesPolygammaClosedForm.heads, Heads.gamma, Heads.polyGamma],
     fun E hE => rubi08_06Rule020GammaPowerTimesPolygammaClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (Section08_06.GammaDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_06Rule020GammaPowerTimesPolygammaClosedForm.heads]))) (Section08_06.PolyGammaDerivativeLaws.complex (by
@@ -520,8 +522,8 @@ theorem Section08_06.IncompleteGammaPowerLaws.complex_away_from_log_cut (E : Hea
   ⟨L.deriv, L.pos, L.step⟩
 
 /-- RUBI 8.6 #20 over ℂ, off the branch cuts of `ln(c x^n)` and `(e x)^(b d n)`. -/
-theorem rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReduction.heads rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_restricted_integrand (by decide) (by simp [AllHeadsHaveMeaning, rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReduction.heads, Heads.incompleteGamma])
+theorem rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReduction.heads rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_restricted_integrand (by decide) (by simp [AllHeadsHaveMeaning, rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReduction.heads, Heads.incompleteGamma])
       (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E hE => ⟨fun env hcs t hF => rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReduction_excluded_points_isolated (InterpretationLaws.complex_away_from_log_cut E).pow (LogDerivativeLaws.complex_away_from_log_cut E)
       (by simp [rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReduction, CalculusRule.awayFromBranchCuts]) env hcs t (eventually_defined_and_off_cut_of_undefinedOnBranchCutsOf pow_defined_half_complexAwayFromLogCut_iff hF).1,
@@ -539,8 +541,8 @@ theorem rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReduction
 
 /-- RUBI 8.6 #20 for an integer `b d n`, over ℂ off the branch cut of `ln(c x^n)`. -/
 theorem rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReductionIntegerShiftCase_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReductionIntegerShiftCase.heads
-    rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReductionIntegerShiftCase .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero (by decide) (by simp [AllHeadsHaveMeaning, rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReductionIntegerShiftCase.heads,
+    rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReductionIntegerShiftCase .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero (by decide) (by simp [AllHeadsHaveMeaning, rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReductionIntegerShiftCase.heads,
       rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReduction.heads, Heads.incompleteGamma])
     (fun _ _ => branchCutsAreThin_of_moves (by decide)) fun E hE => ⟨rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReduction_excluded_points_isolated (InterpretationLaws.complex_away_from_log_cut E).pow
       (LogDerivativeLaws.complex_away_from_log_cut E) (by simp [rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReductionIntegerShiftCase]),
@@ -588,7 +590,7 @@ theorem rubi08_06Rule024IncompleteGammaOfLinearInLogOfLinearPowerSubstitution_ho
       (Section08_06.IncompleteGammaDerivativeLaws.real (hE.of_single_head (by simp [rubi08_06Rule024IncompleteGammaOfLinearInLogOfLinearPowerSubstitution.heads])))⟩
 
 /-- RUBI 8.6 #21, over ℂ. -/
-theorem rubi08_06Rule024IncompleteGammaOfLinearInLogOfLinearPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule024IncompleteGammaOfLinearInLogOfLinearPowerSubstitution.heads rubi08_06Rule024IncompleteGammaOfLinearInLogOfLinearPowerSubstitution .complex :=
+theorem rubi08_06Rule024IncompleteGammaOfLinearInLogOfLinearPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule024IncompleteGammaOfLinearInLogOfLinearPowerSubstitution.heads rubi08_06Rule024IncompleteGammaOfLinearInLogOfLinearPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule024IncompleteGammaOfLinearInLogOfLinearPowerSubstitution.heads, Heads.incompleteGamma],
     fun E hE => rubi08_06Rule024IncompleteGammaOfLinearInLogOfLinearPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (Section08_06.IncompleteGammaDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_06Rule024IncompleteGammaOfLinearInLogOfLinearPowerSubstitution.heads])))⟩
@@ -626,7 +628,7 @@ theorem rubi08_06Rule025LinearPowerTimesIncompleteGammaOfLinearInLogOfLinearPowe
       (Section08_06.IncompleteGammaDerivativeLaws.real (hE.of_single_head (by simp [rubi08_06Rule025LinearPowerTimesIncompleteGammaOfLinearInLogOfLinearPowerSubstitution.heads])))⟩
 
 /-- RUBI 8.6 #22, over ℂ. -/
-theorem rubi08_06Rule025LinearPowerTimesIncompleteGammaOfLinearInLogOfLinearPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule025LinearPowerTimesIncompleteGammaOfLinearInLogOfLinearPowerSubstitution.heads rubi08_06Rule025LinearPowerTimesIncompleteGammaOfLinearInLogOfLinearPowerSubstitution .complex :=
+theorem rubi08_06Rule025LinearPowerTimesIncompleteGammaOfLinearInLogOfLinearPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule025LinearPowerTimesIncompleteGammaOfLinearInLogOfLinearPowerSubstitution.heads rubi08_06Rule025LinearPowerTimesIncompleteGammaOfLinearInLogOfLinearPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule025LinearPowerTimesIncompleteGammaOfLinearInLogOfLinearPowerSubstitution.heads, Heads.incompleteGamma],
     fun E hE => rubi08_06Rule025LinearPowerTimesIncompleteGammaOfLinearInLogOfLinearPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (Section08_06.IncompleteGammaDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_06Rule025LinearPowerTimesIncompleteGammaOfLinearInLogOfLinearPowerSubstitution.heads])))⟩

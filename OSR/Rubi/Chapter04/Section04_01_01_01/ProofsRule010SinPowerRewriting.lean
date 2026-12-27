@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules001To036
 public import OSR.Toolkit.BasePowers
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.WeightedIntegral
 
@@ -39,7 +41,7 @@ theorem rubi04_01_01_01Rule010SinPowerRewritingNondegenerate_holds_of_laws (L : 
 theorem rubi04_01_01_01Rule010SinPowerRewritingNondegenerate_holds_real : rubi04_01_01_01Rule010SinPowerRewritingNondegenerate.HoldsForAllExponents .real :=
   rubi04_01_01_01Rule010SinPowerRewritingNondegenerate_holds_of_laws InterpretationLaws.real PowerDefinedOfPositiveScaleLaw.real
 
-theorem rubi04_01_01_01Rule010SinPowerRewritingNondegenerate_holds_complex : rubi04_01_01_01Rule010SinPowerRewritingNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_01_01Rule010SinPowerRewritingNondegenerate_holds_complex : rubi04_01_01_01Rule010SinPowerRewritingNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_01Rule010SinPowerRewritingNondegenerate_holds_of_laws InterpretationLaws.complex PowerDefinedOfPositiveScaleLaw.complex
 
 end OSR.Rubi

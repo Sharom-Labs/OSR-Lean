@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnreleasedRules024To027AndVersion4_16Rules001To015
 public import OSR.Toolkit.QuarticRuleCopies
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsUnreleasedRules024To027AndVersion4_16Rules009To015
 import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
@@ -83,12 +85,12 @@ theorem rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReductionCopy_hold
   subst hw1 hw2 hz2
   grind
 
-theorem rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReduction_holds_real : rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReduction.HoldsForAllExponents .real := by
-  show rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReductionCopy.HoldsForAllExponents .real
+theorem rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReduction_holds_real : rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
+  show rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReductionCopy.HoldsOffAllCuts .real
   exact rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReductionCopy_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReduction_holds_complex : rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReduction.HoldsForAllExponents .complex := by
-  show rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReductionCopy.HoldsForAllExponents .complex
+theorem rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReduction_holds_complex : rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
+  show rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReductionCopy.HoldsOffAllCuts .complex
   exact rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReductionCopy_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 end
@@ -97,12 +99,12 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi01_02_02_02Rule020XPowerTimesQuarticTrinomialPowerReduction_holds_complex : rubi01_02_02_02Rule020XPowerTimesQuarticTrinomialPowerReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_02_02Version4_16Rule011XPowerTimesQuarticTrinomialPowerReduction) rfl []
+theorem OSR.Rubi.rubi01_02_02_02Rule020XPowerTimesQuarticTrinomialPowerReduction_holds_complex : rubi01_02_02_02Rule020XPowerTimesQuarticTrinomialPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_02_02Version4_16Rule011XPowerTimesQuarticTrinomialPowerReduction) rfl []
     (by simp [rubi01_02_02_02Rule020XPowerTimesQuarticTrinomialPowerReduction, rubi01_02_02_02Version4_16Rule011XPowerTimesQuarticTrinomialPowerReduction]) (by simp)
-    rubi01_02_02_02Version4_16Rule011XPowerTimesQuarticTrinomialPowerReduction_holds_complex
+    rubi01_02_02_02Version4_16Rule011XPowerTimesQuarticTrinomialPowerReduction_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_02_02Rule020XPowerTimesQuarticTrinomialPowerReduction_holds_real : rubi01_02_02_02Rule020XPowerTimesQuarticTrinomialPowerReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_02_02Version4_16Rule011XPowerTimesQuarticTrinomialPowerReduction) rfl []
+theorem OSR.Rubi.rubi01_02_02_02Rule020XPowerTimesQuarticTrinomialPowerReduction_holds_real : rubi01_02_02_02Rule020XPowerTimesQuarticTrinomialPowerReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_02_02Version4_16Rule011XPowerTimesQuarticTrinomialPowerReduction) rfl []
     (by simp [rubi01_02_02_02Rule020XPowerTimesQuarticTrinomialPowerReduction, rubi01_02_02_02Version4_16Rule011XPowerTimesQuarticTrinomialPowerReduction]) (by simp)
-    rubi01_02_02_02Version4_16Rule011XPowerTimesQuarticTrinomialPowerReduction_holds_real
+    rubi01_02_02_02Version4_16Rule011XPowerTimesQuarticTrinomialPowerReduction_holds_real.off_all_cuts_real

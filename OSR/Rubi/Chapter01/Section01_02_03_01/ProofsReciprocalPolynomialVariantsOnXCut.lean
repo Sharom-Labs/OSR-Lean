@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.ReciprocalCutInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_03_01.ProofsLocallyConstantFactor
 import OSR.Toolkit.IntegralPowerOrdersAtXCut
 import OSR.Toolkit.RetainedComplexCuts
@@ -27,8 +29,8 @@ noncomputable def rubi01_02_03_01Rule011PowerOfXPowerSumRewritingIntegralProduct
 
 theorem rubi01_02_03_01Rule011PowerOfXPowerSumRewritingIntegralProductOrder_holds_complex :
     rubi01_02_03_01Rule011PowerOfXPowerSumRewritingIntegralProductOrder.HoldsForAllExponentsWithHeads
-      rubi01_02_03_01Rule011PowerOfXPowerSumRewritingIntegralProductOrder.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_02_03_01Rule011PowerOfXPowerSumRewriting_holds_complex
+      rubi01_02_03_01Rule011PowerOfXPowerSumRewritingIntegralProductOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_02_03_01Rule011PowerOfXPowerSumRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine reduction_holds_removing_x_cut_of_analytic_power_expressions (by decide)

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules039To061WithPowersOfLinear
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -206,7 +208,7 @@ example :
   exact ⟨⟨-1, by norm_num⟩, ⟨1, by norm_num⟩⟩
 
 theorem rubi01_01_02_08Rule049XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithoutSignSelectors_holds_complex :
-    rubi01_01_02_08Rule049XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithoutSignSelectors.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule049XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithoutSignSelectors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule049XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithoutSignSelectors_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -407,7 +409,7 @@ example :
   exact ⟨1, by norm_num⟩
 
 theorem rubi01_01_02_08Rule050XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithoutSignSelectors_holds_complex :
-    rubi01_01_02_08Rule050XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithoutSignSelectors.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule050XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithoutSignSelectors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule050XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithoutSignSelectors_holds_of_laws InterpretationLaws.complex
 
 example :

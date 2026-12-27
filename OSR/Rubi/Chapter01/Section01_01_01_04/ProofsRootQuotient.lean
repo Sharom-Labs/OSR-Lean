@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRootQuotient
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.QuotientByRoot
 import OSR.Toolkit.ReciprocalOfLinear
@@ -125,8 +127,8 @@ theorem rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstit
     field_simp
     linear_combination a2
 
-theorem rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.complexWithHeads E
     refine branchCutsAreThin_of_varying_or_slitPlane_bases fun env hc t hF e he => ?_
     simp only [List.mem_cons, List.not_mem_nil, or_false] at he
@@ -244,6 +246,8 @@ theorem rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstit
     field_simp
     linear_combination a2
 
+theorem rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_off_all_cuts
+
 theorem rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitution.heads rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitution .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitution.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.realWithHeads E).substitution_holds_with_locally_constant_factor (fun _ => True) (by decide) (fun ρ h => ⟨((InterpretationLaws.realWithHeads E).evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩)
@@ -349,8 +353,8 @@ theorem rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitution_ho
     field_simp
     linear_combination z2 + N1 * g2
 
-theorem rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.complexWithHeads E
     refine branchCutsAreThin_of_varying_or_slitPlane_bases fun env hc t hF e he => ?_
     simp only [List.mem_cons, List.not_mem_nil, or_false] at he
@@ -466,6 +470,8 @@ theorem rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwa
     field_simp
     linear_combination z2 + N1 * g2
 
+theorem rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_off_all_cuts
+
 theorem rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitution.heads rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitution .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitution.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.realWithHeads E).substitution_holds_with_locally_constant_factor (fun _ => True) (by decide) (fun ρ h => ⟨((InterpretationLaws.realWithHeads E).evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩)
@@ -572,8 +578,8 @@ theorem rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHal
     field_simp
     done
 
-theorem rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.complexWithHeads E
     refine branchCutsAreThin_of_varying_or_slitPlane_bases fun env hc t hF e he => ?_
     simp only [List.mem_cons, List.not_mem_nil, or_false] at he
@@ -690,20 +696,22 @@ theorem rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHal
     field_simp
     done
 
+theorem rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_off_all_cuts
+
 theorem rubi01_01_01_04Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads
-      rubi01_01_01_04Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex :=
-  rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_complex
+      rubi01_01_01_04Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_off_all_cuts
 
 theorem rubi01_01_01_04Rule031OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule031OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads
-      rubi01_01_01_04Rule031OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex :=
-  rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_complex
+      rubi01_01_01_04Rule031OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_off_all_cuts
 
 theorem rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads
-      rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex :=
-  rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_complex
+      rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts_holds_off_all_cuts
 
 theorem rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionNondegenerate_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionNondegenerate.heads

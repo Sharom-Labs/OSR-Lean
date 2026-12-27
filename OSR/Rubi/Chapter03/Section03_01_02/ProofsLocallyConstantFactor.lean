@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_02.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 
 @[expose] public section
@@ -123,8 +125,8 @@ theorem rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewriting_br
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewriting.heads rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewriting.heads]) rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewriting.heads rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewriting.heads]) rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewriting]))
 
 end OSR.Rubi

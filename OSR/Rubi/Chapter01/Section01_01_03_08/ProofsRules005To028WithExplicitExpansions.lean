@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_08.StatedRules005To028WithExplicitExpansions
 public import OSR.Toolkit.PolynomialExpansion
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -14,19 +16,19 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected.heads
-    rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_polynomial_function_expansion {}
+    rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_polynomial_function_expansion {}
 
 theorem rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected.heads
-    rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_polynomial_function_expansion {}
+    rubi01_01_03_08Rule005XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_polynomial_function_expansion {}
 
 theorem rubi01_01_03_08Rule028XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule028XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected.heads
-    rubi01_01_03_08Rule028XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_polynomial_function_expansion {}
+    rubi01_01_03_08Rule028XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_polynomial_function_expansion {}
 
 theorem rubi01_01_03_08Rule028XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule028XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected.heads
-    rubi01_01_03_08Rule028XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_polynomial_function_expansion {}
+    rubi01_01_03_08Rule028XPowerTimesPolynomialTimesBinomialPowerUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_polynomial_function_expansion {}
 
 end OSR.Rubi

@@ -87,12 +87,12 @@ theorem eventually_powDefined_of_continuousAt (E : HeadInterpretation ℝ) {u : 
   · exact (hu.eventually_ne h).mono fun z h => .inr ⟨h, k⟩
 
 /-- A rule over ℝ for a substitution that leaves out intervals. -/
-theorem holdsForAllExponentsWithHeads_substitution_covers {hs : List HeadSemantics} {r : CalculusRule} {e : Expr} {es : List Expr}
+theorem holdsOffAllCutsWithHeads_substitution_covers {hs : List HeadSemantics} {r : CalculusRule} {e : Expr} {es : List Expr}
     (hr : r.shape = .antiderivSubst ∧ r.x = "x" ∧ r.offCutReal = e :: es ∧ r.excluded = []) (hsup : AllHeadsHaveMeaning HeadSemantics.real hs)
     (hcov : ∀ E : HeadInterpretation ℝ, BranchCutsLeaveAPoint (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" r.conditions r.body (e :: es))
     (h : ∀ E : HeadInterpretation ℝ, SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x"
       r.conditions (undefinedOnBranchCutsOf r.body (e :: es)) r.result r.integrals r.substs) :
-    CalculusRule.HoldsForAllExponentsWithHeads hs r .real := by
+    CalculusRule.HoldsOffAllCutsWithHeads hs r .real := by
   obtain ⟨h1, h2, h3, h4⟩ := hr
   refine ⟨hsup, fun E _ => ?_⟩
   rw [h3]

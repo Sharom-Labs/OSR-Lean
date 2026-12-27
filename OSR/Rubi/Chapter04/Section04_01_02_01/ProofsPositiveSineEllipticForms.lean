@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules076To081OfSqrtOfLinearInSinAndSqrtSinInClosedForm -- shake: keep (export reads the complex proof through this layout module)
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules083To088
 import OSR.Toolkit.Elliptic
 import OSR.Toolkit.EllipticPi

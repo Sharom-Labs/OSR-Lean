@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_05.StatedRules001To034
 public import OSR.Toolkit.ReductionScale
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.ComplexArccosh
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -194,7 +196,7 @@ theorem rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReduction
 
 theorem rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReduction_holds_real : rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReduction.HoldsForAllExponents .real := rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReduction_holds_of_laws InterpretationLaws.real .real .real .real
 
-theorem rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReduction_holds_complex : rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReduction.HoldsForAllExponents .complex :=
+theorem rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReduction_holds_complex : rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReduction_holds_of_laws InterpretationLaws.complex .complex .complex .complex
 
 end

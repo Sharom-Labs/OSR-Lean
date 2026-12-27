@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules044To076WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules078To088AndUnreleasedRules129To137AndVersion4_16Rules001To002WithRootsOfQuadratic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01.Lemmas
 import OSR.Rubi.Chapter01.Section01_02.Lemmas
@@ -47,7 +49,7 @@ theorem rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewriting_not_holds_real : 
   exact hI.1.elim (by norm_num) (Section01.not_int_of_int_mul_eq_of_not_dvd (1) 2 (by norm_num) (by norm_num))
 
 /-- The same constants over `ℂ`, where the powers are principal. -/
-theorem rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewriting_not_holds_complex : ¬rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewriting.HoldsForAllExponents .complex := by
+theorem rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewriting_not_holds_complex : ¬rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewriting.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "e" then -1 else if s = "a" then 1 else if s = "m" then
     1/2 else 0

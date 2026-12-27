@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
@@ -348,8 +350,10 @@ theorem rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedF
 theorem rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate_holds_real : rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate.HoldsForAllExponents .real :=
   rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate_holds_complex : rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate_holds_off_all_cuts : rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
+
+theorem rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate_holds_complex : rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate_holds_off_all_cuts
 
 end
 
@@ -378,8 +382,8 @@ theorem OSR.Rubi.rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndS
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm_holds_complex : rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2)))) (.int 0))]
+theorem OSR.Rubi.rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm_holds_complex : rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2)))) (.int 0))]
     (by simp [rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm, rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.var "n") (.int (-1))) (by simp [rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm])
@@ -397,10 +401,10 @@ theorem OSR.Rubi.rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndS
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate_holds_complex
+    rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm_holds_real : rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2)))) (.int 0))]
+theorem OSR.Rubi.rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm_holds_real : rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2)))) (.int 0))]
     (by simp [rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm, rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.var "n") (.int (-1))) (by simp [rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm])
@@ -417,7 +421,7 @@ theorem OSR.Rubi.rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndS
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate_holds_real
+    rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm_holds_real_integer_exponents : rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_01_06Rule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2)))) (.int 0))]

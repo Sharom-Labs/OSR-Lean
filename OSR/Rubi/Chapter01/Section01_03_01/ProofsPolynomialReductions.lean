@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules001To020
 public import OSR.Toolkit.LinearCombinationPolynomials
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PolynomialCoefficients
 import OSR.Toolkit.PolynomialReduction
@@ -96,7 +98,7 @@ theorem rubi01_03_01Rule006PolynomialPowerRewriting_holds_real : CalculusRule.Ho
       (hE Heads.polynomialCoefficient (by simp [rubi01_03_01Rule006PolynomialPowerRewriting.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_03_01Rule006PolynomialPowerRewriting.heads]) _ rfl)⟩
 
-theorem rubi01_03_01Rule006PolynomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule006PolynomialPowerRewriting.heads rubi01_03_01Rule006PolynomialPowerRewriting .complex :=
+theorem rubi01_03_01Rule006PolynomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule006PolynomialPowerRewriting.heads rubi01_03_01Rule006PolynomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_01Rule006PolynomialPowerRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_03_01Rule006PolynomialPowerRewriting_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -191,7 +193,7 @@ theorem rubi01_03_01Rule009PolynomialPowerRewriting_holds_real : CalculusRule.Ho
       (hE Heads.polynomialCoefficient (by simp [rubi01_03_01Rule009PolynomialPowerRewriting.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_03_01Rule009PolynomialPowerRewriting.heads]) _ rfl)⟩
 
-theorem rubi01_03_01Rule009PolynomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule009PolynomialPowerRewriting.heads rubi01_03_01Rule009PolynomialPowerRewriting .complex :=
+theorem rubi01_03_01Rule009PolynomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule009PolynomialPowerRewriting.heads rubi01_03_01Rule009PolynomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_01Rule009PolynomialPowerRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_03_01Rule009PolynomialPowerRewriting_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)

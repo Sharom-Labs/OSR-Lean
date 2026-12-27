@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.OffCutComplex
 public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedLocallyConstantFactor
 import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantSquares
 import OSR.Toolkit.ReciprocalOfLinear
@@ -139,8 +141,8 @@ private theorem rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependent
       simp [hs]
     simpa only [heq] using h
 
-theorem rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers.heads rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers.heads]) rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers_holds_complex : CalculusRule.HoldsOffAllCutsWithHeads rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers.heads rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers.heads]) rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers]))
 
 private noncomputable def cosecantExponentSample : String → ℂ
@@ -177,8 +179,8 @@ def rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents : 
 noncomputable def rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
 
 theorem rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents_holds_complex :
-    rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_of_constants_off_cut (cs := rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers.conditions) (by decide) (by simp [rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers.heads])
+    rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.heads .complex := .of_off_all_cuts (by decide) <|
+  OSR.FractionalPower.holdsOffAllCutsWithHeads_of_constants_off_cut (cs := rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers.conditions) (by decide) (by simp [rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers.heads])
     rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers_holds_complex
 
 end OSR.Rubi

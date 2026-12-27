@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_03.StatedRules007To021AndUnreleasedRules022To023
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.SharedIntegrals
 
@@ -53,7 +55,7 @@ theorem rubi07_02_03Rule007QuadraticBinomialPowerTimesLinearInArccoshByParts_hol
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03Rule007QuadraticBinomialPowerTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_03Rule007QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)
       (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_03Rule007QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule007QuadraticBinomialPowerTimesLinearInArccoshByParts.heads rubi07_02_03Rule007QuadraticBinomialPowerTimesLinearInArccoshByParts .complex :=
+theorem rubi07_02_03Rule007QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule007QuadraticBinomialPowerTimesLinearInArccoshByParts.heads rubi07_02_03Rule007QuadraticBinomialPowerTimesLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03Rule007QuadraticBinomialPowerTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_03Rule007QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
@@ -93,7 +95,7 @@ theorem rubi07_02_03Rule021QuadraticBinomialPowerTimesLinearInArccoshByParts_hol
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03Rule021QuadraticBinomialPowerTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_03Rule021QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads
       E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_03Rule021QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule021QuadraticBinomialPowerTimesLinearInArccoshByParts.heads rubi07_02_03Rule021QuadraticBinomialPowerTimesLinearInArccoshByParts .complex :=
+theorem rubi07_02_03Rule021QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule021QuadraticBinomialPowerTimesLinearInArccoshByParts.heads rubi07_02_03Rule021QuadraticBinomialPowerTimesLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03Rule021QuadraticBinomialPowerTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_03Rule021QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
@@ -134,7 +136,7 @@ theorem rubi07_02_03UnreleasedRule022QuadraticBinomialPowerTimesLinearInArccoshB
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03UnreleasedRule022QuadraticBinomialPowerTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_03UnreleasedRule022QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_of_laws (.realWithHeads E)
       (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_03UnreleasedRule022QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03UnreleasedRule022QuadraticBinomialPowerTimesLinearInArccoshByParts.heads rubi07_02_03UnreleasedRule022QuadraticBinomialPowerTimesLinearInArccoshByParts .complex :=
+theorem rubi07_02_03UnreleasedRule022QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03UnreleasedRule022QuadraticBinomialPowerTimesLinearInArccoshByParts.heads rubi07_02_03UnreleasedRule022QuadraticBinomialPowerTimesLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03UnreleasedRule022QuadraticBinomialPowerTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_03UnreleasedRule022QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
@@ -175,7 +177,7 @@ theorem rubi07_02_03UnreleasedRule023QuadraticBinomialPowerTimesLinearInArccoshB
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03UnreleasedRule023QuadraticBinomialPowerTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_03UnreleasedRule023QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_of_laws (.realWithHeads E)
       (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_03UnreleasedRule023QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03UnreleasedRule023QuadraticBinomialPowerTimesLinearInArccoshByParts.heads rubi07_02_03UnreleasedRule023QuadraticBinomialPowerTimesLinearInArccoshByParts .complex :=
+theorem rubi07_02_03UnreleasedRule023QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03UnreleasedRule023QuadraticBinomialPowerTimesLinearInArccoshByParts.heads rubi07_02_03UnreleasedRule023QuadraticBinomialPowerTimesLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03UnreleasedRule023QuadraticBinomialPowerTimesLinearInArccoshByParts.heads], fun E _ => rubi07_02_03UnreleasedRule023QuadraticBinomialPowerTimesLinearInArccoshByParts_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 

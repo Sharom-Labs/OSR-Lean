@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter06.Section06_01_11.StatedRules001To022
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombination
 
 @[expose] public section
@@ -37,7 +39,7 @@ theorem rubi06_01_11Rule001BinomialPowerTimesSinhRewritingWithoutOrderTests_hold
     rubi06_01_11Rule001BinomialPowerTimesSinhRewritingWithoutOrderTests_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_01_11Rule001BinomialPowerTimesSinhRewritingWithoutOrderTests_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule001BinomialPowerTimesSinhRewritingWithoutOrderTests.heads rubi06_01_11Rule001BinomialPowerTimesSinhRewritingWithoutOrderTests .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule001BinomialPowerTimesSinhRewritingWithoutOrderTests.heads rubi06_01_11Rule001BinomialPowerTimesSinhRewritingWithoutOrderTests .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_11Rule001BinomialPowerTimesSinhRewritingWithoutOrderTests.heads], fun E _ =>
     rubi06_01_11Rule001BinomialPowerTimesSinhRewritingWithoutOrderTests_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -64,7 +66,7 @@ theorem rubi06_01_11Rule002BinomialPowerTimesCoshRewritingWithoutOrderTests_hold
     rubi06_01_11Rule002BinomialPowerTimesCoshRewritingWithoutOrderTests_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_01_11Rule002BinomialPowerTimesCoshRewritingWithoutOrderTests_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule002BinomialPowerTimesCoshRewritingWithoutOrderTests.heads rubi06_01_11Rule002BinomialPowerTimesCoshRewritingWithoutOrderTests .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule002BinomialPowerTimesCoshRewritingWithoutOrderTests.heads rubi06_01_11Rule002BinomialPowerTimesCoshRewritingWithoutOrderTests .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_11Rule002BinomialPowerTimesCoshRewritingWithoutOrderTests.heads], fun E _ =>
     rubi06_01_11Rule002BinomialPowerTimesCoshRewritingWithoutOrderTests_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -91,7 +93,7 @@ theorem rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingWithoutOrde
     rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingWithoutOrderTests_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingWithoutOrderTests_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingWithoutOrderTests.heads rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingWithoutOrderTests .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingWithoutOrderTests.heads rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingWithoutOrderTests .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingWithoutOrderTests.heads], fun E _ =>
     rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingWithoutOrderTests_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -118,7 +120,7 @@ theorem rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingWithoutOrde
     rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingWithoutOrderTests_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingWithoutOrderTests_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingWithoutOrderTests.heads rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingWithoutOrderTests .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingWithoutOrderTests.heads rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingWithoutOrderTests .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingWithoutOrderTests.heads], fun E _ =>
     rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingWithoutOrderTests_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

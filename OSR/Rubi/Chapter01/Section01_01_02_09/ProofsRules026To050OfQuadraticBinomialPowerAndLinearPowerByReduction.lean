@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To027WithPowersOfLinearAndQuadraticBinomial
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules028To037WithPowersOfLinearAndQuadraticBinomial
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules038To065OfQuadraticBinomialPower
 public import OSR.Toolkit.Statements
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.Algebraic
@@ -313,7 +315,7 @@ theorem rubi01_01_02_09Rule039TwoLinearsTimesQuadraticBinomialPowerReduction_hol
   rubi01_01_02_09Rule039TwoLinearsTimesQuadraticBinomialPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
 theorem rubi01_01_02_09Rule039TwoLinearsTimesQuadraticBinomialPowerReduction_holds_complex : rubi01_01_02_09Rule039TwoLinearsTimesQuadraticBinomialPowerReduction.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_09Rule039TwoLinearsTimesQuadraticBinomialPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -408,7 +410,7 @@ theorem rubi01_01_02_09Rule043LinearPowerTimesLinearTimesQuadraticBinomialPowerR
   rubi01_01_02_09Rule043LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
 theorem rubi01_01_02_09Rule043LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_holds_complex : rubi01_01_02_09Rule043LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_09Rule043LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -479,7 +481,7 @@ theorem rubi01_01_02_09Rule034LinearPowerTimesLinearTimesQuadraticBinomialPowerR
   rubi01_01_02_09Rule034LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
 theorem rubi01_01_02_09Rule034LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_holds_complex : rubi01_01_02_09Rule034LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_09Rule034LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -579,7 +581,7 @@ theorem rubi01_01_02_09Rule050LinearPowerTimesLinearTimesQuadraticBinomialPowerR
   rubi01_01_02_09Rule050LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
 theorem rubi01_01_02_09Rule050LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_holds_complex : rubi01_01_02_09Rule050LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_09Rule050LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -655,7 +657,7 @@ theorem rubi01_01_02_09Rule047LinearPowerTimesLinearTimesQuadraticBinomialPowerR
   rubi01_01_02_09Rule047LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
 theorem rubi01_01_02_09Rule047LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_holds_complex : rubi01_01_02_09Rule047LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_09Rule047LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -709,8 +711,10 @@ theorem rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomia
 theorem rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate_holds_real : rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate_holds_complex : rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate_holds_off_all_cuts : rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate_holds_complex : rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate_holds_off_all_cuts
 
 end
 
@@ -773,8 +777,8 @@ theorem OSR.Rubi.rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadrat
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedForm_holds_complex : rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedForm.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "c") (.var "e")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3))) (.int 0))]
+theorem OSR.Rubi.rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedForm_holds_complex : rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "c") (.var "e")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3))) (.int 0))]
     (by simp [rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedForm, rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "d") (.var "g")) (.app2 .add (.var "p") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "f")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)))) (.int 0)) (by simp [rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedForm])
@@ -792,10 +796,10 @@ theorem OSR.Rubi.rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadrat
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate_holds_complex
+    rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedForm_holds_real : rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedForm.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "c") (.var "e")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3))) (.int 0))]
+theorem OSR.Rubi.rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedForm_holds_real : rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedForm.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "c") (.var "e")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3))) (.int 0))]
     (by simp [rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedForm, rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "d") (.var "g")) (.app2 .add (.var "p") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "f")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)))) (.int 0)) (by simp [rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedForm])
@@ -812,7 +816,7 @@ theorem OSR.Rubi.rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadrat
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate_holds_real
+    rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedForm_holds_real_integer_exponents : rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedForm.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_02_09Rule026LinearPowerTimesLinearSquaredTimesQuadraticBinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "c") (.var "e")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3))) (.int 0))]

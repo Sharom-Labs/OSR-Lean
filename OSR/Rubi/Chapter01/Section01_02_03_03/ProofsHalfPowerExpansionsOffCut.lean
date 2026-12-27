@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To021WithPowersOfBinomial
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPowersOfBinomial
 public import OSR.Toolkit.LinearCombinationNear
@@ -81,10 +82,10 @@ theorem rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut_on_sl
   subst e1 e2
   ring
 
-theorem rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut.heads
+theorem rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut.heads
       rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut.heads])
     (fun E => branchCutsAreThin_x E _ _) (.inl rfl) fun E => ?_
   exact rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
@@ -158,10 +159,10 @@ theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut_on_sl
   subst e1 e2
   ring
 
-theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut.heads
+theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut.heads
       rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut.heads])
     (fun E => branchCutsAreThin_x E _ _) (.inl rfl) fun E => ?_
   exact rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (InterpretationLawsNearPoint.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
@@ -228,10 +229,10 @@ theorem rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut_on_s
   subst e1 e2
   ring
 
-theorem rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut.heads
+theorem rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut.heads
       rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut.heads])
     (fun E => branchCutsAreThin_x E _ _) (.inl rfl) fun E => ?_
   exact rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex

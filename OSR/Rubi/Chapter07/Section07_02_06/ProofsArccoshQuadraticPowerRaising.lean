@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_06.StatedRules001To021
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionScale
 
 @[expose] public section
@@ -130,7 +132,7 @@ theorem rubi07_02_06Rule016PowerOfLinearInArccoshOfQuadraticBinomialReductionWit
         rubi07_02_06Rule016PowerOfLinearInArccoshOfQuadraticBinomialReductionWithNonzeroRaisingDivisor_holds_of_laws (InterpretationLaws.realWithHeads E) (ArccoshDerivativeLaws.real_with_heads E)⟩⟩
 
 theorem rubi07_02_06Rule016PowerOfLinearInArccoshOfQuadraticBinomialReductionWithNonzeroRaisingDivisor_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule016PowerOfLinearInArccoshOfQuadraticBinomialReductionWithNonzeroRaisingDivisor.heads rubi07_02_06Rule016PowerOfLinearInArccoshOfQuadraticBinomialReductionWithNonzeroRaisingDivisor .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule016PowerOfLinearInArccoshOfQuadraticBinomialReductionWithNonzeroRaisingDivisor.heads rubi07_02_06Rule016PowerOfLinearInArccoshOfQuadraticBinomialReductionWithNonzeroRaisingDivisor .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_06Rule016PowerOfLinearInArccoshOfQuadraticBinomialReductionWithNonzeroRaisingDivisor.heads], fun E _ =>
     ⟨excludedPointsAreIsolated_x _ _,
         rubi07_02_06Rule016PowerOfLinearInArccoshOfQuadraticBinomialReductionWithNonzeroRaisingDivisor_holds_of_laws (InterpretationLaws.complexWithHeads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩⟩

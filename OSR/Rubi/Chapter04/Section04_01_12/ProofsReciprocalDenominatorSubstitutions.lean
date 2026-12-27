@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules005To076
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.GeneralRoot
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LinearCombination
@@ -181,7 +183,7 @@ theorem rubi04_01_12Rule061XPowerTimesPowerOfLinearInSinOfBinomialSubstitution_h
 /-- Instance: `a = b = d = e = p = 1`, `n = -1`, `c = 0`, `m = 1/2`, and `x = 1`.
 The substituted variable is `1`, with nonzero derivative. -/
 theorem rubi04_01_12Rule061XPowerTimesPowerOfLinearInSinOfBinomialSubstitution_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule061XPowerTimesPowerOfLinearInSinOfBinomialSubstitution.heads rubi04_01_12Rule061XPowerTimesPowerOfLinearInSinOfBinomialSubstitution .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule061XPowerTimesPowerOfLinearInSinOfBinomialSubstitution.heads rubi04_01_12Rule061XPowerTimesPowerOfLinearInSinOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule061XPowerTimesPowerOfLinearInSinOfBinomialSubstitution.heads, Heads.denominator],
     fun E hE => reciprocal_root_sine_or_cosine_holds (InterpretationLaws.complexWithHeads E)
       (PowerAlgebraLaws.complex_with_heads E)
@@ -201,7 +203,7 @@ theorem rubi04_01_12Rule062XPowerTimesPowerOfLinearInCosOfBinomialSubstitution_h
 /-- Instance: `a = b = d = e = p = 1`, `n = -1`, `c = 0`, `m = 1/2`, and `x = 1`.
 The substituted variable is `1`, with nonzero derivative. -/
 theorem rubi04_01_12Rule062XPowerTimesPowerOfLinearInCosOfBinomialSubstitution_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule062XPowerTimesPowerOfLinearInCosOfBinomialSubstitution.heads rubi04_01_12Rule062XPowerTimesPowerOfLinearInCosOfBinomialSubstitution .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule062XPowerTimesPowerOfLinearInCosOfBinomialSubstitution.heads rubi04_01_12Rule062XPowerTimesPowerOfLinearInCosOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule062XPowerTimesPowerOfLinearInCosOfBinomialSubstitution.heads, Heads.denominator],
     fun E hE => reciprocal_root_sine_or_cosine_holds (InterpretationLaws.complexWithHeads E)
       (PowerAlgebraLaws.complex_with_heads E)

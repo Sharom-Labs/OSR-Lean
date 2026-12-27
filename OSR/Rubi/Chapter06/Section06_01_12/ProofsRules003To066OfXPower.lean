@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules003To066
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.HeadFree
 import OSR.Toolkit.LawsWithHeads
@@ -22,49 +24,49 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi06_01_12Rule003PowerOfLinearInSinhOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule003PowerOfLinearInSinhOfBinomialUnevaluated.heads rubi06_01_12Rule003PowerOfLinearInSinhOfBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule003PowerOfLinearInSinhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi06_01_12Rule003PowerOfLinearInSinhOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule003PowerOfLinearInSinhOfBinomialUnevaluated.heads rubi06_01_12Rule003PowerOfLinearInSinhOfBinomialUnevaluated .complex :=
+theorem rubi06_01_12Rule003PowerOfLinearInSinhOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule003PowerOfLinearInSinhOfBinomialUnevaluated.heads rubi06_01_12Rule003PowerOfLinearInSinhOfBinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule003PowerOfLinearInSinhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi06_01_12Rule004PowerOfLinearInCoshOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule004PowerOfLinearInCoshOfBinomialUnevaluated.heads rubi06_01_12Rule004PowerOfLinearInCoshOfBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule004PowerOfLinearInCoshOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi06_01_12Rule004PowerOfLinearInCoshOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule004PowerOfLinearInCoshOfBinomialUnevaluated.heads rubi06_01_12Rule004PowerOfLinearInCoshOfBinomialUnevaluated .complex :=
+theorem rubi06_01_12Rule004PowerOfLinearInCoshOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule004PowerOfLinearInCoshOfBinomialUnevaluated.heads rubi06_01_12Rule004PowerOfLinearInCoshOfBinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule004PowerOfLinearInCoshOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi06_01_12Rule011PowerOfLinearInSinhOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule011PowerOfLinearInSinhOfBinomialUnevaluated.heads rubi06_01_12Rule011PowerOfLinearInSinhOfBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule011PowerOfLinearInSinhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi06_01_12Rule011PowerOfLinearInSinhOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule011PowerOfLinearInSinhOfBinomialUnevaluated.heads rubi06_01_12Rule011PowerOfLinearInSinhOfBinomialUnevaluated .complex :=
+theorem rubi06_01_12Rule011PowerOfLinearInSinhOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule011PowerOfLinearInSinhOfBinomialUnevaluated.heads rubi06_01_12Rule011PowerOfLinearInSinhOfBinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule011PowerOfLinearInSinhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi06_01_12Rule012PowerOfLinearInCoshOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule012PowerOfLinearInCoshOfBinomialUnevaluated.heads rubi06_01_12Rule012PowerOfLinearInCoshOfBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule012PowerOfLinearInCoshOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi06_01_12Rule012PowerOfLinearInCoshOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule012PowerOfLinearInCoshOfBinomialUnevaluated.heads rubi06_01_12Rule012PowerOfLinearInCoshOfBinomialUnevaluated .complex :=
+theorem rubi06_01_12Rule012PowerOfLinearInCoshOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule012PowerOfLinearInCoshOfBinomialUnevaluated.heads rubi06_01_12Rule012PowerOfLinearInCoshOfBinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule012PowerOfLinearInCoshOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi06_01_12Rule043XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule043XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated.heads rubi06_01_12Rule043XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule043XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi06_01_12Rule043XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule043XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated.heads rubi06_01_12Rule043XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated .complex :=
+theorem rubi06_01_12Rule043XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule043XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated.heads rubi06_01_12Rule043XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule043XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi06_01_12Rule044XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule044XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated.heads rubi06_01_12Rule044XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule044XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi06_01_12Rule044XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule044XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated.heads rubi06_01_12Rule044XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated .complex :=
+theorem rubi06_01_12Rule044XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule044XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated.heads rubi06_01_12Rule044XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule044XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi06_01_12Rule065XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule065XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated.heads rubi06_01_12Rule065XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule065XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi06_01_12Rule065XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule065XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated.heads rubi06_01_12Rule065XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated .complex :=
+theorem rubi06_01_12Rule065XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule065XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated.heads rubi06_01_12Rule065XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule065XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi06_01_12Rule066XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule066XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated.heads rubi06_01_12Rule066XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule066XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi06_01_12Rule066XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule066XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated.heads rubi06_01_12Rule066XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated .complex :=
+theorem rubi06_01_12Rule066XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule066XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated.heads rubi06_01_12Rule066XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule066XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 end
@@ -89,7 +91,7 @@ theorem rubi06_01_12Rule007PowerOfLinearInSinhOfBinomialSubstitution_holds_real 
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi06_01_12Rule007PowerOfLinearInSinhOfBinomialSubstitution.heads]) _ rfl)⟩
 
-theorem rubi06_01_12Rule007PowerOfLinearInSinhOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule007PowerOfLinearInSinhOfBinomialSubstitution.heads rubi06_01_12Rule007PowerOfLinearInSinhOfBinomialSubstitution .complex :=
+theorem rubi06_01_12Rule007PowerOfLinearInSinhOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule007PowerOfLinearInSinhOfBinomialSubstitution.heads rubi06_01_12Rule007PowerOfLinearInSinhOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule007PowerOfLinearInSinhOfBinomialSubstitution.heads, Heads.denominator], fun E hE => rubi06_01_12Rule007PowerOfLinearInSinhOfBinomialSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi06_01_12Rule007PowerOfLinearInSinhOfBinomialSubstitution.heads]) _ rfl)⟩
@@ -108,7 +110,7 @@ theorem rubi06_01_12Rule008PowerOfLinearInCoshOfBinomialSubstitution_holds_real 
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi06_01_12Rule008PowerOfLinearInCoshOfBinomialSubstitution.heads]) _ rfl)⟩
 
-theorem rubi06_01_12Rule008PowerOfLinearInCoshOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule008PowerOfLinearInCoshOfBinomialSubstitution.heads rubi06_01_12Rule008PowerOfLinearInCoshOfBinomialSubstitution .complex :=
+theorem rubi06_01_12Rule008PowerOfLinearInCoshOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule008PowerOfLinearInCoshOfBinomialSubstitution.heads rubi06_01_12Rule008PowerOfLinearInCoshOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule008PowerOfLinearInCoshOfBinomialSubstitution.heads, Heads.denominator], fun E hE => rubi06_01_12Rule008PowerOfLinearInCoshOfBinomialSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi06_01_12Rule008PowerOfLinearInCoshOfBinomialSubstitution.heads]) _ rfl)⟩
@@ -129,7 +131,7 @@ theorem rubi06_01_12Rule041XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi06_01_12Rule041XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads]) _ rfl)⟩
 
-theorem rubi06_01_12Rule041XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule041XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads rubi06_01_12Rule041XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution .complex :=
+theorem rubi06_01_12Rule041XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule041XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads rubi06_01_12Rule041XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule041XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads, Heads.denominator], fun E hE => rubi06_01_12Rule041XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi06_01_12Rule041XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads]) _ rfl)⟩
@@ -150,7 +152,7 @@ theorem rubi06_01_12Rule042XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi06_01_12Rule042XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads]) _ rfl)⟩
 
-theorem rubi06_01_12Rule042XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule042XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads rubi06_01_12Rule042XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution .complex :=
+theorem rubi06_01_12Rule042XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule042XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads rubi06_01_12Rule042XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule042XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads, Heads.denominator], fun E hE => rubi06_01_12Rule042XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi06_01_12Rule042XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads]) _ rfl)⟩
@@ -170,7 +172,7 @@ theorem rubi06_01_12Rule055XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi06_01_12Rule055XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads]) _ rfl)⟩
 
-theorem rubi06_01_12Rule055XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule055XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads rubi06_01_12Rule055XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution .complex :=
+theorem rubi06_01_12Rule055XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule055XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads rubi06_01_12Rule055XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule055XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads, Heads.denominator], fun E hE => rubi06_01_12Rule055XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi06_01_12Rule055XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution.heads]) _ rfl)⟩
@@ -190,7 +192,7 @@ theorem rubi06_01_12Rule056XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi06_01_12Rule056XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads]) _ rfl)⟩
 
-theorem rubi06_01_12Rule056XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule056XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads rubi06_01_12Rule056XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution .complex :=
+theorem rubi06_01_12Rule056XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule056XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads rubi06_01_12Rule056XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule056XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads, Heads.denominator], fun E hE => rubi06_01_12Rule056XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi06_01_12Rule056XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution.heads]) _ rfl)⟩

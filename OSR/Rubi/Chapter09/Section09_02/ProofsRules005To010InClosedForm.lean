@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_02.StatedRules005To013
 public import OSR.Toolkit.EllipticArc
 public import OSR.Toolkit.ReadsDerivative
 import Mathlib.LinearAlgebra.FreeModule.PID
 import OSR.FractionalPower.InverseFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticCubic
 import OSR.Toolkit.EllipticPiComplex
@@ -147,8 +149,8 @@ theorem rubi09_02Rule005OneOverProductOfFunctionAndSqrtFunctionClosedForm_branch
     simp only [hw.1.2.1, hw.2.1.2.1, hw.2.2]
 
 /-- RUBI 9.2 #5, over ℂ, off the cuts of the arctan in the result. -/
-theorem rubi09_02Rule005OneOverProductOfFunctionAndSqrtFunctionClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule005OneOverProductOfFunctionAndSqrtFunctionClosedForm.heads rubi09_02Rule005OneOverProductOfFunctionAndSqrtFunctionClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_02Rule005OneOverProductOfFunctionAndSqrtFunctionClosedForm])
+theorem rubi09_02Rule005OneOverProductOfFunctionAndSqrtFunctionClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule005OneOverProductOfFunctionAndSqrtFunctionClosedForm.heads rubi09_02Rule005OneOverProductOfFunctionAndSqrtFunctionClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_02Rule005OneOverProductOfFunctionAndSqrtFunctionClosedForm])
     (by simp [AllHeadsHaveMeaning, rubi09_02Rule005OneOverProductOfFunctionAndSqrtFunctionClosedForm.heads, Heads.derivative, Heads.piecewiseLinear, Heads.differByPositiveReal])
     (fun E hE => rubi09_02Rule005OneOverProductOfFunctionAndSqrtFunctionClosedForm_branch_cuts_thin_complex E hE) fun E hE env hcs t hF hC => ?_
   exact rubi09_02Rule005OneOverProductOfFunctionAndSqrtFunctionClosedForm_result_hasDerivAt_integrand (.complexWithHeads E) (.complex E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule005OneOverProductOfFunctionAndSqrtFunctionClosedForm.heads]) hE)
@@ -269,8 +271,8 @@ theorem rubi09_02Rule006OneOverProductOfFunctionAndSqrtFunctionClosedForm_branch
     simp only [hw.1.2.1, hw.2.1.2.1, hw.2.2]
 
 /-- RUBI 9.2 #6, over ℂ, off the cuts of the arctanh in the result. -/
-theorem rubi09_02Rule006OneOverProductOfFunctionAndSqrtFunctionClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule006OneOverProductOfFunctionAndSqrtFunctionClosedForm.heads rubi09_02Rule006OneOverProductOfFunctionAndSqrtFunctionClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_02Rule006OneOverProductOfFunctionAndSqrtFunctionClosedForm])
+theorem rubi09_02Rule006OneOverProductOfFunctionAndSqrtFunctionClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule006OneOverProductOfFunctionAndSqrtFunctionClosedForm.heads rubi09_02Rule006OneOverProductOfFunctionAndSqrtFunctionClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_02Rule006OneOverProductOfFunctionAndSqrtFunctionClosedForm])
     (by simp [AllHeadsHaveMeaning, rubi09_02Rule006OneOverProductOfFunctionAndSqrtFunctionClosedForm.heads, Heads.derivative, Heads.piecewiseLinear, Heads.differByPositiveReal])
     (fun E hE => rubi09_02Rule006OneOverProductOfFunctionAndSqrtFunctionClosedForm_branch_cuts_thin_complex E hE) fun E hE env hcs t hF hC => ?_
   exact rubi09_02Rule006OneOverProductOfFunctionAndSqrtFunctionClosedForm_result_hasDerivAt_integrand (.complexWithHeads E) (.complex E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule006OneOverProductOfFunctionAndSqrtFunctionClosedForm.heads]) hE)
@@ -419,8 +421,8 @@ theorem rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm_branch_cuts_thin_com
       simp only [hw.1.2.1, hw.2.2.1]
 
 /-- RUBI 9.2 #9, over ℂ, off the cuts of the arctanh in the result. -/
-theorem rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm.heads rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm])
+theorem rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm.heads rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm])
     (by simp [AllHeadsHaveMeaning, rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm.heads, Heads.derivative, Heads.piecewiseLinear, Heads.differByPositiveReal])
     (fun E hE => rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm_branch_cuts_thin_complex E hE) fun E hE env hcs t hF hC => ?_
   exact rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm_result_hasDerivAt_integrand (.complexWithHeads E) (.complex E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm.heads]) hE)
@@ -559,8 +561,8 @@ theorem rubi09_02Rule010OneOverTwoSqrtsOfFunctionClosedForm_branch_cuts_thin_com
       simp only [hw.1.2.1, hw.2.2.1]
 
 /-- RUBI 9.2 #10, over ℂ, off the cuts of the arctan in the result. -/
-theorem rubi09_02Rule010OneOverTwoSqrtsOfFunctionClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule010OneOverTwoSqrtsOfFunctionClosedForm.heads rubi09_02Rule010OneOverTwoSqrtsOfFunctionClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_02Rule010OneOverTwoSqrtsOfFunctionClosedForm])
+theorem rubi09_02Rule010OneOverTwoSqrtsOfFunctionClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule010OneOverTwoSqrtsOfFunctionClosedForm.heads rubi09_02Rule010OneOverTwoSqrtsOfFunctionClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_02Rule010OneOverTwoSqrtsOfFunctionClosedForm])
     (by simp [AllHeadsHaveMeaning, rubi09_02Rule010OneOverTwoSqrtsOfFunctionClosedForm.heads, Heads.derivative, Heads.piecewiseLinear, Heads.differByPositiveReal, Heads.nowhereEqual])
     (fun E hE => rubi09_02Rule010OneOverTwoSqrtsOfFunctionClosedForm_branch_cuts_thin_complex E hE) fun E hE env hcs t hF hC => ?_
   exact rubi09_02Rule010OneOverTwoSqrtsOfFunctionClosedForm_result_hasDerivAt_integrand (.complexWithHeads E) (.complex E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule010OneOverTwoSqrtsOfFunctionClosedForm.heads]) hE)

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules080To100WithSquareOfSumOfSinOrCosAndX
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -105,7 +107,7 @@ theorem rubi04_07_09Rule096TwoSecsExpansionNondegenerate_holds_of_laws [CharZero
 theorem rubi04_07_09Rule096TwoSecsExpansionNondegenerate_holds_real : rubi04_07_09Rule096TwoSecsExpansionNondegenerate.HoldsForAllExponents .real :=
   rubi04_07_09Rule096TwoSecsExpansionNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_07_09Rule096TwoSecsExpansionNondegenerate_holds_complex : rubi04_07_09Rule096TwoSecsExpansionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_07_09Rule096TwoSecsExpansionNondegenerate_holds_complex : rubi04_07_09Rule096TwoSecsExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_09Rule096TwoSecsExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end
@@ -187,7 +189,7 @@ theorem rubi04_07_09Rule097TwoCscsExpansionNondegenerate_holds_of_laws [CharZero
 theorem rubi04_07_09Rule097TwoCscsExpansionNondegenerate_holds_real : rubi04_07_09Rule097TwoCscsExpansionNondegenerate.HoldsForAllExponents .real :=
   rubi04_07_09Rule097TwoCscsExpansionNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_07_09Rule097TwoCscsExpansionNondegenerate_holds_complex : rubi04_07_09Rule097TwoCscsExpansionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_07_09Rule097TwoCscsExpansionNondegenerate_holds_complex : rubi04_07_09Rule097TwoCscsExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_09Rule097TwoCscsExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end
@@ -252,7 +254,7 @@ theorem rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReductionNondegenerat
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReductionNondegenerate.heads], fun E _ => ⟨rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReductionNondegenerate_excluded_points_isolated (InterpretationLaws.realWithHeads E),
     ((rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReductionNondegenerate_holds_of_laws (InterpretationLaws.realWithHeads E)).holds_away_from_excluded_expression _)⟩⟩
 
-theorem rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReductionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReductionNondegenerate.heads rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReductionNondegenerate .complex :=
+theorem rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReductionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReductionNondegenerate.heads rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReductionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReductionNondegenerate.heads], fun E _ => ⟨rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReductionNondegenerate_excluded_points_isolated (InterpretationLaws.complexWithHeads E),
     ((rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReductionNondegenerate_holds_of_laws (InterpretationLaws.complexWithHeads E)).holds_away_from_excluded_expression _)⟩⟩
 

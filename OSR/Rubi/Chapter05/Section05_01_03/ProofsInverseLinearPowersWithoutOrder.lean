@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_03.StatedRules003To034
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.HalfShiftInverseWeight
 import OSR.Toolkit.InverseLinearProductOrders
 import OSR.Toolkit.LawsWithHeads
@@ -91,7 +93,7 @@ theorem rubi05_01_03Rule031TwoLinearPowersTimesPowerOfLinearInArcsinRewritingWit
     (inverseFunctionDerivativeLaws_realWithHeads E)⟩
 
 theorem rubi05_01_03Rule031TwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule031TwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder.heads rubi05_01_03Rule031TwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule031TwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder.heads rubi05_01_03Rule031TwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_03Rule031TwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder.heads], fun E _ => rubi05_01_03Rule031TwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder_holds_of_laws
     (InterpretationLawsNearPoint.complexWithHeads E) (RealSumPowers.complexWithHeads E)
     (PositiveScaleLaws.complexWithHeads E) (InverseLinearProductDomain.complex E)
@@ -181,7 +183,7 @@ theorem rubi05_01_03Rule032TwoLinearPowersTimesPowerOfLinearInArccosRewritingWit
     (inverseFunctionDerivativeLaws_realWithHeads E)⟩
 
 theorem rubi05_01_03Rule032TwoLinearPowersTimesPowerOfLinearInArccosRewritingWithoutOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule032TwoLinearPowersTimesPowerOfLinearInArccosRewritingWithoutOrder.heads rubi05_01_03Rule032TwoLinearPowersTimesPowerOfLinearInArccosRewritingWithoutOrder .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule032TwoLinearPowersTimesPowerOfLinearInArccosRewritingWithoutOrder.heads rubi05_01_03Rule032TwoLinearPowersTimesPowerOfLinearInArccosRewritingWithoutOrder .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_03Rule032TwoLinearPowersTimesPowerOfLinearInArccosRewritingWithoutOrder.heads], fun E _ => rubi05_01_03Rule032TwoLinearPowersTimesPowerOfLinearInArccosRewritingWithoutOrder_holds_of_laws
     (InterpretationLawsNearPoint.complexWithHeads E) (RealSumPowers.complexWithHeads E)
     (PositiveScaleLaws.complexWithHeads E) (InverseLinearProductDomain.complex E)

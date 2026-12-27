@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedRule060
 public import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -74,7 +76,7 @@ theorem rubi01_04_03Rule060TwoBinomialPowersRewriting_holds_real : CalculusRule.
     ⟨rubi01_04_03Rule060TwoBinomialPowersRewriting_excluded_points_isolated (PolynomialLawsNearPoint.realWithHeads E),
       rubi01_04_03Rule060TwoBinomialPowersRewriting_holds_of_laws (PolynomialLawsNearPoint.realWithHeads E)⟩⟩
 
-theorem rubi01_04_03Rule060TwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule060TwoBinomialPowersRewriting.heads rubi01_04_03Rule060TwoBinomialPowersRewriting .complex :=
+theorem rubi01_04_03Rule060TwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule060TwoBinomialPowersRewriting.heads rubi01_04_03Rule060TwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_03Rule060TwoBinomialPowersRewriting.heads], fun E _ =>
     ⟨rubi01_04_03Rule060TwoBinomialPowersRewriting_excluded_points_isolated (PolynomialLawsNearPoint.complexWithHeads E),
       rubi01_04_03Rule060TwoBinomialPowersRewriting_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)⟩⟩

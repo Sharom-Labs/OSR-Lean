@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRule056
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.TanCarry
@@ -44,7 +46,7 @@ theorem rubi04_03_02_01Rule056TwoPowersOfLinearInTanSubstitution_holds_real : Ca
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_02_01Rule056TwoPowersOfLinearInTanSubstitution.heads], fun E _ =>
     rubi04_03_02_01Rule056TwoPowersOfLinearInTanSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_03_02_01Rule056TwoPowersOfLinearInTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_02_01Rule056TwoPowersOfLinearInTanSubstitution.heads rubi04_03_02_01Rule056TwoPowersOfLinearInTanSubstitution .complex :=
+theorem rubi04_03_02_01Rule056TwoPowersOfLinearInTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_02_01Rule056TwoPowersOfLinearInTanSubstitution.heads rubi04_03_02_01Rule056TwoPowersOfLinearInTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_02_01Rule056TwoPowersOfLinearInTanSubstitution.heads], fun E _ =>
     rubi04_03_02_01Rule056TwoPowersOfLinearInTanSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 

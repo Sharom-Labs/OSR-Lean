@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules043To044
 public import OSR.Toolkit.Hypergeometric3F2Calc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -64,7 +66,7 @@ theorem rubi05_01_04Rule043XPowerTimesLinearInArcsinOverSqrtQuadraticBinomialClo
     rubi05_01_04Rule043XPowerTimesLinearInArcsinOverSqrtQuadraticBinomialClosedForm_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)
       (.real (by simp [rubi05_01_04Rule043XPowerTimesLinearInArcsinOverSqrtQuadraticBinomialClosedForm.heads]) (by simp [rubi05_01_04Rule043XPowerTimesLinearInArcsinOverSqrtQuadraticBinomialClosedForm.heads]) hE)⟩
 
-theorem rubi05_01_04Rule043XPowerTimesLinearInArcsinOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_04Rule043XPowerTimesLinearInArcsinOverSqrtQuadraticBinomialClosedForm.heads rubi05_01_04Rule043XPowerTimesLinearInArcsinOverSqrtQuadraticBinomialClosedForm .complex :=
+theorem rubi05_01_04Rule043XPowerTimesLinearInArcsinOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_04Rule043XPowerTimesLinearInArcsinOverSqrtQuadraticBinomialClosedForm.heads rubi05_01_04Rule043XPowerTimesLinearInArcsinOverSqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_04Rule043XPowerTimesLinearInArcsinOverSqrtQuadraticBinomialClosedForm.heads, Heads.hypergeometricPFQ, Heads.hypergeometric2F1], fun E hE =>
     rubi05_01_04Rule043XPowerTimesLinearInArcsinOverSqrtQuadraticBinomialClosedForm_holds_of_laws (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)
       (.complex (by simp [rubi05_01_04Rule043XPowerTimesLinearInArcsinOverSqrtQuadraticBinomialClosedForm.heads]) (by simp [rubi05_01_04Rule043XPowerTimesLinearInArcsinOverSqrtQuadraticBinomialClosedForm.heads]) hE)⟩
@@ -115,7 +117,7 @@ theorem rubi05_01_04Rule044XPowerTimesLinearInArccosOverSqrtQuadraticBinomialClo
     rubi05_01_04Rule044XPowerTimesLinearInArccosOverSqrtQuadraticBinomialClosedForm_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)
       (.real (by simp [rubi05_01_04Rule044XPowerTimesLinearInArccosOverSqrtQuadraticBinomialClosedForm.heads]) (by simp [rubi05_01_04Rule044XPowerTimesLinearInArccosOverSqrtQuadraticBinomialClosedForm.heads]) hE)⟩
 
-theorem rubi05_01_04Rule044XPowerTimesLinearInArccosOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_04Rule044XPowerTimesLinearInArccosOverSqrtQuadraticBinomialClosedForm.heads rubi05_01_04Rule044XPowerTimesLinearInArccosOverSqrtQuadraticBinomialClosedForm .complex :=
+theorem rubi05_01_04Rule044XPowerTimesLinearInArccosOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_04Rule044XPowerTimesLinearInArccosOverSqrtQuadraticBinomialClosedForm.heads rubi05_01_04Rule044XPowerTimesLinearInArccosOverSqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_04Rule044XPowerTimesLinearInArccosOverSqrtQuadraticBinomialClosedForm.heads, Heads.hypergeometricPFQ, Heads.hypergeometric2F1], fun E hE =>
     rubi05_01_04Rule044XPowerTimesLinearInArccosOverSqrtQuadraticBinomialClosedForm_holds_of_laws (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)
       (.complex (by simp [rubi05_01_04Rule044XPowerTimesLinearInArccosOverSqrtQuadraticBinomialClosedForm.heads]) (by simp [rubi05_01_04Rule044XPowerTimesLinearInArccosOverSqrtQuadraticBinomialClosedForm.heads]) hE)⟩

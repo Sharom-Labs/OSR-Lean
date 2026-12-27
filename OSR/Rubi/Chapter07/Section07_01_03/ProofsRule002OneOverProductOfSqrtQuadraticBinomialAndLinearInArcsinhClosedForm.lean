@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_03.StatedRules002To017
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.LogarithmOverRoot
@@ -60,8 +62,8 @@ theorem rubi07_01_03Rule002OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsi
     exact ⟨h2, (k3.const_mul (env "b")).const_add (env "a"), mul_ne_zero b0 (mul_ne_zero c0 (inv_ne_zero (L.root_ne_zero k1 k2)))⟩
 
 /-- Off the branch cut of the logarithm in the result. -/
-theorem rubi07_01_03Rule002OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinhClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule002OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinhClosedForm.heads rubi07_01_03Rule002OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinhClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_01_03Rule002OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinhClosedForm.heads]) (fun E _ => rubi07_01_03Rule002OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinhClosedForm_branch_cuts_thin_complex E)
+theorem rubi07_01_03Rule002OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinhClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule002OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinhClosedForm.heads rubi07_01_03Rule002OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinhClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_01_03Rule002OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinhClosedForm.heads]) (fun E _ => rubi07_01_03Rule002OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinhClosedForm_branch_cuts_thin_complex E)
     fun E _ env hc t hF => ?_
   simp only [rubi07_01_03Rule002OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinhClosedForm, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢

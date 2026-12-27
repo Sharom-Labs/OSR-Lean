@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_11.StatedRules001To022
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.Sine
 
@@ -157,7 +159,7 @@ theorem rubi04_01_11Rule009BinomialPowerTimesSinUnevaluated_holds_of_laws (I : F
 theorem rubi04_01_11Rule009BinomialPowerTimesSinUnevaluated_holds_real : rubi04_01_11Rule009BinomialPowerTimesSinUnevaluated.HoldsForAllExponents .real :=
   rubi04_01_11Rule009BinomialPowerTimesSinUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_01_11Rule009BinomialPowerTimesSinUnevaluated_holds_complex : rubi04_01_11Rule009BinomialPowerTimesSinUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_01_11Rule009BinomialPowerTimesSinUnevaluated_holds_complex : rubi04_01_11Rule009BinomialPowerTimesSinUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_11Rule009BinomialPowerTimesSinUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -175,7 +177,7 @@ theorem rubi04_01_11Rule010BinomialPowerTimesCosUnevaluated_holds_of_laws (I : F
 theorem rubi04_01_11Rule010BinomialPowerTimesCosUnevaluated_holds_real : rubi04_01_11Rule010BinomialPowerTimesCosUnevaluated.HoldsForAllExponents .real :=
   rubi04_01_11Rule010BinomialPowerTimesCosUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_01_11Rule010BinomialPowerTimesCosUnevaluated_holds_complex : rubi04_01_11Rule010BinomialPowerTimesCosUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_01_11Rule010BinomialPowerTimesCosUnevaluated_holds_complex : rubi04_01_11Rule010BinomialPowerTimesCosUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_11Rule010BinomialPowerTimesCosUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -217,7 +219,7 @@ theorem rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewriting_holds_of_la
 theorem rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewriting_holds_real : rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewriting.HoldsForAllExponents .real :=
   rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewriting_holds_complex : rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewriting_holds_complex : rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
 
@@ -260,7 +262,7 @@ theorem rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewriting_holds_of_la
 theorem rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewriting_holds_real : rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewriting.HoldsForAllExponents .real :=
   rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewriting_holds_complex : rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewriting_holds_complex : rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
 

@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules001To037
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.InverseSecantSubstitution
 import OSR.Toolkit.ReductionScale
 
@@ -76,7 +78,7 @@ theorem rubi05_01_06Rule032PowerOfArcsinOfSqrtQuadraticBinomialOverSqrtQuadratic
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule032PowerOfArcsinOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution.heads], fun E _ =>
     ⟨excludedPointsAreIsolated_x _ _, rubi05_01_06Rule032PowerOfArcsinOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) nonzeroDerivativeMapsAreOpen_real⟩⟩
 
-theorem rubi05_01_06Rule032PowerOfArcsinOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule032PowerOfArcsinOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution.heads rubi05_01_06Rule032PowerOfArcsinOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution .complex :=
+theorem rubi05_01_06Rule032PowerOfArcsinOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule032PowerOfArcsinOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution.heads rubi05_01_06Rule032PowerOfArcsinOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule032PowerOfArcsinOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution.heads], fun E _ =>
     ⟨excludedPointsAreIsolated_x _ _, rubi05_01_06Rule032PowerOfArcsinOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) nonzeroDerivativeMapsAreOpen_complex⟩⟩
 
@@ -126,7 +128,7 @@ theorem rubi05_01_06Rule033PowerOfArccosOfSqrtQuadraticBinomialOverSqrtQuadratic
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule033PowerOfArccosOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution.heads], fun E _ => rubi05_01_06Rule033PowerOfArccosOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) nonzeroDerivativeMapsAreOpen_real
     (fun _ => by change Real.arccos √1 = 0; simp)⟩
 
-theorem rubi05_01_06Rule033PowerOfArccosOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule033PowerOfArccosOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution.heads rubi05_01_06Rule033PowerOfArccosOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution .complex :=
+theorem rubi05_01_06Rule033PowerOfArccosOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule033PowerOfArccosOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution.heads rubi05_01_06Rule033PowerOfArccosOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule033PowerOfArccosOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution.heads], fun E _ => rubi05_01_06Rule033PowerOfArccosOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) nonzeroDerivativeMapsAreOpen_complex
     (fun h => by
       replace h : 1 - ((1 : ℂ) ^ (2⁻¹ : ℂ)) ^ 2 ∈ Complex.slitPlane := h

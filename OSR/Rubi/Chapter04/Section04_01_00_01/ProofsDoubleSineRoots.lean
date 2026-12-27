@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_01_00_01.StatedRules002To029
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteRatios
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocallyConstantBases
@@ -140,8 +142,8 @@ def rubi04_01_00_01Rule011SqrtSinTimesSqrtCosRewritingAwayFromBranchCuts.heads :
 
 /-- Instance: `a = b = f = 1`, `e = 0`, and `x = π/4`; the new radicand is `1`. -/
 theorem rubi04_01_00_01Rule011SqrtSinTimesSqrtCosRewritingAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_01Rule011SqrtSinTimesSqrtCosRewritingAwayFromBranchCuts.heads rubi04_01_00_01Rule011SqrtSinTimesSqrtCosRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_00_01Rule011SqrtSinTimesSqrtCosRewritingAwayFromBranchCuts.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_01Rule011SqrtSinTimesSqrtCosRewritingAwayFromBranchCuts.heads rubi04_01_00_01Rule011SqrtSinTimesSqrtCosRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_00_01Rule011SqrtSinTimesSqrtCosRewritingAwayFromBranchCuts.heads])
     double_sine_cut_thin (.inl rfl) double_sine_roots_complex
 
 end OSR.Rubi

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_05_02.StatedRules037To038AndUnreleasedRules035To036
 public import OSR.Rubi.Chapter07.Section07_05_02.StatedRules033To036
 public import OSR.Toolkit.InverseHyperbolicSecantFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SharedTwoIntegrals
 import OSR.Toolkit.SubstitutionPowers
@@ -86,7 +88,7 @@ theorem rubi07_05_02Rule034ArccschOfFunctionReductionNonconstantFunction_holds_o
     all_goals first | assumption | tauto | ring1
 
 /-- Off the branch cut of `√(-u²)`. -/
-theorem rubi07_05_02Rule034ArccschOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule034ArccschOfFunctionReductionNonconstantFunction.heads rubi07_05_02Rule034ArccschOfFunctionReductionNonconstantFunction .complex :=
+theorem rubi07_05_02Rule034ArccschOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule034ArccschOfFunctionReductionNonconstantFunction.heads rubi07_05_02Rule034ArccschOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule034ArccschOfFunctionReductionNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨branchCutsAreThin_arccsch_complex (by decide)
         (differentiableHeadHasItsMeaning_complex (by simp [rubi07_05_02Rule034ArccschOfFunctionReductionNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_complex (by simp [rubi07_05_02Rule034ArccschOfFunctionReductionNonconstantFunction.heads]) hE) (defined_hyperbolic_inverseFunctionOfReciprocalU (.complexWithHeads E) (by decide) (by decide)) fun _ h => List.mem_append_right _ h,
@@ -178,7 +180,7 @@ theorem rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionNon
     all_goals first | assumption | tauto | ring1
 
 /-- Off the branch cut of `√(-u²)`. -/
-theorem rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionNonconstantFunction.heads rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionNonconstantFunction .complex :=
+theorem rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionNonconstantFunction.heads rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨branchCutsAreThin_arccsch_complex (by decide)
         (differentiableHeadHasItsMeaning_complex (by simp [rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_complex (by simp [rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionNonconstantFunction.heads]) hE) (defined_hyperbolic_inverseFunctionOfReciprocalU (.complexWithHeads E) (by decide) (by decide)) fun _ h => List.mem_append_right _ h,
@@ -257,7 +259,7 @@ theorem rubi07_05_02Rule038FunctionTimesLinearInArccschOfFunctionByPartsNonconst
     all_goals first | assumption | tauto | ring1
 
 /-- Off the branch cut of `√(-u²)`. -/
-theorem rubi07_05_02Rule038FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule038FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction.heads rubi07_05_02Rule038FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction .complex :=
+theorem rubi07_05_02Rule038FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule038FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction.heads rubi07_05_02Rule038FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule038FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨branchCutsAreThin_arccsch_complex (by decide)
         (differentiableHeadHasItsMeaning_complex (by simp [rubi07_05_02Rule038FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_complex (by simp [rubi07_05_02Rule038FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction.heads]) hE) (defined_hyperbolic_vTimesInverseFunctionOfReciprocalU (.complexWithHeads E) (by decide) (by decide) (by decide)) fun _ h => List.mem_append_right _ h,
@@ -336,7 +338,7 @@ theorem rubi07_05_02UnreleasedRule036FunctionTimesLinearInArccschOfFunctionByPar
     all_goals first | assumption | tauto | ring1
 
 /-- Off the branch cut of `√(-u²)`. -/
-theorem rubi07_05_02UnreleasedRule036FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02UnreleasedRule036FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction.heads rubi07_05_02UnreleasedRule036FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction .complex :=
+theorem rubi07_05_02UnreleasedRule036FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02UnreleasedRule036FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction.heads rubi07_05_02UnreleasedRule036FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02UnreleasedRule036FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨branchCutsAreThin_arccsch_complex (by decide)
         (differentiableHeadHasItsMeaning_complex (by simp [rubi07_05_02UnreleasedRule036FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_complex (by simp [rubi07_05_02UnreleasedRule036FunctionTimesLinearInArccschOfFunctionByPartsNonconstantFunction.heads]) hE) (defined_hyperbolic_vTimesInverseFunctionOfReciprocalU (.complexWithHeads E) (by decide) (by decide) (by decide)) fun _ h => List.mem_append_right _ h,

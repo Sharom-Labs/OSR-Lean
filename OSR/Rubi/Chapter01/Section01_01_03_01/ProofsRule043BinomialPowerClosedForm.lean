@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRule043
 public import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.Hypergeometric2F1Range
@@ -49,7 +51,7 @@ theorem rubi01_01_03_01Rule043BinomialPowerClosedForm_holds_real : CalculusRule.
   ⟨hypergeometric2F1_allHeadsHaveMeaning_real, fun E hE => rubi01_01_03_01Rule043BinomialPowerClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
     (Hypergeometric2F1DerivativeLaws.real (by simp [rubi01_01_03_01Rule043BinomialPowerClosedForm.heads]) hE)⟩
 
-theorem rubi01_01_03_01Rule043BinomialPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule043BinomialPowerClosedForm.heads rubi01_01_03_01Rule043BinomialPowerClosedForm .complex :=
+theorem rubi01_01_03_01Rule043BinomialPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule043BinomialPowerClosedForm.heads rubi01_01_03_01Rule043BinomialPowerClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_03_01Rule043BinomialPowerClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (Hypergeometric2F1DerivativeLaws.complex (by simp [rubi01_01_03_01Rule043BinomialPowerClosedForm.heads]) hE)⟩
 

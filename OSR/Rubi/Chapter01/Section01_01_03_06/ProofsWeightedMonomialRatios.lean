@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedRules003To036
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationNear
 import OSR.Toolkit.LocallyConstantFactor
 
@@ -55,7 +57,7 @@ theorem rubi01_01_03_06Rule008XPowerTimesThreeBinomialPowersRewritingMonomialRat
   weighted_monomial_ratio_holds InterpretationLaws.real (by decide) (by decide) (by decide)
     InterpretationLawsNearPoint.real (NonintegerPowerImpliesAllPowers.realWithHeads _)
 
-theorem rubi01_01_03_06Rule008XPowerTimesThreeBinomialPowersRewritingMonomialRatio_holds_complex : rubi01_01_03_06Rule008XPowerTimesThreeBinomialPowersRewritingMonomialRatio.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_06Rule008XPowerTimesThreeBinomialPowersRewritingMonomialRatio_holds_complex : rubi01_01_03_06Rule008XPowerTimesThreeBinomialPowersRewritingMonomialRatio.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   weighted_monomial_ratio_holds InterpretationLaws.complex (by decide) (by decide) (by decide)
     InterpretationLawsNearPoint.complex (NonintegerPowerImpliesAllPowers.complexWithHeads _)
 
@@ -70,7 +72,7 @@ theorem rubi01_01_03_06Rule025XPowerTimesThreeBinomialPowersRewritingMonomialRat
   weighted_monomial_ratio_holds InterpretationLaws.real (by decide) (by decide) (by decide)
     InterpretationLawsNearPoint.real (NonintegerPowerImpliesAllPowers.realWithHeads _)
 
-theorem rubi01_01_03_06Rule025XPowerTimesThreeBinomialPowersRewritingMonomialRatio_holds_complex : rubi01_01_03_06Rule025XPowerTimesThreeBinomialPowersRewritingMonomialRatio.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_06Rule025XPowerTimesThreeBinomialPowersRewritingMonomialRatio_holds_complex : rubi01_01_03_06Rule025XPowerTimesThreeBinomialPowersRewritingMonomialRatio.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   weighted_monomial_ratio_holds InterpretationLaws.complex (by decide) (by decide) (by decide)
     InterpretationLawsNearPoint.complex (NonintegerPowerImpliesAllPowers.complexWithHeads _)
 

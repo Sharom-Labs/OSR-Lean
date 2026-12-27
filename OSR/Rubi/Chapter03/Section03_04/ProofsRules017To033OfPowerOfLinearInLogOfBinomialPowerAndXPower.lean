@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_04.StatedRules002To040
 public import OSR.Rubi.Chapter03.Section03_04.StatedRules017To033
 public import OSR.Toolkit.ReciprocalExponent
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.LawsWithHeads
@@ -30,7 +32,7 @@ theorem rubi03_04Rule021XPowerTimesLinearPowerTimesPowerOfLinearInLogOfBinomialP
 
 theorem rubi03_04Rule021XPowerTimesLinearPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_real : rubi03_04Rule021XPowerTimesLinearPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting.HoldsForAllExponents .real := rubi03_04Rule021XPowerTimesLinearPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_of_laws _ _
 
-theorem rubi03_04Rule021XPowerTimesLinearPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_complex : rubi03_04Rule021XPowerTimesLinearPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting.HoldsForAllExponents .complex := rubi03_04Rule021XPowerTimesLinearPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_of_laws _ _
+theorem rubi03_04Rule021XPowerTimesLinearPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_complex : rubi03_04Rule021XPowerTimesLinearPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi03_04Rule021XPowerTimesLinearPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_of_laws _ _
 
 /-- RUBI 3.4 #23: the same function, with its factors in another order. -/
 theorem rubi03_04Rule031XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_of_laws {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I) :
@@ -42,7 +44,7 @@ theorem rubi03_04Rule031XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomia
 
 theorem rubi03_04Rule031XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_real : rubi03_04Rule031XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting.HoldsForAllExponents .real := rubi03_04Rule031XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_of_laws _ _
 
-theorem rubi03_04Rule031XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_complex : rubi03_04Rule031XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting.HoldsForAllExponents .complex := rubi03_04Rule031XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_of_laws _ _
+theorem rubi03_04Rule031XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_complex : rubi03_04Rule031XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi03_04Rule031XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_of_laws _ _
 
 /-- RUBI 3.4 #24 with the exponent `(m + 1)/n - 1`: the substitution `y = x ^ n`. -/
 theorem rubi03_04Rule033XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionCorrected_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
@@ -60,7 +62,7 @@ theorem rubi03_04Rule033XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomia
 theorem rubi03_04Rule033XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionCorrected_holds_real : rubi03_04Rule033XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionCorrected.HoldsForAllExponents .real :=
   rubi03_04Rule033XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionCorrected_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real ReciprocalPower.real
 
-theorem rubi03_04Rule033XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionCorrected_holds_complex : rubi03_04Rule033XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionCorrected.HoldsForAllExponents .complex :=
+theorem rubi03_04Rule033XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionCorrected_holds_complex : rubi03_04Rule033XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionCorrected.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi03_04Rule033XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionCorrected_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex ReciprocalPower.complex
 
 /-- `a + b ln (c (d + e x ^ n) ^ p)`. -/
@@ -79,8 +81,8 @@ theorem Section03_04.deriv_ln_binomial {𝕜 : Type} [RCLike 𝕜] {I : FieldInt
   ring
 
 /-- RUBI 3.4 #13, off the branch cuts. -/
-theorem rubi03_04Rule017LinearInLogOfBinomialPowerOverLinearReduction_holds_complex : rubi03_04Rule017LinearInLogOfBinomialPowerOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_04Rule017LinearInLogOfBinomialPowerOverLinearReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_04Rule017LinearInLogOfBinomialPowerOverLinearReduction.heads])
+theorem rubi03_04Rule017LinearInLogOfBinomialPowerOverLinearReduction_holds_complex : rubi03_04Rule017LinearInLogOfBinomialPowerOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_04Rule017LinearInLogOfBinomialPowerOverLinearReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_04Rule017LinearInLogOfBinomialPowerOverLinearReduction.heads])
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E _ env hcs t hF hD => by
     have K := (InterpretationLaws.complex_away_from_log_cut E).pow
     have L := LogDerivativeLaws.complex_away_from_log_cut E

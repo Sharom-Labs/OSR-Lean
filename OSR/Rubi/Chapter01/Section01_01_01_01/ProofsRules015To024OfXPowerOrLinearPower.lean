@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To037AndVersion4_16Rules001To005
 public import OSR.SymbolicDerivative.Laws
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.SymbolicDerivative.ComplexLaws
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.SymbolicDerivative.RealLaws
@@ -193,7 +195,7 @@ theorem rubi01_01_01_01Rule016XPowerClosedForm_holds_of_laws (I : FieldInterpret
 theorem rubi01_01_01_01Rule016XPowerClosedForm_holds_real : rubi01_01_01_01Rule016XPowerClosedForm.HoldsForAllExponents .real :=
   rubi01_01_01_01Rule016XPowerClosedForm_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_01_01Rule016XPowerClosedForm_holds_complex : rubi01_01_01_01Rule016XPowerClosedForm.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_01Rule016XPowerClosedForm_holds_complex : rubi01_01_01_01Rule016XPowerClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_01Rule016XPowerClosedForm_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- The power rule for an affine base of nonzero slope. -/
@@ -214,8 +216,10 @@ theorem rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate_holds_of_laws (
 theorem rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate_holds_real : rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate_holds_complex : rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate_holds_off_all_cuts : rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate_holds_complex : rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate_holds_off_all_cuts
 
 /-- With zero slope the base is constant, and so is its power. -/
 theorem rubi01_01_01_01Rule023LinearPowerClosedFormConstantCase_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) :
@@ -231,7 +235,7 @@ theorem rubi01_01_01_01Rule023LinearPowerClosedFormConstantCase_holds_of_laws (I
 theorem rubi01_01_01_01Rule023LinearPowerClosedFormConstantCase_holds_real : rubi01_01_01_01Rule023LinearPowerClosedFormConstantCase.HoldsForAllExponents .real :=
   rubi01_01_01_01Rule023LinearPowerClosedFormConstantCase_holds_of_laws FieldInterpretation.real PowerExtension.real
 
-theorem rubi01_01_01_01Rule023LinearPowerClosedFormConstantCase_holds_complex : rubi01_01_01_01Rule023LinearPowerClosedFormConstantCase.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_01Rule023LinearPowerClosedFormConstantCase_holds_complex : rubi01_01_01_01Rule023LinearPowerClosedFormConstantCase.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_01Rule023LinearPowerClosedFormConstantCase_holds_of_laws FieldInterpretation.complex PowerExtension.complex
 
 end
@@ -245,7 +249,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi01_01_01_01Rule024LinearPowerSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_01_01Rule024LinearPowerSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi01_01_01_01Rule024LinearPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_01_01Rule024LinearPowerSubstitution .complex :=
+theorem rubi01_01_01_01Rule024LinearPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_01_01Rule024LinearPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
@@ -259,15 +263,15 @@ theorem OSR.Rubi.rubi01_01_01_01Rule023LinearPowerClosedForm_holds_complex_integ
     (by simp [rubi01_01_01_01Rule023LinearPowerClosedForm, rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate]) (by simp)
     rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_01_01Rule023LinearPowerClosedForm_holds_complex : rubi01_01_01_01Rule023LinearPowerClosedForm.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_01_01Rule023LinearPowerClosedForm_holds_complex : rubi01_01_01_01Rule023LinearPowerClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate) rfl []
     (by simp [rubi01_01_01_01Rule023LinearPowerClosedForm, rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate]) (by simp)
-    rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate_holds_complex
+    rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_01_01Rule023LinearPowerClosedForm_holds_real : rubi01_01_01_01Rule023LinearPowerClosedForm.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_01_01Rule023LinearPowerClosedForm_holds_real : rubi01_01_01_01Rule023LinearPowerClosedForm.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate) rfl []
     (by simp [rubi01_01_01_01Rule023LinearPowerClosedForm, rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate]) (by simp)
-    rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate_holds_real
+    rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_01_01Rule023LinearPowerClosedForm_holds_real_integer_exponents : rubi01_01_01_01Rule023LinearPowerClosedForm.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_01_01Rule023LinearPowerClosedFormNondegenerate) rfl []

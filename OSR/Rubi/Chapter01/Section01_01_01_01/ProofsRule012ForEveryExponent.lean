@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To038WithFunctionFactor
 public import OSR.Toolkit.PowersOfXOutOfSums
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ArbitraryFactor
 import OSR.Toolkit.LawsWithHeads
@@ -131,8 +132,8 @@ def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWitho
 /-- The heads `rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor` uses, with their registered meanings. -/
 def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor.heads : List HeadSemantics := []
 
-theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor_holds_real : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor.heads .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {} (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChange_holds_real)
+theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor_holds_real : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor.heads .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {} (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChange_holds_real.off_all_cuts_real)
 
 /-- For an exponent `p` that is not an integer, over ℝ: the powers of the absolute values. The rule holds for `x < 0`, too. -/
 def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBases : CalculusRule := { rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting with
@@ -196,8 +197,8 @@ def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsol
 /-- The heads `rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor` uses, with their registered meanings. -/
 def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor.heads : List HeadSemantics := []
 
-theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor_holds_real : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor.heads .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {} (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBases_holds_real)
+theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor_holds_real : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor.heads .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {} (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBases_holds_real.off_all_cuts_real)
 
 /-- Where `x > 0` and the sum is positive, the integrand has a value. -/
 theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_eventually_defined_of_pos (E : HeadInterpretation ℝ) (env : String → ℝ) {y : ℝ} (he : 0 < env "e") (hy : 0 < y)
@@ -232,8 +233,8 @@ def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPosit
 /-- The heads `rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable` uses, with their registered meanings. -/
 def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable.heads : List HeadSemantics := []
 
-theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable_holds_real : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable.heads .real := by
-  refine holdsForAllExponentsWithHeads_real_of_reductionAt_pos rfl rfl rfl (by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable.heads]) (fun E env hcs t ht => ?_)
+theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable_holds_real : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable.heads .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_real_of_reductionAt_pos rfl rfl rfl (by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable.heads]) (fun E env hcs t ht => ?_)
     fun E env hcs t ht hF => ?_
   · simp [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hcs
     obtain ⟨he, ha, h1⟩ := hcs
@@ -279,8 +280,8 @@ def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayF
 /-- The heads `rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts` uses, with their registered meanings. -/
 def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
-theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts_holds_real : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.heads .real := by
-  refine holdsForAllExponentsWithHeads_real_of_reductionAt_pos rfl rfl rfl (by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.heads]) (fun E env hcs t ht => ?_)
+theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts_holds_real : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.heads .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_real_of_reductionAt_pos rfl rfl rfl (by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.heads]) (fun E env hcs t ht => ?_)
     fun E env hcs t ht hF => ?_
   · simp [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.toInt?_eq] at hcs ht
     obtain ⟨he, ha, hb, hc, -⟩ := hcs
@@ -299,8 +300,8 @@ theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingA
     simp [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at he
     exact rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_at_point_of_pos E env he ht hF
 
-theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts_holds_complex : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.heads .complex := by
-  refine holdsForAllExponentsWithHeads_complex_of_reductionAt_slitPlane rfl rfl rfl (by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.heads]) fun E env hcs t ht hF => ?_
+theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts_holds_off_all_cuts : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.HoldsOffAllCutsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.heads .complex := by
+  refine holdsOffAllCutsWithHeads_complex_of_reductionAt_slitPlane rfl rfl rfl (by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.heads]) fun E env hcs t ht hF => ?_
   simp [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hcs
   obtain ⟨he, ha, hb, hc, hr, hs1, hs2, hs3, ht1, ht2, ht3⟩ := hcs
   have he' : 0 < (env "e").re ∧ (env "e").im = 0 := ⟨he.2.2, he.2.1⟩
@@ -329,6 +330,8 @@ theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingA
   refine powerMovesOut_complex_of_isInSector (D := min 1 (1 - r.re)) (Complex.ext rfl hr1) hv hr2 hD1 hD2 (by linarith [min_le_right 1 (1 - r.re)]) ?_
   exact ((isInSector_const _ ha).add hw (isInSector_term h0 hb hs8 (by linarith) (le_min (by linarith) (by linarith)))).add hw (isInSector_term h0 hc ht8 (by linarith) (le_min (by linarith) (by linarith)))
 
+theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts_holds_complex : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts_holds_off_all_cuts
+
 /-- `rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts` for every function `u(x)`, over ℂ. -/
 def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor : CalculusRule := { rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor with
   id := rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting.id ++ "AwayFromBranchCutsFunctionFactor"
@@ -349,8 +352,8 @@ def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayF
 /-- The heads `rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor` uses, with their registered meanings. -/
 def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor.heads : List HeadSemantics := []
 
-theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor_holds_complex : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor.heads .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (r := { rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts with offCutReal := [] }) (by decide) {} rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts_holds_complex
+theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor_holds_complex : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (r := { rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts with offCutReal := [] }) (by decide) {} rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCuts_holds_off_all_cuts
 
 /-- With `r = 4` and `p = 1/2`, `(x^4)^(1/2)` is the integrand. -/
 def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample : String → ℂ := fun s => if s = "u" ∨ s = "e" ∨ s = "a" then 1 else if s = "r" then 4 else if s = "s" then 2 else if s = "p" then 2⁻¹ else 0
@@ -371,13 +374,7 @@ theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_
 
 /-- Over ℂ, at `u = e = a = 1`, `r = 4`, `s = 2`, `p = 1/2`, the others `0`, `x = 1 + 2 i`: the integrand is `3 - 4 i`, the new one `-3 + 4 i`. -/
 theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable_not_holds_complex : ¬rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable.heads .complex :=
-  not_holdsForAllExponentsWithHeads_complex_of_not_reductionAt rfl rfl rfl rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample (t := 1 + 2 * Complex.I) (by simp [Complex.mem_slitPlane_iff])
-    fun E => ⟨by
-      norm_num [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex],
-      rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_eventually_defined (fun _ _ => Iff.rfl) rfl, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_not_reductionAt rfl⟩
-
-theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable_not_holds_with_principal_values : ¬rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable.HoldsWithPrincipalValuesWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable.heads .complex :=
-  not_holdsWithPrincipalValuesWithHeads_of_not_reductionAt rfl rfl rfl rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample (fun _ => by constants_off_cuts [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting]) (t := 1 + 2 * Complex.I) (by simp [Complex.mem_slitPlane_iff])
+  not_holdsForAllExponentsWithHeads_of_not_reductionAt rfl rfl rfl rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample (fun _ => by constants_off_cuts [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting]) (t := 1 + 2 * Complex.I) (by simp [Complex.mem_slitPlane_iff])
     fun E => ⟨by
       norm_num [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingPositiveVariable, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex],
       rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_eventually_defined (fun _ _ => Iff.rfl) rfl, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_not_reductionAt rfl⟩
@@ -395,26 +392,12 @@ theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingW
   exact ⟨.inl h0, .inr (.inr (.inr (.inr (.inr h1)))), .inr (.inr (.inr (.inr (.inr h2)))), .inr (.inr (.inr (.inr (.inr h1)))), .inr (.inr (.inr (.inr (.inr h2)))), by simp⟩
 
 /-- Over ℂ, at `u = e = a = 1`, `r = 4`, `s = 2`, `p = 1/2`, the others `0`, `x = 1 + 2 i`: the integrand is `3 - 4 i`, the new one `-3 + 4 i`. -/
-theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChange_not_holds_complex : ¬rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChange.HoldsForAllExponents .complex := fun h =>
+theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChange_not_holds_off_all_cuts : ¬rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChange.HoldsOffAllCuts .complex := fun h =>
   rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_not_reductionAt rfl (h rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample (rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChange_conditions_hold (fun _ _ => Iff.rfl) rfl) (1 + 2 * Complex.I) (rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_eventually_defined (fun _ _ => Iff.rfl) rfl))
 
 /-- Over ℂ, at `u(x) = e = a = 1`, `r = 4`, `s = 2`, `p = 1/2`, the others `0`, `x = 1 + 2 i`: the integrand is `3 - 4 i`, the new one `-3 + 4 i`. -/
 theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor_not_holds_complex : ¬rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor.heads .complex := by
-  refine not_holdsForAllExponentsWithHeads_nil_complex_of_not_reductionAt (functionsEqualOne ℂ) rfl rfl rfl rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample (t := 1 + 2 * Complex.I)
-    (rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChange_conditions_hold (fun _ _ => Iff.rfl) rfl) ?_ ?_
-  · refine (rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_eventually_defined (P := PowerExtension.complexWithHeads (functionsEqualOne ℂ)) (fun _ _ => Iff.rfl) rfl).mono fun v h => ?_
-    simp [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting, DefinedWithPowers, evalWithPowers] at h
-    simp [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers]
-    exact ⟨⟨trivial, h.1⟩, h.2⟩
-  · have hP : (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).pow = fun u p => u ^ p := rfl
-    have hu : ∀ l, (FieldInterpretation.complex.withHeadInterpretation (functionsEqualOne ℂ)).ext.fn "u" l = 1 := fun _ => rfl
-    refine not_reductionAt_of_value_ne' (fun Φ v => by simp [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample, evalWithPowers, assignmentWithIntegralValues, hP]) ?_
-    have e : (2 : ℂ)⁻¹ * 4 = 2 := by norm_num
-    simp [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample, evalWithPowers, hP, hu, e]
-    exact fourth_power_root_ne
-
-theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor_not_holds_with_principal_values : ¬rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor.HoldsWithPrincipalValuesWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor.heads .complex := by
-  refine not_holdsWithPrincipalValuesWithHeads_nil_of_not_reductionAt (functionsEqualOne ℂ) rfl rfl rfl rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample (by constants_off_cuts [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting]) (t := 1 + 2 * Complex.I)
+  refine not_holdsForAllExponentsWithHeads_nil_of_not_reductionAt (functionsEqualOne ℂ) rfl rfl rfl rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample (by constants_off_cuts [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChangeFunctionFactor, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingSample, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting]) (t := 1 + 2 * Complex.I)
     (rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingWithoutSignChange_conditions_hold (fun _ _ => Iff.rfl) rfl) ?_ ?_
   · refine (rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_eventually_defined (P := PowerExtension.complexWithHeads (functionsEqualOne ℂ)) (fun _ _ => Iff.rfl) rfl).mono fun v h => ?_
     simp [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting, DefinedWithPowers, evalWithPowers] at h
@@ -431,8 +414,8 @@ theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingW
 def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingRealSample : String → ℝ := fun s => if s = "e" ∨ s = "a" then 1 else if s = "b" then 2 else if s = "r" then -1 else if s = "p" then 2⁻¹ else 0
 
 /-- Over ℝ, at `u(x) = e = a = 1`, `b = 2`, `r = -1`, `p = 1/2`, the others `0`, and `x = -1`: the integrand is `1`, the new one has no value. -/
-theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor_not_holds_real : ¬rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor.heads .real := by
-  refine not_holdsForAllExponentsWithHeads_nil_real_of_not_reductionAt (functionsEqualOne ℝ) rfl rfl rfl rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingRealSample (t := -1) ?_ ?_ fun h => ?_
+theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor_not_holds_real : ¬rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor.heads .real := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts_real <| by
+  refine not_holdsOffAllCutsWithHeads_nil_real_of_not_reductionAt (functionsEqualOne ℝ) rfl rfl rfl rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingRealSample (t := -1) ?_ ?_ fun h => ?_
   · norm_num [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAwayFromBranchCutsFunctionFactor, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingRealSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real]
   · filter_upwards [gt_mem_nhds (show (-1 : ℝ) < -2⁻¹ by norm_num)] with v hv
     have h0 : v ≠ 0 := by rintro rfl; norm_num at hv
@@ -456,7 +439,7 @@ theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingA
 def rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesSample : String → ℂ := fun s => if s = "u" ∨ s = "e" ∨ s = "a" ∨ s = "r" then 1 else if s = "p" then 2⁻¹ else 0
 
 /-- Over ℂ, at `u = e = a = r = 1`, `p = 1/2`, the others `0`, and `x = i`: the integrand is a root of `i`, the new integrand is `1`. -/
-theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBases_not_holds_complex : ¬rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBases.HoldsForAllExponents .complex := fun h => by
+theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBases_not_holds_complex : ¬rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBases.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| fun h => by
   refine not_reductionAt_of_value_ne (I := FieldInterpretation.complex) (P := PowerExtension.complex) (env := rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesSample) (x := "x") (n := "I1") (F := rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting.body)
     (H := (.app2 .mul (.app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m"))) (.pow (.app1 .abs (.var "x")) (.app2 .mul (.var "p") (.var "r")))) (.pow (.app1 .abs (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.app2 .add (.var "s") (.app2 .mul (.int (-1)) (.var "r")))))) (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .add (.var "t") (.app2 .mul (.int (-1)) (.var "r"))))))) (.var "p")))) (t := Complex.I) (by decide) ?_ (h rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesSample ?_ Complex.I ?_)
   · have hP : PowerExtension.complex.pow = fun u p => u ^ p := rfl
@@ -470,14 +453,14 @@ theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingA
     simp [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBases, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesSample, DefinedWithPowers, evalWithPowers, hD, hP, hv]
 
 /-- Over ℂ, at `u(x) = e = a = r = 1`, `p = 1/2`, the others `0`, and `x = i`: the integrand is a root of `i`, the new integrand is `1`. -/
-theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor_not_holds_complex : ¬rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor.heads .complex := by
+theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor_not_holds_complex : ¬rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
   have hP : (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).pow = fun u p => u ^ p := rfl
   have hD : ∀ u p : ℂ, (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined u p ↔ u ∈ Complex.slitPlane ∨ (u ≠ 0 ∧ ∃ k : ℤ, p = k) :=
     fun _ _ => Iff.rfl
   have ha : ∀ z, (FieldInterpretation.complex.withHeadInterpretation (functionsEqualOne ℂ)).fn .abs z = (‖z‖ : ℂ) := fun _ => rfl
   have hu : ∀ l, (FieldInterpretation.complex.withHeadInterpretation (functionsEqualOne ℂ)).ext.fn "u" l = 1 := fun _ => rfl
   have hu' : ∀ l, (FieldInterpretation.complex.withHeadInterpretation (functionsEqualOne ℂ)).ext.fnDefined "u" l := fun _ => trivial
-  refine not_holdsForAllExponentsWithHeads_nil_complex_of_not_reductionAt (functionsEqualOne ℂ) rfl rfl rfl rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesSample (t := Complex.I) ?_ ?_ ?_
+  refine not_holdsOffAllCutsWithHeads_nil_complex_of_not_reductionAt (functionsEqualOne ℂ) rfl rfl rfl rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesSample (t := Complex.I) ?_ ?_ ?_
   · simp [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.toInt?_eq, two_inv_ne_int]
   · filter_upwards [Complex.isOpen_slitPlane.mem_nhds (show Complex.I ∈ Complex.slitPlane by simp [Complex.mem_slitPlane_iff])] with v hv
     simp [rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesFunctionFactor, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting, rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewritingAbsoluteBasesSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, hD, hP, hu', hv]

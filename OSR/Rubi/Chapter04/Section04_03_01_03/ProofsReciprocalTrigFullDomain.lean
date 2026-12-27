@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_03.StatedOffCutFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.ReciprocalPowerAcrossCut
 import OSR.Toolkit.ReciprocalTrigCutInstances
@@ -24,7 +26,7 @@ noncomputable def rubi04_03_01_03Rule004CscPowerTimesPowerOfLinearInTanRewriting
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_03_01_03Rule004CscPowerTimesPowerOfLinearInTanRewritingFullSourceDomain_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_01_03Rule004CscPowerTimesPowerOfLinearInTanRewritingFullSourceDomain.heads rubi04_03_01_03Rule004CscPowerTimesPowerOfLinearInTanRewritingFullSourceDomain .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_01_03Rule004CscPowerTimesPowerOfLinearInTanRewritingFullSourceDomain.heads rubi04_03_01_03Rule004CscPowerTimesPowerOfLinearInTanRewritingFullSourceDomain .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_03_01_03Rule004CscPowerTimesPowerOfLinearInTanRewritingFullSourceDomain.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

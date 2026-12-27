@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_07Version4_16.StatedLocallyConstantFactor
 public import OSR.Toolkit.ZeroPolynomialCoefficients
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.ComplexSquareRoots
 
@@ -26,7 +28,7 @@ def rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingZe
 noncomputable def rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingZeroCoefficients.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingZeroCoefficients_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingZeroCoefficients.heads rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingZeroCoefficients .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingZeroCoefficients.heads rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingZeroCoefficients .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingZeroCoefficients.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingZeroCoefficients, rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting] at hc hF ⊢
@@ -58,7 +60,7 @@ def rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRew
 noncomputable def rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingZeroCoefficients.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingZeroCoefficients_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingZeroCoefficients.heads rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingZeroCoefficients .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingZeroCoefficients.heads rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingZeroCoefficients .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingZeroCoefficients.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingZeroCoefficients, rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting] at hc hF ⊢

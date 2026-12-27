@@ -4,6 +4,7 @@ public import OSR.Calculus
 public import OSR.Expr
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Registry
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules003To079AndUnreleasedRules076To079
 public import OSR.Toolkit.LawsWithHeads

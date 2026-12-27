@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_05_01.StatedRules001To036
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReciprocalRoots
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter05.Section05_05_01.ProofsRules025To026AndUnreleasedRules033To034OfXPowerAndQuadraticBinomialPowerByParts
 import OSR.Toolkit.InverseSecantSubstitution
 import OSR.Toolkit.ReciprocalQuadratic
@@ -100,7 +102,7 @@ theorem rubi05_05_01Rule023XTimesQuadraticBinomialPowerTimesLinearInArcsecReduct
     (.real E) (fun _ h => ⟨h, fun h => squareRootDefinedAndNonzero_real_iff_pos.2 (by rw [← mul_pow]; positivity)⟩) fun _ => rfl⟩
 
 /-- Off the branch cut of `√(c² x²)`. -/
-theorem rubi05_05_01Rule023XTimesQuadraticBinomialPowerTimesLinearInArcsecReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule023XTimesQuadraticBinomialPowerTimesLinearInArcsecReduction.heads rubi05_05_01Rule023XTimesQuadraticBinomialPowerTimesLinearInArcsecReduction .complex :=
+theorem rubi05_05_01Rule023XTimesQuadraticBinomialPowerTimesLinearInArcsecReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule023XTimesQuadraticBinomialPowerTimesLinearInArcsecReduction.heads rubi05_05_01Rule023XTimesQuadraticBinomialPowerTimesLinearInArcsecReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_01Rule023XTimesQuadraticBinomialPowerTimesLinearInArcsecReduction.heads], fun E _ => ⟨Section05_05_01.branchCutsAreThin_sq_under_conditions (by decide),
     rubi05_05_01Rule023XTimesQuadraticBinomialPowerTimesLinearInArcsecReduction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (.complex E)
       (fun _ h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).imp id fun h _ => squareRootDefinedAndNonzero_complex_iff_mem_slitPlane.2 (by
@@ -177,7 +179,7 @@ theorem rubi05_05_01Rule024XTimesQuadraticBinomialPowerTimesLinearInArccscReduct
     (.real E) (fun _ h => ⟨h, fun h => squareRootDefinedAndNonzero_real_iff_pos.2 (by rw [← mul_pow]; positivity)⟩) fun _ => rfl⟩
 
 /-- Off the branch cut of `√(c² x²)`. -/
-theorem rubi05_05_01Rule024XTimesQuadraticBinomialPowerTimesLinearInArccscReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule024XTimesQuadraticBinomialPowerTimesLinearInArccscReduction.heads rubi05_05_01Rule024XTimesQuadraticBinomialPowerTimesLinearInArccscReduction .complex :=
+theorem rubi05_05_01Rule024XTimesQuadraticBinomialPowerTimesLinearInArccscReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule024XTimesQuadraticBinomialPowerTimesLinearInArccscReduction.heads rubi05_05_01Rule024XTimesQuadraticBinomialPowerTimesLinearInArccscReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_01Rule024XTimesQuadraticBinomialPowerTimesLinearInArccscReduction.heads], fun E _ => ⟨Section05_05_01.branchCutsAreThin_sq_under_conditions (by decide),
     rubi05_05_01Rule024XTimesQuadraticBinomialPowerTimesLinearInArccscReduction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (.complex E)
       (fun _ h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).imp id fun h _ => squareRootDefinedAndNonzero_complex_iff_mem_slitPlane.2 (by

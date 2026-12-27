@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_03.Lemmas
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
@@ -185,8 +187,10 @@ theorem rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate_
 theorem rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate_holds_real : rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate_holds_complex : rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate_holds_off_all_cuts : rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate_holds_complex : rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate_holds_off_all_cuts
 
 /-- #9: raising the exponent of `a + b x^n`, when `n (p + q + 2) + 1 = 0`. -/
 theorem rubi01_01_03_03Rule012TwoBinomialPowersReduction_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P) :
@@ -232,7 +236,7 @@ theorem rubi01_01_03_03Rule012TwoBinomialPowersReduction_holds_of_laws (I : Fiel
 theorem rubi01_01_03_03Rule012TwoBinomialPowersReduction_holds_real : rubi01_01_03_03Rule012TwoBinomialPowersReduction.HoldsForAllExponents .real :=
   rubi01_01_03_03Rule012TwoBinomialPowersReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_03_03Rule012TwoBinomialPowersReduction_holds_complex : rubi01_01_03_03Rule012TwoBinomialPowersReduction.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_03Rule012TwoBinomialPowersReduction_holds_complex : rubi01_01_03_03Rule012TwoBinomialPowersReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_03Rule012TwoBinomialPowersReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -316,15 +320,15 @@ theorem OSR.Rubi.rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedForm_hold
     (by simp [rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedForm, rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate]) (by simp)
     rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedForm_holds_complex : rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedForm.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedForm_holds_complex : rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate) rfl []
     (by simp [rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedForm, rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate]) (by simp)
-    rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate_holds_complex
+    rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedForm_holds_real : rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedForm.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedForm_holds_real : rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedForm.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate) rfl []
     (by simp [rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedForm, rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate]) (by simp)
-    rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate_holds_real
+    rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedForm_holds_real_integer_exponents : rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedForm.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate) rfl []

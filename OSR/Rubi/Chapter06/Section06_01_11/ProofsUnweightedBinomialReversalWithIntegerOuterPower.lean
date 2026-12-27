@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter06.Section06_01_11.StatedRules001To022
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombination
 
 @[expose] public section
@@ -52,7 +54,7 @@ private theorem rubi06_01_11Rule007BinomialPowerTimesSinhRewritingWithIntegerOut
 theorem rubi06_01_11Rule007BinomialPowerTimesSinhRewritingWithIntegerOuterPower_holds_real : rubi06_01_11Rule007BinomialPowerTimesSinhRewritingWithIntegerOuterPower.HoldsForAllExponents .real :=
   rubi06_01_11Rule007BinomialPowerTimesSinhRewritingWithIntegerOuterPower_holds_of_laws .real
 
-theorem rubi06_01_11Rule007BinomialPowerTimesSinhRewritingWithIntegerOuterPower_holds_complex : rubi06_01_11Rule007BinomialPowerTimesSinhRewritingWithIntegerOuterPower.HoldsForAllExponents .complex :=
+theorem rubi06_01_11Rule007BinomialPowerTimesSinhRewritingWithIntegerOuterPower_holds_complex : rubi06_01_11Rule007BinomialPowerTimesSinhRewritingWithIntegerOuterPower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_11Rule007BinomialPowerTimesSinhRewritingWithIntegerOuterPower_holds_of_laws .complex
 
 /-- Reversing the binomial splits only the outer integer power. -/
@@ -75,7 +77,7 @@ private theorem rubi06_01_11Rule008BinomialPowerTimesCoshRewritingWithIntegerOut
 theorem rubi06_01_11Rule008BinomialPowerTimesCoshRewritingWithIntegerOuterPower_holds_real : rubi06_01_11Rule008BinomialPowerTimesCoshRewritingWithIntegerOuterPower.HoldsForAllExponents .real :=
   rubi06_01_11Rule008BinomialPowerTimesCoshRewritingWithIntegerOuterPower_holds_of_laws .real
 
-theorem rubi06_01_11Rule008BinomialPowerTimesCoshRewritingWithIntegerOuterPower_holds_complex : rubi06_01_11Rule008BinomialPowerTimesCoshRewritingWithIntegerOuterPower.HoldsForAllExponents .complex :=
+theorem rubi06_01_11Rule008BinomialPowerTimesCoshRewritingWithIntegerOuterPower_holds_complex : rubi06_01_11Rule008BinomialPowerTimesCoshRewritingWithIntegerOuterPower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_11Rule008BinomialPowerTimesCoshRewritingWithIntegerOuterPower_holds_of_laws .complex
 
 end OSR.Rubi

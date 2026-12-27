@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_03.StatedRules003To034
 public import OSR.Toolkit.CutResultLaws
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.Nonconstant
@@ -152,8 +154,8 @@ theorem rubi05_01_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsi
       (inv_ne_zero (L.root_ne_zero (ic.arcsin_root _ h2) k.2.1)))⟩
 
 /-- Off the branch cut of the logarithm in the result. -/
-theorem rubi05_01_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinClosedForm.heads rubi05_01_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_01_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinClosedForm.heads]) (fun E _ => rubi05_01_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinClosedForm_branch_cuts_thin_complex E)
+theorem rubi05_01_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinClosedForm.heads rubi05_01_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_01_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinClosedForm.heads]) (fun E _ => rubi05_01_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinClosedForm_branch_cuts_thin_complex E)
     fun E _ env hc t hF => ?_
   simp only [rubi05_01_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinClosedForm, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢
@@ -203,8 +205,8 @@ theorem rubi05_01_03Rule004OneOverProductOfSqrtQuadraticBinomialAndLinearInArcco
       (inv_ne_zero (L.root_ne_zero (ic.arcsin_root _ ((ic.arccos_iff _).1 h2)) k.2.1)))⟩
 
 /-- Off the branch cut of the logarithm in the result. -/
-theorem rubi05_01_03Rule004OneOverProductOfSqrtQuadraticBinomialAndLinearInArccosClosedFormCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule004OneOverProductOfSqrtQuadraticBinomialAndLinearInArccosClosedFormCorrected.heads rubi05_01_03Rule004OneOverProductOfSqrtQuadraticBinomialAndLinearInArccosClosedFormCorrected .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_01_03Rule004OneOverProductOfSqrtQuadraticBinomialAndLinearInArccosClosedFormCorrected.heads]) (fun E _ => rubi05_01_03Rule004OneOverProductOfSqrtQuadraticBinomialAndLinearInArccosClosedFormCorrected_branch_cuts_thin_complex E)
+theorem rubi05_01_03Rule004OneOverProductOfSqrtQuadraticBinomialAndLinearInArccosClosedFormCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule004OneOverProductOfSqrtQuadraticBinomialAndLinearInArccosClosedFormCorrected.heads rubi05_01_03Rule004OneOverProductOfSqrtQuadraticBinomialAndLinearInArccosClosedFormCorrected .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_01_03Rule004OneOverProductOfSqrtQuadraticBinomialAndLinearInArccosClosedFormCorrected.heads]) (fun E _ => rubi05_01_03Rule004OneOverProductOfSqrtQuadraticBinomialAndLinearInArccosClosedFormCorrected_branch_cuts_thin_complex E)
     fun E _ env hc t hF => ?_
   simp only [rubi05_01_03Rule004OneOverProductOfSqrtQuadraticBinomialAndLinearInArccosClosedFormCorrected, rubi05_01_03Rule004OneOverProductOfSqrtQuadraticBinomialAndLinearInArccosClosedForm, rubi05_01_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArcsinClosedForm, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢

@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules003To104
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules055To061
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules023To069
 public import OSR.Toolkit.ImaginaryVariable
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BracketMoves
 import OSR.Toolkit.ReductionFormula
 
@@ -22,55 +24,55 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 theorem rubi04_07_09Rule023LinearPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule023LinearPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated.heads rubi04_07_09Rule023LinearPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule023LinearPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
-theorem rubi04_07_09Rule023LinearPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule023LinearPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated.heads rubi04_07_09Rule023LinearPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated .complex :=
+theorem rubi04_07_09Rule023LinearPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule023LinearPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated.heads rubi04_07_09Rule023LinearPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule023LinearPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
 theorem rubi04_07_09Rule024LinearPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule024LinearPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated.heads rubi04_07_09Rule024LinearPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule024LinearPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
-theorem rubi04_07_09Rule024LinearPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule024LinearPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated.heads rubi04_07_09Rule024LinearPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated .complex :=
+theorem rubi04_07_09Rule024LinearPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule024LinearPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated.heads rubi04_07_09Rule024LinearPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule024LinearPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
 theorem rubi04_07_09Rule033LinearPowerTimesCosPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule033LinearPowerTimesCosPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated.heads rubi04_07_09Rule033LinearPowerTimesCosPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule033LinearPowerTimesCosPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
-theorem rubi04_07_09Rule033LinearPowerTimesCosPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule033LinearPowerTimesCosPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated.heads rubi04_07_09Rule033LinearPowerTimesCosPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated .complex :=
+theorem rubi04_07_09Rule033LinearPowerTimesCosPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule033LinearPowerTimesCosPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated.heads rubi04_07_09Rule033LinearPowerTimesCosPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule033LinearPowerTimesCosPowerTimesPowerOfFunctionOfLinearOverLinearInSinUnevaluated.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
 theorem rubi04_07_09Rule034LinearPowerTimesSinPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule034LinearPowerTimesSinPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated.heads rubi04_07_09Rule034LinearPowerTimesSinPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule034LinearPowerTimesSinPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
-theorem rubi04_07_09Rule034LinearPowerTimesSinPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule034LinearPowerTimesSinPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated.heads rubi04_07_09Rule034LinearPowerTimesSinPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated .complex :=
+theorem rubi04_07_09Rule034LinearPowerTimesSinPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule034LinearPowerTimesSinPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated.heads rubi04_07_09Rule034LinearPowerTimesSinPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule034LinearPowerTimesSinPowerTimesPowerOfFunctionOfLinearOverLinearInCosUnevaluated.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
 theorem rubi04_07_09Rule057XPowerTimesTwoPowersOfSinOfFunctionRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule057XPowerTimesTwoPowersOfSinOfFunctionRewriting.heads rubi04_07_09Rule057XPowerTimesTwoPowersOfSinOfFunctionRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule057XPowerTimesTwoPowersOfSinOfFunctionRewriting.heads], fun _ _ => mul_assoc_integral (by decide)⟩
 
-theorem rubi04_07_09Rule057XPowerTimesTwoPowersOfSinOfFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule057XPowerTimesTwoPowersOfSinOfFunctionRewriting.heads rubi04_07_09Rule057XPowerTimesTwoPowersOfSinOfFunctionRewriting .complex :=
+theorem rubi04_07_09Rule057XPowerTimesTwoPowersOfSinOfFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule057XPowerTimesTwoPowersOfSinOfFunctionRewriting.heads rubi04_07_09Rule057XPowerTimesTwoPowersOfSinOfFunctionRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule057XPowerTimesTwoPowersOfSinOfFunctionRewriting.heads], fun _ _ => mul_assoc_integral (by decide)⟩
 
 theorem rubi04_07_09Rule058XPowerTimesTwoPowersOfCosOfFunctionRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule058XPowerTimesTwoPowersOfCosOfFunctionRewriting.heads rubi04_07_09Rule058XPowerTimesTwoPowersOfCosOfFunctionRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule058XPowerTimesTwoPowersOfCosOfFunctionRewriting.heads], fun _ _ => mul_assoc_integral (by decide)⟩
 
-theorem rubi04_07_09Rule058XPowerTimesTwoPowersOfCosOfFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule058XPowerTimesTwoPowersOfCosOfFunctionRewriting.heads rubi04_07_09Rule058XPowerTimesTwoPowersOfCosOfFunctionRewriting .complex :=
+theorem rubi04_07_09Rule058XPowerTimesTwoPowersOfCosOfFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule058XPowerTimesTwoPowersOfCosOfFunctionRewriting.heads rubi04_07_09Rule058XPowerTimesTwoPowersOfCosOfFunctionRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule058XPowerTimesTwoPowersOfCosOfFunctionRewriting.heads], fun _ _ => mul_assoc_integral (by decide)⟩
 
 theorem rubi04_07_09Rule061XPowerTimesPowerOfSinOfFunctionTimesPowerOfCosOfFunctionRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule061XPowerTimesPowerOfSinOfFunctionTimesPowerOfCosOfFunctionRewriting.heads rubi04_07_09Rule061XPowerTimesPowerOfSinOfFunctionTimesPowerOfCosOfFunctionRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule061XPowerTimesPowerOfSinOfFunctionTimesPowerOfCosOfFunctionRewriting.heads], fun _ _ => mul_assoc_integral (by decide)⟩
 
-theorem rubi04_07_09Rule061XPowerTimesPowerOfSinOfFunctionTimesPowerOfCosOfFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule061XPowerTimesPowerOfSinOfFunctionTimesPowerOfCosOfFunctionRewriting.heads rubi04_07_09Rule061XPowerTimesPowerOfSinOfFunctionTimesPowerOfCosOfFunctionRewriting .complex :=
+theorem rubi04_07_09Rule061XPowerTimesPowerOfSinOfFunctionTimesPowerOfCosOfFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule061XPowerTimesPowerOfSinOfFunctionTimesPowerOfCosOfFunctionRewriting.heads rubi04_07_09Rule061XPowerTimesPowerOfSinOfFunctionTimesPowerOfCosOfFunctionRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule061XPowerTimesPowerOfSinOfFunctionTimesPowerOfCosOfFunctionRewriting.heads], fun _ _ => mul_assoc_integral (by decide)⟩
 
 theorem rubi04_07_09Rule094FunctionTimesTwoSinPowersRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule094FunctionTimesTwoSinPowersRewriting.heads rubi04_07_09Rule094FunctionTimesTwoSinPowersRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule094FunctionTimesTwoSinPowersRewriting.heads], fun _ _ => mul_assoc_integral (by decide)⟩
 
-theorem rubi04_07_09Rule094FunctionTimesTwoSinPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule094FunctionTimesTwoSinPowersRewriting.heads rubi04_07_09Rule094FunctionTimesTwoSinPowersRewriting .complex :=
+theorem rubi04_07_09Rule094FunctionTimesTwoSinPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule094FunctionTimesTwoSinPowersRewriting.heads rubi04_07_09Rule094FunctionTimesTwoSinPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule094FunctionTimesTwoSinPowersRewriting.heads], fun _ _ => mul_assoc_integral (by decide)⟩
 
 theorem rubi04_07_09Rule095FunctionTimesTwoCosPowersRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule095FunctionTimesTwoCosPowersRewriting.heads rubi04_07_09Rule095FunctionTimesTwoCosPowersRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule095FunctionTimesTwoCosPowersRewriting.heads], fun _ _ => mul_assoc_integral (by decide)⟩
 
-theorem rubi04_07_09Rule095FunctionTimesTwoCosPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule095FunctionTimesTwoCosPowersRewriting.heads rubi04_07_09Rule095FunctionTimesTwoCosPowersRewriting .complex :=
+theorem rubi04_07_09Rule095FunctionTimesTwoCosPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule095FunctionTimesTwoCosPowersRewriting.heads rubi04_07_09Rule095FunctionTimesTwoCosPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule095FunctionTimesTwoCosPowersRewriting.heads], fun _ _ => mul_assoc_integral (by decide)⟩
 
 end
@@ -101,7 +103,7 @@ theorem rubi04_07_09Rule101SinOfSquareOfLinearInLogOfXPowerExpansion_holds_of_la
   refine eq_of_eq_add_mul_sub (-I.sin (d * (a + b * I.ln (c * P.pow x n)) ^ 2)) hq1 ?_
   ring
 
-theorem rubi04_07_09Rule101SinOfSquareOfLinearInLogOfXPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule101SinOfSquareOfLinearInLogOfXPowerExpansion.heads rubi04_07_09Rule101SinOfSquareOfLinearInLogOfXPowerExpansion .complex :=
+theorem rubi04_07_09Rule101SinOfSquareOfLinearInLogOfXPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule101SinOfSquareOfLinearInLogOfXPowerExpansion.heads rubi04_07_09Rule101SinOfSquareOfLinearInLogOfXPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule101SinOfSquareOfLinearInLogOfXPowerExpansion.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule101SinOfSquareOfLinearInLogOfXPowerExpansion.heads]) rubi04_07_09Rule101SinOfSquareOfLinearInLogOfXPowerExpansion (by decide) (by decide)
       (rubi04_07_09Rule101SinOfSquareOfLinearInLogOfXPowerExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
@@ -133,7 +135,7 @@ theorem rubi04_07_09Rule102CosOfSquareOfLinearInLogOfXPowerExpansion_holds_of_la
   refine eq_of_eq_add_mul_sub ((1) / 2) (H.exp hq1 (v := ι * d * (a + b * I.ln (c * P.pow x n)) ^ 2) (u := d * (a + b * I.ln (c * P.pow x n)) ^ 2) (by ring)) ?_
   ring
 
-theorem rubi04_07_09Rule102CosOfSquareOfLinearInLogOfXPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule102CosOfSquareOfLinearInLogOfXPowerExpansion.heads rubi04_07_09Rule102CosOfSquareOfLinearInLogOfXPowerExpansion .complex :=
+theorem rubi04_07_09Rule102CosOfSquareOfLinearInLogOfXPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule102CosOfSquareOfLinearInLogOfXPowerExpansion.heads rubi04_07_09Rule102CosOfSquareOfLinearInLogOfXPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule102CosOfSquareOfLinearInLogOfXPowerExpansion.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule102CosOfSquareOfLinearInLogOfXPowerExpansion.heads]) rubi04_07_09Rule102CosOfSquareOfLinearInLogOfXPowerExpansion (by decide) (by decide)
       (rubi04_07_09Rule102CosOfSquareOfLinearInLogOfXPowerExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
@@ -166,7 +168,7 @@ theorem rubi04_07_09Rule103XPowerTimesSinOfSquareOfLinearInLogOfXPowerExpansion_
   refine eq_of_eq_add_mul_sub (-(P.pow (e * x) m * I.sin (d * (a + b * I.ln (c * P.pow x n)) ^ 2))) hq1 ?_
   ring
 
-theorem rubi04_07_09Rule103XPowerTimesSinOfSquareOfLinearInLogOfXPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule103XPowerTimesSinOfSquareOfLinearInLogOfXPowerExpansion.heads rubi04_07_09Rule103XPowerTimesSinOfSquareOfLinearInLogOfXPowerExpansion .complex :=
+theorem rubi04_07_09Rule103XPowerTimesSinOfSquareOfLinearInLogOfXPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule103XPowerTimesSinOfSquareOfLinearInLogOfXPowerExpansion.heads rubi04_07_09Rule103XPowerTimesSinOfSquareOfLinearInLogOfXPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule103XPowerTimesSinOfSquareOfLinearInLogOfXPowerExpansion.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule103XPowerTimesSinOfSquareOfLinearInLogOfXPowerExpansion.heads]) rubi04_07_09Rule103XPowerTimesSinOfSquareOfLinearInLogOfXPowerExpansion (by decide) (by decide)
       (rubi04_07_09Rule103XPowerTimesSinOfSquareOfLinearInLogOfXPowerExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
@@ -198,7 +200,7 @@ theorem rubi04_07_09Rule104XPowerTimesCosOfSquareOfLinearInLogOfXPowerExpansion_
   refine eq_of_eq_add_mul_sub ((P.pow (e * x) m) / 2) (H.exp hq1 (v := ι * d * (a + b * I.ln (c * P.pow x n)) ^ 2) (u := d * (a + b * I.ln (c * P.pow x n)) ^ 2) (by ring)) ?_
   ring
 
-theorem rubi04_07_09Rule104XPowerTimesCosOfSquareOfLinearInLogOfXPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule104XPowerTimesCosOfSquareOfLinearInLogOfXPowerExpansion.heads rubi04_07_09Rule104XPowerTimesCosOfSquareOfLinearInLogOfXPowerExpansion .complex :=
+theorem rubi04_07_09Rule104XPowerTimesCosOfSquareOfLinearInLogOfXPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule104XPowerTimesCosOfSquareOfLinearInLogOfXPowerExpansion.heads rubi04_07_09Rule104XPowerTimesCosOfSquareOfLinearInLogOfXPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule104XPowerTimesCosOfSquareOfLinearInLogOfXPowerExpansion.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule104XPowerTimesCosOfSquareOfLinearInLogOfXPowerExpansion.heads]) rubi04_07_09Rule104XPowerTimesCosOfSquareOfLinearInLogOfXPowerExpansion (by decide) (by decide)
       (rubi04_07_09Rule104XPowerTimesCosOfSquareOfLinearInLogOfXPowerExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩

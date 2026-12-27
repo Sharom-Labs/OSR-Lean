@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersion4_16Rules074To075
 public import OSR.Toolkit.ScaledXPowersAcrossCut
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules089To105AndVersion4_16Rules074To075OfXPowerByRewriting
 
 @[expose] public section
@@ -29,8 +31,8 @@ def rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingIntegralXPowers : Cal
 noncomputable def rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewriting.heads
 
 theorem rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingIntegralXPowers_holds_complex :
-    rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewriting_holds_complex
+    rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut E [binomial("a", "b", .var "p")] (by
     simp only [List.mem_cons, List.not_mem_nil, or_false]
@@ -45,8 +47,8 @@ def rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingIntegralXPowers :
 noncomputable def rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewriting.heads
 
 theorem rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingIntegralXPowers_holds_complex :
-    rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewriting_holds_complex
+    rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut E [binomial("a1", "b1", .var "p"), binomial("a2", "b2", .var "p")] (by
     simp only [List.mem_cons, List.not_mem_nil, or_false]
@@ -61,8 +63,8 @@ def rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingIntegralXPowers : Cal
 noncomputable def rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewriting.heads
 
 theorem rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingIntegralXPowers_holds_complex :
-    rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewriting_holds_complex
+    rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut E [binomial("a", "b", .var "p")] (by
     simp only [List.mem_cons, List.not_mem_nil, or_false]
@@ -77,8 +79,8 @@ def rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingIntegralXPowers :
 noncomputable def rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewriting.heads
 
 theorem rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingIntegralXPowers_holds_complex :
-    rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewriting_holds_complex
+    rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut E [binomial("a1", "b1", .var "p"), binomial("a2", "b2", .var "p")] (by
     simp only [List.mem_cons, List.not_mem_nil, or_false]
@@ -93,8 +95,8 @@ def rubi01_01_03_02Rule102XPowerOverBinomialRewritingIntegralXPowers : CalculusR
 noncomputable def rubi01_01_03_02Rule102XPowerOverBinomialRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_01_03_02Rule102XPowerOverBinomialRewriting.heads
 
 theorem rubi01_01_03_02Rule102XPowerOverBinomialRewritingIntegralXPowers_holds_complex :
-    rubi01_01_03_02Rule102XPowerOverBinomialRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule102XPowerOverBinomialRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_03_02Rule102XPowerOverBinomialRewriting_holds_complex
+    rubi01_01_03_02Rule102XPowerOverBinomialRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule102XPowerOverBinomialRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_03_02Rule102XPowerOverBinomialRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut E [binomial("a", "b", .int (-1))] (by
     simp only [List.mem_cons, List.not_mem_nil, or_false]
@@ -109,8 +111,8 @@ def rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingIntegralXP
 noncomputable def rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewriting.heads
 
 theorem rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingIntegralXPowers_holds_complex :
-    rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewriting_holds_complex
+    rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut E [binomial("a", "b", .var "p")] (by
     simp only [List.mem_cons, List.not_mem_nil, or_false]
@@ -125,8 +127,8 @@ def rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingIntegr
 noncomputable def rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewriting.heads
 
 theorem rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingIntegralXPowers_holds_complex :
-    rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewriting_holds_complex
+    rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut E [binomial("a1", "b1", .var "p"), binomial("a2", "b2", .var "p")] (by
     simp only [List.mem_cons, List.not_mem_nil, or_false]

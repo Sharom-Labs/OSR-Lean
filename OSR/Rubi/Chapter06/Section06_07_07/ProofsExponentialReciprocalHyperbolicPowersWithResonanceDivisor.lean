@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.Hyperbolic
 import OSR.Toolkit.LawsWithHeads
@@ -82,7 +84,7 @@ theorem rubi06_07_07Rule013ExpTimesSechPowerReductionWithResonanceDivisor_holds_
       (TrigAndExpLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)⟩
 
 theorem rubi06_07_07Rule013ExpTimesSechPowerReductionWithResonanceDivisor_holds_complex :
-    rubi06_07_07Rule013ExpTimesSechPowerReductionWithResonanceDivisor.HoldsForAllExponentsWithHeads rubi06_07_07Rule013ExpTimesSechPowerReductionWithResonanceDivisor.heads .complex :=
+    rubi06_07_07Rule013ExpTimesSechPowerReductionWithResonanceDivisor.HoldsForAllExponentsWithHeads rubi06_07_07Rule013ExpTimesSechPowerReductionWithResonanceDivisor.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule013ExpTimesSechPowerReductionWithResonanceDivisor.heads], fun E _ =>
     rubi06_07_07Rule013ExpTimesSechPowerReductionWithResonanceDivisor_holds_of_laws _ _ (PowerDerivativeLaws.complexWithHeads E)
       (TrigAndExpLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)⟩
@@ -153,7 +155,7 @@ theorem rubi06_07_07Rule014ExpTimesCschPowerReductionWithResonanceDivisor_holds_
       (TrigAndExpLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)⟩
 
 theorem rubi06_07_07Rule014ExpTimesCschPowerReductionWithResonanceDivisor_holds_complex :
-    rubi06_07_07Rule014ExpTimesCschPowerReductionWithResonanceDivisor.HoldsForAllExponentsWithHeads rubi06_07_07Rule014ExpTimesCschPowerReductionWithResonanceDivisor.heads .complex :=
+    rubi06_07_07Rule014ExpTimesCschPowerReductionWithResonanceDivisor.HoldsForAllExponentsWithHeads rubi06_07_07Rule014ExpTimesCschPowerReductionWithResonanceDivisor.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule014ExpTimesCschPowerReductionWithResonanceDivisor.heads], fun E _ =>
     rubi06_07_07Rule014ExpTimesCschPowerReductionWithResonanceDivisor_holds_of_laws _ _ (PowerDerivativeLaws.complexWithHeads E)
       (TrigAndExpLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)⟩

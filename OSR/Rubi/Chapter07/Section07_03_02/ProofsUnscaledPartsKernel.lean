@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_02.StatedRules003To024
 import OSR.FractionalPower.Functions
 import OSR.FractionalPower.InverseFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 /-! # Integration by parts without distributing a power over a scaled variable -/
 
@@ -132,7 +134,7 @@ theorem rubi07_03_02Rule019XPowerTimesLinearInArctanhOfXPowerReductionWithUnscal
   parts_holds PowerDerivativeLaws.real PowerAlgebraLaws.real InverseFunctionDerivativeLaws.real false
 
 theorem rubi07_03_02Rule019XPowerTimesLinearInArctanhOfXPowerReductionWithUnscaledKernel_holds_complex :
-    rubi07_03_02Rule019XPowerTimesLinearInArctanhOfXPowerReductionWithUnscaledKernel.HoldsForAllExponents .complex :=
+    rubi07_03_02Rule019XPowerTimesLinearInArctanhOfXPowerReductionWithUnscaledKernel.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   parts_holds PowerDerivativeLaws.complex PowerAlgebraLaws.complex InverseFunctionDerivativeLaws.complex false
 
 /-- Integration by parts with the powers of `d x` and of `x` kept separate. -/
@@ -149,7 +151,7 @@ theorem rubi07_03_02Rule019XPowerTimesLinearInArctanhOfXPowerReductionListCopyWi
   parts_holds PowerDerivativeLaws.real PowerAlgebraLaws.real InverseFunctionDerivativeLaws.real false
 
 theorem rubi07_03_02Rule019XPowerTimesLinearInArctanhOfXPowerReductionListCopyWithUnscaledKernel_holds_complex :
-    rubi07_03_02Rule019XPowerTimesLinearInArctanhOfXPowerReductionListCopyWithUnscaledKernel.HoldsForAllExponents .complex :=
+    rubi07_03_02Rule019XPowerTimesLinearInArctanhOfXPowerReductionListCopyWithUnscaledKernel.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   parts_holds PowerDerivativeLaws.complex PowerAlgebraLaws.complex InverseFunctionDerivativeLaws.complex false
 
 /-- Integration by parts with the powers of `d x` and of `x` kept separate. -/
@@ -166,7 +168,7 @@ theorem rubi07_03_02Rule020XPowerTimesLinearInArccothOfXPowerReductionWithUnscal
   parts_holds PowerDerivativeLaws.real PowerAlgebraLaws.real InverseFunctionDerivativeLaws.real true
 
 theorem rubi07_03_02Rule020XPowerTimesLinearInArccothOfXPowerReductionWithUnscaledKernel_holds_complex :
-    rubi07_03_02Rule020XPowerTimesLinearInArccothOfXPowerReductionWithUnscaledKernel.HoldsForAllExponents .complex :=
+    rubi07_03_02Rule020XPowerTimesLinearInArccothOfXPowerReductionWithUnscaledKernel.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   parts_holds PowerDerivativeLaws.complex PowerAlgebraLaws.complex InverseFunctionDerivativeLaws.complex true
 
 /-- Integration by parts with the powers of `d x` and of `x` kept separate. -/
@@ -183,7 +185,7 @@ theorem rubi07_03_02Rule020XPowerTimesLinearInArccothOfXPowerReductionListCopyWi
   parts_holds PowerDerivativeLaws.real PowerAlgebraLaws.real InverseFunctionDerivativeLaws.real true
 
 theorem rubi07_03_02Rule020XPowerTimesLinearInArccothOfXPowerReductionListCopyWithUnscaledKernel_holds_complex :
-    rubi07_03_02Rule020XPowerTimesLinearInArccothOfXPowerReductionListCopyWithUnscaledKernel.HoldsForAllExponents .complex :=
+    rubi07_03_02Rule020XPowerTimesLinearInArccothOfXPowerReductionListCopyWithUnscaledKernel.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   parts_holds PowerDerivativeLaws.complex PowerAlgebraLaws.complex InverseFunctionDerivativeLaws.complex true
 
 end OSR.Rubi

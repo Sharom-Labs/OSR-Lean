@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_03_02.StatedRules010To018
 import Mathlib.Tactic.NormNum.RealSqrt
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_03_02.ProofsCenteredQuarticReal
 import OSR.Toolkit.ComplexSquareRoots
@@ -29,7 +31,7 @@ private theorem centered_refute {K : Type} [NontriviallyNormedField K] {I : Fiel
   exact h.mono fun x hx => (centered_quartic_read_body _ L general positive v x).1.mpr hx
 
 private theorem centered_real_positive_refute (general : Bool) :
-    ¬ (centeredQuarticRule general true).HoldsForAllExponents .real := by
+    ¬ (centeredQuarticRule general true).HoldsOffAllCuts .real := by
   let v : String → ℝ := centeredQuarticSample general true
   let t : ℝ := if general then 0 else 1
   have hh := centered_refute PowerDerivativeLaws.real general true v t
@@ -46,12 +48,12 @@ private theorem centered_real_positive_refute (general : Bool) :
 
 /-- At `(A,B,C,a,b,c,d,e)=(3,2,1,-1,-2,8,6,1)` and `x=0`, the first real `arctanh` has argument `2`. -/
 theorem rubi01_03_02Rule010QuadraticOverQuarticClosedForm_not_holds_real :
-    ¬ rubi01_03_02Rule010QuadraticOverQuarticClosedForm.HoldsForAllExponents .real :=
+    ¬ rubi01_03_02Rule010QuadraticOverQuarticClosedForm.HoldsForAllExponents .real := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts_real <|
   centered_real_positive_refute true
 
 /-- At `(A,C,a,b,c,d,e)=(2,1,4,-4,-4,2,1)` and `x=1`, the first real `arctanh` has argument `2`. -/
 theorem rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedForm_not_holds_real :
-    ¬ rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedForm.HoldsForAllExponents .real :=
+    ¬ rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedForm.HoldsForAllExponents .real := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts_real <|
   centered_real_positive_refute false
 
 /-- At `(A,B,C,a,b,c,d,e)=(1,2,1,2,6,7,4,1)`, `x=0`, the printed `B²-4AC` denominator vanishes. -/
@@ -67,7 +69,7 @@ theorem rubi01_03_02Rule012QuadraticOverQuarticClosedForm_not_holds_real :
       centeredQuarticDoubleRootSample, Real.rpow_two] at hn
 
 private theorem centered_complex_refute (general positive : Bool) :
-    ¬ (centeredQuarticRule general positive).HoldsForAllExponents .complex := by
+    ¬ (centeredQuarticRule general positive).HoldsOffAllCuts .complex := by
   let v : String → ℂ := centeredQuarticSample general positive
   let t : ℂ := (if positive then 1 else -1 + 2 * Complex.I) - (if general then 1 else 0)
   have hs : ComplexFunctions.sqrt (4 : ℂ) = 2 := by rw [complex_sqrt_four]; norm_num
@@ -90,23 +92,23 @@ private theorem centered_complex_refute (general positive : Bool) :
       Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.add_im, Complex.sub_im, Complex.mul_im] at hn
 
 /-- The same sample as over ℝ puts `1-2` on the principal `arctanh` cut. -/
-theorem rubi01_03_02Rule010QuadraticOverQuarticClosedForm_not_holds_complex :
-    ¬ rubi01_03_02Rule010QuadraticOverQuarticClosedForm.HoldsForAllExponents .complex :=
+theorem rubi01_03_02Rule010QuadraticOverQuarticClosedForm_not_holds_off_all_cuts :
+    ¬ rubi01_03_02Rule010QuadraticOverQuarticClosedForm.HoldsOffAllCuts .complex :=
   centered_complex_refute true true
 
 /-- The same sample as over ℝ puts `1-2` on the principal `arctanh` cut. -/
-theorem rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedForm_not_holds_complex :
-    ¬ rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedForm.HoldsForAllExponents .complex :=
+theorem rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedForm_not_holds_off_all_cuts :
+    ¬ rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedForm.HoldsOffAllCuts .complex :=
   centered_complex_refute false true
 
 /-- At `(A,B,C,a,b,c,d,e)=(3,2,1,1,2,10,6,1)`, `x=-2+2i`, the first `arctan` argument is `2i`. -/
-theorem rubi01_03_02Rule012QuadraticOverQuarticClosedForm_not_holds_complex :
-    ¬ rubi01_03_02Rule012QuadraticOverQuarticClosedForm.HoldsForAllExponents .complex :=
+theorem rubi01_03_02Rule012QuadraticOverQuarticClosedForm_not_holds_off_all_cuts :
+    ¬ rubi01_03_02Rule012QuadraticOverQuarticClosedForm.HoldsOffAllCuts .complex :=
   centered_complex_refute true false
 
 /-- At `(A,C,a,b,c,d,e)=(2,1,4,-4,-2,2,1)`, `x=-1+2i`, the first `arctan` argument is `2i`. -/
-theorem rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedForm_not_holds_complex :
-    ¬ rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedForm.HoldsForAllExponents .complex :=
+theorem rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedForm_not_holds_off_all_cuts :
+    ¬ rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedForm.HoldsOffAllCuts .complex :=
   centered_complex_refute false false
 
 end OSR.Rubi

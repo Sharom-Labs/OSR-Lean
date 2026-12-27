@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_08.StatedRules001To017
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.SquareRootCalc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.FlatSubstitution
 import OSR.Toolkit.QuotientBySquareRootAlgebra
 import OSR.Toolkit.SquareRootSubstitution
@@ -62,7 +64,7 @@ theorem rubi01_02_02_08Rule017LinearOverProductOfLinearAndSqrtQuarticTrinomialSu
 theorem rubi01_02_02_08Rule017LinearOverProductOfLinearAndSqrtQuarticTrinomialSubstitution_holds_real : rubi01_02_02_08Rule017LinearOverProductOfLinearAndSqrtQuarticTrinomialSubstitution.HoldsForAllExponents .real :=
   rubi01_02_02_08Rule017LinearOverProductOfLinearAndSqrtQuarticTrinomialSubstitution_holds_of_laws InterpretationLaws.real (.real _)
 
-theorem rubi01_02_02_08Rule017LinearOverProductOfLinearAndSqrtQuarticTrinomialSubstitution_holds_complex : rubi01_02_02_08Rule017LinearOverProductOfLinearAndSqrtQuarticTrinomialSubstitution.HoldsForAllExponents .complex :=
+theorem rubi01_02_02_08Rule017LinearOverProductOfLinearAndSqrtQuarticTrinomialSubstitution_holds_complex : rubi01_02_02_08Rule017LinearOverProductOfLinearAndSqrtQuarticTrinomialSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_02_08Rule017LinearOverProductOfLinearAndSqrtQuarticTrinomialSubstitution_holds_of_laws InterpretationLaws.complex (.complex _)
 
 end OSR.Rubi

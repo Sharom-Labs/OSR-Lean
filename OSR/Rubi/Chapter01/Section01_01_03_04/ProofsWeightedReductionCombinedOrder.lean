@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules002To081AndVersion4_16Rule071
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -81,7 +83,7 @@ theorem rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionDenominatorCo
     rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionDenominatorConditions_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionDenominatorConditions.heads rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionDenominatorConditions.heads rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionDenominatorConditions.heads, rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReduction.heads], fun E _ =>
     rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionDenominatorConditions_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -156,7 +158,7 @@ theorem rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionDenominatorCo
     rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionDenominatorConditions_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionDenominatorConditions.heads rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionDenominatorConditions.heads rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionDenominatorConditions.heads, rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReduction.heads], fun E _ =>
     rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionDenominatorConditions_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

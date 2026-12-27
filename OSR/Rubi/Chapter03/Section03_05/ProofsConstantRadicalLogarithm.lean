@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules003To045
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.Toolkit
 
 @[expose] public noncomputable section
@@ -28,8 +30,8 @@ def rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalL
     offCutComplex := []
     description := "Integrate a constant logarithm without a logarithm cut" }
 
-theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm_holds_complex :
-    rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm.HoldsForAllExponents .complex := by
+theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm_holds_off_all_cuts :
+    rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm.HoldsOffAllCuts .complex := by
   change AntiderivativeHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _
   intro env hc t hF
   have K := PowerDerivativeLaws.complex
@@ -47,6 +49,9 @@ theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadi
   dsimp only
   rw [hU v]
 
+theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm_holds_complex :
+    rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm_holds_off_all_cuts
+
 def rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyConstantRadicalLogarithm : CalculusRule :=
   { rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm with
     id := "integration.rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyConstantRadicalLogarithm"
@@ -54,8 +59,8 @@ def rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyConstant
     provenance := rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy.provenance }
 
 theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyConstantRadicalLogarithm_holds_complex :
-    rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyConstantRadicalLogarithm.HoldsForAllExponents .complex :=
-  rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm_holds_complex
+    rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyConstantRadicalLogarithm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm_holds_off_all_cuts
 
 def rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm : CalculusRule :=
   { rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReduction with
@@ -67,8 +72,8 @@ def rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionConst
     offCutComplex := []
     description := "Integrate a constant logarithm without a logarithm cut" }
 
-theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm_holds_complex :
-    rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm.HoldsForAllExponents .complex := by
+theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm_holds_off_all_cuts :
+    rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm.HoldsOffAllCuts .complex := by
   change AntiderivativeHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _
   intro env hc t hF
   have K := PowerDerivativeLaws.complex
@@ -97,6 +102,9 @@ theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionC
   dsimp [W]
   ring
 
+theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm_holds_complex :
+    rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm_holds_off_all_cuts
+
 def rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyConstantRadicalLogarithm : CalculusRule :=
   { rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm with
     id := "integration.rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyConstantRadicalLogarithm"
@@ -104,8 +112,8 @@ def rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListC
     provenance := rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy.provenance }
 
 theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyConstantRadicalLogarithm_holds_complex :
-    rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyConstantRadicalLogarithm.HoldsForAllExponents .complex :=
-  rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm_holds_complex
+    rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyConstantRadicalLogarithm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionConstantRadicalLogarithm_holds_off_all_cuts
 
 def constantRadicalLogSample (k : String) : ℂ :=
   if k = "a" ∨ k = "c" ∨ k = "e" then 0 else if k = "d" then -1 else 1

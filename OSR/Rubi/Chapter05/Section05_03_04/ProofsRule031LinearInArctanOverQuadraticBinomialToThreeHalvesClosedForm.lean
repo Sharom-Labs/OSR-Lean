@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules013To033WithPowersOfQuadraticBinomial
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.ReciprocalQuadratic
 import OSR.Toolkit.SubstitutionDomain
@@ -78,8 +80,8 @@ theorem rubi05_03_04Rule031LinearInArctanOverQuadraticBinomialToThreeHalvesClose
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_04Rule031LinearInArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads], fun E _ => rubi05_03_04Rule031LinearInArctanOverQuadraticBinomialToThreeHalvesClosedForm_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_04Rule031LinearInArctanOverQuadraticBinomialToThreeHalvesClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule031LinearInArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads rubi05_03_04Rule031LinearInArctanOverQuadraticBinomialToThreeHalvesClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule031LinearInArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads])
+theorem rubi05_03_04Rule031LinearInArctanOverQuadraticBinomialToThreeHalvesClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule031LinearInArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads rubi05_03_04Rule031LinearInArctanOverQuadraticBinomialToThreeHalvesClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule031LinearInArctanOverQuadraticBinomialToThreeHalvesClosedForm.heads])
     (fun E _ => branchCutsAreThin_arctan (by decide) (by decide)) fun E _ => rubi05_03_04Rule031LinearInArctanOverQuadraticBinomialToThreeHalvesClosedForm_holds_of_laws (.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
 end OSR.Rubi

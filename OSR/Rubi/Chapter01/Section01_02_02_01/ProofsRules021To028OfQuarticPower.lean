@@ -1,10 +1,12 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsSqrtQuarticSubstitutionComplex -- shake: keep (export reads the proof through this layout module)
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.RuleApplicability
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_02_01.RuleLemmas
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.IntegerLiterals
@@ -171,7 +173,7 @@ theorem rubi01_02_02_01Rule028QuarticTrinomialPowerUnevaluated_holds_of_laws (I 
 theorem rubi01_02_02_01Rule028QuarticTrinomialPowerUnevaluated_holds_real : rubi01_02_02_01Rule028QuarticTrinomialPowerUnevaluated.HoldsForAllExponents .real :=
   rubi01_02_02_01Rule028QuarticTrinomialPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_02_01Rule028QuarticTrinomialPowerUnevaluated_holds_complex : rubi01_02_02_01Rule028QuarticTrinomialPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_02_02_01Rule028QuarticTrinomialPowerUnevaluated_holds_complex : rubi01_02_02_01Rule028QuarticTrinomialPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_02_01Rule028QuarticTrinomialPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -245,9 +247,12 @@ theorem rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate_holds_of_laws (
 theorem rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate_holds_real : rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate_holds_complex : rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate.HoldsForAllExponents .complex
+theorem rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate_holds_off_all_cuts : rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate.HoldsOffAllCuts .complex
   :=
   rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate_holds_complex : rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate.HoldsForAllExponents .complex
+  := .of_off_all_cuts (by decide) rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -320,7 +325,7 @@ theorem rubi01_02_02_01Rule023QuarticPowerReduction_holds_of_laws [CharZero 𝕜
 
 theorem rubi01_02_02_01Rule023QuarticPowerReduction_holds_real : rubi01_02_02_01Rule023QuarticPowerReduction.HoldsForAllExponents .real := rubi01_02_02_01Rule023QuarticPowerReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_02_02_01Rule023QuarticPowerReduction_holds_complex : rubi01_02_02_01Rule023QuarticPowerReduction.HoldsForAllExponents .complex := rubi01_02_02_01Rule023QuarticPowerReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi01_02_02_01Rule023QuarticPowerReduction_holds_complex : rubi01_02_02_01Rule023QuarticPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_02_01Rule023QuarticPowerReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end
 
@@ -333,12 +338,12 @@ theorem OSR.Rubi.rubi01_02_02_01Rule024OneOverSqrtQuarticSubstitution_holds_real
     (by simp [rubi01_02_02_01Rule024OneOverSqrtQuarticSubstitution, rubi01_02_02_01Rule024OneOverSqrtQuarticSubstitutionNondegenerate, Toolkit.variableExpression, Toolkit.integerExpression]) (by simp)
     rubi01_02_02_01Rule024OneOverSqrtQuarticSubstitutionNondegenerate_holds_real_integer_exponents
 
-theorem OSR.Rubi.rubi01_02_02_01Rule026QuarticPowerReduction_holds_complex : rubi01_02_02_01Rule026QuarticPowerReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_02_02_01Rule026QuarticPowerReduction_holds_complex : rubi01_02_02_01Rule026QuarticPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate) rfl []
     (by simp [rubi01_02_02_01Rule026QuarticPowerReduction, rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate]) (by simp)
-    rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate_holds_complex
+    rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_02_01Rule026QuarticPowerReduction_holds_real : rubi01_02_02_01Rule026QuarticPowerReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_02_02_01Rule026QuarticPowerReduction_holds_real : rubi01_02_02_01Rule026QuarticPowerReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate) rfl []
     (by simp [rubi01_02_02_01Rule026QuarticPowerReduction, rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate]) (by simp)
-    rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate_holds_real
+    rubi01_02_02_01Rule026QuarticPowerReductionNondegenerate_holds_real.off_all_cuts_real

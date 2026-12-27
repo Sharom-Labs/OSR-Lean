@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_07.StatedRules015To017
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ConstantRemainder
 import OSR.Toolkit.IntegerLiterals
@@ -100,7 +102,7 @@ theorem rubi01_01_01_07Rule016PolynomialTimesFourLinearPowersExpansion_holds_rea
       (hE Heads.polynomialQuotient (by simp [rubi01_01_01_07Rule016PolynomialTimesFourLinearPowersExpansion.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_01_01_07Rule016PolynomialTimesFourLinearPowersExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_07Rule016PolynomialTimesFourLinearPowersExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_07Rule016PolynomialTimesFourLinearPowersExpansion.heads rubi01_01_01_07Rule016PolynomialTimesFourLinearPowersExpansion .complex :=
+theorem rubi01_01_01_07Rule016PolynomialTimesFourLinearPowersExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_07Rule016PolynomialTimesFourLinearPowersExpansion.heads rubi01_01_01_07Rule016PolynomialTimesFourLinearPowersExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_07Rule016PolynomialTimesFourLinearPowersExpansion.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_01_07Rule016PolynomialTimesFourLinearPowersExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -187,7 +189,7 @@ theorem rubi01_01_01_07Rule017PolynomialTimesFourLinearPowersExpansion_holds_rea
       (hE Heads.polynomialQuotient (by simp [rubi01_01_01_07Rule017PolynomialTimesFourLinearPowersExpansion.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_01_01_07Rule017PolynomialTimesFourLinearPowersExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_07Rule017PolynomialTimesFourLinearPowersExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_07Rule017PolynomialTimesFourLinearPowersExpansion.heads rubi01_01_01_07Rule017PolynomialTimesFourLinearPowersExpansion .complex :=
+theorem rubi01_01_01_07Rule017PolynomialTimesFourLinearPowersExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_07Rule017PolynomialTimesFourLinearPowersExpansion.heads rubi01_01_01_07Rule017PolynomialTimesFourLinearPowersExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_07Rule017PolynomialTimesFourLinearPowersExpansion.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_01_07Rule017PolynomialTimesFourLinearPowersExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E)

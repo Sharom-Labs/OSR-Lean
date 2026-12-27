@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter03.Section03_01_05.StatedRules001To051
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.LogarithmCutValues
@@ -151,7 +153,7 @@ theorem rubi03_01_05Rule032TwoPowersOfLinearInLogOfXPowerUnevaluated_holds_of_la
 theorem rubi03_01_05Rule032TwoPowersOfLinearInLogOfXPowerUnevaluated_holds_real : rubi03_01_05Rule032TwoPowersOfLinearInLogOfXPowerUnevaluated.HoldsForAllExponents .real :=
   rubi03_01_05Rule032TwoPowersOfLinearInLogOfXPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi03_01_05Rule032TwoPowersOfLinearInLogOfXPowerUnevaluated_holds_complex : rubi03_01_05Rule032TwoPowersOfLinearInLogOfXPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi03_01_05Rule032TwoPowersOfLinearInLogOfXPowerUnevaluated_holds_complex : rubi03_01_05Rule032TwoPowersOfLinearInLogOfXPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi03_01_05Rule032TwoPowersOfLinearInLogOfXPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -170,7 +172,7 @@ theorem rubi03_01_05Rule035TwoPowersOfLinearInLogOfXPowerUnevaluated_holds_of_la
 theorem rubi03_01_05Rule035TwoPowersOfLinearInLogOfXPowerUnevaluated_holds_real : rubi03_01_05Rule035TwoPowersOfLinearInLogOfXPowerUnevaluated.HoldsForAllExponents .real :=
   rubi03_01_05Rule035TwoPowersOfLinearInLogOfXPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi03_01_05Rule035TwoPowersOfLinearInLogOfXPowerUnevaluated_holds_complex : rubi03_01_05Rule035TwoPowersOfLinearInLogOfXPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi03_01_05Rule035TwoPowersOfLinearInLogOfXPowerUnevaluated_holds_complex : rubi03_01_05Rule035TwoPowersOfLinearInLogOfXPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi03_01_05Rule035TwoPowersOfLinearInLogOfXPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_02_03.StatedRules001To008
 public import OSR.Toolkit.RealNestedAffinePower
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealPowerValues
 
 /-! # Flatten the tangent power while retaining the two affine factors. -/
@@ -19,7 +21,7 @@ def rubi04_03_02_03Rule004TanPowerTimesTwoPowersOfLinearInTanRewritingAbsoluteBa
     (nestedTrigBase .tan) "g" "q" "p" (nestedTrigLinearWeight (nestedTrigBase .tan)) (some (nestedAffineTrigWeight .tan))
 
 theorem rubi04_03_02_03Rule004TanPowerTimesTwoPowersOfLinearInTanRewritingAbsoluteBase_holds_real :
-    rubi04_03_02_03Rule004TanPowerTimesTwoPowersOfLinearInTanRewritingAbsoluteBase.HoldsForAllExponents .real := by
+    rubi04_03_02_03Rule004TanPowerTimesTwoPowersOfLinearInTanRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
   refine nestedRealPowerReduction_holds _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl ?_ (by decide)
   intro env t h
   let z (v : ℝ) := env "e" + env "f" * v

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedOffCutIntegralFunctions
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_04.Lemmas
 import OSR.Rubi.Chapter08.Section08_05.Lemmas
@@ -25,7 +27,7 @@ theorem rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts_branch_cuts
   exact ⟨.of_forall fun v => by slope_values [rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts]; try tauto,
     (((HasNonzeroDerivativeNear.var t).const_mul (show env "f" ≠ 0 by tauto)).const_add (env "e" + -1 * (FieldInterpretation.complex.withHeadInterpretation E).pi * 2⁻¹)).congr fun v => by slope_values [rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts]; try ring⟩
 
-theorem rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts.heads rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts .complex := by
+theorem rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts.heads rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts.heads, Heads.cosIntegral, Heads.coshIntegral, Heads.imaginaryUnit], fun E hE => ⟨rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
   change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts.body rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts.offCutComplex) rubi04_01_10Rule007SinOverLinearClosedFormAwayFromBranchCuts.result
   intro env hcs t hF'
@@ -60,7 +62,7 @@ theorem rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts_branch_cuts
   exact ⟨.of_forall fun v => by slope_values [rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts]; try tauto,
     (((HasNonzeroDerivativeNear.var t).const_mul (show env "f" * env "fz" ≠ 0 from (mul_ne_zero (by tauto) (by tauto)))).const_add (env "c" * env "f" * env "fz" * (env "d")⁻¹)).congr fun v => by slope_values [rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts]; try ring⟩
 
-theorem rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts.heads rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts .complex := by
+theorem rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts.heads rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts.heads, Heads.cosIntegral, Heads.coshIntegral, Heads.imaginaryUnit], fun E hE => ⟨rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
   change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts.body rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts.offCutComplex) rubi04_01_10Rule006SinOverLinearClosedFormAwayFromBranchCuts.result
   intro env hcs t hF'
@@ -100,7 +102,7 @@ theorem rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts_branch_cuts
   exact ⟨.of_forall fun v => by slope_values [rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts]; try tauto,
     (((HasNonzeroDerivativeNear.var t).const_mul (show -(env "f" * env "fz") ≠ 0 from neg_ne_zero.2 (mul_ne_zero (by tauto) (by tauto)))).const_add (-1 * env "c" * env "f" * env "fz" * (env "d")⁻¹)).congr fun v => by slope_values [rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts]; try ring⟩
 
-theorem rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts.heads rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts .complex := by
+theorem rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts.heads rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts.heads, Heads.cosIntegral, Heads.coshIntegral, Heads.imaginaryUnit], fun E hE => ⟨rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
   change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts.body rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts.offCutComplex) rubi04_01_10Rule005SinOverLinearClosedFormAwayFromBranchCuts.result
   intro env hcs t hF'

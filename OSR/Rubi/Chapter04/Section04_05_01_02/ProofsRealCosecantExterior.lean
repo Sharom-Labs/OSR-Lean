@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedOffCutConjugateRadicands
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.RealPowers
@@ -92,8 +94,8 @@ local macro "read_exterior_csc" loc:(location)? : tactic =>
 
 theorem rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionExteriorReal_holds_real :
     rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionExteriorReal.HoldsForAllExponentsWithHeads
-      rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionExteriorReal.heads .real := by
-  refine holdsForAllExponentsWithHeads_real_of_one_excluded_expression ⟨rfl, rfl, rfl, rfl⟩
+      rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionExteriorReal.heads .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_real_of_one_excluded_expression ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionExteriorReal.heads])
     fun E => ⟨?_, substitutionHoldsForAllExponents_excludedExpressionsNonzero.2 ?_⟩
   · intro env hc t hF e he

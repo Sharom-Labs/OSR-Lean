@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules003To114AndVersion4_16Rules079To080
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.PowerWeight
 import OSR.Toolkit.SubstitutionDomain
@@ -25,8 +27,8 @@ noncomputable def rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPo
 /-- Instance: all coefficients, `m` and `n` equal `1`, `mn=-1`, `mn2=-2`, `p=q=1/2`, `k(p)=0`, at `x=1`. -/
 theorem rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAwayFromBranchCuts_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAwayFromBranchCuts.heads
-      rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+      rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor
     ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAwayFromBranchCuts])
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E

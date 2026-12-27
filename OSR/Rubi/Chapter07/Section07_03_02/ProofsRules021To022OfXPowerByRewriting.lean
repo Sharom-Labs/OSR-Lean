@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_02.StatedRules013To022
 public import OSR.Toolkit.LocallyConstantScale
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public section
@@ -35,8 +37,8 @@ theorem rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewriting_ho
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewriting.heads rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .mul (.var "d") (.var "x"))
+theorem rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewriting.heads rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .mul (.var "d") (.var "x"))
       (.app2 .mul (.var "d") (.var "x"))
       (.var "x")
       (.var "x")
@@ -64,8 +66,8 @@ theorem rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting_ho
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting.heads rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .mul (.var "d") (.var "x"))
+theorem rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting.heads rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .mul (.var "d") (.var "x"))
       (.app2 .mul (.var "d") (.var "x"))
       (.var "x")
       (.var "x")

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_05_01.StatedRules011To034AndUnreleasedRules031To036
 public import OSR.Toolkit.BranchCuts
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
@@ -140,8 +141,8 @@ theorem Section05_05_01.hasNonzeroDerivativeNear_neg_I_mul_exp_I_mul_arcsin_inv 
 end
 
 /-- Off the cuts of the three logarithms. -/
-theorem rubi05_05_01Rule011LinearInArcsecOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule011LinearInArcsecOverLinearReduction.heads rubi05_05_01Rule011LinearInArcsecOverLinearReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by simp [rubi05_05_01Rule011LinearInArcsecOverLinearReduction]) (by simp [AllHeadsHaveMeaning, rubi05_05_01Rule011LinearInArcsecOverLinearReduction.heads, Heads.imaginaryUnit])
+theorem rubi05_05_01Rule011LinearInArcsecOverLinearReduction_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi05_05_01Rule011LinearInArcsecOverLinearReduction.heads rubi05_05_01Rule011LinearInArcsecOverLinearReduction .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by simp [rubi05_05_01Rule011LinearInArcsecOverLinearReduction]) (by simp [AllHeadsHaveMeaning, rubi05_05_01Rule011LinearInArcsecOverLinearReduction.heads, Heads.imaginaryUnit])
     (fun E hE => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t ht e he => ?_) fun E hE env hc t ht hcut => ?_
   · obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_05_01Rule011LinearInArcsecOverLinearReduction.heads) (by simp [rubi05_05_01Rule011LinearInArcsecOverLinearReduction.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -260,8 +261,8 @@ theorem rubi05_05_01Rule011LinearInArcsecOverLinearReduction_holds_complex : Cal
     ring
 
 /-- Off the cuts of the three logarithms. -/
-theorem rubi05_05_01Rule012LinearInArccscOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule012LinearInArccscOverLinearReduction.heads rubi05_05_01Rule012LinearInArccscOverLinearReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by simp [rubi05_05_01Rule012LinearInArccscOverLinearReduction]) (by simp [AllHeadsHaveMeaning, rubi05_05_01Rule012LinearInArccscOverLinearReduction.heads, Heads.imaginaryUnit])
+theorem rubi05_05_01Rule012LinearInArccscOverLinearReduction_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi05_05_01Rule012LinearInArccscOverLinearReduction.heads rubi05_05_01Rule012LinearInArccscOverLinearReduction .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by simp [rubi05_05_01Rule012LinearInArccscOverLinearReduction]) (by simp [AllHeadsHaveMeaning, rubi05_05_01Rule012LinearInArccscOverLinearReduction.heads, Heads.imaginaryUnit])
     (fun E hE => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t ht e he => ?_) fun E hE env hc t ht hcut => ?_
   · obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_05_01Rule012LinearInArccscOverLinearReduction.heads) (by simp [rubi05_05_01Rule012LinearInArccscOverLinearReduction.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi

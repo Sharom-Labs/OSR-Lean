@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRule050WithAssumedExpansion
 public import OSR.Toolkit.AssumedExpansions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,11 +18,11 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi01_01_03_03Rule050TwoBinomialPowersUnevaluatedAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule050TwoBinomialPowersUnevaluatedAssumedExpansion.heads
-    rubi01_01_03_03Rule050TwoBinomialPowersUnevaluatedAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi01_01_03_03Rule050TwoBinomialPowersUnevaluatedAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi01_01_03_03Rule050TwoBinomialPowersUnevaluatedAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule050TwoBinomialPowersUnevaluatedAssumedExpansion.heads
-    rubi01_01_03_03Rule050TwoBinomialPowersUnevaluatedAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi01_01_03_03Rule050TwoBinomialPowersUnevaluatedAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 end OSR.Rubi

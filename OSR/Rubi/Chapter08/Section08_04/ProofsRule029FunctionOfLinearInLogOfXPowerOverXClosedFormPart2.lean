@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_04.StatedRule029
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LogarithmSubstitution
 
 @[expose] public section
@@ -33,14 +35,14 @@ def rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected : Calc
 noncomputable def rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected.heads : List HeadSemantics := []
 
 theorem rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected.heads rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected .real :=
-  holdsForAllExponentsWithHeads_log_substitution_real (H' := Section08_04.functionOfLinear (.app1 .ln cTimesXToTheN)) (H := Section08_04.functionOfLinear (.var "x")) rfl
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected.heads rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_log_substitution_real (H' := Section08_04.functionOfLinear (.app1 .ln cTimesXToTheN)) (H := Section08_04.functionOfLinear (.var "x")) rfl
     (by simp [AllHeadsHaveMeaning, rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected.heads]) (by simp [rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected])
     fun E env v => by simp [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers]
 
 theorem rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected.heads rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected .complex :=
-  holdsForAllExponentsWithHeads_ln_complex (H' := Section08_04.functionOfLinear (.app1 .ln cTimesXToTheN)) (H := Section08_04.functionOfLinear (.var "x")) rfl (by decide)
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected.heads rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_ln_complex (H' := Section08_04.functionOfLinear (.app1 .ln cTimesXToTheN)) (H := Section08_04.functionOfLinear (.var "x")) rfl (by decide)
     (by simp [AllHeadsHaveMeaning, rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected.heads]) (by simp [rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected])
     (by simp [rubi08_04Rule029FunctionOfLinearInLogOfXPowerOverXClosedFormCorrected]) (by decide) (by decide)
     fun E env v => by simp [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers]

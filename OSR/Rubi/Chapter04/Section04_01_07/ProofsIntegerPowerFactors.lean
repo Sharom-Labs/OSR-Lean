@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedIntegerPowerFactors
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.AbsoluteRatios
 import OSR.Toolkit.LocallyConstantTrigonometric
@@ -59,8 +61,8 @@ theorem rubi04_01_07Rule039FunctionTimesSinPowerRewritingAwayFromBranchCuts_bran
       slope_values [rubi04_01_07Rule039FunctionTimesSinPowerRewritingAwayFromBranchCuts]
       ring⟩
 
-theorem rubi04_01_07Rule039FunctionTimesSinPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule039FunctionTimesSinPowerRewritingAwayFromBranchCuts.heads rubi04_01_07Rule039FunctionTimesSinPowerRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_07Rule039FunctionTimesSinPowerRewritingAwayFromBranchCuts.heads]) rubi04_01_07Rule039FunctionTimesSinPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_07Rule039FunctionTimesSinPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule039FunctionTimesSinPowerRewritingAwayFromBranchCuts.heads rubi04_01_07Rule039FunctionTimesSinPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_07Rule039FunctionTimesSinPowerRewritingAwayFromBranchCuts.heads]) rubi04_01_07Rule039FunctionTimesSinPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_07Rule039FunctionTimesSinPowerRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_07Rule039FunctionTimesSinPowerRewritingAwayFromBranchCuts]))
 
 theorem rubi04_01_07Rule039FunctionTimesSinPowerRewritingRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule039FunctionTimesSinPowerRewritingRealForm.heads rubi04_01_07Rule039FunctionTimesSinPowerRewritingRealForm .real := by

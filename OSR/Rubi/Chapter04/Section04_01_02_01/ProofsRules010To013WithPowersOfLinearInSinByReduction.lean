@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To013OfTwoPowersOfLinearInSin
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PolynomialDerivatives
@@ -194,7 +196,7 @@ theorem rubi04_01_02_01Rule011TwoPowersOfLinearInSinReduction_holds_real : rubi0
   rubi04_01_02_01Rule011TwoPowersOfLinearInSinReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_01_02_01Rule011TwoPowersOfLinearInSinReduction_holds_complex : rubi04_01_02_01Rule011TwoPowersOfLinearInSinReduction.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_02_01Rule011TwoPowersOfLinearInSinReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end
@@ -281,7 +283,7 @@ theorem rubi04_01_02_01Rule010TwoPowersOfLinearInSinReduction_holds_of_laws [Cha
 
 theorem rubi04_01_02_01Rule010TwoPowersOfLinearInSinReduction_holds_real : rubi04_01_02_01Rule010TwoPowersOfLinearInSinReduction.HoldsForAllExponents .real := rubi04_01_02_01Rule010TwoPowersOfLinearInSinReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_01_02_01Rule010TwoPowersOfLinearInSinReduction_holds_complex : rubi04_01_02_01Rule010TwoPowersOfLinearInSinReduction.HoldsForAllExponents .complex := rubi04_01_02_01Rule010TwoPowersOfLinearInSinReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi04_01_02_01Rule010TwoPowersOfLinearInSinReduction_holds_complex : rubi04_01_02_01Rule010TwoPowersOfLinearInSinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_02_01Rule010TwoPowersOfLinearInSinReduction_holds_of_laws InterpretationLaws.complex
 
 end
 

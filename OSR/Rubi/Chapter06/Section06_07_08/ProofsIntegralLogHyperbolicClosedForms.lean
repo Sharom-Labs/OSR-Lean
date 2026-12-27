@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules003To004InClosedForm
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralLogHyperbolicDerivative
 
 @[expose] public section
@@ -25,7 +27,7 @@ noncomputable def rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormIntegral
 
 set_option maxHeartbeats 800000 in
 theorem rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormIntegralLogOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormIntegralLogOrder.heads rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormIntegralLogOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormIntegralLogOrder.heads rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormIntegralLogOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormIntegralLogOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   intro env hc t hF
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -88,7 +90,7 @@ noncomputable def rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormIntegral
 
 set_option maxHeartbeats 800000 in
 theorem rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormIntegralLogOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormIntegralLogOrder.heads rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormIntegralLogOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormIntegralLogOrder.heads rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormIntegralLogOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormIntegralLogOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   intro env hc t hF
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -151,7 +153,7 @@ noncomputable def rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedF
 
 set_option maxHeartbeats 800000 in
 theorem rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedFormIntegralLogOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedFormIntegralLogOrder.heads rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedFormIntegralLogOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedFormIntegralLogOrder.heads rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedFormIntegralLogOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedFormIntegralLogOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   intro env hc t hF
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -229,7 +231,7 @@ noncomputable def rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedF
 
 set_option maxHeartbeats 800000 in
 theorem rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedFormIntegralLogOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedFormIntegralLogOrder.heads rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedFormIntegralLogOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedFormIntegralLogOrder.heads rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedFormIntegralLogOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedFormIntegralLogOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   intro env hc t hF
   let I := FieldInterpretation.complex.withHeadInterpretation E

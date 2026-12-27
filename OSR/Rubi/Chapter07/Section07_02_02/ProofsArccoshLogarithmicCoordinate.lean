@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter07.Section07_02_02.StatedRules001To007
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.ComplexArccosh
 import OSR.FractionalPower.Functions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -71,7 +73,7 @@ theorem rubi07_02_02Rule001PowerOfLinearInArccoshOverXSubstitutionWithNonzeroSlo
   rubi07_02_02Rule001PowerOfLinearInArccoshOverXSubstitutionWithNonzeroSlope_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real ArccoshDerivativeLaws.real
     ArccoshValueLaws.real TrigAndExpLaws.real
 
-theorem rubi07_02_02Rule001PowerOfLinearInArccoshOverXSubstitutionWithNonzeroSlope_holds_complex : rubi07_02_02Rule001PowerOfLinearInArccoshOverXSubstitutionWithNonzeroSlope.HoldsForAllExponents .complex :=
+theorem rubi07_02_02Rule001PowerOfLinearInArccoshOverXSubstitutionWithNonzeroSlope_holds_complex : rubi07_02_02Rule001PowerOfLinearInArccoshOverXSubstitutionWithNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_02_02Rule001PowerOfLinearInArccoshOverXSubstitutionWithNonzeroSlope_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     ArccoshDerivativeLaws.complex ArccoshValueLaws.complex TrigAndExpLaws.complex
 

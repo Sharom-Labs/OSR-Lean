@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_04.StatedRules027To029WithAssumedExpansion
 public import OSR.Toolkit.AssumedExpansions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,19 +18,19 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi03_01_04Rule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_04Rule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerRewritingAssumedExpansion.heads
-    rubi03_01_04Rule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi03_01_04Rule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi03_01_04Rule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_04Rule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerRewritingAssumedExpansion.heads
-    rubi03_01_04Rule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi03_01_04Rule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi03_01_04Rule029XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_04Rule029XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingAssumedExpansion.heads
-    rubi03_01_04Rule029XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi03_01_04Rule029XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi03_01_04Rule029XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_04Rule029XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingAssumedExpansion.heads
-    rubi03_01_04Rule029XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi03_01_04Rule029XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 end OSR.Rubi

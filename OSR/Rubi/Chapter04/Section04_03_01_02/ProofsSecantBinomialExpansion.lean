@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_02.StatedRules011To027
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.LinearCombinationSums
 
@@ -76,7 +78,7 @@ theorem rubi04_03_01_02Rule027SecPowerTimesPowerOfLinearInTanExpansion_holds_rea
       fun E hE => rubi04_03_01_02Rule027SecPowerTimesPowerOfLinearInTanExpansion_holds_of_laws (PolynomialLawsNearPoint.realWithHeads E) (hE Heads.finiteSum (by simp [rubi04_03_01_02Rule027SecPowerTimesPowerOfLinearInTanExpansion.heads]) _ rfl) (hE Heads.binomial (by simp [rubi04_03_01_02Rule027SecPowerTimesPowerOfLinearInTanExpansion.heads]) _ rfl)⟩
 
 /-- Instance: `a = b = f = m = 1`, `n = 2`, and `e = x = 0`. -/
-theorem rubi04_03_01_02Rule027SecPowerTimesPowerOfLinearInTanExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_01_02Rule027SecPowerTimesPowerOfLinearInTanExpansion.heads rubi04_03_01_02Rule027SecPowerTimesPowerOfLinearInTanExpansion .complex :=
+theorem rubi04_03_01_02Rule027SecPowerTimesPowerOfLinearInTanExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_01_02Rule027SecPowerTimesPowerOfLinearInTanExpansion.heads rubi04_03_01_02Rule027SecPowerTimesPowerOfLinearInTanExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_01_02Rule027SecPowerTimesPowerOfLinearInTanExpansion.heads, Heads.finiteSum, Heads.binomial],
       fun E hE => rubi04_03_01_02Rule027SecPowerTimesPowerOfLinearInTanExpansion_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E) (hE Heads.finiteSum (by simp [rubi04_03_01_02Rule027SecPowerTimesPowerOfLinearInTanExpansion.heads]) _ rfl) (hE Heads.binomial (by simp [rubi04_03_01_02Rule027SecPowerTimesPowerOfLinearInTanExpansion.heads]) _ rfl)⟩
 

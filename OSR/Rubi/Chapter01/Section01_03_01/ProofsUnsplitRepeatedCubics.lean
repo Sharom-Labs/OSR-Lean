@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedAbsoluteValues
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules002To018
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -77,7 +79,7 @@ private theorem rubi01_03_01Rule003UnsplitRepeatedRootFactors_holds_of_laws {ùï
 theorem rubi01_03_01Rule003UnsplitRepeatedRootFactors_holds_real : rubi01_03_01Rule003UnsplitRepeatedRootFactors.HoldsForAllExponents .real :=
   rubi01_03_01Rule003UnsplitRepeatedRootFactors_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_03_01Rule003UnsplitRepeatedRootFactors_holds_complex : rubi01_03_01Rule003UnsplitRepeatedRootFactors.HoldsForAllExponents .complex :=
+theorem rubi01_03_01Rule003UnsplitRepeatedRootFactors_holds_complex : rubi01_03_01Rule003UnsplitRepeatedRootFactors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_03_01Rule003UnsplitRepeatedRootFactors_holds_of_laws InterpretationLaws.complex
 /-- Factor the cubic before taking its unchanged power. -/
 def rubi01_03_01Rule012UnsplitRepeatedRootFactors : CalculusRule :=
@@ -104,7 +106,7 @@ private theorem rubi01_03_01Rule012UnsplitRepeatedRootFactors_holds_of_laws {ùï
 theorem rubi01_03_01Rule012UnsplitRepeatedRootFactors_holds_real : rubi01_03_01Rule012UnsplitRepeatedRootFactors.HoldsForAllExponents .real :=
   rubi01_03_01Rule012UnsplitRepeatedRootFactors_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_03_01Rule012UnsplitRepeatedRootFactors_holds_complex : rubi01_03_01Rule012UnsplitRepeatedRootFactors.HoldsForAllExponents .complex :=
+theorem rubi01_03_01Rule012UnsplitRepeatedRootFactors_holds_complex : rubi01_03_01Rule012UnsplitRepeatedRootFactors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_03_01Rule012UnsplitRepeatedRootFactors_holds_of_laws InterpretationLaws.complex
 /-- Factor the cubic before taking its unchanged power. -/
 def rubi01_03_01Rule013UnsplitRepeatedRootFactors : CalculusRule :=
@@ -131,7 +133,7 @@ private theorem rubi01_03_01Rule013UnsplitRepeatedRootFactors_holds_of_laws {ùï
 theorem rubi01_03_01Rule013UnsplitRepeatedRootFactors_holds_real : rubi01_03_01Rule013UnsplitRepeatedRootFactors.HoldsForAllExponents .real :=
   rubi01_03_01Rule013UnsplitRepeatedRootFactors_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_03_01Rule013UnsplitRepeatedRootFactors_holds_complex : rubi01_03_01Rule013UnsplitRepeatedRootFactors.HoldsForAllExponents .complex :=
+theorem rubi01_03_01Rule013UnsplitRepeatedRootFactors_holds_complex : rubi01_03_01Rule013UnsplitRepeatedRootFactors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_03_01Rule013UnsplitRepeatedRootFactors_holds_of_laws InterpretationLaws.complex
 /-- Factor the cubic before taking its unchanged power. -/
 def rubi01_03_01Rule018UnsplitRepeatedRootFactors : CalculusRule :=
@@ -158,7 +160,7 @@ private theorem rubi01_03_01Rule018UnsplitRepeatedRootFactors_holds_of_laws {ùï
 theorem rubi01_03_01Rule018UnsplitRepeatedRootFactors_holds_real : rubi01_03_01Rule018UnsplitRepeatedRootFactors.HoldsForAllExponents .real :=
   rubi01_03_01Rule018UnsplitRepeatedRootFactors_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_03_01Rule018UnsplitRepeatedRootFactors_holds_complex : rubi01_03_01Rule018UnsplitRepeatedRootFactors.HoldsForAllExponents .complex :=
+theorem rubi01_03_01Rule018UnsplitRepeatedRootFactors_holds_complex : rubi01_03_01Rule018UnsplitRepeatedRootFactors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_03_01Rule018UnsplitRepeatedRootFactors_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

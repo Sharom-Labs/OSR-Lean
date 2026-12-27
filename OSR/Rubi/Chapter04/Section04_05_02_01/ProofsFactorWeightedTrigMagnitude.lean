@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedRules001To048
 public import OSR.Toolkit.SeparatePowerMagnitude
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.WeightedScaleMagnitude
 
 @[expose] public section
@@ -40,7 +42,7 @@ example :
     RealFunctions.sec, ComplexFunctions.sec]
 
 theorem rubi04_05_02_01Rule047FactorWeightedTrigMagnitude_holds_complex :
-    rubi04_05_02_01Rule047FactorWeightedTrigMagnitude.HoldsForAllExponents .complex :=
+    rubi04_05_02_01Rule047FactorWeightedTrigMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   weighted_scale_magnitude_holds InterpretationLaws.complex MagnitudePowerTransfer.complex
     (.pow (base "a" "b" (.app1 .sec (add (v "e") (mul (v "f") (v "x"))))) (v "m")) (.pow (mul (v "d") (.app1 .sec (add (v "e") (mul (v "f") (v "x"))))) (v "p"))
     "c" "n" (by decide) (by decide) (by decide) (by decide)

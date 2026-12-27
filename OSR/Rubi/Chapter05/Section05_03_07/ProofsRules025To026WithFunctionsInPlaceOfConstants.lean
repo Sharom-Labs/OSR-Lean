@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules025To026ByExpansion
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules025To026WithFunctionsInPlaceOfConstants
 public import OSR.Toolkit.ArbitraryFunctions
 public import OSR.Toolkit.LinearCombinationArctan
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -42,8 +44,8 @@ theorem rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionE
   ring
 
 theorem rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables.heads
-    rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_constants (us := ["u", "v"]) (F := .app2 .mul (.var "u")
+    rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constants (us := ["u", "v"]) (F := .app2 .mul (.var "u")
       (.app1 .arctan (.app2 .add (.var "v") (.app2 .mul (.var "s")
       (.app2 .root (.app2 .add (.pow (.var "v") (.int 2)) (.int 1)) (.int 2))))))
     (ints := [("I1", .var "u"), ("I2", .app2 .mul (.var "u") (.app1 .arctan (.var "v")))])
@@ -84,8 +86,8 @@ theorem rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionE
   ring
 
 theorem rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables.heads
-    rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constants (us := ["u", "v"]) (F := .app2 .mul (.var "u")
+    rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constants (us := ["u", "v"]) (F := .app2 .mul (.var "u")
       (.app1 .arctan (.app2 .add (.var "v") (.app2 .mul (.var "s")
       (.app2 .root (.app2 .add (.pow (.var "v") (.int 2)) (.int 1)) (.int 2))))))
     (ints := [("I1", .var "u"), ("I2", .app2 .mul (.var "u") (.app1 .arctan (.var "v")))])
@@ -114,8 +116,8 @@ theorem rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionE
   ring
 
 theorem rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables.heads
-    rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_constants (us := ["u", "v"]) (F := .app2 .mul (.var "u")
+    rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constants (us := ["u", "v"]) (F := .app2 .mul (.var "u")
       (.app1 .arctan (.pow (.app2 .add (.var "v") (.app2 .mul (.var "s")
       (.app2 .root (.app2 .add (.pow (.var "v") (.int 2)) (.int 1)) (.int 2)))) (.int (-1)))))
     (ints := [("I1", .var "u"), ("I2", .app2 .mul (.var "u") (.app1 .arctan (.var "v")))])
@@ -158,8 +160,8 @@ theorem rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionE
   ring
 
 theorem rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables.heads
-    rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constants (us := ["u", "v"]) (F := .app2 .mul (.var "u")
+    rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constants (us := ["u", "v"]) (F := .app2 .mul (.var "u")
       (.app1 .arctan (.pow (.app2 .add (.var "v") (.app2 .mul (.var "s")
       (.app2 .root (.app2 .add (.pow (.var "v") (.int 2)) (.int 1)) (.int 2)))) (.int (-1)))))
     (ints := [("I1", .var "u"), ("I2", .app2 .mul (.var "u") (.app1 .arctan (.var "v")))])

@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_03.ProofsRule001OfPowerOfLinearInArctanhAndLinearByReduction
 public import OSR.Rubi.Chapter07.Section07_03_03.StatedRules001To022
 public import OSR.Toolkit.LinearDenominatorLogCut
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter07.Section07_03.Lemmas
 import OSR.Toolkit.ArctanhParts
 import OSR.Toolkit.CutResultSeveral
@@ -32,8 +34,8 @@ def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenom
 
 def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator.heads : List HeadSemantics := []
 
-theorem rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator.heads rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator.heads])
+theorem rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator.heads rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator.heads])
     (fun E _ => branchCutsAreThin_linearDenominatorLogArgument branchCutsAreThin_nil fun env t h => by
       simp only [rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator, rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReduction] at h
       read_rule at h
@@ -66,6 +68,8 @@ theorem rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentD
       generalize P.pow (env "a" + env "b" * (FieldInterpretation.complex.withHeadInterpretation E).fn .arctanh (env "c" * t)) (env "p" + -1 * 1) = M
       field_simp
       ring
+
+theorem rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator.heads rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator .complex := .of_off_all_cuts (by decide) rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator_holds_off_all_cuts
 
 /-- On the real line, the logarithm of the absolute value also covers a negative argument. -/
 def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominatorRealForm : CalculusRule := { rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReduction with
@@ -118,8 +122,8 @@ def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01
 
 def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01IndependentDenominator.heads : List HeadSemantics := []
 
-theorem rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01IndependentDenominator_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01IndependentDenominator.heads rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01IndependentDenominator .complex :=
-  rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator_holds_complex
+theorem rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01IndependentDenominator_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01IndependentDenominator.heads rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01IndependentDenominator .complex := .of_off_all_cuts (by decide) <|
+  rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator_holds_off_all_cuts
 
 /-- On the real line, the logarithm of the absolute value also covers a negative argument. -/
 def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01IndependentDenominatorRealForm : CalculusRule := { rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01 with
@@ -145,8 +149,8 @@ def rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenom
 
 def rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator.heads : List HeadSemantics := []
 
-theorem rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator.heads rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator.heads])
+theorem rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator.heads rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator.heads])
     (fun E _ => branchCutsAreThin_linearDenominatorLogArgument branchCutsAreThin_nil fun env t h => by
       simp only [rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator, rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReduction] at h
       read_rule at h
@@ -181,6 +185,8 @@ theorem rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentD
       generalize P.pow (env "a" + env "b" * (FieldInterpretation.complex.withHeadInterpretation E).fn .arctanh (env "c" * t)⁻¹) (env "p" + -1 * 1) = M
       field_simp
       ring
+
+theorem rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator.heads rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator .complex := .of_off_all_cuts (by decide) rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator_holds_off_all_cuts
 
 /-- On the real line, the logarithm of the absolute value also covers a negative argument. -/
 def rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominatorRealForm : CalculusRule := { rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReduction with
@@ -235,8 +241,8 @@ def rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01
 
 def rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01IndependentDenominator.heads : List HeadSemantics := []
 
-theorem rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01IndependentDenominator_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01IndependentDenominator.heads rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01IndependentDenominator .complex :=
-  rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator_holds_complex
+theorem rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01IndependentDenominator_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01IndependentDenominator.heads rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01IndependentDenominator .complex := .of_off_all_cuts (by decide) <|
+  rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator_holds_off_all_cuts
 
 /-- On the real line, the logarithm of the absolute value also covers a negative argument. -/
 def rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01IndependentDenominatorRealForm : CalculusRule := { rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01 with

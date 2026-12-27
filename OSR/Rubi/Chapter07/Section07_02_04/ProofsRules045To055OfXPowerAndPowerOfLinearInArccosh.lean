@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_04.StatedRules001To055
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.ComplexArccosh
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Toolkit.ConstantFactorSubstitution
@@ -483,7 +485,7 @@ theorem rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduc
 theorem rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate_holds_real : rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate.HoldsForAllExponents .real :=
   rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real ArccoshDerivativeLaws.real
 
-theorem rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate_holds_complex : rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate_holds_complex : rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     ArccoshDerivativeLaws.complex
 
@@ -548,7 +550,7 @@ theorem rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReduc
 theorem rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionNondegenerate_holds_real : rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionNondegenerate.HoldsForAllExponents .real :=
   rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real ArccoshDerivativeLaws.real
 
-theorem rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionNondegenerate_holds_complex : rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionNondegenerate_holds_complex : rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     ArccoshDerivativeLaws.complex
 
@@ -614,7 +616,7 @@ theorem rubi07_02_04Rule053XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
 theorem rubi07_02_04Rule053XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting_holds_real : rubi07_02_04Rule053XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting.HoldsForAllExponents .real :=
   rubi07_02_04Rule053XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real ArccoshDerivativeLaws.real StrictOrderLaws.real
 
-theorem rubi07_02_04Rule053XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting_holds_complex : rubi07_02_04Rule053XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting.HoldsForAllExponents .complex :=
+theorem rubi07_02_04Rule053XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting_holds_complex : rubi07_02_04Rule053XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_02_04Rule053XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     ArccoshDerivativeLaws.complex StrictOrderLaws.complex
 
@@ -634,7 +636,7 @@ theorem rubi07_02_04Rule054XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
 theorem rubi07_02_04Rule054XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshUnevaluated_holds_real : rubi07_02_04Rule054XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshUnevaluated.HoldsForAllExponents .real :=
   rubi07_02_04Rule054XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi07_02_04Rule054XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshUnevaluated_holds_complex : rubi07_02_04Rule054XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi07_02_04Rule054XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshUnevaluated_holds_complex : rubi07_02_04Rule054XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_02_04Rule054XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -653,7 +655,7 @@ theorem rubi07_02_04Rule055XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccosh
 theorem rubi07_02_04Rule055XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshUnevaluated_holds_real : rubi07_02_04Rule055XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshUnevaluated.HoldsForAllExponents .real :=
   rubi07_02_04Rule055XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi07_02_04Rule055XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshUnevaluated_holds_complex : rubi07_02_04Rule055XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi07_02_04Rule055XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshUnevaluated_holds_complex : rubi07_02_04Rule055XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_02_04Rule055XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -667,8 +669,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction_holds_real : rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction_holds_real : rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int 0))]
     (by simp [rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction, rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.var "m") (.int (-1))) (by simp [rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction])
@@ -682,7 +684,7 @@ theorem OSR.Rubi.rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArc
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate_holds_real
+    rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction_holds_real_integer_exponents : rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int 0))]
@@ -701,8 +703,8 @@ theorem OSR.Rubi.rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArc
         | grind)
     rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate_holds_real_integer_exponents
 
-theorem OSR.Rubi.rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReduction_holds_real : rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReduction_holds_real : rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
     (by simp [rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReduction, rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0)) (by simp [rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReduction])
@@ -716,7 +718,7 @@ theorem OSR.Rubi.rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArc
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionNondegenerate_holds_real
+    rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReduction_holds_real_integer_exponents : rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
@@ -855,7 +857,7 @@ theorem rubi07_02_04Rule047XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
 
 theorem rubi07_02_04Rule047XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting_holds_real : rubi07_02_04Rule047XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting.HoldsForAllExponents .real := rubi07_02_04Rule047XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi07_02_04Rule047XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting_holds_complex : rubi07_02_04Rule047XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting.HoldsForAllExponents .complex := rubi07_02_04Rule047XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi07_02_04Rule047XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting_holds_complex : rubi07_02_04Rule047XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi07_02_04Rule047XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccoshRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting.conditions rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting.body rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting.result rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting.integrals := by
@@ -963,7 +965,7 @@ theorem rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccosh
 
 theorem rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting_holds_real : rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting.HoldsForAllExponents .real := rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting_holds_complex : rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting.HoldsForAllExponents .complex := rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting_holds_complex : rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting_holds_of_laws InterpretationLaws.complex
 
 end
 

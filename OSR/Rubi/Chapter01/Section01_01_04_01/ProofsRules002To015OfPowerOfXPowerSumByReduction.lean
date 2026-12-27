@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_04_01.StatedRules001To015
 public import OSR.Toolkit.BinomialRuleCopies
 public import OSR.Toolkit.ReductionFormula
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
@@ -170,7 +172,7 @@ theorem rubi01_01_04_01Rule005PowerOfXPowerSumReduction_holds_of_laws (I : Field
 theorem rubi01_01_04_01Rule005PowerOfXPowerSumReduction_holds_real : rubi01_01_04_01Rule005PowerOfXPowerSumReduction.HoldsForAllExponents .real :=
   rubi01_01_04_01Rule005PowerOfXPowerSumReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real StrictOrderLaws.real
 
-theorem rubi01_01_04_01Rule005PowerOfXPowerSumReduction_holds_complex : rubi01_01_04_01Rule005PowerOfXPowerSumReduction.HoldsForAllExponents .complex :=
+theorem rubi01_01_04_01Rule005PowerOfXPowerSumReduction_holds_complex : rubi01_01_04_01Rule005PowerOfXPowerSumReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_04_01Rule005PowerOfXPowerSumReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex StrictOrderLaws.complex
 
 /-- 1.1.4.1 #8: lowering `p` by 1. -/
@@ -218,7 +220,7 @@ theorem rubi01_01_04_01Rule008PowerOfXPowerSumReduction_holds_of_laws (I : Field
 theorem rubi01_01_04_01Rule008PowerOfXPowerSumReduction_holds_real : rubi01_01_04_01Rule008PowerOfXPowerSumReduction.HoldsForAllExponents .real :=
   rubi01_01_04_01Rule008PowerOfXPowerSumReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real StrictOrderLaws.real
 
-theorem rubi01_01_04_01Rule008PowerOfXPowerSumReduction_holds_complex : rubi01_01_04_01Rule008PowerOfXPowerSumReduction.HoldsForAllExponents .complex :=
+theorem rubi01_01_04_01Rule008PowerOfXPowerSumReduction_holds_complex : rubi01_01_04_01Rule008PowerOfXPowerSumReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_04_01Rule008PowerOfXPowerSumReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex StrictOrderLaws.complex
 
 end
@@ -232,7 +234,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi01_01_04_01Rule015PowerOfPowerSumInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_04_01Rule015PowerOfPowerSumInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi01_01_04_01Rule015PowerOfPowerSumInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_04_01Rule015PowerOfPowerSumInLinearSubstitution .complex :=
+theorem rubi01_01_04_01Rule015PowerOfPowerSumInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_04_01Rule015PowerOfPowerSumInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
@@ -295,7 +297,7 @@ theorem rubi01_01_04_01Rule002PowerOfXPowerSumReduction_holds_of_laws [CharZero 
 
 theorem rubi01_01_04_01Rule002PowerOfXPowerSumReduction_holds_real : rubi01_01_04_01Rule002PowerOfXPowerSumReduction.HoldsForAllExponents .real := rubi01_01_04_01Rule002PowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_01_04_01Rule002PowerOfXPowerSumReduction_holds_complex : rubi01_01_04_01Rule002PowerOfXPowerSumReduction.HoldsForAllExponents .complex := rubi01_01_04_01Rule002PowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi01_01_04_01Rule002PowerOfXPowerSumReduction_holds_complex : rubi01_01_04_01Rule002PowerOfXPowerSumReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_04_01Rule002PowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.complex .complex
 
 theorem rubi01_01_04_01Rule003PowerOfXPowerSumReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_04_01Rule003PowerOfXPowerSumReduction.conditions rubi01_01_04_01Rule003PowerOfXPowerSumReduction.body rubi01_01_04_01Rule003PowerOfXPowerSumReduction.result rubi01_01_04_01Rule003PowerOfXPowerSumReduction.integrals := by
@@ -341,7 +343,7 @@ theorem rubi01_01_04_01Rule003PowerOfXPowerSumReduction_holds_of_laws [CharZero 
 
 theorem rubi01_01_04_01Rule003PowerOfXPowerSumReduction_holds_real : rubi01_01_04_01Rule003PowerOfXPowerSumReduction.HoldsForAllExponents .real := rubi01_01_04_01Rule003PowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_04_01Rule003PowerOfXPowerSumReduction_holds_complex : rubi01_01_04_01Rule003PowerOfXPowerSumReduction.HoldsForAllExponents .complex := rubi01_01_04_01Rule003PowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_04_01Rule003PowerOfXPowerSumReduction_holds_complex : rubi01_01_04_01Rule003PowerOfXPowerSumReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_04_01Rule003PowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_01_04_01Rule006PowerOfXPowerSumReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_04_01Rule006PowerOfXPowerSumReduction.conditions rubi01_01_04_01Rule006PowerOfXPowerSumReduction.body rubi01_01_04_01Rule006PowerOfXPowerSumReduction.result rubi01_01_04_01Rule006PowerOfXPowerSumReduction.integrals := by
@@ -398,7 +400,7 @@ theorem rubi01_01_04_01Rule006PowerOfXPowerSumReduction_holds_of_laws [CharZero 
 
 theorem rubi01_01_04_01Rule006PowerOfXPowerSumReduction_holds_real : rubi01_01_04_01Rule006PowerOfXPowerSumReduction.HoldsForAllExponents .real := rubi01_01_04_01Rule006PowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_01_04_01Rule006PowerOfXPowerSumReduction_holds_complex : rubi01_01_04_01Rule006PowerOfXPowerSumReduction.HoldsForAllExponents .complex := rubi01_01_04_01Rule006PowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi01_01_04_01Rule006PowerOfXPowerSumReduction_holds_complex : rubi01_01_04_01Rule006PowerOfXPowerSumReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_04_01Rule006PowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.complex .complex
 
 theorem rubi01_01_04_01Rule007PowerOfXPowerSumReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_04_01Rule007PowerOfXPowerSumReduction.conditions rubi01_01_04_01Rule007PowerOfXPowerSumReduction.body rubi01_01_04_01Rule007PowerOfXPowerSumReduction.result rubi01_01_04_01Rule007PowerOfXPowerSumReduction.integrals := by
@@ -455,7 +457,7 @@ theorem rubi01_01_04_01Rule007PowerOfXPowerSumReduction_holds_of_laws [CharZero 
 
 theorem rubi01_01_04_01Rule007PowerOfXPowerSumReduction_holds_real : rubi01_01_04_01Rule007PowerOfXPowerSumReduction.HoldsForAllExponents .real := rubi01_01_04_01Rule007PowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_01_04_01Rule007PowerOfXPowerSumReduction_holds_complex : rubi01_01_04_01Rule007PowerOfXPowerSumReduction.HoldsForAllExponents .complex := rubi01_01_04_01Rule007PowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi01_01_04_01Rule007PowerOfXPowerSumReduction_holds_complex : rubi01_01_04_01Rule007PowerOfXPowerSumReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_04_01Rule007PowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end
 
@@ -517,7 +519,7 @@ theorem rubi01_01_04_01Rule011OneOverSqrtOfXPowerSumReduction_holds_real : (rule
   sqrt_power_sum_reduction InterpretationLaws.real NatCombinationOfPositiveDifferencesNonzeroLaw.real
 
 /-- Instance: `a=b=n=1`, `j=1/2`, `x=1`. -/
-theorem rubi01_01_04_01Rule011OneOverSqrtOfXPowerSumReduction_holds_complex : (rule11).HoldsForAllExponents .complex :=
+theorem rubi01_01_04_01Rule011OneOverSqrtOfXPowerSumReduction_holds_complex : (rule11).HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   sqrt_power_sum_reduction InterpretationLaws.complex NatCombinationOfPositiveDifferencesNonzeroLaw.complex
 
 end

@@ -5,8 +5,8 @@ public import OSR.FractionalPower.Semantics
 /-!
 A rule follows from a rule with the same statement and weaker conditions.
 
-`CalculusRule.Holds.real_of`, `CalculusRule.Holds.complex_of`, `CalculusRule.HoldsForAllExponents.real_of`, and
-`CalculusRule.HoldsForAllExponents.complex_of` take the proof of such a rule `r` (say a `_nondegenerate` variant), the
+`CalculusRule.Holds.real_of`, `CalculusRule.Holds.complex_of`, `CalculusRule.HoldsOffAllCuts.real_of`, and
+`CalculusRule.HoldsOffAllCuts.complex_of` take the proof of such a rule `r` (say a `_nondegenerate` variant), the
 conditions `new` of `r` that `s` does not have, and a proof that the conditions of `s` imply them.
 -/
 
@@ -112,30 +112,30 @@ theorem CalculusRule.Holds.complex_of_stronger_conditions {r s : CalculusRule} (
   simp only [Holds, h1, h2, h3, h4, h5, h6, h7] at h ⊢
   split <;> simp_all only [] <;> first | exact h | exact fun env g => h env (hc env g)
 
-theorem CalculusRule.HoldsForAllExponents.real_of_stronger_conditions {r s : CalculusRule} (same : s.statementWithoutConditions = r.statementWithoutConditions) (new : List Condition)
+theorem CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions {r s : CalculusRule} (same : s.statementWithoutConditions = r.statementWithoutConditions) (new : List Condition)
     (sub : ∀ c ∈ r.conditions, c ∈ s.conditions ∨ c ∈ new)
     (imp : ∀ env, (∀ c ∈ s.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real env c) →
       ∀ c ∈ new, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real env c)
-    (h : r.HoldsForAllExponents .real) : s.HoldsForAllExponents .real := by
+    (h : r.HoldsOffAllCuts .real) : s.HoldsOffAllCuts .real := by
   have hc : ∀ env, (∀ c ∈ s.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real env c) →
       ∀ c ∈ r.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real env c :=
     fun env g c m => (sub c m).elim (g c) (imp env g c)
   simp only [statementWithoutConditions, Prod.mk.injEq] at same
   obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := same
-  simp only [HoldsForAllExponents, h1, h2, h3, h4, h5, h6, h7] at h ⊢
+  simp only [HoldsOffAllCuts, h1, h2, h3, h4, h5, h6, h7] at h ⊢
   split <;> simp_all only [] <;> first | exact h | exact fun env g => h env (hc env g)
 
-theorem CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions {r s : CalculusRule} (same : s.statementWithoutConditions = r.statementWithoutConditions) (new : List Condition)
+theorem CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions {r s : CalculusRule} (same : s.statementWithoutConditions = r.statementWithoutConditions) (new : List Condition)
     (sub : ∀ c ∈ r.conditions, c ∈ s.conditions ∨ c ∈ new)
     (imp : ∀ env, (∀ c ∈ s.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c) →
       ∀ c ∈ new, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c)
-    (h : r.HoldsForAllExponents .complex) : s.HoldsForAllExponents .complex := by
+    (h : r.HoldsOffAllCuts .complex) : s.HoldsOffAllCuts .complex := by
   have hc : ∀ env, (∀ c ∈ s.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c) →
       ∀ c ∈ r.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c :=
     fun env g c m => (sub c m).elim (g c) (imp env g c)
   simp only [statementWithoutConditions, Prod.mk.injEq] at same
   obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := same
-  simp only [HoldsForAllExponents, h1, h2, h3, h4, h5, h6, h7] at h ⊢
+  simp only [HoldsOffAllCuts, h1, h2, h3, h4, h5, h6, h7] at h ⊢
   split <;> simp_all only [] <;> first | exact h | exact fun env g => h env (hc env g)
 
 end OSR.Calculus

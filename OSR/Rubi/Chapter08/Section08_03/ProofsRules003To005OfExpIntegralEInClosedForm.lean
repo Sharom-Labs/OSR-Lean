@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_03.StatedRules003To005
 public import OSR.Toolkit.IncompleteGammaSeries
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCutShapes
@@ -187,7 +189,7 @@ theorem Section08_03.expIntegralEDomain_iff_complex {n z : ℂ} (hn : ∀ m : �
   or_iff_left fun ⟨_, m, hm⟩ => hn m hm
 
 theorem rubi08_03Rule003ExpIntegralEOverXClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule003ExpIntegralEOverXClosedFormNondegenerate.heads rubi08_03Rule003ExpIntegralEOverXClosedFormNondegenerate .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule003ExpIntegralEOverXClosedFormNondegenerate.heads rubi08_03Rule003ExpIntegralEOverXClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨Section08_03.allHeadsHaveMeaning_complex.1, fun E hE => ?_⟩
   have h := hE Heads.expIntegralE (.head _) _ rfl
   have hg := hE Heads.eulerGamma (.tail _ (.tail _ (.head _))) _ rfl
@@ -197,8 +199,8 @@ theorem rubi08_03Rule003ExpIntegralEOverXClosedFormNondegenerate_holds_complex :
     fun n z hn => (h [n, z]).2.trans (Section08_03.expIntegralEDomain_iff_complex hn)
 
 /-- Over ℂ, off the cut of `ln x` in the result. -/
-theorem rubi08_03Rule003ExpIntegralEOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule003ExpIntegralEOverXClosedForm.heads rubi08_03Rule003ExpIntegralEOverXClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi08_03Rule003ExpIntegralEOverXClosedForm]) Section08_03.allHeadsHaveMeaning_complex.1
+theorem rubi08_03Rule003ExpIntegralEOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule003ExpIntegralEOverXClosedForm.heads rubi08_03Rule003ExpIntegralEOverXClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi08_03Rule003ExpIntegralEOverXClosedForm]) Section08_03.allHeadsHaveMeaning_complex.1
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E hE env hcs t hF hC => ?_
   have h := hE Heads.expIntegralE (.head _) _ rfl
   have hg := hE Heads.eulerGamma (.tail _ (.tail _ (.head _))) _ rfl
@@ -209,7 +211,7 @@ theorem rubi08_03Rule003ExpIntegralEOverXClosedForm_holds_complex : CalculusRule
   simpa [evalWithPowers, rubi08_03Rule003ExpIntegralEOverXClosedForm] using hv (.var "x") (by simp [rubi08_03Rule003ExpIntegralEOverXClosedForm])
 
 theorem rubi08_03Rule005XPowerTimesExpIntegralEClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule005XPowerTimesExpIntegralEClosedFormNondegenerate.heads rubi08_03Rule005XPowerTimesExpIntegralEClosedFormNondegenerate .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule005XPowerTimesExpIntegralEClosedFormNondegenerate.heads rubi08_03Rule005XPowerTimesExpIntegralEClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨Section08_03.allHeadsHaveMeaning_complex.2, fun E hE => ?_⟩
   have h := hE Heads.expIntegralE (.tail _ (.head _)) _ rfl
   have hg := hE Heads.gamma (.head _) _ rfl
@@ -219,8 +221,8 @@ theorem rubi08_03Rule005XPowerTimesExpIntegralEClosedFormNondegenerate_holds_com
     fun n z hn => (h [n, z]).2.trans (Section08_03.expIntegralEDomain_iff_complex hn)
 
 /-- Over ℂ, off the cut of `ln x` in the result. -/
-theorem rubi08_03Rule005XPowerTimesExpIntegralEClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule005XPowerTimesExpIntegralEClosedForm.heads rubi08_03Rule005XPowerTimesExpIntegralEClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi08_03Rule005XPowerTimesExpIntegralEClosedForm]) Section08_03.allHeadsHaveMeaning_complex.2
+theorem rubi08_03Rule005XPowerTimesExpIntegralEClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule005XPowerTimesExpIntegralEClosedForm.heads rubi08_03Rule005XPowerTimesExpIntegralEClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi08_03Rule005XPowerTimesExpIntegralEClosedForm]) Section08_03.allHeadsHaveMeaning_complex.2
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E hE env hcs t hF hC => ?_
   have h := hE Heads.expIntegralE (.tail _ (.head _)) _ rfl
   have hg := hE Heads.gamma (.head _) _ rfl

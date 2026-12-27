@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.ProofsRules035To040AndUnreleasedRules041To043OfLogOfFunctionByParts
 public import OSR.Rubi.Chapter03.Section03_05.ProofsRules031To039OfLogOfFunctionByReduction
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules004To044AndUnreleasedRules041To043
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter03.Section03_05.ProofsRules035To040AndUnreleasedRules041To043OfLogOfFunctionByParts
 
@@ -16,8 +18,8 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- `rubi03_05Rule035LogOfFunctionOverQuadraticByParts` over ℂ, off the branch cut. -/
-theorem rubi03_05Rule035LogOfFunctionOverQuadraticByPartsNonconstantFunction_holds_complex : rubi03_05Rule035LogOfFunctionOverQuadraticByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule035LogOfFunctionOverQuadraticByPartsNonconstantFunction.heads .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule035LogOfFunctionOverQuadraticByPartsNonconstantFunction.heads, Heads.derivative,
+theorem rubi03_05Rule035LogOfFunctionOverQuadraticByPartsNonconstantFunction_holds_complex : rubi03_05Rule035LogOfFunctionOverQuadraticByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule035LogOfFunctionOverQuadraticByPartsNonconstantFunction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule035LogOfFunctionOverQuadraticByPartsNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi03_05Rule035LogOfFunctionOverQuadraticByPartsNonconstantFunction.heads]) hE
@@ -60,8 +62,8 @@ theorem rubi03_05Rule035LogOfFunctionOverQuadraticByPartsNonconstantFunction_hol
           apply d_u <;> first | assumption | exact ne _ _ (by assumption)⟩
 
 /-- `rubi03_05Rule037FunctionTimesLogOfFunctionByParts` over ℂ, off the branch cut. -/
-theorem rubi03_05Rule037FunctionTimesLogOfFunctionByPartsNonconstantFunction_holds_complex : rubi03_05Rule037FunctionTimesLogOfFunctionByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule037FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule037FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads, Heads.derivative,
+theorem rubi03_05Rule037FunctionTimesLogOfFunctionByPartsNonconstantFunction_holds_complex : rubi03_05Rule037FunctionTimesLogOfFunctionByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule037FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule037FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi03_05Rule037FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads]) hE
@@ -102,8 +104,8 @@ theorem rubi03_05Rule037FunctionTimesLogOfFunctionByPartsNonconstantFunction_hol
           apply d_u <;> first | assumption | exact ne _ _ (by assumption)⟩
 
 /-- `rubi03_05Rule038FunctionTimesLogOfFunctionByParts` over ℂ, off the branch cut. -/
-theorem rubi03_05Rule038FunctionTimesLogOfFunctionByPartsNonconstantFunction_holds_complex : rubi03_05Rule038FunctionTimesLogOfFunctionByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule038FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule038FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads, Heads.derivative,
+theorem rubi03_05Rule038FunctionTimesLogOfFunctionByPartsNonconstantFunction_holds_complex : rubi03_05Rule038FunctionTimesLogOfFunctionByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule038FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule038FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi03_05Rule038FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads]) hE
@@ -134,8 +136,8 @@ theorem rubi03_05Rule038FunctionTimesLogOfFunctionByPartsNonconstantFunction_hol
       exact ⟨⟨t, h_u.self_of_nhds⟩, d_u⟩
 
 /-- `rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByParts` over ℂ, off the branch cut. -/
-theorem rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsNonconstantFunction_holds_complex : rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads, Heads.derivative,
+theorem rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsNonconstantFunction_holds_complex : rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads]) hE
@@ -176,8 +178,8 @@ theorem rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsNonconstantFu
           apply d_u <;> first | assumption | exact ne _ _ (by assumption)⟩
 
 /-- `rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByParts` over ℂ, off the branch cut. -/
-theorem rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByPartsNonconstantFunction_holds_complex : rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads, Heads.derivative,
+theorem rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByPartsNonconstantFunction_holds_complex : rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads]) hE
@@ -208,8 +210,8 @@ theorem rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByPartsNonconstantFu
       exact ⟨⟨t, h_u.self_of_nhds⟩, d_u⟩
 
 /-- `rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByParts` over ℂ, off the branch cuts. -/
-theorem rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction_holds_complex : rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.heads .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.heads, Heads.derivative,
+theorem rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction_holds_complex : rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.heads]) hE
@@ -262,8 +264,8 @@ theorem rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstant
           apply d_w <;> first | assumption | exact ne _ _ (by assumption)⟩
 
 /-- `rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByParts` over ℂ, off the branch cuts. -/
-theorem rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction_holds_complex : rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.heads .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.heads, Heads.derivative,
+theorem rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction_holds_complex : rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.heads]) hE

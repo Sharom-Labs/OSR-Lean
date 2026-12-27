@@ -5,6 +5,7 @@ public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules006To078WithFunction
 public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules051To100WithFunctionsInPlaceOfConstants
 import Mathlib.Analysis.Calculus.Deriv.Abs
 import Mathlib.Analysis.Real.Pi.Bounds
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -93,7 +94,7 @@ open OSR.Rubi in
 theorem binomial_with_constant_factor (f : String → ℝ → ℝ) {t : ℝ} (ht : 0 < t) (Φ : ℝ → ℝ)
     (h : HasDerivAt Φ (3 * (1 * t ^ (1 : ℝ)) ^ (1 / 2 : ℝ)) t) :
     HasDerivAt Φ (3 * (0 + 1 * t ^ (1 : ℝ)) ^ (1 / 2 : ℝ)) t := by
-  have H := (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi01_01_01_01Rule002FunctionTimesBinomialPowerRewriting_holds_real).2 (functionValues f)
+  have H := (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi01_01_01_01Rule002FunctionTimesBinomialPowerRewriting_holds_real.off_all_cuts_real).2 (functionValues f)
     (by simp [HeadInterpretation.Admits])
   have hd : ∀ᶠ v in 𝓝 t, DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation (functionValues f))
       (PowerExtension.realWithHeads (functionValues f))

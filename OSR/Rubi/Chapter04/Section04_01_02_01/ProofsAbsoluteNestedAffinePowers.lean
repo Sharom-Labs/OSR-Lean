@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules024To099
 public import OSR.Toolkit.RealNestedAffinePower
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 /-! # Flatten nested trigonometric powers while retaining the affine weight. -/
 
@@ -17,7 +19,7 @@ def rubi04_01_02_01Rule098PowerOfLinearInSinTimesSinPowerRewritingAbsoluteBase :
     (.app2 .mul (.var "d") (nestedTrigBase (TrigMonomial.sin).op)) "c" "p" "n" (nestedAffineTrigWeight .sin)
 
 theorem rubi04_01_02_01Rule098PowerOfLinearInSinTimesSinPowerRewritingAbsoluteBase_holds_real :
-    rubi04_01_02_01Rule098PowerOfLinearInSinTimesSinPowerRewritingAbsoluteBase.HoldsForAllExponents .real :=
+    rubi04_01_02_01Rule098PowerOfLinearInSinTimesSinPowerRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   trailingNestedRealPowerReduction_holds _ _ _ _ _ _ (by decide) (by decide) (by decide)
     rfl rfl rfl (nestedTrigBase_scaled_cont .sin "d" (by decide)) (by decide)
 
@@ -35,7 +37,7 @@ def rubi04_01_02_01Rule099PowerOfLinearInCosTimesCosPowerRewritingAbsoluteBase :
     (.app2 .mul (.var "d") (nestedTrigBase (TrigMonomial.cos).op)) "c" "p" "n" (nestedAffineTrigWeight .cos)
 
 theorem rubi04_01_02_01Rule099PowerOfLinearInCosTimesCosPowerRewritingAbsoluteBase_holds_real :
-    rubi04_01_02_01Rule099PowerOfLinearInCosTimesCosPowerRewritingAbsoluteBase.HoldsForAllExponents .real :=
+    rubi04_01_02_01Rule099PowerOfLinearInCosTimesCosPowerRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   trailingNestedRealPowerReduction_holds _ _ _ _ _ _ (by decide) (by decide) (by decide)
     rfl rfl rfl (nestedTrigBase_scaled_cont .cos "d" (by decide)) (by decide)
 

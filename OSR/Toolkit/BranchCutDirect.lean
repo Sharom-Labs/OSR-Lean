@@ -8,7 +8,7 @@ import OSR.Toolkit.BranchCuts
 /-!
 # Rules with a branch cut where the integrand has other logarithms
 
-`holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence` proves a rule in `offLog`, where every logarithm of the integrand must be off its cut.
+`holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence` proves a rule in `offLog`, where every logarithm of the integrand must be off its cut.
 Here only the listed expressions are: the other logarithms may be anywhere on their domain, as long as the proof
 does not differentiate them.
 -/
@@ -18,7 +18,7 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- A rule with residual integrals over ℂ, off the listed cuts. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_recurrence {hs : List HeadSemantics} {r : CalculusRule}
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_recurrence {hs : List HeadSemantics} {r : CalculusRule}
     (hr : r.shape = .antiderivRec ∧ r.excluded = [] ∧ r.offCutComplex ≠ []) (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.offCutComplex)
@@ -38,7 +38,7 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_recurrence {hs : List H
             HasDerivAt (fun v => evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
               (assignmentWithIntegralValues env (r.integrals.map (·.1)) Φ r.x v) r.result)
               (evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env r.x t) r.body) t) :
-    r.HoldsForAllExponentsWithHeads hs .complex := by
+    r.HoldsOffAllCutsWithHeads hs .complex := by
   obtain ⟨hs', hex, hne⟩ := hr
   refine ⟨hsup, fun E hE => ?_⟩
   have h1 := hthin E hE

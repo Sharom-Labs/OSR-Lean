@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_02.StatedRule016WithExchangedLogarithm
 public import OSR.Toolkit.ExchangedLogarithms
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 
 @[expose] public section
@@ -17,8 +19,8 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingCorrected.heads
-    rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_exchanged_logarithm
+    rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_exchanged_logarithm
     (.fn "w" (.args [(.var "x")]))
     (.var "A")
     (.var "B")
@@ -31,8 +33,8 @@ theorem rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewri
       (-1)))) (.var "n"))) {}
 
 theorem rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingCorrected.heads
-    rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_exchanged_logarithm
+    rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_exchanged_logarithm
     (.fn "w" (.args [(.var "x")]))
     (.var "A")
     (.var "B")

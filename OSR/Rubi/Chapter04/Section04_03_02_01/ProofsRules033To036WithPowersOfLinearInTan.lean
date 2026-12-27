@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.HalfPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules022To042WithTwoPowersOfLinearInTan
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_03.Lemmas
 import OSR.Rubi.Chapter04.Section04_03_02_01.Lemmas
 import OSR.Rubi.Chapter04.Section04_03_02_01.Lemmas.IntegerProducts
@@ -36,7 +38,7 @@ variable [CharZero 𝕜]
 /-- 4.3.2.1 #33 fails over `ℂ`: at `a = c = 1`, `b = i`, `d = e = f = 0`, the integrand is constant
   and the result divides by `f`. -/
 theorem rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReduction_not_holds_complex :
-    ¬rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReduction.HoldsForAllExponents .complex := by
+    ¬rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReduction.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "a" then 1 else if s = "b" then Complex.I else if s = "c"
     then 1 else if s = "n" then -1 else 0
@@ -63,7 +65,7 @@ theorem rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReduction_not_hol
 /-- 4.3.2.1 #34 fails over `ℂ`: at `a = c = 1`, `b = i`, `d = e = f = 0`, the integrand is constant
   and the result divides by `f`. -/
 theorem rubi04_03_02_01Rule034TwoPowersOfLinearInTanReduction_not_holds_complex :
-    ¬rubi04_03_02_01Rule034TwoPowersOfLinearInTanReduction.HoldsForAllExponents .complex := by
+    ¬rubi04_03_02_01Rule034TwoPowersOfLinearInTanReduction.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "a" then 1 else if s = "b" then Complex.I else if s = "c"
     then 1 else if s = "m" then 2 else if s = "n" then -2 else 0
@@ -132,7 +134,7 @@ theorem rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTan
   subst hw1 hw2 hz3
   grind
 
-theorem rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansion_holds_complex : rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansion_holds_complex : rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex HalfIntegerPowerLaws.complex
     InverseFunctionDerivativeLaws.complex TrigAndExpLaws.complex
 
@@ -184,7 +186,7 @@ theorem rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpans
   subst eD1 eD2 eD3
   ring
 
-theorem rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansion_holds_complex : rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansion.HoldsForAllExponents .complex := rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansion_holds_complex : rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansion_holds_of_laws InterpretationLaws.complex
 
 end
 
@@ -244,7 +246,7 @@ theorem rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReductionNondegen
   subst eD1 eD2
   ring
 
-theorem rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReductionNondegenerate_holds_complex : rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReductionNondegenerate_holds_complex : rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReductionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 /-- `rubi04_03_02_01Rule034TwoPowersOfLinearInTanReduction` where the denominators of the result are not zero. -/
@@ -327,7 +329,7 @@ theorem rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionNondegenerate_holds
   subst eD1 eD2 eD3
   ring
 
-theorem rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionNondegenerate_holds_complex : rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionNondegenerate_holds_complex : rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionNondegenerate_holds_of_laws InterpretationLaws.complex .complex
 
 end

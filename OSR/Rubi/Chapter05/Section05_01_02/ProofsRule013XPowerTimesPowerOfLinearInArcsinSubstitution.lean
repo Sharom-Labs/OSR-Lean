@@ -2,9 +2,11 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_02.StatedRules003To016
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.Substitution
 import OSR.Toolkit.IntegerLiterals
@@ -203,7 +205,7 @@ theorem rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegene
   rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real InverseFunctionValueLaws.real
     TrigAndExpLaws.real PowerAlgebraLaws.real StrictOrderLaws.real
 
-theorem rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate_holds_complex : rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate_holds_off_all_cuts : rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate.HoldsOffAllCuts .complex :=
   rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     InverseFunctionValueLaws.complex TrigAndExpLaws.complex PowerAlgebraLaws.complex StrictOrderLaws.complex
 
@@ -213,8 +215,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution_holds_complex : rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.pow (.var "c") (.app2 .add (.var "m") (.int 1)))) (.int 0))]
+theorem OSR.Rubi.rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution_holds_complex : rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.pow (.var "c") (.app2 .add (.var "m") (.int 1)))) (.int 0))]
     (by simp [rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution, rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "m")) (by simp [rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution])
@@ -235,10 +237,10 @@ theorem OSR.Rubi.rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate_holds_complex
+    rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution_holds_real : rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.pow (.var "c") (.app2 .add (.var "m") (.int 1)))) (.int 0))]
+theorem OSR.Rubi.rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution_holds_real : rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.pow (.var "c") (.app2 .add (.var "m") (.int 1)))) (.int 0))]
     (by simp [rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution, rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "m")) (by simp [rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution])
@@ -258,7 +260,7 @@ theorem OSR.Rubi.rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate_holds_real
+    rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution_holds_real_integer_exponents : rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitution.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.pow (.var "c") (.app2 .add (.var "m") (.int 1)))) (.int 0))]

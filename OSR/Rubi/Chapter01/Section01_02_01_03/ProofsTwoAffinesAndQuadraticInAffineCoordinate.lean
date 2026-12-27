@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AffineSubstitution
 import OSR.Toolkit.ConstantFactor
 import OSR.Toolkit.SubstitutionDomain
@@ -83,7 +85,7 @@ example :
   exact ⟨1, by norm_num⟩
 
 theorem rubi01_02_01_03Rule012TwoLinearPowersTimesQuadraticPowerSubstitutionAffineCoordinate_holds_complex :
-    rubi01_02_01_03Rule012TwoLinearPowersTimesQuadraticPowerSubstitutionAffineCoordinate.HoldsForAllExponents .complex := affine_coordinate_holds InterpretationLaws.complex
+    rubi01_02_01_03Rule012TwoLinearPowersTimesQuadraticPowerSubstitutionAffineCoordinate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| affine_coordinate_holds InterpretationLaws.complex
 
 example :
     let env : String → ℂ := fun k => if k = "d" then -1 else if k = "n" ∨ k = "p" then 1/2
@@ -140,7 +142,7 @@ example :
     Complex.div_re, Complex.div_im]
 
 theorem rubi01_02_01_03Rule012TwoLinearPowersTimesQuadraticPowerReductionConstantBase_holds_complex :
-    rubi01_02_01_03Rule012TwoLinearPowersTimesQuadraticPowerReductionConstantBase.HoldsForAllExponents .complex := constant_base_holds InterpretationLaws.complex
+    rubi01_02_01_03Rule012TwoLinearPowersTimesQuadraticPowerReductionConstantBase.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| constant_base_holds InterpretationLaws.complex
 
 example :
     let env : String → ℂ := fun k => if k = "d" ∨ k = "f" ∨ k = "a" then 1 else if k = "m" then 1/2 else 0

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_02.StatedRules001To003
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter02.Section02_02.ProofsRule001LinearPowerTimesExpPowerOverBinomialInExpReduction
 import OSR.Toolkit.LawsWithHeads
@@ -67,7 +69,7 @@ private theorem rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReducti
 
 end
 
-theorem rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders_holds_complex : rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders.HoldsForAllExponentsWithHeads rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders.heads .complex :=
+theorem rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders_holds_off_all_cuts : rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders.HoldsOffAllCutsWithHeads rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders.heads .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders.heads], fun E _ => ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       simp [rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders, rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, (PowerDerivativeLaws.complexWithHeads E).pow_neg_one, -eventually_and] at hcs hF ⊢
@@ -77,9 +79,11 @@ theorem rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAll
     rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E)
       (.complex E _ _)⟩⟩
 
+theorem rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders_holds_complex : rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders.HoldsForAllExponentsWithHeads rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["g"] (by decide) rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders_holds_off_all_cuts
+
 theorem rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCopyForAllOrders_holds_complex :
-    rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCopyForAllOrders.HoldsForAllExponentsWithHeads rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCopyForAllOrders.heads .complex :=
-  rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders_holds_complex
+    rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCopyForAllOrders.HoldsForAllExponentsWithHeads rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCopyForAllOrders.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["g"] (by decide) <|
+  rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionForAllOrders_holds_off_all_cuts
 
 example :
     let env : String → ℂ := fun k =>

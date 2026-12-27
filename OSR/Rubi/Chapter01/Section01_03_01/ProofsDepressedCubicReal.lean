@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules002To018
 import Mathlib.Tactic.TypeStar
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.DepressedCubicFactors
 import OSR.Toolkit.IntegerLiterals
@@ -95,7 +97,7 @@ private theorem depressed_cubic_read_real (v : String → ℝ) (x : ℝ)
   exact hF.1
 
 private theorem depressed_cubic_holds_real (weighted : Bool) :
-    (depressedCubicRealRule weighted).HoldsForAllExponents .real := by
+    (depressedCubicRealRule weighted).HoldsOffAllCuts .real := by
   suffices ReductionHoldsForAllExponents .real PowerExtension.real "x" (depressedCubicRealRule weighted).conditions
     (depressedCubicRule weighted).body (.var "I1") [("I1", depressedCubicRealIntegrand weighted)] by
     cases weighted <;> exact this
@@ -176,7 +178,7 @@ theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingRealRootFactors_ap
         (Function.update v "x" x) rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingRealRootFactors.body := depressed_real_applies true
 
 private theorem depressed_sample_refutes_real (weighted : Bool) :
-    ¬ (depressedCubicRule weighted).HoldsForAllExponents .real := by
+    ¬ (depressedCubicRule weighted).HoldsOffAllCuts .real := by
   cases weighted
   all_goals
     apply not_reductionHoldsForAllExponents_of_result_not_defined depressedCubicSample 0
@@ -189,10 +191,10 @@ private theorem depressed_sample_refutes_real (weighted : Bool) :
 
 /-- With `(a,b,d)=(6,-7,1)`, the source at zero has positive base `6`, but Cardano's discriminant is `-400`. -/
 theorem rubi01_03_01Rule005CubicPowerRewriting_not_holds_real :
-    ¬ rubi01_03_01Rule005CubicPowerRewriting.HoldsForAllExponents .real := depressed_sample_refutes_real false
+    ¬ rubi01_03_01Rule005CubicPowerRewriting.HoldsForAllExponents .real := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts_real <| depressed_sample_refutes_real false
 
 /-- The same bad discriminant with the regular weight `1+x`. -/
 theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting_not_holds_real :
-    ¬ rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting.HoldsForAllExponents .real := depressed_sample_refutes_real true
+    ¬ rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting.HoldsForAllExponents .real := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts_real <| depressed_sample_refutes_real true
 
 end OSR.Rubi

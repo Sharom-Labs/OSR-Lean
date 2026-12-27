@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedRules001To076
 public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Chapter04.Section04_01_07.ProofsRules056To076OfPowerOfBinomialInSinInUnevaluated -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -33,6 +35,6 @@ theorem rubi04_01_07Rule060CosPowerOverBinomialInSinRewriting_holds_of_laws {ùï
   rw [zpow_mul]
   norm_cast
 
-theorem rubi04_01_07Rule060CosPowerOverBinomialInSinRewriting_holds_complex : rubi04_01_07Rule060CosPowerOverBinomialInSinRewriting.HoldsForAllExponents .complex := rubi04_01_07Rule060CosPowerOverBinomialInSinRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi04_01_07Rule060CosPowerOverBinomialInSinRewriting_holds_complex : rubi04_01_07Rule060CosPowerOverBinomialInSinRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_07Rule060CosPowerOverBinomialInSinRewriting_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

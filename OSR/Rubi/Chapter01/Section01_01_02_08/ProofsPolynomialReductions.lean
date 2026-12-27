@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules004To104
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules017To089
 public import OSR.Toolkit.LinearCombinationPolynomials
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PolynomialEvenDivision
 import OSR.Toolkit.PolynomialReduction
@@ -85,7 +87,7 @@ theorem rubi01_01_02_08Rule011XPowerTimesLinearPowerOverQuadraticBinomialReducti
       (hE Heads.polynomialQuotient (by simp [rubi01_01_02_08Rule011XPowerTimesLinearPowerOverQuadraticBinomialReduction.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_01_02_08Rule011XPowerTimesLinearPowerOverQuadraticBinomialReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_08Rule011XPowerTimesLinearPowerOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule011XPowerTimesLinearPowerOverQuadraticBinomialReduction.heads rubi01_01_02_08Rule011XPowerTimesLinearPowerOverQuadraticBinomialReduction .complex :=
+theorem rubi01_01_02_08Rule011XPowerTimesLinearPowerOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule011XPowerTimesLinearPowerOverQuadraticBinomialReduction.heads rubi01_01_02_08Rule011XPowerTimesLinearPowerOverQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule011XPowerTimesLinearPowerOverQuadraticBinomialReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_08Rule011XPowerTimesLinearPowerOverQuadraticBinomialReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -172,7 +174,7 @@ theorem rubi01_01_02_08Rule014XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
       (hE Heads.polynomialQuotient (by simp [rubi01_01_02_08Rule014XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_01_02_08Rule014XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_08Rule014XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule014XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule014XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_08Rule014XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule014XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule014XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule014XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_08Rule014XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -259,7 +261,7 @@ theorem rubi01_01_02_08Rule015XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
       (hE Heads.polynomialRemainder (by simp [rubi01_01_02_08Rule015XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_02_08Rule015XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_08Rule015XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule015XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule015XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_08Rule015XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule015XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule015XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule015XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_08Rule015XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -343,7 +345,7 @@ theorem rubi01_01_02_08Rule016XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
       (hE Heads.polynomialRemainder (by simp [rubi01_01_02_08Rule016XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_02_08Rule016XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_08Rule016XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule016XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule016XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_08Rule016XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule016XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule016XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule016XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_08Rule016XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -404,7 +406,7 @@ theorem rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
@@ -481,7 +483,7 @@ theorem rubi01_01_02_08Rule025XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
       (hE Heads.polynomialQuotient (by simp [rubi01_01_02_08Rule025XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_01_02_08Rule025XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_08Rule025XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule025XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule025XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_08Rule025XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule025XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule025XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule025XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_08Rule025XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -562,7 +564,7 @@ theorem rubi01_01_02_08Rule004XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
       (hE Heads.polynomialQuotient (by simp [rubi01_01_02_08Rule004XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_01_02_08Rule004XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_08Rule004XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule004XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule004XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_08Rule004XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule004XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule004XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule004XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_08Rule004XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -646,7 +648,7 @@ theorem rubi01_01_02_08Rule044XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
       (hE Heads.polynomialRemainder (by simp [rubi01_01_02_08Rule044XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_02_08Rule044XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_08Rule044XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule044XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule044XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_08Rule044XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule044XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule044XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule044XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_08Rule044XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -728,7 +730,7 @@ theorem rubi01_01_02_08Rule005XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
       (hE Heads.polynomialQuotient (by simp [rubi01_01_02_08Rule005XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_01_02_08Rule005XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_08Rule005XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule005XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule005XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_08Rule005XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule005XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule005XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule005XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_08Rule005XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -792,7 +794,7 @@ theorem rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
@@ -874,7 +876,7 @@ theorem rubi01_01_02_08Rule090XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
       (hE Heads.polynomialRemainder (by simp [rubi01_01_02_08Rule090XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_02_08Rule090XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_08Rule090XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule090XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule090XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_08Rule090XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule090XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule090XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule090XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_08Rule090XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -956,7 +958,7 @@ theorem rubi01_01_02_08Rule091XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
       (hE Heads.polynomialQuotient (by simp [rubi01_01_02_08Rule091XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_01_02_08Rule091XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_08Rule091XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule091XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule091XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_08Rule091XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule091XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_08Rule091XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule091XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_08Rule091XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules004To044AndUnreleasedRules041To043
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
@@ -42,7 +44,7 @@ theorem rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsZeroOrder_holds_r
   holds_quadratic_log_zero_order .real
 
 theorem rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsZeroOrder_holds_complex :
-    rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsZeroOrder.HoldsForAllExponents .complex :=
+    rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsZeroOrder.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   holds_quadratic_log_zero_order .complex
 
 /-- At `c = -2`, `n = 0`, and `P = Q = 1+x²`, the source is

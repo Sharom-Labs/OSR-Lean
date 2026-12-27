@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules001To036
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.ConstantFactorSubstitution
@@ -162,7 +164,7 @@ theorem rubi04_01_01_01Rule016PowerOfLinearInSinReduction_holds_of_laws [CharZer
 
 theorem rubi04_01_01_01Rule016PowerOfLinearInSinReduction_holds_real : rubi04_01_01_01Rule016PowerOfLinearInSinReduction.HoldsForAllExponents .real := rubi04_01_01_01Rule016PowerOfLinearInSinReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_01_01_01Rule016PowerOfLinearInSinReduction_holds_complex : rubi04_01_01_01Rule016PowerOfLinearInSinReduction.HoldsForAllExponents .complex := rubi04_01_01_01Rule016PowerOfLinearInSinReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi04_01_01_01Rule016PowerOfLinearInSinReduction_holds_complex : rubi04_01_01_01Rule016PowerOfLinearInSinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_01_01Rule016PowerOfLinearInSinReduction_holds_of_laws InterpretationLaws.complex
 
 end
 
@@ -217,7 +219,7 @@ theorem rubi04_01_01_01Rule015SqrtOfLinearInSinClosedForm_holds_real : CalculusR
       env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 3) rfl))⟩,
     ((rubi04_01_01_01Rule015SqrtOfLinearInSinClosedForm_holds_of_laws (InterpretationLaws.realWithHeads E)).holds_away_from_excluded_expression _).antiderivative_holds_of_no_integrals⟩⟩
 
-theorem rubi04_01_01_01Rule015SqrtOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule015SqrtOfLinearInSinClosedForm.heads rubi04_01_01_01Rule015SqrtOfLinearInSinClosedForm .complex :=
+theorem rubi04_01_01_01Rule015SqrtOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule015SqrtOfLinearInSinClosedForm.heads rubi04_01_01_01Rule015SqrtOfLinearInSinClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by
       simp [AllHeadsHaveMeaning, rubi04_01_01_01Rule015SqrtOfLinearInSinClosedForm.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_const_add_mul_sin
         (TrigAndExpLaws.complexWithHeads E) (by decide) (by decide) (by decide)
@@ -261,7 +263,7 @@ theorem rubi04_01_01_01Rule017OneOverLinearInSinClosedForm_holds_of_laws [CharZe
 
 theorem rubi04_01_01_01Rule017OneOverLinearInSinClosedForm_holds_real : rubi04_01_01_01Rule017OneOverLinearInSinClosedForm.HoldsForAllExponents .real := (rubi04_01_01_01Rule017OneOverLinearInSinClosedForm_holds_of_laws InterpretationLaws.real).antiderivative_holds_of_no_integrals
 
-theorem rubi04_01_01_01Rule017OneOverLinearInSinClosedForm_holds_complex : rubi04_01_01_01Rule017OneOverLinearInSinClosedForm.HoldsForAllExponents .complex :=
+theorem rubi04_01_01_01Rule017OneOverLinearInSinClosedForm_holds_complex : rubi04_01_01_01Rule017OneOverLinearInSinClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     (rubi04_01_01_01Rule017OneOverLinearInSinClosedForm_holds_of_laws InterpretationLaws.complex).antiderivative_holds_of_no_integrals
 
 end

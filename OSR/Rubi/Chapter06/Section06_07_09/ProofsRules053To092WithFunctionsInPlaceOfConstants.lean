@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_09.ProofsRules003To091ByReduction
 public import OSR.Rubi.Chapter06.Section06_07_09.ProofsRules092To096ByExpansion
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules053To092WithFunctionsInPlaceOfConstants
@@ -7,6 +8,7 @@ public import OSR.Toolkit.ArbitraryFunctions
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.RewrittenFunctions
 public import OSR.Toolkit.WithoutHeads
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -49,8 +51,8 @@ theorem rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingFuncti
   exact ⟨⟨hw, p.1⟩, by ring⟩
 
 theorem rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingFunctionVariables.heads
-    rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_constants (us := ["u", "v"]) (F := .app2 .mul
+    rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constants (us := ["u", "v"]) (F := .app2 .mul
       (.app2 .mul (.var "u") (.pow (.app1 .sinh (.var "v")) (.var "p")))
       (.pow (.app1 .sinh (.var "v")) (.var "q")))
     (ints := [("I1", .app2 .mul (.var "u") (.pow (.app1 .sinh (.var "v"))
@@ -58,8 +60,8 @@ theorem rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingFuncti
     (by decide) (by decide) {} fun E => rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingFunctionVariables_constants (.realWithHeads E)
 
 theorem rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingFunctionVariables.heads
-    rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constants (us := ["u", "v"]) (F := .app2 .mul
+    rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constants (us := ["u", "v"]) (F := .app2 .mul
       (.app2 .mul (.var "u") (.pow (.app1 .sinh (.var "v")) (.var "p")))
       (.pow (.app1 .sinh (.var "v")) (.var "q")))
     (ints := [("I1", .app2 .mul (.var "u") (.pow (.app1 .sinh (.var "v"))
@@ -93,8 +95,8 @@ theorem rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingFuncti
   exact ⟨⟨hw, p.1⟩, by ring⟩
 
 theorem rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingFunctionVariables.heads
-    rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_constants (us := ["u", "v"]) (F := .app2 .mul
+    rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constants (us := ["u", "v"]) (F := .app2 .mul
       (.app2 .mul (.var "u") (.pow (.app1 .cosh (.var "v")) (.var "p")))
       (.pow (.app1 .cosh (.var "v")) (.var "q")))
     (ints := [("I1", .app2 .mul (.var "u") (.pow (.app1 .cosh (.var "v"))
@@ -102,8 +104,8 @@ theorem rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingFuncti
     (by decide) (by decide) {} fun E => rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingFunctionVariables_constants (.realWithHeads E)
 
 theorem rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingFunctionVariables.heads
-    rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constants (us := ["u", "v"]) (F := .app2 .mul
+    rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constants (us := ["u", "v"]) (F := .app2 .mul
       (.app2 .mul (.var "u") (.pow (.app1 .cosh (.var "v")) (.var "p")))
       (.pow (.app1 .cosh (.var "v")) (.var "q")))
     (ints := [("I1", .app2 .mul (.var "u") (.pow (.app1 .cosh (.var "v"))
@@ -151,8 +153,8 @@ theorem rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfF
   field_simp
 
 theorem rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingFunctionVariables.heads
-    rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_constants (us := ["u", "v"]) (F := .app2 .mul
+    rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constants (us := ["u", "v"]) (F := .app2 .mul
       (.app2 .mul (.var "u") (.pow (.app1 .sinh (.var "v")) (.var "p")))
       (.pow (.app1 .cosh (.var "v")) (.var "p")))
     (ints := [("I1", .app2 .mul (.var "u") (.pow (.app1 .sinh (.app2 .mul (.int 2) (.var "v")))
@@ -160,8 +162,8 @@ theorem rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfF
     (by decide) (by decide) {} fun E => rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingFunctionVariables_constants (.realWithHeads E)
 
 theorem rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingFunctionVariables.heads
-    rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constants (us := ["u", "v"]) (F := .app2 .mul
+    rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constants (us := ["u", "v"]) (F := .app2 .mul
       (.app2 .mul (.var "u") (.pow (.app1 .sinh (.var "v")) (.var "p")))
       (.pow (.app1 .cosh (.var "v")) (.var "p")))
     (ints := [("I1", .app2 .mul (.var "u") (.pow (.app1 .sinh (.app2 .mul (.int 2) (.var "v")))
@@ -169,28 +171,28 @@ theorem rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfF
     (by decide) (by decide) {} fun E => rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingFunctionVariables_constants (.complexWithHeads E)
 
 theorem rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewritingFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewritingFunctionVariables.heads
-    rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewritingFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_rule (us := ["v"]) (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewriting_holds_real)
+    rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewritingFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_rule (us := ["v"]) (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewritingFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewritingFunctionVariables.heads
-    rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewritingFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_rule (us := ["v"]) (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewriting_holds_complex)
+    rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewritingFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_rule (us := ["v"]) (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewriting_holds_off_all_cuts)
 
 theorem rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewritingFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewritingFunctionVariables.heads
-    rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewritingFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_rule (us := ["v"]) (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewriting_holds_real)
+    rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewritingFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_rule (us := ["v"]) (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewritingFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewritingFunctionVariables.heads
-    rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewritingFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_rule (us := ["v"]) (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewriting_holds_complex)
+    rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewritingFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_rule (us := ["v"]) (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewriting_holds_off_all_cuts)
 
 theorem rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingFunctionVariables.heads
-    rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_constants (us := ["u", "v"]) (F := .app2 .mul (.var "u")
+    rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constants (us := ["u", "v"]) (F := .app2 .mul (.var "u")
       (.pow (.app2 .add (.app2 .mul (.var "a") (.app1 .cosh (.var "v")))
       (.app2 .mul (.var "b") (.app1 .sinh (.var "v")))) (.var "n")))
     (ints := [("I1", .app2 .mul (.var "u") (.pow (.app2 .mul (.var "a")
@@ -199,8 +201,8 @@ theorem rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFu
     (by decide) (by decide) {} fun E => rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingNondegenerate_holds_of_laws (.realWithHeads E)
 
 theorem rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingFunctionVariables.heads
-    rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constants (us := ["u", "v"]) (F := .app2 .mul (.var "u")
+    rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constants (us := ["u", "v"]) (F := .app2 .mul (.var "u")
       (.pow (.app2 .add (.app2 .mul (.var "a") (.app1 .cosh (.var "v")))
       (.app2 .mul (.var "b") (.app1 .sinh (.var "v")))) (.var "n")))
     (ints := [("I1", .app2 .mul (.var "u") (.pow (.app2 .mul (.var "a")
@@ -209,19 +211,19 @@ theorem rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFu
     (by decide) (by decide) {} fun E => rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingNondegenerate_holds_of_laws (.complexWithHeads E)
 
 theorem rubi06_07_09Rule053PowerOfSinhOfQuotientOfLinearByLinearUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule053PowerOfSinhOfQuotientOfLinearByLinearUnevaluatedFunctionVariables.heads
-    rubi06_07_09Rule053PowerOfSinhOfQuotientOfLinearByLinearUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi06_07_09Rule053PowerOfSinhOfQuotientOfLinearByLinearUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi06_07_09Rule053PowerOfSinhOfQuotientOfLinearByLinearUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule053PowerOfSinhOfQuotientOfLinearByLinearUnevaluatedFunctionVariables.heads
-    rubi06_07_09Rule053PowerOfSinhOfQuotientOfLinearByLinearUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi06_07_09Rule053PowerOfSinhOfQuotientOfLinearByLinearUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi06_07_09Rule054PowerOfCoshOfQuotientOfLinearByLinearUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule054PowerOfCoshOfQuotientOfLinearByLinearUnevaluatedFunctionVariables.heads
-    rubi06_07_09Rule054PowerOfCoshOfQuotientOfLinearByLinearUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi06_07_09Rule054PowerOfCoshOfQuotientOfLinearByLinearUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi06_07_09Rule054PowerOfCoshOfQuotientOfLinearByLinearUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule054PowerOfCoshOfQuotientOfLinearByLinearUnevaluatedFunctionVariables.heads
-    rubi06_07_09Rule054PowerOfCoshOfQuotientOfLinearByLinearUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi06_07_09Rule054PowerOfCoshOfQuotientOfLinearByLinearUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 end OSR.Rubi

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules001To002
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules025To026
 public import OSR.Toolkit.ErrorIntegrals
@@ -64,7 +65,7 @@ theorem rubi04_01_12Rule001SinOfLinearSquaredClosedFormNondegenerate_holds_real 
       (root_half_pi_mul_root_two_div_pi_real E)⟩
 
 /-- RUBI 4.1.12 #1 with the added condition, over ℂ. -/
-theorem rubi04_01_12Rule001SinOfLinearSquaredClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule001SinOfLinearSquaredClosedFormNondegenerate.heads
+theorem rubi04_01_12Rule001SinOfLinearSquaredClosedFormNondegenerate_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_12Rule001SinOfLinearSquaredClosedFormNondegenerate.heads
     rubi04_01_12Rule001SinOfLinearSquaredClosedFormNondegenerate .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule001SinOfLinearSquaredClosedFormNondegenerate.heads, rubi04_01_12Rule001SinOfLinearSquaredClosedForm.heads, Heads.fresnelS],
     fun E hE => rubi04_01_12Rule001SinOfLinearSquaredClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SquareRootLaws.complex E)
@@ -107,7 +108,7 @@ theorem rubi04_01_12Rule002CosOfLinearSquaredClosedFormNondegenerate_holds_real 
       (root_half_pi_mul_root_two_div_pi_real E)⟩
 
 /-- RUBI 4.1.12 #2 with the added condition, over ℂ. -/
-theorem rubi04_01_12Rule002CosOfLinearSquaredClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule002CosOfLinearSquaredClosedFormNondegenerate.heads
+theorem rubi04_01_12Rule002CosOfLinearSquaredClosedFormNondegenerate_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_12Rule002CosOfLinearSquaredClosedFormNondegenerate.heads
     rubi04_01_12Rule002CosOfLinearSquaredClosedFormNondegenerate .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule002CosOfLinearSquaredClosedFormNondegenerate.heads, rubi04_01_12Rule002CosOfLinearSquaredClosedForm.heads, Heads.fresnelC],
     fun E hE => rubi04_01_12Rule002CosOfLinearSquaredClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SquareRootLaws.complex E)

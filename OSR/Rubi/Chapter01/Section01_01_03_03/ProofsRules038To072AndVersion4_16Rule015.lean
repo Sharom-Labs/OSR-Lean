@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
 public import OSR.SymbolicDerivative.Laws
 public import OSR.Toolkit.LinearCombinationNear
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.ComplexLaws
@@ -79,8 +81,10 @@ theorem rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNond
 theorem rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate_holds_real : rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate_holds_of_laws FieldInterpretation.real FractionalPower.PowerExtension.real FractionalPower.PowerDerivativeLaws.real
 
-theorem rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate_holds_complex : rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate_holds_off_all_cuts : rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate_holds_of_laws FieldInterpretation.complex FractionalPower.PowerExtension.complex FractionalPower.PowerDerivativeLaws.complex
+
+theorem rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate_holds_complex : rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -340,7 +344,7 @@ theorem rubi01_01_03_03Rule042OneOverProductOfQuarticBinomialToThreeFourthsAndQu
 theorem rubi01_01_03_03Rule042OneOverProductOfQuarticBinomialToThreeFourthsAndQuarticBinomialExpansion_holds_real : rubi01_01_03_03Rule042OneOverProductOfQuarticBinomialToThreeFourthsAndQuarticBinomialExpansion.HoldsForAllExponents .real :=
   rubi01_01_03_03Rule042OneOverProductOfQuarticBinomialToThreeFourthsAndQuarticBinomialExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi01_01_03_03Rule042OneOverProductOfQuarticBinomialToThreeFourthsAndQuarticBinomialExpansion_holds_complex : rubi01_01_03_03Rule042OneOverProductOfQuarticBinomialToThreeFourthsAndQuarticBinomialExpansion.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_03Rule042OneOverProductOfQuarticBinomialToThreeFourthsAndQuarticBinomialExpansion_holds_complex : rubi01_01_03_03Rule042OneOverProductOfQuarticBinomialToThreeFourthsAndQuarticBinomialExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_03Rule042OneOverProductOfQuarticBinomialToThreeFourthsAndQuarticBinomialExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 /-- 1.1.3.3 #32: splitting into two integrals. -/
@@ -398,7 +402,7 @@ theorem rubi01_01_03_03Rule044OneOverProductOfCubicBinomialToTwoThirdsAndCubicBi
 theorem rubi01_01_03_03Rule044OneOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialExpansion_holds_real : rubi01_01_03_03Rule044OneOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialExpansion.HoldsForAllExponents .real :=
   rubi01_01_03_03Rule044OneOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi01_01_03_03Rule044OneOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialExpansion_holds_complex : rubi01_01_03_03Rule044OneOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialExpansion.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_03Rule044OneOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialExpansion_holds_complex : rubi01_01_03_03Rule044OneOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_03Rule044OneOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 omit [CharZero 𝕜] in
@@ -417,7 +421,7 @@ theorem rubi01_01_03_03Rule050TwoBinomialPowersUnevaluated_holds_of_laws (I : Fi
 theorem rubi01_01_03_03Rule050TwoBinomialPowersUnevaluated_holds_real : rubi01_01_03_03Rule050TwoBinomialPowersUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_03_03Rule050TwoBinomialPowersUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_03_03Rule050TwoBinomialPowersUnevaluated_holds_complex : rubi01_01_03_03Rule050TwoBinomialPowersUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_03Rule050TwoBinomialPowersUnevaluated_holds_complex : rubi01_01_03_03Rule050TwoBinomialPowersUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_03Rule050TwoBinomialPowersUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -436,7 +440,7 @@ theorem rubi01_01_03_03Rule064TwoBinomialPowersUnevaluated_holds_of_laws (I : Fi
 theorem rubi01_01_03_03Rule064TwoBinomialPowersUnevaluated_holds_real : rubi01_01_03_03Rule064TwoBinomialPowersUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_03_03Rule064TwoBinomialPowersUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_03_03Rule064TwoBinomialPowersUnevaluated_holds_complex : rubi01_01_03_03Rule064TwoBinomialPowersUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_03Rule064TwoBinomialPowersUnevaluated_holds_complex : rubi01_01_03_03Rule064TwoBinomialPowersUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_03Rule064TwoBinomialPowersUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -473,7 +477,7 @@ theorem rubi01_01_03_03Rule072TwoBinomialPowersRewriting_holds_of_laws {𝕜 : T
 
 theorem rubi01_01_03_03Rule072TwoBinomialPowersRewriting_holds_real : rubi01_01_03_03Rule072TwoBinomialPowersRewriting.HoldsForAllExponents .real := rubi01_01_03_03Rule072TwoBinomialPowersRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_03_03Rule072TwoBinomialPowersRewriting_holds_complex : rubi01_01_03_03Rule072TwoBinomialPowersRewriting.HoldsForAllExponents .complex := rubi01_01_03_03Rule072TwoBinomialPowersRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_03_03Rule072TwoBinomialPowersRewriting_holds_complex : rubi01_01_03_03Rule072TwoBinomialPowersRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_03_03Rule072TwoBinomialPowersRewriting_holds_of_laws InterpretationLaws.complex
 
 end
 
@@ -508,7 +512,7 @@ theorem rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionWith
 theorem rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionWithoutDivision_holds_real : rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionWithoutDivision.HoldsForAllExponents .real :=
   rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionWithoutDivision_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionWithoutDivision_holds_complex : rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionWithoutDivision.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionWithoutDivision_holds_complex : rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionWithoutDivision.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionWithoutDivision_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -522,7 +526,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi01_01_03_03Rule068TwoPowersOfBinomialInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_03_03Rule068TwoPowersOfBinomialInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi01_01_03_03Rule068TwoPowersOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_03_03Rule068TwoPowersOfBinomialInLinearSubstitution .complex :=
+theorem rubi01_01_03_03Rule068TwoPowersOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_03_03Rule068TwoPowersOfBinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
@@ -550,8 +554,8 @@ theorem OSR.Rubi.rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialRedu
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReduction_holds_complex : rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.app2 .add (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1))) (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReduction_holds_complex : rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.app2 .add (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1))) (.int 1))) (.int 0))]
     (by simp [rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReduction, rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)) (by simp [rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReduction])
@@ -567,10 +571,10 @@ theorem OSR.Rubi.rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialRedu
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate_holds_complex
+    rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReduction_holds_real : rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.app2 .add (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1))) (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReduction_holds_real : rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.app2 .add (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1))) (.int 1))) (.int 0))]
     (by simp [rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReduction, rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)) (by simp [rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReduction])
@@ -585,7 +589,7 @@ theorem OSR.Rubi.rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialRedu
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate_holds_real
+    rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReduction_holds_real_integer_exponents : rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.app2 .add (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1))) (.int 1))) (.int 0))]
@@ -640,7 +644,7 @@ theorem rubi01_01_03_03Rule040FractionalPowerOfQuarticBinomialOverQuarticBinomia
 
 theorem rubi01_01_03_03Rule040FractionalPowerOfQuarticBinomialOverQuarticBinomialExpansion_holds_real : rubi01_01_03_03Rule040FractionalPowerOfQuarticBinomialOverQuarticBinomialExpansion.HoldsForAllExponents .real := rubi01_01_03_03Rule040FractionalPowerOfQuarticBinomialOverQuarticBinomialExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_03_03Rule040FractionalPowerOfQuarticBinomialOverQuarticBinomialExpansion_holds_complex : rubi01_01_03_03Rule040FractionalPowerOfQuarticBinomialOverQuarticBinomialExpansion.HoldsForAllExponents .complex := rubi01_01_03_03Rule040FractionalPowerOfQuarticBinomialOverQuarticBinomialExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_03_03Rule040FractionalPowerOfQuarticBinomialOverQuarticBinomialExpansion_holds_complex : rubi01_01_03_03Rule040FractionalPowerOfQuarticBinomialOverQuarticBinomialExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_03_03Rule040FractionalPowerOfQuarticBinomialOverQuarticBinomialExpansion_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion.conditions rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion.body rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion.result rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion.integrals := by
@@ -673,7 +677,7 @@ theorem rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion_ho
 
 theorem rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion_holds_real : rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion.HoldsForAllExponents .real := rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion_holds_of_laws InterpretationLawsNearPoint.real
 
-theorem rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion_holds_complex : rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion.HoldsForAllExponents .complex := rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion_holds_of_laws InterpretationLawsNearPoint.complex
+theorem rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion_holds_complex : rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansion_holds_of_laws InterpretationLawsNearPoint.complex
 
 theorem rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionListCopy_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionListCopy.conditions rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionListCopy.body rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionListCopy.result rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionListCopy.integrals := by
@@ -706,7 +710,7 @@ theorem rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionLis
 
 theorem rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionListCopy_holds_real : rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionListCopy.HoldsForAllExponents .real := rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionListCopy_holds_of_laws InterpretationLawsNearPoint.real
 
-theorem rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionListCopy_holds_complex : rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionListCopy.HoldsForAllExponents .complex := rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionListCopy_holds_of_laws InterpretationLawsNearPoint.complex
+theorem rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionListCopy_holds_complex : rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_03_03Rule038SqrtQuarticBinomialOverQuarticBinomialExpansionListCopy_holds_of_laws InterpretationLawsNearPoint.complex
 
 /-- RUBI 1.1.3.3 #30, with -d c^(-1) ≥ 0. -/
 def rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionNondegenerate : CalculusRule where
@@ -779,7 +783,7 @@ theorem rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinom
 
 theorem rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionNondegenerate_holds_real : rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionNondegenerate.HoldsForAllExponents .real := rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionNondegenerate_holds_complex : rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionNondegenerate.HoldsForAllExponents .complex := rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionNondegenerate_holds_complex : rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end
 

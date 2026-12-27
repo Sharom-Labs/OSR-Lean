@@ -15,41 +15,41 @@ import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules034To039OfTwoFunctionPowers
 # Rules of section 1.4.1 with principal values, by rotating the parameters
 
 Each theorem follows from the old theorem of the rule for rotated parameters
-(`holdsWithPrincipalValuesWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
+(`holdsForAllExponentsWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
 -/
 
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-theorem rubi01_04_01Rule013FunctionTimesTwoPowersOfLinearInFunctionRewriting_holds_with_principal_values :
-    rubi01_04_01Rule013FunctionTimesTwoPowersOfLinearInFunctionRewriting.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated ["m", "n"]
+theorem rubi01_04_01Rule013FunctionTimesTwoPowersOfLinearInFunctionRewriting_holds_complex :
+    rubi01_04_01Rule013FunctionTimesTwoPowersOfLinearInFunctionRewriting.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["m", "n"]
     [("a", [([], 1)]), ("b", [([], 1)]), ("c", [([], 1)]), ("d", [([], 1)])]
-    rubi01_04_01Rule013FunctionTimesTwoPowersOfLinearInFunctionRewriting_holds_complex (by decide)
+    rubi01_04_01Rule013FunctionTimesTwoPowersOfLinearInFunctionRewriting_holds_off_all_cuts (by decide)
 
-theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting_holds_with_principal_values :
-    rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated ["m", "n"]
+theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting_holds_complex :
+    rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["m", "n"]
     [("a", [([], 1)]), ("c", [([], 1)]), ("v", [([], 1)])]
-    rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting_holds_complex (by decide)
+    rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting_holds_off_all_cuts (by decide)
 
-theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases_holds_with_principal_values :
-    rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.HoldsWithPrincipalValuesWithHeads rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["m", "n"]
+theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases_holds_complex :
+    rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.HoldsForAllExponentsWithHeads rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["m", "n"]
     [("a", [([], 1)]), ("c", [([], 1)]), ("v", [([], 1)])]
-    rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_04_01Rule016FunctionTimesPowerOfLinearInFunctionTimesQuadraticInFunctionRewriting_holds_with_principal_values :
-    rubi01_04_01Rule016FunctionTimesPowerOfLinearInFunctionTimesQuadraticInFunctionRewriting.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated ["m"]
+theorem rubi01_04_01Rule016FunctionTimesPowerOfLinearInFunctionTimesQuadraticInFunctionRewriting_holds_complex :
+    rubi01_04_01Rule016FunctionTimesPowerOfLinearInFunctionTimesQuadraticInFunctionRewriting.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["m"]
     [("a", [([], 1)]), ("b", [([], 1)])]
-    rubi01_04_01Rule016FunctionTimesPowerOfLinearInFunctionTimesQuadraticInFunctionRewriting_holds_complex (by decide)
+    rubi01_04_01Rule016FunctionTimesPowerOfLinearInFunctionTimesQuadraticInFunctionRewriting_holds_off_all_cuts (by decide)
 
-theorem rubi01_04_01Rule034TwoFunctionPowersRewriting_holds_with_principal_values :
-    rubi01_04_01Rule034TwoFunctionPowersRewriting.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated ["m", "n"]
+theorem rubi01_04_01Rule034TwoFunctionPowersRewriting_holds_complex :
+    rubi01_04_01Rule034TwoFunctionPowersRewriting.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["m", "n"]
     [("b", [([], 1)])]
-    rubi01_04_01Rule034TwoFunctionPowersRewriting_holds_complex (by decide)
+    rubi01_04_01Rule034TwoFunctionPowersRewriting_holds_off_all_cuts (by decide)
 
 end OSR.Rubi

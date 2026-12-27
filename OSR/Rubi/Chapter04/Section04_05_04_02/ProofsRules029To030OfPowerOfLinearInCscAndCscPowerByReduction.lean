@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_04_02.StatedRules001To044
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section
@@ -79,7 +81,7 @@ theorem rubi04_05_04_02Rule029PowerOfLinearInCscTimesCscPowerTimesQuadraticInCsc
   rubi04_05_04_02Rule029PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_05_04_02Rule029PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscReduction_holds_complex : rubi04_05_04_02Rule029PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscReduction.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_04_02Rule029PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end
@@ -152,7 +154,7 @@ theorem rubi04_05_04_02Rule030PowerOfLinearInCscTimesCscPowerTimesQuadraticBinom
   rubi04_05_04_02Rule030PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_05_04_02Rule030PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscReduction_holds_complex : rubi04_05_04_02Rule030PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscReduction.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_04_02Rule030PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end

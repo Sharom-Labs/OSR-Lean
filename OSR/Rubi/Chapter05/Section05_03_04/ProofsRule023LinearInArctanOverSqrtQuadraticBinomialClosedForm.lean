@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules023To092
 public import OSR.Toolkit.SqrtRatio
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
@@ -75,7 +77,7 @@ theorem rubi05_03_04Rule023LinearInArctanOverSqrtQuadraticBinomialClosedForm_hol
       (a + b * I.arctan (c * t)) * (I.root d 2)⁻¹ * V) * R.i_sq
 
 /-- RUBI 5.3.4 #17, over ℂ. -/
-theorem rubi05_03_04Rule023LinearInArctanOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule023LinearInArctanOverSqrtQuadraticBinomialClosedForm.heads rubi05_03_04Rule023LinearInArctanOverSqrtQuadraticBinomialClosedForm .complex :=
+theorem rubi05_03_04Rule023LinearInArctanOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule023LinearInArctanOverSqrtQuadraticBinomialClosedForm.heads rubi05_03_04Rule023LinearInArctanOverSqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_04Rule023LinearInArctanOverSqrtQuadraticBinomialClosedForm.heads, Heads.polyLog, Heads.imaginaryUnit],
     fun E hE => by
       have pl := PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi05_03_04Rule023LinearInArctanOverSqrtQuadraticBinomialClosedForm.heads]))

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_05.StatedRules001To034
 public import OSR.Toolkit.MagnitudeHalfShift
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -49,7 +51,7 @@ theorem rubi07_02_05Rule021ThreeLinearPowersTimesPowerOfLinearInArccoshRewriting
   rubi07_02_05Rule021ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithMagnitudeHalfShifts_holds_of_laws .real half_shift_real
 
 theorem rubi07_02_05Rule021ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithMagnitudeHalfShifts_holds_complex :
-    rubi07_02_05Rule021ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithMagnitudeHalfShifts.HoldsForAllExponents .complex :=
+    rubi07_02_05Rule021ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithMagnitudeHalfShifts.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_02_05Rule021ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithMagnitudeHalfShifts_holds_of_laws .complex half_shift_complex
 
 end OSR.Rubi

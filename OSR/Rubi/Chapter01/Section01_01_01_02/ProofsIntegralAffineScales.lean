@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules025To050AndUnreleasedRule040AndVersion4_16Rules016To032
 public import OSR.Toolkit.AffineScaleInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules046To050AndVersion4_16Rule032ByRewriting
 import OSR.Toolkit.IntegralScaledFactor
 import OSR.Toolkit.LocallyConstantOffCut
@@ -26,8 +28,8 @@ noncomputable def rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingIntegralA
   rubi01_01_01_02Rule046XPowerTimesLinearPowerRewriting.heads
 
 theorem rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingIntegralAffineOrder_holds_complex :
-    rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingIntegralAffineOrder.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingIntegralAffineOrder.heads .complex := by
-  obtain ⟨hs, -⟩ := rubi01_01_01_02Rule046XPowerTimesLinearPowerRewriting_holds_complex
+    rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingIntegralAffineOrder.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingIntegralAffineOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, -⟩ := rubi01_01_01_02Rule046XPowerTimesLinearPowerRewriting_holds_off_all_cuts
   refine ⟨hs, fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_integral_split_powers (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
@@ -52,8 +54,8 @@ noncomputable def rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingIntegralA
   rubi01_01_01_02Rule047XPowerTimesLinearPowerRewriting.heads
 
 theorem rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingIntegralAffineOrder_holds_complex :
-    rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingIntegralAffineOrder.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingIntegralAffineOrder.heads .complex := by
-  obtain ⟨hs, -⟩ := rubi01_01_01_02Rule047XPowerTimesLinearPowerRewriting_holds_complex
+    rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingIntegralAffineOrder.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingIntegralAffineOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, -⟩ := rubi01_01_01_02Rule047XPowerTimesLinearPowerRewriting_holds_off_all_cuts
   refine ⟨hs, fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_integral_split_powers (.app2 .mul (.var "b") (.var "x"))
@@ -79,8 +81,8 @@ noncomputable def rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingInteg
   rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewriting.heads
 
 theorem rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingIntegralAffineOrder_holds_complex :
-    rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingIntegralAffineOrder.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingIntegralAffineOrder.heads .complex := by
-  obtain ⟨hs, -⟩ := rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewriting_holds_complex
+    rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingIntegralAffineOrder.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingIntegralAffineOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, -⟩ := rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewriting_holds_off_all_cuts
   refine ⟨hs, fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_integral_split_powers_with_inverse_scale (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))

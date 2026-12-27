@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter05.Section05_05_02.StatedRules001To016
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AffineSubstitution
 import OSR.Toolkit.LiteralSubstitution
 
@@ -22,7 +24,7 @@ theorem rubi05_05_02Rule003PowerOfLinearInArcsecOfLinearSubstitutionWithNonzeroS
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "c" "d" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 theorem rubi05_05_02Rule003PowerOfLinearInArcsecOfLinearSubstitutionWithNonzeroSlope_holds_complex :
-    CalculusRule.HoldsForAllExponents rubi05_05_02Rule003PowerOfLinearInArcsecOfLinearSubstitutionWithNonzeroSlope .complex :=
+    CalculusRule.HoldsForAllExponents rubi05_05_02Rule003PowerOfLinearInArcsecOfLinearSubstitutionWithNonzeroSlope .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "c" "d" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 def rubi05_05_02Rule004PowerOfLinearInArccscOfLinearSubstitutionWithNonzeroSlope : CalculusRule := { rubi05_05_02Rule004PowerOfLinearInArccscOfLinearSubstitution with
@@ -35,7 +37,7 @@ theorem rubi05_05_02Rule004PowerOfLinearInArccscOfLinearSubstitutionWithNonzeroS
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "c" "d" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 theorem rubi05_05_02Rule004PowerOfLinearInArccscOfLinearSubstitutionWithNonzeroSlope_holds_complex :
-    CalculusRule.HoldsForAllExponents rubi05_05_02Rule004PowerOfLinearInArccscOfLinearSubstitutionWithNonzeroSlope .complex :=
+    CalculusRule.HoldsForAllExponents rubi05_05_02Rule004PowerOfLinearInArccscOfLinearSubstitutionWithNonzeroSlope .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "c" "d" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 def rubi05_05_02Rule011LinearPowerTimesPowerOfLinearInArcsecOfLinearSubstitutionWithNonzeroSlope : CalculusRule := { rubi05_05_02Rule011LinearPowerTimesPowerOfLinearInArcsecOfLinearSubstitution with
@@ -55,7 +57,7 @@ theorem rubi05_05_02Rule011LinearPowerTimesPowerOfLinearInArcsecOfLinearSubstitu
   rubi05_05_02Rule011LinearPowerTimesPowerOfLinearInArcsecOfLinearSubstitutionWithNonzeroSlope_holds_of_laws PowerDerivativeLaws.real
 
 theorem rubi05_05_02Rule011LinearPowerTimesPowerOfLinearInArcsecOfLinearSubstitutionWithNonzeroSlope_holds_complex :
-    CalculusRule.HoldsForAllExponents rubi05_05_02Rule011LinearPowerTimesPowerOfLinearInArcsecOfLinearSubstitutionWithNonzeroSlope .complex :=
+    CalculusRule.HoldsForAllExponents rubi05_05_02Rule011LinearPowerTimesPowerOfLinearInArcsecOfLinearSubstitutionWithNonzeroSlope .complex := .of_off_all_cuts (by decide) <|
   rubi05_05_02Rule011LinearPowerTimesPowerOfLinearInArcsecOfLinearSubstitutionWithNonzeroSlope_holds_of_laws PowerDerivativeLaws.complex
 
 def rubi05_05_02Rule012LinearPowerTimesPowerOfLinearInArccscOfLinearSubstitutionWithNonzeroSlope : CalculusRule := { rubi05_05_02Rule012LinearPowerTimesPowerOfLinearInArccscOfLinearSubstitution with
@@ -75,7 +77,7 @@ theorem rubi05_05_02Rule012LinearPowerTimesPowerOfLinearInArccscOfLinearSubstitu
   rubi05_05_02Rule012LinearPowerTimesPowerOfLinearInArccscOfLinearSubstitutionWithNonzeroSlope_holds_of_laws PowerDerivativeLaws.real
 
 theorem rubi05_05_02Rule012LinearPowerTimesPowerOfLinearInArccscOfLinearSubstitutionWithNonzeroSlope_holds_complex :
-    CalculusRule.HoldsForAllExponents rubi05_05_02Rule012LinearPowerTimesPowerOfLinearInArccscOfLinearSubstitutionWithNonzeroSlope .complex :=
+    CalculusRule.HoldsForAllExponents rubi05_05_02Rule012LinearPowerTimesPowerOfLinearInArccscOfLinearSubstitutionWithNonzeroSlope .complex := .of_off_all_cuts (by decide) <|
   rubi05_05_02Rule012LinearPowerTimesPowerOfLinearInArccscOfLinearSubstitutionWithNonzeroSlope_holds_of_laws PowerDerivativeLaws.complex
 
 end OSR.Rubi

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To076
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -77,7 +79,7 @@ theorem rubi01_04_01Rule057SplitQuotientMagnitude_holds_real :
   quotient_holds InterpretationLaws.real MagnitudePowerTransfer.real
 
 theorem rubi01_04_01Rule057SplitQuotientMagnitude_holds_complex :
-    rubi01_04_01Rule057SplitQuotientMagnitude.HoldsForAllExponents .complex :=
+    rubi01_04_01Rule057SplitQuotientMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   quotient_holds InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :

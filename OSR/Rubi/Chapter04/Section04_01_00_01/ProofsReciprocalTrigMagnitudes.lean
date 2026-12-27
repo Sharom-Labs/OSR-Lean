@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_01.StatedRule030
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationPowerFactor
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain
@@ -71,7 +73,7 @@ theorem rubi04_01_00_01Rule030CombineReciprocalMagnitudes_holds_real :
   combine_reciprocal_magnitudes_holds InterpretationLaws.real MagnitudePowerTransfer.real
 
 theorem rubi04_01_00_01Rule030CombineReciprocalMagnitudes_holds_complex :
-    rubi04_01_00_01Rule030CombineReciprocalMagnitudes.HoldsForAllExponents .complex :=
+    rubi04_01_00_01Rule030CombineReciprocalMagnitudes.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   combine_reciprocal_magnitudes_holds InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :

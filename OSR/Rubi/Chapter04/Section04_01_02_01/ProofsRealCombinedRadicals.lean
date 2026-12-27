@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.RealPowers
 import OSR.Toolkit.ExpandedFactors

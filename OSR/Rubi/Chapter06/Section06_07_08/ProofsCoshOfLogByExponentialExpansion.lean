@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_08.StatedRules001To054
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
@@ -31,7 +33,7 @@ def rubi06_07_08Rule030XPowerTimesPowerOfLinearInLogOfXPowerTimesCoshOfLinearInL
 noncomputable def rubi06_07_08Rule030XPowerTimesPowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionExponentialExpansion.heads : List HeadSemantics := []
 
 theorem rubi06_07_08Rule030XPowerTimesPowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionExponentialExpansion_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule030XPowerTimesPowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionExponentialExpansion.heads rubi06_07_08Rule030XPowerTimesPowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionExponentialExpansion .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule030XPowerTimesPowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionExponentialExpansion.heads rubi06_07_08Rule030XPowerTimesPowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionExponentialExpansion .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule030XPowerTimesPowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionExponentialExpansion.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   have C := TrigAndExpLaws.complexWithHeads E

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules029To031
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.EllipticPiFactor
@@ -67,9 +69,9 @@ private theorem weighted_sine_root_elliptic_ratio_branch_cuts_thin (E : HeadInte
 At `c = 2, d = b = f = A = B = 1, e = i, x = 0` both cut radicands have positive real part. -/
 theorem rubi04_01_03_01Rule029LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinClosedFormAwayFromBranchCuts_holds_complex :
     rubi04_01_03_01Rule029LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads
-      rubi04_01_03_01Rule029LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinClosedFormAwayFromBranchCuts.heads .complex := by
+      rubi04_01_03_01Rule029LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   let R := rubi04_01_03_01Rule029LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinClosedFormAwayFromBranchCuts
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative
     (r := R) rfl rfl (by simp [R, rubi04_01_03_01Rule029LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinClosedFormAwayFromBranchCuts])
     ellipticE_allHeadsHaveMeaning_complex (fun E _ => weighted_sine_root_elliptic_ratio_branch_cuts_thin E) fun E hE env hc t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E

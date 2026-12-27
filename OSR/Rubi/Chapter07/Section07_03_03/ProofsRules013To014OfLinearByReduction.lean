@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_03.StatedRules001To022
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanLogarithm
 import OSR.Toolkit.ArctanPowers
 import OSR.Toolkit.ArctanhOfFunction
@@ -20,8 +22,8 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- Off the branch cuts of the logarithms in the result. -/
-theorem rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReduction.heads rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReduction.heads])
+theorem rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReduction.heads rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReduction.heads])
     (fun E _ => branchCutsAreThin_of_deriv fun env hc t ht => by
       simp only [rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReduction] at hc ht
       read_rule at hc ht ⊢
@@ -115,8 +117,8 @@ theorem rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReductionRealForm_ho
     ring⟩
 
 /-- Off the branch cuts of the logarithms in the result. -/
-theorem rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReductionListCopy_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReductionListCopy.heads rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReductionListCopy .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReductionListCopy.heads])
+theorem rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReductionListCopy_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReductionListCopy.heads rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReductionListCopy .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReductionListCopy.heads])
     (fun E _ => branchCutsAreThin_of_deriv fun env hc t ht => by
       simp only [rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReductionListCopy] at hc ht
       read_rule at hc ht ⊢
@@ -210,8 +212,8 @@ theorem rubi07_03_03Rule013LinearInArctanhOfXPowerOverLinearReductionListCopyRea
     ring⟩
 
 /-- Off the branch cuts of the logarithms in the result. -/
-theorem rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReduction.heads rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReduction.heads])
+theorem rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReduction.heads rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReduction.heads])
     (fun E _ => branchCutsAreThin_of_deriv fun env hc t ht => by
       simp only [rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReduction] at hc ht
       read_rule at hc ht ⊢
@@ -307,8 +309,8 @@ theorem rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReductionRealForm_ho
     ring⟩
 
 /-- Off the branch cuts of the logarithms in the result. -/
-theorem rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReductionListCopy_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReductionListCopy.heads rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReductionListCopy .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReductionListCopy.heads])
+theorem rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReductionListCopy_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReductionListCopy.heads rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReductionListCopy .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReductionListCopy.heads])
     (fun E _ => branchCutsAreThin_of_deriv fun env hc t ht => by
       simp only [rubi07_03_03Rule014LinearInArccothOfXPowerOverLinearReductionListCopy] at hc ht
       read_rule at hc ht ⊢

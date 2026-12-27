@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051
 public import OSR.Toolkit.RootsOfMonomials
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.EulerShiftCovers
@@ -95,7 +97,7 @@ theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionAbsoluteBase_holds_real :
   have h := rootOfAbsoluteMonomial_isRootOfMonomialAt_real hc.1 h1 h2 (hc.2.imp id fun ⟨k, hk⟩ => ⟨k, by rw [← hk]; ring⟩)
   exact h.1
 
-theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts_holds_complex : rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts.heads .complex := by
+theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts_holds_complex : rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts.heads], fun E _ => ⟨?_, ?_⟩⟩
   · refine branchCutsAreThin_of_defined_near_and_varying fun env hc t hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -116,8 +118,8 @@ theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts_holds_
       have hw : env "c" * v ^ env "q" ∈ Complex.slitPlane := by simpa using hw
       exact rootOfMonomial_isRootOfMonomialAt_complex hc.1 h1 hw (int_or_inverse_real_of_conditions hc.2.1 hc.2.2)
 
-theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut_holds_real : rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut.heads .real := by
-  refine holdsForAllExponentsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut.heads]) (fun E env hc ht => ?_) fun E => ?_
+theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut_holds_real : rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut.heads .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut.heads]) (fun E env hc ht => ?_) fun E => ?_
   · have L := InterpretationLaws.realWithHeads E
     have hc := L.allConditionsHold_of_conditions hc
     obtain ⟨t, ht⟩ := ht
@@ -175,7 +177,7 @@ theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionSample_not_substitution {
     exact fun h => h.2.2.elim (fun h => absurd h.1 (by decide)) hy
 
 /-- Over ℂ, at `q = 2`, `n = p = b = c = 1`, the others `0`, and `x = i`: the integrand is `-1`, and `y = (x^2)^(1/2)` has no value. -/
-theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveBase_not_holds_complex : ¬rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveBase.heads .complex := fun h => by
+theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveBase_not_holds_complex : ¬rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveBase.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| fun h => by
   refine rubi01_01_03_01Rule053BinomialPowerSubstitutionSample_not_substitution (InterpretationLaws.complexWithHeads _) (fun u k hu => .inr ⟨hu, k, rfl⟩) one_ne_zero Complex.I_ne_zero
     (not_powDefined_sqrt_sq_I _) (fun k hk => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)
   simp only [rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveBase, List.mem_cons, List.not_mem_nil, or_false] at hk
@@ -184,7 +186,7 @@ theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveBase_not_holds_co
   · exact complexWithHeads_two_mul_inv_int _
 
 /-- Over ℂ, at `q = 2`, `n = p = b = c = 1`, the others `0`, and `x = i`: the integrand is `-1`, and `y = (x^2)^(1/2)` has no value. -/
-theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut_not_holds_complex : ¬rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut.heads .complex := fun h => by
+theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut_not_holds_complex : ¬rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| fun h => by
   refine rubi01_01_03_01Rule053BinomialPowerSubstitutionSample_not_substitution (InterpretationLaws.complexWithHeads _) (fun u k hu => .inr ⟨hu, k, rfl⟩) one_ne_zero Complex.I_ne_zero
     (not_powDefined_sqrt_sq_I _) (fun k hk => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)
   simp only [rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut, List.mem_cons, List.not_mem_nil, or_false] at hk
@@ -192,7 +194,7 @@ theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut
   exact complexWithHeads_zero_lt_one _
 
 /-- Over ℝ, at `q = 2`, `n = p = b = 1`, `c = -1`, the others `0`, and `x = 1`: the integrand is `-1`, and `y = (-x^2)^(1/2)` has no value. -/
-theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts_not_holds_real : ¬rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts.heads .real := fun h => by
+theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts_not_holds_real : ¬rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts.heads .real := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts_real <| fun h => by
   refine rubi01_01_03_01Rule053BinomialPowerSubstitutionSample_not_substitution (InterpretationLaws.realWithHeads _) (fun u k hu => .inr ⟨hu, k, rfl⟩) (c := -1) (t := 1) (by norm_num) one_ne_zero
     (not_powDefined_sqrt_neg_sq_real _) (fun k hk => ?_) (substitutionHolds_of_nil_real ⟨rfl, rfl, rfl⟩ h)
   simp only [rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts, List.mem_cons, List.not_mem_nil, or_false] at hk
@@ -202,7 +204,7 @@ theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts_not_ho
 def rubi01_01_03_01Rule053BinomialPowerSubstitutionAbsoluteBaseSample : String → ℂ := fun s => if s = "a" ∨ s = "c" ∨ s = "q" then 1 else 0
 
 /-- Over ℂ, at `a = c = q = 1`, the others `0`, and `x = 1`: the new integral is `y + C` with `y = |x|`, and `C x/|x|` is not constant. -/
-theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionAbsoluteBase_not_holds_complex : ¬rubi01_01_03_01Rule053BinomialPowerSubstitutionAbsoluteBase.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule053BinomialPowerSubstitutionAbsoluteBase.heads .complex := fun h => by
+theorem rubi01_01_03_01Rule053BinomialPowerSubstitutionAbsoluteBase_not_holds_complex : ¬rubi01_01_03_01Rule053BinomialPowerSubstitutionAbsoluteBase.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule053BinomialPowerSubstitutionAbsoluteBase.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| fun h => by
   refine not_substitution_of_result_abs rubi01_01_03_01Rule053BinomialPowerSubstitutionAbsoluteBaseSample (fun k hk => ?_) ?_ (fun Φ v hv => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)
   · simp only [rubi01_01_03_01Rule053BinomialPowerSubstitutionAbsoluteBase, List.mem_cons, List.not_mem_nil, or_false] at hk
     rcases hk with rfl | rfl <;> simp [rubi01_01_03_01Rule053BinomialPowerSubstitutionAbsoluteBaseSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
@@ -283,7 +285,7 @@ theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAbsoluteBase_h
   have h := rootOfAbsoluteMonomial_isRootOfMonomialAt_real hc.1 h1 h2 (hc.2.imp id fun ⟨k, hk⟩ => ⟨k, by rw [← hk]; ring⟩)
   exact h.1
 
-theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranchCuts_holds_complex : rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranchCuts.heads .complex := by
+theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranchCuts_holds_complex : rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranchCuts.heads], fun E _ => ⟨?_, ?_⟩⟩
   · refine branchCutsAreThin_of_defined_near_and_varying fun env hc t hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -304,8 +306,8 @@ theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranch
       have hw : env "c" * v ^ env "q" ∈ Complex.slitPlane := by simpa using hw
       exact rootOfMonomial_isRootOfMonomialAt_complex hc.1 h1 hw (int_or_inverse_real_of_conditions hc.2.1 hc.2.2)
 
-theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut_holds_real : rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut.heads .real := by
-  refine holdsForAllExponentsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut.heads]) (fun E env hc ht => ?_) fun E => ?_
+theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut_holds_real : rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut.heads .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut.heads]) (fun E env hc ht => ?_) fun E => ?_
   · have L := InterpretationLaws.realWithHeads E
     have hc := L.allConditionsHold_of_conditions hc
     obtain ⟨t, ht⟩ := ht
@@ -363,7 +365,7 @@ theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionSample_not_sub
     exact fun h => h.2.2.elim (fun h => absurd h.1 (by decide)) hy
 
 /-- Over ℂ, at `q = 2`, `n = p = b = c = 1`, the others `0`, and `x = i`: the integrand is `-1`, and `y = (x^2)^(1/2)` has no value. -/
-theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveBase_not_holds_complex : ¬rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveBase.heads .complex := fun h => by
+theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveBase_not_holds_complex : ¬rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveBase.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| fun h => by
   refine rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionSample_not_substitution (InterpretationLaws.complexWithHeads _) (fun u k hu => .inr ⟨hu, k, rfl⟩) one_ne_zero Complex.I_ne_zero
     (not_powDefined_sqrt_sq_I _) (fun k hk => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)
   simp only [rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveBase, List.mem_cons, List.not_mem_nil, or_false] at hk
@@ -372,7 +374,7 @@ theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveBase_n
   · exact complexWithHeads_two_mul_inv_int _
 
 /-- Over ℂ, at `q = 2`, `n = p = b = c = 1`, the others `0`, and `x = i`: the integrand is `-1`, and `y = (x^2)^(1/2)` has no value. -/
-theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut_not_holds_complex : ¬rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut.heads .complex := fun h => by
+theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut_not_holds_complex : ¬rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| fun h => by
   refine rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionSample_not_substitution (InterpretationLaws.complexWithHeads _) (fun u k hu => .inr ⟨hu, k, rfl⟩) one_ne_zero Complex.I_ne_zero
     (not_powDefined_sqrt_sq_I _) (fun k hk => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)
   simp only [rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoefficientOffCut, List.mem_cons, List.not_mem_nil, or_false] at hk
@@ -380,7 +382,7 @@ theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionPositiveCoeffi
   exact complexWithHeads_zero_lt_one _
 
 /-- Over ℝ, at `q = 2`, `n = p = b = 1`, `c = -1`, the others `0`, and `x = 1`: the integrand is `-1`, and `y = (-x^2)^(1/2)` has no value. -/
-theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranchCuts_not_holds_real : ¬rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranchCuts.heads .real := fun h => by
+theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranchCuts_not_holds_real : ¬rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranchCuts.heads .real := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts_real <| fun h => by
   refine rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionSample_not_substitution (InterpretationLaws.realWithHeads _) (fun u k hu => .inr ⟨hu, k, rfl⟩) (c := -1) (t := 1) (by norm_num) one_ne_zero
     (not_powDefined_sqrt_neg_sq_real _) (fun k hk => ?_) (substitutionHolds_of_nil_real ⟨rfl, rfl, rfl⟩ h)
   simp only [rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranchCuts, List.mem_cons, List.not_mem_nil, or_false] at hk
@@ -390,7 +392,7 @@ theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAwayFromBranch
 def rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAbsoluteBaseSample : String → ℂ := fun s => if s = "a" ∨ s = "c" ∨ s = "q" then 1 else 0
 
 /-- Over ℂ, at `a = c = q = 1`, the others `0`, and `x = 1`: the new integral is `y + C` with `y = |x|`, and `C x/|x|` is not constant. -/
-theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAbsoluteBase_not_holds_complex : ¬rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAbsoluteBase.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAbsoluteBase.heads .complex := fun h => by
+theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAbsoluteBase_not_holds_complex : ¬rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAbsoluteBase.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAbsoluteBase.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| fun h => by
   refine not_substitution_of_result_abs rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAbsoluteBaseSample (fun k hk => ?_) ?_ (fun Φ v hv => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)
   · simp only [rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAbsoluteBase, List.mem_cons, List.not_mem_nil, or_false] at hk
     rcases hk with rfl | rfl <;> simp [rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAbsoluteBaseSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]

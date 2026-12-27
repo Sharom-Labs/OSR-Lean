@@ -11,6 +11,7 @@ public import OSR.Toolkit.QuadraticRuleCopies
 public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.Refutations
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower
@@ -69,21 +70,6 @@ theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenera
 
 /-- The same constants over `ℂ`. -/
 theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate_not_holds_complex : ¬rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate.HoldsForAllExponents .complex :=
-  by
-  intro h
-  let env : String → ℂ := fun s => if s = "d" then 1 else if s = "a" then 1 else 0
-  have hcs : ∀ c ∈ rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env
-    c := by
-    simp [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env]
-    exact ⟨⟨2, Toolkit.intValue_two_of_field, by norm_num⟩, 0, (intValue?_eq_some_iff _ _).2 (by simp)⟩
-  have hF : ∀ᶠ v in 𝓝 (1 : ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex (Function.update env "x" v)
-      rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate.body := by
-    simp [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env]
-    filter_upwards with v using Or.inl ⟨2, Toolkit.intValue_two_of_field, by norm_num⟩
-  have hI := ((h env hcs (1) hF).1 _ List.mem_cons_self).self_of_nhds
-  simp [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env] at hI
-
-theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate_not_holds_with_principal_values : ¬rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate.HoldsWithPrincipalValues .complex :=
   by
   intro h
   let env : String → ℂ := fun s => if s = "d" then 1 else if s = "a" then 1 else 0
@@ -466,9 +452,12 @@ theorem rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegen
 theorem rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_real : rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate.HoldsForAllExponents .real :=
   rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_complex : rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate.HoldsForAllExponents .complex
+theorem rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_off_all_cuts : rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate.HoldsOffAllCuts .complex
   :=
   rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_complex : rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate.HoldsForAllExponents .complex
+  := .of_off_all_cuts (by decide) rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -502,7 +491,7 @@ theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingConstantCas
 theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingConstantCase_holds_real : rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingConstantCase.HoldsForAllExponents .real :=
   rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingConstantCase_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingConstantCase_holds_complex : rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingConstantCase.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingConstantCase_holds_complex : rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingConstantCase.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingConstantCase_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- #1: the quadratic has discriminant `0`, and `p` is an integer. -/
@@ -525,7 +514,7 @@ theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewriting_holds_of_l
 theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewriting_holds_real : rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewriting.HoldsForAllExponents .real :=
   rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewriting_holds_complex : rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewriting_holds_complex : rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- #2 at `c ≠ 0`: a repeated quadratic and the linear factor with the same root. -/
@@ -602,7 +591,7 @@ theorem rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormNondegener
 theorem rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormNondegenerate_holds_real : rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormNondegenerate.HoldsForAllExponents .real :=
   rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormNondegenerate_holds_complex : rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormNondegenerate_holds_complex : rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- Lowering the exponent of the quadratic, keeping the linear factor. -/
@@ -649,7 +638,7 @@ theorem rubi01_02_01_02Rule013LinearPowerTimesQuadraticPowerReduction_holds_of_l
 theorem rubi01_02_01_02Rule013LinearPowerTimesQuadraticPowerReduction_holds_real : rubi01_02_01_02Rule013LinearPowerTimesQuadraticPowerReduction.HoldsForAllExponents .real :=
   rubi01_02_01_02Rule013LinearPowerTimesQuadraticPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_01_02Rule013LinearPowerTimesQuadraticPowerReduction_holds_complex : rubi01_02_01_02Rule013LinearPowerTimesQuadraticPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_02Rule013LinearPowerTimesQuadraticPowerReduction_holds_complex : rubi01_02_01_02Rule013LinearPowerTimesQuadraticPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_02Rule013LinearPowerTimesQuadraticPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- Raising the exponent of the quadratic, keeping the linear factor. -/
@@ -696,7 +685,7 @@ theorem rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_of_l
 theorem rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_real : rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction.HoldsForAllExponents .real :=
   rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_complex : rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_complex : rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -776,25 +765,25 @@ theorem OSR.Rubi.rubi01_02_01_02Rule018SqrtLinearOverSqrtQuadraticSubstitution_h
         | grind)
     rubi01_02_01_02Version4_16Rule063SqrtLinearOverSqrtQuadraticSubstitutionNondegenerate_holds_real_integer_exponents
 
-theorem OSR.Rubi.rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitution_holds_complex : rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitution.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitution_holds_complex : rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate) rfl []
     (by simp [rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitution, rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate]) (by simp)
-    rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_complex
+    rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitution_holds_real : rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitution.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitution_holds_real : rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitution.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate) rfl []
     (by simp [rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitution, rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate]) (by simp)
-    rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_real
+    rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_real.off_all_cuts_real
 
-theorem OSR.Rubi.rubi01_02_01_02Version4_16Rule067LinearPowerTimesQuadraticPowerSubstitution_holds_complex : rubi01_02_01_02Version4_16Rule067LinearPowerTimesQuadraticPowerSubstitution.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_02_01_02Version4_16Rule067LinearPowerTimesQuadraticPowerSubstitution_holds_complex : rubi01_02_01_02Version4_16Rule067LinearPowerTimesQuadraticPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate) rfl []
     (by simp [rubi01_02_01_02Version4_16Rule067LinearPowerTimesQuadraticPowerSubstitution, rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate, rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitution]) (by simp)
-    rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_complex
+    rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_01_02Version4_16Rule067LinearPowerTimesQuadraticPowerSubstitution_holds_real : rubi01_02_01_02Version4_16Rule067LinearPowerTimesQuadraticPowerSubstitution.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_02_01_02Version4_16Rule067LinearPowerTimesQuadraticPowerSubstitution_holds_real : rubi01_02_01_02Version4_16Rule067LinearPowerTimesQuadraticPowerSubstitution.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate) rfl []
     (by simp [rubi01_02_01_02Version4_16Rule067LinearPowerTimesQuadraticPowerSubstitution, rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate, rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitution]) (by simp)
-    rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_real
+    rubi01_02_01_02Rule022LinearPowerTimesQuadraticPowerSubstitutionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_02_01_02Version4_16Rule067LinearPowerTimesQuadraticPowerSubstitution_holds_real_integer_exponents : rubi01_02_01_02Version4_16Rule067LinearPowerTimesQuadraticPowerSubstitution.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_02_01_02Version4_16Rule067LinearPowerTimesQuadraticPowerSubstitutionNondegenerate) rfl []
@@ -935,7 +924,7 @@ theorem rubi01_02_01_02Rule012LinearPowerTimesQuadraticPowerReduction_holds_of_l
 theorem rubi01_02_01_02Rule012LinearPowerTimesQuadraticPowerReduction_holds_real : rubi01_02_01_02Rule012LinearPowerTimesQuadraticPowerReduction.HoldsForAllExponents .real :=
   rubi01_02_01_02Rule012LinearPowerTimesQuadraticPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_01_02Rule012LinearPowerTimesQuadraticPowerReduction_holds_complex : rubi01_02_01_02Rule012LinearPowerTimesQuadraticPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_02Rule012LinearPowerTimesQuadraticPowerReduction_holds_complex : rubi01_02_01_02Rule012LinearPowerTimesQuadraticPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_02Rule012LinearPowerTimesQuadraticPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -954,8 +943,8 @@ def rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCut
 def rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = b = 2`, `c = d = e = 1`, `m = 1/2`, at `x = 1`. -/
-theorem rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts.heads rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+theorem rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts.heads rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor
     ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts])
     (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E

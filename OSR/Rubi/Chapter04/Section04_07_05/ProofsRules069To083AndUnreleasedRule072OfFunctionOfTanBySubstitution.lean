@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules012To083AndUnreleasedRule072
 public import OSR.Toolkit.ConstantFactor
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionRule
@@ -41,7 +43,7 @@ theorem rubi04_07_05Rule083FunctionOfTanSubstitution_holds_real : CalculusRule.H
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule083FunctionOfTanSubstitution.heads], fun E _ =>
     rubi04_07_05Rule083FunctionOfTanSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule083FunctionOfTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule083FunctionOfTanSubstitution.heads rubi04_07_05Rule083FunctionOfTanSubstitution .complex :=
+theorem rubi04_07_05Rule083FunctionOfTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule083FunctionOfTanSubstitution.heads rubi04_07_05Rule083FunctionOfTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule083FunctionOfTanSubstitution.heads], fun E _ =>
     rubi04_07_05Rule083FunctionOfTanSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -66,7 +68,7 @@ theorem rubi04_07_05UnreleasedRule072FunctionOfTanSubstitution_holds_real : Calc
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05UnreleasedRule072FunctionOfTanSubstitution.heads], fun E _ =>
     rubi04_07_05UnreleasedRule072FunctionOfTanSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05UnreleasedRule072FunctionOfTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule072FunctionOfTanSubstitution.heads rubi04_07_05UnreleasedRule072FunctionOfTanSubstitution .complex :=
+theorem rubi04_07_05UnreleasedRule072FunctionOfTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule072FunctionOfTanSubstitution.heads rubi04_07_05UnreleasedRule072FunctionOfTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05UnreleasedRule072FunctionOfTanSubstitution.heads], fun E _ =>
     rubi04_07_05UnreleasedRule072FunctionOfTanSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 

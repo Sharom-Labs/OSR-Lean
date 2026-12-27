@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_06.StatedRules001To024
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_07_06.Lemmas.PartsForIntegerPowers -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_06.ProofsRule001LinearPowerTimesSinPowerTimesCosReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_06.ProofsRule002LinearPowerTimesSinTimesCosPowerReduction -- shake: keep (proof discovery)
@@ -67,7 +69,7 @@ theorem rubi04_07_06Rule016LinearPowerTimesCscPowerTimesSecPowerRewriting_holds_
   refine ⟨⟨hm, L.fn.csc_of _ h2, h4⟩, two_ne_zero, ?_⟩
   linear_combination (-(P.pow (c + d * x) m)) * h5
 
-theorem rubi04_07_06Rule016LinearPowerTimesCscPowerTimesSecPowerRewriting_holds_complex : rubi04_07_06Rule016LinearPowerTimesCscPowerTimesSecPowerRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_07_06Rule016LinearPowerTimesCscPowerTimesSecPowerRewriting_holds_complex : rubi04_07_06Rule016LinearPowerTimesCscPowerTimesSecPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_06Rule016LinearPowerTimesCscPowerTimesSecPowerRewriting_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

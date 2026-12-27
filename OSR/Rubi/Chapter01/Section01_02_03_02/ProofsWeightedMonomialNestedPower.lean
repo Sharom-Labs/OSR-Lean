@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedLocallyConstantFactor
 public import OSR.Toolkit.NestedMonomialPrimitive
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public noncomputable section
 
@@ -23,7 +25,7 @@ def rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingMonomialPrimitive 
     description := "Integrate a weighted monomial without splitting its powers" }
 
 theorem rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingMonomialPrimitive_holds_complex :
-    rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingMonomialPrimitive.HoldsForAllExponents .complex := by
+    rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingMonomialPrimitive.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change AntiderivativeHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _
   intro env hc t hF
   have K := PowerDerivativeLaws.complex

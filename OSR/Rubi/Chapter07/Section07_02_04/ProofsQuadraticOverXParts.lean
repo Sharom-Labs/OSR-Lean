@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.QuadraticOverXParts
 public import OSR.Rubi.Chapter07.Section07_02_04.StatedRules001To055
 import OSR.FractionalPower.ComplexArccosh
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 /-! # Quadratic power over x without a factorization test -/
 
@@ -62,7 +64,7 @@ theorem rubi07_02_04Rule008QuadraticBinomialPowerTimesLinearInArccoshOverXReduct
     InverseFunctionDerivativeLaws.real ArccoshDerivativeLaws.real
 
 theorem rubi07_02_04Rule008QuadraticBinomialPowerTimesLinearInArccoshOverXReductionWithUnfactoredQuadratic_holds_complex :
-    rubi07_02_04Rule008QuadraticBinomialPowerTimesLinearInArccoshOverXReductionWithUnfactoredQuadratic.HoldsForAllExponents .complex :=
+    rubi07_02_04Rule008QuadraticBinomialPowerTimesLinearInArccoshOverXReductionWithUnfactoredQuadratic.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_02_04Rule008QuadraticBinomialPowerTimesLinearInArccoshOverXReductionWithUnfactoredQuadratic_holds_of_laws PowerDerivativeLaws.complex
     InverseFunctionDerivativeLaws.complex ArccoshDerivativeLaws.complex
 

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules001To025AndVersion4_16Rules002To012
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -54,7 +56,7 @@ theorem rubi01_02_01_01Rule002QuadraticPowerClosedForm_holds_of_laws [CharZero ð
 
 theorem rubi01_02_01_01Rule002QuadraticPowerClosedForm_holds_real : rubi01_02_01_01Rule002QuadraticPowerClosedForm.HoldsForAllExponents .real := (rubi01_02_01_01Rule002QuadraticPowerClosedForm_holds_of_laws InterpretationLaws.real).antiderivative_holds_of_no_integrals
 
-theorem rubi01_02_01_01Rule002QuadraticPowerClosedForm_holds_complex : rubi01_02_01_01Rule002QuadraticPowerClosedForm.HoldsForAllExponents .complex := (rubi01_02_01_01Rule002QuadraticPowerClosedForm_holds_of_laws InterpretationLaws.complex).antiderivative_holds_of_no_integrals
+theorem rubi01_02_01_01Rule002QuadraticPowerClosedForm_holds_complex : rubi01_02_01_01Rule002QuadraticPowerClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| (rubi01_02_01_01Rule002QuadraticPowerClosedForm_holds_of_laws InterpretationLaws.complex).antiderivative_holds_of_no_integrals
 
 theorem rubi01_02_01_01Rule004QuadraticPowerRewriting_holds_of_laws [CharZero ð•œ] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_01_01Rule004QuadraticPowerRewriting.conditions rubi01_02_01_01Rule004QuadraticPowerRewriting.body rubi01_02_01_01Rule004QuadraticPowerRewriting.result rubi01_02_01_01Rule004QuadraticPowerRewriting.integrals := by
@@ -83,7 +85,7 @@ theorem rubi01_02_01_01Rule004QuadraticPowerRewriting_holds_of_laws [CharZero ð
 
 theorem rubi01_02_01_01Rule004QuadraticPowerRewriting_holds_real : rubi01_02_01_01Rule004QuadraticPowerRewriting.HoldsForAllExponents .real := rubi01_02_01_01Rule004QuadraticPowerRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_01_01Rule004QuadraticPowerRewriting_holds_complex : rubi01_02_01_01Rule004QuadraticPowerRewriting.HoldsForAllExponents .complex := rubi01_02_01_01Rule004QuadraticPowerRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_01_01Rule004QuadraticPowerRewriting_holds_complex : rubi01_02_01_01Rule004QuadraticPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_01_01Rule004QuadraticPowerRewriting_holds_of_laws InterpretationLaws.complex
 
 end
 

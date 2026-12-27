@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules002To056
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
 import OSR.LinearCombinationOfIntegrals
@@ -84,7 +85,7 @@ theorem rubi01_01_02_03Rule040TwoQuadraticBinomialPowersUnevaluated_holds_of_law
 theorem rubi01_01_02_03Rule040TwoQuadraticBinomialPowersUnevaluated_holds_real : rubi01_01_02_03Rule040TwoQuadraticBinomialPowersUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_02_03Rule040TwoQuadraticBinomialPowersUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_02_03Rule040TwoQuadraticBinomialPowersUnevaluated_holds_complex : rubi01_01_02_03Rule040TwoQuadraticBinomialPowersUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_02_03Rule040TwoQuadraticBinomialPowersUnevaluated_holds_complex : rubi01_01_02_03Rule040TwoQuadraticBinomialPowersUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_03Rule040TwoQuadraticBinomialPowersUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -124,7 +125,7 @@ theorem rubi01_01_02_03Rule033OneOverProductOfQuadraticBinomialToThreeFourthsAnd
 
 theorem rubi01_01_02_03Rule033OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialExpansion_holds_real : rubi01_01_02_03Rule033OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialExpansion.HoldsForAllExponents .real := rubi01_01_02_03Rule033OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_02_03Rule033OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialExpansion_holds_complex : rubi01_01_02_03Rule033OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialExpansion.HoldsForAllExponents .complex := rubi01_01_02_03Rule033OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_02_03Rule033OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialExpansion_holds_complex : rubi01_01_02_03Rule033OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_02_03Rule033OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialExpansion_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion.conditions rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion.body rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion.result rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion.integrals := by
@@ -156,7 +157,7 @@ theorem rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpa
 
 theorem rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion_holds_real : rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion.HoldsForAllExponents .real := rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion_holds_of_laws InterpretationLawsNearPoint.real
 
-theorem rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion_holds_complex : rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion.HoldsForAllExponents .complex := rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion_holds_of_laws InterpretationLawsNearPoint.complex
+theorem rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion_holds_complex : rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_02_03Rule048SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion_holds_of_laws InterpretationLawsNearPoint.complex
 
 theorem rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion.conditions rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion.body rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion.result rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion.integrals := by
@@ -190,7 +191,7 @@ theorem rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpa
 
 theorem rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion_holds_real : rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion.HoldsForAllExponents .real := rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion_holds_of_laws InterpretationLawsNearPoint.real
 
-theorem rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion_holds_complex : rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion.HoldsForAllExponents .complex := rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion_holds_of_laws InterpretationLawsNearPoint.complex
+theorem rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion_holds_complex : rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_02_03Rule050SqrtQuadraticBinomialOverSqrtQuadraticBinomialExpansion_holds_of_laws InterpretationLawsNearPoint.complex
 
 end
 
@@ -419,8 +420,8 @@ theorem rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuad
     complexWithHeads_powDefined_two_thirds_iff, two_mem_slitPlane, three_mem_slitPlane, sq, sr, ac, ad, fa, lt, one_mul, true_or, true_and, and_true, or_self]
     simp only [a0, ha, hm, hu.1, hv.2, not_false_eq_true, true_or, true_and]
 
-theorem rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -470,10 +471,10 @@ theorem rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuad
 
 /-- 1.1.2.3 #26 fails over ℂ at `a = d = 1`, `b = -1`, `c = 3`: the integrand is defined near `x = 0`, and the printed result
 divides by `x`. -/
-theorem rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
+theorem rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsForAllExponents .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have pd := complexWithHeads_powDefined_third_iff .none
-  refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "b" then -1 else if s = "c" then 3 else 1) (by constants_off_cuts [rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]) 0 ?_ ?_ fun h => ?_
+  refine not_holdsForAllExponents_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "b" then -1 else if s = "c" then 3 else 1) (by constants_off_cuts [rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]) 0 ?_ ?_ fun h => ?_
   · norm_num [rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, lt, pr, Complex.cpow_neg_one]
   · dsimp only [rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]
     read_rule
@@ -536,8 +537,8 @@ theorem rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuad
     complexWithHeads_powDefined_two_thirds_iff, two_mem_slitPlane, three_mem_slitPlane, sq, sr, ac, ad, fa, lt, one_mul, true_or, true_and, and_true, or_self]
     simp only [a0, ha, hm, k0, A0, hu.1, hv, not_false_eq_true, true_or, true_and, mul_eq_zero, or_self]
 
-theorem rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -588,10 +589,10 @@ theorem rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuad
 
 /-- 1.1.2.3 #27 fails over ℂ at `a = b = d = 1`, `c = 9`: the integrand is defined near `x = 0`, and the printed result
 divides by `x`. -/
-theorem rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
+theorem rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsForAllExponents .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have pd := complexWithHeads_powDefined_third_iff .none
-  refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "c" then 9 else 1) (by constants_off_cuts [rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]) 0 ?_ ?_ fun h => ?_
+  refine not_holdsForAllExponents_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "c" then 9 else 1) (by constants_off_cuts [rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]) 0 ?_ ?_ fun h => ?_
   · norm_num [rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, lt, pr, Complex.cpow_neg_one]
   · dsimp only [rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]
     read_rule
@@ -654,8 +655,8 @@ theorem rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuad
     complexWithHeads_powDefined_two_thirds_iff, two_mem_slitPlane, three_mem_slitPlane, sq, sr, ac, ad, fa, lt, one_mul, true_or, true_and, and_true, or_self]
     simp only [a0, ha, hm, k0, A0, hu.1, hv, not_false_eq_true, true_or, true_and, mul_eq_zero, or_self]
 
-theorem rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -706,10 +707,10 @@ theorem rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuad
 
 /-- 1.1.2.3 #28 fails over ℂ at `a = d = 1`, `b = -1`, `c = -9`: the integrand is defined near `x = 0`, and the printed result
 divides by `x`. -/
-theorem rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
+theorem rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsForAllExponents .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have pd := complexWithHeads_powDefined_third_iff .none
-  refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "b" then -1 else if s = "c" then -9 else 1) (by constants_off_cuts [rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]) 0 ?_ ?_ fun h => ?_
+  refine not_holdsForAllExponents_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "b" then -1 else if s = "c" then -9 else 1) (by constants_off_cuts [rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]) 0 ?_ ?_ fun h => ?_
   · norm_num [rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, lt, pr, Complex.cpow_neg_one]
   · dsimp only [rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]
     read_rule
@@ -766,8 +767,8 @@ theorem rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQu
     complex_sqrt_eq_fourth_root_sq (_ + _), two_mem_slitPlane, three_mem_slitPlane, sq, sr, ac, ad, fa, lt, one_mul, true_or, true_and, and_true, or_self]
     simp only [a0, hm, hu.1, q3, v0, w0, not_false_eq_true, true_or, true_and, mul_eq_zero, or_self]
 
-theorem rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -812,9 +813,9 @@ theorem rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQu
 
 /-- 1.1.2.3 #29 fails over ℂ at `a = b = d = 1`, `c = 2`: the integrand is defined near `x = 0`, and the printed result
 divides by `x`. -/
-theorem rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
+theorem rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsForAllExponents .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
-  refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "c" then 2 else 1) (by constants_off_cuts [rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]) 0 ?_ ?_ fun h => ?_
+  refine not_holdsForAllExponents_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "c" then 2 else 1) (by constants_off_cuts [rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]) 0 ?_ ?_ fun h => ?_
   · norm_num [rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, lt, pr, Complex.cpow_neg_one]
   · dsimp only [rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]
     read_rule
@@ -869,8 +870,8 @@ theorem rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQu
     complex_sqrt_eq_fourth_root_sq (_ + _), two_mem_slitPlane, three_mem_slitPlane, sq, sr, ac, ad, fa, lt, one_mul, true_or, true_and, and_true, or_self]
     simp only [a0, hm, hu.1, s0, w0, not_false_eq_true, true_or, true_and, mul_eq_zero, or_self]
 
-theorem rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -933,9 +934,9 @@ theorem rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQu
 
 /-- 1.1.2.3 #30 fails over ℂ at `a = -1`, `b = d = 1`, `c = -2` and `x = 2`: the integrand is defined there, and the argument
 of the printed `arctanh`, `2/(√2 · 3^(1/4))`, is on its branch cut. -/
-theorem rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
+theorem rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsForAllExponents .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
-  refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "a" then -1 else if s = "c" then -2 else 1) (by constants_off_cuts [rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]) 2 ?_ ?_ fun h => ?_
+  refine not_holdsForAllExponents_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "a" then -1 else if s = "c" then -2 else 1) (by constants_off_cuts [rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]) 2 ?_ ?_ fun h => ?_
   · norm_num [rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, lt, pr, Complex.cpow_neg_one]
   · dsimp only [rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]
     read_rule

@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules065To081WithPowersOfSinAndLinearInSin
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.ShiftedRootQuotient
 public import OSR.Toolkit.SubstitutionDomain
 public import OSR.Toolkit.TrigonometricRadicands
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.LocallyConstantSubstitution
 import OSR.Toolkit.RealRootSigns
@@ -138,7 +140,7 @@ theorem rubi04_01_02_02Rule075SqrtCosOverProductOfSqrtSinAndLinearInSinSubstitut
   have hz0 := (real_root_defined_two _).1 h1.2.1
   exact .inl (by change 0 < 1 + Real.sin _; change 0 ≤ Real.sin _ at hz0; linarith)
 
-theorem rubi04_01_02_02Rule075SqrtCosOverProductOfSqrtSinAndLinearInSinSubstitution_holds_complex : rubi04_01_02_02Rule075SqrtCosOverProductOfSqrtSinAndLinearInSinSubstitution.HoldsForAllExponents .complex := by
+theorem rubi04_01_02_02Rule075SqrtCosOverProductOfSqrtSinAndLinearInSinSubstitution_holds_complex : rubi04_01_02_02Rule075SqrtCosOverProductOfSqrtSinAndLinearInSinSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine rubi04_01_02_02Rule075SqrtCosOverProductOfSqrtSinAndLinearInSinSubstitution_holds_of_laws
     InterpretationLaws.complex TrigLawsNearPoint.complex shiftedRootQuotientLaws_complex nonzeroDerivativeMapsAreOpen_complex ?_
   intro env hc x hF
@@ -252,7 +254,7 @@ theorem rubi04_01_02_02Rule077SqrtSinOverProductOfSqrtCosAndLinearInSinSubstitut
   have hz0 := (real_root_defined_two _).1 h1.2.1
   exact .inl (by change 0 < 1 + Real.cos _; change 0 ≤ Real.cos _ at hz0; linarith)
 
-theorem rubi04_01_02_02Rule077SqrtSinOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroDiscriminantRoot_holds_complex : rubi04_01_02_02Rule077SqrtSinOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroDiscriminantRoot.HoldsForAllExponents .complex := by
+theorem rubi04_01_02_02Rule077SqrtSinOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroDiscriminantRoot_holds_off_all_cuts : rubi04_01_02_02Rule077SqrtSinOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroDiscriminantRoot.HoldsOffAllCuts .complex := by
   refine rubi04_01_02_02Rule077SqrtSinOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroDiscriminantRoot_holds_of_laws
     InterpretationLaws.complex TrigLawsNearPoint.complex shiftedRootQuotientLaws_complex nonzeroDerivativeMapsAreOpen_complex ?_
   intro env hc x hF

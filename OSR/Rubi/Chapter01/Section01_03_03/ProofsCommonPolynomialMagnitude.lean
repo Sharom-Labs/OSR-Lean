@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_03.StatedRules006To020
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -110,7 +112,7 @@ theorem rubi01_03_03Rule006CommonPolynomialMagnitude_holds_real : CalculusRule.H
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_03Rule006CommonPolynomialMagnitude.heads, rubi01_03_03Rule006FunctionTimesTwoPowersOfTwoPolynomialsRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient],
       fun E hE => rubi01_03_03Rule006CommonPolynomialMagnitude_holds_of_laws (InterpretationLaws.realWithHeads E) (real_laws E) (hE Heads.isPolynomial (by simp [rubi01_03_03Rule006CommonPolynomialMagnitude.heads, rubi01_03_03Rule006FunctionTimesTwoPowersOfTwoPolynomialsRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_03_03Rule006CommonPolynomialMagnitude.heads, rubi01_03_03Rule006FunctionTimesTwoPowersOfTwoPolynomialsRewriting.heads]) _ rfl)⟩
 
-theorem rubi01_03_03Rule006CommonPolynomialMagnitude_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule006CommonPolynomialMagnitude.heads rubi01_03_03Rule006CommonPolynomialMagnitude .complex :=
+theorem rubi01_03_03Rule006CommonPolynomialMagnitude_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule006CommonPolynomialMagnitude.heads rubi01_03_03Rule006CommonPolynomialMagnitude .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_03Rule006CommonPolynomialMagnitude.heads, rubi01_03_03Rule006FunctionTimesTwoPowersOfTwoPolynomialsRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient],
       fun E hE => rubi01_03_03Rule006CommonPolynomialMagnitude_holds_of_laws (InterpretationLaws.complexWithHeads E) (complex_laws E) (hE Heads.isPolynomial (by simp [rubi01_03_03Rule006CommonPolynomialMagnitude.heads, rubi01_03_03Rule006FunctionTimesTwoPowersOfTwoPolynomialsRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_03_03Rule006CommonPolynomialMagnitude.heads, rubi01_03_03Rule006FunctionTimesTwoPowersOfTwoPolynomialsRewriting.heads]) _ rfl)⟩
 /-- Extract the common magnitude for all exponents defined on the original products. -/
@@ -169,7 +171,7 @@ theorem rubi01_03_03Rule007CommonPolynomialMagnitude_holds_real : CalculusRule.H
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_03Rule007CommonPolynomialMagnitude.heads, rubi01_03_03Rule007FunctionTimesTwoPolynomialsTimesPowerOfTwoPolynomialsRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient],
       fun E hE => rubi01_03_03Rule007CommonPolynomialMagnitude_holds_of_laws (InterpretationLaws.realWithHeads E) (real_laws E) (hE Heads.isPolynomial (by simp [rubi01_03_03Rule007CommonPolynomialMagnitude.heads, rubi01_03_03Rule007FunctionTimesTwoPolynomialsTimesPowerOfTwoPolynomialsRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_03_03Rule007CommonPolynomialMagnitude.heads, rubi01_03_03Rule007FunctionTimesTwoPolynomialsTimesPowerOfTwoPolynomialsRewriting.heads]) _ rfl)⟩
 
-theorem rubi01_03_03Rule007CommonPolynomialMagnitude_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule007CommonPolynomialMagnitude.heads rubi01_03_03Rule007CommonPolynomialMagnitude .complex :=
+theorem rubi01_03_03Rule007CommonPolynomialMagnitude_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule007CommonPolynomialMagnitude.heads rubi01_03_03Rule007CommonPolynomialMagnitude .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_03Rule007CommonPolynomialMagnitude.heads, rubi01_03_03Rule007FunctionTimesTwoPolynomialsTimesPowerOfTwoPolynomialsRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient],
       fun E hE => rubi01_03_03Rule007CommonPolynomialMagnitude_holds_of_laws (InterpretationLaws.complexWithHeads E) (complex_laws E) (hE Heads.isPolynomial (by simp [rubi01_03_03Rule007CommonPolynomialMagnitude.heads, rubi01_03_03Rule007FunctionTimesTwoPolynomialsTimesPowerOfTwoPolynomialsRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_03_03Rule007CommonPolynomialMagnitude.heads, rubi01_03_03Rule007FunctionTimesTwoPolynomialsTimesPowerOfTwoPolynomialsRewriting.heads]) _ rfl)⟩
 

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_04_04.StatedPolynomialReductions
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.PolynomialReduction
@@ -116,7 +118,7 @@ theorem rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductio
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrected.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrected.heads]) _ rfl)⟩
 
-theorem rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrected.heads rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrected .complex :=
+theorem rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrected.heads rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrected .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrected.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrected_holds_of_laws (InterpretationLaws.complexWithHeads E)

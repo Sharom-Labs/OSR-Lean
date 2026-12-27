@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules001To003WithPowersOfSin
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section
@@ -54,7 +56,7 @@ theorem rubi04_01_01_01Rule003SinPowerReductionWithWrittenDivisors_holds_real :
     Toolkit.real_trig_derivatives
 
 theorem rubi04_01_01_01Rule003SinPowerReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_01Rule003SinPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_01Rule003SinPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_01Rule003SinPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Toolkit.complex_trig_derivatives
 
@@ -105,7 +107,7 @@ theorem rubi04_01_01_01Rule004SinPowerReductionWithWrittenDivisors_holds_real :
     Toolkit.real_trig_derivatives
 
 theorem rubi04_01_01_01Rule004SinPowerReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_01Rule004SinPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_01Rule004SinPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_01Rule004SinPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Toolkit.complex_trig_derivatives
 

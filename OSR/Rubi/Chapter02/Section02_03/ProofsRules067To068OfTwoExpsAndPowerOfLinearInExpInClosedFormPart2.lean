@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules058To068
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter02.Section02_03.ProofsRules059To091AndUnreleasedRule107OfExpOfSquareOfLinearInLogOfLinearPowerByRewriting
 import OSR.Toolkit.IntegralFunctionsAffine
@@ -90,7 +92,7 @@ theorem rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedForm_result_hasDeriv
     field_simp
   · ring
 
-theorem rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedForm.heads rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedForm .complex :=
+theorem rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedForm.heads rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedForm .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedForm.heads, Heads.hypergeometric2F1], fun E hE =>
     ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
@@ -169,7 +171,7 @@ theorem rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedForm_result_hasDeriv
   · simp only [mul_inv]
     ring
 
-theorem rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedForm.heads rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedForm .complex :=
+theorem rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedForm.heads rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedForm .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F", "G", "H"] ["e", "h", "t"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedForm.heads, Heads.hypergeometric2F1], fun E hE =>
     ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he

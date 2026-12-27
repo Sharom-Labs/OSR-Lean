@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_10.StatedRules001To004
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.RealPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.Toolkit
 
 @[expose] public section
@@ -112,7 +114,7 @@ def rubi04_05_10Rule001LinearPowerTimesCscReductionRealLogarithmicParts : Calcul
 def rubi04_05_10Rule001LinearPowerTimesCscReductionRealLogarithmicParts.heads : List HeadSemantics := []
 
 theorem rubi04_05_10Rule001LinearPowerTimesCscReductionRealLogarithmicParts_holds_real :
-    rubi04_05_10Rule001LinearPowerTimesCscReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_05_10Rule001LinearPowerTimesCscReductionRealLogarithmicParts.heads .real :=
+    rubi04_05_10Rule001LinearPowerTimesCscReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_05_10Rule001LinearPowerTimesCscReductionRealLogarithmicParts.heads .real := .of_off_all_cuts_real <|
   ⟨by simp [rubi04_05_10Rule001LinearPowerTimesCscReductionRealLogarithmicParts.heads, AllHeadsHaveMeaning],
     fun E _ => chart_holds E rubi04_05_10Rule001LinearPowerTimesCscReduction true⟩
 
@@ -136,7 +138,7 @@ def rubi04_05_10Rule002LinearPowerTimesCscReductionRealLogarithmicParts : Calcul
 def rubi04_05_10Rule002LinearPowerTimesCscReductionRealLogarithmicParts.heads : List HeadSemantics := []
 
 theorem rubi04_05_10Rule002LinearPowerTimesCscReductionRealLogarithmicParts_holds_real :
-    rubi04_05_10Rule002LinearPowerTimesCscReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_05_10Rule002LinearPowerTimesCscReductionRealLogarithmicParts.heads .real :=
+    rubi04_05_10Rule002LinearPowerTimesCscReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_05_10Rule002LinearPowerTimesCscReductionRealLogarithmicParts.heads .real := .of_off_all_cuts_real <|
   ⟨by simp [rubi04_05_10Rule002LinearPowerTimesCscReductionRealLogarithmicParts.heads, AllHeadsHaveMeaning],
     fun E _ => chart_holds E rubi04_05_10Rule002LinearPowerTimesCscReduction true⟩
 
@@ -160,7 +162,7 @@ def rubi04_05_10Rule003LinearPowerTimesCscReductionRealLogarithmicParts : Calcul
 def rubi04_05_10Rule003LinearPowerTimesCscReductionRealLogarithmicParts.heads : List HeadSemantics := []
 
 theorem rubi04_05_10Rule003LinearPowerTimesCscReductionRealLogarithmicParts_holds_real :
-    rubi04_05_10Rule003LinearPowerTimesCscReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_05_10Rule003LinearPowerTimesCscReductionRealLogarithmicParts.heads .real :=
+    rubi04_05_10Rule003LinearPowerTimesCscReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_05_10Rule003LinearPowerTimesCscReductionRealLogarithmicParts.heads .real := .of_off_all_cuts_real <|
   ⟨by simp [rubi04_05_10Rule003LinearPowerTimesCscReductionRealLogarithmicParts.heads, AllHeadsHaveMeaning],
     fun E _ => chart_holds E rubi04_05_10Rule003LinearPowerTimesCscReduction false⟩
 
@@ -184,7 +186,7 @@ def rubi04_05_10Rule004LinearPowerTimesCscReductionRealLogarithmicParts : Calcul
 def rubi04_05_10Rule004LinearPowerTimesCscReductionRealLogarithmicParts.heads : List HeadSemantics := []
 
 theorem rubi04_05_10Rule004LinearPowerTimesCscReductionRealLogarithmicParts_holds_real :
-    rubi04_05_10Rule004LinearPowerTimesCscReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_05_10Rule004LinearPowerTimesCscReductionRealLogarithmicParts.heads .real :=
+    rubi04_05_10Rule004LinearPowerTimesCscReductionRealLogarithmicParts.HoldsForAllExponentsWithHeads rubi04_05_10Rule004LinearPowerTimesCscReductionRealLogarithmicParts.heads .real := .of_off_all_cuts_real <|
   ⟨by simp [rubi04_05_10Rule004LinearPowerTimesCscReductionRealLogarithmicParts.heads, AllHeadsHaveMeaning],
     fun E _ => chart_holds E rubi04_05_10Rule004LinearPowerTimesCscReduction false⟩
 

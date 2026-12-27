@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
 public import OSR.SymbolicDerivative.Laws
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01.Lemmas
 import OSR.SymbolicDerivative.ComplexLaws
 import OSR.SymbolicDerivative.OneIntegral
@@ -166,7 +168,7 @@ theorem rubi01_01_01_02Rule006TwoLinearPowersReduction_holds_of_laws (I : FieldI
 theorem rubi01_01_01_02Rule006TwoLinearPowersReduction_holds_real : rubi01_01_01_02Rule006TwoLinearPowersReduction.HoldsForAllExponents .real :=
   rubi01_01_01_02Rule006TwoLinearPowersReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real StrictOrderLaws.real
 
-theorem rubi01_01_01_02Rule006TwoLinearPowersReduction_holds_complex : rubi01_01_01_02Rule006TwoLinearPowersReduction.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_02Rule006TwoLinearPowersReduction_holds_complex : rubi01_01_01_02Rule006TwoLinearPowersReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_02Rule006TwoLinearPowersReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex StrictOrderLaws.complex
 
 end
@@ -207,7 +209,7 @@ theorem rubi01_01_01_02Rule015OneOverTwoLinearsExpansionNondegenerate_holds_of_l
 theorem rubi01_01_01_02Rule015OneOverTwoLinearsExpansionNondegenerate_holds_real : rubi01_01_01_02Rule015OneOverTwoLinearsExpansionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_01_02Rule015OneOverTwoLinearsExpansionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_01_02Rule015OneOverTwoLinearsExpansionNondegenerate_holds_complex : rubi01_01_01_02Rule015OneOverTwoLinearsExpansionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_02Rule015OneOverTwoLinearsExpansionNondegenerate_holds_complex : rubi01_01_01_02Rule015OneOverTwoLinearsExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_02Rule015OneOverTwoLinearsExpansionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -329,7 +331,7 @@ theorem rubi01_01_01_02Rule008TwoLinearPowersReduction_holds_of_laws [CharZero ð
 
 theorem rubi01_01_01_02Rule008TwoLinearPowersReduction_holds_real : rubi01_01_01_02Rule008TwoLinearPowersReduction.HoldsForAllExponents .real := rubi01_01_01_02Rule008TwoLinearPowersReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_01_01_02Rule008TwoLinearPowersReduction_holds_complex : rubi01_01_01_02Rule008TwoLinearPowersReduction.HoldsForAllExponents .complex := rubi01_01_01_02Rule008TwoLinearPowersReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi01_01_01_02Rule008TwoLinearPowersReduction_holds_complex : rubi01_01_01_02Rule008TwoLinearPowersReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_01_02Rule008TwoLinearPowersReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end
 

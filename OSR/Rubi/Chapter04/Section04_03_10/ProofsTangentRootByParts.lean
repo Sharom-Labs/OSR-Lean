@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules001To024AndUnreleasedRule027
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules005To028
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.SharedIntegrals
 
@@ -66,7 +68,7 @@ def rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionByParts.heads : List
 
 /-- Instance: `a=c=d=f=1, b=i, e=x=0`. -/
 theorem rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionByParts_holds_complex :
-    rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionByParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionByParts.heads .complex :=
+    rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionByParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionByParts.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionByParts.heads], fun _ _ => linearWeight_shared_reduction (by decide)⟩
 
 /-- `I1` is the unweighted primitive and `I2` is a primitive of `I1`. -/
@@ -78,7 +80,7 @@ def rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts.heads : List
 
 /-- Instance: `a=b=c=d=f=1, e=x=0`. -/
 theorem rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts_holds_complex :
-    rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts.heads .complex :=
+    rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts.heads], fun _ _ => linearWeight_shared_reduction (by decide)⟩
 
 /-- `I1` is the unweighted primitive and `I2` is a primitive of `I1`. -/
@@ -90,7 +92,7 @@ def rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts.heads : List 
 
 /-- Instance: `a=b=c=d=f=1, e=x=0`. -/
 theorem rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts_holds_complex :
-    rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts.heads .complex :=
+    rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts.heads], fun _ _ => linearWeight_shared_reduction (by decide)⟩
 
 private theorem near_unit_tangent_root (b : ℂ) :

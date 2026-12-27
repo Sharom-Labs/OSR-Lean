@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules001To074
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.LinearCombinationOfIntegrals
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.CarriedIntegrand
@@ -374,7 +376,7 @@ theorem rubi06_01_12Rule021SinhOfBinomialOverXExpansion_holds_of_laws (I : Field
 theorem rubi06_01_12Rule021SinhOfBinomialOverXExpansion_holds_real : rubi06_01_12Rule021SinhOfBinomialOverXExpansion.HoldsForAllExponents .real :=
   rubi06_01_12Rule021SinhOfBinomialOverXExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi06_01_12Rule021SinhOfBinomialOverXExpansion_holds_complex : rubi06_01_12Rule021SinhOfBinomialOverXExpansion.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule021SinhOfBinomialOverXExpansion_holds_complex : rubi06_01_12Rule021SinhOfBinomialOverXExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule021SinhOfBinomialOverXExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 omit [CharZero 𝕜] in
@@ -417,7 +419,7 @@ theorem rubi06_01_12Rule022CoshOfBinomialOverXExpansion_holds_of_laws (I : Field
 theorem rubi06_01_12Rule022CoshOfBinomialOverXExpansion_holds_real : rubi06_01_12Rule022CoshOfBinomialOverXExpansion.HoldsForAllExponents .real :=
   rubi06_01_12Rule022CoshOfBinomialOverXExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi06_01_12Rule022CoshOfBinomialOverXExpansion_holds_complex : rubi06_01_12Rule022CoshOfBinomialOverXExpansion.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule022CoshOfBinomialOverXExpansion_holds_complex : rubi06_01_12Rule022CoshOfBinomialOverXExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule022CoshOfBinomialOverXExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 /-- 6.1.12 #7: splitting into two integrals. -/
@@ -451,7 +453,7 @@ theorem rubi06_01_12Rule009SinhOfBinomialExpansion_holds_of_laws (I : FieldInter
 theorem rubi06_01_12Rule009SinhOfBinomialExpansion_holds_real : rubi06_01_12Rule009SinhOfBinomialExpansion.HoldsForAllExponents .real :=
   rubi06_01_12Rule009SinhOfBinomialExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi06_01_12Rule009SinhOfBinomialExpansion_holds_complex : rubi06_01_12Rule009SinhOfBinomialExpansion.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule009SinhOfBinomialExpansion_holds_complex : rubi06_01_12Rule009SinhOfBinomialExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule009SinhOfBinomialExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 /-- 6.1.12 #8: splitting into two integrals. -/
@@ -485,7 +487,7 @@ theorem rubi06_01_12Rule010CoshOfBinomialExpansion_holds_of_laws (I : FieldInter
 theorem rubi06_01_12Rule010CoshOfBinomialExpansion_holds_real : rubi06_01_12Rule010CoshOfBinomialExpansion.HoldsForAllExponents .real :=
   rubi06_01_12Rule010CoshOfBinomialExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi06_01_12Rule010CoshOfBinomialExpansion_holds_complex : rubi06_01_12Rule010CoshOfBinomialExpansion.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule010CoshOfBinomialExpansion_holds_complex : rubi06_01_12Rule010CoshOfBinomialExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule010CoshOfBinomialExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end
@@ -497,13 +499,13 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi06_01_12Rule015PowerOfLinearInSinhOfBinomialInLinearUnevaluated_holds_real : rubi06_01_12Rule015PowerOfLinearInSinhOfBinomialInLinearUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi06_01_12Rule015PowerOfLinearInSinhOfBinomialInLinearUnevaluated_holds_complex : rubi06_01_12Rule015PowerOfLinearInSinhOfBinomialInLinearUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule015PowerOfLinearInSinhOfBinomialInLinearUnevaluated_holds_complex : rubi06_01_12Rule015PowerOfLinearInSinhOfBinomialInLinearUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 theorem rubi06_01_12Rule016PowerOfLinearInCoshOfBinomialInLinearUnevaluated_holds_real : rubi06_01_12Rule016PowerOfLinearInCoshOfBinomialInLinearUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi06_01_12Rule016PowerOfLinearInCoshOfBinomialInLinearUnevaluated_holds_complex : rubi06_01_12Rule016PowerOfLinearInCoshOfBinomialInLinearUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule016PowerOfLinearInCoshOfBinomialInLinearUnevaluated_holds_complex : rubi06_01_12Rule016PowerOfLinearInCoshOfBinomialInLinearUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 end
@@ -517,13 +519,13 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi06_01_12Rule013PowerOfLinearInSinhOfBinomialInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi06_01_12Rule013PowerOfLinearInSinhOfBinomialInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 2) rfl)
 
-theorem rubi06_01_12Rule013PowerOfLinearInSinhOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi06_01_12Rule013PowerOfLinearInSinhOfBinomialInLinearSubstitution .complex :=
+theorem rubi06_01_12Rule013PowerOfLinearInSinhOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi06_01_12Rule013PowerOfLinearInSinhOfBinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 2) rfl)
 
 theorem rubi06_01_12Rule014PowerOfLinearInCoshOfBinomialInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi06_01_12Rule014PowerOfLinearInCoshOfBinomialInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 2) rfl)
 
-theorem rubi06_01_12Rule014PowerOfLinearInCoshOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi06_01_12Rule014PowerOfLinearInCoshOfBinomialInLinearSubstitution .complex :=
+theorem rubi06_01_12Rule014PowerOfLinearInCoshOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi06_01_12Rule014PowerOfLinearInCoshOfBinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 2) rfl)
 
 end
@@ -546,7 +548,7 @@ theorem rubi06_01_12Rule023XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_
 theorem rubi06_01_12Rule023XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi06_01_12Rule023XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution .real :=
   rubi06_01_12Rule023XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi06_01_12Rule023XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi06_01_12Rule023XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution .complex :=
+theorem rubi06_01_12Rule023XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi06_01_12Rule023XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule023XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 theorem rubi06_01_12Rule024XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
@@ -561,7 +563,7 @@ theorem rubi06_01_12Rule024XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_
 theorem rubi06_01_12Rule024XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi06_01_12Rule024XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution .real :=
   rubi06_01_12Rule024XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi06_01_12Rule024XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi06_01_12Rule024XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution .complex :=
+theorem rubi06_01_12Rule024XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi06_01_12Rule024XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule024XPowerTimesPowerOfLinearInCoshOfBinomialSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 end

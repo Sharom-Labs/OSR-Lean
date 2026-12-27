@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Toolkit.QuarticRuleCopies
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
@@ -102,7 +104,7 @@ theorem rubi01_02_02_02Rule018XPowerTimesQuarticTrinomialPowerReductionNondegene
   rubi01_02_02_02Rule018XPowerTimesQuarticTrinomialPowerReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real StrictOrderLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 theorem rubi01_02_02_02Rule018XPowerTimesQuarticTrinomialPowerReductionNondegenerate_holds_complex : rubi01_02_02_02Rule018XPowerTimesQuarticTrinomialPowerReductionNondegenerate.HoldsForAllExponents .complex
-  :=
+  := .of_off_all_cuts (by decide) <|
   rubi01_02_02_02Rule018XPowerTimesQuarticTrinomialPowerReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex StrictOrderLaws.complex
     Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules004To075AndVersion4_16Rules018To118
 public import OSR.Toolkit.AffineScaleInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRule043AndVersion4_16Rules052To053OfLinearPowerAndQuadraticPowerByRewriting
 import OSR.Toolkit.IntegralScaledFactor
 
@@ -25,8 +27,8 @@ noncomputable def rubi01_02_01_02Version4_16Rule052LinearPowerTimesQuadraticPowe
   rubi01_02_01_02Version4_16Rule052LinearPowerTimesQuadraticPowerRewriting.heads
 
 theorem rubi01_02_01_02Version4_16Rule052LinearPowerTimesQuadraticPowerRewritingIntegralAffineOrder_holds_complex :
-    rubi01_02_01_02Version4_16Rule052LinearPowerTimesQuadraticPowerRewritingIntegralAffineOrder.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule052LinearPowerTimesQuadraticPowerRewritingIntegralAffineOrder.heads .complex := by
-  obtain ⟨hs, -⟩ := rubi01_02_01_02Version4_16Rule052LinearPowerTimesQuadraticPowerRewriting_holds_complex
+    rubi01_02_01_02Version4_16Rule052LinearPowerTimesQuadraticPowerRewritingIntegralAffineOrder.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule052LinearPowerTimesQuadraticPowerRewritingIntegralAffineOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, -⟩ := rubi01_02_01_02Version4_16Rule052LinearPowerTimesQuadraticPowerRewriting_holds_off_all_cuts
   refine ⟨hs, fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_integral_split_powers (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))
@@ -51,8 +53,8 @@ noncomputable def rubi01_02_01_02Version4_16Rule053LinearPowerTimesQuadraticBino
   rubi01_02_01_02Version4_16Rule053LinearPowerTimesQuadraticBinomialPowerRewriting.heads
 
 theorem rubi01_02_01_02Version4_16Rule053LinearPowerTimesQuadraticBinomialPowerRewritingIntegralAffineOrder_holds_complex :
-    rubi01_02_01_02Version4_16Rule053LinearPowerTimesQuadraticBinomialPowerRewritingIntegralAffineOrder.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule053LinearPowerTimesQuadraticBinomialPowerRewritingIntegralAffineOrder.heads .complex := by
-  obtain ⟨hs, -⟩ := rubi01_02_01_02Version4_16Rule053LinearPowerTimesQuadraticBinomialPowerRewriting_holds_complex
+    rubi01_02_01_02Version4_16Rule053LinearPowerTimesQuadraticBinomialPowerRewritingIntegralAffineOrder.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule053LinearPowerTimesQuadraticBinomialPowerRewritingIntegralAffineOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, -⟩ := rubi01_02_01_02Version4_16Rule053LinearPowerTimesQuadraticBinomialPowerRewriting_holds_off_all_cuts
   refine ⟨hs, fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_integral_split_powers (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))

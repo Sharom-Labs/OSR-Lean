@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules083To088
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.EllipticPiFactor
@@ -65,11 +67,11 @@ private theorem sine_root_elliptic_ratio_branch_cuts_thin (E : HeadInterpretatio
 
 /-- Rubi's elliptic F formula over ℂ, using the principal value of the constant root.
 At `a = 2, b = d = f = 1, e = i, x = 0` both cut radicands have positive real part. -/
-theorem rubi04_01_02_01Rule086OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormAwayFromBranchCuts_holds_complex :
-    rubi04_01_02_01Rule086OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads
+theorem rubi04_01_02_01Rule086OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    rubi04_01_02_01Rule086OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormAwayFromBranchCuts.HoldsOffAllCutsWithHeads
       rubi04_01_02_01Rule086OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormAwayFromBranchCuts.heads .complex := by
   let R := rubi04_01_02_01Rule086OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormAwayFromBranchCuts
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative
     (r := R) rfl rfl (by simp [R, rubi04_01_02_01Rule086OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormAwayFromBranchCuts])
     ellipticF_allHeadsHaveMeaning_complex (fun E _ => sine_root_elliptic_ratio_branch_cuts_thin E) fun E hE env hc t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
@@ -187,6 +189,10 @@ theorem rubi04_01_02_01Rule086OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedF
       dsimp only [P,w,r,R₀,m,A,B,k,u,C]
       simp only [mul_inv,ComplexFunctions.csc]; ring_nf
 
+theorem rubi04_01_02_01Rule086OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormAwayFromBranchCuts_holds_complex :
+    rubi04_01_02_01Rule086OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads
+      rubi04_01_02_01Rule086OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) rubi04_01_02_01Rule086OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormAwayFromBranchCuts_holds_off_all_cuts
+
 /-- The same integral as rule #086. Its ratio-root primitive avoids the extra cut
 from the printed `sqrt(-cot²)` prefactor and works without the two ordered tests. -/
 def rubi04_01_02_01Rule085OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormEllipticRatioForm : CalculusRule :=
@@ -201,7 +207,7 @@ noncomputable def rubi04_01_02_01Rule085OneOverProductOfSqrtOfLinearInSinAndSqrt
 
 theorem rubi04_01_02_01Rule085OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormEllipticRatioForm_holds_complex :
     rubi04_01_02_01Rule085OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormEllipticRatioForm.HoldsForAllExponentsWithHeads
-      rubi04_01_02_01Rule085OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormEllipticRatioForm.heads .complex := by
-  exact rubi04_01_02_01Rule086OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormAwayFromBranchCuts_holds_complex
+      rubi04_01_02_01Rule085OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormEllipticRatioForm.heads .complex := .of_off_all_cuts (by decide) <| by
+  exact rubi04_01_02_01Rule086OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormAwayFromBranchCuts_holds_off_all_cuts
 
 end OSR.Rubi

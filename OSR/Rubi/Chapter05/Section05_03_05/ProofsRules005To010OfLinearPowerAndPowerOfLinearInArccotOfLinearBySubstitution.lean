@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_05.ProofsRules005To006OfLinearPowerBySubstitution
 public import OSR.Rubi.Chapter05.Section05_03_05.ProofsRules010To020WithPowersOfLinearInArccotOrArctanOfLinear
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.PowerWeight
 
 @[expose] public section
@@ -36,7 +38,7 @@ theorem rubi05_03_05Rule005LinearPowerTimesPowerOfLinearInArctanOfLinearSubstitu
         tauto, (env "d"), by simpa using (hasStrictDerivAt_id v).const_mul (env "d"), h0, ?_⟩
   field_simp
 
-theorem rubi05_03_05Rule005LinearPowerTimesPowerOfLinearInArctanOfLinearSubstitutionNondegenerate_holds_complex : rubi05_03_05Rule005LinearPowerTimesPowerOfLinearInArctanOfLinearSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi05_03_05Rule005LinearPowerTimesPowerOfLinearInArctanOfLinearSubstitutionNondegenerate_holds_complex : rubi05_03_05Rule005LinearPowerTimesPowerOfLinearInArctanOfLinearSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi05_03_05Rule005LinearPowerTimesPowerOfLinearInArctanOfLinearSubstitutionNondegenerate_holds_of_laws_subst InterpretationLaws.complex
 
 theorem rubi05_03_05Rule006LinearPowerTimesPowerOfLinearInArccotOfLinearSubstitutionNondegenerate_holds_of_laws_subst {𝕂 : Type} [RCLike 𝕂] {I : FieldInterpretation 𝕂} {P : PowerExtension I}
@@ -60,7 +62,7 @@ theorem rubi05_03_05Rule006LinearPowerTimesPowerOfLinearInArccotOfLinearSubstitu
         tauto, (env "d"), by simpa using (hasStrictDerivAt_id v).const_mul (env "d"), h0, ?_⟩
   field_simp
 
-theorem rubi05_03_05Rule006LinearPowerTimesPowerOfLinearInArccotOfLinearSubstitutionNondegenerate_holds_complex : rubi05_03_05Rule006LinearPowerTimesPowerOfLinearInArccotOfLinearSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi05_03_05Rule006LinearPowerTimesPowerOfLinearInArccotOfLinearSubstitutionNondegenerate_holds_complex : rubi05_03_05Rule006LinearPowerTimesPowerOfLinearInArccotOfLinearSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi05_03_05Rule006LinearPowerTimesPowerOfLinearInArccotOfLinearSubstitutionNondegenerate_holds_of_laws_subst InterpretationLaws.complex
 
 theorem rubi05_03_05Rule010LinearPowerTimesPowerOfLinearInArccotOfLinearSubstitutionNondegenerate_holds_of_laws_subst {𝕂 : Type} [RCLike 𝕂] {I : FieldInterpretation 𝕂} {P : PowerExtension I}
@@ -83,7 +85,7 @@ theorem rubi05_03_05Rule010LinearPowerTimesPowerOfLinearInArccotOfLinearSubstitu
         tauto, (env "d"), by simpa using (hasStrictDerivAt_id v).const_mul (env "d"), h0, ?_⟩
   field_simp
 
-theorem rubi05_03_05Rule010LinearPowerTimesPowerOfLinearInArccotOfLinearSubstitutionNondegenerate_holds_complex : rubi05_03_05Rule010LinearPowerTimesPowerOfLinearInArccotOfLinearSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi05_03_05Rule010LinearPowerTimesPowerOfLinearInArccotOfLinearSubstitutionNondegenerate_holds_complex : rubi05_03_05Rule010LinearPowerTimesPowerOfLinearInArccotOfLinearSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi05_03_05Rule010LinearPowerTimesPowerOfLinearInArccotOfLinearSubstitutionNondegenerate_holds_of_laws_subst InterpretationLaws.complex
 
 end OSR.Rubi

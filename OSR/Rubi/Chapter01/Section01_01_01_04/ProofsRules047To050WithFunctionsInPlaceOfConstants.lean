@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules047To050WithFunctionsInPlaceOfConstants
 public import OSR.Toolkit.RewrittenFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,35 +18,35 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables.heads
-    rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables.heads
-    rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi01_01_01_04Rule048TwoLinearPowersUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule048TwoLinearPowersUnevaluatedFunctionVariables.heads
-    rubi01_01_01_04Rule048TwoLinearPowersUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi01_01_01_04Rule048TwoLinearPowersUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi01_01_01_04Rule048TwoLinearPowersUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule048TwoLinearPowersUnevaluatedFunctionVariables.heads
-    rubi01_01_01_04Rule048TwoLinearPowersUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi01_01_01_04Rule048TwoLinearPowersUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi01_01_01_04Rule049ThreeLinearPowersUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule049ThreeLinearPowersUnevaluatedFunctionVariables.heads
-    rubi01_01_01_04Rule049ThreeLinearPowersUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi01_01_01_04Rule049ThreeLinearPowersUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi01_01_01_04Rule049ThreeLinearPowersUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule049ThreeLinearPowersUnevaluatedFunctionVariables.heads
-    rubi01_01_01_04Rule049ThreeLinearPowersUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi01_01_01_04Rule049ThreeLinearPowersUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi01_01_01_04Rule050FourLinearPowersUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule050FourLinearPowersUnevaluatedFunctionVariables.heads
-    rubi01_01_01_04Rule050FourLinearPowersUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi01_01_01_04Rule050FourLinearPowersUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi01_01_01_04Rule050FourLinearPowersUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule050FourLinearPowersUnevaluatedFunctionVariables.heads
-    rubi01_01_01_04Rule050FourLinearPowersUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi01_01_01_04Rule050FourLinearPowersUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 end OSR.Rubi

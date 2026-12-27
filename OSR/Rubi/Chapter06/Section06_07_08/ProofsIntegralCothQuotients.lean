@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_08.StatedRules001To054
 public import OSR.Toolkit.IntegralCutPointInstances
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules031To036ByRewriting
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.ScaledXCutInstances
@@ -57,7 +59,7 @@ def rubi06_07_08Rule032PowerOfCothOfLinearInLogRewritingIntegralOrder : Calculus
 noncomputable def rubi06_07_08Rule032PowerOfCothOfLinearInLogRewritingIntegralOrder.heads : List HeadSemantics := []
 
 theorem rubi06_07_08Rule032PowerOfCothOfLinearInLogRewritingIntegralOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule032PowerOfCothOfLinearInLogRewritingIntegralOrder.heads rubi06_07_08Rule032PowerOfCothOfLinearInLogRewritingIntegralOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule032PowerOfCothOfLinearInLogRewritingIntegralOrder.heads rubi06_07_08Rule032PowerOfCothOfLinearInLogRewritingIntegralOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule032PowerOfCothOfLinearInLogRewritingIntegralOrder.heads], fun E _ =>
     ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   intro env hc t hF
@@ -101,7 +103,7 @@ def rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewritingIntegralOrder
 noncomputable def rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewritingIntegralOrder.heads : List HeadSemantics := []
 
 theorem rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewritingIntegralOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewritingIntegralOrder.heads rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewritingIntegralOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewritingIntegralOrder.heads rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewritingIntegralOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewritingIntegralOrder.heads], fun E _ =>
     ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   intro env hc t hF

@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules039To060OfXPowerOverSqrtQuadraticBinomialAndGeneralForms
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.Toolkit.IntegerLiterals
@@ -182,8 +184,10 @@ theorem rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduct
 theorem rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate_holds_real : rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate.HoldsForAllExponents .real :=
   rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real
 
-theorem rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate_holds_complex : rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate_holds_off_all_cuts : rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
+
+theorem rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate_holds_complex : rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -216,7 +220,7 @@ theorem rubi05_01_04Rule049XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
 
 theorem rubi05_01_04Rule049XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting_holds_real : rubi05_01_04Rule049XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting.HoldsForAllExponents .real := rubi05_01_04Rule049XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting_holds_of_laws InterpretationLaws.real root_defined_of_pow_defined_of_not_int_real
 
-theorem rubi05_01_04Rule049XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting_holds_complex : rubi05_01_04Rule049XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting.HoldsForAllExponents .complex := rubi05_01_04Rule049XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting_holds_of_laws InterpretationLaws.complex root_defined_of_pow_defined_of_not_int_complex
+theorem rubi05_01_04Rule049XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting_holds_complex : rubi05_01_04Rule049XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi05_01_04Rule049XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting_holds_of_laws InterpretationLaws.complex root_defined_of_pow_defined_of_not_int_complex
 
 theorem rubi05_01_04Rule050XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting_holds_of_laws {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜}
     {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -243,7 +247,7 @@ theorem rubi05_01_04Rule050XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
 
 theorem rubi05_01_04Rule050XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting_holds_real : rubi05_01_04Rule050XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting.HoldsForAllExponents .real := rubi05_01_04Rule050XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting_holds_of_laws InterpretationLaws.real root_defined_of_pow_defined_of_not_int_real
 
-theorem rubi05_01_04Rule050XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting_holds_complex : rubi05_01_04Rule050XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting.HoldsForAllExponents .complex := rubi05_01_04Rule050XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting_holds_of_laws InterpretationLaws.complex root_defined_of_pow_defined_of_not_int_complex
+theorem rubi05_01_04Rule050XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting_holds_complex : rubi05_01_04Rule050XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi05_01_04Rule050XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting_holds_of_laws InterpretationLaws.complex root_defined_of_pow_defined_of_not_int_complex
 
 end
 
@@ -251,8 +255,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction_holds_complex : rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction_holds_complex : rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
     (by simp [rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction, rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0)) (by simp [rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction])
@@ -267,10 +271,10 @@ theorem OSR.Rubi.rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArc
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate_holds_complex
+    rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction_holds_real : rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction_holds_real : rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
     (by simp [rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction, rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0)) (by simp [rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction])
@@ -284,7 +288,7 @@ theorem OSR.Rubi.rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArc
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate_holds_real
+    rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction_holds_real_integer_exponents : rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.int 0))]

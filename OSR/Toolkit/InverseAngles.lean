@@ -247,7 +247,7 @@ theorem TrigOfMultipleArcsinArccosLaws.complex_away_from_log_cut (E : HeadInterp
 /-- A substitution by the tangent or cotangent of `u`, with the facts on `arctan(tan u)`, that leaves out
 the zeros of `p`.  Over ℂ it also leaves out the points where `cos(u)²` is a real number of at most 0:
 there `arctan(tan u)` has no value. -/
-theorem holdsForAllExponentsWithHeads_of_tangent_substitution {hs : List HeadSemantics} {r : CalculusRule} {p u : Expr}
+theorem holdsOffAllCutsWithHeads_of_tangent_substitution {hs : List HeadSemantics} {r : CalculusRule} {p u : Expr}
     (hr : r.shape = .antiderivSubst ∧ r.x = "x" ∧ r.excluded = [p] ∧
       r.offCutComplex = [.pow (.app1 .cos u) (.int 2)])
     (hp : ∀ (E : HeadInterpretation ℝ) (env : String → ℝ), exprValue (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env p ≠ 0 →
@@ -257,9 +257,9 @@ theorem holdsForAllExponentsWithHeads_of_tangent_substitution {hs : List HeadSem
         [(p, .int 0), (.pow (.app1 .cos u) (.int 2), .pow (.int 2) (.int (-1)))] →
       ExcludedPointsAreIsolatedForAllExponents I P "x" r.conditions r.body [p] ∧
         SubstitutionHoldsForAllExponents I P "x" r.conditions F' r.result r.integrals r.substs) :
-    (AllHeadsHaveMeaning HeadSemantics.real hs → r.offCutReal = [] → CalculusRule.HoldsForAllExponentsWithHeads hs r .real) ∧
+    (AllHeadsHaveMeaning HeadSemantics.real hs → r.offCutReal = [] → CalculusRule.HoldsOffAllCutsWithHeads hs r .real) ∧
       (AllHeadsHaveMeaning HeadSemantics.complex hs → (∀ E : HeadInterpretation ℂ, BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
-        (PowerExtension.complexWithHeads E) "x" r.conditions r.body r.offCutComplex) → CalculusRule.HoldsForAllExponentsWithHeads hs r .complex) := by
+        (PowerExtension.complexWithHeads E) "x" r.conditions r.body r.offCutComplex) → CalculusRule.HoldsOffAllCutsWithHeads hs r .complex) := by
   obtain ⟨h1, h2, h3, h4⟩ := hr
   refine ⟨fun hsup h5 => ⟨hsup, fun E _ => ?_⟩, fun hsup h5 => ⟨hsup, fun E _ => ?_⟩⟩
   · rw [h5]

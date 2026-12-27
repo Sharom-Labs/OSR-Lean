@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.ProofsLogOfDegenerateRadical
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutDirect
 import OSR.Toolkit.EllipticPiComplex
@@ -205,9 +207,9 @@ def rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalL
 
 def rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.heads : List HeadSemantics := []
 
-theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut_holds_complex :
-    rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.HoldsForAllExponentsWithHeads rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.heads .complex := by
-  apply holdsForAllExponentsWithHeads_awayFromBranchCuts_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.heads])
+theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut_holds_off_all_cuts :
+    rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.HoldsOffAllCutsWithHeads rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.heads .complex := by
+  apply holdsOffAllCutsWithHeads_awayFromBranchCuts_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.heads])
   · intro E _
     refine homogeneous_guard_thin E _ _ (fun env hc => ?_) (fun env v ha hv => ?_)
     · have h0 := hc _ List.mem_cons_self
@@ -237,6 +239,9 @@ theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditio
     simp only [homogeneousLogArg, id_eq, show (FieldInterpretation.complex.withHeadInterpretation E).ln = Complex.log from rfl] at h hΦ ⊢
     exact (h.fun_sub hΦ).congr_deriv (by ring)
 
+theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut_holds_complex :
+    rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.HoldsForAllExponentsWithHeads rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.heads .complex := .of_off_all_cuts (by decide) rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut_holds_off_all_cuts
+
 def rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut : CalculusRule :=
   { rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut with
     id := "integration.rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut"
@@ -246,8 +251,8 @@ def rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithCond
 def rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut.heads : List HeadSemantics := []
 
 theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut_holds_complex :
-    rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut.HoldsForAllExponentsWithHeads rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut.heads .complex :=
-  rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut_holds_complex
+    rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut.HoldsForAllExponentsWithHeads rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut.heads .complex := .of_off_all_cuts (by decide) <|
+  rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut_holds_off_all_cuts
 
 def rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut : CalculusRule :=
   { rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionZeroRadicandConstant with
@@ -258,9 +263,9 @@ def rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithC
 
 def rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.heads : List HeadSemantics := []
 
-theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut_holds_complex :
-    rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.HoldsForAllExponentsWithHeads rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.heads .complex := by
-  apply holdsForAllExponentsWithHeads_awayFromBranchCuts_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.heads])
+theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut_holds_off_all_cuts :
+    rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.HoldsOffAllCutsWithHeads rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.heads .complex := by
+  apply holdsOffAllCutsWithHeads_awayFromBranchCuts_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.heads])
   · intro E _
     refine homogeneous_guard_thin E _ _ (fun env hc => ?_) (fun env v ha hv => ?_)
     · have h0 := hc _ List.mem_cons_self
@@ -302,6 +307,9 @@ theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionW
     simp only [homogeneousLogArg, W, show (FieldInterpretation.complex.withHeadInterpretation E).ln = Complex.log from rfl] at h hΦ ⊢
     exact (h.fun_sub hΦ).congr_deriv (by ring)
 
+theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut_holds_complex :
+    rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.HoldsForAllExponentsWithHeads rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut.heads .complex := .of_off_all_cuts (by decide) rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut_holds_off_all_cuts
+
 def rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut : CalculusRule :=
   { rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut with
     id := "integration.rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut"
@@ -311,8 +319,8 @@ def rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListC
 def rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut.heads : List HeadSemantics := []
 
 theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut_holds_complex :
-    rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut.HoldsForAllExponentsWithHeads rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut.heads .complex :=
-  rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut_holds_complex
+    rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut.HoldsForAllExponentsWithHeads rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyWithConditionalLogCut.heads .complex := .of_off_all_cuts (by decide) <|
+  rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionWithConditionalLogCut_holds_off_all_cuts
 
 def homogeneousRadicalCutSample (k : String) : ℂ :=
   if k = "a" then 0 else if k = "d" ∨ k = "g" then -1 else 1

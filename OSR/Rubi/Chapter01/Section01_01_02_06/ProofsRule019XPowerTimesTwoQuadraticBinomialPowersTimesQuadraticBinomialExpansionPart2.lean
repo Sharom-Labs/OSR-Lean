@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_02_06.StatedRules001To020
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.OffCutWeights
 import OSR.Toolkit.WeightedIntegral
@@ -26,8 +28,8 @@ def rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBin
 def rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionAwayFromBranchCuts.heads : List HeadSemantics := []
 
 theorem rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionAwayFromBranchCuts.heads rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_off_cuts_of_complexAwayFromLogCut (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionAwayFromBranchCuts.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionAwayFromBranchCuts.heads rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cuts_of_complexAwayFromLogCut (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide)) (fun _ _ _ e he => by
       obtain rfl := List.mem_singleton.1 he
       trivial)

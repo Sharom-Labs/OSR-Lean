@@ -14,7 +14,7 @@ import OSR.Toolkit.SlitRoots
 
 The derivative of `Π(n; φ | m)` at the amplitudes `arcsin w` and `arctan w`, where the three
 radicands are off the cut `(-∞, 0]`, and results `K Π(n; φ | m)` whose factor `K` is constant near
-each point. `holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative` is for rules that leave out the cuts of all square roots and
+each point. `holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative` is for rules that leave out the cuts of all square roots and
 inverse functions in the result, and `branchCutsAreThin_of_hasNonzeroDerivativeNear_or_mem_slitPlane` also takes an expression that is constant for
 some parameters.
 -/
@@ -142,7 +142,7 @@ theorem complex_arcsin_neg {z : ℂ} (hz : 1 - z ^ 2 ∈ Complex.slitPlane) :
   ring
 
 /-- **A rule off the cuts of its result**, from a proof in the interpretation itself. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative {hs : List HeadSemantics} {r : CalculusRule} (hsh : r.shape = .antideriv)
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative {hs : List HeadSemantics} {r : CalculusRule} (hsh : r.shape = .antideriv)
     (hex : r.excluded = []) (hne : r.offCutComplex ≠ [])
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
@@ -159,7 +159,7 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivati
           (Function.update env r.x v) r.result)
           (evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
             (Function.update env r.x t) r.body) t) :
-    r.HoldsForAllExponentsWithHeads hs .complex := by
+    r.HoldsOffAllCutsWithHeads hs .complex := by
   refine ⟨hsup, fun E hE => ?_⟩
   have h1 := hthin E hE
   have h2 := h E hE

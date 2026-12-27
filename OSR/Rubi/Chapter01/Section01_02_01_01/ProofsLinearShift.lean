@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules001To025AndVersion4_16Rules002To012
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.SquareRootCalc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.SubstitutionDomain
 
@@ -53,6 +55,6 @@ theorem rubi01_02_01_01Rule018QuadraticPowerSubstitution_holds_of_laws {𝕜 : T
 
 theorem rubi01_02_01_01Rule018QuadraticPowerSubstitution_holds_real : rubi01_02_01_01Rule018QuadraticPowerSubstitution.HoldsForAllExponents .real := rubi01_02_01_01Rule018QuadraticPowerSubstitution_holds_of_laws InterpretationLaws.real (.real _) InterpretationLawsNearPoint.real
 
-theorem rubi01_02_01_01Rule018QuadraticPowerSubstitution_holds_complex : rubi01_02_01_01Rule018QuadraticPowerSubstitution.HoldsForAllExponents .complex := rubi01_02_01_01Rule018QuadraticPowerSubstitution_holds_of_laws InterpretationLaws.complex (.complex _) InterpretationLawsNearPoint.complex
+theorem rubi01_02_01_01Rule018QuadraticPowerSubstitution_holds_complex : rubi01_02_01_01Rule018QuadraticPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_01_01Rule018QuadraticPowerSubstitution_holds_of_laws InterpretationLaws.complex (.complex _) InterpretationLawsNearPoint.complex
 
 end OSR.Rubi

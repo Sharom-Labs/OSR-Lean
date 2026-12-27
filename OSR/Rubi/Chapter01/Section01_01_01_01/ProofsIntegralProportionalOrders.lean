@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralRescaledBaseInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSlope
 
 @[expose] public section
@@ -65,7 +67,7 @@ theorem rubi01_01_01_01Rule036FunctionTimesTwoXPowersRewritingIntegralAffineOrde
   field_simp
 
 theorem rubi01_01_01_01Rule036FunctionTimesTwoXPowersRewritingIntegralAffineOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule036FunctionTimesTwoXPowersRewritingIntegralAffineOrder.heads rubi01_01_01_01Rule036FunctionTimesTwoXPowersRewritingIntegralAffineOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule036FunctionTimesTwoXPowersRewritingIntegralAffineOrder.heads rubi01_01_01_01Rule036FunctionTimesTwoXPowersRewritingIntegralAffineOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule036FunctionTimesTwoXPowersRewritingIntegralAffineOrder.heads, rubi01_01_01_01Rule036FunctionTimesTwoXPowersRewriting.heads], fun E _ => ?_⟩
   exact rubi01_01_01_01Rule036FunctionTimesTwoXPowersRewritingIntegralAffineOrder_holds_of_laws (InterpretationLaws.complexWithHeads E)
 

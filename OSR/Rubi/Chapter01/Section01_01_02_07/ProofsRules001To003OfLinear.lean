@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules001To016WithPowersOfLinearAndQuadraticBinomial
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BinomialConditions
 import OSR.Toolkit.ProportionalFactors
 import OSR.Toolkit.WeakerConditions
@@ -180,7 +182,7 @@ theorem rubi01_01_02_07Rule003LinearOverQuadraticBinomialToThreeHalvesClosedForm
 
 /-- The same constants over `ℂ`. -/
 theorem rubi01_01_02_07Rule003LinearOverQuadraticBinomialToThreeHalvesClosedForm_not_holds_complex :
-    ¬rubi01_01_02_07Rule003LinearOverQuadraticBinomialToThreeHalvesClosedForm.HoldsForAllExponents .complex := by
+    ¬rubi01_01_02_07Rule003LinearOverQuadraticBinomialToThreeHalvesClosedForm.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "b" then 0 else 1
   have hcs : ∀ c ∈ rubi01_01_02_07Rule003LinearOverQuadraticBinomialToThreeHalvesClosedForm.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c := by

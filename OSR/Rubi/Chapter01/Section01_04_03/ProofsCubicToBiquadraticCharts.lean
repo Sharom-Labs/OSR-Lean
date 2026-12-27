@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedRules001To063
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.CubicToBiquadratic
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.ExcludedPoints
@@ -354,7 +356,7 @@ private theorem substitution_chart (L : InterpretationLaws I P) (Q : SquareRootL
 end ReadChart
 
 private theorem chart_real (neg rev : Bool) (suffix : String) :
-    (chart neg rev suffix).HoldsForAllExponentsWithHeads [] .real := by
+    (chart neg rev suffix).HoldsOffAllCutsWithHeads [] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   have L := InterpretationLaws.realWithHeads E
   have main := substitution_chart neg rev L (SquareRootLaws.real E) (printed neg).body
@@ -438,7 +440,7 @@ private theorem chart_thin (neg rev : Bool) (E : HeadInterpretation ℂ) :
     exact ⟨hder.1.congr_of_eventuallyEq (hdata.mono fun _ h => h.2), hder.2⟩
 
 private theorem chart_complex (neg rev : Bool) (suffix : String) :
-    (chart neg rev suffix).HoldsForAllExponentsWithHeads [] .complex := by
+    (chart neg rev suffix).HoldsOffAllCutsWithHeads [] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
@@ -594,7 +596,7 @@ private theorem refute_chart {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretatio
     exact hterm.2.2 (by ring)
 
 
-private theorem refute_real (neg : Bool) : ¬ (printed neg).HoldsForAllExponentsWithHeads [] .real := by
+private theorem refute_real (neg : Bool) : ¬ (printed neg).HoldsOffAllCutsWithHeads [] .real := by
   intro h
   let E : HeadInterpretation ℝ := .ofList []
   have hc := h.2 E (by simp [HeadInterpretation.Admits])
@@ -602,7 +604,7 @@ private theorem refute_real (neg : Bool) : ¬ (printed neg).HoldsForAllExponents
   exact refute_chart (InterpretationLaws.realWithHeads E) neg _ guards (by cases neg <;> exact body)
     (by cases neg <;> exact hc)
 
-private theorem refute_complex (neg : Bool) : ¬ (printed neg).HoldsForAllExponentsWithHeads [] .complex := by
+private theorem refute_complex (neg : Bool) : ¬ (printed neg).HoldsOffAllCutsWithHeads [] .complex := by
   intro h
   let E : HeadInterpretation ℂ := .ofList []
   have hc := h.2 E (by simp [HeadInterpretation.Admits])
@@ -721,12 +723,12 @@ def rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution
 /-- The printed chart has a pole at `x = -1` when `e = f = 1`, even though the source is defined nearby. -/
 theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution_not_holds_real :
     ¬ rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.HoldsForAllExponentsWithHeads
-      rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.heads .real :=
+      rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.heads .real := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts_real <|
   refute_real false
 
 /-- The printed chart has a pole at `x = -1` when `e = f = 1`, even though the source is defined nearby. -/
-theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution_not_holds_complex :
-    ¬ rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.HoldsForAllExponentsWithHeads
+theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution_not_holds_off_all_cuts :
+    ¬ rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.HoldsOffAllCutsWithHeads
       rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.heads .complex :=
   refute_complex false
 
@@ -738,7 +740,7 @@ def rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution
 
 theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic_holds_real :
     rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic.HoldsForAllExponentsWithHeads
-      rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic.heads .real :=
+      rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic.heads .real := .of_off_all_cuts_real <|
   chart_real false false "UnsplitQuartic"
 
 theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic_applies_real (E : HeadInterpretation ℝ) :
@@ -752,7 +754,7 @@ theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitu
 
 theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic_holds_complex :
     rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic.HoldsForAllExponentsWithHeads
-      rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic.heads .complex :=
+      rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic.heads .complex := .of_off_all_cuts (by decide) <|
   chart_complex false false "UnsplitQuartic"
 
 theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic_applies_complex (E : HeadInterpretation ℂ) :
@@ -772,7 +774,7 @@ def rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution
 
 theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic_holds_real :
     rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic.HoldsForAllExponentsWithHeads
-      rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic.heads .real :=
+      rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic.heads .real := .of_off_all_cuts_real <|
   chart_real false true "ReciprocalUnsplitQuartic"
 
 theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic_applies_real (E : HeadInterpretation ℝ) :
@@ -786,7 +788,7 @@ theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitu
 
 theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic_holds_complex :
     rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic.HoldsForAllExponentsWithHeads
-      rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic.heads .complex :=
+      rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic.heads .complex := .of_off_all_cuts (by decide) <|
   chart_complex false true "ReciprocalUnsplitQuartic"
 
 theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic_applies_complex (E : HeadInterpretation ℂ) :
@@ -803,12 +805,12 @@ def rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution
 /-- The printed chart has a pole at `x = -1` when `e = f = 1`, even though the source is defined nearby. -/
 theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution_not_holds_real :
     ¬ rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.HoldsForAllExponentsWithHeads
-      rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.heads .real :=
+      rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.heads .real := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts_real <|
   refute_real true
 
 /-- The printed chart has a pole at `x = -1` when `e = f = 1`, even though the source is defined nearby. -/
-theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution_not_holds_complex :
-    ¬ rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.HoldsForAllExponentsWithHeads
+theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution_not_holds_off_all_cuts :
+    ¬ rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.HoldsOffAllCutsWithHeads
       rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.heads .complex :=
   refute_complex true
 
@@ -820,7 +822,7 @@ def rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution
 
 theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic_holds_real :
     rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic.HoldsForAllExponentsWithHeads
-      rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic.heads .real :=
+      rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic.heads .real := .of_off_all_cuts_real <|
   chart_real true false "UnsplitQuartic"
 
 theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic_applies_real (E : HeadInterpretation ℝ) :
@@ -834,7 +836,7 @@ theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitu
 
 theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic_holds_complex :
     rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic.HoldsForAllExponentsWithHeads
-      rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic.heads .complex :=
+      rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic.heads .complex := .of_off_all_cuts (by decide) <|
   chart_complex true false "UnsplitQuartic"
 
 theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic_applies_complex (E : HeadInterpretation ℂ) :
@@ -854,7 +856,7 @@ def rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution
 
 theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic_holds_real :
     rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic.HoldsForAllExponentsWithHeads
-      rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic.heads .real :=
+      rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic.heads .real := .of_off_all_cuts_real <|
   chart_real true true "ReciprocalUnsplitQuartic"
 
 theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic_applies_real (E : HeadInterpretation ℝ) :
@@ -868,7 +870,7 @@ theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitu
 
 theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic_holds_complex :
     rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic.HoldsForAllExponentsWithHeads
-      rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic.heads .complex :=
+      rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic.heads .complex := .of_off_all_cuts (by decide) <|
   chart_complex true true "ReciprocalUnsplitQuartic"
 
 theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionReciprocalUnsplitQuartic_applies_complex (E : HeadInterpretation ℂ) :

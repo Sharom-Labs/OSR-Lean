@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_06.StatedRules003To027AndUnreleasedRules026To028
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.SharedIntegrals
 
@@ -24,7 +26,7 @@ theorem rubi04_07_06Rule014LinearPowerTimesSecPowerTimesTanPowerByPartsWithoutSe
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.realWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).2⟩
 
-theorem rubi04_07_06Rule014LinearPowerTimesSecPowerTimesTanPowerByPartsWithoutSelectionTests_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_06Rule014LinearPowerTimesSecPowerTimesTanPowerByPartsWithoutSelectionTests.heads rubi04_07_06Rule014LinearPowerTimesSecPowerTimesTanPowerByPartsWithoutSelectionTests .complex :=
+theorem rubi04_07_06Rule014LinearPowerTimesSecPowerTimesTanPowerByPartsWithoutSelectionTests_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_06Rule014LinearPowerTimesSecPowerTimesTanPowerByPartsWithoutSelectionTests.heads rubi04_07_06Rule014LinearPowerTimesSecPowerTimesTanPowerByPartsWithoutSelectionTests .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_06Rule014LinearPowerTimesSecPowerTimesTanPowerByPartsWithoutSelectionTests.heads], fun E _ =>
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.complexWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).2⟩
@@ -42,7 +44,7 @@ theorem rubi04_07_06Rule015LinearPowerTimesCscPowerTimesCotPowerByPartsWithoutSe
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.realWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).2⟩
 
-theorem rubi04_07_06Rule015LinearPowerTimesCscPowerTimesCotPowerByPartsWithoutSelectionTests_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_06Rule015LinearPowerTimesCscPowerTimesCotPowerByPartsWithoutSelectionTests.heads rubi04_07_06Rule015LinearPowerTimesCscPowerTimesCotPowerByPartsWithoutSelectionTests .complex :=
+theorem rubi04_07_06Rule015LinearPowerTimesCscPowerTimesCotPowerByPartsWithoutSelectionTests_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_06Rule015LinearPowerTimesCscPowerTimesCotPowerByPartsWithoutSelectionTests.heads rubi04_07_06Rule015LinearPowerTimesCscPowerTimesCotPowerByPartsWithoutSelectionTests .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_06Rule015LinearPowerTimesCscPowerTimesCotPowerByPartsWithoutSelectionTests.heads], fun E _ =>
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.complexWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).2⟩
@@ -60,7 +62,7 @@ theorem rubi04_07_06Rule017LinearPowerTimesCscPowerTimesSecPowerByPartsWithoutSe
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.realWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).2⟩
 
-theorem rubi04_07_06Rule017LinearPowerTimesCscPowerTimesSecPowerByPartsWithoutSelectionTests_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_06Rule017LinearPowerTimesCscPowerTimesSecPowerByPartsWithoutSelectionTests.heads rubi04_07_06Rule017LinearPowerTimesCscPowerTimesSecPowerByPartsWithoutSelectionTests .complex :=
+theorem rubi04_07_06Rule017LinearPowerTimesCscPowerTimesSecPowerByPartsWithoutSelectionTests_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_06Rule017LinearPowerTimesCscPowerTimesSecPowerByPartsWithoutSelectionTests.heads rubi04_07_06Rule017LinearPowerTimesCscPowerTimesSecPowerByPartsWithoutSelectionTests .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_06Rule017LinearPowerTimesCscPowerTimesSecPowerByPartsWithoutSelectionTests.heads], fun E _ =>
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.complexWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).2⟩

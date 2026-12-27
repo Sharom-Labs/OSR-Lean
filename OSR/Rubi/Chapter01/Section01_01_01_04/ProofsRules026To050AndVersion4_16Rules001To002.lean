@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules017To036WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules038To050AndVersion4_16Rules001To007WithPowersOfLinear
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LinearPowerRuleCopies
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LiteralSubstitution
@@ -133,7 +135,7 @@ theorem rubi01_01_01_04Rule042FourLinearPowersUnevaluated_holds_of_laws (I : Fie
 theorem rubi01_01_01_04Rule042FourLinearPowersUnevaluated_holds_real : rubi01_01_01_04Rule042FourLinearPowersUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_01_04Rule042FourLinearPowersUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_01_04Rule042FourLinearPowersUnevaluated_holds_complex : rubi01_01_01_04Rule042FourLinearPowersUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_04Rule042FourLinearPowersUnevaluated_holds_complex : rubi01_01_01_04Rule042FourLinearPowersUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Rule042FourLinearPowersUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -152,7 +154,7 @@ theorem rubi01_01_01_04Rule044FourLinearPowersUnevaluated_holds_of_laws (I : Fie
 theorem rubi01_01_01_04Rule044FourLinearPowersUnevaluated_holds_real : rubi01_01_01_04Rule044FourLinearPowersUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_01_04Rule044FourLinearPowersUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_01_04Rule044FourLinearPowersUnevaluated_holds_complex : rubi01_01_01_04Rule044FourLinearPowersUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_04Rule044FourLinearPowersUnevaluated_holds_complex : rubi01_01_01_04Rule044FourLinearPowersUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Rule044FourLinearPowersUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -170,7 +172,7 @@ theorem rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluat
 theorem rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluated_holds_real : rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluated_holds_complex : rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluated_holds_complex : rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -258,7 +260,7 @@ theorem rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionNondegen
   rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real
 
 theorem rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate_holds_complex : rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate.HoldsForAllExponents .complex
-  :=
+  := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
 
 end
@@ -341,9 +343,12 @@ theorem rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegen
 theorem rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate_holds_real : rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real
 
-theorem rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate_holds_complex : rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate.HoldsForAllExponents .complex
+theorem rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate_holds_off_all_cuts : rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate.HoldsOffAllCuts .complex
   :=
   rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
+
+theorem rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate_holds_complex : rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate.HoldsForAllExponents .complex
+  := .of_off_all_cuts (by decide) rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -424,7 +429,7 @@ theorem rubi01_01_01_04Rule040TwoLinearPowersOverTwoLinearsExpansionNondegenerat
   rubi01_01_01_04Rule040TwoLinearPowersOverTwoLinearsExpansionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real StrictOrderLaws.real
 
 theorem rubi01_01_01_04Rule040TwoLinearPowersOverTwoLinearsExpansionNondegenerate_holds_complex : rubi01_01_01_04Rule040TwoLinearPowersOverTwoLinearsExpansionNondegenerate.HoldsForAllExponents .complex
-  :=
+  := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Rule040TwoLinearPowersOverTwoLinearsExpansionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex StrictOrderLaws.complex
 
 end
@@ -436,25 +441,25 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi01_01_01_04Rule047LinearPowerUnevaluated_holds_real : rubi01_01_01_04Rule047LinearPowerUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi01_01_01_04Rule047LinearPowerUnevaluated_holds_complex : rubi01_01_01_04Rule047LinearPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_04Rule047LinearPowerUnevaluated_holds_complex : rubi01_01_01_04Rule047LinearPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 theorem rubi01_01_01_04Rule048TwoLinearPowersUnevaluated_holds_real : rubi01_01_01_04Rule048TwoLinearPowersUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi01_01_01_04Rule048TwoLinearPowersUnevaluated_holds_complex : rubi01_01_01_04Rule048TwoLinearPowersUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_04Rule048TwoLinearPowersUnevaluated_holds_complex : rubi01_01_01_04Rule048TwoLinearPowersUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 theorem rubi01_01_01_04Rule049ThreeLinearPowersUnevaluated_holds_real : rubi01_01_01_04Rule049ThreeLinearPowersUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi01_01_01_04Rule049ThreeLinearPowersUnevaluated_holds_complex : rubi01_01_01_04Rule049ThreeLinearPowersUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_04Rule049ThreeLinearPowersUnevaluated_holds_complex : rubi01_01_01_04Rule049ThreeLinearPowersUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 theorem rubi01_01_01_04Rule050FourLinearPowersUnevaluated_holds_real : rubi01_01_01_04Rule050FourLinearPowersUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi01_01_01_04Rule050FourLinearPowersUnevaluated_holds_complex : rubi01_01_01_04Rule050FourLinearPowersUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_04Rule050FourLinearPowersUnevaluated_holds_complex : rubi01_01_01_04Rule050FourLinearPowersUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 end
@@ -468,7 +473,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi01_01_01_04Rule045FourLinearPowersSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_01_04Rule045FourLinearPowersSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi01_01_01_04Rule045FourLinearPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_01_04Rule045FourLinearPowersSubstitution .complex :=
+theorem rubi01_01_01_04Rule045FourLinearPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_01_04Rule045FourLinearPowersSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
@@ -477,8 +482,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReduction_holds_complex : rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate) rfl [(.ne (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.app2 .mul (.int (-1)) (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReduction_holds_complex : rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate) rfl [(.ne (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.app2 .mul (.int (-1)) (.int 1))) (.int 0))]
     (by simp [rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReduction, rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate, rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionCopy]) (by
       intro env h
       have h0 := h (.int (.app2 .mul (.int 2) (.var "m"))) (by simp [rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReduction])
@@ -491,10 +496,10 @@ theorem OSR.Rubi.rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductio
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate_holds_complex
+    rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReduction_holds_real : rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate) rfl [(.ne (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.app2 .mul (.int (-1)) (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReduction_holds_real : rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate) rfl [(.ne (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.app2 .mul (.int (-1)) (.int 1))) (.int 0))]
     (by simp [rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReduction, rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate, rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionCopy]) (by
       intro env h
       have h0 := h (.int (.app2 .mul (.int 2) (.var "m"))) (by simp [rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReduction])
@@ -506,7 +511,7 @@ theorem OSR.Rubi.rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductio
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate_holds_real
+    rubi01_01_01_04Rule027LinearPowerOverThreeSqrtsOfLinearReductionNondegenerate_holds_real.off_all_cuts_real
 
 /-! ### Results that are linear combinations of integrals -/
 
@@ -553,7 +558,7 @@ theorem rubi01_01_01_04Rule043FourLinearPowersExpansion_holds_of_laws [CharZero 
 
 theorem rubi01_01_01_04Rule043FourLinearPowersExpansion_holds_real : rubi01_01_01_04Rule043FourLinearPowersExpansion.HoldsForAllExponents .real := rubi01_01_01_04Rule043FourLinearPowersExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_01_04Rule043FourLinearPowersExpansion_holds_complex : rubi01_01_01_04Rule043FourLinearPowersExpansion.HoldsForAllExponents .complex := rubi01_01_01_04Rule043FourLinearPowersExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_01_04Rule043FourLinearPowersExpansion_holds_complex : rubi01_01_01_04Rule043FourLinearPowersExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_01_04Rule043FourLinearPowersExpansion_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion.conditions rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion.body rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion.result rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion.integrals := by
@@ -610,7 +615,7 @@ theorem rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion
 
 theorem rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion_holds_real : rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion.HoldsForAllExponents .real := rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion_holds_complex : rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion.HoldsForAllExponents .complex := rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion_holds_complex : rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_01_04Rule026LinearToThreeHalvesOverThreeSqrtsOfLinearExpansion_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearExpansion_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearExpansion.conditions rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearExpansion.body rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearExpansion.result rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearExpansion.integrals := by
@@ -664,7 +669,7 @@ theorem rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearEx
 
 theorem rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearExpansion_holds_real : rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearExpansion.HoldsForAllExponents .real := rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearExpansion_holds_of_laws InterpretationLawsNearPoint.real
 
-theorem rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearExpansion_holds_complex : rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearExpansion.HoldsForAllExponents .complex := rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearExpansion_holds_of_laws InterpretationLawsNearPoint.complex
+theorem rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearExpansion_holds_complex : rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_01_04Rule036SqrtLinearOverProductOfLinearAndTwoSqrtsOfLinearExpansion_holds_of_laws InterpretationLawsNearPoint.complex
 
 end
 
@@ -769,7 +774,7 @@ theorem rubi01_01_01_04Rule034TwoSqrtsOfLinearOverTwoSqrtsOfLinearReduction_hold
 
 theorem rubi01_01_01_04Rule034TwoSqrtsOfLinearOverTwoSqrtsOfLinearReduction_holds_real : rubi01_01_01_04Rule034TwoSqrtsOfLinearOverTwoSqrtsOfLinearReduction.HoldsForAllExponents .real := rubi01_01_01_04Rule034TwoSqrtsOfLinearOverTwoSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_01_01_04Rule034TwoSqrtsOfLinearOverTwoSqrtsOfLinearReduction_holds_complex : rubi01_01_01_04Rule034TwoSqrtsOfLinearOverTwoSqrtsOfLinearReduction.HoldsForAllExponents .complex := rubi01_01_01_04Rule034TwoSqrtsOfLinearOverTwoSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi01_01_01_04Rule034TwoSqrtsOfLinearOverTwoSqrtsOfLinearReduction_holds_complex : rubi01_01_01_04Rule034TwoSqrtsOfLinearOverTwoSqrtsOfLinearReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_01_04Rule034TwoSqrtsOfLinearOverTwoSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.complex .complex
 
 theorem rubi01_01_01_04Rule035LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) (E : QuadraticRadicandNonzeroLaw I) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_01_04Rule035LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReduction.conditions rubi01_01_01_04Rule035LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReduction.body rubi01_01_01_04Rule035LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReduction.result rubi01_01_01_04Rule035LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReduction.integrals := by
@@ -853,7 +858,7 @@ theorem rubi01_01_01_04Rule035LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearRedu
 
 theorem rubi01_01_01_04Rule035LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReduction_holds_real : rubi01_01_01_04Rule035LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReduction.HoldsForAllExponents .real := rubi01_01_01_04Rule035LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi01_01_01_04Rule035LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReduction_holds_complex : rubi01_01_01_04Rule035LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReduction.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_04Rule035LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReduction_holds_complex : rubi01_01_01_04Rule035LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi01_01_01_04Rule035LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.complex .complex .complex
 
 /-- `rubi01_01_01_04Version4_16Rule002TwoLinearPowersTimesTwoLinearsReduction` where the denominators of the result are not zero. -/
@@ -909,7 +914,7 @@ theorem rubi01_01_01_04Version4_16Rule002TwoLinearPowersTimesTwoLinearsReduction
 theorem rubi01_01_01_04Version4_16Rule002TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_real : rubi01_01_01_04Version4_16Rule002TwoLinearPowersTimesTwoLinearsReductionNondegenerate.HoldsForAllExponents .real :=
     rubi01_01_01_04Version4_16Rule002TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_01_04Version4_16Rule002TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_complex : rubi01_01_01_04Version4_16Rule002TwoLinearPowersTimesTwoLinearsReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_04Version4_16Rule002TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_complex : rubi01_01_01_04Version4_16Rule002TwoLinearPowersTimesTwoLinearsReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi01_01_01_04Version4_16Rule002TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end

@@ -157,7 +157,7 @@ private theorem sextic_real_zero_factor (E : HeadInterpretation ℝ) (ρ : Strin
 
 /-- Factoring out `x³` preserves the source integrand without a new point exclusion. -/
 theorem sextic_zero_holds_real_core :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads zeroRule .real := by
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads zeroRule .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads, isPolynomial, polynomialCoefficient, polynomialDegree], ?_⟩
   intro E hE
   have hP := hE isPolynomial (by simp [rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads]) _ rfl

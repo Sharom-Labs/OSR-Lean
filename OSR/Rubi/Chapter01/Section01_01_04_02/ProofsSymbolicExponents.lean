@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_04_02.StatedRule024
 public import OSR.Rubi.Chapter01.Section01_01_04_02.StatedSymbolicExponents
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
@@ -19,8 +21,8 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-theorem rubi01_01_04_02Rule024LinearPowerTimesPowerOfPowerSumInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule024LinearPowerTimesPowerOfPowerSumInLinearSubstitution.heads rubi01_01_04_02Rule024LinearPowerTimesPowerOfPowerSumInLinearSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_04_02Rule024LinearPowerTimesPowerOfPowerSumInLinearSubstitution.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_04_02Rule024LinearPowerTimesPowerOfPowerSumInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_04_02Rule024LinearPowerTimesPowerOfPowerSumInLinearSubstitution.heads rubi01_01_04_02Rule024LinearPowerTimesPowerOfPowerSumInLinearSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_04_02Rule024LinearPowerTimesPowerOfPowerSumInLinearSubstitution.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     exact hasNonzeroDerivativeNear_of_varying_base _ hc (by decide) (.of_forall fun v => by simp [TermIsDefined])

@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 public import OSR.Toolkit.BasePowers
 public import OSR.Toolkit.PowerSubstitution
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.WeightedIntegral
 
@@ -72,7 +74,7 @@ theorem rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingNondegener
 theorem rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingNondegenerate_holds_real : rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingNondegenerate.HoldsForAllExponents .real :=
   rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingNondegenerate_holds_of_laws InterpretationLaws.real PowerDefinedOfPositiveScaleLaw.real (InverseAndHalfIntegerPowerLaws.real .none)
 
-theorem rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingNondegenerate_holds_complex : rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingNondegenerate_holds_complex : rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingNondegenerate_holds_of_laws InterpretationLaws.complex PowerDefinedOfPositiveScaleLaw.complex (InverseAndHalfIntegerPowerLaws.complex .none)
 
 end OSR.Rubi

@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_01.StatedRules001To021
 public import OSR.Toolkit.MonomialPower
 public import OSR.Toolkit.ReductionScale
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04.Lemmas
@@ -256,7 +258,7 @@ theorem rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts_branch_cuts_thin_c
   · exact ⟨.of_forall fun v => by slope_values [rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts], ((hv.const_mul (show (-1 : ℂ) ≠ 0 by norm_num)).const_add 1).congr fun v => by slope_values [rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts]⟩
 
 /-- Instance: `c = π/2` and `d = 1`, near `x = 0`. -/
-theorem rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.heads rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts .complex := by
+theorem rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.heads rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.heads], fun E hE => ⟨rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
   change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.body rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.offCutComplex) rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.result
   intro env hcs t hF'

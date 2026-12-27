@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules001To042
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.Trigonometric
 
@@ -91,7 +93,7 @@ theorem rubi04_07_07Rule007ExpTimesSinPowerReductionWithWrittenDivisors_holds_re
 
 theorem rubi04_07_07Rule007ExpTimesSinPowerReductionWithWrittenDivisors_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule007ExpTimesSinPowerReductionWithWrittenDivisors.heads
-      rubi04_07_07Rule007ExpTimesSinPowerReductionWithWrittenDivisors .complex :=
+      rubi04_07_07Rule007ExpTimesSinPowerReductionWithWrittenDivisors .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule007ExpTimesSinPowerReductionWithWrittenDivisors.heads], fun E _ =>
     let L := InterpretationLaws.complexWithHeads E
     rubi04_07_07Rule007ExpTimesSinPowerReductionWithWrittenDivisors_holds_of_laws _ _ L.pow L.fn L.alg⟩
@@ -170,7 +172,7 @@ theorem rubi04_07_07Rule008ExpTimesCosPowerReductionWithWrittenDivisors_holds_re
 
 theorem rubi04_07_07Rule008ExpTimesCosPowerReductionWithWrittenDivisors_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule008ExpTimesCosPowerReductionWithWrittenDivisors.heads
-      rubi04_07_07Rule008ExpTimesCosPowerReductionWithWrittenDivisors .complex :=
+      rubi04_07_07Rule008ExpTimesCosPowerReductionWithWrittenDivisors .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule008ExpTimesCosPowerReductionWithWrittenDivisors.heads], fun E _ =>
     let L := InterpretationLaws.complexWithHeads E
     rubi04_07_07Rule008ExpTimesCosPowerReductionWithWrittenDivisors_holds_of_laws _ _ L.pow L.fn L.alg⟩
@@ -240,7 +242,7 @@ theorem rubi04_07_07Rule013ExpTimesSecPowerReductionWithWrittenDivisors_holds_of
 theorem rubi04_07_07Rule013ExpTimesSecPowerReductionWithWrittenDivisors_holds_real : rubi04_07_07Rule013ExpTimesSecPowerReductionWithWrittenDivisors.HoldsForAllExponents .real :=
   rubi04_07_07Rule013ExpTimesSecPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
 
-theorem rubi04_07_07Rule013ExpTimesSecPowerReductionWithWrittenDivisors_holds_complex : rubi04_07_07Rule013ExpTimesSecPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+theorem rubi04_07_07Rule013ExpTimesSecPowerReductionWithWrittenDivisors_holds_complex : rubi04_07_07Rule013ExpTimesSecPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
   rubi04_07_07Rule013ExpTimesSecPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex
 
@@ -309,7 +311,7 @@ theorem rubi04_07_07Rule014ExpTimesCscPowerReductionWithWrittenDivisors_holds_of
 theorem rubi04_07_07Rule014ExpTimesCscPowerReductionWithWrittenDivisors_holds_real : rubi04_07_07Rule014ExpTimesCscPowerReductionWithWrittenDivisors.HoldsForAllExponents .real :=
   rubi04_07_07Rule014ExpTimesCscPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
 
-theorem rubi04_07_07Rule014ExpTimesCscPowerReductionWithWrittenDivisors_holds_complex : rubi04_07_07Rule014ExpTimesCscPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+theorem rubi04_07_07Rule014ExpTimesCscPowerReductionWithWrittenDivisors_holds_complex : rubi04_07_07Rule014ExpTimesCscPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
   rubi04_07_07Rule014ExpTimesCscPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex
 

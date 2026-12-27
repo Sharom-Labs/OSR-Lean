@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules002To013WithPowersOfLinearInSin
 public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules014To025WithPowersOfLinearInSin
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.SubstitutionRule
@@ -132,7 +134,7 @@ theorem rubi04_01_03_01Rule013TwoPowersOfLinearInSinTimesLinearInSinReduction_ho
 
 theorem rubi04_01_03_01Rule013TwoPowersOfLinearInSinTimesLinearInSinReduction_holds_real : rubi04_01_03_01Rule013TwoPowersOfLinearInSinTimesLinearInSinReduction.HoldsForAllExponents .real := rubi04_01_03_01Rule013TwoPowersOfLinearInSinTimesLinearInSinReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi04_01_03_01Rule013TwoPowersOfLinearInSinTimesLinearInSinReduction_holds_complex : rubi04_01_03_01Rule013TwoPowersOfLinearInSinTimesLinearInSinReduction.HoldsForAllExponents .complex := rubi04_01_03_01Rule013TwoPowersOfLinearInSinTimesLinearInSinReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_01_03_01Rule013TwoPowersOfLinearInSinTimesLinearInSinReduction_holds_complex : rubi04_01_03_01Rule013TwoPowersOfLinearInSinTimesLinearInSinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_03_01Rule013TwoPowersOfLinearInSinTimesLinearInSinReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end
 
@@ -220,7 +222,7 @@ theorem rubi04_01_03_01Rule015SqrtOfLinearInSinTimesPowerOfLinearInSinTimesLinea
       env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 6) rfl))⟩,
     ((rubi04_01_03_01Rule015SqrtOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (.realWithHeads E)).holds_away_from_excluded_expression _)⟩⟩
 
-theorem rubi04_01_03_01Rule015SqrtOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule015SqrtOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReduction.heads rubi04_01_03_01Rule015SqrtOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReduction .complex :=
+theorem rubi04_01_03_01Rule015SqrtOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule015SqrtOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReduction.heads rubi04_01_03_01Rule015SqrtOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by
       simp [AllHeadsHaveMeaning, rubi04_01_03_01Rule015SqrtOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReduction.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_const_add_mul_sin
         (TrigAndExpLaws.complexWithHeads E) (by decide) (by decide) (by decide)

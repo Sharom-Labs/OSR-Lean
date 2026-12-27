@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_05.StatedRules013To014
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.EllipticRoot
@@ -136,7 +138,7 @@ private theorem isotropicSinCut_thin (E : HeadInterpretation ℂ) :
 
 /-- Instance: `a=1, b=i, d=1, n=1/2, m=-1/2, c=π/2, x=0`; the argument of `₂F₁` is `1/2`. -/
 theorem rubi04_01_05Rule013SinPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts_holds_complex :
-    rubi04_01_05Rule013SinPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_01_05Rule013SinPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts.heads .complex := by
+    rubi04_01_05Rule013SinPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_01_05Rule013SinPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   let R := rubi04_01_05Rule013SinPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => ⟨isotropicSinCut_thin E, ?_⟩⟩
   change AntiderivativeHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E)
@@ -273,7 +275,7 @@ private theorem isotropicCosCut_thin (E : HeadInterpretation ℂ) :
 
 /-- Instance: `a=1, b=i, d=1, n=1/2, m=-1/2, c=0, x=0`; the argument of `₂F₁` is `1/2`. -/
 theorem rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts_holds_complex :
-    rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts.heads .complex := by
+    rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   let R := rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => ⟨isotropicCosCut_thin E, ?_⟩⟩
   change AntiderivativeHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E)

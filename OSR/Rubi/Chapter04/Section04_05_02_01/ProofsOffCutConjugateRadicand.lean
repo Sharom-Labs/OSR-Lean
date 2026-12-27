@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedOffCutConjugateRadicand
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantPairs
 import OSR.Toolkit.LocallyConstantSubstitution
 import OSR.Toolkit.LocallyConstantTrigonometric
@@ -90,8 +92,8 @@ theorem rubi04_05_02_01Rule039TwoPowersOfLinearInCscSubstitutionAwayFromBranchCu
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_05_02_01Rule039TwoPowersOfLinearInCscSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule039TwoPowersOfLinearInCscSubstitutionAwayFromBranchCuts.heads rubi04_05_02_01Rule039TwoPowersOfLinearInCscSubstitutionAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_02_01Rule039TwoPowersOfLinearInCscSubstitutionAwayFromBranchCuts.heads]) rubi04_05_02_01Rule039TwoPowersOfLinearInCscSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
+theorem rubi04_05_02_01Rule039TwoPowersOfLinearInCscSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule039TwoPowersOfLinearInCscSubstitutionAwayFromBranchCuts.heads rubi04_05_02_01Rule039TwoPowersOfLinearInCscSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_02_01Rule039TwoPowersOfLinearInCscSubstitutionAwayFromBranchCuts.heads]) rubi04_05_02_01Rule039TwoPowersOfLinearInCscSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
     fun E => rubi04_05_02_01Rule039TwoPowersOfLinearInCscSubstitutionAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_05_02_01Rule039TwoPowersOfLinearInCscSubstitutionAwayFromBranchCuts]))
 

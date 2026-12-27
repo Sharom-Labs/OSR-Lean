@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules063To092WithPowersOfLinearAndQuadratic
 public import OSR.Toolkit.AffineQuadraticDegree
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionDomain
 
@@ -41,7 +43,7 @@ example :
     Complex.cpow_natCast, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
 
 theorem rubi01_02_01_03Rule014TwoLinearPowersTimesQuadraticPowerReductionByDegree_holds_complex :
-    rubi01_02_01_03Rule014TwoLinearPowersTimesQuadraticPowerReductionByDegree.HoldsForAllExponents .complex :=
+    rubi01_02_01_03Rule014TwoLinearPowersTimesQuadraticPowerReductionByDegree.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   holds InterpretationLaws.complex false
 
 example :
@@ -80,7 +82,7 @@ example :
     Complex.cpow_natCast, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
 
 theorem rubi01_02_01_03Rule085TwoLinearPowersTimesQuadraticPowerReductionByDegree_holds_complex :
-    rubi01_02_01_03Rule085TwoLinearPowersTimesQuadraticPowerReductionByDegree.HoldsForAllExponents .complex :=
+    rubi01_02_01_03Rule085TwoLinearPowersTimesQuadraticPowerReductionByDegree.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   holds InterpretationLaws.complex false
 
 example :

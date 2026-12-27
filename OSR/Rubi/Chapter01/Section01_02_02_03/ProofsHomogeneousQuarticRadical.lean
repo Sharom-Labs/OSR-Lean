@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRule016AndUnreleasedRule095
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.SquareRootCalc
 
@@ -78,7 +80,7 @@ theorem rubi01_02_02_03UnreleasedRule095OneOverProductOfQuadraticBinomialAndSqrt
 
 theorem rubi01_02_02_03UnreleasedRule095OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionHomogeneousRadical_holds_complex :
     rubi01_02_02_03UnreleasedRule095OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionHomogeneousRadical.HoldsForAllExponentsWithHeads
-      rubi01_02_02_03UnreleasedRule095OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionHomogeneousRadical.heads .complex :=
+      rubi01_02_02_03UnreleasedRule095OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionHomogeneousRadical.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_03UnreleasedRule095OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionHomogeneousRadical.heads],
     fun E _ => homogeneous_quartic_reduction (PowerDerivativeLaws.complexWithHeads E) (SquareRootLaws.complex E)⟩
 

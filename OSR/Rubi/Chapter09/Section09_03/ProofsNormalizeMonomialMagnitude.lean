@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules003To046
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationPowerFactor
 import OSR.Toolkit.PositiveFactor
 import OSR.Toolkit.ReductionTwoIntegrals
@@ -70,7 +72,7 @@ theorem rubi09_03Rule046NormalizeMonomialMagnitude_holds_real :
 
 theorem rubi09_03Rule046NormalizeMonomialMagnitude_holds_complex :
     rubi09_03Rule046NormalizeMonomialMagnitude.HoldsForAllExponentsWithHeads
-      rubi09_03Rule046NormalizeMonomialMagnitude.heads .complex := by
+      rubi09_03Rule046NormalizeMonomialMagnitude.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule046NormalizeMonomialMagnitude.heads], fun E _ => ?_⟩
   exact normalize_monomial_magnitude_holds (InterpretationLaws.complexWithHeads E)
     (PositiveFactor.complexWithHeads E) (fun _ => trivial) (fun _ => MagnitudePowerTransfer.complex.pos)

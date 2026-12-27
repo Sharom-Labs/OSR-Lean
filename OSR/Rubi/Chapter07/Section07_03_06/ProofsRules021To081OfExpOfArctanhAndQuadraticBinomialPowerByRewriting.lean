@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules021To081
 public import OSR.Toolkit.LocallyConstantScale
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public section
@@ -52,8 +54,8 @@ theorem rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewriting_hold
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewriting.heads rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))
+theorem rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewriting.heads rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))
       (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))
       (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2)))
         (.pow (.var "x") (.int 2))))
@@ -100,8 +102,8 @@ theorem rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRew
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting.heads rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))
+theorem rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting.heads rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))
       (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))
       (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2)))
         (.pow (.var "x") (.int 2))))
@@ -148,8 +150,8 @@ theorem rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhR
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting.heads rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))
+theorem rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting.heads rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))
       (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))
       (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2)))
         (.pow (.var "x") (.int 2))))
@@ -198,8 +200,8 @@ theorem rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewriting_
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewriting.heads rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d")
+theorem rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewriting.heads rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d")
       (.pow (.pow (.var "x") (.int 2)) (.int (-1)))))
       (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1)))))
       (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1))

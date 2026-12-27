@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules001To020
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.PolynomialCoefficients
 import OSR.Toolkit.SubstitutionDomain
@@ -114,7 +116,7 @@ theorem rubi01_03_01Rule006FactorPolynomialMagnitudes_holds_real : CalculusRule.
       (hE Heads.polynomialCoefficient (by simp [rubi01_03_01Rule006FactorPolynomialMagnitudes.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_03_01Rule006FactorPolynomialMagnitudes.heads]) _ rfl)⟩
 
-theorem rubi01_03_01Rule006FactorPolynomialMagnitudes_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule006FactorPolynomialMagnitudes.heads rubi01_03_01Rule006FactorPolynomialMagnitudes .complex :=
+theorem rubi01_03_01Rule006FactorPolynomialMagnitudes_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule006FactorPolynomialMagnitudes.heads rubi01_03_01Rule006FactorPolynomialMagnitudes .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_01Rule006FactorPolynomialMagnitudes.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_03_01Rule006FactorPolynomialMagnitudes_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E) (complex_laws E)

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules001To074
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealRule
 
 @[expose] public section
@@ -84,7 +86,7 @@ theorem rubi06_01_12Rule013PowerOfLinearInSinhOfBinomialInLinearSubstitutionWith
   (unweighted_affine_substitutions PowerDerivativeLaws.real).1
 
 theorem rubi06_01_12Rule013PowerOfLinearInSinhOfBinomialInLinearSubstitutionWithAffineDivisor_holds_complex :
-    rubi06_01_12Rule013PowerOfLinearInSinhOfBinomialInLinearSubstitutionWithAffineDivisor.HoldsForAllExponents .complex :=
+    rubi06_01_12Rule013PowerOfLinearInSinhOfBinomialInLinearSubstitutionWithAffineDivisor.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   (unweighted_affine_substitutions PowerDerivativeLaws.complex).1
 
 theorem rubi06_01_12Rule014PowerOfLinearInCoshOfBinomialInLinearSubstitutionWithAffineDivisor_holds_real :
@@ -92,7 +94,7 @@ theorem rubi06_01_12Rule014PowerOfLinearInCoshOfBinomialInLinearSubstitutionWith
   (unweighted_affine_substitutions PowerDerivativeLaws.real).2
 
 theorem rubi06_01_12Rule014PowerOfLinearInCoshOfBinomialInLinearSubstitutionWithAffineDivisor_holds_complex :
-    rubi06_01_12Rule014PowerOfLinearInCoshOfBinomialInLinearSubstitutionWithAffineDivisor.HoldsForAllExponents .complex :=
+    rubi06_01_12Rule014PowerOfLinearInCoshOfBinomialInLinearSubstitutionWithAffineDivisor.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   (unweighted_affine_substitutions PowerDerivativeLaws.complex).2
 
 theorem rubi06_01_12Rule067XPowerTimesPowerOfLinearInSinhOfBinomialInLinearSubstitutionWithAffineDivisor_holds_real :
@@ -100,7 +102,7 @@ theorem rubi06_01_12Rule067XPowerTimesPowerOfLinearInSinhOfBinomialInLinearSubst
   (weighted_affine_substitutions PowerDerivativeLaws.real).1
 
 theorem rubi06_01_12Rule067XPowerTimesPowerOfLinearInSinhOfBinomialInLinearSubstitutionWithAffineDivisor_holds_complex :
-    rubi06_01_12Rule067XPowerTimesPowerOfLinearInSinhOfBinomialInLinearSubstitutionWithAffineDivisor.HoldsForAllExponents .complex :=
+    rubi06_01_12Rule067XPowerTimesPowerOfLinearInSinhOfBinomialInLinearSubstitutionWithAffineDivisor.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   (weighted_affine_substitutions PowerDerivativeLaws.complex).1
 
 theorem rubi06_01_12Rule068XPowerTimesPowerOfLinearInCoshOfBinomialInLinearSubstitutionWithAffineDivisor_holds_real :
@@ -108,7 +110,7 @@ theorem rubi06_01_12Rule068XPowerTimesPowerOfLinearInCoshOfBinomialInLinearSubst
   (weighted_affine_substitutions PowerDerivativeLaws.real).2
 
 theorem rubi06_01_12Rule068XPowerTimesPowerOfLinearInCoshOfBinomialInLinearSubstitutionWithAffineDivisor_holds_complex :
-    rubi06_01_12Rule068XPowerTimesPowerOfLinearInCoshOfBinomialInLinearSubstitutionWithAffineDivisor.HoldsForAllExponents .complex :=
+    rubi06_01_12Rule068XPowerTimesPowerOfLinearInCoshOfBinomialInLinearSubstitutionWithAffineDivisor.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   (weighted_affine_substitutions PowerDerivativeLaws.complex).2
 
 

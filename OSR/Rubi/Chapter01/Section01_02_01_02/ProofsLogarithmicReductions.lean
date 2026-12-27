@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules007To074AndVersion4_16Rules065To116
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LogAbs
@@ -25,7 +27,7 @@ def rubi01_02_01_02Rule048OneOverProductOfLinearAndQuadraticReductionAwayFromBra
 def rubi01_02_01_02Rule048OneOverProductOfLinearAndQuadraticReductionAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = b = c = d = e = 1`, `k(d,e) = 1`, at `x = 1`. -/
-theorem rubi01_02_01_02Rule048OneOverProductOfLinearAndQuadraticReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule048OneOverProductOfLinearAndQuadraticReductionAwayFromBranchCuts.heads rubi01_02_01_02Rule048OneOverProductOfLinearAndQuadraticReductionAwayFromBranchCuts .complex := by
+theorem rubi01_02_01_02Rule048OneOverProductOfLinearAndQuadraticReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule048OneOverProductOfLinearAndQuadraticReductionAwayFromBranchCuts.heads rubi01_02_01_02Rule048OneOverProductOfLinearAndQuadraticReductionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule048OneOverProductOfLinearAndQuadraticReductionAwayFromBranchCuts.heads], fun E _ => ?_⟩
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers, CalculusRule.HoldsAwayFromExcludedPointsWithPowers,
     CalculusRule.HoldsForIntegrandWithPowers, CalculusRule.awayFromBranchCuts, rubi01_02_01_02Rule048OneOverProductOfLinearAndQuadraticReductionAwayFromBranchCuts, rubi01_02_01_02Rule048OneOverProductOfLinearAndQuadraticReduction]

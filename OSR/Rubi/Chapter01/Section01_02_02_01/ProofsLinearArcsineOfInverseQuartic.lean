@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules014To041
 public import OSR.Toolkit.EllipticSingleArctanQuartic
 import OSR.FractionalPower.WithExt
@@ -30,9 +31,9 @@ private theorem complex_pow4 (E : HeadInterpretation ℂ) (u : ℂ) :
     (PowerExtension.complexWithHeads E).pow u 4 = u ^ 4 := by
   simpa using PowerDerivativeLaws.pow_int (PowerDerivativeLaws.complexWithHeads E) u (4 : ℤ)
 
-theorem rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
+theorem rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
     ellipticF_allHeadsHaveMeaning_complex (fun E _ => ?_) fun E hE env hc t hF hC => ?_
   · apply branchCutsAreThin_of_linear_arcsine_quartic
     intro env h
@@ -115,8 +116,8 @@ private theorem sample_quartic_near {t : ℂ} (ht : -2 + t ^ 2 + t ^ 4 ∈ Compl
     (Complex.isOpen_slitPlane.mem_nhds ht)
 
 /-- At `a = -2`, `b = c = 1`, `x = 2`, the body radicand is 18 but the first factor is -3. -/
-theorem rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm_not_holds_complex :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm .complex := by
+theorem rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm_not_holds_off_all_cuts :
+    ¬ CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have K := PowerDerivativeLaws.complexWithHeads E

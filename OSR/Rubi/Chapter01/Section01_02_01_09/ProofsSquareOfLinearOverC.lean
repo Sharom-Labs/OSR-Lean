@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_09.StatedRules001To020
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.ResidualIntegrandValue
@@ -96,13 +98,13 @@ theorem rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewritingAwayFrom
 
 /-- Off the branch cut of `b + 2 c x`. Instance: `a = c = 1`, `b = 2`, `p = 1/2`, `q = 1`, `k(1/2) = 0`, `Px = 2 + x`, and 1 for the other
 coefficients, at `x = 1`. -/
-theorem rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewritingAwayFromBranchCutsCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewritingAwayFromBranchCutsCorrected.heads rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewritingAwayFromBranchCutsCorrected .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewritingAwayFromBranchCutsCorrected.heads]) rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewritingAwayFromBranchCutsCorrected_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewritingAwayFromBranchCutsCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewritingAwayFromBranchCutsCorrected.heads rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewritingAwayFromBranchCutsCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewritingAwayFromBranchCutsCorrected.heads]) rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewritingAwayFromBranchCutsCorrected_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewritingAwayFromBranchCutsCorrected_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewritingAwayFromBranchCutsCorrected]))
 
 /-- The printed rule fails over ℂ, because the integral that remains lacks the factor `Px`: take `Px = 2 + x`, `a = c = 1`, `b = 2`, `p = 1/2`,
 `d = `e = f = q = 1` and `x = 1`: the integrand is 18 there, and the derivative of the printed result is 6. -/
-theorem rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting_not_holds_complex : ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting.heads rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting .complex := by
+theorem rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting_not_holds_off_all_cuts : ¬CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting.heads rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting .complex := by
   intro h
   obtain ⟨E₀, hE₀⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have hP := hE₀ Heads.isPolynomial (by simp [rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting.heads]) _ rfl
@@ -201,13 +203,13 @@ theorem rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomia
 
 /-- Off the branch cut of `b + 2 c x`. Instance: `a = c = 1`, `b = 2`, `p = 1/2`, `q = 1`, `k(1/2) = 0`, `Px = 2 + x`, and 1 for the other
 coefficients, at `x = 1`. -/
-theorem rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingAwayFromBranchCutsCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingAwayFromBranchCutsCorrected.heads rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingAwayFromBranchCutsCorrected .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingAwayFromBranchCutsCorrected.heads]) rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingAwayFromBranchCutsCorrected_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingAwayFromBranchCutsCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingAwayFromBranchCutsCorrected.heads rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingAwayFromBranchCutsCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingAwayFromBranchCutsCorrected.heads]) rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingAwayFromBranchCutsCorrected_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingAwayFromBranchCutsCorrected_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingAwayFromBranchCutsCorrected]))
 
 /-- The printed rule fails over ℂ, because the integral that remains lacks the factor `Px`: take `Px = 2 + x`, `a = c = 1`, `b = 2`, `p = 1/2`,
 `d = `f = q = 1` and `x = 1`: the integrand is 12 there, and the derivative of the printed result is 4. -/
-theorem rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting_not_holds_complex : ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting.heads rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting .complex := by
+theorem rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting_not_holds_off_all_cuts : ¬CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting.heads rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting .complex := by
   intro h
   obtain ⟨E₀, hE₀⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have hP := hE₀ Heads.isPolynomial (by simp [rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting.heads]) _ rfl

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_07_08.StatedRules001To052
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_07_08.ProofsRules001To014InClosedForm
 import OSR.Rubi.Chapter04.Section04_07_08.ProofsRules031To052BySubstitution -- shake: keep
 
@@ -27,8 +29,8 @@ def rubi04_07_08Rule013XPowerTimesSinOfLinearInLogOfXPowerClosedFormAwayFromBran
 def rubi04_07_08Rule013XPowerTimesSinOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = 0`, `b = c = d = e = m = n = x = 1`. -/
-theorem rubi04_07_08Rule013XPowerTimesSinOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts_holds_complex : rubi04_07_08Rule013XPowerTimesSinOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_07_08Rule013XPowerTimesSinOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi04_07_08Rule013XPowerTimesSinOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads])
+theorem rubi04_07_08Rule013XPowerTimesSinOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts_holds_complex : rubi04_07_08Rule013XPowerTimesSinOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_07_08Rule013XPowerTimesSinOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi04_07_08Rule013XPowerTimesSinOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => ReductionHoldsForAllExponents.antiderivativeHolds_of_reduction_without_integrals
       (rubi04_07_08Rule013XPowerTimesSinOfLinearInLogOfXPowerClosedForm_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)) fun _ h => h
@@ -42,8 +44,8 @@ def rubi04_07_08Rule014XPowerTimesCosOfLinearInLogOfXPowerClosedFormAwayFromBran
 def rubi04_07_08Rule014XPowerTimesCosOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = 0`, `b = c = d = e = m = n = x = 1`. -/
-theorem rubi04_07_08Rule014XPowerTimesCosOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts_holds_complex : rubi04_07_08Rule014XPowerTimesCosOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_07_08Rule014XPowerTimesCosOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi04_07_08Rule014XPowerTimesCosOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads])
+theorem rubi04_07_08Rule014XPowerTimesCosOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts_holds_complex : rubi04_07_08Rule014XPowerTimesCosOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_07_08Rule014XPowerTimesCosOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi04_07_08Rule014XPowerTimesCosOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => ReductionHoldsForAllExponents.antiderivativeHolds_of_reduction_without_integrals
       (rubi04_07_08Rule014XPowerTimesCosOfLinearInLogOfXPowerClosedForm_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)) fun _ h => h
@@ -85,8 +87,8 @@ def rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts 
 def rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = b = x = 1`. -/
-theorem rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts_holds_complex : rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts.heads])
+theorem rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts_holds_complex : rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
 
@@ -127,8 +129,8 @@ def rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts 
 def rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = b = x = 1`. -/
-theorem rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts_holds_complex : rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts.heads])
+theorem rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts_holds_complex : rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
 

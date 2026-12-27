@@ -64,7 +64,7 @@ theorem HasLogarithmicDerivativeAt.abs (E : HeadInterpretation ℝ) {f : ℝ →
 
 /-- A rule with one integral in its result, off its cuts.  The functions of the integrand keep their domains, so the cut of an
 `arctan` or a logarithm in the integrand need not be left out. -/
-theorem holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts {hs : List HeadSemantics} {r : CalculusRule} {n : String} {H e : Expr} {es : List Expr}
+theorem holdsOffAllCutsWithHeads_one_integral_reduction_off_cuts {hs : List HeadSemantics} {r : CalculusRule} {n : String} {H e : Expr} {es : List Expr}
     (hr : r.shape = .antiderivRec ∧ r.x = "x" ∧ r.offCutComplex = e :: es ∧ r.excluded = []) (hi : r.integrals = [(n, H)])
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" r.conditions r.body r.offCutComplex)
@@ -82,7 +82,7 @@ theorem holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts {hs : List
           (Function.update (fun k => if k = n then z else env k) "x" t) r.result) ∧
         A' + φ t * exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env "x" t) H =
           exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env "x" t) r.body) :
-    r.HoldsForAllExponentsWithHeads hs .complex := by
+    r.HoldsOffAllCutsWithHeads hs .complex := by
   obtain ⟨h1, h2, h3, h4⟩ := hr
   refine ⟨hsup, fun E hE => ?_⟩
   have L := InterpretationLaws.complexWithHeads E

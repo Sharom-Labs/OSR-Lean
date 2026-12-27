@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.PowerIdentities
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantSquares
@@ -95,8 +97,8 @@ theorem rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting_branch_cuts
       rwa [show 2 * (env "n" * 2⁻¹) = env "n" by ring] at h2)
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting.heads rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting.heads]) rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting.heads rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting.heads]) rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting]))
 
 theorem rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -176,8 +178,8 @@ theorem rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewr
       rwa [show 2 * (env "n" * 2⁻¹) = env "n" by ring] at h2)
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting.heads rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting.heads]) rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting.heads rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting.heads]) rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting]))
 
 theorem rubi01_04_01Rule047FourBinomialPowersRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -257,8 +259,8 @@ theorem rubi01_04_01Rule047FourBinomialPowersRewriting_branch_cuts_thin_complex 
       rwa [show 2 * (env "n" * 2⁻¹) = env "n" by ring] at h2)
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_04_01Rule047FourBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule047FourBinomialPowersRewriting.heads rubi01_04_01Rule047FourBinomialPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule047FourBinomialPowersRewriting.heads]) rubi01_04_01Rule047FourBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_04_01Rule047FourBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule047FourBinomialPowersRewriting.heads rubi01_04_01Rule047FourBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule047FourBinomialPowersRewriting.heads]) rubi01_04_01Rule047FourBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_01Rule047FourBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_01Rule047FourBinomialPowersRewriting]))
 
 /-- A power of a constant sum over the power of a proportional one: every power of `c + d v` has a
@@ -287,7 +289,7 @@ theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting_hol
 
 theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting_holds_real : rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting.HoldsForAllExponents .real := rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting_holds_of_laws PolynomialLawsNearPoint.real
 
-theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting_holds_complex : rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting.HoldsForAllExponents .complex := rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting_holds_of_laws PolynomialLawsNearPoint.complex
+theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting_holds_off_all_cuts : rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting.HoldsOffAllCuts .complex := rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting_holds_of_laws PolynomialLawsNearPoint.complex
 
 theorem rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
     Expr}
@@ -371,9 +373,11 @@ theorem rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting_branch
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting.heads rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting.heads]) rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting.heads rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting.heads]) rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting]))
+
+theorem rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting.heads rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting_holds_off_all_cuts
 
 theorem rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
     Expr}
@@ -461,9 +465,11 @@ theorem rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting_branch_cuts_t
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting.heads rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting.heads]) rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting.heads rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting.heads]) rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting]))
+
+theorem rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting.heads rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting_holds_off_all_cuts
 
 theorem rubi01_04_01Rule048FunctionTimesLinearPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) {F' : Expr}
@@ -521,12 +527,15 @@ theorem rubi01_04_01Rule048FunctionTimesLinearPowerRewriting_branch_cuts_thin_co
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_04_01Rule048FunctionTimesLinearPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule048FunctionTimesLinearPowerRewriting.heads
+theorem rubi01_04_01Rule048FunctionTimesLinearPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_04_01Rule048FunctionTimesLinearPowerRewriting.heads
     rubi01_04_01Rule048FunctionTimesLinearPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule048FunctionTimesLinearPowerRewriting.heads])
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule048FunctionTimesLinearPowerRewriting.heads])
       rubi01_04_01Rule048FunctionTimesLinearPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_01Rule048FunctionTimesLinearPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_01Rule048FunctionTimesLinearPowerRewriting]))
+
+theorem rubi01_04_01Rule048FunctionTimesLinearPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule048FunctionTimesLinearPowerRewriting.heads
+    rubi01_04_01Rule048FunctionTimesLinearPowerRewriting .complex := .of_off_all_cuts (by decide) rubi01_04_01Rule048FunctionTimesLinearPowerRewriting_holds_off_all_cuts
 
 theorem rubi01_04_01Rule049FunctionTimesLinearPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) {F' : Expr}
@@ -589,12 +598,15 @@ theorem rubi01_04_01Rule049FunctionTimesLinearPowerRewriting_branch_cuts_thin_co
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_04_01Rule049FunctionTimesLinearPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule049FunctionTimesLinearPowerRewriting.heads
+theorem rubi01_04_01Rule049FunctionTimesLinearPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_04_01Rule049FunctionTimesLinearPowerRewriting.heads
     rubi01_04_01Rule049FunctionTimesLinearPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule049FunctionTimesLinearPowerRewriting.heads])
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule049FunctionTimesLinearPowerRewriting.heads])
       rubi01_04_01Rule049FunctionTimesLinearPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_01Rule049FunctionTimesLinearPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_01Rule049FunctionTimesLinearPowerRewriting]))
+
+theorem rubi01_04_01Rule049FunctionTimesLinearPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule049FunctionTimesLinearPowerRewriting.heads
+    rubi01_04_01Rule049FunctionTimesLinearPowerRewriting .complex := .of_off_all_cuts (by decide) rubi01_04_01Rule049FunctionTimesLinearPowerRewriting_holds_off_all_cuts
 
 theorem rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) {F' : Expr}
@@ -657,12 +669,15 @@ theorem rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting_branch_cuts_thin_
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting.heads
+theorem rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting.heads
     rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting.heads])
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting.heads])
       rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting]))
+
+theorem rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting.heads
+    rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting_holds_off_all_cuts
 
 theorem rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) {F' : Expr}
@@ -727,12 +742,15 @@ theorem rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting_branch_cuts_thin_
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting.heads
+theorem rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting.heads
     rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting.heads])
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting.heads])
       rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting]))
+
+theorem rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting.heads
+    rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) rubi01_04_01Rule051FunctionTimesBinomialPowerRewriting_holds_off_all_cuts
 
 theorem rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
     (J : PowerIdentities I P) {F' : Expr}
@@ -835,9 +853,11 @@ theorem rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting_branch_cuts_t
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting.heads rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting.heads]) rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting.heads rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting.heads]) rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (PowerIdentities.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting]))
+
+theorem rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting.heads rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting_holds_off_all_cuts
 
 end OSR.Rubi

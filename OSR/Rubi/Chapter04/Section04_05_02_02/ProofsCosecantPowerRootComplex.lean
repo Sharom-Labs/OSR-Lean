@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules001To044
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ComplexTrigRadicand
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.ReciprocalQuadratic
@@ -33,7 +35,7 @@ private theorem complex_affine_csc_radicand_ne_zero (E : HeadInterpretation ℂ)
 
 /-- The printed formula over ℂ. Instance: `a=b=d=f=1, c=-1, e=π/6, m=1/2, x=0`. -/
 theorem rubi04_05_02_02Rule004CscTimesPowerOfLinearInCscTimesSqrtOfLinearInCscClosedForm_holds_complex :
-    rubi04_05_02_02Rule004CscTimesPowerOfLinearInCscTimesSqrtOfLinearInCscClosedForm.HoldsForAllExponents .complex := by
+    rubi04_05_02_02Rule004CscTimesPowerOfLinearInCscTimesSqrtOfLinearInCscClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   let E : HeadInterpretation ℂ := FieldInterpretation.complex.ext
   let I := FieldInterpretation.complex
   let P := PowerExtension.complex

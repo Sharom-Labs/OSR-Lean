@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedConstantFactor
 public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.PowerIdentities
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.ConjugatePowers
 import OSR.Toolkit.CutResultLaws
@@ -100,12 +102,12 @@ theorem rubi07_03_06Rule045FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearR
 theorem rubi07_03_06Rule045FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule045FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingCorrected.heads rubi07_03_06Rule045FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingCorrected .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule045FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingCorrected.heads], fun E _ => rubi07_03_06Rule045FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingCorrected_holds_of_laws (InverseFunctionLawsNearPoint.realWithHeads E) (PowerIdentities.realWithHeads E)⟩
 
-theorem rubi07_03_06Rule045FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule045FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingCorrected.heads rubi07_03_06Rule045FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingCorrected .complex :=
+theorem rubi07_03_06Rule045FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule045FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingCorrected.heads rubi07_03_06Rule045FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule045FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingCorrected.heads], fun E _ => rubi07_03_06Rule045FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingCorrected_holds_of_laws (InverseFunctionLawsNearPoint.complexWithHeads E) (PowerIdentities.complexWithHeads E)⟩
 
 /-- Off the cut of `1 - (a + b x)²`, over ℂ. -/
-theorem rubi07_03_06Rule087FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule087FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewritingCorrected.heads rubi07_03_06Rule087FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewritingCorrected .complex := by
-  refine holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi07_03_06Rule087FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewritingCorrected.heads])
+theorem rubi07_03_06Rule087FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule087FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewritingCorrected.heads rubi07_03_06Rule087FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewritingCorrected .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi07_03_06Rule087FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewritingCorrected.heads])
     (fun E => branchCutsAreThin_cons_of_deriv (branchCutsAreThin_of_moves (by decide)) fun env hc t hF =>
       ⟨fun v => -2 * env "b" * (env "a" + env "b" * v), hF.mono fun v hv => by
         replace hv := hv.1

@@ -88,13 +88,13 @@ theorem real_power_condition_add_int {u p : ℝ} (k : ℤ) (h : 0 < u ∨ u ≠ 
     0 < u ∨ u ≠ 0 ∧ ∃ j : ℤ, p + k = j :=
   h.imp id fun ⟨h, j, e⟩ => ⟨h, j + k, by rw [e]; push_cast; rfl⟩
 
-/-- `holdsForAllExponentsWithHeads_substitution_away_from_zeros` for one theorem over ℝ. -/
-theorem holdsForAllExponentsWithHeads_real_of_one_excluded_expression {hs : List HeadSemantics} {r : CalculusRule} {p : Expr}
+/-- `holdsOffAllCutsWithHeads_substitution_away_from_zeros` for one theorem over ℝ. -/
+theorem holdsOffAllCutsWithHeads_real_of_one_excluded_expression {hs : List HeadSemantics} {r : CalculusRule} {p : Expr}
     (hr : r.shape = .antiderivSubst ∧ r.x = "x" ∧ r.excluded = [p] ∧ r.offCutReal = [])
     (hs' : AllHeadsHaveMeaning HeadSemantics.real hs)
     (h : ∀ E : HeadInterpretation ℝ, ExcludedPointsAreIsolatedForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" r.conditions r.body [p] ∧
       SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" r.conditions (undefinedAtZerosOf r.body [p]) r.result r.integrals r.substs) :
-    CalculusRule.HoldsForAllExponentsWithHeads hs r .real := by
+    CalculusRule.HoldsOffAllCutsWithHeads hs r .real := by
   obtain ⟨h1, h2, h3, h4⟩ := hr
   refine ⟨hs', fun E _ => ?_⟩
   rw [h4]

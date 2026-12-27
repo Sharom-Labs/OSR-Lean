@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules105To120WithPowersOfXAndQuadraticBinomial
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.OffLogLaws
 
@@ -95,8 +97,8 @@ theorem rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
     rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (NatCombinationOfPositiveDifferencesNonzeroLaw.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReduction.heads rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReduction.heads])
+theorem rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReduction.heads rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
@@ -177,8 +179,8 @@ theorem rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
 
 /-- Off the branch cuts, over ℂ. -/
 theorem rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopy_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopy.heads rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopy .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopy.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopy.heads rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopy .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopy.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ =>
       rubi05_03_04Rule105XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReductionListCopy_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
@@ -258,8 +260,8 @@ theorem rubi05_03_04Rule106XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
     rubi05_03_04Rule106XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccotReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (NatCombinationOfPositiveDifferencesNonzeroLaw.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi05_03_04Rule106XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule106XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccotReduction.heads rubi05_03_04Rule106XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccotReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule106XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccotReduction.heads])
+theorem rubi05_03_04Rule106XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule106XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccotReduction.heads rubi05_03_04Rule106XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccotReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule106XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccotReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_04Rule106XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccotReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 

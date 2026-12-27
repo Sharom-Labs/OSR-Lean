@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules051To072AndUnreleasedRules071To072
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanhByParts
 import OSR.Toolkit.ErrorIntegrals
 import OSR.Toolkit.ReductionFormula
@@ -22,7 +24,7 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-theorem rubi07_03_07Rule051ArctanhOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule051ArctanhOfLinearInTanReduction.heads rubi07_03_07Rule051ArctanhOfLinearInTanReduction .complex := by
+theorem rubi07_03_07Rule051ArctanhOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule051ArctanhOfLinearInTanReduction.heads rubi07_03_07Rule051ArctanhOfLinearInTanReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule051ArctanhOfLinearInTanReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule051ArctanhOfLinearInTanReduction.heads) (by simp [rubi07_03_07Rule051ArctanhOfLinearInTanReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -52,7 +54,7 @@ theorem rubi07_03_07Rule051ArctanhOfLinearInTanReduction_holds_complex : Calculu
   · simp only [hT, hs, hi', n1, ne_eq, true_and, and_true, not_false_eq_true, and_self, or_true, mul_ne_zero_iff, mul_eq_zero, or_self]
   · ring
 
-theorem rubi07_03_07Rule052ArccothOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule052ArccothOfLinearInTanReduction.heads rubi07_03_07Rule052ArccothOfLinearInTanReduction .complex := by
+theorem rubi07_03_07Rule052ArccothOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule052ArccothOfLinearInTanReduction.heads rubi07_03_07Rule052ArccothOfLinearInTanReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule052ArccothOfLinearInTanReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule052ArccothOfLinearInTanReduction.heads) (by simp [rubi07_03_07Rule052ArccothOfLinearInTanReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -82,7 +84,7 @@ theorem rubi07_03_07Rule052ArccothOfLinearInTanReduction_holds_complex : Calculu
   · simp only [hT, hs, w0, hi', n1, ne_eq, true_and, and_true, not_false_eq_true, and_self, or_true, mul_ne_zero_iff, mul_eq_zero, or_self]
   · ring
 
-theorem rubi07_03_07Rule053ArctanhOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule053ArctanhOfLinearInCotReduction.heads rubi07_03_07Rule053ArctanhOfLinearInCotReduction .complex := by
+theorem rubi07_03_07Rule053ArctanhOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule053ArctanhOfLinearInCotReduction.heads rubi07_03_07Rule053ArctanhOfLinearInCotReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule053ArctanhOfLinearInCotReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule053ArctanhOfLinearInCotReduction.heads) (by simp [rubi07_03_07Rule053ArctanhOfLinearInCotReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -112,7 +114,7 @@ theorem rubi07_03_07Rule053ArctanhOfLinearInCotReduction_holds_complex : Calculu
   · simp only [hT, hs, hi', n1, ne_eq, true_and, and_true, not_false_eq_true, and_self, or_true, mul_ne_zero_iff, mul_eq_zero, or_self]
   · ring
 
-theorem rubi07_03_07Rule054ArccothOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule054ArccothOfLinearInCotReduction.heads rubi07_03_07Rule054ArccothOfLinearInCotReduction .complex := by
+theorem rubi07_03_07Rule054ArccothOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule054ArccothOfLinearInCotReduction.heads rubi07_03_07Rule054ArccothOfLinearInCotReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule054ArccothOfLinearInCotReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule054ArccothOfLinearInCotReduction.heads) (by simp [rubi07_03_07Rule054ArccothOfLinearInCotReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -142,7 +144,7 @@ theorem rubi07_03_07Rule054ArccothOfLinearInCotReduction_holds_complex : Calculu
   · simp only [hT, hs, w0, hi', n1, ne_eq, true_and, and_true, not_false_eq_true, and_self, or_true, mul_ne_zero_iff, mul_eq_zero, or_self]
   · ring
 
-theorem rubi07_03_07Rule055ArctanhOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule055ArctanhOfLinearInTanReduction.heads rubi07_03_07Rule055ArctanhOfLinearInTanReduction .complex := by
+theorem rubi07_03_07Rule055ArctanhOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule055ArctanhOfLinearInTanReduction.heads rubi07_03_07Rule055ArctanhOfLinearInTanReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule055ArctanhOfLinearInTanReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule055ArctanhOfLinearInTanReduction.heads) (by simp [rubi07_03_07Rule055ArctanhOfLinearInTanReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -175,7 +177,7 @@ theorem rubi07_03_07Rule055ArctanhOfLinearInTanReduction_holds_complex : Calculu
   · simp only [hT, hs, hi', n1, n2, ne_eq, true_and, and_true, not_false_eq_true, and_self, or_true, mul_ne_zero_iff, mul_eq_zero, or_self]
   · ring
 
-theorem rubi07_03_07Rule056ArccothOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule056ArccothOfLinearInTanReduction.heads rubi07_03_07Rule056ArccothOfLinearInTanReduction .complex := by
+theorem rubi07_03_07Rule056ArccothOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule056ArccothOfLinearInTanReduction.heads rubi07_03_07Rule056ArccothOfLinearInTanReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule056ArccothOfLinearInTanReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule056ArccothOfLinearInTanReduction.heads) (by simp [rubi07_03_07Rule056ArccothOfLinearInTanReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -208,7 +210,7 @@ theorem rubi07_03_07Rule056ArccothOfLinearInTanReduction_holds_complex : Calculu
   · simp only [hT, hs, w0, hi', n1, n2, ne_eq, true_and, and_true, not_false_eq_true, and_self, or_true, mul_ne_zero_iff, mul_eq_zero, or_self]
   · ring
 
-theorem rubi07_03_07Rule057ArctanhOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule057ArctanhOfLinearInCotReduction.heads rubi07_03_07Rule057ArctanhOfLinearInCotReduction .complex := by
+theorem rubi07_03_07Rule057ArctanhOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule057ArctanhOfLinearInCotReduction.heads rubi07_03_07Rule057ArctanhOfLinearInCotReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule057ArctanhOfLinearInCotReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule057ArctanhOfLinearInCotReduction.heads) (by simp [rubi07_03_07Rule057ArctanhOfLinearInCotReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -241,7 +243,7 @@ theorem rubi07_03_07Rule057ArctanhOfLinearInCotReduction_holds_complex : Calculu
   · simp only [hT, hs, hi', n1, n2, ne_eq, true_and, and_true, not_false_eq_true, and_self, or_true, mul_ne_zero_iff, mul_eq_zero, or_self]
   · ring
 
-theorem rubi07_03_07Rule058ArccothOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule058ArccothOfLinearInCotReduction.heads rubi07_03_07Rule058ArccothOfLinearInCotReduction .complex := by
+theorem rubi07_03_07Rule058ArccothOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule058ArccothOfLinearInCotReduction.heads rubi07_03_07Rule058ArccothOfLinearInCotReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule058ArccothOfLinearInCotReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule058ArccothOfLinearInCotReduction.heads) (by simp [rubi07_03_07Rule058ArccothOfLinearInCotReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -274,7 +276,7 @@ theorem rubi07_03_07Rule058ArccothOfLinearInCotReduction_holds_complex : Calculu
   · simp only [hT, hs, w0, hi', n1, n2, ne_eq, true_and, and_true, not_false_eq_true, and_self, or_true, mul_ne_zero_iff, mul_eq_zero, or_self]
   · ring
 
-theorem rubi07_03_07Rule059LinearPowerTimesArctanhOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule059LinearPowerTimesArctanhOfLinearInTanReduction.heads rubi07_03_07Rule059LinearPowerTimesArctanhOfLinearInTanReduction .complex := by
+theorem rubi07_03_07Rule059LinearPowerTimesArctanhOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule059LinearPowerTimesArctanhOfLinearInTanReduction.heads rubi07_03_07Rule059LinearPowerTimesArctanhOfLinearInTanReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule059LinearPowerTimesArctanhOfLinearInTanReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule059LinearPowerTimesArctanhOfLinearInTanReduction.heads) (by simp [rubi07_03_07Rule059LinearPowerTimesArctanhOfLinearInTanReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -308,7 +310,7 @@ theorem rubi07_03_07Rule059LinearPowerTimesArctanhOfLinearInTanReduction_holds_c
   · field_simp
     ring
 
-theorem rubi07_03_07Rule060LinearPowerTimesArccothOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule060LinearPowerTimesArccothOfLinearInTanReduction.heads rubi07_03_07Rule060LinearPowerTimesArccothOfLinearInTanReduction .complex := by
+theorem rubi07_03_07Rule060LinearPowerTimesArccothOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule060LinearPowerTimesArccothOfLinearInTanReduction.heads rubi07_03_07Rule060LinearPowerTimesArccothOfLinearInTanReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule060LinearPowerTimesArccothOfLinearInTanReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule060LinearPowerTimesArccothOfLinearInTanReduction.heads) (by simp [rubi07_03_07Rule060LinearPowerTimesArccothOfLinearInTanReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -342,7 +344,7 @@ theorem rubi07_03_07Rule060LinearPowerTimesArccothOfLinearInTanReduction_holds_c
   · field_simp
     ring
 
-theorem rubi07_03_07Rule061LinearPowerTimesArctanhOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule061LinearPowerTimesArctanhOfLinearInCotReduction.heads rubi07_03_07Rule061LinearPowerTimesArctanhOfLinearInCotReduction .complex := by
+theorem rubi07_03_07Rule061LinearPowerTimesArctanhOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule061LinearPowerTimesArctanhOfLinearInCotReduction.heads rubi07_03_07Rule061LinearPowerTimesArctanhOfLinearInCotReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule061LinearPowerTimesArctanhOfLinearInCotReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule061LinearPowerTimesArctanhOfLinearInCotReduction.heads) (by simp [rubi07_03_07Rule061LinearPowerTimesArctanhOfLinearInCotReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -376,7 +378,7 @@ theorem rubi07_03_07Rule061LinearPowerTimesArctanhOfLinearInCotReduction_holds_c
   · field_simp
     ring
 
-theorem rubi07_03_07Rule062LinearPowerTimesArccothOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule062LinearPowerTimesArccothOfLinearInCotReduction.heads rubi07_03_07Rule062LinearPowerTimesArccothOfLinearInCotReduction .complex := by
+theorem rubi07_03_07Rule062LinearPowerTimesArccothOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule062LinearPowerTimesArccothOfLinearInCotReduction.heads rubi07_03_07Rule062LinearPowerTimesArccothOfLinearInCotReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule062LinearPowerTimesArccothOfLinearInCotReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule062LinearPowerTimesArccothOfLinearInCotReduction.heads) (by simp [rubi07_03_07Rule062LinearPowerTimesArccothOfLinearInCotReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -410,7 +412,7 @@ theorem rubi07_03_07Rule062LinearPowerTimesArccothOfLinearInCotReduction_holds_c
   · field_simp
     ring
 
-theorem rubi07_03_07Rule063LinearPowerTimesArctanhOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule063LinearPowerTimesArctanhOfLinearInTanReduction.heads rubi07_03_07Rule063LinearPowerTimesArctanhOfLinearInTanReduction .complex := by
+theorem rubi07_03_07Rule063LinearPowerTimesArctanhOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule063LinearPowerTimesArctanhOfLinearInTanReduction.heads rubi07_03_07Rule063LinearPowerTimesArctanhOfLinearInTanReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule063LinearPowerTimesArctanhOfLinearInTanReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule063LinearPowerTimesArctanhOfLinearInTanReduction.heads) (by simp [rubi07_03_07Rule063LinearPowerTimesArctanhOfLinearInTanReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -448,7 +450,7 @@ theorem rubi07_03_07Rule063LinearPowerTimesArctanhOfLinearInTanReduction_holds_c
   · field_simp
     ring
 
-theorem rubi07_03_07Rule064LinearPowerTimesArccothOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule064LinearPowerTimesArccothOfLinearInTanReduction.heads rubi07_03_07Rule064LinearPowerTimesArccothOfLinearInTanReduction .complex := by
+theorem rubi07_03_07Rule064LinearPowerTimesArccothOfLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule064LinearPowerTimesArccothOfLinearInTanReduction.heads rubi07_03_07Rule064LinearPowerTimesArccothOfLinearInTanReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule064LinearPowerTimesArccothOfLinearInTanReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule064LinearPowerTimesArccothOfLinearInTanReduction.heads) (by simp [rubi07_03_07Rule064LinearPowerTimesArccothOfLinearInTanReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -486,7 +488,7 @@ theorem rubi07_03_07Rule064LinearPowerTimesArccothOfLinearInTanReduction_holds_c
   · field_simp
     ring
 
-theorem rubi07_03_07Rule065LinearPowerTimesArctanhOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule065LinearPowerTimesArctanhOfLinearInCotReduction.heads rubi07_03_07Rule065LinearPowerTimesArctanhOfLinearInCotReduction .complex := by
+theorem rubi07_03_07Rule065LinearPowerTimesArctanhOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule065LinearPowerTimesArctanhOfLinearInCotReduction.heads rubi07_03_07Rule065LinearPowerTimesArctanhOfLinearInCotReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule065LinearPowerTimesArctanhOfLinearInCotReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule065LinearPowerTimesArctanhOfLinearInCotReduction.heads) (by simp [rubi07_03_07Rule065LinearPowerTimesArctanhOfLinearInCotReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -524,7 +526,7 @@ theorem rubi07_03_07Rule065LinearPowerTimesArctanhOfLinearInCotReduction_holds_c
   · field_simp
     ring
 
-theorem rubi07_03_07Rule066LinearPowerTimesArccothOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule066LinearPowerTimesArccothOfLinearInCotReduction.heads rubi07_03_07Rule066LinearPowerTimesArccothOfLinearInCotReduction .complex := by
+theorem rubi07_03_07Rule066LinearPowerTimesArccothOfLinearInCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule066LinearPowerTimesArccothOfLinearInCotReduction.heads rubi07_03_07Rule066LinearPowerTimesArccothOfLinearInCotReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule066LinearPowerTimesArccothOfLinearInCotReduction.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi07_03_07Rule066LinearPowerTimesArccothOfLinearInCotReduction.heads) (by simp [rubi07_03_07Rule066LinearPowerTimesArccothOfLinearInCotReduction.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi

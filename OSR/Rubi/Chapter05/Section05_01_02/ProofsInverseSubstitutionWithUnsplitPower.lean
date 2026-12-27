@@ -2,8 +2,10 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_02.StatedRules003To016
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -70,7 +72,7 @@ theorem rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionWithUnspl
   rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionWithUnsplitPower_holds_of_laws _ _ PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real
     InverseFunctionValueLaws.real TrigAndExpLaws.real
 
-theorem rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionWithUnsplitPower_holds_complex : rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionWithUnsplitPower.HoldsForAllExponents .complex :=
+theorem rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionWithUnsplitPower_holds_complex : rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionWithUnsplitPower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionWithUnsplitPower_holds_of_laws _ _ PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     InverseFunctionValueLaws.complex TrigAndExpLaws.complex
 
@@ -131,7 +133,7 @@ theorem rubi05_01_02Rule014XPowerTimesPowerOfLinearInArccosSubstitutionWithUnspl
   rubi05_01_02Rule014XPowerTimesPowerOfLinearInArccosSubstitutionWithUnsplitPower_holds_of_laws _ _ PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real
     InverseFunctionValueLaws.real TrigAndExpLaws.real
 
-theorem rubi05_01_02Rule014XPowerTimesPowerOfLinearInArccosSubstitutionWithUnsplitPower_holds_complex : rubi05_01_02Rule014XPowerTimesPowerOfLinearInArccosSubstitutionWithUnsplitPower.HoldsForAllExponents .complex :=
+theorem rubi05_01_02Rule014XPowerTimesPowerOfLinearInArccosSubstitutionWithUnsplitPower_holds_complex : rubi05_01_02Rule014XPowerTimesPowerOfLinearInArccosSubstitutionWithUnsplitPower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_01_02Rule014XPowerTimesPowerOfLinearInArccosSubstitutionWithUnsplitPower_holds_of_laws _ _ PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     InverseFunctionValueLaws.complex TrigAndExpLaws.complex
 

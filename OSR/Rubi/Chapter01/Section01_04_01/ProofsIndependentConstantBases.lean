@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedLocallyConstantFactor
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArbitraryFunctions
 import OSR.Toolkit.SubstitutionDomain
 
@@ -50,14 +52,14 @@ private theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewri
 def rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.heads : List HeadSemantics := []
 
 theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.heads rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases .real :=
-  holdsForAllExponentsWithHeads_real_of_constants (us := ["u"]) (F := .app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "v"))) (.var "m"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "v"))) (.var "n")))
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.heads rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constants (us := ["u"]) (F := .app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "v"))) (.var "m"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "v"))) (.var "n")))
     (ints := [("I1", .app2 .mul (.var "u") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "v"))) (.app2 .add (.var "m") (.var "n"))))]) (by decide) (by decide) {} fun E =>
     rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases_holds_of_laws (PolynomialLawsNearPoint.realWithHeads E)
 
-theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.heads rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constants (us := ["u"]) (F := .app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "v"))) (.var "m"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "v"))) (.var "n")))
+theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.heads rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases .complex :=
+  holdsOffAllCutsWithHeads_complex_of_constants (us := ["u"]) (F := .app2 .mul (.app2 .mul (.var "u") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "v"))) (.var "m"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "v"))) (.var "n")))
     (ints := [("I1", .app2 .mul (.var "u") (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "v"))) (.app2 .add (.var "m") (.var "n"))))]) (by decide) (by decide) {} fun E =>
     rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
 

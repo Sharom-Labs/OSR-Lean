@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_02.StatedRules003To016
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.InverseSecantSubstitution
 import OSR.Toolkit.ReductionFormula
@@ -56,7 +58,7 @@ theorem rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution_holds_real : C
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution.heads], fun E _ => rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (InverseFunctionValueLaws.real_with_heads E) (TrigAndExpLaws.realWithHeads E)
     nonzeroDerivativeMapsAreOpen_real⟩
 
-theorem rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution.heads rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution .complex :=
+theorem rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution.heads rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution.heads], fun E _ => rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (InverseFunctionValueLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
     nonzeroDerivativeMapsAreOpen_complex⟩
 

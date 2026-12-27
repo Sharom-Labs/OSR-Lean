@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.CosIntegral
 public import OSR.Heads.SinIntegral
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules003To006

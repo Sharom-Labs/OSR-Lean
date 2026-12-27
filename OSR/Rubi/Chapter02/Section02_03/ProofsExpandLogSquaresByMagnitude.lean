@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules077To111AndUnreleasedRule090OfExpOfPowersOfLinearInLogAndGeneralForms
 public import OSR.Toolkit.MagnitudePowerTransfer
 import OSR.Toolkit.ReductionTwoIntegrals
@@ -66,8 +67,19 @@ private theorem rubi02_03Rule088ExpandLogSquareOnMagnitude_holds_of_laws {𝕜 :
 theorem rubi02_03Rule088ExpandLogSquareOnMagnitude_holds_real : rubi02_03Rule088ExpandLogSquareOnMagnitude.HoldsForAllExponents .real :=
   rubi02_03Rule088ExpandLogSquareOnMagnitude_holds_of_laws InterpretationLaws.real MagnitudePowerTransfer.real
 
-theorem rubi02_03Rule088ExpandLogSquareOnMagnitude_holds_complex : rubi02_03Rule088ExpandLogSquareOnMagnitude.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule088ExpandLogSquareOnMagnitude_holds_off_all_cuts : rubi02_03Rule088ExpandLogSquareOnMagnitude.HoldsOffAllCuts .complex :=
   rubi02_03Rule088ExpandLogSquareOnMagnitude_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
+
+open OSR.Calculus in
+/-- `rubi02_03Rule088ExpandLogSquareOnMagnitude`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule088ExpandLogSquareOnMagnitudeWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule088ExpandLogSquareOnMagnitude.withConstantsOffCut with id := "integration.rubi02_03Rule088ExpandLogSquareOnMagnitudeWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule088ExpandLogSquareOnMagnitudeWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule088ExpandLogSquareOnMagnitudeWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
+
+theorem rubi02_03Rule088ExpandLogSquareOnMagnitudeWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule088ExpandLogSquareOnMagnitudeWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule088ExpandLogSquareOnMagnitudeWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi02_03Rule088ExpandLogSquareOnMagnitude_holds_off_all_cuts
 
 /-- Extract the constant part of the expanded square; preserve the full phase. -/
 def rubi02_03Rule090ExpandLogSquareOnMagnitude : CalculusRule :=
@@ -100,8 +112,19 @@ private theorem rubi02_03Rule090ExpandLogSquareOnMagnitude_holds_of_laws {𝕜 :
 theorem rubi02_03Rule090ExpandLogSquareOnMagnitude_holds_real : rubi02_03Rule090ExpandLogSquareOnMagnitude.HoldsForAllExponents .real :=
   rubi02_03Rule090ExpandLogSquareOnMagnitude_holds_of_laws InterpretationLaws.real MagnitudePowerTransfer.real
 
-theorem rubi02_03Rule090ExpandLogSquareOnMagnitude_holds_complex : rubi02_03Rule090ExpandLogSquareOnMagnitude.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule090ExpandLogSquareOnMagnitude_holds_off_all_cuts : rubi02_03Rule090ExpandLogSquareOnMagnitude.HoldsOffAllCuts .complex :=
   rubi02_03Rule090ExpandLogSquareOnMagnitude_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
+
+open OSR.Calculus in
+/-- `rubi02_03Rule090ExpandLogSquareOnMagnitude`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule090ExpandLogSquareOnMagnitudeWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule090ExpandLogSquareOnMagnitude.withConstantsOffCut with id := "integration.rubi02_03Rule090ExpandLogSquareOnMagnitudeWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule090ExpandLogSquareOnMagnitudeWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule090ExpandLogSquareOnMagnitudeWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
+
+theorem rubi02_03Rule090ExpandLogSquareOnMagnitudeWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule090ExpandLogSquareOnMagnitudeWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule090ExpandLogSquareOnMagnitudeWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi02_03Rule090ExpandLogSquareOnMagnitude_holds_off_all_cuts
 
 example :
     let env : String → ℝ := fun k => if k = "x" then 0 else if k = "F" then 2 else 1

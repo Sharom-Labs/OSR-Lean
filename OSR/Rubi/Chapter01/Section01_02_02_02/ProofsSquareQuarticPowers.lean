@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRule017AndVersion4_16Rule006
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.AbsoluteRatios

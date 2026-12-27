@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -63,6 +65,6 @@ theorem rubi04_01_01_02Rule017CosPowerOverLinearInSinReduction_holds_of_laws [Ch
 
 theorem rubi04_01_01_02Rule017CosPowerOverLinearInSinReduction_holds_real : rubi04_01_01_02Rule017CosPowerOverLinearInSinReduction.HoldsForAllExponents .real := rubi04_01_01_02Rule017CosPowerOverLinearInSinReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi04_01_01_02Rule017CosPowerOverLinearInSinReduction_holds_complex : rubi04_01_01_02Rule017CosPowerOverLinearInSinReduction.HoldsForAllExponents .complex := rubi04_01_01_02Rule017CosPowerOverLinearInSinReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_01_01_02Rule017CosPowerOverLinearInSinReduction_holds_complex : rubi04_01_01_02Rule017CosPowerOverLinearInSinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_01_02Rule017CosPowerOverLinearInSinReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end OSR.Rubi

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter03.Section03_01_03.StatedRules003To021
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.EllipticPiComplex
@@ -196,9 +197,9 @@ theorem rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionW
     rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTests.HoldsForAllExponents .real :=
   rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTests_holds_of_laws InterpretationLaws.real LogDerivativeLaws.real
 
-theorem rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCut_holds_complex :
-    rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCut.HoldsForAllExponentsWithHeads rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCut.heads .complex := by
-  apply holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCut.heads])
+theorem rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCut_holds_off_all_cuts :
+    rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCut.HoldsOffAllCutsWithHeads rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCut.heads .complex := by
+  apply holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCut.heads])
   · intro E _
     refine affine_log_reduction_cut_thin E _ _ (fun env x h => ?_) fun env hc =>
       affine_log_reduction_chart_slit E env (hc _ (List.mem_append_right _ List.mem_cons_self))
@@ -207,13 +208,24 @@ theorem rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionW
     exact rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTests_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E)
       (LogDerivativeLaws.complex_away_from_log_cut E) env fun c h => hc c (List.mem_append_left _ h)
 
+open OSR.Calculus in
+/-- `rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCut`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCutWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCut.withConstantsOffCut with id := "integration.rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCutWithConstantsOffCut" }
+
+/-- The heads of `rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCutWithConstantsOffCut`. -/
+noncomputable def rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCutWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCut.heads
+
+theorem rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCutWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCutWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCutWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCut.heads]) rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTestsOffLogCut_holds_off_all_cuts
+
 theorem rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTests_holds_real :
     rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTests.HoldsForAllExponents .real :=
   rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTests_holds_of_laws InterpretationLaws.real LogDerivativeLaws.real
 
-theorem rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCut_holds_complex :
-    rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCut.HoldsForAllExponentsWithHeads rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCut.heads .complex := by
-  apply holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCut.heads])
+theorem rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCut_holds_off_all_cuts :
+    rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCut.HoldsOffAllCutsWithHeads rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCut.heads .complex := by
+  apply holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCut.heads])
   · intro E _
     refine affine_log_reduction_cut_thin E _ _ (fun env x h => ?_) fun env hc =>
       affine_log_reduction_chart_slit E env (hc _ (List.mem_append_right _ List.mem_cons_self))
@@ -221,6 +233,17 @@ theorem rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWi
   · intro E _ env hc
     exact rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTests_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E)
       (LogDerivativeLaws.complex_away_from_log_cut E) env fun c h => hc c (List.mem_append_left _ h)
+
+open OSR.Calculus in
+/-- `rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCut`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCutWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCut.withConstantsOffCut with id := "integration.rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCutWithConstantsOffCut" }
+
+/-- The heads of `rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCutWithConstantsOffCut`. -/
+noncomputable def rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCutWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCut.heads
+
+theorem rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCutWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCutWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCutWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCut.heads]) rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTestsOffLogCut_holds_off_all_cuts
 
 /-- `n=q=0` and `p=1/3` give a defined input outside the old order tests. -/
 def affineLogReductionSample {F : Type} [Field F] (k : String) : F :=
@@ -297,7 +320,7 @@ private theorem affine_log_power_eq_of_constant (env : String → ℂ) (t v : �
   rcases h with (hb | hn) | hp <;> simp [*, PowerExtension.complex]
 
 theorem rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionConstantLogPower_holds_complex :
-    rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionConstantLogPower.HoldsForAllExponents .complex := by
+    rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionConstantLogPower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change AntiderivativeHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _
   intro env hc t hF
   simp [rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionConstantLogPower, rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutOrderTests, rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReduction,
@@ -321,7 +344,7 @@ theorem rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionC
   ring
 
 theorem rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionConstantLogPower_holds_complex :
-    rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionConstantLogPower.HoldsForAllExponents .complex := by
+    rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionConstantLogPower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change AntiderivativeHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _
   intro env hc t hF
   simp [rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionConstantLogPower, rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutOrderTests, rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReduction,

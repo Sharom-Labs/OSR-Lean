@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules053To068WithPowersOfXAndQuadraticBinomial
 public import OSR.Toolkit.GeometricDivisionExpressions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExpandedFactors
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.SubstitutionDomain
@@ -73,7 +75,7 @@ theorem rubi05_03_04Rule065XPowerTimesLinearInArctanOverQuadraticBinomialRewriti
     (hE monomialRemainderHead (by simp [rubi05_03_04Rule065XPowerTimesLinearInArctanOverQuadraticBinomialRewritingWithGeometricDivision.heads]) _ rfl)
 
 theorem rubi05_03_04Rule065XPowerTimesLinearInArctanOverQuadraticBinomialRewritingWithGeometricDivision_holds_complex :
-    rubi05_03_04Rule065XPowerTimesLinearInArctanOverQuadraticBinomialRewritingWithGeometricDivision.HoldsForAllExponentsWithHeads rubi05_03_04Rule065XPowerTimesLinearInArctanOverQuadraticBinomialRewritingWithGeometricDivision.heads .complex := by
+    rubi05_03_04Rule065XPowerTimesLinearInArctanOverQuadraticBinomialRewritingWithGeometricDivision.HoldsForAllExponentsWithHeads rubi05_03_04Rule065XPowerTimesLinearInArctanOverQuadraticBinomialRewritingWithGeometricDivision.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi05_03_04Rule065XPowerTimesLinearInArctanOverQuadraticBinomialRewritingWithGeometricDivision.heads, AllHeadsHaveMeaning, monomialQuotientHead, monomialRemainderHead, monomialQuotientSymbol, monomialRemainderSymbol], fun E hE => ?_⟩
   exact rubi05_03_04Rule065XPowerTimesLinearInArctanOverQuadraticBinomialRewritingWithGeometricDivision_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
     (hE monomialQuotientHead (by simp [rubi05_03_04Rule065XPowerTimesLinearInArctanOverQuadraticBinomialRewritingWithGeometricDivision.heads]) _ rfl)
@@ -137,7 +139,7 @@ theorem rubi05_03_04Rule066XPowerTimesLinearInArccotOverQuadraticBinomialRewriti
     (hE monomialRemainderHead (by simp [rubi05_03_04Rule066XPowerTimesLinearInArccotOverQuadraticBinomialRewritingWithGeometricDivision.heads]) _ rfl)
 
 theorem rubi05_03_04Rule066XPowerTimesLinearInArccotOverQuadraticBinomialRewritingWithGeometricDivision_holds_complex :
-    rubi05_03_04Rule066XPowerTimesLinearInArccotOverQuadraticBinomialRewritingWithGeometricDivision.HoldsForAllExponentsWithHeads rubi05_03_04Rule066XPowerTimesLinearInArccotOverQuadraticBinomialRewritingWithGeometricDivision.heads .complex := by
+    rubi05_03_04Rule066XPowerTimesLinearInArccotOverQuadraticBinomialRewritingWithGeometricDivision.HoldsForAllExponentsWithHeads rubi05_03_04Rule066XPowerTimesLinearInArccotOverQuadraticBinomialRewritingWithGeometricDivision.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi05_03_04Rule066XPowerTimesLinearInArccotOverQuadraticBinomialRewritingWithGeometricDivision.heads, AllHeadsHaveMeaning, monomialQuotientHead, monomialRemainderHead, monomialQuotientSymbol, monomialRemainderSymbol], fun E hE => ?_⟩
   exact rubi05_03_04Rule066XPowerTimesLinearInArccotOverQuadraticBinomialRewritingWithGeometricDivision_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
     (hE monomialQuotientHead (by simp [rubi05_03_04Rule066XPowerTimesLinearInArccotOverQuadraticBinomialRewritingWithGeometricDivision.heads]) _ rfl)

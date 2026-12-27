@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules039To060OfXPowerOverSqrtQuadraticBinomialAndGeneralForms
 public import OSR.Toolkit.MagnitudeHalfShift
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -65,7 +67,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im]
   exact ⟨1, by norm_num⟩
 
-theorem rubi05_01_04Rule049HalfShiftWithMagnitude_holds_complex : rubi05_01_04Rule049HalfShiftWithMagnitude.HoldsForAllExponents .complex :=
+theorem rubi05_01_04Rule049HalfShiftWithMagnitude_holds_complex : rubi05_01_04Rule049HalfShiftWithMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_01_04Rule049HalfShiftWithMagnitude_holds_of_laws InterpretationLaws.complex half_shift_complex
 
 example :
@@ -116,7 +118,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im]
   exact ⟨1, by norm_num⟩
 
-theorem rubi05_01_04Rule050HalfShiftWithMagnitude_holds_complex : rubi05_01_04Rule050HalfShiftWithMagnitude.HoldsForAllExponents .complex :=
+theorem rubi05_01_04Rule050HalfShiftWithMagnitude_holds_complex : rubi05_01_04Rule050HalfShiftWithMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_01_04Rule050HalfShiftWithMagnitude_holds_of_laws InterpretationLaws.complex half_shift_complex
 
 example :

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules025To026
 public import OSR.Toolkit.InverseTangentSubstitution
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
@@ -120,7 +122,7 @@ theorem rubi07_03_07Rule025FunctionOfArctanhOfLinearTimesQuadraticPowerSubstitut
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule025FunctionOfArctanhOfLinearTimesQuadraticPowerSubstitution.heads], fun E _ =>
     rubi07_03_07Rule025FunctionOfArctanhOfLinearTimesQuadraticPowerSubstitution_holds_of_laws (.realWithHeads E) (.realWithHeads E) (.realWithHeads E)⟩
 
-theorem rubi07_03_07Rule025FunctionOfArctanhOfLinearTimesQuadraticPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule025FunctionOfArctanhOfLinearTimesQuadraticPowerSubstitution.heads rubi07_03_07Rule025FunctionOfArctanhOfLinearTimesQuadraticPowerSubstitution .complex :=
+theorem rubi07_03_07Rule025FunctionOfArctanhOfLinearTimesQuadraticPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule025FunctionOfArctanhOfLinearTimesQuadraticPowerSubstitution.heads rubi07_03_07Rule025FunctionOfArctanhOfLinearTimesQuadraticPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule025FunctionOfArctanhOfLinearTimesQuadraticPowerSubstitution.heads], fun E _ =>
     rubi07_03_07Rule025FunctionOfArctanhOfLinearTimesQuadraticPowerSubstitution_holds_of_laws (.complexWithHeads E) (.complexWithHeads E) (.complexWithHeads E)⟩
 
@@ -128,7 +130,7 @@ theorem rubi07_03_07Rule026FunctionOfArccothOfLinearTimesQuadraticPowerSubstitut
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule026FunctionOfArccothOfLinearTimesQuadraticPowerSubstitution.heads], fun E _ =>
     rubi07_03_07Rule026FunctionOfArccothOfLinearTimesQuadraticPowerSubstitution_holds_of_laws (.realWithHeads E) (.realWithHeads E) (.realWithHeads E)⟩
 
-theorem rubi07_03_07Rule026FunctionOfArccothOfLinearTimesQuadraticPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule026FunctionOfArccothOfLinearTimesQuadraticPowerSubstitution.heads rubi07_03_07Rule026FunctionOfArccothOfLinearTimesQuadraticPowerSubstitution .complex :=
+theorem rubi07_03_07Rule026FunctionOfArccothOfLinearTimesQuadraticPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule026FunctionOfArccothOfLinearTimesQuadraticPowerSubstitution.heads rubi07_03_07Rule026FunctionOfArccothOfLinearTimesQuadraticPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule026FunctionOfArccothOfLinearTimesQuadraticPowerSubstitution.heads], fun E _ =>
     rubi07_03_07Rule026FunctionOfArccothOfLinearTimesQuadraticPowerSubstitution_holds_of_laws (.complexWithHeads E) (.complexWithHeads E) (.complexWithHeads E)⟩
 

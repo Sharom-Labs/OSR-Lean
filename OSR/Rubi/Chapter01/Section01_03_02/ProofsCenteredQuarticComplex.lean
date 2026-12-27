@@ -231,7 +231,7 @@ private theorem centered_complex_thin (E : HeadInterpretation ℂ) (general posi
   · simpa only [centered_cut_eval, Function.comp_def, mul_one] using hderiv x hxF
 
 theorem centered_complex_holds (general positive : Bool) (σ : ℤ) (suffix : String) (hσ : (σ : ℂ) ≠ 0) :
-    (centeredQuarticComplexChart general positive σ suffix).HoldsForAllExponentsWithHeads [] .complex := by
+    (centeredQuarticComplexChart general positive σ suffix).HoldsOffAllCutsWithHeads [] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   have hx : (centeredQuarticRule general positive).x = "x" := by cases general <;> cases positive <;> rfl
   have hh : (centeredQuarticRule general positive).shape = .antideriv := by cases general <;> cases positive <;> rfl

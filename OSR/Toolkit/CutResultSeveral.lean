@@ -11,8 +11,8 @@ import OSR.Toolkit.InverseTangentSubstitution
 /-!
 # Rules over ℂ with several integrals in the result, off branch cuts
 
-The result is `A(x) + Σ kᵢ ∫ Hᵢ dx` with constants `kᵢ`.  `holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_near_point` reads the rule with logarithms that have a value
-only off their cut, and `holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point` reads it with the values of core v2, for results whose logarithms jump only inside
+The result is `A(x) + Σ kᵢ ∫ Hᵢ dx` with constants `kᵢ`.  `holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_near_point` reads the rule with logarithms that have a value
+only off their cut, and `holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point` reads it with the values of core v2, for results whose logarithms jump only inside
 the integrals.
 -/
 
@@ -62,7 +62,7 @@ end
 variable {hs : List HeadSemantics} {r : CalculusRule}
 
 /-- A rule with several integrals in its result, off the cuts of the functions in the integrand and in the result. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_near_point (hr : (decide (r.shape = .antiderivRec) && satisfiesOffCutRequirements r) = true)
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_near_point (hr : (decide (r.shape = .antiderivRec) && satisfiesOffCutRequirements r) = true)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.offCutComplex)
@@ -71,8 +71,8 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_near_
       (∀ᶠ v in 𝓝 t, TermIsDefined (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env r.x v) r.body ∧
         ∀ e ∈ r.offCutComplex, exprValue (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env r.x v) e ∈ Complex.slitPlane) →
       SeveralIntegralsReductionAt (complexAwayFromLogCut E) (powerAwayFromLogCut E) r.x r.integrals r.body r.result env t) :
-    r.HoldsForAllExponentsWithHeads hs .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence hr hsup hthin fun E hE env hc t hF hcut => by
+    r.HoldsOffAllCutsWithHeads hs .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence hr hsup hthin fun E hE env hc t hF hcut => by
     have L := InterpretationLaws.complex_away_from_log_cut E
     refine L.recurrence_several_at ?_
     filter_upwards [hF.eventually_nhds, hcut.eventually_nhds] with s h1 h2
@@ -81,7 +81,7 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_near_
     exact ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h3, fun e he => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1 ▸ h4 e he⟩
 
 /-- The same with the values of core v2: the cuts are used only where the proof needs them. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (hr : r.shape = .antiderivRec ∧ r.excluded = [] ∧ r.offCutComplex ≠ [])
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (hr : r.shape = .antiderivRec ∧ r.excluded = [] ∧ r.offCutComplex ≠ [])
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.offCutComplex)
@@ -91,14 +91,14 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_po
       (∀ e ∈ r.offCutComplex, exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env r.x t) e ∈
         Complex.slitPlane) →
       SeveralIntegralsReductionAt (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) r.x r.integrals r.body r.result env t) :
-    r.HoldsForAllExponentsWithHeads hs .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_recurrence hr hsup hthin fun E hE env hc t hF => by
+    r.HoldsOffAllCutsWithHeads hs .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_recurrence hr hsup hthin fun E hE env hc t hF => by
     have L := InterpretationLaws.complexWithHeads E
     refine L.recurrence_several_at (hF.mono fun s hs => ?_)
     exact h E hE env (L.allConditionsHold_of_conditions hc) s ((L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 hs.1) fun e he => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1 ▸ (hs.2 e he).2
 
 /-- A rule that rewrites the integrand, where the two integrands are equal off the cuts. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_rewriting {n : String} {H : Expr} (hr : r.shape = .antiderivRec ∧ r.excluded = [] ∧ r.offCutComplex ≠ [])
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_rewriting {n : String} {H : Expr} (hr : r.shape = .antiderivRec ∧ r.excluded = [] ∧ r.offCutComplex ≠ [])
     (hi : r.integrals = [(n, H)] ∧ r.result = .var n ∧ n ≠ r.x) (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.offCutComplex)
@@ -106,8 +106,8 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_rewriting {n : String} 
       (∀ e ∈ r.offCutComplex, exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env e ∈ Complex.slitPlane) →
       TermIsDefined (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env H ∧
         exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env H = exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env r.body) :
-    r.HoldsForAllExponentsWithHeads hs .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point hr hsup hthin fun E hE env _ t hF hcut => by
+    r.HoldsOffAllCutsWithHeads hs .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point hr hsup hthin fun E hE env _ t hF hcut => by
     obtain ⟨h1, h2⟩ := h E hE _ hF hcut
     rw [hi.1, hi.2.1]
     refine ⟨fun _ => 0, fun _ => 1, 0, fun v z => ?_, hasDerivAt_const _ _, fun i hi => ?_, fun z => trivial, ?_⟩

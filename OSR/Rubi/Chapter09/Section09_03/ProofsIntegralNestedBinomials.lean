@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.ProofsIntegralOuterFunctionPower
 public import OSR.Rubi.Chapter09.Section09_03.ProofsRules044To065ByRewriting
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralProductPower
 import OSR.Toolkit.LogarithmicDerivative
 import OSR.Toolkit.SubstitutionDomain
@@ -56,7 +58,7 @@ noncomputable def rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritin
 
 set_option maxHeartbeats 800000 in
 theorem rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingIntegralOuterOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingIntegralOuterOrder.heads rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingIntegralOuterOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingIntegralOuterOrder.heads rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingIntegralOuterOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingIntegralOuterOrder.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.reduction_holds_of_factor_derivative_zero (by decide) fun env hc t hN => ?_
@@ -87,7 +89,7 @@ noncomputable def rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinom
 
 set_option maxHeartbeats 800000 in
 theorem rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingIntegralOuterOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingIntegralOuterOrder.heads rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingIntegralOuterOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingIntegralOuterOrder.heads rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingIntegralOuterOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingIntegralOuterOrder.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.reduction_holds_of_factor_derivative_zero (by decide) fun env hc t hN => ?_

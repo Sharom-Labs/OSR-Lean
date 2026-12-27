@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_01_00_03.StatedRules001To014
 public import OSR.Rubi.Chapter04.Section04_05_01_01.StatedRules001To021
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
@@ -217,7 +219,7 @@ theorem rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingNondegenerate_holds_
 /-- #14 fails over `ℂ`: at `a = i`, `b = 1`, `m = 1/2`, `n = 0` and `cos (e + f x) = i`, the base
 `a sec` is `1`, but `a cos` is `-1`, on the branch cut. -/
 theorem rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingNondegenerate_not_holds_complex :
-    ¬rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingNondegenerate.HoldsForAllExponents .complex := by
+    ¬rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingNondegenerate.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   obtain ⟨z, hz⟩ := Complex.cos_surjective Complex.I
   have hsin : Complex.sin z ≠ 0 := by
@@ -260,10 +262,10 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_01_00_03Rule014SecPowerTimesCscPowerRewriting_holds_real : rubi04_01_00_03Rule014SecPowerTimesCscPowerRewriting.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingNondegenerate) rfl []
+theorem OSR.Rubi.rubi04_01_00_03Rule014SecPowerTimesCscPowerRewriting_holds_real : rubi04_01_00_03Rule014SecPowerTimesCscPowerRewriting.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingNondegenerate) rfl []
     (by simp [rubi04_01_00_03Rule014SecPowerTimesCscPowerRewriting, rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingNondegenerate]) (by simp)
-    rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingNondegenerate_holds_real
+    rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_01_00_03Rule014SecPowerTimesCscPowerRewriting_holds_real_integer_exponents : rubi04_01_00_03Rule014SecPowerTimesCscPowerRewriting.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingNondegenerate) rfl []

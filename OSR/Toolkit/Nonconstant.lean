@@ -268,8 +268,8 @@ theorem sharedIntegralReductionHoldsForAllExponents_off_cuts_of_complexAwayFromL
   simp only [evalWithPowers_complexAwayFromLogCut] at h3
   simpa only [evalWithPowers_undefinedOnBranchCutsOf] using h3
 
-/-- `holdsForAllExponentsWithHeads_awayFromBranchCuts` for this shape. -/
-theorem holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts {hs : List HeadSemantics} {r : CalculusRule}
+/-- `holdsOffAllCutsWithHeads_awayFromBranchCuts` for this shape. -/
+theorem holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts {hs : List HeadSemantics} {r : CalculusRule}
     (hr : (decide (r.shape = .antiderivShared) && r.excluded.isEmpty && !r.offCutComplex.isEmpty &&
       hasLogarithmFreeBinderBodies r.body && hasLogarithmFreeBinderBodies r.result && r.integrals.all (hasLogarithmFreeBinderBodies ·.2) &&
       allLogarithmArgumentsAreListed r.offCutComplex r.body && r.conditions.all isLogarithmFreeCondition) = true)
@@ -277,7 +277,7 @@ theorem holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts {hs : Lis
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.offCutComplex)
     (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → SharedIntegralReductionHoldsForAllExponents (complexAwayFromLogCut E)
-      (powerAwayFromLogCut E) r.x r.conditions r.body r.result r.integrals) : r.HoldsForAllExponentsWithHeads hs .complex := by
+      (powerAwayFromLogCut E) r.x r.conditions r.body r.result r.integrals) : r.HoldsOffAllCutsWithHeads hs .complex := by
   refine ⟨hsup, fun E hE => ?_⟩
   have h1 := hthin E hE
   simp only [Bool.and_eq_true, decide_eq_true_eq, List.isEmpty_iff,

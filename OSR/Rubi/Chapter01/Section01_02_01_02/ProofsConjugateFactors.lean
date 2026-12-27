@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedConjugateFactors
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.LocallyConstantSquares
 import OSR.Toolkit.PowerIdentities
@@ -104,14 +106,16 @@ theorem rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewriting
       ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected.heads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected.heads]) rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected.heads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected.heads]) rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected_holds_of_laws (InterpretationLaws.complexWithHeads E) (fun _ h => h)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected]))
 
+theorem rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected.heads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected .complex := .of_off_all_cuts (by decide) rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected_holds_off_all_cuts
+
 theorem rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingCorrected_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingCorrected.heads rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingCorrected .complex :=
-  rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected_holds_complex
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingCorrected.heads rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected_holds_off_all_cuts
 
 theorem rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected.heads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected
@@ -153,8 +157,8 @@ theorem rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenera
   rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected_holds_real
 
 /-- Instance: `a = c = d = e = m = p = 1`, `b = 2`, at `x = 1`. -/
-theorem rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected.heads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected.heads]) (fun E => ?_) (.inl rfl)
+theorem rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected.heads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected .complex := by
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected.heads]) (fun E => ?_) (.inl rfl)
     (fun E => rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected_holds_of_laws (InterpretationLaws.complexWithHeads E) (fun _ h => ?_)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected])))
   · intro env hc x hx
@@ -167,9 +171,11 @@ theorem rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewriting
     slope_values [rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected]
     exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1⟩
 
+theorem rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected.heads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected .complex := .of_off_all_cuts (by decide) rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected_holds_off_all_cuts
+
 /-- Instance: `a = c = d = e = m = p = 1`, `b = 2`, at `x = 1`. -/
 theorem rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected.heads rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected .complex :=
-  rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected_holds_complex
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected.heads rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected .complex := .of_off_all_cuts (by decide) <|
+  rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected_holds_off_all_cuts
 
 end OSR.Rubi

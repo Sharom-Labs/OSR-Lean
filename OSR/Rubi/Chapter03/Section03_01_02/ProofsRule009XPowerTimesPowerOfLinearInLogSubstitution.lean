@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_02.StatedRules001To011
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.BranchCutSubstitution
 import OSR.Toolkit.RealRule
@@ -24,8 +26,8 @@ def rubi03_01_02Rule009XPowerTimesPowerOfLinearInLogSubstitutionAwayFromBranchCu
 def rubi03_01_02Rule009XPowerTimesPowerOfLinearInLogSubstitutionAwayFromBranchCuts.heads : List HeadSemantics := []
 
 theorem rubi03_01_02Rule009XPowerTimesPowerOfLinearInLogSubstitutionAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_02Rule009XPowerTimesPowerOfLinearInLogSubstitutionAwayFromBranchCuts.heads rubi03_01_02Rule009XPowerTimesPowerOfLinearInLogSubstitutionAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule009XPowerTimesPowerOfLinearInLogSubstitutionAwayFromBranchCuts.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_02Rule009XPowerTimesPowerOfLinearInLogSubstitutionAwayFromBranchCuts.heads rubi03_01_02Rule009XPowerTimesPowerOfLinearInLogSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule009XPowerTimesPowerOfLinearInLogSubstitutionAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => substitutionHoldsForAllExponents_of_constant_factor_near (by decide) fun env H₀ => by
       have L := InterpretationLaws.complex_away_from_log_cut E

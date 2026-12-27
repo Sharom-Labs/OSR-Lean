@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Toolkit.MiscellaneousHyperbolic
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style

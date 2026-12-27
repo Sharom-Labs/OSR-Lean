@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_04_02.StatedRules030To042WithPowersOfQuadraticInCosOrSin
 public import OSR.Toolkit.RealNestedPowerReduction
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 /-! # Flatten the nested trigonometric power on its full real domain. -/
 
@@ -18,7 +20,7 @@ def rubi04_01_04_02Rule039SinPowerTimesPowerOfLinearInSinTimesQuadraticInSinRewr
     (nestedTrigBase .sin) "b" "p" "m" (nestedTrigWeight (nestedTrigBase .sin) true) (some (nestedTrigLinearWeight (nestedTrigBase .sin)))
 
 theorem rubi04_01_04_02Rule039SinPowerTimesPowerOfLinearInSinTimesQuadraticInSinRewritingAbsoluteBase_holds_real :
-    rubi04_01_04_02Rule039SinPowerTimesPowerOfLinearInSinTimesQuadraticInSinRewritingAbsoluteBase.HoldsForAllExponents .real := by
+    rubi04_01_04_02Rule039SinPowerTimesPowerOfLinearInSinTimesQuadraticInSinRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
   refine nestedRealPowerReduction_holds _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl ?_ (by decide)
   intro env t _
   simp only [nestedTrigBase,exprValue,Function.update_self,Function.update_of_ne (by decide : "e" ≠ "x"),
@@ -41,7 +43,7 @@ def rubi04_01_04_02Rule040CosPowerTimesPowerOfLinearInCosTimesQuadraticInCosRewr
     (nestedTrigBase .cos) "b" "p" "m" (nestedTrigWeight (nestedTrigBase .cos) true) (some (nestedTrigLinearWeight (nestedTrigBase .cos)))
 
 theorem rubi04_01_04_02Rule040CosPowerTimesPowerOfLinearInCosTimesQuadraticInCosRewritingAbsoluteBase_holds_real :
-    rubi04_01_04_02Rule040CosPowerTimesPowerOfLinearInCosTimesQuadraticInCosRewritingAbsoluteBase.HoldsForAllExponents .real := by
+    rubi04_01_04_02Rule040CosPowerTimesPowerOfLinearInCosTimesQuadraticInCosRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
   refine nestedRealPowerReduction_holds _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl ?_ (by decide)
   intro env t _
   simp only [nestedTrigBase,exprValue,Function.update_self,Function.update_of_ne (by decide : "e" ≠ "x"),
@@ -63,7 +65,7 @@ def rubi04_01_04_02Rule041SinPowerTimesPowerOfLinearInSinTimesQuadraticBinomialI
     (nestedTrigBase .sin) "b" "p" "m" (nestedTrigWeight (nestedTrigBase .sin) false) (some (nestedTrigLinearWeight (nestedTrigBase .sin)))
 
 theorem rubi04_01_04_02Rule041SinPowerTimesPowerOfLinearInSinTimesQuadraticBinomialInSinRewritingAbsoluteBase_holds_real :
-    rubi04_01_04_02Rule041SinPowerTimesPowerOfLinearInSinTimesQuadraticBinomialInSinRewritingAbsoluteBase.HoldsForAllExponents .real := by
+    rubi04_01_04_02Rule041SinPowerTimesPowerOfLinearInSinTimesQuadraticBinomialInSinRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
   refine nestedRealPowerReduction_holds _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl ?_ (by decide)
   intro env t _
   simp only [nestedTrigBase,exprValue,Function.update_self,Function.update_of_ne (by decide : "e" ≠ "x"),
@@ -86,7 +88,7 @@ def rubi04_01_04_02Rule042CosPowerTimesPowerOfLinearInCosTimesQuadraticBinomialI
     (nestedTrigBase .cos) "b" "p" "m" (nestedTrigWeight (nestedTrigBase .cos) false) (some (nestedTrigLinearWeight (nestedTrigBase .cos)))
 
 theorem rubi04_01_04_02Rule042CosPowerTimesPowerOfLinearInCosTimesQuadraticBinomialInCosRewritingAbsoluteBase_holds_real :
-    rubi04_01_04_02Rule042CosPowerTimesPowerOfLinearInCosTimesQuadraticBinomialInCosRewritingAbsoluteBase.HoldsForAllExponents .real := by
+    rubi04_01_04_02Rule042CosPowerTimesPowerOfLinearInCosTimesQuadraticBinomialInCosRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
   refine nestedRealPowerReduction_holds _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl ?_ (by decide)
   intro env t _
   simp only [nestedTrigBase,exprValue,Function.update_self,Function.update_of_ne (by decide : "e" ≠ "x"),

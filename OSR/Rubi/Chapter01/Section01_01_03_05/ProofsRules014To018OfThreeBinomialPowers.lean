@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_03_05.StatedRules001To018
 import Aesop.Frontend.Tactic
 import Aesop.Main
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01.Lemmas
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LiteralSubstitution
@@ -267,7 +269,7 @@ theorem rubi01_01_03_05Rule015ThreeBinomialPowersUnevaluated_holds_of_laws (I : 
 theorem rubi01_01_03_05Rule015ThreeBinomialPowersUnevaluated_holds_real : rubi01_01_03_05Rule015ThreeBinomialPowersUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_03_05Rule015ThreeBinomialPowersUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_03_05Rule015ThreeBinomialPowersUnevaluated_holds_complex : rubi01_01_03_05Rule015ThreeBinomialPowersUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_05Rule015ThreeBinomialPowersUnevaluated_holds_complex : rubi01_01_03_05Rule015ThreeBinomialPowersUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_05Rule015ThreeBinomialPowersUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -321,7 +323,7 @@ theorem rubi01_01_03_05Rule014ThreeBinomialPowersSubstitution_holds_of_laws (I :
 theorem rubi01_01_03_05Rule014ThreeBinomialPowersSubstitution_holds_real : rubi01_01_03_05Rule014ThreeBinomialPowersSubstitution.HoldsForAllExponents .real :=
   rubi01_01_03_05Rule014ThreeBinomialPowersSubstitution_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_03_05Rule014ThreeBinomialPowersSubstitution_holds_complex : rubi01_01_03_05Rule014ThreeBinomialPowersSubstitution.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_05Rule014ThreeBinomialPowersSubstitution_holds_complex : rubi01_01_03_05Rule014ThreeBinomialPowersSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_05Rule014ThreeBinomialPowersSubstitution_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -335,7 +337,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi01_01_03_05Rule016ThreePowersOfBinomialInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_03_05Rule016ThreePowersOfBinomialInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi01_01_03_05Rule016ThreePowersOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_03_05Rule016ThreePowersOfBinomialInLinearSubstitution .complex :=
+theorem rubi01_01_03_05Rule016ThreePowersOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_03_05Rule016ThreePowersOfBinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end

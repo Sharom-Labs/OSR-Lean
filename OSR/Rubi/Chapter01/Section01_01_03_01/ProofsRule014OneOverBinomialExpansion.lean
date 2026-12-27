@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.Toolkit.LinearCombinationRoots
@@ -79,7 +80,7 @@ theorem rubi01_01_03_01Rule014OneOverBinomialExpansion_holds_of_laws [CharZero �
 theorem rubi01_01_03_01Rule014OneOverBinomialExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule014OneOverBinomialExpansion.heads rubi01_01_03_01Rule014OneOverBinomialExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule014OneOverBinomialExpansion.heads], fun E _ => rubi01_01_03_01Rule014OneOverBinomialExpansion_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)⟩
 
-theorem rubi01_01_03_01Rule014OneOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule014OneOverBinomialExpansion.heads rubi01_01_03_01Rule014OneOverBinomialExpansion .complex :=
+theorem rubi01_01_03_01Rule014OneOverBinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_01Rule014OneOverBinomialExpansion.heads rubi01_01_03_01Rule014OneOverBinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule014OneOverBinomialExpansion.heads], fun E _ => rubi01_01_03_01Rule014OneOverBinomialExpansion_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)⟩
 
 end

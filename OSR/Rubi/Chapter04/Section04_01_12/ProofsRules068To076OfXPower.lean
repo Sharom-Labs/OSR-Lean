@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules005To076
 public import OSR.Toolkit.ImaginaryVariable
 public import OSR.Toolkit.MonomialPower
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.FactorReduction
 import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.SubstitutionRule
@@ -23,13 +25,13 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi04_01_12Rule075XPowerTimesPowerOfLinearInSinOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule075XPowerTimesPowerOfLinearInSinOfBinomialUnevaluated.heads rubi04_01_12Rule075XPowerTimesPowerOfLinearInSinOfBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule075XPowerTimesPowerOfLinearInSinOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi04_01_12Rule075XPowerTimesPowerOfLinearInSinOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule075XPowerTimesPowerOfLinearInSinOfBinomialUnevaluated.heads rubi04_01_12Rule075XPowerTimesPowerOfLinearInSinOfBinomialUnevaluated .complex :=
+theorem rubi04_01_12Rule075XPowerTimesPowerOfLinearInSinOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule075XPowerTimesPowerOfLinearInSinOfBinomialUnevaluated.heads rubi04_01_12Rule075XPowerTimesPowerOfLinearInSinOfBinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule075XPowerTimesPowerOfLinearInSinOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi04_01_12Rule076XPowerTimesPowerOfLinearInCosOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule076XPowerTimesPowerOfLinearInCosOfBinomialUnevaluated.heads rubi04_01_12Rule076XPowerTimesPowerOfLinearInCosOfBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule076XPowerTimesPowerOfLinearInCosOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi04_01_12Rule076XPowerTimesPowerOfLinearInCosOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule076XPowerTimesPowerOfLinearInCosOfBinomialUnevaluated.heads rubi04_01_12Rule076XPowerTimesPowerOfLinearInCosOfBinomialUnevaluated .complex :=
+theorem rubi04_01_12Rule076XPowerTimesPowerOfLinearInCosOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule076XPowerTimesPowerOfLinearInCosOfBinomialUnevaluated.heads rubi04_01_12Rule076XPowerTimesPowerOfLinearInCosOfBinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule076XPowerTimesPowerOfLinearInCosOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 end
@@ -396,7 +398,7 @@ theorem rubi04_01_12Rule073XPowerTimesSinOfBinomialExpansion_holds_of_laws [Char
   refine eq_of_eq_add_mul_sub (-(P.pow (e * x) m * I.sin (c + d * P.pow x n))) hq1 ?_
   ring
 
-theorem rubi04_01_12Rule073XPowerTimesSinOfBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule073XPowerTimesSinOfBinomialExpansion.heads rubi04_01_12Rule073XPowerTimesSinOfBinomialExpansion .complex :=
+theorem rubi04_01_12Rule073XPowerTimesSinOfBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule073XPowerTimesSinOfBinomialExpansion.heads rubi04_01_12Rule073XPowerTimesSinOfBinomialExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule073XPowerTimesSinOfBinomialExpansion.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_01_12Rule073XPowerTimesSinOfBinomialExpansion.heads]) rubi04_01_12Rule073XPowerTimesSinOfBinomialExpansion (by decide) (by decide)
       (rubi04_01_12Rule073XPowerTimesSinOfBinomialExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
@@ -428,7 +430,7 @@ theorem rubi04_01_12Rule074XPowerTimesCosOfBinomialExpansion_holds_of_laws [Char
   refine eq_of_eq_add_mul_sub ((P.pow (e * x) m) / 2) (H.exp hq1 (v := c * ι + d * ι * P.pow x n) (u := c + d * P.pow x n) (by ring)) ?_
   ring
 
-theorem rubi04_01_12Rule074XPowerTimesCosOfBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule074XPowerTimesCosOfBinomialExpansion.heads rubi04_01_12Rule074XPowerTimesCosOfBinomialExpansion .complex :=
+theorem rubi04_01_12Rule074XPowerTimesCosOfBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule074XPowerTimesCosOfBinomialExpansion.heads rubi04_01_12Rule074XPowerTimesCosOfBinomialExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule074XPowerTimesCosOfBinomialExpansion.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_01_12Rule074XPowerTimesCosOfBinomialExpansion.heads]) rubi04_01_12Rule074XPowerTimesCosOfBinomialExpansion (by decide) (by decide)
       (rubi04_01_12Rule074XPowerTimesCosOfBinomialExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩

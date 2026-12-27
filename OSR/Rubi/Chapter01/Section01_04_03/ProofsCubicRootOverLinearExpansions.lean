@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedRules001To063
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.SubstitutionDomain
 
@@ -44,7 +46,7 @@ theorem rubi01_04_03Rule049SqrtCubicBinomialOverLinearExpansion_holds_real :
 
 /-- Instance: `a = 2`, `b = c = d = 1`, at `x = I`. -/
 theorem rubi01_04_03Rule049SqrtCubicBinomialOverLinearExpansion_holds_complex :
-    (cubic49).HoldsForAllExponents .complex :=
+    (cubic49).HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_04_03Rule049SqrtCubicBinomialOverLinearExpansion_holds_of_laws InterpretationLaws.complex .complex
 
 local notation "cubic34" => rubi01_04_03Rule034OneOverProductOfLinearAndSqrtCubicBinomialExpansion
@@ -100,7 +102,7 @@ theorem rubi01_04_03Rule034OneOverProductOfLinearAndSqrtCubicBinomialExpansion_h
 
 /-- Instance: `a = c = d = 1`, `b = 4`, at `x = 0`. -/
 theorem rubi01_04_03Rule034OneOverProductOfLinearAndSqrtCubicBinomialExpansion_holds_complex :
-    (cubic34).HoldsForAllExponents .complex :=
+    (cubic34).HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_04_03Rule034OneOverProductOfLinearAndSqrtCubicBinomialExpansion_holds_of_laws InterpretationLaws.complex
 
 /-- Instance: `a = c = d = 1`, `b = 10 + 6 √3`, at `x = 0`. -/
@@ -110,7 +112,7 @@ theorem rubi01_04_03Rule035OneOverProductOfLinearAndSqrtCubicBinomialExpansion_h
 
 /-- Instance: `a = c = d = 1`, `b = 10 + 6 √3`, at `x = 0`. -/
 theorem rubi01_04_03Rule035OneOverProductOfLinearAndSqrtCubicBinomialExpansion_holds_complex :
-    (cubic35).HoldsForAllExponents .complex :=
+    (cubic35).HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_04_03Rule035OneOverProductOfLinearAndSqrtCubicBinomialExpansion_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

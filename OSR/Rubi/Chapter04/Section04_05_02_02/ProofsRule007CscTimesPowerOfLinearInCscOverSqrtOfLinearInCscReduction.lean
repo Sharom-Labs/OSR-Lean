@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules001To044
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -138,7 +140,7 @@ theorem rubi04_05_02_02Rule007CscTimesPowerOfLinearInCscOverSqrtOfLinearInCscRed
 
 theorem rubi04_05_02_02Rule007CscTimesPowerOfLinearInCscOverSqrtOfLinearInCscReduction_holds_real : rubi04_05_02_02Rule007CscTimesPowerOfLinearInCscOverSqrtOfLinearInCscReduction.HoldsForAllExponents .real := rubi04_05_02_02Rule007CscTimesPowerOfLinearInCscOverSqrtOfLinearInCscReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_05_02_02Rule007CscTimesPowerOfLinearInCscOverSqrtOfLinearInCscReduction_holds_complex : rubi04_05_02_02Rule007CscTimesPowerOfLinearInCscOverSqrtOfLinearInCscReduction.HoldsForAllExponents .complex :=
+theorem rubi04_05_02_02Rule007CscTimesPowerOfLinearInCscOverSqrtOfLinearInCscReduction_holds_complex : rubi04_05_02_02Rule007CscTimesPowerOfLinearInCscOverSqrtOfLinearInCscReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_05_02_02Rule007CscTimesPowerOfLinearInCscOverSqrtOfLinearInCscReduction_holds_of_laws InterpretationLaws.complex
 
 end

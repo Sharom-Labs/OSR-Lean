@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_05.StatedRules009To024AndVersion4_16Rule010
 public import OSR.Toolkit.LinearCombinationPolynomials
 public import OSR.Toolkit.RootSubstitution
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LinearCombinationSums
@@ -39,7 +41,7 @@ theorem rubi01_02_03_05Rule024PolynomialInLinearPowerTimesPowerOfTrinomialInLine
 theorem rubi01_02_03_05Rule024PolynomialInLinearPowerTimesPowerOfTrinomialInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule024PolynomialInLinearPowerTimesPowerOfTrinomialInLinearSubstitution.heads rubi01_02_03_05Rule024PolynomialInLinearPowerTimesPowerOfTrinomialInLinearSubstitution .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_05Rule024PolynomialInLinearPowerTimesPowerOfTrinomialInLinearSubstitution.heads, Heads.isPolynomial], fun E _ => rubi01_02_03_05Rule024PolynomialInLinearPowerTimesPowerOfTrinomialInLinearSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E)⟩
 
-theorem rubi01_02_03_05Rule024PolynomialInLinearPowerTimesPowerOfTrinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule024PolynomialInLinearPowerTimesPowerOfTrinomialInLinearSubstitution.heads rubi01_02_03_05Rule024PolynomialInLinearPowerTimesPowerOfTrinomialInLinearSubstitution .complex :=
+theorem rubi01_02_03_05Rule024PolynomialInLinearPowerTimesPowerOfTrinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule024PolynomialInLinearPowerTimesPowerOfTrinomialInLinearSubstitution.heads rubi01_02_03_05Rule024PolynomialInLinearPowerTimesPowerOfTrinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_05Rule024PolynomialInLinearPowerTimesPowerOfTrinomialInLinearSubstitution.heads, Heads.isPolynomial], fun E _ => rubi01_02_03_05Rule024PolynomialInLinearPowerTimesPowerOfTrinomialInLinearSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)⟩
 
 end
@@ -66,7 +68,7 @@ theorem rubi01_02_03_05Rule018PolynomialTimesTrinomialPowerSubstitution_holds_re
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_02_03_05Rule018PolynomialTimesTrinomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_02_03_05Rule018PolynomialTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule018PolynomialTimesTrinomialPowerSubstitution.heads rubi01_02_03_05Rule018PolynomialTimesTrinomialPowerSubstitution .complex :=
+theorem rubi01_02_03_05Rule018PolynomialTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule018PolynomialTimesTrinomialPowerSubstitution.heads rubi01_02_03_05Rule018PolynomialTimesTrinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_05Rule018PolynomialTimesTrinomialPowerSubstitution.heads, Heads.isPolynomial, Heads.denominator], fun E hE => rubi01_02_03_05Rule018PolynomialTimesTrinomialPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_02_03_05Rule018PolynomialTimesTrinomialPowerSubstitution.heads]) _ rfl)⟩
@@ -98,7 +100,7 @@ theorem rubi01_02_03_05Rule023PolynomialTimesTrinomialPowerRewriting_holds_of_la
 theorem rubi01_02_03_05Rule023PolynomialTimesTrinomialPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule023PolynomialTimesTrinomialPowerRewriting.heads rubi01_02_03_05Rule023PolynomialTimesTrinomialPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_05Rule023PolynomialTimesTrinomialPowerRewriting.heads], fun E _ => rubi01_02_03_05Rule023PolynomialTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_03_05Rule023PolynomialTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule023PolynomialTimesTrinomialPowerRewriting.heads rubi01_02_03_05Rule023PolynomialTimesTrinomialPowerRewriting .complex :=
+theorem rubi01_02_03_05Rule023PolynomialTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule023PolynomialTimesTrinomialPowerRewriting.heads rubi01_02_03_05Rule023PolynomialTimesTrinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_05Rule023PolynomialTimesTrinomialPowerRewriting.heads], fun E _ => rubi01_02_03_05Rule023PolynomialTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi01_02_03_05Version4_16Rule010PolynomialInXPowerOverTrinomialRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -118,7 +120,7 @@ theorem rubi01_02_03_05Version4_16Rule010PolynomialInXPowerOverTrinomialRewritin
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_05Version4_16Rule010PolynomialInXPowerOverTrinomialRewriting.heads, Heads.isPolynomial],
       fun E _ => rubi01_02_03_05Version4_16Rule010PolynomialInXPowerOverTrinomialRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_03_05Version4_16Rule010PolynomialInXPowerOverTrinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Version4_16Rule010PolynomialInXPowerOverTrinomialRewriting.heads rubi01_02_03_05Version4_16Rule010PolynomialInXPowerOverTrinomialRewriting .complex :=
+theorem rubi01_02_03_05Version4_16Rule010PolynomialInXPowerOverTrinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Version4_16Rule010PolynomialInXPowerOverTrinomialRewriting.heads rubi01_02_03_05Version4_16Rule010PolynomialInXPowerOverTrinomialRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_05Version4_16Rule010PolynomialInXPowerOverTrinomialRewriting.heads, Heads.isPolynomial],
       fun E _ => rubi01_02_03_05Version4_16Rule010PolynomialInXPowerOverTrinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -168,7 +170,7 @@ theorem rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting_holds_real 
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree,
       Heads.finiteSum], fun E hE => rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting_holds_of_laws (PolynomialLawsNearPoint.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting.heads]) _ rfl) (hE Heads.finiteSum (by simp [rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting.heads]) _ rfl)⟩
 
-theorem rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting.heads rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting .complex :=
+theorem rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting.heads rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree,
       Heads.finiteSum], fun E hE => rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting.heads]) _ rfl) (hE Heads.finiteSum (by simp [rubi01_02_03_05Rule016PolynomialTimesTrinomialPowerRewriting.heads]) _ rfl)⟩
 

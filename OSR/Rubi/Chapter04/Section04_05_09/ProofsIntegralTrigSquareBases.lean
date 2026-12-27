@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_09.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralSquaredBase
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantSlope
@@ -29,7 +31,7 @@ noncomputable def rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewriting
 
 set_option maxHeartbeats 1000000 in
 theorem rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewritingIntegralSquareOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewritingIntegralSquareOrder.heads rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewritingIntegralSquareOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewritingIntegralSquareOrder.heads rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewritingIntegralSquareOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewritingIntegralSquareOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
@@ -120,7 +122,7 @@ noncomputable def rubi04_05_09Rule003PowerOfTrinomialInSecRewritingIntegralSquar
 
 set_option maxHeartbeats 1000000 in
 theorem rubi04_05_09Rule003PowerOfTrinomialInSecRewritingIntegralSquareOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_09Rule003PowerOfTrinomialInSecRewritingIntegralSquareOrder.heads rubi04_05_09Rule003PowerOfTrinomialInSecRewritingIntegralSquareOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_09Rule003PowerOfTrinomialInSecRewritingIntegralSquareOrder.heads rubi04_05_09Rule003PowerOfTrinomialInSecRewritingIntegralSquareOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_05_09Rule003PowerOfTrinomialInSecRewritingIntegralSquareOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_06.Lemmas
 public import OSR.Rubi.Chapter08.Section08_06.LemmasGammaAndIncompleteGammaPowers
 public import OSR.Rubi.Chapter08.Section08_06.StatedRules001To025
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
@@ -182,7 +184,7 @@ theorem rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormWithOrderDomainCondi
 
 /-- RUBI 8.6 #6 with compatible order domains, over ℂ. -/
 theorem rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormWithOrderDomainConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormWithOrderDomainConditions.heads
-    rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormWithOrderDomainConditions .complex :=
+    rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormWithOrderDomainConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormWithOrderDomainConditions.heads, rubi08_06Rule007XPowerTimesIncompleteGammaClosedForm.heads, Heads.incompleteGamma],
     fun E hE => rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormWithOrderDomainConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
       (Section08_06.IncompleteGammaDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_06Rule007XPowerTimesIncompleteGammaClosedFormWithOrderDomainConditions.heads,

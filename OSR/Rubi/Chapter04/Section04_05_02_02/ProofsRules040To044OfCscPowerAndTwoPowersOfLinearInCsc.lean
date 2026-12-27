@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules001To044
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.FractionalRoots
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantTrigonometric
@@ -38,7 +40,7 @@ theorem rubi04_05_02_02Rule044CscPowerTimesTwoPowersOfLinearInCscUnevaluated_hol
 theorem rubi04_05_02_02Rule044CscPowerTimesTwoPowersOfLinearInCscUnevaluated_holds_real : rubi04_05_02_02Rule044CscPowerTimesTwoPowersOfLinearInCscUnevaluated.HoldsForAllExponents .real :=
   rubi04_05_02_02Rule044CscPowerTimesTwoPowersOfLinearInCscUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_05_02_02Rule044CscPowerTimesTwoPowersOfLinearInCscUnevaluated_holds_complex : rubi04_05_02_02Rule044CscPowerTimesTwoPowersOfLinearInCscUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_05_02_02Rule044CscPowerTimesTwoPowersOfLinearInCscUnevaluated_holds_complex : rubi04_05_02_02Rule044CscPowerTimesTwoPowersOfLinearInCscUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_02_02Rule044CscPowerTimesTwoPowersOfLinearInCscUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -219,8 +221,8 @@ theorem rubi04_05_02_02Rule042CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFr
 /-- Instance: `a = d = 2`, `b = c = f = 1`, `e = π/2 − 1`, `x = 1`,
 `m = n = 1/2`, and `p = −2`. Both new bases are `3`. -/
 theorem rubi04_05_02_02Rule042CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_02Rule042CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.heads rubi04_05_02_02Rule042CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_02Rule042CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.heads rubi04_05_02_02Rule042CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi04_05_02_02Rule042CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.heads])
     rubi04_05_02_02Rule042CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (Or.inl rfl)
     fun E => rubi04_05_02_02Rule042CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_holds_of_laws E

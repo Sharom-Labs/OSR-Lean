@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedOffCutFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralScaledReciprocal
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.ReciprocalTrigCutInstances
@@ -24,7 +26,7 @@ noncomputable def rubi04_01_01_03Rule029CotPowerTimesPowerOfLinearInSinRewriting
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_01_01_03Rule029CotPowerTimesPowerOfLinearInSinRewritingIntegralReciprocalOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_03Rule029CotPowerTimesPowerOfLinearInSinRewritingIntegralReciprocalOrder.heads rubi04_01_01_03Rule029CotPowerTimesPowerOfLinearInSinRewritingIntegralReciprocalOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_03Rule029CotPowerTimesPowerOfLinearInSinRewritingIntegralReciprocalOrder.heads rubi04_01_01_03Rule029CotPowerTimesPowerOfLinearInSinRewritingIntegralReciprocalOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_01_01_03Rule029CotPowerTimesPowerOfLinearInSinRewritingIntegralReciprocalOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules014To015
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.Hypergeometric2F1Calc
@@ -20,7 +22,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- `rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedForm` over ℂ, off the branch cut of the hypergeometric function. -/
-theorem rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedForm.heads rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedForm .complex := by
+theorem rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedForm.heads rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedForm .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedForm.heads, Heads.hypergeometric2F1], fun E hE => ?_⟩
   have K := PowerDerivativeLaws.complexWithHeads E
   have R := SquareRootLaws.complex E

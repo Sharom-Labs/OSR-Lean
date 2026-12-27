@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedConstantFactor
 public import OSR.Toolkit.LocallyConstantScale
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public section
@@ -51,8 +53,8 @@ theorem rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting_
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting.heads rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1)))))
+theorem rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting.heads rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting .complex :=
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1)))))
       (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1)))))
       (.app2 .add (.int 1) (.app2 .mul (.var "d") (.pow (.app2 .mul (.var "c") (.var "x"))
         (.int (-1)))))
@@ -62,5 +64,7 @@ theorem rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting_
       (.var "p")
     (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting.heads]) (fun E => rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting_integrand_splits (InterpretationLaws.complexWithHeads E))
     fun E => rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (equalValuesAwayFromCut_complex E _ _)
+
+theorem rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting.heads rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting .complex := .of_off_all_cuts (by decide) rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting_holds_off_all_cuts
 
 end OSR.Rubi

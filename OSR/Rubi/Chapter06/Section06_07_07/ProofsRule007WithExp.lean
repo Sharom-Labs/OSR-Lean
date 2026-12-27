@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
 import Mathlib.Tactic.Linter.Style
@@ -247,7 +248,7 @@ theorem rubi06_07_07Rule007ExpTimesSinhPowerReduction_not_holds_real : ¬rubi06_
 /-- 6.7.7 #7 fails over `ℂ` at `F = 2`, `b = c = 1`, `d = 1`, `n = -3`, `a = e = 0`: the result
   divides by
 `e`. -/
-theorem rubi06_07_07Rule007ExpTimesSinhPowerReduction_not_holds_complex : ¬rubi06_07_07Rule007ExpTimesSinhPowerReduction.HoldsForAllExponents .complex := by
+theorem rubi06_07_07Rule007ExpTimesSinhPowerReduction_not_holds_off_all_cuts : ¬rubi06_07_07Rule007ExpTimesSinhPowerReduction.HoldsOffAllCuts .complex := by
   let env : String → ℂ := fun s => if s = "F" then 2 else if s = "b" ∨ s = "c" then 1 else
     if s = "d" then 1 else if s = "n" then -3 else 0
   refine rubi06_07_07Rule007ExpTimesSinhPowerReduction_not_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex env ?_ (by simp [env]) ?_

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_02.ProofsCenteredQuarticComplex
 
 @[expose] public section
@@ -16,8 +17,8 @@ def rubi01_03_02Rule010QuadraticOverQuarticClosedFormComplexLogarithm : Calculus
 
 def rubi01_03_02Rule010QuadraticOverQuarticClosedFormComplexLogarithm.heads : List HeadSemantics := []
 
-theorem rubi01_03_02Rule010QuadraticOverQuarticClosedFormComplexLogarithm_holds_complex :
-    rubi01_03_02Rule010QuadraticOverQuarticClosedFormComplexLogarithm.HoldsForAllExponentsWithHeads rubi01_03_02Rule010QuadraticOverQuarticClosedFormComplexLogarithm.heads .complex :=
+theorem rubi01_03_02Rule010QuadraticOverQuarticClosedFormComplexLogarithm_holds_off_all_cuts :
+    rubi01_03_02Rule010QuadraticOverQuarticClosedFormComplexLogarithm.HoldsOffAllCutsWithHeads rubi01_03_02Rule010QuadraticOverQuarticClosedFormComplexLogarithm.heads .complex :=
   centered_complex_holds true true 1 _ (by norm_num)
 
 theorem rubi01_03_02Rule010QuadraticOverQuarticClosedFormComplexLogarithm_applies_complex (E : HeadInterpretation ℂ) :
@@ -35,8 +36,8 @@ def rubi01_03_02Rule010QuadraticOverQuarticClosedFormNegativeComplexLogarithm : 
 
 def rubi01_03_02Rule010QuadraticOverQuarticClosedFormNegativeComplexLogarithm.heads : List HeadSemantics := []
 
-theorem rubi01_03_02Rule010QuadraticOverQuarticClosedFormNegativeComplexLogarithm_holds_complex :
-    rubi01_03_02Rule010QuadraticOverQuarticClosedFormNegativeComplexLogarithm.HoldsForAllExponentsWithHeads rubi01_03_02Rule010QuadraticOverQuarticClosedFormNegativeComplexLogarithm.heads .complex :=
+theorem rubi01_03_02Rule010QuadraticOverQuarticClosedFormNegativeComplexLogarithm_holds_off_all_cuts :
+    rubi01_03_02Rule010QuadraticOverQuarticClosedFormNegativeComplexLogarithm.HoldsOffAllCutsWithHeads rubi01_03_02Rule010QuadraticOverQuarticClosedFormNegativeComplexLogarithm.heads .complex :=
   centered_complex_holds true true (-1) _ (by norm_num)
 
 theorem rubi01_03_02Rule010QuadraticOverQuarticClosedFormNegativeComplexLogarithm_applies_complex (E : HeadInterpretation ℂ) :
@@ -54,8 +55,8 @@ def rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormComplexLogarithm : 
 
 def rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormComplexLogarithm.heads : List HeadSemantics := []
 
-theorem rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormComplexLogarithm_holds_complex :
-    rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormComplexLogarithm.HoldsForAllExponentsWithHeads rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormComplexLogarithm.heads .complex :=
+theorem rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormComplexLogarithm_holds_off_all_cuts :
+    rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormComplexLogarithm.HoldsOffAllCutsWithHeads rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormComplexLogarithm.heads .complex :=
   centered_complex_holds false true 1 _ (by norm_num)
 
 theorem rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormComplexLogarithm_applies_complex (E : HeadInterpretation ℂ) :
@@ -73,8 +74,8 @@ def rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormNegativeComplexLoga
 
 def rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm.heads : List HeadSemantics := []
 
-theorem rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm_holds_complex :
-    rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm.HoldsForAllExponentsWithHeads rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm.heads .complex :=
+theorem rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm_holds_off_all_cuts :
+    rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm.HoldsOffAllCutsWithHeads rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm.heads .complex :=
   centered_complex_holds false true (-1) _ (by norm_num)
 
 theorem rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm_applies_complex (E : HeadInterpretation ℂ) :
@@ -92,8 +93,8 @@ def rubi01_03_02Rule012QuadraticOverQuarticClosedFormComplexLogarithm : Calculus
 
 def rubi01_03_02Rule012QuadraticOverQuarticClosedFormComplexLogarithm.heads : List HeadSemantics := []
 
-theorem rubi01_03_02Rule012QuadraticOverQuarticClosedFormComplexLogarithm_holds_complex :
-    rubi01_03_02Rule012QuadraticOverQuarticClosedFormComplexLogarithm.HoldsForAllExponentsWithHeads rubi01_03_02Rule012QuadraticOverQuarticClosedFormComplexLogarithm.heads .complex :=
+theorem rubi01_03_02Rule012QuadraticOverQuarticClosedFormComplexLogarithm_holds_off_all_cuts :
+    rubi01_03_02Rule012QuadraticOverQuarticClosedFormComplexLogarithm.HoldsOffAllCutsWithHeads rubi01_03_02Rule012QuadraticOverQuarticClosedFormComplexLogarithm.heads .complex :=
   centered_complex_holds true false 1 _ (by norm_num)
 
 theorem rubi01_03_02Rule012QuadraticOverQuarticClosedFormComplexLogarithm_applies_complex (E : HeadInterpretation ℂ) :
@@ -111,8 +112,8 @@ def rubi01_03_02Rule012QuadraticOverQuarticClosedFormNegativeComplexLogarithm : 
 
 def rubi01_03_02Rule012QuadraticOverQuarticClosedFormNegativeComplexLogarithm.heads : List HeadSemantics := []
 
-theorem rubi01_03_02Rule012QuadraticOverQuarticClosedFormNegativeComplexLogarithm_holds_complex :
-    rubi01_03_02Rule012QuadraticOverQuarticClosedFormNegativeComplexLogarithm.HoldsForAllExponentsWithHeads rubi01_03_02Rule012QuadraticOverQuarticClosedFormNegativeComplexLogarithm.heads .complex :=
+theorem rubi01_03_02Rule012QuadraticOverQuarticClosedFormNegativeComplexLogarithm_holds_off_all_cuts :
+    rubi01_03_02Rule012QuadraticOverQuarticClosedFormNegativeComplexLogarithm.HoldsOffAllCutsWithHeads rubi01_03_02Rule012QuadraticOverQuarticClosedFormNegativeComplexLogarithm.heads .complex :=
   centered_complex_holds true false (-1) _ (by norm_num)
 
 theorem rubi01_03_02Rule012QuadraticOverQuarticClosedFormNegativeComplexLogarithm_applies_complex (E : HeadInterpretation ℂ) :
@@ -130,8 +131,8 @@ def rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormComplexLogarithm : 
 
 def rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormComplexLogarithm.heads : List HeadSemantics := []
 
-theorem rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormComplexLogarithm_holds_complex :
-    rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormComplexLogarithm.HoldsForAllExponentsWithHeads rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormComplexLogarithm.heads .complex :=
+theorem rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormComplexLogarithm_holds_off_all_cuts :
+    rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormComplexLogarithm.HoldsOffAllCutsWithHeads rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormComplexLogarithm.heads .complex :=
   centered_complex_holds false false 1 _ (by norm_num)
 
 theorem rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormComplexLogarithm_applies_complex (E : HeadInterpretation ℂ) :
@@ -149,8 +150,8 @@ def rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormNegativeComplexLoga
 
 def rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm.heads : List HeadSemantics := []
 
-theorem rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm_holds_complex :
-    rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm.HoldsForAllExponentsWithHeads rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm.heads .complex :=
+theorem rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm_holds_off_all_cuts :
+    rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm.HoldsOffAllCutsWithHeads rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm.heads .complex :=
   centered_complex_holds false false (-1) _ (by norm_num)
 
 theorem rubi01_03_02Rule013QuadraticBinomialOverQuarticClosedFormNegativeComplexLogarithm_applies_complex (E : HeadInterpretation ℂ) :

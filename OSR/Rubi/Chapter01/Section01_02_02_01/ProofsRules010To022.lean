@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules002To042AndVersion4_16Rules001To004
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationNear
@@ -62,7 +64,7 @@ theorem rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate_holds_real : Ca
       Int.cast_one, Real.rpow_neg_one, Real.rpow_ofNat]
     exact d
 /-- Instance: `b = c = 1` and `x = 1`. -/
-theorem rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate.heads rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate .complex := by
+theorem rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate.heads rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate.heads], fun E _ => ⟨?_, ?_⟩⟩
   · intro env hc t _ e' he'
     obtain rfl := List.mem_singleton.1 he'
@@ -234,7 +236,7 @@ def rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting
   id := rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting.id ++ "RealConstantsNondegenerate"
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")), .eq (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0), .or (.int (.var "p")) (.gt (.var "a") (.int 0)), .or (.int (.var "p")) (.gt (.var "d") (.int 0)), .or (.int (.var "p")) (.gt (.int 0) (.var "c")), .or (.int (.var "p")) (.gt (.pow (.var "e") (.int 2)) (.int 0)), .ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]}
 
-theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerate_holds_complex : rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerate.HoldsForAllExponents .complex := by
+theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerate_holds_off_all_cuts : rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerate.HoldsOffAllCuts .complex := by
   refine InterpretationLaws.complex.reduction_holds (derivative% rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerate) rfl (by decide)
     fun env hc x hF => ?_
   simp only [rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerate, rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting, List.cons_append, List.nil_append,     AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
@@ -278,5 +280,7 @@ theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewri
     (a * d⁻¹ + c * e⁻¹ * PowerExtension.complex.pow x n) ^ p = u * (d + e * PowerExtension.complex.pow x n) ^ q *
     (a + b * PowerExtension.complex.pow x n + c * PowerExtension.complex.pow x n ^ 2) ^ p
   linear_combination u * k3
+
+theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerate_holds_complex : rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerate_holds_off_all_cuts
 
 end OSR.Rubi

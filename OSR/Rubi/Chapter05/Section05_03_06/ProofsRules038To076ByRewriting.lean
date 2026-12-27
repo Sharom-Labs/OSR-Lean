@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules019To040OfExpOfArctanTimesXPowersOrOfLinear
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules072To077AndVersion4_16Rule033WithExpOfArccotOrArccothOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.BranchCutSubstitution
 import OSR.Toolkit.ConjugatePowers
@@ -58,8 +60,8 @@ private theorem Section05_03_06.half_I_mul_is_real_and_abs_le_one {n : ℂ} (h1 
   exact ⟨by rw [b2, mul_zero], abs_le.2 ⟨by linarith, by linarith⟩⟩
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_06Rule038XPowerTimesExpOfArctanOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule038XPowerTimesExpOfArctanOfLinearSubstitution.heads rubi05_03_06Rule038XPowerTimesExpOfArctanOfLinearSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule038XPowerTimesExpOfArctanOfLinearSubstitution.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule038XPowerTimesExpOfArctanOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule038XPowerTimesExpOfArctanOfLinearSubstitution.heads rubi05_03_06Rule038XPowerTimesExpOfArctanOfLinearSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule038XPowerTimesExpOfArctanOfLinearSubstitution.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E hE => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule038XPowerTimesExpOfArctanOfLinearSubstitution.heads) (by simp [rubi05_03_06Rule038XPowerTimesExpOfArctanOfLinearSubstitution.heads]) hE
@@ -193,8 +195,8 @@ def rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionCorrected : Ca
 noncomputable def rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionCorrected.heads : List HeadSemantics := [OSR.Heads.imaginaryUnit]
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionCorrected.heads rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionCorrected .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionCorrected.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionCorrected.heads rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionCorrected .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionCorrected.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E hE => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionCorrected.heads) (by simp [rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionCorrected.heads]) hE
@@ -284,8 +286,8 @@ theorem rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionCorrected_
   · trivial
 
 /-- Off the cuts of the arctangent and of `i c (a + b x)`, over ℂ. -/
-theorem rubi05_03_06Rule073ExpOfArccotOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule073ExpOfArccotOfLinearRewriting.heads rubi05_03_06Rule073ExpOfArccotOfLinearRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule073ExpOfArccotOfLinearRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule073ExpOfArccotOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule073ExpOfArccotOfLinearRewriting.heads rubi05_03_06Rule073ExpOfArccotOfLinearRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule073ExpOfArccotOfLinearRewriting.heads, Heads.imaginaryUnit])
     (fun E hE => branchCutsAreThin_cons_of_deriv (branchCutsAreThin_of_moves (by decide)) fun env hc t hF =>
       ⟨fun _ => Complex.I * env "c" * env "b", .of_forall fun v => by
         obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule073ExpOfArccotOfLinearRewriting.heads) (by simp [rubi05_03_06Rule073ExpOfArccotOfLinearRewriting.heads]) hE
@@ -349,8 +351,8 @@ def rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingCorrected : 
 noncomputable def rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingCorrected.heads : List HeadSemantics := [OSR.Heads.imaginaryUnit]
 
 /-- Off the cuts of the arctangent and of `i c (a + b x)`, over ℂ. -/
-theorem rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingCorrected.heads rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingCorrected .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingCorrected.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingCorrected.heads rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingCorrected .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingCorrected.heads, Heads.imaginaryUnit])
     (fun E hE => branchCutsAreThin_cons_of_deriv (branchCutsAreThin_of_moves (by decide)) fun env hc t hF =>
       ⟨fun _ => Complex.I * env "c" * env "b", .of_forall fun v => by
         obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingCorrected.heads) (by simp [rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingCorrected.heads]) hE
@@ -403,8 +405,8 @@ theorem rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingCorrecte
     ring
 
 /-- Off the cuts of the arctangent, of `1 - i (a + b x)`, and of `-1 + i (a + b x)`, over ℂ. -/
-theorem rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewriting.heads rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewriting.heads rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewriting.heads, Heads.imaginaryUnit])
     (fun E hE => branchCutsAreThin_cons_of_deriv (branchCutsAreThin_cons_of_deriv (branchCutsAreThin_of_moves (by decide)) fun env hc t hF =>
       ⟨fun _ => Complex.I * env "b", .of_forall fun v => by
         obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewriting.heads) (by simp [rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewriting.heads]) hE

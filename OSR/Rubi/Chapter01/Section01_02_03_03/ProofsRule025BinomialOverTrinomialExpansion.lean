@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPowersOfBinomial
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.ReductionFormula
@@ -23,7 +25,7 @@ def rubi01_02_03_03Rule025BinomialOverTrinomialExpansionNondegenerate : Calculus
   id := rubi01_02_03_03Rule025BinomialOverTrinomialExpansion.id ++ "Nondegenerate"
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")), .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0), .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))), .gt (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "d")) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "c") (.int (-1))))) (.int 0), .ne (.var "e") (.int 0), .ne (.var "c") (.int 0)]}
 
-theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionNondegenerate_holds_real : rubi01_02_03_03Rule025BinomialOverTrinomialExpansionNondegenerate.HoldsForAllExponents .real := by
+theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionNondegenerate_holds_real : rubi01_02_03_03Rule025BinomialOverTrinomialExpansionNondegenerate.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
   refine InterpretationLaws.real.reduction_holds (derivative% rubi01_02_03_03Rule025BinomialOverTrinomialExpansionNondegenerate) rfl (by decide) fun env hc x hF => ?_
   simp only [rubi01_02_03_03Rule025BinomialOverTrinomialExpansionNondegenerate, rubi01_02_03_03Rule025BinomialOverTrinomialExpansion,
       List.cons_append, List.nil_append,     AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,

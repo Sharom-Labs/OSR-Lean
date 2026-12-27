@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_09.StatedRules005To052
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.QuadraticPartialFractions
@@ -39,7 +40,7 @@ theorem rubi04_01_09Rule005OneOverTrinomialInSinExpansion_holds_of_laws {𝕜 : 
 theorem rubi04_01_09Rule005OneOverTrinomialInSinExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule005OneOverTrinomialInSinExpansion.heads rubi04_01_09Rule005OneOverTrinomialInSinExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule005OneOverTrinomialInSinExpansion.heads], fun E _ => rubi04_01_09Rule005OneOverTrinomialInSinExpansion_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_01_09Rule005OneOverTrinomialInSinExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule005OneOverTrinomialInSinExpansion.heads rubi04_01_09Rule005OneOverTrinomialInSinExpansion .complex :=
+theorem rubi04_01_09Rule005OneOverTrinomialInSinExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_09Rule005OneOverTrinomialInSinExpansion.heads rubi04_01_09Rule005OneOverTrinomialInSinExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule005OneOverTrinomialInSinExpansion.heads], fun E _ => rubi04_01_09Rule005OneOverTrinomialInSinExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi04_01_09Rule006OneOverTrinomialInCosExpansion_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
@@ -68,7 +69,7 @@ theorem rubi04_01_09Rule006OneOverTrinomialInCosExpansion_holds_of_laws {𝕜 : 
 theorem rubi04_01_09Rule006OneOverTrinomialInCosExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule006OneOverTrinomialInCosExpansion.heads rubi04_01_09Rule006OneOverTrinomialInCosExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule006OneOverTrinomialInCosExpansion.heads], fun E _ => rubi04_01_09Rule006OneOverTrinomialInCosExpansion_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_01_09Rule006OneOverTrinomialInCosExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule006OneOverTrinomialInCosExpansion.heads rubi04_01_09Rule006OneOverTrinomialInCosExpansion .complex :=
+theorem rubi04_01_09Rule006OneOverTrinomialInCosExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_09Rule006OneOverTrinomialInCosExpansion.heads rubi04_01_09Rule006OneOverTrinomialInCosExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule006OneOverTrinomialInCosExpansion.heads], fun E _ => rubi04_01_09Rule006OneOverTrinomialInCosExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
@@ -94,7 +95,7 @@ theorem rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion_holds_of_laws 
 theorem rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion.heads rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion.heads], fun E _ => rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion.heads rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion .complex :=
+theorem rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion.heads rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion.heads], fun E _ => rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
@@ -120,7 +121,7 @@ theorem rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion_holds_of_laws 
 theorem rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion.heads rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion.heads], fun E _ => rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion.heads rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion .complex :=
+theorem rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion.heads rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion.heads], fun E _ => rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end OSR.Rubi

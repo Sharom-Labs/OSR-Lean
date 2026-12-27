@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
 public import OSR.Toolkit.IntegerPowerSteps
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter05.Section05_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.SymbolicDerivative.IntervalBounds
 
 @[expose] public section
@@ -99,7 +101,9 @@ theorem rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting_holds_of_la
 
 theorem rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting_holds_real : rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting.HoldsForAllExponents .real := rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting_holds_complex : rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting.HoldsForAllExponents .complex := rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting_holds_off_all_cuts : rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting.HoldsOffAllCuts .complex := rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting_holds_of_laws InterpretationLaws.complex
+
+theorem rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting_holds_complex : rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi05_03_06Rule042FunctionTimesExpOfArccotOfLinearRewriting_holds_off_all_cuts
 
 end
 

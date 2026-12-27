@@ -10,7 +10,7 @@ import OSR.Toolkit.LinearCombination
 # Constants that the conditions keep off their cuts
 
 A condition such as `b² - 4 a c > 0` keeps the constant under a root off the cut, also where the root writes it in another way.  Then the
-old statement of the rule is the new one (`holdsWithPrincipalValuesWithHeads_of_constants_off_cut`).
+old statement of the rule is the new one (`holdsForAllExponentsWithHeads_of_constants_off_cut`).
 -/
 
 namespace OSR.FractionalPower

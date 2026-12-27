@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_03.StatedRules001To022
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ComplexArctanDerivative
 import OSR.Toolkit.ReductionFormula
 
@@ -80,7 +82,7 @@ theorem rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReductionWithDen
     rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReductionWithDenominatorConditions_holds_of_laws (InterpretationLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReductionWithDenominatorConditions.heads rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReductionWithDenominatorConditions.heads rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReductionWithDenominatorConditions.heads], fun E _ =>
     rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReductionWithDenominatorConditions_holds_of_laws (.complexWithHeads E) (ArctanDerivativeLaws.complex_with_heads E)⟩
 
@@ -151,7 +153,7 @@ theorem rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReductionWithDen
     rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions_holds_of_laws (InterpretationLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions.heads rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions.heads rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions.heads], fun E _ =>
     rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReductionWithDenominatorConditions_holds_of_laws (.complexWithHeads E) (ArctanDerivativeLaws.complex_with_heads E)⟩
 

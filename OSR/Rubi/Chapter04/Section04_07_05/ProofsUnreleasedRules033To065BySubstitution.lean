@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules017To071AndUnreleasedRules033To065
 public import OSR.Toolkit.SubstitutionRule
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantTrigonometric
@@ -47,7 +49,7 @@ theorem rubi04_07_05UnreleasedRule034FunctionOfTanSubstitution_holds_of_laws (K 
 theorem rubi04_07_05UnreleasedRule034FunctionOfTanSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule034FunctionOfTanSubstitution.heads rubi04_07_05UnreleasedRule034FunctionOfTanSubstitution .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05UnreleasedRule034FunctionOfTanSubstitution.heads], fun E _ => rubi04_07_05UnreleasedRule034FunctionOfTanSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (TrigStrictDerivativeLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05UnreleasedRule034FunctionOfTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule034FunctionOfTanSubstitution.heads rubi04_07_05UnreleasedRule034FunctionOfTanSubstitution .complex :=
+theorem rubi04_07_05UnreleasedRule034FunctionOfTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule034FunctionOfTanSubstitution.heads rubi04_07_05UnreleasedRule034FunctionOfTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05UnreleasedRule034FunctionOfTanSubstitution.heads], fun E _ => rubi04_07_05UnreleasedRule034FunctionOfTanSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (TrigStrictDerivativeLaws.complexWithHeads E)⟩
 
 theorem rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution_holds_of_laws (K : PowerDerivativeLaws I P) (A : TrigAndExpLaws I) (T : TrigStrictDerivativeLaws I) :
@@ -75,7 +77,7 @@ theorem rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution_holds_of_laws (K 
 theorem rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution.heads rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution.heads], fun E _ => rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (TrigStrictDerivativeLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution.heads rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution .complex :=
+theorem rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution.heads rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution.heads], fun E _ => rubi04_07_05UnreleasedRule033FunctionOfCotSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (TrigStrictDerivativeLaws.complexWithHeads E)⟩
 
 end
@@ -102,7 +104,7 @@ theorem rubi04_07_05UnreleasedRule057FunctionOfSinTimesCosSubstitution_holds_rea
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05UnreleasedRule057FunctionOfSinTimesCosSubstitution.heads], fun E _ =>
     rubi04_07_05UnreleasedRule057FunctionOfSinTimesCosSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05UnreleasedRule057FunctionOfSinTimesCosSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule057FunctionOfSinTimesCosSubstitution.heads rubi04_07_05UnreleasedRule057FunctionOfSinTimesCosSubstitution .complex :=
+theorem rubi04_07_05UnreleasedRule057FunctionOfSinTimesCosSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule057FunctionOfSinTimesCosSubstitution.heads rubi04_07_05UnreleasedRule057FunctionOfSinTimesCosSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05UnreleasedRule057FunctionOfSinTimesCosSubstitution.heads], fun E _ =>
     rubi04_07_05UnreleasedRule057FunctionOfSinTimesCosSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -125,7 +127,7 @@ theorem rubi04_07_05UnreleasedRule058FunctionOfCosTimesSinSubstitution_holds_rea
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05UnreleasedRule058FunctionOfCosTimesSinSubstitution.heads], fun E _ =>
     rubi04_07_05UnreleasedRule058FunctionOfCosTimesSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05UnreleasedRule058FunctionOfCosTimesSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule058FunctionOfCosTimesSinSubstitution.heads rubi04_07_05UnreleasedRule058FunctionOfCosTimesSinSubstitution .complex :=
+theorem rubi04_07_05UnreleasedRule058FunctionOfCosTimesSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule058FunctionOfCosTimesSinSubstitution.heads rubi04_07_05UnreleasedRule058FunctionOfCosTimesSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05UnreleasedRule058FunctionOfCosTimesSinSubstitution.heads], fun E _ =>
     rubi04_07_05UnreleasedRule058FunctionOfCosTimesSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -147,7 +149,7 @@ theorem rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution_holds_real : Calc
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution.heads], fun E _ =>
     rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution.heads rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution .complex :=
+theorem rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution.heads rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution.heads], fun E _ =>
     rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -253,8 +255,8 @@ theorem rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts_bran
     ((hasNonzeroDerivativeNear_tangent v0 hd).const_mul c0).congr fun v => by slope_values [rubi04_07_05Rule071FunctionTimesSinPowerRewriting]; rw [e1]⟩
 
 /-- Instance: `c = v1 = 1`, `v0 = 0`, `m = 1/2`, and `u` identically one, near `x = π/2`. -/
-theorem rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.heads rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.heads rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ [] _ (by simp [rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts]))
 
 end

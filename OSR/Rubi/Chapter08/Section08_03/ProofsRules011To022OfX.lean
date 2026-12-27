@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_03.Lemmas
 public import OSR.Rubi.Chapter08.Section08_03.LemmasExpIntegralERecurrence
 public import OSR.Rubi.Chapter08.Section08_03.StatedRules001To027
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ElementaryDerivatives
 import OSR.Toolkit.LogAbs
@@ -41,14 +43,14 @@ def rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected :
 noncomputable def rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected.heads : List HeadSemantics := [OSR.Heads.expIntegralEi]
 
 theorem rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected.heads rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected .real :=
-  holdsForAllExponentsWithHeads_log_substitution_real (H' := Section08_03.expIntegralEiOfLinear (.app1 .ln cTimesXToTheN)) (H := Section08_03.expIntegralEiOfLinear (.var "x")) rfl
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected.heads rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_log_substitution_real (H' := Section08_03.expIntegralEiOfLinear (.app1 .ln cTimesXToTheN)) (H := Section08_03.expIntegralEiOfLinear (.var "x")) rfl
     (by simp [AllHeadsHaveMeaning, rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected.heads, Heads.expIntegralEi]) (by simp [rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected])
     fun E env v => by simp [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers]
 
 theorem rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected.heads rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected .complex :=
-  holdsForAllExponentsWithHeads_ln_complex (H' := Section08_03.expIntegralEiOfLinear (.app1 .ln cTimesXToTheN)) (H := Section08_03.expIntegralEiOfLinear (.var "x")) rfl (by decide)
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected.heads rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_ln_complex (H' := Section08_03.expIntegralEiOfLinear (.app1 .ln cTimesXToTheN)) (H := Section08_03.expIntegralEiOfLinear (.var "x")) rfl (by decide)
     (by simp [AllHeadsHaveMeaning, rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected.heads, Heads.expIntegralEi]) (by simp [rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected])
     (by simp [rubi08_03Rule022ExpIntegralEiOfLinearInLogOfXPowerOverXClosedFormCorrected]) (by decide) (by decide)
     fun E env v => by simp [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers]
@@ -86,7 +88,7 @@ theorem Section08_03.hasDerivAt_antiderivative_of_expIntegralEi_div (ei : Integr
 end
 
 /-- RUBI 8.3 #11, over ℂ off the cuts of `ln(x)` and `ExpIntegralE[1, -b x]`. -/
-theorem rubi08_03Rule011ExpIntegralEiOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule011ExpIntegralEiOverXReduction.heads rubi08_03Rule011ExpIntegralEiOverXReduction .complex := by
+theorem rubi08_03Rule011ExpIntegralEiOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule011ExpIntegralEiOverXReduction.heads rubi08_03Rule011ExpIntegralEiOverXReduction .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi08_03Rule011ExpIntegralEiOverXReduction.heads, Heads.expIntegralEi, Heads.expIntegralE], fun E hE =>
     ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear (x := "x") fun env hcs t hF e he => ?_,
     reductionHoldsForAllExponents_undefinedOnBranchCutsOf complex_power_half_defined_iff_mem_slitPlane fun env hcs t hF => ?_⟩⟩

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03.RegionalLogarithms
 public import OSR.Rubi.Chapter03.Section03_02_02.StatedRule016WithExchangedLogarithm
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -26,7 +28,7 @@ def rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting
 def rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingOnRegion.heads : List HeadSemantics := [Heads.rewrites]
 
 theorem rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingOnRegion_holds_complex :
-    rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingOnRegion.HoldsForAllExponentsWithHeads rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingOnRegion.heads .complex := by
+    rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingOnRegion.HoldsForAllExponentsWithHeads rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingOnRegion.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.rewrites, rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewritingOnRegion.heads], fun E hE => ?_⟩
   exact regional_log_reduction (reads_rewrites_complex List.mem_cons_self hE) regional016Weight (.var "A") (.var "B") (.var "p") regional016Source regional016Target
 

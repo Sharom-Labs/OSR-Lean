@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_04_02.StatedLocallyConstantFactor
 public import OSR.Rubi.Chapter01.Section01_02_04_02.StatedRule004
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NestedMonomialPrimitive
 import OSR.Toolkit.SquareRootCalc
 
@@ -51,8 +53,8 @@ def rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingMonomialPrimitive : 
     offCutComplex := []
     description := "Integrate the leading monomial without splitting its power" }
 
-theorem rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingMonomialPrimitive_holds_complex :
-    rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingMonomialPrimitive.HoldsForAllExponents .complex := by
+theorem rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingMonomialPrimitive_holds_off_all_cuts :
+    rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingMonomialPrimitive.HoldsOffAllCuts .complex := by
   change AntiderivativeHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _
   intro env hc t hF
   have K := PowerDerivativeLaws.complex
@@ -64,6 +66,9 @@ theorem rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingMonomialPrimitiv
   have hn := ht.2.2.elim id (K.ne_zero _ _)
   have h := hasDerivAt_weighted_inverse_monomial_root ht.1 ht.2.1.1.1.1 ht.2.1.2 hn
   exact ⟨hF.mono (fun _ hv => ⟨hv, Or.inl hS⟩), hasDerivAt_monomial_primitive (K.ne_zero _ _ ht.1) hS h⟩
+
+theorem rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingMonomialPrimitive_holds_complex :
+    rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingMonomialPrimitive.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingMonomialPrimitive_holds_off_all_cuts
 
 def leadingMonomialSample004 (k : String) : ℂ :=
   if k = "b" ∨ k = "c" then 0 else 1
@@ -89,7 +94,7 @@ def rubi01_02_04_02Rule020XPowerTimesPowerOfXPowerSumRewritingMonomialPrimitive 
     description := "Integrate the leading monomial without splitting its power" }
 
 theorem rubi01_02_04_02Rule020XPowerTimesPowerOfXPowerSumRewritingMonomialPrimitive_holds_complex :
-    rubi01_02_04_02Rule020XPowerTimesPowerOfXPowerSumRewritingMonomialPrimitive.HoldsForAllExponents .complex := by
+    rubi01_02_04_02Rule020XPowerTimesPowerOfXPowerSumRewritingMonomialPrimitive.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change AntiderivativeHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _
   intro env hc t hF
   have K := PowerDerivativeLaws.complex

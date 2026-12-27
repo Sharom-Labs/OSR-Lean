@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_04.StatedRules007To031AndUnreleasedRules028To030
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SharedIntegrals
 
 /-! # Integration by parts with the unshifted weight -/
@@ -62,7 +64,7 @@ theorem rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinh
     rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight.heads rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight.heads rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight.heads], fun E _ =>
     rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
 

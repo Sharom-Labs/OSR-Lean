@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_01.StatedOffCutPositiveBase
 public import OSR.Toolkit.BasePowers
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantPairs
 import OSR.Toolkit.LocallyConstantSubstitution
 import OSR.Toolkit.LocallyConstantTrigonometric
@@ -102,8 +104,8 @@ theorem rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts_b
   · exact ⟨hd.mono fun v hv => by slope_values [rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts]; tauto, (hv.const_add 1).congr fun v => by slope_values [rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts]⟩
   · exact ⟨hd.mono fun v hv => by slope_values [rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts]; tauto, ((hv.const_mul (show (-1 : ℂ) ≠ 0 by norm_num)).const_add 1).congr fun v => by slope_values [rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts]⟩
 
-theorem rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts.heads rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts.heads]) rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
+theorem rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts.heads rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts.heads]) rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
     fun E => rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) PowerDefinedOfPositiveScaleLaw.complex nonzeroDerivativeMapsAreOpen_complex (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionAwayFromBranchCuts]))
 
 
@@ -225,8 +227,8 @@ theorem rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionLocallyConstant_bran
   · exact ⟨hd.mono fun v hv => by slope_values [rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionLocallyConstant]; tauto, ((hv.const_mul (show (-1 : ℂ) ≠ 0 by norm_num)).const_add 1).congr fun v => by slope_values [rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionLocallyConstant]⟩
 
 /-- Instance: `a = b = I`, `c = 0`, `d = 1`, `n = 1/2`, near `x = arcsin(1/(-2+I))`. -/
-theorem rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionLocallyConstant_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionLocallyConstant.heads rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionLocallyConstant .complex :=
-  holdsForAllExponentsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionLocallyConstant.heads]) rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionLocallyConstant_branch_cuts_thin_complex
+theorem rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionLocallyConstant_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionLocallyConstant.heads rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionLocallyConstant .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionLocallyConstant.heads]) rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionLocallyConstant_branch_cuts_thin_complex
     fun E => rubi04_05_01_01Rule013PowerOfLinearInCscSubstitutionLocallyConstant_holds_of_laws (InterpretationLaws.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex (by
       intro V n h
       change V ∈ Complex.slitPlane ∨ V ≠ 0 ∧ ∃ j : ℤ, (2 : ℂ)⁻¹ = j at h

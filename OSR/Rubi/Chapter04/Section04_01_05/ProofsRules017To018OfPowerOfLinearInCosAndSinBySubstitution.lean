@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_05.StatedRules001To043
 public import OSR.Toolkit.Sine
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter04.Section04_01.Lemmas
 import OSR.SymbolicDerivative.RealLaws
@@ -228,7 +230,7 @@ theorem rubi04_01_05Rule017SinPowerTimesPowerOfLinearInCosAndSinSubstitution_hol
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_05Rule017SinPowerTimesPowerOfLinearInCosAndSinSubstitution.heads], fun E _ =>
     rubi04_01_05Rule017SinPowerTimesPowerOfLinearInCosAndSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_05Rule017SinPowerTimesPowerOfLinearInCosAndSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule017SinPowerTimesPowerOfLinearInCosAndSinSubstitution.heads rubi04_01_05Rule017SinPowerTimesPowerOfLinearInCosAndSinSubstitution .complex :=
+theorem rubi04_01_05Rule017SinPowerTimesPowerOfLinearInCosAndSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule017SinPowerTimesPowerOfLinearInCosAndSinSubstitution.heads rubi04_01_05Rule017SinPowerTimesPowerOfLinearInCosAndSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_05Rule017SinPowerTimesPowerOfLinearInCosAndSinSubstitution.heads], fun E _ =>
     rubi04_01_05Rule017SinPowerTimesPowerOfLinearInCosAndSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -281,7 +283,7 @@ theorem rubi04_01_05Rule018CosPowerTimesPowerOfLinearInCosAndSinSubstitution_hol
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_05Rule018CosPowerTimesPowerOfLinearInCosAndSinSubstitution.heads], fun E _ =>
     rubi04_01_05Rule018CosPowerTimesPowerOfLinearInCosAndSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_05Rule018CosPowerTimesPowerOfLinearInCosAndSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule018CosPowerTimesPowerOfLinearInCosAndSinSubstitution.heads rubi04_01_05Rule018CosPowerTimesPowerOfLinearInCosAndSinSubstitution .complex :=
+theorem rubi04_01_05Rule018CosPowerTimesPowerOfLinearInCosAndSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule018CosPowerTimesPowerOfLinearInCosAndSinSubstitution.heads rubi04_01_05Rule018CosPowerTimesPowerOfLinearInCosAndSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_05Rule018CosPowerTimesPowerOfLinearInCosAndSinSubstitution.heads], fun E _ =>
     rubi04_01_05Rule018CosPowerTimesPowerOfLinearInCosAndSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 

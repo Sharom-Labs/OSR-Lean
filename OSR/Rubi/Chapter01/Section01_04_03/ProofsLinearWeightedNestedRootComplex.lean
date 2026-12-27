@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsLinearWeightedNestedRoot
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Semantics
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearWeightedNestedRoot
@@ -146,7 +148,7 @@ private theorem lin_complex_square_conds (useCopy : Bool) (v : String → ℂ) :
     tauto
 
 private theorem lin_ordinary_holds_complex (useCopy : Bool) :
-    (nestedLinearOrdinary (if useCopy then copyRule else original)).HoldsForAllExponents .complex := by
+    (nestedLinearOrdinary (if useCopy then copyRule else original)).HoldsOffAllCuts .complex := by
   suffices AntiderivativeHoldsForAllExponents .complex PowerExtension.complex "x"
       (nestedLinearOrdinary (if useCopy then copyRule else original)).conditions (copyRule).body nestedLinearResult by
     cases useCopy <;> exact this
@@ -222,7 +224,7 @@ private theorem lin_square_read_complex (v : String → ℂ) (x : ℂ) (hh : v "
     hh, he, hQ, hU, linearWeightedSquarePrimitive, ← sub_eq_add_neg, mul_assoc]
 
 private theorem lin_square_holds_complex (useCopy : Bool) :
-    (nestedLinearSquare (if useCopy then copyRule else original)).HoldsForAllExponents .complex := by
+    (nestedLinearSquare (if useCopy then copyRule else original)).HoldsOffAllCuts .complex := by
   suffices AntiderivativeHoldsForAllExponents .complex PowerExtension.complex "x"
       (nestedLinearSquare (if useCopy then copyRule else original)).conditions (copyRule).body nestedLinearSquareResult by
     cases useCopy <;> exact this
@@ -313,7 +315,7 @@ def rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCentered
   nestedLinearOrdinary original
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredNondegenerate_holds_complex :
-    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredNondegenerate.HoldsForAllExponents .complex :=
+    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   lin_ordinary_holds_complex false
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredNondegenerate_applies_complex :
@@ -323,7 +325,7 @@ theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCent
   lin_complex_applies false false
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredPerfectSquare_holds_complex :
-    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredPerfectSquare.HoldsForAllExponents .complex :=
+    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredPerfectSquare.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   lin_square_holds_complex false
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredPerfectSquare_applies_complex :
@@ -336,7 +338,7 @@ def rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom
   nestedLinearOrdinary copyRule
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredNondegenerate_holds_complex :
-    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredNondegenerate.HoldsForAllExponents .complex :=
+    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   lin_ordinary_holds_complex true
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredNondegenerate_applies_complex :
@@ -346,7 +348,7 @@ theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopy
   lin_complex_applies true false
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredPerfectSquare_holds_complex :
-    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredPerfectSquare.HoldsForAllExponents .complex :=
+    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredPerfectSquare.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   lin_square_holds_complex true
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredPerfectSquare_applies_complex :

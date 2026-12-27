@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules086To087
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -43,7 +45,7 @@ theorem rubi06_07_09Rule086FunctionTimesTwoSinhPowersRewriting_holds_of_laws [Ch
 theorem rubi06_07_09Rule086FunctionTimesTwoSinhPowersRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule086FunctionTimesTwoSinhPowersRewriting.heads rubi06_07_09Rule086FunctionTimesTwoSinhPowersRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_09Rule086FunctionTimesTwoSinhPowersRewriting.heads], fun E _ => rubi06_07_09Rule086FunctionTimesTwoSinhPowersRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi06_07_09Rule086FunctionTimesTwoSinhPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule086FunctionTimesTwoSinhPowersRewriting.heads rubi06_07_09Rule086FunctionTimesTwoSinhPowersRewriting .complex :=
+theorem rubi06_07_09Rule086FunctionTimesTwoSinhPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule086FunctionTimesTwoSinhPowersRewriting.heads rubi06_07_09Rule086FunctionTimesTwoSinhPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_09Rule086FunctionTimesTwoSinhPowersRewriting.heads], fun E _ => rubi06_07_09Rule086FunctionTimesTwoSinhPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -69,7 +71,7 @@ theorem rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting_holds_of_laws [Ch
 theorem rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting.heads rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting.heads], fun E _ => rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting.heads rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting .complex :=
+theorem rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting.heads rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting.heads], fun E _ => rubi06_07_09Rule087FunctionTimesTwoCoshPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end

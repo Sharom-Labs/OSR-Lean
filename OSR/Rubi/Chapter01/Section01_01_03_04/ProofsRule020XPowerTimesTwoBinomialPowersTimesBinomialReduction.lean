@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_01_03_04.Lemmas.ReductionConditions
 import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsVersion4_16Rules029To051OfXPower
@@ -264,8 +266,10 @@ theorem rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReduction
 theorem rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate_holds_real : rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_pow_add_mul_intCast
 
-theorem rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate_holds_complex : rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate_holds_off_all_cuts : rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_pow_add_mul_intCast
+
+theorem rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate_holds_complex : rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate_holds_off_all_cuts
 
 end
 
@@ -298,8 +302,8 @@ theorem OSR.Rubi.rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomial
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopy_holds_complex : rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopy.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "b1") (.var "b2")) (.var "e")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1))) (.int 0)), (.ne (.app2 .mul (.app2 .mul (.var "b1") (.var "b2")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopy_holds_complex : rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "b1") (.var "b2")) (.var "e")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1))) (.int 0)), (.ne (.app2 .mul (.app2 .mul (.var "b1") (.var "b2")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1))) (.int 0))]
     (by simp [rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopy, rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.var "non2") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (by simp [rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopy])
@@ -319,10 +323,10 @@ theorem OSR.Rubi.rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomial
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate_holds_complex
+    rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopy_holds_real : rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopy.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "b1") (.var "b2")) (.var "e")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1))) (.int 0)), (.ne (.app2 .mul (.app2 .mul (.var "b1") (.var "b2")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopy_holds_real : rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopy.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "b1") (.var "b2")) (.var "e")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1))) (.int 0)), (.ne (.app2 .mul (.app2 .mul (.var "b1") (.var "b2")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1))) (.int 0))]
     (by simp [rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopy, rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.var "non2") (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) (by simp [rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopy])
@@ -341,7 +345,7 @@ theorem OSR.Rubi.rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomial
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate_holds_real
+    rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopy_holds_real_integer_exponents : rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopy.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "b1") (.var "b2")) (.var "e")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1))) (.int 0)), (.ne (.app2 .mul (.app2 .mul (.var "b1") (.var "b2")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1))) (.int 0))]

@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules001To014OfLinearPower
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.SubstitutionRule
 
@@ -70,7 +72,7 @@ theorem rubi06_07_09Rule005LinearPowerTimesCoshOverLinearInSinhReduction_holds_o
 theorem rubi06_07_09Rule005LinearPowerTimesCoshOverLinearInSinhReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule005LinearPowerTimesCoshOverLinearInSinhReduction.heads rubi06_07_09Rule005LinearPowerTimesCoshOverLinearInSinhReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_09Rule005LinearPowerTimesCoshOverLinearInSinhReduction.heads], fun E _ => rubi06_07_09Rule005LinearPowerTimesCoshOverLinearInSinhReduction_holds_of_laws (.realWithHeads E) (.realWithHeads E)⟩
 
-theorem rubi06_07_09Rule005LinearPowerTimesCoshOverLinearInSinhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule005LinearPowerTimesCoshOverLinearInSinhReduction.heads rubi06_07_09Rule005LinearPowerTimesCoshOverLinearInSinhReduction .complex :=
+theorem rubi06_07_09Rule005LinearPowerTimesCoshOverLinearInSinhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule005LinearPowerTimesCoshOverLinearInSinhReduction.heads rubi06_07_09Rule005LinearPowerTimesCoshOverLinearInSinhReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_09Rule005LinearPowerTimesCoshOverLinearInSinhReduction.heads], fun E _ => rubi06_07_09Rule005LinearPowerTimesCoshOverLinearInSinhReduction_holds_of_laws (.complexWithHeads E) (.complexWithHeads E)⟩
 
 theorem rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (fc : TrigAndExpLaws I) :
@@ -100,7 +102,7 @@ theorem rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction_holds_o
 theorem rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction.heads rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction.heads], fun E _ => rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction_holds_of_laws (.realWithHeads E) (.realWithHeads E)⟩
 
-theorem rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction.heads rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction .complex :=
+theorem rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction.heads rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction.heads], fun E _ => rubi06_07_09Rule006LinearPowerTimesSinhOverLinearInCoshReduction_holds_of_laws (.complexWithHeads E) (.complexWithHeads E)⟩
 
 end

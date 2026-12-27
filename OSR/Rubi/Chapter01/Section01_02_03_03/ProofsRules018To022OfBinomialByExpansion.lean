@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To021WithPowersOfBinomial
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPowersOfBinomial
 public import OSR.Toolkit.LinearCombinationNear
@@ -62,7 +63,7 @@ theorem rubi01_02_03_03Rule022BinomialOverBinomialExpansion_holds_of_laws (I : F
 theorem rubi01_02_03_03Rule022BinomialOverBinomialExpansion_holds_real : rubi01_02_03_03Rule022BinomialOverBinomialExpansion.HoldsForAllExponents .real :=
   rubi01_02_03_03Rule022BinomialOverBinomialExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi01_02_03_03Rule022BinomialOverBinomialExpansion_holds_complex : rubi01_02_03_03Rule022BinomialOverBinomialExpansion.HoldsForAllExponents .complex :=
+theorem rubi01_02_03_03Rule022BinomialOverBinomialExpansion_holds_complex : rubi01_02_03_03Rule022BinomialOverBinomialExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_03_03Rule022BinomialOverBinomialExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 end
@@ -116,7 +117,7 @@ theorem rubi01_02_03_03Rule021BinomialOverBinomialExpansion_holds_of_laws [CharZ
 
 theorem rubi01_02_03_03Rule021BinomialOverBinomialExpansion_holds_real : rubi01_02_03_03Rule021BinomialOverBinomialExpansion.HoldsForAllExponents .real := rubi01_02_03_03Rule021BinomialOverBinomialExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_03_03Rule021BinomialOverBinomialExpansion_holds_complex : rubi01_02_03_03Rule021BinomialOverBinomialExpansion.HoldsForAllExponents .complex := rubi01_02_03_03Rule021BinomialOverBinomialExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_03_03Rule021BinomialOverBinomialExpansion_holds_off_all_cuts : rubi01_02_03_03Rule021BinomialOverBinomialExpansion.HoldsOffAllCuts .complex := rubi01_02_03_03Rule021BinomialOverBinomialExpansion_holds_of_laws InterpretationLaws.complex
 
 end
 
@@ -172,7 +173,7 @@ theorem rubi01_02_03_03Rule018BinomialOverBinomialExpansion_holds_real : Calculu
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule018BinomialOverBinomialExpansion.heads], fun E _ =>
     rubi01_02_03_03Rule018BinomialOverBinomialExpansion_holds_of_laws (InterpretationLaws.realWithHeads E) root_defined_of_pow_defined_of_not_int_real⟩
 
-theorem rubi01_02_03_03Rule018BinomialOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule018BinomialOverBinomialExpansion.heads rubi01_02_03_03Rule018BinomialOverBinomialExpansion .complex :=
+theorem rubi01_02_03_03Rule018BinomialOverBinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_03Rule018BinomialOverBinomialExpansion.heads rubi01_02_03_03Rule018BinomialOverBinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule018BinomialOverBinomialExpansion.heads], fun E _ =>
     rubi01_02_03_03Rule018BinomialOverBinomialExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex⟩
 
@@ -240,9 +241,20 @@ theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansion_holds_real : Calculu
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule019BinomialOverBinomialExpansion.heads], fun E _ =>
     rubi01_02_03_03Rule019BinomialOverBinomialExpansion_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) root_defined_of_pow_defined_of_not_int_real⟩
 
-theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule019BinomialOverBinomialExpansion.heads rubi01_02_03_03Rule019BinomialOverBinomialExpansion .complex :=
+theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_03Rule019BinomialOverBinomialExpansion.heads rubi01_02_03_03Rule019BinomialOverBinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule019BinomialOverBinomialExpansion.heads], fun E _ =>
     rubi01_02_03_03Rule019BinomialOverBinomialExpansion_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex⟩
+
+open OSR.Calculus in
+/-- `rubi01_02_03_03Rule019BinomialOverBinomialExpansion`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_02_03_03Rule019BinomialOverBinomialExpansionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_03Rule019BinomialOverBinomialExpansion.withConstantsOffCut with id := "integration.rubi01_02_03_03Rule019BinomialOverBinomialExpansionWithConstantsOffCut" }
+
+/-- The heads of `rubi01_02_03_03Rule019BinomialOverBinomialExpansionWithConstantsOffCut`. -/
+noncomputable def rubi01_02_03_03Rule019BinomialOverBinomialExpansionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_03Rule019BinomialOverBinomialExpansion.heads
+
+theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_03Rule019BinomialOverBinomialExpansionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_03Rule019BinomialOverBinomialExpansionWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_03Rule019BinomialOverBinomialExpansion.heads]) rubi01_02_03_03Rule019BinomialOverBinomialExpansion_holds_off_all_cuts
 
 end
 
@@ -312,7 +324,7 @@ theorem rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion_holds_real : Ca
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion.heads], fun E _ =>
     rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)⟩
 
-theorem rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion.heads rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion .complex :=
+theorem rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion.heads rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion.heads], fun E _ =>
     rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)⟩
 

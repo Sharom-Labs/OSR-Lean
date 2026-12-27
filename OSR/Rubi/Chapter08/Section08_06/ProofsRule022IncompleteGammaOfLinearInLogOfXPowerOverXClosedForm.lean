@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_06.StatedRules001To025
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LogarithmSubstitution
 
 @[expose] public section
@@ -34,14 +36,14 @@ def rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected
 noncomputable def rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected.heads : List HeadSemantics := [OSR.Heads.incompleteGamma]
 
 theorem rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected.heads rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected .real :=
-  holdsForAllExponentsWithHeads_log_substitution_real (H' := Section08_06.incompleteGammaOfLinear (.app1 .ln cTimesXToTheN)) (H := Section08_06.incompleteGammaOfLinear (.var "x")) rfl
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected.heads rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_log_substitution_real (H' := Section08_06.incompleteGammaOfLinear (.app1 .ln cTimesXToTheN)) (H := Section08_06.incompleteGammaOfLinear (.var "x")) rfl
     (by simp [AllHeadsHaveMeaning, rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected.heads, Heads.incompleteGamma]) (by simp [rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected])
     fun E env v => by simp [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers]
 
 theorem rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected.heads rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected .complex :=
-  holdsForAllExponentsWithHeads_ln_complex (H' := Section08_06.incompleteGammaOfLinear (.app1 .ln cTimesXToTheN)) (H := Section08_06.incompleteGammaOfLinear (.var "x")) rfl (by decide)
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected.heads rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_ln_complex (H' := Section08_06.incompleteGammaOfLinear (.app1 .ln cTimesXToTheN)) (H := Section08_06.incompleteGammaOfLinear (.var "x")) rfl (by decide)
     (by simp [AllHeadsHaveMeaning, rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected.heads, Heads.incompleteGamma]) (by simp [rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected])
     (by simp [rubi08_06Rule022IncompleteGammaOfLinearInLogOfXPowerOverXClosedFormCorrected]) (by decide) (by decide)
     fun E env v => by simp [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers]

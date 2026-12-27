@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules057To067WithPowersOfLinearInArccothOrArctanh
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter07.Section07_03.Lemmas
 import OSR.Rubi.Chapter07.Section07_03_04.Lemmas.InverseBounds
@@ -216,9 +218,11 @@ theorem rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinom
 theorem rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_real : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate.HoldsForAllExponents .real :=
   rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real StrictOrderLaws.real
 
-theorem rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_complex : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate.HoldsForAllExponents .complex :=
+theorem rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_off_all_cuts : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate.HoldsOffAllCuts .complex :=
   rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     StrictOrderLaws.complex
+
+theorem rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_complex : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_off_all_cuts
 
 end
 
@@ -226,8 +230,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01_holds_complex : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01_holds_complex : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
     (by simp [rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01, rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0)) (by simp [rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01])
@@ -242,10 +246,10 @@ theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadr
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_complex
+    rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01_holds_real : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01_holds_real : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
     (by simp [rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01, rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0)) (by simp [rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01])
@@ -259,7 +263,7 @@ theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadr
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_real
+    rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01_holds_real_integer_exponents : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
@@ -278,8 +282,8 @@ theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadr
         | grind)
     rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_real_integer_exponents
 
-theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction_holds_complex : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction_holds_complex : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
     (by simp [rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction, rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0)) (by simp [rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction])
@@ -294,10 +298,10 @@ theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadr
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_complex
+    rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction_holds_real : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction_holds_real : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
     (by simp [rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction, rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0)) (by simp [rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction])
@@ -311,7 +315,7 @@ theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadr
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_real
+    rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction_holds_real_integer_exponents : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01Nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
@@ -391,7 +395,7 @@ theorem rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomia
 
 theorem rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReduction_holds_real : rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReduction.HoldsForAllExponents .real := rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReduction_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReduction_holds_complex : rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReduction.HoldsForAllExponents .complex :=
+theorem rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReduction_holds_complex : rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReduction_holds_of_laws InterpretationLaws.complex .complex .complex
 
 theorem rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionCopyFrom07_03_01_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I)
@@ -453,7 +457,7 @@ theorem rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomia
     := rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionCopyFrom07_03_01_holds_of_laws InterpretationLaws.real .real .real
 
 theorem rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionCopyFrom07_03_01_holds_complex : rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionCopyFrom07_03_01.HoldsForAllExponents
-    .complex := rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionCopyFrom07_03_01_holds_of_laws InterpretationLaws.complex .complex .complex
+    .complex := .of_off_all_cuts (by decide) <| rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionCopyFrom07_03_01_holds_of_laws InterpretationLaws.complex .complex .complex
 
 theorem rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionListCopy_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) (ic : InverseFunctionDerivativeLaws I) :
     ReductionHoldsForAllExponents I P "x" rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionListCopy.conditions rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionListCopy.body
@@ -510,7 +514,7 @@ theorem rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomia
 theorem rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionListCopy_holds_real : rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionListCopy.HoldsForAllExponents .real :=
     rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionListCopy_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionListCopy_holds_complex : rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionListCopy.HoldsForAllExponents .complex :=
+theorem rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionListCopy_holds_complex : rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi07_03_04Rule063XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialReductionListCopy_holds_of_laws InterpretationLaws.complex .complex .complex
 
 end

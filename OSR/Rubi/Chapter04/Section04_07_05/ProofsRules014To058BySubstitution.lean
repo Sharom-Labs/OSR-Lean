@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules012To083AndUnreleasedRule072
 public import OSR.Toolkit.ConstantFactor
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BracketMoves
 import OSR.Toolkit.RealPowers
@@ -41,7 +43,7 @@ theorem rubi04_07_05Rule015FunctionOfSinTimesCosSubstitution_holds_real : Calcul
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule015FunctionOfSinTimesCosSubstitution.heads], fun E _ =>
     rubi04_07_05Rule015FunctionOfSinTimesCosSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule015FunctionOfSinTimesCosSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule015FunctionOfSinTimesCosSubstitution.heads rubi04_07_05Rule015FunctionOfSinTimesCosSubstitution .complex :=
+theorem rubi04_07_05Rule015FunctionOfSinTimesCosSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule015FunctionOfSinTimesCosSubstitution.heads rubi04_07_05Rule015FunctionOfSinTimesCosSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule015FunctionOfSinTimesCosSubstitution.heads], fun E _ =>
     rubi04_07_05Rule015FunctionOfSinTimesCosSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -66,7 +68,7 @@ theorem rubi04_07_05Rule016FunctionOfCosTimesSinSubstitution_holds_real : Calcul
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule016FunctionOfCosTimesSinSubstitution.heads], fun E _ =>
     rubi04_07_05Rule016FunctionOfCosTimesSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule016FunctionOfCosTimesSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule016FunctionOfCosTimesSinSubstitution.heads rubi04_07_05Rule016FunctionOfCosTimesSinSubstitution .complex :=
+theorem rubi04_07_05Rule016FunctionOfCosTimesSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule016FunctionOfCosTimesSinSubstitution.heads rubi04_07_05Rule016FunctionOfCosTimesSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule016FunctionOfCosTimesSinSubstitution.heads], fun E _ =>
     rubi04_07_05Rule016FunctionOfCosTimesSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -92,7 +94,7 @@ theorem rubi04_07_05Rule019FunctionOfSinTimesCotSubstitution_holds_real : Calcul
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule019FunctionOfSinTimesCotSubstitution.heads], fun E _ =>
     rubi04_07_05Rule019FunctionOfSinTimesCotSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule019FunctionOfSinTimesCotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule019FunctionOfSinTimesCotSubstitution.heads rubi04_07_05Rule019FunctionOfSinTimesCotSubstitution .complex :=
+theorem rubi04_07_05Rule019FunctionOfSinTimesCotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule019FunctionOfSinTimesCotSubstitution.heads rubi04_07_05Rule019FunctionOfSinTimesCotSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule019FunctionOfSinTimesCotSubstitution.heads], fun E _ =>
     rubi04_07_05Rule019FunctionOfSinTimesCotSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -118,7 +120,7 @@ theorem rubi04_07_05Rule020FunctionOfCosTimesTanSubstitution_holds_real : Calcul
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule020FunctionOfCosTimesTanSubstitution.heads], fun E _ =>
     rubi04_07_05Rule020FunctionOfCosTimesTanSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule020FunctionOfCosTimesTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule020FunctionOfCosTimesTanSubstitution.heads rubi04_07_05Rule020FunctionOfCosTimesTanSubstitution .complex :=
+theorem rubi04_07_05Rule020FunctionOfCosTimesTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule020FunctionOfCosTimesTanSubstitution.heads rubi04_07_05Rule020FunctionOfCosTimesTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule020FunctionOfCosTimesTanSubstitution.heads], fun E _ =>
     rubi04_07_05Rule020FunctionOfCosTimesTanSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -142,7 +144,7 @@ theorem rubi04_07_05Rule023FunctionOfTanTimesSecSquaredSubstitution_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule023FunctionOfTanTimesSecSquaredSubstitution.heads], fun E _ =>
     rubi04_07_05Rule023FunctionOfTanTimesSecSquaredSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule023FunctionOfTanTimesSecSquaredSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule023FunctionOfTanTimesSecSquaredSubstitution.heads rubi04_07_05Rule023FunctionOfTanTimesSecSquaredSubstitution .complex :=
+theorem rubi04_07_05Rule023FunctionOfTanTimesSecSquaredSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule023FunctionOfTanTimesSecSquaredSubstitution.heads rubi04_07_05Rule023FunctionOfTanTimesSecSquaredSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule023FunctionOfTanTimesSecSquaredSubstitution.heads], fun E _ =>
     rubi04_07_05Rule023FunctionOfTanTimesSecSquaredSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -168,7 +170,7 @@ theorem rubi04_07_05Rule025FunctionOfCotTimesCscSquaredSubstitution_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule025FunctionOfCotTimesCscSquaredSubstitution.heads], fun E _ =>
     rubi04_07_05Rule025FunctionOfCotTimesCscSquaredSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule025FunctionOfCotTimesCscSquaredSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule025FunctionOfCotTimesCscSquaredSubstitution.heads rubi04_07_05Rule025FunctionOfCotTimesCscSquaredSubstitution .complex :=
+theorem rubi04_07_05Rule025FunctionOfCotTimesCscSquaredSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule025FunctionOfCotTimesCscSquaredSubstitution.heads rubi04_07_05Rule025FunctionOfCotTimesCscSquaredSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule025FunctionOfCotTimesCscSquaredSubstitution.heads], fun E _ =>
     rubi04_07_05Rule025FunctionOfCotTimesCscSquaredSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -200,7 +202,7 @@ theorem rubi04_07_05Rule029FunctionOfTanTimesCotPowerSubstitution_holds_real : C
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule029FunctionOfTanTimesCotPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule029FunctionOfTanTimesCotPowerSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule029FunctionOfTanTimesCotPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule029FunctionOfTanTimesCotPowerSubstitution.heads rubi04_07_05Rule029FunctionOfTanTimesCotPowerSubstitution .complex :=
+theorem rubi04_07_05Rule029FunctionOfTanTimesCotPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule029FunctionOfTanTimesCotPowerSubstitution.heads rubi04_07_05Rule029FunctionOfTanTimesCotPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule029FunctionOfTanTimesCotPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule029FunctionOfTanTimesCotPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -232,7 +234,7 @@ theorem rubi04_07_05Rule030FunctionOfCotTimesTanPowerSubstitution_holds_real : C
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule030FunctionOfCotTimesTanPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule030FunctionOfCotTimesTanPowerSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule030FunctionOfCotTimesTanPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule030FunctionOfCotTimesTanPowerSubstitution.heads rubi04_07_05Rule030FunctionOfCotTimesTanPowerSubstitution .complex :=
+theorem rubi04_07_05Rule030FunctionOfCotTimesTanPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule030FunctionOfCotTimesTanPowerSubstitution.heads rubi04_07_05Rule030FunctionOfCotTimesTanPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule030FunctionOfCotTimesTanPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule030FunctionOfCotTimesTanPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -254,7 +256,7 @@ theorem rubi04_07_05Rule037FunctionOfSinTimesCosSubstitution_holds_real : Calcul
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule037FunctionOfSinTimesCosSubstitution.heads], fun E _ =>
     rubi04_07_05Rule037FunctionOfSinTimesCosSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule037FunctionOfSinTimesCosSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule037FunctionOfSinTimesCosSubstitution.heads rubi04_07_05Rule037FunctionOfSinTimesCosSubstitution .complex :=
+theorem rubi04_07_05Rule037FunctionOfSinTimesCosSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule037FunctionOfSinTimesCosSubstitution.heads rubi04_07_05Rule037FunctionOfSinTimesCosSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule037FunctionOfSinTimesCosSubstitution.heads], fun E _ =>
     rubi04_07_05Rule037FunctionOfSinTimesCosSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -279,7 +281,7 @@ theorem rubi04_07_05Rule038FunctionOfCosTimesSinSubstitution_holds_real : Calcul
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule038FunctionOfCosTimesSinSubstitution.heads], fun E _ =>
     rubi04_07_05Rule038FunctionOfCosTimesSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule038FunctionOfCosTimesSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule038FunctionOfCosTimesSinSubstitution.heads rubi04_07_05Rule038FunctionOfCosTimesSinSubstitution .complex :=
+theorem rubi04_07_05Rule038FunctionOfCosTimesSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule038FunctionOfCosTimesSinSubstitution.heads rubi04_07_05Rule038FunctionOfCosTimesSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule038FunctionOfCosTimesSinSubstitution.heads], fun E _ =>
     rubi04_07_05Rule038FunctionOfCosTimesSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -305,7 +307,7 @@ theorem rubi04_07_05Rule041FunctionOfSinTimesCotSubstitution_holds_real : Calcul
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule041FunctionOfSinTimesCotSubstitution.heads], fun E _ =>
     rubi04_07_05Rule041FunctionOfSinTimesCotSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule041FunctionOfSinTimesCotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule041FunctionOfSinTimesCotSubstitution.heads rubi04_07_05Rule041FunctionOfSinTimesCotSubstitution .complex :=
+theorem rubi04_07_05Rule041FunctionOfSinTimesCotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule041FunctionOfSinTimesCotSubstitution.heads rubi04_07_05Rule041FunctionOfSinTimesCotSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule041FunctionOfSinTimesCotSubstitution.heads], fun E _ =>
     rubi04_07_05Rule041FunctionOfSinTimesCotSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -331,7 +333,7 @@ theorem rubi04_07_05Rule042FunctionOfCosTimesTanSubstitution_holds_real : Calcul
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule042FunctionOfCosTimesTanSubstitution.heads], fun E _ =>
     rubi04_07_05Rule042FunctionOfCosTimesTanSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule042FunctionOfCosTimesTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule042FunctionOfCosTimesTanSubstitution.heads rubi04_07_05Rule042FunctionOfCosTimesTanSubstitution .complex :=
+theorem rubi04_07_05Rule042FunctionOfCosTimesTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule042FunctionOfCosTimesTanSubstitution.heads rubi04_07_05Rule042FunctionOfCosTimesTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule042FunctionOfCosTimesTanSubstitution.heads], fun E _ =>
     rubi04_07_05Rule042FunctionOfCosTimesTanSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -356,7 +358,7 @@ theorem rubi04_07_05Rule045FunctionOfSinTimesCosPowerSubstitution_holds_real : C
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule045FunctionOfSinTimesCosPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule045FunctionOfSinTimesCosPowerSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule045FunctionOfSinTimesCosPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule045FunctionOfSinTimesCosPowerSubstitution.heads rubi04_07_05Rule045FunctionOfSinTimesCosPowerSubstitution .complex :=
+theorem rubi04_07_05Rule045FunctionOfSinTimesCosPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule045FunctionOfSinTimesCosPowerSubstitution.heads rubi04_07_05Rule045FunctionOfSinTimesCosPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule045FunctionOfSinTimesCosPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule045FunctionOfSinTimesCosPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -383,7 +385,7 @@ theorem rubi04_07_05Rule046FunctionOfSinTimesSecPowerSubstitution_holds_real : C
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule046FunctionOfSinTimesSecPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule046FunctionOfSinTimesSecPowerSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule046FunctionOfSinTimesSecPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule046FunctionOfSinTimesSecPowerSubstitution.heads rubi04_07_05Rule046FunctionOfSinTimesSecPowerSubstitution .complex :=
+theorem rubi04_07_05Rule046FunctionOfSinTimesSecPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule046FunctionOfSinTimesSecPowerSubstitution.heads rubi04_07_05Rule046FunctionOfSinTimesSecPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule046FunctionOfSinTimesSecPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule046FunctionOfSinTimesSecPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -411,7 +413,7 @@ theorem rubi04_07_05Rule047FunctionOfCosTimesSinPowerSubstitution_holds_real : C
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule047FunctionOfCosTimesSinPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule047FunctionOfCosTimesSinPowerSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule047FunctionOfCosTimesSinPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule047FunctionOfCosTimesSinPowerSubstitution.heads rubi04_07_05Rule047FunctionOfCosTimesSinPowerSubstitution .complex :=
+theorem rubi04_07_05Rule047FunctionOfCosTimesSinPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule047FunctionOfCosTimesSinPowerSubstitution.heads rubi04_07_05Rule047FunctionOfCosTimesSinPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule047FunctionOfCosTimesSinPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule047FunctionOfCosTimesSinPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -441,7 +443,7 @@ theorem rubi04_07_05Rule048FunctionOfCosTimesCscPowerSubstitution_holds_real : C
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule048FunctionOfCosTimesCscPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule048FunctionOfCosTimesCscPowerSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule048FunctionOfCosTimesCscPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule048FunctionOfCosTimesCscPowerSubstitution.heads rubi04_07_05Rule048FunctionOfCosTimesCscPowerSubstitution .complex :=
+theorem rubi04_07_05Rule048FunctionOfCosTimesCscPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule048FunctionOfCosTimesCscPowerSubstitution.heads rubi04_07_05Rule048FunctionOfCosTimesCscPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule048FunctionOfCosTimesCscPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule048FunctionOfCosTimesCscPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -472,7 +474,7 @@ theorem rubi04_07_05Rule053FunctionOfSinTimesCotPowerSubstitution_holds_real : C
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule053FunctionOfSinTimesCotPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule053FunctionOfSinTimesCotPowerSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule053FunctionOfSinTimesCotPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule053FunctionOfSinTimesCotPowerSubstitution.heads rubi04_07_05Rule053FunctionOfSinTimesCotPowerSubstitution .complex :=
+theorem rubi04_07_05Rule053FunctionOfSinTimesCotPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule053FunctionOfSinTimesCotPowerSubstitution.heads rubi04_07_05Rule053FunctionOfSinTimesCotPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule053FunctionOfSinTimesCotPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule053FunctionOfSinTimesCotPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -503,7 +505,7 @@ theorem rubi04_07_05Rule054FunctionOfCosTimesTanPowerSubstitution_holds_real : C
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule054FunctionOfCosTimesTanPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule054FunctionOfCosTimesTanPowerSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule054FunctionOfCosTimesTanPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule054FunctionOfCosTimesTanPowerSubstitution.heads rubi04_07_05Rule054FunctionOfCosTimesTanPowerSubstitution .complex :=
+theorem rubi04_07_05Rule054FunctionOfCosTimesTanPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule054FunctionOfCosTimesTanPowerSubstitution.heads rubi04_07_05Rule054FunctionOfCosTimesTanPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule054FunctionOfCosTimesTanPowerSubstitution.heads], fun E _ =>
     rubi04_07_05Rule054FunctionOfCosTimesTanPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -749,7 +751,7 @@ theorem rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansion_holds_of_la
 theorem rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansion.heads rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansion.heads], fun E _ => rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansion_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansion.heads rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansion .complex :=
+theorem rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansion.heads rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansion.heads], fun E _ => rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -786,7 +788,7 @@ theorem rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion_holds_of_la
 theorem rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion.heads rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion.heads], fun E _ => rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion.heads rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion .complex :=
+theorem rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion.heads rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion.heads], fun E _ => rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end
@@ -797,13 +799,13 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 theorem rubi04_07_05Rule035TwoPowersOfFunctionOfLinearUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule035TwoPowersOfFunctionOfLinearUnevaluated.heads rubi04_07_05Rule035TwoPowersOfFunctionOfLinearUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule035TwoPowersOfFunctionOfLinearUnevaluated.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
-theorem rubi04_07_05Rule035TwoPowersOfFunctionOfLinearUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule035TwoPowersOfFunctionOfLinearUnevaluated.heads rubi04_07_05Rule035TwoPowersOfFunctionOfLinearUnevaluated .complex :=
+theorem rubi04_07_05Rule035TwoPowersOfFunctionOfLinearUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule035TwoPowersOfFunctionOfLinearUnevaluated.heads rubi04_07_05Rule035TwoPowersOfFunctionOfLinearUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule035TwoPowersOfFunctionOfLinearUnevaluated.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
 theorem rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluated.heads rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluated.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
-theorem rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluated.heads rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluated .complex :=
+theorem rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluated.heads rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluated.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
 end

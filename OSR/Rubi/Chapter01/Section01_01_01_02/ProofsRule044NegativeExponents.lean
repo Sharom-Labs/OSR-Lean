@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules044To049AndVersion4_16Rules030To031
 public import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules044To049AndVersion4_16Rule031InClosedForm
 import OSR.Toolkit.BinomialClosedFormsOffCut
@@ -117,15 +119,15 @@ theorem rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts
 
 
 /-- Instance: `b = c = d = 1`, `m = 1/2`, `n = -2`, at `x = 1`. -/
-theorem rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts_holds_real : rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts.heads .real :=
-  holdsForAllExponentsWithHeads_real_off_cut_of_point rfl rfl (by simp [rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts]) hypergeometric2F1_allHeadsHaveMeaning_real rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts_leaves_a_point
+theorem rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts_holds_real : rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts.heads .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_off_cut_of_point rfl rfl (by simp [rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts]) hypergeometric2F1_allHeadsHaveMeaning_real rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts_leaves_a_point
     fun E hE env hcs t hF ho => rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts_at_point (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
       (Hypergeometric2F1DerivativeLaws.real (by simp [rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts.heads]) hE) env hcs t hF
       (ho.mono fun _ h e he => sub_lt_self 1 (h e he).2)
 
 /-- Instance: `b = c = d = 1`, `m = 1/2`, `n = -2`, at `x = 1`. -/
-theorem rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts.heads .complex :=
-  holdsForAllExponentsWithHeads_complex_off_cut_of_point rfl rfl (by simp [rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts]) hypergeometric2F1_allHeadsHaveMeaning_complex rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts_thin
+theorem rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_off_cut_of_point rfl rfl (by simp [rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts]) hypergeometric2F1_allHeadsHaveMeaning_complex rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts_thin
     fun E hE env hcs t hF ho => rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts_at_point (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
       (Hypergeometric2F1DerivativeLaws.complex (by simp [rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormAwayFromBranchCuts.heads]) hE) env hcs t hF
       (ho.mono fun _ h e he => by rw [sub_sub_cancel]; exact (h e he).2)
@@ -174,7 +176,7 @@ theorem rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormArgumentBelowOne_h
     · simp
 
 /-- Instance: `b = 1`, `c = 2`, `d = 5/3`, `m = 1/2`, `n = -4`, at `x = 1`. -/
-theorem rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormArgumentBelowOne_holds_complex : rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormArgumentBelowOne.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormArgumentBelowOne.heads .complex := by
+theorem rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormArgumentBelowOne_holds_complex : rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormArgumentBelowOne.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule044XPowerTimesLinearPowerClosedFormArgumentBelowOne.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE env hcs t hF => ?_⟩
   have K := PowerDerivativeLaws.complexWithHeads E
   have A := PowerAlgebraLaws.complex_with_heads E

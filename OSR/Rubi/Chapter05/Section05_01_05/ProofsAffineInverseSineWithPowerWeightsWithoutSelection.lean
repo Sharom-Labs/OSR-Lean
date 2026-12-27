@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_05.StatedRules009To054AndUnreleasedRules041To054
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SharedIntegrals
 
 @[expose] public section
@@ -63,7 +65,7 @@ theorem rubi05_01_05Rule023LinearPowerTimesQuadraticBinomialPowerTimesLinearInAr
       (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_01_05Rule023LinearPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsWithoutSelectionConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule023LinearPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsWithoutSelectionConditions.heads rubi05_01_05Rule023LinearPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsWithoutSelectionConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule023LinearPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsWithoutSelectionConditions.heads rubi05_01_05Rule023LinearPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsWithoutSelectionConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_05Rule023LinearPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsWithoutSelectionConditions.heads],
     fun E _ => rubi05_01_05Rule023LinearPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsWithoutSelectionConditions_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
@@ -115,7 +117,7 @@ theorem rubi05_01_05Rule024LinearPowerTimesQuadraticBinomialPowerTimesLinearInAr
       (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_01_05Rule024LinearPowerTimesQuadraticBinomialPowerTimesLinearInArccosByPartsWithoutSelectionConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule024LinearPowerTimesQuadraticBinomialPowerTimesLinearInArccosByPartsWithoutSelectionConditions.heads rubi05_01_05Rule024LinearPowerTimesQuadraticBinomialPowerTimesLinearInArccosByPartsWithoutSelectionConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule024LinearPowerTimesQuadraticBinomialPowerTimesLinearInArccosByPartsWithoutSelectionConditions.heads rubi05_01_05Rule024LinearPowerTimesQuadraticBinomialPowerTimesLinearInArccosByPartsWithoutSelectionConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_05Rule024LinearPowerTimesQuadraticBinomialPowerTimesLinearInArccosByPartsWithoutSelectionConditions.heads],
     fun E _ => rubi05_01_05Rule024LinearPowerTimesQuadraticBinomialPowerTimesLinearInArccosByPartsWithoutSelectionConditions_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
@@ -167,7 +169,7 @@ theorem rubi05_01_05Rule045TwoLinearPowersTimesLinearInArcsinByPartsWithoutSelec
       (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_01_05Rule045TwoLinearPowersTimesLinearInArcsinByPartsWithoutSelectionConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule045TwoLinearPowersTimesLinearInArcsinByPartsWithoutSelectionConditions.heads rubi05_01_05Rule045TwoLinearPowersTimesLinearInArcsinByPartsWithoutSelectionConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule045TwoLinearPowersTimesLinearInArcsinByPartsWithoutSelectionConditions.heads rubi05_01_05Rule045TwoLinearPowersTimesLinearInArcsinByPartsWithoutSelectionConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_05Rule045TwoLinearPowersTimesLinearInArcsinByPartsWithoutSelectionConditions.heads],
     fun E _ => rubi05_01_05Rule045TwoLinearPowersTimesLinearInArcsinByPartsWithoutSelectionConditions_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
@@ -219,7 +221,7 @@ theorem rubi05_01_05Rule046TwoLinearPowersTimesLinearInArccosByPartsWithoutSelec
       (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_01_05Rule046TwoLinearPowersTimesLinearInArccosByPartsWithoutSelectionConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule046TwoLinearPowersTimesLinearInArccosByPartsWithoutSelectionConditions.heads rubi05_01_05Rule046TwoLinearPowersTimesLinearInArccosByPartsWithoutSelectionConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule046TwoLinearPowersTimesLinearInArccosByPartsWithoutSelectionConditions.heads rubi05_01_05Rule046TwoLinearPowersTimesLinearInArccosByPartsWithoutSelectionConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_05Rule046TwoLinearPowersTimesLinearInArccosByPartsWithoutSelectionConditions.heads],
     fun E _ => rubi05_01_05Rule046TwoLinearPowersTimesLinearInArccosByPartsWithoutSelectionConditions_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E)⟩

@@ -1,12 +1,14 @@
 module
 
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_04.ProofsRules001To034OfPowerOfLinearInLogOfBinomialPowerAndXPowerBySubstitution
 public import OSR.Rubi.Chapter03.Section03_04.StatedRules001To038AndUnreleasedRule039
 public import OSR.Toolkit.BranchCutPolyLog
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Nonconstant
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter03.Section03_04.ProofsRules001To034OfPowerOfLinearInLogOfBinomialPowerAndXPowerBySubstitution
 import OSR.Toolkit.BranchCutPolyLog
@@ -35,8 +37,8 @@ def rubi03_04Rule001PolynomialPowerTimesLogOfQuotientOfPolynomialByPolynomialClo
 noncomputable def rubi03_04Rule001PolynomialPowerTimesLogOfQuotientOfPolynomialByPolynomialClosedFormNonconstantFunction.heads : List HeadSemantics := [Heads.isPolynomial, OSR.Heads.polyLog, OSR.Heads.derivative, OSR.Heads.agree, OSR.Heads.nonconstant]
 
 theorem rubi03_04Rule001PolynomialPowerTimesLogOfQuotientOfPolynomialByPolynomialClosedFormNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_04Rule001PolynomialPowerTimesLogOfQuotientOfPolynomialByPolynomialClosedFormNonconstantFunction.heads
-    rubi03_04Rule001PolynomialPowerTimesLogOfQuotientOfPolynomialByPolynomialClosedFormNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_04Rule001PolynomialPowerTimesLogOfQuotientOfPolynomialByPolynomialClosedFormNonconstantFunction.heads, Heads.isPolynomial, Heads.polyLog, Heads.derivative, Heads.agree, Heads.nonconstant, Heads.nonconstantSymbol])
+    rubi03_04Rule001PolynomialPowerTimesLogOfQuotientOfPolynomialByPolynomialClosedFormNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_04Rule001PolynomialPowerTimesLogOfQuotientOfPolynomialByPolynomialClosedFormNonconstantFunction.heads, Heads.isPolynomial, Heads.polyLog, Heads.derivative, Heads.agree, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
       have dn := nonconstantHeadHasItsMeaning_complex (by simp [rubi03_04Rule001PolynomialPowerTimesLogOfQuotientOfPolynomialByPolynomialClosedFormNonconstantFunction.heads]) hE

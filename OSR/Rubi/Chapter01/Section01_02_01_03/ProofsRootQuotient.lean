@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRootQuotient
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules093To118WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.ReciprocalOfLinear
 import OSR.Toolkit.RootQuotient
@@ -94,8 +96,8 @@ theorem rubi01_02_01_03Rule103OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticSu
     generalize (d + e * v) = P at P0 ⊢
     field_simp
 
-theorem rubi01_02_01_03Rule103OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule103OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticSubstitutionAwayFromBranchCuts.heads rubi01_02_01_03Rule103OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_03Rule103OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_02_01_03Rule103OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule103OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticSubstitutionAwayFromBranchCuts.heads rubi01_02_01_03Rule103OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_03Rule103OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.complexWithHeads E
     refine branchCutsAreThin_of_varying_or_slitPlane_bases fun env hc t hF e he => ?_
     simp only [List.mem_cons, List.not_mem_nil, or_false] at he

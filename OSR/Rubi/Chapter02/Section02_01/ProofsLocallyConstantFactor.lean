@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_01.StatedRules002To015
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.ReductionExponent
 
@@ -39,7 +41,7 @@ theorem rubi02_01Rule008LinearPowerTimesExpPowerRewriting_holds_of_laws {𝕜 : 
 theorem rubi02_01Rule008LinearPowerTimesExpPowerRewriting_holds_real : rubi02_01Rule008LinearPowerTimesExpPowerRewriting.HoldsForAllExponents .real :=
   rubi02_01Rule008LinearPowerTimesExpPowerRewriting_holds_of_laws (InterpretationLaws.real) (ExponentialBaseLaws.real .none)
 
-theorem rubi02_01Rule008LinearPowerTimesExpPowerRewriting_holds_complex : rubi02_01Rule008LinearPowerTimesExpPowerRewriting.HoldsForAllExponents .complex :=
+theorem rubi02_01Rule008LinearPowerTimesExpPowerRewriting_holds_complex : rubi02_01Rule008LinearPowerTimesExpPowerRewriting.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["g"] (by decide) <|
   rubi02_01Rule008LinearPowerTimesExpPowerRewriting_holds_of_laws (InterpretationLaws.complex) (ExponentialBaseLaws.complex .none)
 
 end OSR.Rubi

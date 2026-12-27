@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_12.Lemmas
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules027To050OfXPowerTimesSinOrCosOfBinomial
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.NonzeroLinears
@@ -306,9 +308,11 @@ theorem rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNonde
   rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
     StrictOrderLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate_holds_complex : rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate_holds_off_all_cuts : rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex StrictOrderLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate_holds_complex : rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate_holds_off_all_cuts
 
 end
 
@@ -337,8 +341,8 @@ theorem OSR.Rubi.rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionList
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopy_holds_complex : rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopy.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.int 0)), (.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.var "p")) (.int 0)), (.ne (.var "p") (.int 0))]
+theorem OSR.Rubi.rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopy_holds_complex : rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.int 0)), (.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.var "p")) (.int 0)), (.ne (.var "p") (.int 0))]
     (by simp [rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopy, rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.gt (.var "p") (.int 1)) (by simp [rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopy])
@@ -354,10 +358,10 @@ theorem OSR.Rubi.rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionList
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate_holds_complex
+    rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopy_holds_real : rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopy.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.int 0)), (.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.var "p")) (.int 0)), (.ne (.var "p") (.int 0))]
+theorem OSR.Rubi.rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopy_holds_real : rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopy.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.int 0)), (.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.var "p")) (.int 0)), (.ne (.var "p") (.int 0))]
     (by simp [rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopy, rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.gt (.var "p") (.int 1)) (by simp [rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopy])
@@ -372,7 +376,7 @@ theorem OSR.Rubi.rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionList
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate_holds_real
+    rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopy_holds_real_integer_exponents : rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopy.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.int 0)), (.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.var "p")) (.int 0)), (.ne (.var "p") (.int 0))]

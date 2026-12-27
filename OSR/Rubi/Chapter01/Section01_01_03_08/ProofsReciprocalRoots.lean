@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_08.StatedRules003To028
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.PowerIdentities
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReciprocalRootPolynomial
 import OSR.Toolkit.ReciprocalRootSubstitution
 
@@ -37,7 +39,7 @@ theorem rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitutio
     (PowerIdentities.realWithHeads E) (PowersOfNaturalRootsLaw.realWithHeads E) (hE Heads.denominator (by simp [rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitution.heads]) _ rfl)
     (hE Heads.isPolynomial (by simp [rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitution.heads rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitution .complex :=
+theorem rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitution.heads rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitution.heads, Heads.denominator, Heads.isPolynomial, Heads.polynomialDegree], fun E hE => rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitution_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)
     (PowerIdentities.complexWithHeads E) (PowersOfNaturalRootsLaw.complexWithHeads E) (hE Heads.denominator (by simp [rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitution.heads]) _ rfl)
     (hE Heads.isPolynomial (by simp [rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_01_03_08Rule022XPowerTimesPolynomialTimesBinomialPowerSubstitution.heads]) _ rfl)⟩

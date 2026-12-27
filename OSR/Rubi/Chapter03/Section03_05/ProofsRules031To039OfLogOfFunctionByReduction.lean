@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.ProofsRules020To039OfLogOfFunctionByReduction
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules020To040AndUnreleasedRules041To043
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Nonconstant
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter03.Section03_05.ProofsRules020To039OfLogOfFunctionByReduction
 import OSR.FractionalPower.WithExt
 
@@ -31,8 +33,8 @@ noncomputable def rubi03_05Rule031LogOfFunctionReductionNonconstantFunction.head
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
 theorem rubi03_05Rule031LogOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule031LogOfFunctionReductionNonconstantFunction.heads
-    rubi03_05Rule031LogOfFunctionReductionNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule031LogOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
+    rubi03_05Rule031LogOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule031LogOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi03_05Rule031LogOfFunctionReductionNonconstantFunction.heads]) hE
@@ -75,8 +77,8 @@ noncomputable def rubi03_05Rule034LinearPowerTimesLogOfFunctionReductionNonconst
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
 theorem rubi03_05Rule034LinearPowerTimesLogOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule034LinearPowerTimesLogOfFunctionReductionNonconstantFunction.heads
-    rubi03_05Rule034LinearPowerTimesLogOfFunctionReductionNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule034LinearPowerTimesLogOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
+    rubi03_05Rule034LinearPowerTimesLogOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule034LinearPowerTimesLogOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi03_05Rule034LinearPowerTimesLogOfFunctionReductionNonconstantFunction.heads]) hE
@@ -120,8 +122,8 @@ noncomputable def rubi03_05Rule039TwoFactorsOfLogOfFunctionReductionNonconstantF
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
 theorem rubi03_05Rule039TwoFactorsOfLogOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule039TwoFactorsOfLogOfFunctionReductionNonconstantFunction.heads
-    rubi03_05Rule039TwoFactorsOfLogOfFunctionReductionNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule039TwoFactorsOfLogOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
+    rubi03_05Rule039TwoFactorsOfLogOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule039TwoFactorsOfLogOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi03_05Rule039TwoFactorsOfLogOfFunctionReductionNonconstantFunction.heads]) hE
@@ -178,7 +180,7 @@ noncomputable def rubi03_05Rule036ExpTimesLogOfFunctionReductionDifferentiableFu
     OSR.Heads.differentiable]
 
 theorem rubi03_05Rule036ExpTimesLogOfFunctionReductionDifferentiableFunction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule036ExpTimesLogOfFunctionReductionDifferentiableFunction.heads rubi03_05Rule036ExpTimesLogOfFunctionReductionDifferentiableFunction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule036ExpTimesLogOfFunctionReductionDifferentiableFunction.heads rubi03_05Rule036ExpTimesLogOfFunctionReductionDifferentiableFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi03_05Rule036ExpTimesLogOfFunctionReductionDifferentiableFunction.heads, Heads.derivative, Heads.differentiable],
     fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi03_05Rule036ExpTimesLogOfFunctionReductionDifferentiableFunction.heads]) hE

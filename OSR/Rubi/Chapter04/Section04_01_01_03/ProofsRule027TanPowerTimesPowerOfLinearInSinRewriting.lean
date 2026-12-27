@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules001To028
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_01_01_03.ProofsRules027To028OfTanPowerAndPowerOfLinearInSin -- shake: keep (proof discovery)
 
 @[expose] public section
@@ -46,7 +48,7 @@ theorem rubi04_01_01_03Rule027TanPowerTimesPowerOfLinearInSinRewriting_holds_of_
   rw [pow_two (I.cos _), mul_zpow]
   ring
 
-theorem rubi04_01_01_03Rule027TanPowerTimesPowerOfLinearInSinRewriting_holds_complex : rubi04_01_01_03Rule027TanPowerTimesPowerOfLinearInSinRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_01_01_03Rule027TanPowerTimesPowerOfLinearInSinRewriting_holds_complex : rubi04_01_01_03Rule027TanPowerTimesPowerOfLinearInSinRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_03Rule027TanPowerTimesPowerOfLinearInSinRewriting_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

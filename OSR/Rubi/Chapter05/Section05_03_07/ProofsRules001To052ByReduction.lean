@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules001To002WithArccotOrArctanOfBinomialByReduction
 import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules005To012OfArctanOrArccotOfBinomial
@@ -51,8 +53,8 @@ theorem rubi05_03_07Rule001ArctanOfBinomialReduction_holds_real : CalculusRule.H
     rubi05_03_07Rule001ArctanOfBinomialReduction_holds_of_laws _ _ (PowerDerivativeLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E) (PowerAlgebraLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule001ArctanOfBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule001ArctanOfBinomialReduction.heads rubi05_03_07Rule001ArctanOfBinomialReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule001ArctanOfBinomialReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
+theorem rubi05_03_07Rule001ArctanOfBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule001ArctanOfBinomialReduction.heads rubi05_03_07Rule001ArctanOfBinomialReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule001ArctanOfBinomialReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
       simp only [rubi05_03_07Rule001ArctanOfBinomialReduction] at hc ⊢
       read_rule at hc ⊢
       obtain ⟨h1, h2⟩ | h := Section05_03_07.monomial_varies_or_always_off_cut (E := E) (fun u => 1 + u ^ 2) hc.1 hc.2
@@ -65,8 +67,8 @@ theorem rubi05_03_07Rule002ArccotOfBinomialReduction_holds_real : CalculusRule.H
     rubi05_03_07Rule002ArccotOfBinomialReduction_holds_of_laws _ _ (PowerDerivativeLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E) (PowerAlgebraLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule002ArccotOfBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule002ArccotOfBinomialReduction.heads rubi05_03_07Rule002ArccotOfBinomialReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule002ArccotOfBinomialReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
+theorem rubi05_03_07Rule002ArccotOfBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule002ArccotOfBinomialReduction.heads rubi05_03_07Rule002ArccotOfBinomialReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule002ArccotOfBinomialReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
       simp only [rubi05_03_07Rule002ArccotOfBinomialReduction] at hc ⊢
       read_rule at hc ⊢
       obtain ⟨h1, h2⟩ | h := Section05_03_07.monomial_varies_or_always_off_cut (E := E) (fun u => 1 + (u ^ 2)⁻¹) (hc.1.imp_right And.right) (hc.2.imp_right And.right)
@@ -79,8 +81,8 @@ theorem rubi05_03_07Rule005XPowerTimesArctanOfBinomialReduction_holds_real : Cal
     rubi05_03_07Rule005XPowerTimesArctanOfBinomialReduction_holds_of_laws _ _ (PowerDerivativeLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E) (PowerAlgebraLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule005XPowerTimesArctanOfBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule005XPowerTimesArctanOfBinomialReduction.heads rubi05_03_07Rule005XPowerTimesArctanOfBinomialReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule005XPowerTimesArctanOfBinomialReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
+theorem rubi05_03_07Rule005XPowerTimesArctanOfBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule005XPowerTimesArctanOfBinomialReduction.heads rubi05_03_07Rule005XPowerTimesArctanOfBinomialReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule005XPowerTimesArctanOfBinomialReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
       simp only [rubi05_03_07Rule005XPowerTimesArctanOfBinomialReduction] at hc ⊢
       read_rule at hc ⊢
       obtain ⟨-, hc⟩ := hc
@@ -94,8 +96,8 @@ theorem rubi05_03_07Rule006XPowerTimesArccotOfBinomialReduction_holds_real : Cal
     rubi05_03_07Rule006XPowerTimesArccotOfBinomialReduction_holds_of_laws _ _ (PowerDerivativeLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E) (PowerAlgebraLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule006XPowerTimesArccotOfBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule006XPowerTimesArccotOfBinomialReduction.heads rubi05_03_07Rule006XPowerTimesArccotOfBinomialReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule006XPowerTimesArccotOfBinomialReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
+theorem rubi05_03_07Rule006XPowerTimesArccotOfBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule006XPowerTimesArccotOfBinomialReduction.heads rubi05_03_07Rule006XPowerTimesArccotOfBinomialReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule006XPowerTimesArccotOfBinomialReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
       simp only [rubi05_03_07Rule006XPowerTimesArccotOfBinomialReduction] at hc ⊢
       read_rule at hc ⊢
       obtain ⟨-, hc⟩ := hc
@@ -156,8 +158,8 @@ theorem rubi05_03_07Rule013ArctanOfQuotientOfXBySqrtQuadraticBinomialReduction_h
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule013ArctanOfQuotientOfXBySqrtQuadraticBinomialReduction.heads], fun E _ => rubi05_03_07Rule013ArctanOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule013ArctanOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule013ArctanOfQuotientOfXBySqrtQuadraticBinomialReduction.heads rubi05_03_07Rule013ArctanOfQuotientOfXBySqrtQuadraticBinomialReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule013ArctanOfQuotientOfXBySqrtQuadraticBinomialReduction.heads])
+theorem rubi05_03_07Rule013ArctanOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule013ArctanOfQuotientOfXBySqrtQuadraticBinomialReduction.heads rubi05_03_07Rule013ArctanOfQuotientOfXBySqrtQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule013ArctanOfQuotientOfXBySqrtQuadraticBinomialReduction.heads])
     (fun E _ => branchCutsAreThin_arctan_sqrt (cs := rubi05_03_07Rule013ArctanOfQuotientOfXBySqrtQuadraticBinomialReduction.conditions) (a := "a") (b := "b") (c := "c")
       (by decide) (by decide) (by decide) (fun env h => by
         have H := h (.eq (.app2 .add (.var "b") (.pow (.var "c") (.int 2))) (.int 0)) (by simp [rubi05_03_07Rule013ArctanOfQuotientOfXBySqrtQuadraticBinomialReduction])
@@ -183,8 +185,8 @@ theorem rubi05_03_07Rule014ArccotOfQuotientOfXBySqrtQuadraticBinomialReduction_h
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule014ArccotOfQuotientOfXBySqrtQuadraticBinomialReduction.heads], fun E _ => rubi05_03_07Rule014ArccotOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule014ArccotOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule014ArccotOfQuotientOfXBySqrtQuadraticBinomialReduction.heads rubi05_03_07Rule014ArccotOfQuotientOfXBySqrtQuadraticBinomialReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule014ArccotOfQuotientOfXBySqrtQuadraticBinomialReduction.heads])
+theorem rubi05_03_07Rule014ArccotOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule014ArccotOfQuotientOfXBySqrtQuadraticBinomialReduction.heads rubi05_03_07Rule014ArccotOfQuotientOfXBySqrtQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule014ArccotOfQuotientOfXBySqrtQuadraticBinomialReduction.heads])
     (fun E _ => branchCutsAreThin_arctan_sqrt_inv (cs := rubi05_03_07Rule014ArccotOfQuotientOfXBySqrtQuadraticBinomialReduction.conditions) (a := "a") (b := "b") (c := "c")
       (by decide) (by decide) (by decide) (fun env h => by
         have H := h (.eq (.app2 .add (.var "b") (.pow (.var "c") (.int 2))) (.int 0)) (by simp [rubi05_03_07Rule014ArccotOfQuotientOfXBySqrtQuadraticBinomialReduction])
@@ -239,8 +241,8 @@ theorem rubi05_03_07Rule045ArctanOfTanhReduction_holds_real : CalculusRule.Holds
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule045ArctanOfTanhReduction.heads], fun E _ => rubi05_03_07Rule045ArctanOfTanhReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule045ArctanOfTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule045ArctanOfTanhReduction.heads rubi05_03_07Rule045ArctanOfTanhReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule045ArctanOfTanhReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
+theorem rubi05_03_07Rule045ArctanOfTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule045ArctanOfTanhReduction.heads rubi05_03_07Rule045ArctanOfTanhReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule045ArctanOfTanhReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
       by_cases b0 : env "b" = 0
       · refine .inr fun t ht => ?_
         simp only [rubi05_03_07Rule045ArctanOfTanhReduction] at hc ht ⊢
@@ -283,8 +285,8 @@ theorem rubi05_03_07Rule046ArccotOfTanhReduction_holds_real : CalculusRule.Holds
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule046ArccotOfTanhReduction.heads], fun E _ => rubi05_03_07Rule046ArccotOfTanhReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule046ArccotOfTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule046ArccotOfTanhReduction.heads rubi05_03_07Rule046ArccotOfTanhReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule046ArccotOfTanhReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
+theorem rubi05_03_07Rule046ArccotOfTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule046ArccotOfTanhReduction.heads rubi05_03_07Rule046ArccotOfTanhReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule046ArccotOfTanhReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
       by_cases b0 : env "b" = 0
       · refine .inr fun t ht => ?_
         simp only [rubi05_03_07Rule046ArccotOfTanhReduction] at hc ht ⊢
@@ -328,8 +330,8 @@ theorem rubi05_03_07Rule047ArctanOfCothReduction_holds_real : CalculusRule.Holds
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule047ArctanOfCothReduction.heads], fun E _ => rubi05_03_07Rule047ArctanOfCothReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule047ArctanOfCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule047ArctanOfCothReduction.heads rubi05_03_07Rule047ArctanOfCothReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule047ArctanOfCothReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
+theorem rubi05_03_07Rule047ArctanOfCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule047ArctanOfCothReduction.heads rubi05_03_07Rule047ArctanOfCothReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule047ArctanOfCothReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
       by_cases b0 : env "b" = 0
       · refine .inr fun t ht => ?_
         simp only [rubi05_03_07Rule047ArctanOfCothReduction] at hc ht ⊢
@@ -372,8 +374,8 @@ theorem rubi05_03_07Rule048ArccotOfCothReduction_holds_real : CalculusRule.Holds
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule048ArccotOfCothReduction.heads], fun E _ => rubi05_03_07Rule048ArccotOfCothReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule048ArccotOfCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule048ArccotOfCothReduction.heads rubi05_03_07Rule048ArccotOfCothReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule048ArccotOfCothReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
+theorem rubi05_03_07Rule048ArccotOfCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule048ArccotOfCothReduction.heads rubi05_03_07Rule048ArccotOfCothReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule048ArccotOfCothReduction.heads]) (fun E _ => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => by
       by_cases b0 : env "b" = 0
       · refine .inr fun t ht => ?_
         simp only [rubi05_03_07Rule048ArccotOfCothReduction] at hc ht ⊢
@@ -421,8 +423,8 @@ theorem rubi05_03_07Rule050LinearPowerTimesArccotOfTanhReduction_holds_real : Ca
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule050LinearPowerTimesArccotOfTanhReduction.heads], fun E _ => rubi05_03_07Rule050LinearPowerTimesArccotOfTanhReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule050LinearPowerTimesArccotOfTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule050LinearPowerTimesArccotOfTanhReduction.heads rubi05_03_07Rule050LinearPowerTimesArccotOfTanhReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule050LinearPowerTimesArccotOfTanhReduction.heads]) (fun E _ => branchCutsAreThin_arctan_of_deriv fun env hc t ht => by
+theorem rubi05_03_07Rule050LinearPowerTimesArccotOfTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule050LinearPowerTimesArccotOfTanhReduction.heads rubi05_03_07Rule050LinearPowerTimesArccotOfTanhReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule050LinearPowerTimesArccotOfTanhReduction.heads]) (fun E _ => branchCutsAreThin_arctan_of_deriv fun env hc t ht => by
       simp only [rubi05_03_07Rule050LinearPowerTimesArccotOfTanhReduction] at hc ht ⊢
       read_rule at hc ht ⊢
       obtain ⟨hm, ⟨hT, w0⟩, hA⟩ := ht
@@ -462,8 +464,8 @@ theorem rubi05_03_07Rule052LinearPowerTimesArccotOfCothReduction_holds_real : Ca
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule052LinearPowerTimesArccotOfCothReduction.heads], fun E _ => rubi05_03_07Rule052LinearPowerTimesArccotOfCothReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule052LinearPowerTimesArccotOfCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule052LinearPowerTimesArccotOfCothReduction.heads rubi05_03_07Rule052LinearPowerTimesArccotOfCothReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule052LinearPowerTimesArccotOfCothReduction.heads]) (fun E _ => branchCutsAreThin_arctan_of_deriv fun env hc t ht => by
+theorem rubi05_03_07Rule052LinearPowerTimesArccotOfCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule052LinearPowerTimesArccotOfCothReduction.heads rubi05_03_07Rule052LinearPowerTimesArccotOfCothReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule052LinearPowerTimesArccotOfCothReduction.heads]) (fun E _ => branchCutsAreThin_arctan_of_deriv fun env hc t ht => by
       simp only [rubi05_03_07Rule052LinearPowerTimesArccotOfCothReduction] at hc ht ⊢
       read_rule at hc ht ⊢
       obtain ⟨hm, ⟨hT, w0⟩, hA⟩ := ht

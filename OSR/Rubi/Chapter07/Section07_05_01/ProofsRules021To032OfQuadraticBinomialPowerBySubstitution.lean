@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_05_01.StatedRules001To036
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.EllipticArc
 public import OSR.Toolkit.ReciprocalSubstitution
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.InverseSecantSubstitution
 import OSR.Toolkit.ReciprocalQuadratic
@@ -121,7 +123,7 @@ theorem rubi07_05_01Rule021QuadraticBinomialPowerTimesPowerOfLinearInArcsechSubs
     (fun _ h => ⟨h, fun h0 h1 => Section07_05_01.squareRootDefinedAndNonzero_reciprocal_quadratic_real h0 h1⟩) fun _ => rfl⟩
 
 /-- Off the branch cut of `√(e + d/x²)`. -/
-theorem rubi07_05_01Rule021QuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule021QuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution.heads rubi07_05_01Rule021QuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution .complex :=
+theorem rubi07_05_01Rule021QuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule021QuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution.heads rubi07_05_01Rule021QuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_01Rule021QuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution.heads], fun E _ => ⟨Section07_05_01.branchCutsAreThin_add_div_sq (by decide) (by simp [rubi07_05_01Rule021QuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution]),
     rubi07_05_01Rule021QuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution_holds_of_laws (.complexWithHeads E) (.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex
       (fun _ h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).imp id fun h _ _ => squareRootDefinedAndNonzero_complex_iff_mem_slitPlane.2 (by
@@ -198,7 +200,7 @@ theorem rubi07_05_01Rule022QuadraticBinomialPowerTimesPowerOfLinearInArccschSubs
     (fun _ h => ⟨h, fun h0 h1 => Section07_05_01.squareRootDefinedAndNonzero_reciprocal_quadratic_real h0 h1⟩) fun _ => rfl⟩
 
 /-- Off the branch cut of `√(e + d/x²)`. -/
-theorem rubi07_05_01Rule022QuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule022QuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution.heads rubi07_05_01Rule022QuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution .complex :=
+theorem rubi07_05_01Rule022QuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule022QuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution.heads rubi07_05_01Rule022QuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_01Rule022QuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution.heads], fun E _ => ⟨Section07_05_01.branchCutsAreThin_add_div_sq (by decide) (by simp [rubi07_05_01Rule022QuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution]),
     rubi07_05_01Rule022QuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution_holds_of_laws (.complexWithHeads E) (.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex
       (fun _ h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).imp id fun h _ _ => squareRootDefinedAndNonzero_complex_iff_mem_slitPlane.2 (by
@@ -282,7 +284,7 @@ theorem rubi07_05_01Rule031XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
     (fun _ h => ⟨h, fun h0 h1 => Section07_05_01.squareRootDefinedAndNonzero_reciprocal_quadratic_real h0 h1⟩) fun _ => rfl⟩
 
 /-- Off the branch cut of `√(e + d/x²)`. -/
-theorem rubi07_05_01Rule031XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule031XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution.heads rubi07_05_01Rule031XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution .complex :=
+theorem rubi07_05_01Rule031XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule031XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution.heads rubi07_05_01Rule031XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_01Rule031XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution.heads], fun E _ => ⟨Section07_05_01.branchCutsAreThin_add_div_sq (by decide) (by simp [rubi07_05_01Rule031XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution]),
     rubi07_05_01Rule031XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsechSubstitution_holds_of_laws (.complexWithHeads E) (.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex
       (fun _ h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).imp id fun h _ _ => squareRootDefinedAndNonzero_complex_iff_mem_slitPlane.2 (by
@@ -366,7 +368,7 @@ theorem rubi07_05_01Rule032XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
     (fun _ h => ⟨h, fun h0 h1 => Section07_05_01.squareRootDefinedAndNonzero_reciprocal_quadratic_real h0 h1⟩) fun _ => rfl⟩
 
 /-- Off the branch cut of `√(e + d/x²)`. -/
-theorem rubi07_05_01Rule032XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule032XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution.heads rubi07_05_01Rule032XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution .complex :=
+theorem rubi07_05_01Rule032XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule032XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution.heads rubi07_05_01Rule032XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_01Rule032XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution.heads], fun E _ => ⟨Section07_05_01.branchCutsAreThin_add_div_sq (by decide) (by simp [rubi07_05_01Rule032XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution]),
     rubi07_05_01Rule032XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccschSubstitution_holds_of_laws (.complexWithHeads E) (.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex
       (fun _ h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).imp id fun h _ _ => squareRootDefinedAndNonzero_complex_iff_mem_slitPlane.2 (by

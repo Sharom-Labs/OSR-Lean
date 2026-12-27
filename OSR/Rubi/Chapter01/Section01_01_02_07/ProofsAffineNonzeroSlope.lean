@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules038To067WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
@@ -27,7 +29,7 @@ theorem rubi01_01_02_07Rule067LinearPowerTimesPowerOfQuadraticBinomialInLinearSu
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 /-- Instance: `u0 = 0`, all other parameters `1`, at `x = 1`. -/
-theorem rubi01_01_02_07Rule067LinearPowerTimesPowerOfQuadraticBinomialInLinearSubstitutionNonzeroSlope_holds_complex : rubi01_01_02_07Rule067LinearPowerTimesPowerOfQuadraticBinomialInLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex :=
+theorem rubi01_01_02_07Rule067LinearPowerTimesPowerOfQuadraticBinomialInLinearSubstitutionNonzeroSlope_holds_complex : rubi01_01_02_07Rule067LinearPowerTimesPowerOfQuadraticBinomialInLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 end OSR.Rubi

@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_03_05.StatedRules001To018
 public import OSR.SymbolicDerivative.Laws
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.ComplexLaws
 import OSR.SymbolicDerivative.RealLaws
@@ -76,7 +78,7 @@ theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionNondegenerate_holds_of
 theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionNondegenerate_holds_real : rubi01_01_03_05Rule012ThreeBinomialPowersExpansionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_03_05Rule012ThreeBinomialPowersExpansionNondegenerate_holds_of_laws FieldInterpretation.real FractionalPower.PowerExtension.real FractionalPower.PowerDerivativeLaws.real
 
-theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionNondegenerate_holds_complex : rubi01_01_03_05Rule012ThreeBinomialPowersExpansionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionNondegenerate_holds_complex : rubi01_01_03_05Rule012ThreeBinomialPowersExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_05Rule012ThreeBinomialPowersExpansionNondegenerate_holds_of_laws FieldInterpretation.complex FractionalPower.PowerExtension.complex FractionalPower.PowerDerivativeLaws.complex
 
 end
@@ -370,7 +372,7 @@ theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionConstantCase_holds_of_
 theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionConstantCase_holds_real : rubi01_01_03_05Rule012ThreeBinomialPowersExpansionConstantCase.HoldsForAllExponents .real :=
   rubi01_01_03_05Rule012ThreeBinomialPowersExpansionConstantCase_holds_of_laws FieldInterpretation.real PowerExtension.real
 
-theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionConstantCase_holds_complex : rubi01_01_03_05Rule012ThreeBinomialPowersExpansionConstantCase.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionConstantCase_holds_complex : rubi01_01_03_05Rule012ThreeBinomialPowersExpansionConstantCase.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_05Rule012ThreeBinomialPowersExpansionConstantCase_holds_of_laws FieldInterpretation.complex PowerExtension.complex
 
 /-- #31 with proportional factors: at `a = b = -1`, `c = d = e = 1`, `f = 0`, `n = 1`, `r = 1`,
@@ -398,7 +400,7 @@ theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCase_not_h
   exact hI.elim (by norm_num) (Toolkit.not_intCast_of_not_dvd (-5) 2 (by norm_num) (by norm_num))
 
 /-- The same constants over `ℂ`, where the powers are principal. -/
-theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCase_not_holds_complex : ¬rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCase.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCase_not_holds_off_all_cuts : ¬rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCase.HoldsOffAllCuts .complex :=
   by
   intro h
   let env : String → ℂ := fun s => if s = "a" then -1 else if s = "b" then -1 else

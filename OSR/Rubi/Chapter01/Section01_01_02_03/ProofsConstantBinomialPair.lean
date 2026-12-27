@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.ConstantBinomialPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public noncomputable section
 
@@ -33,7 +35,7 @@ theorem rubi01_01_02_03Rule004FunctionTimesTwoBinomialPowersRewritingConstantBin
   have h := (hasDerivAt_id' t).fun_mul ((hQ.const_mul (env "u")).fun_mul hP)
   exact ⟨hF, h.congr_deriv (by simp)⟩
 
-theorem rubi01_01_02_03Rule004FunctionTimesTwoBinomialPowersRewritingConstantBinomialPair_holds_complex : rubi01_01_02_03Rule004FunctionTimesTwoBinomialPowersRewritingConstantBinomialPair.HoldsForAllExponents .complex := by
+theorem rubi01_01_02_03Rule004FunctionTimesTwoBinomialPowersRewritingConstantBinomialPair_holds_complex : rubi01_01_02_03Rule004FunctionTimesTwoBinomialPowersRewritingConstantBinomialPair.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change AntiderivativeHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _
   intro env hc t hF
   have K := PowerDerivativeLaws.complex

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedLocallyConstantFactor
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -94,7 +96,7 @@ example :
     Real.one_rpow, Complex.one_cpow]
 
 theorem rubi01_02_03_04Rule116CombinePairedMagnitudes_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule116CombinePairedMagnitudes.heads rubi01_02_03_04Rule116CombinePairedMagnitudes .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule116CombinePairedMagnitudes.heads rubi01_02_03_04Rule116CombinePairedMagnitudes .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule116CombinePairedMagnitudes.heads], fun E _ => ?_⟩
   exact rubi01_02_03_04Rule116CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.complexWithHeads E) (complex_laws E)
 

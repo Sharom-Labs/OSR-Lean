@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules015To027AndVersion4_16Rule002WithExplicitExpansions
 public import OSR.Toolkit.PolynomialExpansion
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -14,27 +16,27 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluatedCorrected.heads
-    rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_polynomial_division {} (by decide)
+    rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_polynomial_division {} (by decide)
 
 theorem rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluatedCorrected.heads
-    rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_polynomial_division {} (by decide)
+    rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_polynomial_division {} (by decide)
 
 theorem rubi01_02_02_02Rule015XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule015XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected.heads
-    rubi01_02_02_02Rule015XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_coefficient_expansion {} (by decide)
+    rubi01_02_02_02Rule015XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_02_02_02Rule015XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule015XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected.heads
-    rubi01_02_02_02Rule015XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_coefficient_expansion {} (by decide)
+    rubi01_02_02_02Rule015XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected.heads
-    rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_coefficient_expansion {} (by decide)
+    rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected.heads
-    rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_coefficient_expansion {} (by decide)
+    rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_coefficient_expansion {} (by decide)
 
 end OSR.Rubi

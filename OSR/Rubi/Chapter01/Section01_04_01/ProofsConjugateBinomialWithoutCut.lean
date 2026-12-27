@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ConjugateBinomialPowers
 import OSR.Toolkit.LocallyConstantSlope
 
@@ -26,7 +28,7 @@ noncomputable def rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewritingWith
 
 set_option maxHeartbeats 800000 in
 theorem rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewritingWithoutConjugateCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewritingWithoutConjugateCut.heads rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewritingWithoutConjugateCut .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewritingWithoutConjugateCut.heads rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewritingWithoutConjugateCut .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewritingWithoutConjugateCut.heads, rubi01_04_01Rule018FunctionTimesTwoBinomialPowersRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

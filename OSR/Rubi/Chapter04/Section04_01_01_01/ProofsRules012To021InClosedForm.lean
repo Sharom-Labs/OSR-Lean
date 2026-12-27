@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules012To021
 public import OSR.Toolkit.EllipticRoot
 public import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.LawsWithHeads
@@ -167,7 +169,7 @@ private theorem rubi04_01_01_01Rule012SinPowerClosedFormAwayFromBranchCuts_branc
 
 /-- Instance: `b=d=1, c=π/4, x=0, n=1/3`. -/
 theorem rubi04_01_01_01Rule012SinPowerClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule012SinPowerClosedFormAwayFromBranchCuts.heads rubi04_01_01_01Rule012SinPowerClosedFormAwayFromBranchCuts .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule012SinPowerClosedFormAwayFromBranchCuts.heads rubi04_01_01_01Rule012SinPowerClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   let R := rubi04_01_01_01Rule012SinPowerClosedFormAwayFromBranchCuts
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE =>
     ⟨rubi04_01_01_01Rule012SinPowerClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
@@ -285,7 +287,7 @@ theorem rubi04_01_01_01Rule021PowerOfLinearInSinClosedForm_holds_real : Calculus
     (fun u p hu hp => ⟨FieldInterpretation.real.toInt?_eq _ _ |>.2 (by norm_num), (hu.resolve_right fun h => h.2.elim hp).le⟩)
     (InverseFunctionDerivativeLaws.real.root) Real.hasDerivAt_sin Real.hasDerivAt_cos Real.sin_sq_add_cos_sq⟩
 
-theorem rubi04_01_01_01Rule021PowerOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule021PowerOfLinearInSinClosedForm.heads rubi04_01_01_01Rule021PowerOfLinearInSinClosedForm .complex :=
+theorem rubi04_01_01_01Rule021PowerOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule021PowerOfLinearInSinClosedForm.heads rubi04_01_01_01Rule021PowerOfLinearInSinClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => rubi04_01_01_01Rule021PowerOfLinearInSinClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (Hypergeometric2F1DerivativeLaws.complex (by simp [rubi04_01_01_01Rule021PowerOfLinearInSinClosedForm.heads]) hE) (EllipticRadicandLaws.complex E) ⟨rfl, rfl, by simp⟩
     (fun u p hu hp => ⟨FieldInterpretation.complex.toInt?_eq _ _ |>.2 (by norm_num), Or.inl (hu.resolve_right fun h => h.2.elim hp)⟩)

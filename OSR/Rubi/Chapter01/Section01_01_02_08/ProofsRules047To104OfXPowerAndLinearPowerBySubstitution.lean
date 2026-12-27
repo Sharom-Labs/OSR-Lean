@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules004To104
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.RootLeaves
@@ -36,7 +38,7 @@ theorem rubi01_01_02_08Rule104XPowerTimesLinearPowerTimesQuadraticBinomialPowerS
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_02_08Rule104XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_08Rule104XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule104XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads rubi01_01_02_08Rule104XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution .complex :=
+theorem rubi01_01_02_08Rule104XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule104XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads rubi01_01_02_08Rule104XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule104XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads, Heads.denominator], fun E hE => rubi01_01_02_08Rule104XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_02_08Rule104XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads]) _ rfl)⟩
@@ -65,7 +67,7 @@ theorem rubi01_01_02_08Rule047XPowerTimesLinearPowerTimesQuadraticBinomialPowerS
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_02_08Rule047XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_08Rule047XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule047XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads rubi01_01_02_08Rule047XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution .complex :=
+theorem rubi01_01_02_08Rule047XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule047XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads rubi01_01_02_08Rule047XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule047XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads, Heads.denominator], fun E hE => rubi01_01_02_08Rule047XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_02_08Rule047XPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitution.heads]) _ rfl)⟩

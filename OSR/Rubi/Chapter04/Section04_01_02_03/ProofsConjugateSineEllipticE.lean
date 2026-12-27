@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_03.StatedRules004To005
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticArc
 import OSR.Toolkit.EllipticPiComplex
@@ -75,9 +77,9 @@ set_option maxHeartbeats 800000 in
 /-- RUBI 4.1.2.3 #5 over ℂ. At `a = 3, b = c = d = f = g = 1, e = π/6, x = 0`, the two cut radicands are `1/3` and `7/12`. -/
 theorem rubi04_01_02_03Rule005SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedFormAwayFromBranchCuts_holds_complex :
     rubi04_01_02_03Rule005SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads
-      rubi04_01_02_03Rule005SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedFormAwayFromBranchCuts.heads .complex := by
+      rubi04_01_02_03Rule005SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   let R := rubi04_01_02_03Rule005SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedFormAwayFromBranchCuts
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative
     (r := R) rfl rfl (by simp [R,rubi04_01_02_03Rule005SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedFormAwayFromBranchCuts])
     ellipticE_allHeadsHaveMeaning_complex (fun E _ => conjugate_sine_cuts_thin E) fun E hE env hc t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E

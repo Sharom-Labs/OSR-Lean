@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_07.StatedRules013To016AndUnreleasedRules031To032
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_02_02_07.ProofsRules013To015AndUnreleasedRules031To032 -- shake: keep (proof discovery)
@@ -57,8 +58,8 @@ theorem rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAnd
       try ring
 
 /-- RUBI 1.2.2.7 #13, over ℂ. -/
-theorem rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
+theorem rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
     (fun E _ => rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm_branch_cuts_thin_complex E) fun E hE env hcs t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have hv : ∀ n φ m, E.head ⟨"rubi1", "EllipticPi"⟩ [n, φ, m] = _ :=
@@ -158,8 +159,8 @@ theorem rubi01_02_02_07Rule014QuadraticBinomialOverProductOfQuadraticBinomialAnd
       try ring
 
 /-- RUBI 1.2.2.7 #14, over ℂ. -/
-theorem rubi01_02_02_07Rule014QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule014QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.heads rubi01_02_02_07Rule014QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_02_02_07Rule014QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
+theorem rubi01_02_02_07Rule014QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_07Rule014QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.heads rubi01_02_02_07Rule014QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_02_02_07Rule014QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
     (fun E _ => rubi01_02_02_07Rule014QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_branch_cuts_thin_complex E) fun E hE env hcs t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have hv : ∀ n φ m, E.head ⟨"rubi1", "EllipticPi"⟩ [n, φ, m] = _ :=
@@ -258,8 +259,8 @@ theorem rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAnd
       try ring
 
 /-- RUBI 1.2.2.7 #15, over ℂ. -/
-theorem rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
+theorem rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
     (fun E _ => rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm_branch_cuts_thin_complex E) fun E hE env hcs t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have hv : ∀ n φ m, E.head ⟨"rubi1", "EllipticPi"⟩ [n, φ, m] = _ :=
@@ -361,8 +362,8 @@ theorem rubi01_02_02_07Rule016QuadraticBinomialOverProductOfQuadraticBinomialAnd
       try ring
 
 /-- RUBI 1.2.2.7 #16, over ℂ. -/
-theorem rubi01_02_02_07Rule016QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule016QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.heads rubi01_02_02_07Rule016QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_02_02_07Rule016QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
+theorem rubi01_02_02_07Rule016QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_07Rule016QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.heads rubi01_02_02_07Rule016QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_02_02_07Rule016QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
     (fun E _ => rubi01_02_02_07Rule016QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_branch_cuts_thin_complex E) fun E hE env hcs t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have hv : ∀ n φ m, E.head ⟨"rubi1", "EllipticPi"⟩ [n, φ, m] = _ :=

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_07.StatedRules001To032
 public import OSR.Toolkit.RealNestedAffinePower
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealPowerValues
 
 /-! # Flatten the single nested secant power on its real domain. -/
@@ -18,7 +20,7 @@ def rubi04_05_07Rule004SecPowerRewritingAbsoluteBase : CalculusRule :=
     (.app2 .mul (.var "c") (nestedTrigBase .sec)) "b" "n" "p"
 
 theorem rubi04_05_07Rule004SecPowerRewritingAbsoluteBase_holds_real :
-    rubi04_05_07Rule004SecPowerRewritingAbsoluteBase.HoldsForAllExponents .real :=
+    rubi04_05_07Rule004SecPowerRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   bareNestedRealPowerReduction_holds _ _ _ _ _ (by decide) (by decide) (by decide)
     rfl rfl rfl (nestedTrigBase_scaled_cont .sec "c" (by decide)) (by decide)
 

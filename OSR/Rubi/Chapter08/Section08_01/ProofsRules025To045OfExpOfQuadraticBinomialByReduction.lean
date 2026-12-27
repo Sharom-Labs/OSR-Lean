@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_01.StatedRules025To048OfExpTimesPowersOfErfErfcAndErfi
 public import OSR.Toolkit.ErrorIntegrals
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
@@ -55,7 +57,7 @@ theorem rubi08_01Rule025ExpOfQuadraticBinomialTimesErfPowerSubstitution_holds_re
     (ErfHeadHasItsMeaning.real (by simp [rubi08_01Rule025ExpOfQuadraticBinomialTimesErfPowerSubstitution.heads]) hE)⟩
 
 /-- RUBI 8.1 #25, over ℂ. -/
-theorem rubi08_01Rule025ExpOfQuadraticBinomialTimesErfPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule025ExpOfQuadraticBinomialTimesErfPowerSubstitution.heads rubi08_01Rule025ExpOfQuadraticBinomialTimesErfPowerSubstitution .complex :=
+theorem rubi08_01Rule025ExpOfQuadraticBinomialTimesErfPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule025ExpOfQuadraticBinomialTimesErfPowerSubstitution.heads rubi08_01Rule025ExpOfQuadraticBinomialTimesErfPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule025ExpOfQuadraticBinomialTimesErfPowerSubstitution.heads, Heads.erf], fun E hE => rubi08_01Rule025ExpOfQuadraticBinomialTimesErfPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_01Rule025ExpOfQuadraticBinomialTimesErfPowerSubstitution.heads]) hE)⟩
 
@@ -88,7 +90,7 @@ theorem rubi08_01Rule026ExpOfQuadraticBinomialTimesErfcPowerSubstitution_holds_r
     (ErfcHeadHasItsMeaning.real (by simp [rubi08_01Rule026ExpOfQuadraticBinomialTimesErfcPowerSubstitution.heads]) hE)⟩
 
 /-- RUBI 8.1 #26, over ℂ. -/
-theorem rubi08_01Rule026ExpOfQuadraticBinomialTimesErfcPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule026ExpOfQuadraticBinomialTimesErfcPowerSubstitution.heads rubi08_01Rule026ExpOfQuadraticBinomialTimesErfcPowerSubstitution .complex :=
+theorem rubi08_01Rule026ExpOfQuadraticBinomialTimesErfcPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule026ExpOfQuadraticBinomialTimesErfcPowerSubstitution.heads rubi08_01Rule026ExpOfQuadraticBinomialTimesErfcPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule026ExpOfQuadraticBinomialTimesErfcPowerSubstitution.heads, Heads.erfc], fun E hE => rubi08_01Rule026ExpOfQuadraticBinomialTimesErfcPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfcHeadHasItsMeaning.complex (by simp [rubi08_01Rule026ExpOfQuadraticBinomialTimesErfcPowerSubstitution.heads]) hE)⟩
 
@@ -121,7 +123,7 @@ theorem rubi08_01Rule027ExpOfQuadraticBinomialTimesErfiPowerSubstitution_holds_r
     (ErfiHeadHasItsMeaning.real (by simp [rubi08_01Rule027ExpOfQuadraticBinomialTimesErfiPowerSubstitution.heads]) hE)⟩
 
 /-- RUBI 8.1 #27, over ℂ. -/
-theorem rubi08_01Rule027ExpOfQuadraticBinomialTimesErfiPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule027ExpOfQuadraticBinomialTimesErfiPowerSubstitution.heads rubi08_01Rule027ExpOfQuadraticBinomialTimesErfiPowerSubstitution .complex :=
+theorem rubi08_01Rule027ExpOfQuadraticBinomialTimesErfiPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule027ExpOfQuadraticBinomialTimesErfiPowerSubstitution.heads rubi08_01Rule027ExpOfQuadraticBinomialTimesErfiPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule027ExpOfQuadraticBinomialTimesErfiPowerSubstitution.heads, Heads.erfi], fun E hE => rubi08_01Rule027ExpOfQuadraticBinomialTimesErfiPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfiHeadHasItsMeaning.complex (by simp [rubi08_01Rule027ExpOfQuadraticBinomialTimesErfiPowerSubstitution.heads]) hE)⟩
 
@@ -147,7 +149,7 @@ theorem rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansion_holds_real : Ca
     (ErfHeadHasItsMeaning.real (by simp [rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansion.heads]) hE) (ErfcHeadHasItsMeaning.real (by simp [rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansion.heads]) hE) (fun _ => rfl)⟩
 
 /-- RUBI 8.1 #29, over ℂ. -/
-theorem rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansion.heads rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansion .complex :=
+theorem rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansion.heads rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansion.heads, Heads.erf, Heads.erfc], fun E hE => rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansion.heads]) hE) (ErfcHeadHasItsMeaning.complex (by simp [rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansion.heads]) hE) (fun _ => rfl)⟩
 
@@ -179,7 +181,7 @@ theorem rubi08_01Rule034XTimesExpOfQuadraticBinomialTimesErfReduction_holds_real
     (ErfHeadHasItsMeaning.real (by simp [rubi08_01Rule034XTimesExpOfQuadraticBinomialTimesErfReduction.heads]) hE)⟩
 
 /-- RUBI 8.1 #34, over ℂ. -/
-theorem rubi08_01Rule034XTimesExpOfQuadraticBinomialTimesErfReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule034XTimesExpOfQuadraticBinomialTimesErfReduction.heads rubi08_01Rule034XTimesExpOfQuadraticBinomialTimesErfReduction .complex :=
+theorem rubi08_01Rule034XTimesExpOfQuadraticBinomialTimesErfReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule034XTimesExpOfQuadraticBinomialTimesErfReduction.heads rubi08_01Rule034XTimesExpOfQuadraticBinomialTimesErfReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule034XTimesExpOfQuadraticBinomialTimesErfReduction.heads, Heads.erf], fun E hE => rubi08_01Rule034XTimesExpOfQuadraticBinomialTimesErfReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_01Rule034XTimesExpOfQuadraticBinomialTimesErfReduction.heads]) hE)⟩
 
@@ -211,7 +213,7 @@ theorem rubi08_01Rule035XTimesExpOfQuadraticBinomialTimesErfcReduction_holds_rea
     (ErfcHeadHasItsMeaning.real (by simp [rubi08_01Rule035XTimesExpOfQuadraticBinomialTimesErfcReduction.heads]) hE)⟩
 
 /-- RUBI 8.1 #35, over ℂ. -/
-theorem rubi08_01Rule035XTimesExpOfQuadraticBinomialTimesErfcReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule035XTimesExpOfQuadraticBinomialTimesErfcReduction.heads rubi08_01Rule035XTimesExpOfQuadraticBinomialTimesErfcReduction .complex :=
+theorem rubi08_01Rule035XTimesExpOfQuadraticBinomialTimesErfcReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule035XTimesExpOfQuadraticBinomialTimesErfcReduction.heads rubi08_01Rule035XTimesExpOfQuadraticBinomialTimesErfcReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule035XTimesExpOfQuadraticBinomialTimesErfcReduction.heads, Heads.erfc], fun E hE => rubi08_01Rule035XTimesExpOfQuadraticBinomialTimesErfcReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfcHeadHasItsMeaning.complex (by simp [rubi08_01Rule035XTimesExpOfQuadraticBinomialTimesErfcReduction.heads]) hE)⟩
 
@@ -243,7 +245,7 @@ theorem rubi08_01Rule036XTimesExpOfQuadraticBinomialTimesErfiReduction_holds_rea
     (ErfiHeadHasItsMeaning.real (by simp [rubi08_01Rule036XTimesExpOfQuadraticBinomialTimesErfiReduction.heads]) hE)⟩
 
 /-- RUBI 8.1 #36, over ℂ. -/
-theorem rubi08_01Rule036XTimesExpOfQuadraticBinomialTimesErfiReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule036XTimesExpOfQuadraticBinomialTimesErfiReduction.heads rubi08_01Rule036XTimesExpOfQuadraticBinomialTimesErfiReduction .complex :=
+theorem rubi08_01Rule036XTimesExpOfQuadraticBinomialTimesErfiReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule036XTimesExpOfQuadraticBinomialTimesErfiReduction.heads rubi08_01Rule036XTimesExpOfQuadraticBinomialTimesErfiReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule036XTimesExpOfQuadraticBinomialTimesErfiReduction.heads, Heads.erfi], fun E hE => rubi08_01Rule036XTimesExpOfQuadraticBinomialTimesErfiReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfiHeadHasItsMeaning.complex (by simp [rubi08_01Rule036XTimesExpOfQuadraticBinomialTimesErfiReduction.heads]) hE)⟩
 
@@ -283,7 +285,7 @@ theorem rubi08_01Rule037XPowerTimesExpOfQuadraticBinomialTimesErfReduction_holds
     (ErfHeadHasItsMeaning.real (by simp [rubi08_01Rule037XPowerTimesExpOfQuadraticBinomialTimesErfReduction.heads]) hE)⟩
 
 /-- RUBI 8.1 #37, over ℂ. -/
-theorem rubi08_01Rule037XPowerTimesExpOfQuadraticBinomialTimesErfReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule037XPowerTimesExpOfQuadraticBinomialTimesErfReduction.heads rubi08_01Rule037XPowerTimesExpOfQuadraticBinomialTimesErfReduction .complex :=
+theorem rubi08_01Rule037XPowerTimesExpOfQuadraticBinomialTimesErfReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule037XPowerTimesExpOfQuadraticBinomialTimesErfReduction.heads rubi08_01Rule037XPowerTimesExpOfQuadraticBinomialTimesErfReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule037XPowerTimesExpOfQuadraticBinomialTimesErfReduction.heads, Heads.erf], fun E hE => rubi08_01Rule037XPowerTimesExpOfQuadraticBinomialTimesErfReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_01Rule037XPowerTimesExpOfQuadraticBinomialTimesErfReduction.heads]) hE)⟩
 
@@ -323,7 +325,7 @@ theorem rubi08_01Rule038XPowerTimesExpOfQuadraticBinomialTimesErfcReduction_hold
     (ErfcHeadHasItsMeaning.real (by simp [rubi08_01Rule038XPowerTimesExpOfQuadraticBinomialTimesErfcReduction.heads]) hE)⟩
 
 /-- RUBI 8.1 #38, over ℂ. -/
-theorem rubi08_01Rule038XPowerTimesExpOfQuadraticBinomialTimesErfcReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule038XPowerTimesExpOfQuadraticBinomialTimesErfcReduction.heads rubi08_01Rule038XPowerTimesExpOfQuadraticBinomialTimesErfcReduction .complex :=
+theorem rubi08_01Rule038XPowerTimesExpOfQuadraticBinomialTimesErfcReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule038XPowerTimesExpOfQuadraticBinomialTimesErfcReduction.heads rubi08_01Rule038XPowerTimesExpOfQuadraticBinomialTimesErfcReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule038XPowerTimesExpOfQuadraticBinomialTimesErfcReduction.heads, Heads.erfc], fun E hE => rubi08_01Rule038XPowerTimesExpOfQuadraticBinomialTimesErfcReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfcHeadHasItsMeaning.complex (by simp [rubi08_01Rule038XPowerTimesExpOfQuadraticBinomialTimesErfcReduction.heads]) hE)⟩
 
@@ -363,7 +365,7 @@ theorem rubi08_01Rule039XPowerTimesExpOfQuadraticBinomialTimesErfiReduction_hold
     (ErfiHeadHasItsMeaning.real (by simp [rubi08_01Rule039XPowerTimesExpOfQuadraticBinomialTimesErfiReduction.heads]) hE)⟩
 
 /-- RUBI 8.1 #39, over ℂ. -/
-theorem rubi08_01Rule039XPowerTimesExpOfQuadraticBinomialTimesErfiReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule039XPowerTimesExpOfQuadraticBinomialTimesErfiReduction.heads rubi08_01Rule039XPowerTimesExpOfQuadraticBinomialTimesErfiReduction .complex :=
+theorem rubi08_01Rule039XPowerTimesExpOfQuadraticBinomialTimesErfiReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule039XPowerTimesExpOfQuadraticBinomialTimesErfiReduction.heads rubi08_01Rule039XPowerTimesExpOfQuadraticBinomialTimesErfiReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule039XPowerTimesExpOfQuadraticBinomialTimesErfiReduction.heads, Heads.erfi], fun E hE => rubi08_01Rule039XPowerTimesExpOfQuadraticBinomialTimesErfiReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfiHeadHasItsMeaning.complex (by simp [rubi08_01Rule039XPowerTimesExpOfQuadraticBinomialTimesErfiReduction.heads]) hE)⟩
 
@@ -389,7 +391,7 @@ theorem rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansion_holds_real
     (ErfHeadHasItsMeaning.real (by simp [rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansion.heads]) hE) (ErfcHeadHasItsMeaning.real (by simp [rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansion.heads]) hE) (fun _ => rfl)⟩
 
 /-- RUBI 8.1 #41, over ℂ. -/
-theorem rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansion.heads rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansion .complex :=
+theorem rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansion.heads rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansion.heads, Heads.erf, Heads.erfc], fun E hE => rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansion.heads]) hE) (ErfcHeadHasItsMeaning.complex (by simp [rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansion.heads]) hE) (fun _ => rfl)⟩
 
@@ -428,7 +430,7 @@ theorem rubi08_01Rule043XPowerTimesExpOfQuadraticBinomialTimesErfReduction_holds
     (ErfHeadHasItsMeaning.real (by simp [rubi08_01Rule043XPowerTimesExpOfQuadraticBinomialTimesErfReduction.heads]) hE)⟩
 
 /-- RUBI 8.1 #43, over ℂ. -/
-theorem rubi08_01Rule043XPowerTimesExpOfQuadraticBinomialTimesErfReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule043XPowerTimesExpOfQuadraticBinomialTimesErfReduction.heads rubi08_01Rule043XPowerTimesExpOfQuadraticBinomialTimesErfReduction .complex :=
+theorem rubi08_01Rule043XPowerTimesExpOfQuadraticBinomialTimesErfReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule043XPowerTimesExpOfQuadraticBinomialTimesErfReduction.heads rubi08_01Rule043XPowerTimesExpOfQuadraticBinomialTimesErfReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule043XPowerTimesExpOfQuadraticBinomialTimesErfReduction.heads, Heads.erf], fun E hE => rubi08_01Rule043XPowerTimesExpOfQuadraticBinomialTimesErfReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_01Rule043XPowerTimesExpOfQuadraticBinomialTimesErfReduction.heads]) hE)⟩
 
@@ -467,7 +469,7 @@ theorem rubi08_01Rule044XPowerTimesExpOfQuadraticBinomialTimesErfcReduction_hold
     (ErfcHeadHasItsMeaning.real (by simp [rubi08_01Rule044XPowerTimesExpOfQuadraticBinomialTimesErfcReduction.heads]) hE)⟩
 
 /-- RUBI 8.1 #44, over ℂ. -/
-theorem rubi08_01Rule044XPowerTimesExpOfQuadraticBinomialTimesErfcReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule044XPowerTimesExpOfQuadraticBinomialTimesErfcReduction.heads rubi08_01Rule044XPowerTimesExpOfQuadraticBinomialTimesErfcReduction .complex :=
+theorem rubi08_01Rule044XPowerTimesExpOfQuadraticBinomialTimesErfcReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule044XPowerTimesExpOfQuadraticBinomialTimesErfcReduction.heads rubi08_01Rule044XPowerTimesExpOfQuadraticBinomialTimesErfcReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule044XPowerTimesExpOfQuadraticBinomialTimesErfcReduction.heads, Heads.erfc], fun E hE => rubi08_01Rule044XPowerTimesExpOfQuadraticBinomialTimesErfcReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfcHeadHasItsMeaning.complex (by simp [rubi08_01Rule044XPowerTimesExpOfQuadraticBinomialTimesErfcReduction.heads]) hE)⟩
 
@@ -507,7 +509,7 @@ theorem rubi08_01Rule045XPowerTimesExpOfQuadraticBinomialTimesErfiReduction_hold
     (ErfiHeadHasItsMeaning.real (by simp [rubi08_01Rule045XPowerTimesExpOfQuadraticBinomialTimesErfiReduction.heads]) hE)⟩
 
 /-- RUBI 8.1 #45, over ℂ. -/
-theorem rubi08_01Rule045XPowerTimesExpOfQuadraticBinomialTimesErfiReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule045XPowerTimesExpOfQuadraticBinomialTimesErfiReduction.heads rubi08_01Rule045XPowerTimesExpOfQuadraticBinomialTimesErfiReduction .complex :=
+theorem rubi08_01Rule045XPowerTimesExpOfQuadraticBinomialTimesErfiReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule045XPowerTimesExpOfQuadraticBinomialTimesErfiReduction.heads rubi08_01Rule045XPowerTimesExpOfQuadraticBinomialTimesErfiReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule045XPowerTimesExpOfQuadraticBinomialTimesErfiReduction.heads, Heads.erfi], fun E hE => rubi08_01Rule045XPowerTimesExpOfQuadraticBinomialTimesErfiReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfiHeadHasItsMeaning.complex (by simp [rubi08_01Rule045XPowerTimesExpOfQuadraticBinomialTimesErfiReduction.heads]) hE)⟩
 

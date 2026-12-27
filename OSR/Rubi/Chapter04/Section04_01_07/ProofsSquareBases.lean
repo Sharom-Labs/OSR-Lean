@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedOffCutSubstitution
 import OSR.Rubi.Chapter04.Section04_01_07.ProofsRule021SinPowerTimesPowerOfQuadraticBinomialInSinSubstitutionAwayFromBranchCuts
 import OSR.Rubi.Chapter04.Section04_01_07.ProofsRule034CosPowerTimesSinPowerTimesPowerOfQuadraticBinomialInSinSubstitutionAwayFromBranchCuts

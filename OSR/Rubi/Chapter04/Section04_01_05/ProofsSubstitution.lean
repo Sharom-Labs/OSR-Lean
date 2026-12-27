@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_05.StatedRules001To043
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSubstitution
 
 @[expose] public section
@@ -94,7 +96,7 @@ theorem rubi04_01_05Rule002PowerOfLinearInCosAndSinSubstitution_holds_of_laws {ð
 
 theorem rubi04_01_05Rule002PowerOfLinearInCosAndSinSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_01_05Rule002PowerOfLinearInCosAndSinSubstitution .real := rubi04_01_05Rule002PowerOfLinearInCosAndSinSubstitution_holds_of_laws InterpretationLaws.real nonzeroDerivativeMapsAreOpen_real
 
-theorem rubi04_01_05Rule002PowerOfLinearInCosAndSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_05Rule002PowerOfLinearInCosAndSinSubstitution .complex :=
+theorem rubi04_01_05Rule002PowerOfLinearInCosAndSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_05Rule002PowerOfLinearInCosAndSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_05Rule002PowerOfLinearInCosAndSinSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 end OSR.Rubi

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_09.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantRatios
 
 @[expose] public section
@@ -97,8 +99,8 @@ theorem rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting_branch_
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting.heads rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting.heads]) rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting.heads rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting.heads]) rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting]))
 
 end OSR.Rubi

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_11.StatedRules019To020
 public import OSR.Toolkit.RealScaledPowerReduction
 public import OSR.Toolkit.SeparatePowerMagnitude
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.MonomialMagnitudeReduction
 
 @[expose] public section
@@ -27,7 +29,7 @@ theorem rubi04_03_11Rule019ExtractMonomialMagnitude_holds_real :
   monomial_magnitude_reduction_holds InterpretationLaws.real MagnitudePowerTransfer.real (binomialTrigPower .tan)
 
 theorem rubi04_03_11Rule019ExtractMonomialMagnitude_holds_complex :
-    rubi04_03_11Rule019ExtractMonomialMagnitude.HoldsForAllExponents .complex :=
+    rubi04_03_11Rule019ExtractMonomialMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   monomial_magnitude_reduction_holds InterpretationLaws.complex MagnitudePowerTransfer.complex (binomialTrigPower .tan)
 
 example : ScaledPowerExample rubi04_03_11Rule019ExtractMonomialMagnitude := by
@@ -60,7 +62,7 @@ theorem rubi04_03_11Rule020ExtractMonomialMagnitude_holds_real :
   monomial_magnitude_reduction_holds InterpretationLaws.real MagnitudePowerTransfer.real (binomialTrigPower .cot)
 
 theorem rubi04_03_11Rule020ExtractMonomialMagnitude_holds_complex :
-    rubi04_03_11Rule020ExtractMonomialMagnitude.HoldsForAllExponents .complex :=
+    rubi04_03_11Rule020ExtractMonomialMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   monomial_magnitude_reduction_holds InterpretationLaws.complex MagnitudePowerTransfer.complex (binomialTrigPower .cot)
 
 example : ScaledPowerExample rubi04_03_11Rule020ExtractMonomialMagnitude := by

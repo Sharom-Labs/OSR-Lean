@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules018To033OfTwoPowersOfSinOrCos
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -77,7 +79,7 @@ theorem rubi04_07_04Rule026SinPowerOverCosRewriting_holds_of_laws (I : FieldInte
 theorem rubi04_07_04Rule026SinPowerOverCosRewriting_holds_real : rubi04_07_04Rule026SinPowerOverCosRewriting.HoldsForAllExponents .real :=
   rubi04_07_04Rule026SinPowerOverCosRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_07_04Rule026SinPowerOverCosRewriting_holds_complex : rubi04_07_04Rule026SinPowerOverCosRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_07_04Rule026SinPowerOverCosRewriting_holds_complex : rubi04_07_04Rule026SinPowerOverCosRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_04Rule026SinPowerOverCosRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 /-- 4.7.4 #27: lowering `p` by 1. -/
@@ -142,7 +144,7 @@ theorem rubi04_07_04Rule027SinPowerOverSinRewriting_holds_of_laws (I : FieldInte
 theorem rubi04_07_04Rule027SinPowerOverSinRewriting_holds_real : rubi04_07_04Rule027SinPowerOverSinRewriting.HoldsForAllExponents .real :=
   rubi04_07_04Rule027SinPowerOverSinRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_07_04Rule027SinPowerOverSinRewriting_holds_complex : rubi04_07_04Rule027SinPowerOverSinRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_07_04Rule027SinPowerOverSinRewriting_holds_complex : rubi04_07_04Rule027SinPowerOverSinRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_04Rule027SinPowerOverSinRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end

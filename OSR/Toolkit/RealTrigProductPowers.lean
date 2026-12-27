@@ -195,7 +195,7 @@ theorem trigProductReduction_holds (r : CalculusRule) (k l : TrigMonomial) (weig
     (hk : k = .tan ∨ k = .cot) (hs : r.shape = .antiderivRec) (hx : r.x = "x")
     (hF : r.body = .app2 .mul (.app2 .mul weight (trigProductPower k "c" "m")) (trigProductPower l "d" "n"))
     (hClean : containsNoIntegral ["I1"] (.app2 .div (trigProductFactor k l) (trigProductResidual k l)) = true) :
-    (trigProductReduction r k l weight).HoldsForAllExponentsWithHeads [] .real := by
+    (trigProductReduction r k l weight).HoldsOffAllCutsWithHeads [] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.real.withHeadInterpretation E
   let P := PowerExtension.realWithHeads E

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules001To020
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedPolynomialAbsoluteValues
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocallyConstantPowers
 import OSR.Toolkit.LogAbs
@@ -21,8 +23,8 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Heads OSR.Rubi.Stated.Common Polynomial Filter Topology
 
-theorem rubi01_03_01Rule001FunctionTimesPolynomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule001FunctionTimesPolynomialPowerRewriting.heads rubi01_03_01Rule001FunctionTimesPolynomialPowerRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_03_01Rule001FunctionTimesPolynomialPowerRewriting])
+theorem rubi01_03_01Rule001FunctionTimesPolynomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule001FunctionTimesPolynomialPowerRewriting.heads rubi01_03_01Rule001FunctionTimesPolynomialPowerRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_03_01Rule001FunctionTimesPolynomialPowerRewriting])
     (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule001FunctionTimesPolynomialPowerRewriting.heads, isPolynomial, polynomialCoefficient, polynomialDegree]) fun E hE env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E
   have hP := hE isPolynomial (by simp [rubi01_03_01Rule001FunctionTimesPolynomialPowerRewriting.heads]) _ rfl
@@ -97,8 +99,8 @@ theorem rubi01_03_01Rule001FunctionTimesPolynomialPowerRewriting_holds_complex :
     all_goals first | trivial | exact hk | exact H2 | exact dX _ | exact dZ _ | exact mul_ne_zero nX nZ
   · linear_combination ((FieldInterpretation.complex.withHeadInterpretation E).ext.fn "u" [t]) * L.power_from_factors he (hU t) H1 (dX p) (dZ p)
 
-theorem rubi01_03_01Rule007PolynomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule007PolynomialPowerRewriting.heads rubi01_03_01Rule007PolynomialPowerRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_03_01Rule007PolynomialPowerRewriting])
+theorem rubi01_03_01Rule007PolynomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule007PolynomialPowerRewriting.heads rubi01_03_01Rule007PolynomialPowerRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_03_01Rule007PolynomialPowerRewriting])
     (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule007PolynomialPowerRewriting.heads, isPolynomial, polynomialCoefficient, polynomialDegree]) fun E hE env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E
   have hP := hE isPolynomial (by simp [rubi01_03_01Rule007PolynomialPowerRewriting.heads]) _ rfl
@@ -233,8 +235,8 @@ theorem rubi01_03_01Rule007PolynomialPowerRewritingCorrected_holds_real : Calcul
     all_goals first | trivial | exact H1 | exact dX _ | exact dZ _ | exact aX _ | exact mul_ne_zero nX nZ | exact .inr (mul_ne_zero nX nZ) | exact fun _ => mul_ne_zero nX nZ
   · rw [mul_assoc, inv_mul_cancel₀ (mul_ne_zero nX nZ), mul_one]
 
-theorem rubi01_03_01Rule010PolynomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule010PolynomialPowerRewriting.heads rubi01_03_01Rule010PolynomialPowerRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_03_01Rule010PolynomialPowerRewriting])
+theorem rubi01_03_01Rule010PolynomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule010PolynomialPowerRewriting.heads rubi01_03_01Rule010PolynomialPowerRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_03_01Rule010PolynomialPowerRewriting])
     (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule010PolynomialPowerRewriting.heads, isPolynomial, polynomialCoefficient, polynomialDegree]) fun E hE env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E
   have hP := hE isPolynomial (by simp [rubi01_03_01Rule010PolynomialPowerRewriting.heads]) _ rfl

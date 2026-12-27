@@ -356,7 +356,7 @@ theorem exists_pos_of_binomial_of_monomial {a b c n p q t : ℝ} (hc : 0 < c) (h
 
 /-- A complex substitution rule without heads and cuts, for functions equal to 1. -/
 theorem substitutionHolds_of_nil_complex {r : CalculusRule} (hr : r.shape = .antiderivSubst ∧ r.excluded = [] ∧ r.offCutComplex = [])
-    (h : r.HoldsForAllExponentsWithHeads [] .complex) :
+    (h : r.HoldsOffAllCutsWithHeads [] .complex) :
     SubstitutionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation (functionsEqualOne ℂ)) (PowerExtension.complexWithHeads (functionsEqualOne ℂ))
       r.x r.conditions r.body r.result r.integrals r.substs := by
   have h4 := h.2 (functionsEqualOne ℂ) (by simp [HeadInterpretation.Admits])
@@ -365,7 +365,7 @@ theorem substitutionHolds_of_nil_complex {r : CalculusRule} (hr : r.shape = .ant
 
 /-- The same over ℝ. -/
 theorem substitutionHolds_of_nil_real {r : CalculusRule} (hr : r.shape = .antiderivSubst ∧ r.excluded = [] ∧ r.offCutReal = [])
-    (h : r.HoldsForAllExponentsWithHeads [] .real) :
+    (h : r.HoldsOffAllCutsWithHeads [] .real) :
     SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation (functionsEqualOne ℝ)) (PowerExtension.realWithHeads (functionsEqualOne ℝ))
       r.x r.conditions r.body r.result r.integrals r.substs := by
   have h4 := h.2 (functionsEqualOne ℝ) (by simp [HeadInterpretation.Admits])

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules021To022
 public import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.EllipticPiComplex
@@ -101,8 +103,8 @@ theorem rubi06_07_07Rule021ExpTimesSechPowerClosedForm_branch_cuts_thin_complex 
         rw [one_mul]; exact congrArg (fun y => 1 + Complex.exp y) (by ring)⟩
 
 /-- Off the branch cut of `₂F₁`, over ℂ. -/
-theorem rubi06_07_07Rule021ExpTimesSechPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule021ExpTimesSechPowerClosedForm.heads rubi06_07_07Rule021ExpTimesSechPowerClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi06_07_07Rule021ExpTimesSechPowerClosedForm]) (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule021ExpTimesSechPowerClosedForm.heads, Heads.hypergeometric2F1])
+theorem rubi06_07_07Rule021ExpTimesSechPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule021ExpTimesSechPowerClosedForm.heads rubi06_07_07Rule021ExpTimesSechPowerClosedForm .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi06_07_07Rule021ExpTimesSechPowerClosedForm]) (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule021ExpTimesSechPowerClosedForm.heads, Heads.hypergeometric2F1])
     (fun E _ => rubi06_07_07Rule021ExpTimesSechPowerClosedForm_branch_cuts_thin_complex E) fun E hE env hc t hF hS =>
     rubi06_07_07Rule021ExpTimesSechPowerClosedForm_result_hasDerivAt_integrand (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
       (Hypergeometric2F1DerivativeLaws.complex (by simp [rubi06_07_07Rule021ExpTimesSechPowerClosedForm.heads]) hE) (TrigAndExpLaws.complexWithHeads E)

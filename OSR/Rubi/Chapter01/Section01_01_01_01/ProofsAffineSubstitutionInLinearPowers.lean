@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To037AndVersion4_16Rules001To005
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
@@ -30,7 +32,7 @@ theorem rubi01_01_01_01Version4_16Rule005LinearPowerSubstitutionWithoutSelection
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (by simp [rubi01_01_01_01Version4_16Rule005LinearPowerSubstitutionWithoutSelection])
 
 theorem rubi01_01_01_01Version4_16Rule005LinearPowerSubstitutionWithoutSelection_holds_complex :
-    rubi01_01_01_01Version4_16Rule005LinearPowerSubstitutionWithoutSelection.HoldsForAllExponents .complex :=
+    rubi01_01_01_01Version4_16Rule005LinearPowerSubstitutionWithoutSelection.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (by simp [rubi01_01_01_01Version4_16Rule005LinearPowerSubstitutionWithoutSelection])
 
 theorem rubi01_01_01_01Version4_16Rule005LinearPowerSubstitutionWithoutSelection_instance :
@@ -59,7 +61,7 @@ theorem rubi01_01_01_01Rule024LinearPowerSubstitutionWithoutSelection_holds_real
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (by simp [rubi01_01_01_01Rule024LinearPowerSubstitutionWithoutSelection])
 
 theorem rubi01_01_01_01Rule024LinearPowerSubstitutionWithoutSelection_holds_complex :
-    rubi01_01_01_01Rule024LinearPowerSubstitutionWithoutSelection.HoldsForAllExponents .complex :=
+    rubi01_01_01_01Rule024LinearPowerSubstitutionWithoutSelection.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (by simp [rubi01_01_01_01Rule024LinearPowerSubstitutionWithoutSelection])
 
 theorem rubi01_01_01_01Rule024LinearPowerSubstitutionWithoutSelection_instance :

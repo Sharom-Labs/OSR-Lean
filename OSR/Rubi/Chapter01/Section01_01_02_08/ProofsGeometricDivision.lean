@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To022WithPowersOfLinear
 public import OSR.Toolkit.GeometricDivisionExpressions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExpandedFactors
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.SubstitutionDomain
@@ -85,7 +87,7 @@ theorem rubi01_01_02_08Rule008XPowerTimesLinearOverQuadraticBinomialUnevaluatedW
     (hE monomialRemainderHead (by simp [rubi01_01_02_08Rule008XPowerTimesLinearOverQuadraticBinomialUnevaluatedWithGeometricDivision.heads]) _ rfl)
 
 theorem rubi01_01_02_08Rule008XPowerTimesLinearOverQuadraticBinomialUnevaluatedWithGeometricDivision_holds_complex :
-    rubi01_01_02_08Rule008XPowerTimesLinearOverQuadraticBinomialUnevaluatedWithGeometricDivision.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule008XPowerTimesLinearOverQuadraticBinomialUnevaluatedWithGeometricDivision.heads .complex := by
+    rubi01_01_02_08Rule008XPowerTimesLinearOverQuadraticBinomialUnevaluatedWithGeometricDivision.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule008XPowerTimesLinearOverQuadraticBinomialUnevaluatedWithGeometricDivision.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_01_02_08Rule008XPowerTimesLinearOverQuadraticBinomialUnevaluatedWithGeometricDivision.heads, AllHeadsHaveMeaning, monomialQuotientHead, monomialRemainderHead, monomialQuotientSymbol, monomialRemainderSymbol], fun E hE => ?_⟩
   exact rubi01_01_02_08Rule008XPowerTimesLinearOverQuadraticBinomialUnevaluatedWithGeometricDivision_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
     (hE monomialQuotientHead (by simp [rubi01_01_02_08Rule008XPowerTimesLinearOverQuadraticBinomialUnevaluatedWithGeometricDivision.heads]) _ rfl)

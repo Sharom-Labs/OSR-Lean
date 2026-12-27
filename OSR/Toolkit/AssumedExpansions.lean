@@ -18,7 +18,7 @@ checked for each integral.  So these rules have a status of their own and don't 
 * `reductionHoldsForAllExponents_of_eventually_same_value`: `∫ F dx = ∫ H dx` if `H` has the values of `F`;
 * `reductionHoldsForAllExponents_of_rewrites`: `∫ F dx = ∫ G dx` if `F` can be written as `G`;
 * `IsAssumedExpansion r`: the rule `r` has this form;
-* `holdsForAllExponentsWithHeads_real_of_assumed_expansion`, `holdsForAllExponentsWithHeads_complex_of_assumed_expansion`: `r` holds.
+* `holdsOffAllCutsWithHeads_real_of_assumed_expansion`, `holdsOffAllCutsWithHeads_complex_of_assumed_expansion`: `r` holds.
 -/
 
 namespace OSR
@@ -94,15 +94,15 @@ theorem holdsAwayFromExcludedPointsWithPowers_of_assumed_expansion {𝕜 : Type}
   exact h
 
 /-- **A rule that assumes a right expansion holds over ℝ.** -/
-theorem holdsForAllExponentsWithHeads_real_of_assumed_expansion (hr : IsAssumedExpansion r) :
-    r.HoldsForAllExponentsWithHeads [Heads.rewrites] .real := by
+theorem holdsOffAllCutsWithHeads_real_of_assumed_expansion (hr : IsAssumedExpansion r) :
+    r.HoldsOffAllCutsWithHeads [Heads.rewrites] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.rewrites], fun E hE => ?_⟩
   rw [hr.offCutReal]
   exact holdsAwayFromExcludedPointsWithPowers_of_assumed_expansion (reads_rewrites_real List.mem_cons_self hE) hr
 
 /-- **A rule that assumes a right expansion holds over ℂ.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_assumed_expansion (hr : IsAssumedExpansion r) :
-    r.HoldsForAllExponentsWithHeads [Heads.rewrites] .complex := by
+theorem holdsOffAllCutsWithHeads_complex_of_assumed_expansion (hr : IsAssumedExpansion r) :
+    r.HoldsOffAllCutsWithHeads [Heads.rewrites] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.rewrites], fun E hE => ?_⟩
   rw [hr.offCutComplex]
   exact holdsAwayFromExcludedPointsWithPowers_of_assumed_expansion (reads_rewrites_complex List.mem_cons_self hE) hr

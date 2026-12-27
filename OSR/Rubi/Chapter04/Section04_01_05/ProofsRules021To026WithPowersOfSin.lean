@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_05.StatedRules001To043
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
@@ -257,7 +259,7 @@ theorem rubi04_01_05Rule026CosPowerTimesPowerOfLinearInCosAndSinExpansion_holds_
 theorem rubi04_01_05Rule026CosPowerTimesPowerOfLinearInCosAndSinExpansion_holds_real : rubi04_01_05Rule026CosPowerTimesPowerOfLinearInCosAndSinExpansion.HoldsForAllExponents .real :=
   rubi04_01_05Rule026CosPowerTimesPowerOfLinearInCosAndSinExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_01_05Rule026CosPowerTimesPowerOfLinearInCosAndSinExpansion_holds_complex : rubi04_01_05Rule026CosPowerTimesPowerOfLinearInCosAndSinExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_01_05Rule026CosPowerTimesPowerOfLinearInCosAndSinExpansion_holds_complex : rubi04_01_05Rule026CosPowerTimesPowerOfLinearInCosAndSinExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_05Rule026CosPowerTimesPowerOfLinearInCosAndSinExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 end

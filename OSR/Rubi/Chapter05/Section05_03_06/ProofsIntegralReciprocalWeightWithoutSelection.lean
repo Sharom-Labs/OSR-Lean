@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078WithFunctionFactor
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArbitraryFactor
 import OSR.Toolkit.ReciprocalPowerFactor
 import OSR.Toolkit.WithoutHeads
@@ -32,7 +34,7 @@ private theorem rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRew
   exact ⟨⟨⟨h1, hd, h2⟩, hA⟩, h3,
     by linear_combination (u * I.exp (n * I.arctan (a * x))) * h4⟩
 
-private theorem rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPower_holds_complex : rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPower.HoldsForAllExponents .complex := rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPower_holds_of_laws InterpretationLaws.complex
+private theorem rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPower_holds_complex : rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPower.HoldsOffAllCuts .complex := rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPower_holds_of_laws InterpretationLaws.complex
 
 def rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPowerFunctionFactor : CalculusRule := { rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor with
   id := "integration.rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPowerFunctionFactor"
@@ -42,8 +44,8 @@ def rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIn
 def rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPowerFunctionFactor.heads : List HeadSemantics := []
 
 theorem rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPowerFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPowerFunctionFactor.heads
-    rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPowerFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPower_holds_complex)
+    rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPowerFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingWithIntegralReciprocalPower_holds_complex)
 
 end OSR.Rubi

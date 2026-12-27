@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter02.Section02_03.RuleLemmas
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter02.Section02_03.Lemmas
 import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
@@ -156,7 +158,7 @@ variable [CharZero 𝕜]
 
 omit [CharZero 𝕜] in
 /-- #83: an exponent that contains a logarithm. -/
-theorem Section02_03.exponential_split_repaired_holdsForAllExponents (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+theorem Section02_03.exponential_split_repaired_holdsOffAllCuts (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
     (laws : ∀ F : 𝕜, (I.lnDefined F → F ≠ 0 ∧ (∀ p, P.pow F p ≠ 0) ∧
       (∀ (s : 𝕜) (k : ℤ), P.pow F (s * k) = P.pow F s ^ k) ∧
       ∀ G, I.lnDefined G → ∀ p q r, q * I.ln G = r * I.ln F →
@@ -179,13 +181,24 @@ theorem Section02_03.exponential_split_repaired_holdsForAllExponents (I : FieldI
   rw [show a * (v + b * I.ln z) = a * v + a * b * I.ln z by ring, h2, ← mul_assoc]
   exact h1
 
-theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate_holds_real : rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate.HoldsForAllExponents .real := by
-  show Toolkit.exponentialSplitRepairedRule.HoldsForAllExponents .real
-  exact Section02_03.exponential_split_repaired_holdsForAllExponents FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section02_03.real_exponential_base_laws
+theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate_holds_real : rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
+  show Toolkit.exponentialSplitRepairedRule.HoldsOffAllCuts .real
+  exact Section02_03.exponential_split_repaired_holdsOffAllCuts FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section02_03.real_exponential_base_laws
 
-theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate_holds_complex : rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate.HoldsForAllExponents .complex := by
-  show Toolkit.exponentialSplitRepairedRule.HoldsForAllExponents .complex
-  exact Section02_03.exponential_split_repaired_holdsForAllExponents FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section02_03.complex_exponential_base_laws
+theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate_holds_off_all_cuts : rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate.HoldsOffAllCuts .complex := by
+  show Toolkit.exponentialSplitRepairedRule.HoldsOffAllCuts .complex
+  exact Section02_03.exponential_split_repaired_holdsOffAllCuts FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section02_03.complex_exponential_base_laws
+
+open OSR.Calculus in
+/-- `rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate.withConstantsOffCut with id := "integration.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerateWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerateWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
+
+theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerateWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate_holds_off_all_cuts
 
 end
 
@@ -210,7 +223,7 @@ theorem rubi02_03Rule078ExpOfLinearPowerOverQuadraticBinomialRewriting_holds_of_
 theorem rubi02_03Rule078ExpOfLinearPowerOverQuadraticBinomialRewriting_holds_real : rubi02_03Rule078ExpOfLinearPowerOverQuadraticBinomialRewriting.HoldsForAllExponents .real :=
   rubi02_03Rule078ExpOfLinearPowerOverQuadraticBinomialRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi02_03Rule078ExpOfLinearPowerOverQuadraticBinomialRewriting_holds_complex : rubi02_03Rule078ExpOfLinearPowerOverQuadraticBinomialRewriting.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule078ExpOfLinearPowerOverQuadraticBinomialRewriting_holds_complex : rubi02_03Rule078ExpOfLinearPowerOverQuadraticBinomialRewriting.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["g"] (by decide) <|
   rubi02_03Rule078ExpOfLinearPowerOverQuadraticBinomialRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- 2.3 #67: splitting into two integrals. -/
@@ -263,7 +276,7 @@ theorem rubi02_03Rule082XPowerTimesPowerOfSumOfXPowerAndExpReduction_holds_of_la
 theorem rubi02_03Rule082XPowerTimesPowerOfSumOfXPowerAndExpReduction_holds_real : rubi02_03Rule082XPowerTimesPowerOfSumOfXPowerAndExpReduction.HoldsForAllExponents .real :=
   rubi02_03Rule082XPowerTimesPowerOfSumOfXPowerAndExpReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi02_03Rule082XPowerTimesPowerOfSumOfXPowerAndExpReduction_holds_complex : rubi02_03Rule082XPowerTimesPowerOfSumOfXPowerAndExpReduction.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule082XPowerTimesPowerOfSumOfXPowerAndExpReduction_holds_complex : rubi02_03Rule082XPowerTimesPowerOfSumOfXPowerAndExpReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi02_03Rule082XPowerTimesPowerOfSumOfXPowerAndExpReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex StrictOrderLaws.complex
 
 omit [CharZero 𝕜] in
@@ -282,7 +295,7 @@ theorem rubi02_03Rule087LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPower
 theorem rubi02_03Rule087LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerUnevaluated_holds_real : rubi02_03Rule087LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerUnevaluated.HoldsForAllExponents .real :=
   rubi02_03Rule087LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi02_03Rule087LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerUnevaluated_holds_complex : rubi02_03Rule087LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule087LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerUnevaluated_holds_complex : rubi02_03Rule087LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerUnevaluated.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["f"] (by decide) <|
   rubi02_03Rule087LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -301,7 +314,7 @@ theorem rubi02_03Rule093LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerUne
 theorem rubi02_03Rule093LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerUnevaluated_holds_real : rubi02_03Rule093LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerUnevaluated.HoldsForAllExponents .real :=
   rubi02_03Rule093LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi02_03Rule093LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerUnevaluated_holds_complex : rubi02_03Rule093LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule093LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerUnevaluated_holds_complex : rubi02_03Rule093LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerUnevaluated.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["f"] (by decide) <|
   rubi02_03Rule093LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -329,7 +342,7 @@ theorem rubi02_03Rule086LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPower
 theorem rubi02_03Rule086LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi02_03Rule086LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerSubstitution .real :=
   rubi02_03Rule086LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi02_03Rule086LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi02_03Rule086LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerSubstitution .complex :=
+theorem rubi02_03Rule086LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerSubstitution_holds_off_all_cuts : CalculusRule.HoldsOffAllCuts rubi02_03Rule086LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerSubstitution .complex :=
   rubi02_03Rule086LinearPowerTimesExpOfQuadraticBinomialInLogOfLinearPowerSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 theorem rubi02_03Rule092LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerSubstitution_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
@@ -344,7 +357,7 @@ theorem rubi02_03Rule092LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerSub
 theorem rubi02_03Rule092LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi02_03Rule092LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerSubstitution .real :=
   rubi02_03Rule092LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi02_03Rule092LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi02_03Rule092LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerSubstitution .complex :=
+theorem rubi02_03Rule092LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerSubstitution_holds_off_all_cuts : CalculusRule.HoldsOffAllCuts rubi02_03Rule092LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerSubstitution .complex :=
   rubi02_03Rule092LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 end
@@ -412,7 +425,9 @@ theorem rubi02_03Rule101FunctionTimesExpPowerRewriting_holds_of_laws [CharZero �
 
 theorem rubi02_03Rule101FunctionTimesExpPowerRewriting_holds_real : rubi02_03Rule101FunctionTimesExpPowerRewriting.HoldsForAllExponents .real := rubi02_03Rule101FunctionTimesExpPowerRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi02_03Rule101FunctionTimesExpPowerRewriting_holds_complex : rubi02_03Rule101FunctionTimesExpPowerRewriting.HoldsForAllExponents .complex := rubi02_03Rule101FunctionTimesExpPowerRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi02_03Rule101FunctionTimesExpPowerRewriting_holds_off_all_cuts : rubi02_03Rule101FunctionTimesExpPowerRewriting.HoldsOffAllCuts .complex := rubi02_03Rule101FunctionTimesExpPowerRewriting_holds_of_laws InterpretationLaws.complex
+
+theorem rubi02_03Rule101FunctionTimesExpPowerRewriting_holds_complex : rubi02_03Rule101FunctionTimesExpPowerRewriting.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["v0", "v1", "w0", "w1"] (by decide) rubi02_03Rule101FunctionTimesExpPowerRewriting_holds_off_all_cuts
 
 /-- RUBI 2.3 #81, with F > 0. -/
 def rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate : CalculusRule where
@@ -449,7 +464,7 @@ theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate_
 
 theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate_holds_real : rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate.HoldsForAllExponents .real := rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate_holds_of_laws InverseFunctionLawsNearPoint.real
 
-theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate_holds_complex : rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate.HoldsForAllExponents .complex := rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate_holds_of_laws InverseFunctionLawsNearPoint.complex
+theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate_holds_off_all_cuts : rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate.HoldsOffAllCuts .complex := rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate_holds_of_laws InverseFunctionLawsNearPoint.complex
 
 theorem rubi02_03Rule102FunctionTimesExpPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) :
     ReductionHoldsForAllExponents I P "x" rubi02_03Rule102FunctionTimesExpPowerRewriting.conditions rubi02_03Rule102FunctionTimesExpPowerRewriting.body rubi02_03Rule102FunctionTimesExpPowerRewriting.result rubi02_03Rule102FunctionTimesExpPowerRewriting.integrals := by
@@ -482,7 +497,9 @@ theorem rubi02_03Rule102FunctionTimesExpPowerRewriting_holds_of_laws [CharZero �
 
 theorem rubi02_03Rule102FunctionTimesExpPowerRewriting_holds_real : rubi02_03Rule102FunctionTimesExpPowerRewriting.HoldsForAllExponents .real := rubi02_03Rule102FunctionTimesExpPowerRewriting_holds_of_laws InverseFunctionLawsNearPoint.real
 
-theorem rubi02_03Rule102FunctionTimesExpPowerRewriting_holds_complex : rubi02_03Rule102FunctionTimesExpPowerRewriting.HoldsForAllExponents .complex := rubi02_03Rule102FunctionTimesExpPowerRewriting_holds_of_laws InverseFunctionLawsNearPoint.complex
+theorem rubi02_03Rule102FunctionTimesExpPowerRewriting_holds_off_all_cuts : rubi02_03Rule102FunctionTimesExpPowerRewriting.HoldsOffAllCuts .complex := rubi02_03Rule102FunctionTimesExpPowerRewriting_holds_of_laws InverseFunctionLawsNearPoint.complex
+
+theorem rubi02_03Rule102FunctionTimesExpPowerRewriting_holds_complex : rubi02_03Rule102FunctionTimesExpPowerRewriting.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F", "G"] ["v0", "v1", "w0", "w1"] (by decide) rubi02_03Rule102FunctionTimesExpPowerRewriting_holds_off_all_cuts
 
 end
 
@@ -530,8 +547,8 @@ theorem rubi02_03Rule095LogOfBinomialInExpReduction_holds_real : CalculusRule.Ho
     rubi02_03Rule095LogOfBinomialInExpReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E) (ExponentialBaseLaws.real E)⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi02_03Rule095LogOfBinomialInExpReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule095LogOfBinomialInExpReduction.heads rubi02_03Rule095LogOfBinomialInExpReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi02_03Rule095LogOfBinomialInExpReduction.heads])
+theorem rubi02_03Rule095LogOfBinomialInExpReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule095LogOfBinomialInExpReduction.heads rubi02_03Rule095LogOfBinomialInExpReduction .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["e"] (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi02_03Rule095LogOfBinomialInExpReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi02_03Rule095LogOfBinomialInExpReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) (ExponentialBaseLaws.complex_away_from_log_cut E)
 

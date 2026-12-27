@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_08.StatedRules007To021
 public import OSR.Toolkit.LinearCombinationPolynomials
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PolynomialCoefficients
 import OSR.Toolkit.PolynomialReduction
@@ -80,7 +82,7 @@ theorem rubi01_02_02_08Rule013PolynomialTimesLinearPowerOverSqrtQuarticTrinomial
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_08Rule013PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_02_02_08Rule013PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction.heads]) _ rfl)⟩
 
-theorem rubi01_02_02_08Rule013PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_08Rule013PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction.heads rubi01_02_02_08Rule013PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction .complex :=
+theorem rubi01_02_02_08Rule013PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_08Rule013PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction.heads rubi01_02_02_08Rule013PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_08Rule013PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_02_08Rule013PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -147,7 +149,7 @@ theorem rubi01_02_02_08Rule014PolynomialTimesLinearPowerOverSqrtQuarticBinomialR
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_08Rule014PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_02_02_08Rule014PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction.heads]) _ rfl)⟩
 
-theorem rubi01_02_02_08Rule014PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_08Rule014PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction.heads rubi01_02_02_08Rule014PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction .complex :=
+theorem rubi01_02_02_08Rule014PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_08Rule014PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction.heads rubi01_02_02_08Rule014PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_08Rule014PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_02_08Rule014PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -215,7 +217,7 @@ theorem rubi01_02_02_08Rule015PolynomialTimesLinearPowerOverSqrtQuarticTrinomial
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_08Rule015PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_02_02_08Rule015PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction.heads]) _ rfl)⟩
 
-theorem rubi01_02_02_08Rule015PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_08Rule015PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction.heads rubi01_02_02_08Rule015PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction .complex :=
+theorem rubi01_02_02_08Rule015PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_08Rule015PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction.heads rubi01_02_02_08Rule015PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_08Rule015PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_02_08Rule015PolynomialTimesLinearPowerOverSqrtQuarticTrinomialReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -283,7 +285,7 @@ theorem rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialR
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction.heads]) _ rfl)⟩
 
-theorem rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction.heads rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction .complex :=
+theorem rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction.heads rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)

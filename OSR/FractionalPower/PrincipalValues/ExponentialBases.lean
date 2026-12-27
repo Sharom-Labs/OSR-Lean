@@ -9,7 +9,7 @@ public import OSR.FractionalPower.PrincipalValues.Transfer
 # Rules for exponentials with a constant base: the base may be a negative real
 
 A rule for `F ^ (b x)` with a negative real `F` is the same rule for `√F` and `2 b`, for which the older statement speaks.
-`holdsWithPrincipalValuesWithHeads_of_doubled_exponents` needs weight `0` for the integrand and the result
+`holdsForAllExponentsWithHeads_of_doubled_exponents` needs weight `0` for the integrand and the result
 (`CalculusRule.canDoubleExponents`), which `decide` proves.
 -/
 
@@ -170,7 +170,7 @@ theorem holdsOnDomain_of_doubledExponents {r : CalculusRule} {I : FieldInterpret
     obtain ⟨h1, h2⟩ := h Φ fun i hi => by rw [(hI i hi _).2]; exact hΦ i hi
     exact ⟨fun i hi => (h1 i hi).mono fun _ => (hI i hi _).1.2, h2⟩
 
-/-- What `holdsWithPrincipalValuesWithHeads_of_doubled_exponents` needs of a rule; `decide` proves it. -/
+/-- What `holdsForAllExponentsWithHeads_of_doubled_exponents` needs of a rule; `decide` proves it. -/
 def _root_.OSR.Calculus.CalculusRule.canDoubleExponents (r : CalculusRule) (Fs ds : List String) : Bool :=
   decide (r.shape ≠ .limit) && r.varyingVariables.all (fun n => decide (n ∉ Fs ∧ n ∉ ds)) &&
   r.integrals.all (fun i => decide (i.1 ∈ r.varyingVariables)) && r.conditions.all (·.survivesDoubling Fs ds) &&
@@ -180,9 +180,9 @@ def _root_.OSR.Calculus.CalculusRule.canDoubleExponents (r : CalculusRule) (Fs d
 
 /-- **Exponentials with a constant base.**  If `√F` for `F` and twice the parameters `ds` change neither the integrand
 nor the result, then the older statement gives the one with principal values: `F` may be a negative real. -/
-theorem holdsWithPrincipalValuesWithHeads_of_doubled_exponents {r : CalculusRule} {hs : List HeadSemantics} (Fs ds : List String)
-    (hb : r.canDoubleExponents Fs ds = true) (h : r.HoldsForAllExponentsWithHeads hs .complex) :
-    r.HoldsWithPrincipalValuesWithHeads hs .complex := by
+theorem holdsForAllExponentsWithHeads_of_doubled_exponents {r : CalculusRule} {hs : List HeadSemantics} (Fs ds : List String)
+    (hb : r.canDoubleExponents Fs ds = true) (h : r.HoldsOffAllCutsWithHeads hs .complex) :
+    r.HoldsForAllExponentsWithHeads hs .complex := by
   simp only [CalculusRule.canDoubleExponents, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq, List.forall_mem_cons,
     List.forall_mem_append] at hb
   obtain ⟨⟨⟨⟨hlimit, hv⟩, hh⟩, hC⟩, hbody, hcut, hzero, hclaimed, hexcluded⟩ := hb
@@ -205,9 +205,9 @@ theorem holdsWithPrincipalValuesWithHeads_of_doubled_exponents {r : CalculusRule
     have := this ht e he
     simpa only [← (R _ (hexcluded e he) _).1, (R _ (hexcluded e he) _).2] using this
 
-/-- `holdsWithPrincipalValuesWithHeads_of_doubled_exponents` for a statement without heads. -/
-theorem holdsWithPrincipalValues_of_doubled_exponents {r : CalculusRule} (Fs ds : List String)
-    (hb : r.canDoubleExponents Fs ds = true) (h : r.HoldsForAllExponents .complex) : r.HoldsWithPrincipalValues .complex := by
+/-- `holdsForAllExponentsWithHeads_of_doubled_exponents` for a statement without heads. -/
+theorem holdsForAllExponents_of_doubled_exponents {r : CalculusRule} (Fs ds : List String)
+    (hb : r.canDoubleExponents Fs ds = true) (h : r.HoldsOffAllCuts .complex) : r.HoldsForAllExponents .complex := by
   simp only [CalculusRule.canDoubleExponents, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq, List.forall_mem_cons,
     List.forall_mem_append] at hb
   obtain ⟨⟨⟨⟨hlimit, hv⟩, hh⟩, hC⟩, hbody, -, -, hclaimed, -⟩ := hb

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_01.StatedRules001To024OfPowersOfErfErfcAndErfi
 public import OSR.Toolkit.ErrorIntegrals
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCuts
@@ -22,37 +24,37 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi08_01Rule007ErfPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule007ErfPowerUnevaluated.heads rubi08_01Rule007ErfPowerUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule007ErfPowerUnevaluated.heads, Heads.erf], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi08_01Rule007ErfPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule007ErfPowerUnevaluated.heads rubi08_01Rule007ErfPowerUnevaluated .complex :=
+theorem rubi08_01Rule007ErfPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule007ErfPowerUnevaluated.heads rubi08_01Rule007ErfPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule007ErfPowerUnevaluated.heads, Heads.erf], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi08_01Rule008ErfcPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule008ErfcPowerUnevaluated.heads rubi08_01Rule008ErfcPowerUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule008ErfcPowerUnevaluated.heads, Heads.erfc], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi08_01Rule008ErfcPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule008ErfcPowerUnevaluated.heads rubi08_01Rule008ErfcPowerUnevaluated .complex :=
+theorem rubi08_01Rule008ErfcPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule008ErfcPowerUnevaluated.heads rubi08_01Rule008ErfcPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule008ErfcPowerUnevaluated.heads, Heads.erfc], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi08_01Rule009ErfiPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule009ErfiPowerUnevaluated.heads rubi08_01Rule009ErfiPowerUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule009ErfiPowerUnevaluated.heads, Heads.erfi], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi08_01Rule009ErfiPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule009ErfiPowerUnevaluated.heads rubi08_01Rule009ErfiPowerUnevaluated .complex :=
+theorem rubi08_01Rule009ErfiPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule009ErfiPowerUnevaluated.heads rubi08_01Rule009ErfiPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule009ErfiPowerUnevaluated.heads, Heads.erfi], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi08_01Rule022LinearPowerTimesErfPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule022LinearPowerTimesErfPowerUnevaluated.heads rubi08_01Rule022LinearPowerTimesErfPowerUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule022LinearPowerTimesErfPowerUnevaluated.heads, Heads.erf], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi08_01Rule022LinearPowerTimesErfPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule022LinearPowerTimesErfPowerUnevaluated.heads rubi08_01Rule022LinearPowerTimesErfPowerUnevaluated .complex :=
+theorem rubi08_01Rule022LinearPowerTimesErfPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule022LinearPowerTimesErfPowerUnevaluated.heads rubi08_01Rule022LinearPowerTimesErfPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule022LinearPowerTimesErfPowerUnevaluated.heads, Heads.erf], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi08_01Rule023LinearPowerTimesErfcPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule023LinearPowerTimesErfcPowerUnevaluated.heads rubi08_01Rule023LinearPowerTimesErfcPowerUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule023LinearPowerTimesErfcPowerUnevaluated.heads, Heads.erfc], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi08_01Rule023LinearPowerTimesErfcPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule023LinearPowerTimesErfcPowerUnevaluated.heads rubi08_01Rule023LinearPowerTimesErfcPowerUnevaluated .complex :=
+theorem rubi08_01Rule023LinearPowerTimesErfcPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule023LinearPowerTimesErfcPowerUnevaluated.heads rubi08_01Rule023LinearPowerTimesErfcPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule023LinearPowerTimesErfcPowerUnevaluated.heads, Heads.erfc], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi08_01Rule024LinearPowerTimesErfiPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule024LinearPowerTimesErfiPowerUnevaluated.heads rubi08_01Rule024LinearPowerTimesErfiPowerUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule024LinearPowerTimesErfiPowerUnevaluated.heads, Heads.erfi], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi08_01Rule024LinearPowerTimesErfiPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule024LinearPowerTimesErfiPowerUnevaluated.heads rubi08_01Rule024LinearPowerTimesErfiPowerUnevaluated .complex :=
+theorem rubi08_01Rule024LinearPowerTimesErfiPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule024LinearPowerTimesErfiPowerUnevaluated.heads rubi08_01Rule024LinearPowerTimesErfiPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule024LinearPowerTimesErfiPowerUnevaluated.heads, Heads.erfi], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 end
@@ -104,7 +106,7 @@ theorem rubi08_01Rule011ErfcOverXReduction_holds_real : CalculusRule.HoldsForAll
       (ErfcHeadHasItsMeaning.real (by simp [rubi08_01Rule011ErfcOverXReduction.heads]) hE) (fun _ => rfl)
       fun _ hz => ⟨hz, Real.hasDerivAt_log hz.ne'⟩⟩⟩
 
-theorem rubi08_01Rule011ErfcOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule011ErfcOverXReduction.heads rubi08_01Rule011ErfcOverXReduction .complex :=
+theorem rubi08_01Rule011ErfcOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule011ErfcOverXReduction.heads rubi08_01Rule011ErfcOverXReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule011ErfcOverXReduction.heads, Heads.erf, Heads.erfc], fun E hE =>
     ⟨branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (x := "x") (by decide) fun env _ t _ e he => by
       obtain rfl := List.mem_singleton.1 he

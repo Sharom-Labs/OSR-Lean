@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.PowerIdentities
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantSquares
 
@@ -69,8 +71,8 @@ theorem rubi01_01_02_04Rule010XPowerTimesTwoQuadraticBinomialPowersRewriting_bra
   exact hasNonzeroDerivativeNear_of_varying_base _ hc (by decide) (.of_forall fun v => by slope_values [rubi01_01_02_04Rule010XPowerTimesTwoQuadraticBinomialPowersRewriting])
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_02_04Rule010XPowerTimesTwoQuadraticBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule010XPowerTimesTwoQuadraticBinomialPowersRewriting.heads rubi01_01_02_04Rule010XPowerTimesTwoQuadraticBinomialPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_04Rule010XPowerTimesTwoQuadraticBinomialPowersRewriting.heads]) rubi01_01_02_04Rule010XPowerTimesTwoQuadraticBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_01_02_04Rule010XPowerTimesTwoQuadraticBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule010XPowerTimesTwoQuadraticBinomialPowersRewriting.heads rubi01_01_02_04Rule010XPowerTimesTwoQuadraticBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_04Rule010XPowerTimesTwoQuadraticBinomialPowersRewriting.heads]) rubi01_01_02_04Rule010XPowerTimesTwoQuadraticBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_01_02_04Rule010XPowerTimesTwoQuadraticBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_02_04Rule010XPowerTimesTwoQuadraticBinomialPowersRewriting]))
 
 theorem rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -159,8 +161,8 @@ theorem rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting_bra
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting.heads rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting.heads]) rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting.heads rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting.heads]) rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (PowerIdentities.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting]))
 

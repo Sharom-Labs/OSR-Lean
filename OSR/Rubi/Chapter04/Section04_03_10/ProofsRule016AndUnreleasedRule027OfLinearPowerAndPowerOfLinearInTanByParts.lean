@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules001To024AndUnreleasedRule027
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SharedIntegrals
 
 @[expose] public section
@@ -44,7 +46,7 @@ theorem rubi04_03_10Rule016LinearPowerTimesPowerOfLinearInTanByParts_holds_of_la
   repeat' apply And.intro
   all_goals first | assumption | tauto | ring1 | (simp only [r0]; field_simp <;> ring1)
 
-theorem rubi04_03_10Rule016LinearPowerTimesPowerOfLinearInTanByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule016LinearPowerTimesPowerOfLinearInTanByParts.heads rubi04_03_10Rule016LinearPowerTimesPowerOfLinearInTanByParts .complex :=
+theorem rubi04_03_10Rule016LinearPowerTimesPowerOfLinearInTanByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule016LinearPowerTimesPowerOfLinearInTanByParts.heads rubi04_03_10Rule016LinearPowerTimesPowerOfLinearInTanByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule016LinearPowerTimesPowerOfLinearInTanByParts.heads], fun E _ => rubi04_03_10Rule016LinearPowerTimesPowerOfLinearInTanByParts_holds_of_laws (.complexWithHeads E) ⟩
 
 theorem rubi04_03_10UnreleasedRule027LinearPowerTimesPowerOfLinearInTanByParts_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -77,7 +79,7 @@ theorem rubi04_03_10UnreleasedRule027LinearPowerTimesPowerOfLinearInTanByParts_h
   repeat' apply And.intro
   all_goals first | assumption | tauto | ring1 | (simp only [r0]; field_simp <;> ring1)
 
-theorem rubi04_03_10UnreleasedRule027LinearPowerTimesPowerOfLinearInTanByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10UnreleasedRule027LinearPowerTimesPowerOfLinearInTanByParts.heads rubi04_03_10UnreleasedRule027LinearPowerTimesPowerOfLinearInTanByParts .complex :=
+theorem rubi04_03_10UnreleasedRule027LinearPowerTimesPowerOfLinearInTanByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10UnreleasedRule027LinearPowerTimesPowerOfLinearInTanByParts.heads rubi04_03_10UnreleasedRule027LinearPowerTimesPowerOfLinearInTanByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10UnreleasedRule027LinearPowerTimesPowerOfLinearInTanByParts.heads], fun E _ => rubi04_03_10UnreleasedRule027LinearPowerTimesPowerOfLinearInTanByParts_holds_of_laws (.complexWithHeads E) ⟩
 
 end

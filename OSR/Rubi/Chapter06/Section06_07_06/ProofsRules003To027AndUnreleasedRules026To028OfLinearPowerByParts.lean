@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_06.StatedRules003To027AndUnreleasedRules026To028
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.SharedIntegrals
 
@@ -45,7 +47,7 @@ theorem rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewriting_hold
 theorem rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewriting.heads rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewriting.heads], fun E _ => rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewriting.heads rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewriting .complex :=
+theorem rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewriting.heads rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewriting.heads], fun E _ => rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -74,7 +76,7 @@ theorem rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting_holds_of_laws 
 theorem rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting.heads rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting.heads], fun E _ => rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting.heads rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting .complex :=
+theorem rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting.heads rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting.heads], fun E _ => rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -103,7 +105,7 @@ theorem rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting_holds_of_laws 
 theorem rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting.heads rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting.heads], fun E _ => rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting.heads rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting .complex :=
+theorem rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting.heads rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting.heads], fun E _ => rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -129,7 +131,7 @@ theorem rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting_hold
 theorem rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting.heads rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting.heads], fun E _ => rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting.heads rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting .complex :=
+theorem rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting.heads rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting.heads], fun E _ => rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end
@@ -142,7 +144,7 @@ theorem rubi06_07_06Rule014LinearPowerTimesSechPowerTimesTanhPowerByParts_holds_
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.realWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).2⟩
 
-theorem rubi06_07_06Rule014LinearPowerTimesSechPowerTimesTanhPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule014LinearPowerTimesSechPowerTimesTanhPowerByParts.heads rubi06_07_06Rule014LinearPowerTimesSechPowerTimesTanhPowerByParts .complex :=
+theorem rubi06_07_06Rule014LinearPowerTimesSechPowerTimesTanhPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule014LinearPowerTimesSechPowerTimesTanhPowerByParts.heads rubi06_07_06Rule014LinearPowerTimesSechPowerTimesTanhPowerByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_06Rule014LinearPowerTimesSechPowerTimesTanhPowerByParts.heads], fun E _ =>
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.complexWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).2⟩
@@ -152,7 +154,7 @@ theorem rubi06_07_06Rule015LinearPowerTimesCschPowerTimesCothPowerByParts_holds_
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.realWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).2⟩
 
-theorem rubi06_07_06Rule015LinearPowerTimesCschPowerTimesCothPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule015LinearPowerTimesCschPowerTimesCothPowerByParts.heads rubi06_07_06Rule015LinearPowerTimesCschPowerTimesCothPowerByParts .complex :=
+theorem rubi06_07_06Rule015LinearPowerTimesCschPowerTimesCothPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule015LinearPowerTimesCschPowerTimesCothPowerByParts.heads rubi06_07_06Rule015LinearPowerTimesCschPowerTimesCothPowerByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_06Rule015LinearPowerTimesCschPowerTimesCothPowerByParts.heads], fun E _ =>
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.complexWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).2⟩
@@ -162,7 +164,7 @@ theorem rubi06_07_06Rule017LinearPowerTimesCschPowerTimesSechPowerByParts_holds_
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.realWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).2⟩
 
-theorem rubi06_07_06Rule017LinearPowerTimesCschPowerTimesSechPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule017LinearPowerTimesCschPowerTimesSechPowerByParts.heads rubi06_07_06Rule017LinearPowerTimesCschPowerTimesSechPowerByParts .complex :=
+theorem rubi06_07_06Rule017LinearPowerTimesCschPowerTimesSechPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06Rule017LinearPowerTimesCschPowerTimesSechPowerByParts.heads rubi06_07_06Rule017LinearPowerTimesCschPowerTimesSechPowerByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_06Rule017LinearPowerTimesCschPowerTimesSechPowerByParts.heads], fun E _ =>
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.complexWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).2⟩
@@ -172,7 +174,7 @@ theorem rubi06_07_06UnreleasedRule026LinearPowerTimesSechPowerTimesTanhPowerByPa
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.realWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).1⟩
 
-theorem rubi06_07_06UnreleasedRule026LinearPowerTimesSechPowerTimesTanhPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06UnreleasedRule026LinearPowerTimesSechPowerTimesTanhPowerByParts.heads rubi06_07_06UnreleasedRule026LinearPowerTimesSechPowerTimesTanhPowerByParts .complex :=
+theorem rubi06_07_06UnreleasedRule026LinearPowerTimesSechPowerTimesTanhPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06UnreleasedRule026LinearPowerTimesSechPowerTimesTanhPowerByParts.heads rubi06_07_06UnreleasedRule026LinearPowerTimesSechPowerTimesTanhPowerByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_06UnreleasedRule026LinearPowerTimesSechPowerTimesTanhPowerByParts.heads], fun E _ =>
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.complexWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).1⟩
@@ -182,7 +184,7 @@ theorem rubi06_07_06UnreleasedRule027LinearPowerTimesCschPowerTimesCothPowerByPa
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.realWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).1⟩
 
-theorem rubi06_07_06UnreleasedRule027LinearPowerTimesCschPowerTimesCothPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06UnreleasedRule027LinearPowerTimesCschPowerTimesCothPowerByParts.heads rubi06_07_06UnreleasedRule027LinearPowerTimesCschPowerTimesCothPowerByParts .complex :=
+theorem rubi06_07_06UnreleasedRule027LinearPowerTimesCschPowerTimesCothPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06UnreleasedRule027LinearPowerTimesCschPowerTimesCothPowerByParts.heads rubi06_07_06UnreleasedRule027LinearPowerTimesCschPowerTimesCothPowerByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_06UnreleasedRule027LinearPowerTimesCschPowerTimesCothPowerByParts.heads], fun E _ =>
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.complexWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).1⟩
@@ -192,7 +194,7 @@ theorem rubi06_07_06UnreleasedRule028LinearPowerTimesCschPowerTimesSechPowerByPa
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.realWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).1⟩
 
-theorem rubi06_07_06UnreleasedRule028LinearPowerTimesCschPowerTimesSechPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06UnreleasedRule028LinearPowerTimesCschPowerTimesSechPowerByParts.heads rubi06_07_06UnreleasedRule028LinearPowerTimesCschPowerTimesSechPowerByParts .complex :=
+theorem rubi06_07_06UnreleasedRule028LinearPowerTimesCschPowerTimesSechPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_06UnreleasedRule028LinearPowerTimesCschPowerTimesSechPowerByParts.heads rubi06_07_06UnreleasedRule028LinearPowerTimesCschPowerTimesSechPowerByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_06UnreleasedRule028LinearPowerTimesCschPowerTimesSechPowerByParts.heads], fun E _ =>
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.complexWithHeads E) (fun env => env "d") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_c_add_d_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "d" (by decide) env Φ v).1⟩

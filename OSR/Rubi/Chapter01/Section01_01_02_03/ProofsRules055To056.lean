@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules002To056
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.RealPowerValues
@@ -67,7 +69,7 @@ theorem rubi01_01_02_03Rule056TwoQuadraticBinomialPowersUnevaluated_holds_of_law
 theorem rubi01_01_02_03Rule056TwoQuadraticBinomialPowersUnevaluated_holds_real : rubi01_01_02_03Rule056TwoQuadraticBinomialPowersUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_02_03Rule056TwoQuadraticBinomialPowersUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_02_03Rule056TwoQuadraticBinomialPowersUnevaluated_holds_complex : rubi01_01_02_03Rule056TwoQuadraticBinomialPowersUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_02_03Rule056TwoQuadraticBinomialPowersUnevaluated_holds_complex : rubi01_01_02_03Rule056TwoQuadraticBinomialPowersUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_03Rule056TwoQuadraticBinomialPowersUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -85,8 +87,8 @@ def rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritin
 def rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `c = -1`, `d = 4`, `a = b = 1`, at `x = (1 + Complex.I) / 2`. -/
-theorem rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+theorem rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor
     ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts])
     (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E

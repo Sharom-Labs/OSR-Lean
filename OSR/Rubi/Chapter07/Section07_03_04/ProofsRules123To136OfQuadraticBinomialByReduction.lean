@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Registry
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules019To136
 public import OSR.Toolkit.BranchCutPolyLog
@@ -12,6 +13,7 @@ public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.PolyLogArcs
 public import OSR.Toolkit.PowerSubstitution
 public import OSR.Toolkit.ReadsDerivative
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCutPolyLog
@@ -78,8 +80,8 @@ theorem rubi07_03_04Rule129PowerOfLinearInArctanhTimesLogOfFunctionOverQuadratic
 
 /-- RUBI 7.3.1 #137, over ℂ off the branch cut of `ln(u)`. The conditions make `u` vary: it satisfies
 `(1 - u)² = (1 - 2/(1 + c x))²`. -/
-theorem rubi07_03_04Rule129PowerOfLinearInArctanhTimesLogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule129PowerOfLinearInArctanhTimesLogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule129PowerOfLinearInArctanhTimesLogOfFunctionOverQuadraticBinomialReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide)
+theorem rubi07_03_04Rule129PowerOfLinearInArctanhTimesLogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule129PowerOfLinearInArctanhTimesLogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule129PowerOfLinearInArctanhTimesLogOfFunctionOverQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide)
     (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule129PowerOfLinearInArctanhTimesLogOfFunctionOverQuadraticBinomialReduction.heads, Heads.polyLog, Heads.agree, Heads.differentiable])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
@@ -147,8 +149,8 @@ theorem rubi07_03_04Rule130PowerOfLinearInArccothTimesLogOfFunctionOverQuadratic
 
 /-- RUBI 7.3.1 #138, over ℂ off the branch cut of `ln(u)`. The conditions make `u` vary: it satisfies
 `(1 - u)² = (1 - 2/(1 + c x))²`. -/
-theorem rubi07_03_04Rule130PowerOfLinearInArccothTimesLogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule130PowerOfLinearInArccothTimesLogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule130PowerOfLinearInArccothTimesLogOfFunctionOverQuadraticBinomialReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide)
+theorem rubi07_03_04Rule130PowerOfLinearInArccothTimesLogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule130PowerOfLinearInArccothTimesLogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule130PowerOfLinearInArccothTimesLogOfFunctionOverQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide)
     (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule130PowerOfLinearInArccothTimesLogOfFunctionOverQuadraticBinomialReduction.heads, Heads.polyLog, Heads.agree, Heads.differentiable])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
@@ -214,8 +216,8 @@ theorem rubi07_03_04Rule131PowerOfLinearInArctanhTimesLogOfFunctionOverQuadratic
 
 /-- RUBI 7.3.1 #139, over ℂ off the branch cut of `ln(u)`. The conditions make `u` vary: it satisfies
 `(1 - u)² = (1 - 2/(1 - c x))²`. -/
-theorem rubi07_03_04Rule131PowerOfLinearInArctanhTimesLogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule131PowerOfLinearInArctanhTimesLogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule131PowerOfLinearInArctanhTimesLogOfFunctionOverQuadraticBinomialReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide)
+theorem rubi07_03_04Rule131PowerOfLinearInArctanhTimesLogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule131PowerOfLinearInArctanhTimesLogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule131PowerOfLinearInArctanhTimesLogOfFunctionOverQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide)
     (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule131PowerOfLinearInArctanhTimesLogOfFunctionOverQuadraticBinomialReduction.heads, Heads.polyLog, Heads.agree, Heads.differentiable])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
@@ -284,8 +286,8 @@ theorem rubi07_03_04Rule132PowerOfLinearInArccothTimesLogOfFunctionOverQuadratic
 
 /-- RUBI 7.3.1 #140, over ℂ off the branch cut of `ln(u)`. The conditions make `u` vary: it satisfies
 `(1 - u)² = (1 - 2/(1 - c x))²`. -/
-theorem rubi07_03_04Rule132PowerOfLinearInArccothTimesLogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule132PowerOfLinearInArccothTimesLogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule132PowerOfLinearInArccothTimesLogOfFunctionOverQuadraticBinomialReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide)
+theorem rubi07_03_04Rule132PowerOfLinearInArccothTimesLogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule132PowerOfLinearInArccothTimesLogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule132PowerOfLinearInArccothTimesLogOfFunctionOverQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide)
     (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule132PowerOfLinearInArccothTimesLogOfFunctionOverQuadraticBinomialReduction.heads, Heads.polyLog, Heads.agree, Heads.differentiable])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
@@ -345,7 +347,7 @@ theorem rubi07_03_04Rule133PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadr
       (agreeHeadHasItsMeaning_real (by simp [rubi07_03_04Rule133PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads]) hE) (differentiableHeadHasItsMeaning_real (by simp [rubi07_03_04Rule133PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads]) hE)⟩
 
 /-- RUBI 7.3.1 #141, over ℂ. -/
-theorem rubi07_03_04Rule133PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule133PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule133PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction .complex :=
+theorem rubi07_03_04Rule133PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule133PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule133PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule133PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads, Heads.polyLog, Heads.agree, Heads.differentiable],
     fun E hE => rubi07_03_04Rule133PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (inverseFunctionDerivativeLaws_complexWithHeads E)
       (PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi07_03_04Rule133PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads])))
@@ -386,7 +388,7 @@ theorem rubi07_03_04Rule134PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadr
       (agreeHeadHasItsMeaning_real (by simp [rubi07_03_04Rule134PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads]) hE) (differentiableHeadHasItsMeaning_real (by simp [rubi07_03_04Rule134PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads]) hE)⟩
 
 /-- RUBI 7.3.1 #142, over ℂ. -/
-theorem rubi07_03_04Rule134PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule134PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule134PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction .complex :=
+theorem rubi07_03_04Rule134PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule134PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule134PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule134PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads, Heads.polyLog, Heads.agree, Heads.differentiable],
     fun E hE => rubi07_03_04Rule134PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (inverseFunctionDerivativeLaws_complexWithHeads E)
       (PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi07_03_04Rule134PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads])))
@@ -425,7 +427,7 @@ theorem rubi07_03_04Rule135PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadr
       (agreeHeadHasItsMeaning_real (by simp [rubi07_03_04Rule135PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads]) hE) (differentiableHeadHasItsMeaning_real (by simp [rubi07_03_04Rule135PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads]) hE)⟩
 
 /-- RUBI 7.3.1 #143, over ℂ. -/
-theorem rubi07_03_04Rule135PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule135PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule135PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction .complex :=
+theorem rubi07_03_04Rule135PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule135PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule135PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule135PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads, Heads.polyLog, Heads.agree, Heads.differentiable],
     fun E hE => rubi07_03_04Rule135PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (inverseFunctionDerivativeLaws_complexWithHeads E)
       (PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi07_03_04Rule135PowerOfLinearInArctanhTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads])))
@@ -466,7 +468,7 @@ theorem rubi07_03_04Rule136PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadr
       (agreeHeadHasItsMeaning_real (by simp [rubi07_03_04Rule136PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads]) hE) (differentiableHeadHasItsMeaning_real (by simp [rubi07_03_04Rule136PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads]) hE)⟩
 
 /-- RUBI 7.3.1 #144, over ℂ. -/
-theorem rubi07_03_04Rule136PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule136PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule136PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction .complex :=
+theorem rubi07_03_04Rule136PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule136PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads rubi07_03_04Rule136PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule136PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads, Heads.polyLog, Heads.agree, Heads.differentiable],
     fun E hE => rubi07_03_04Rule136PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (inverseFunctionDerivativeLaws_complexWithHeads E)
       (PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi07_03_04Rule136PowerOfLinearInArccothTimesPolylogOfFunctionOverQuadraticBinomialReduction.heads])))
@@ -502,7 +504,7 @@ theorem rubi07_03_04Rule123ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadr
 theorem rubi07_03_04Rule123ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule123ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion.heads rubi07_03_04Rule123ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule123ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion.heads, Heads.agree], fun E _ => rubi07_03_04Rule123ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion_holds_of_laws (InverseFunctionLawsNearPoint.realWithHeads E)⟩
 
-theorem rubi07_03_04Rule123ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule123ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion.heads rubi07_03_04Rule123ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion .complex :=
+theorem rubi07_03_04Rule123ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule123ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion.heads rubi07_03_04Rule123ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule123ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion.heads, Heads.agree],
       fun E _ => rubi07_03_04Rule123ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion_holds_of_laws (InverseFunctionLawsNearPoint.complexWithHeads E)⟩
 
@@ -525,7 +527,7 @@ theorem rubi07_03_04Rule124ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadr
 theorem rubi07_03_04Rule124ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule124ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion.heads rubi07_03_04Rule124ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule124ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion.heads, Heads.agree], fun E _ => rubi07_03_04Rule124ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion_holds_of_laws (InverseFunctionLawsNearPoint.realWithHeads E)⟩
 
-theorem rubi07_03_04Rule124ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule124ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion.heads rubi07_03_04Rule124ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion .complex :=
+theorem rubi07_03_04Rule124ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule124ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion.heads rubi07_03_04Rule124ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule124ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion.heads, Heads.agree],
       fun E _ => rubi07_03_04Rule124ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion_holds_of_laws (InverseFunctionLawsNearPoint.complexWithHeads E)⟩
 
@@ -547,7 +549,7 @@ theorem rubi07_03_04Rule125ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadr
 theorem rubi07_03_04Rule125ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule125ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion.heads rubi07_03_04Rule125ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule125ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion.heads, Heads.agree], fun E _ => rubi07_03_04Rule125ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion_holds_of_laws (InverseFunctionLawsNearPoint.realWithHeads E)⟩
 
-theorem rubi07_03_04Rule125ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule125ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion.heads rubi07_03_04Rule125ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion .complex :=
+theorem rubi07_03_04Rule125ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule125ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion.heads rubi07_03_04Rule125ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule125ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion.heads, Heads.agree],
       fun E _ => rubi07_03_04Rule125ArctanhOfFunctionTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion_holds_of_laws (InverseFunctionLawsNearPoint.complexWithHeads E)⟩
 
@@ -570,7 +572,7 @@ theorem rubi07_03_04Rule126ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadr
 theorem rubi07_03_04Rule126ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule126ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion.heads rubi07_03_04Rule126ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule126ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion.heads, Heads.agree], fun E _ => rubi07_03_04Rule126ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion_holds_of_laws (InverseFunctionLawsNearPoint.realWithHeads E)⟩
 
-theorem rubi07_03_04Rule126ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule126ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion.heads rubi07_03_04Rule126ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion .complex :=
+theorem rubi07_03_04Rule126ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule126ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion.heads rubi07_03_04Rule126ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule126ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion.heads, Heads.agree],
       fun E _ => rubi07_03_04Rule126ArccothOfFunctionTimesPowerOfLinearInArccothOverQuadraticBinomialExpansion_holds_of_laws (InverseFunctionLawsNearPoint.complexWithHeads E)⟩
 

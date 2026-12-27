@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules005To041AndVersion4_16Rule006
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.ComplexSquareRoots
@@ -83,10 +84,10 @@ theorem rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut_on_sli
   subst e1 e2
   ring
 
-theorem rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut.heads
+theorem rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut.heads
       rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut.heads])
     (fun E => branchCutsAreThin_x E _ _) (.inl rfl) fun E => ?_
   exact rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
@@ -156,10 +157,10 @@ theorem rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut_on_sli
   subst e1 e2
   ring
 
-theorem rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut.heads
+theorem rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut.heads
       rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut.heads])
     (fun E => branchCutsAreThin_x E _ _) (.inl rfl) fun E => ?_
   exact rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex

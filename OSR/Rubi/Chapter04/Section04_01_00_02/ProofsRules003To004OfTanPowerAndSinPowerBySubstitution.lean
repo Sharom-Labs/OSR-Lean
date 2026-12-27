@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_02.StatedRules003To004
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.MonomialCarry
 import OSR.Toolkit.SubstitutionRule
@@ -75,7 +77,7 @@ theorem rubi04_01_00_02Rule003SinPowerTimesTanPowerSubstitution_holds_real : Cal
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_00_02Rule003SinPowerTimesTanPowerSubstitution.heads], fun E _ =>
     rubi04_01_00_02Rule003SinPowerTimesTanPowerSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_00_02Rule003SinPowerTimesTanPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_02Rule003SinPowerTimesTanPowerSubstitution.heads rubi04_01_00_02Rule003SinPowerTimesTanPowerSubstitution .complex :=
+theorem rubi04_01_00_02Rule003SinPowerTimesTanPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_02Rule003SinPowerTimesTanPowerSubstitution.heads rubi04_01_00_02Rule003SinPowerTimesTanPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_00_02Rule003SinPowerTimesTanPowerSubstitution.heads], fun E _ =>
     rubi04_01_00_02Rule003SinPowerTimesTanPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -130,7 +132,7 @@ theorem rubi04_01_00_02Rule004SinPowerTimesTanPowerSubstitution_holds_real : Cal
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_00_02Rule004SinPowerTimesTanPowerSubstitution.heads], fun E _ =>
     rubi04_01_00_02Rule004SinPowerTimesTanPowerSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_00_02Rule004SinPowerTimesTanPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_02Rule004SinPowerTimesTanPowerSubstitution.heads rubi04_01_00_02Rule004SinPowerTimesTanPowerSubstitution .complex :=
+theorem rubi04_01_00_02Rule004SinPowerTimesTanPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_02Rule004SinPowerTimesTanPowerSubstitution.heads rubi04_01_00_02Rule004SinPowerTimesTanPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_00_02Rule004SinPowerTimesTanPowerSubstitution.heads], fun E _ =>
     rubi04_01_00_02Rule004SinPowerTimesTanPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 

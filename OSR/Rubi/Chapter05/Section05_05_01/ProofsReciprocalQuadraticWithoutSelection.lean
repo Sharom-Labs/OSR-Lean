@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_05_01.StatedRules001To036
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.InverseSecantSubstitution
 import OSR.Toolkit.ReciprocalQuadraticOrders
 
@@ -52,7 +54,7 @@ private theorem rubi05_05_01Rule019QuadraticBinomialPowerTimesPowerOfLinearInArc
   | (rw [hQ]; rw [← inv_pow, inv_inv]; field_simp)
 
 theorem rubi05_05_01Rule019QuadraticBinomialPowerTimesPowerOfLinearInArcsecSubstitutionUnsplitQuadratic_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule019QuadraticBinomialPowerTimesPowerOfLinearInArcsecSubstitutionUnsplitQuadratic.heads rubi05_05_01Rule019QuadraticBinomialPowerTimesPowerOfLinearInArcsecSubstitutionUnsplitQuadratic .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule019QuadraticBinomialPowerTimesPowerOfLinearInArcsecSubstitutionUnsplitQuadratic.heads rubi05_05_01Rule019QuadraticBinomialPowerTimesPowerOfLinearInArcsecSubstitutionUnsplitQuadratic .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_01Rule019QuadraticBinomialPowerTimesPowerOfLinearInArcsecSubstitutionUnsplitQuadratic.heads], fun E _ => rubi05_05_01Rule019QuadraticBinomialPowerTimesPowerOfLinearInArcsecSubstitutionUnsplitQuadratic_holds_of_laws (.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex⟩
 
 theorem rubi05_05_01Rule019QuadraticBinomialPowerTimesPowerOfLinearInArcsecSubstitutionUnsplitQuadratic_holds_real :
@@ -99,7 +101,7 @@ private theorem rubi05_05_01Rule020QuadraticBinomialPowerTimesPowerOfLinearInArc
   | (rw [hQ]; rw [← inv_pow, inv_inv]; field_simp)
 
 theorem rubi05_05_01Rule020QuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule020QuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic.heads rubi05_05_01Rule020QuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule020QuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic.heads rubi05_05_01Rule020QuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_01Rule020QuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic.heads], fun E _ => rubi05_05_01Rule020QuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic_holds_of_laws (.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex⟩
 
 theorem rubi05_05_01Rule020QuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic_holds_real :

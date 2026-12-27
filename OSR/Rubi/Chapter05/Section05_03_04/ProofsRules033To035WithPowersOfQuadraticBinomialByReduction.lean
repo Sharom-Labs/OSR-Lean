@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules034To052WithPowersOfQuadraticBinomial
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.SymbolicDerivative.RealLaws
@@ -287,8 +289,8 @@ theorem rubi05_03_04Rule035PowerOfLinearInArctanOverQuadraticBinomialToThreeHalv
     rubi05_03_04Rule035PowerOfLinearInArctanOverQuadraticBinomialToThreeHalvesReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi05_03_04Rule035PowerOfLinearInArctanOverQuadraticBinomialToThreeHalvesReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule035PowerOfLinearInArctanOverQuadraticBinomialToThreeHalvesReduction.heads rubi05_03_04Rule035PowerOfLinearInArctanOverQuadraticBinomialToThreeHalvesReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule035PowerOfLinearInArctanOverQuadraticBinomialToThreeHalvesReduction.heads])
+theorem rubi05_03_04Rule035PowerOfLinearInArctanOverQuadraticBinomialToThreeHalvesReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule035PowerOfLinearInArctanOverQuadraticBinomialToThreeHalvesReduction.heads rubi05_03_04Rule035PowerOfLinearInArctanOverQuadraticBinomialToThreeHalvesReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule035PowerOfLinearInArctanOverQuadraticBinomialToThreeHalvesReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_04Rule035PowerOfLinearInArctanOverQuadraticBinomialToThreeHalvesReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 

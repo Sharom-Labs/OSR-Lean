@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedLocallyConstantFactor
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -69,7 +71,7 @@ example :
   exact ⟨0, by norm_num⟩
 
 theorem rubi01_01_02_08Rule073XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithNormalizedFactors_holds_complex :
-    rubi01_01_02_08Rule073XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithNormalizedFactors.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule073XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithNormalizedFactors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule073XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithNormalizedFactors_holds_of_laws InterpretationLawsNearPoint.complex
 
 example :
@@ -132,7 +134,7 @@ example :
   exact ⟨1, by norm_num⟩
 
 theorem rubi01_01_02_08Rule074XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithIntegerFactorTransfer_holds_complex :
-    rubi01_01_02_08Rule074XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithIntegerFactorTransfer.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule074XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithIntegerFactorTransfer.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule074XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithIntegerFactorTransfer_holds_of_laws InterpretationLaws.complex
 
 example :

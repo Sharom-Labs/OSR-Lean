@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules027To047
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LogAbs
@@ -25,7 +27,7 @@ def rubi01_01_02_07Rule029OneOverProductOfLinearAndQuadraticBinomialReductionAwa
 def rubi01_01_02_07Rule029OneOverProductOfLinearAndQuadraticBinomialReductionAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = b = c = d = 1`, `k(c,d) = 1`, at `x = 1`. -/
-theorem rubi01_01_02_07Rule029OneOverProductOfLinearAndQuadraticBinomialReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule029OneOverProductOfLinearAndQuadraticBinomialReductionAwayFromBranchCuts.heads rubi01_01_02_07Rule029OneOverProductOfLinearAndQuadraticBinomialReductionAwayFromBranchCuts .complex := by
+theorem rubi01_01_02_07Rule029OneOverProductOfLinearAndQuadraticBinomialReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule029OneOverProductOfLinearAndQuadraticBinomialReductionAwayFromBranchCuts.heads rubi01_01_02_07Rule029OneOverProductOfLinearAndQuadraticBinomialReductionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule029OneOverProductOfLinearAndQuadraticBinomialReductionAwayFromBranchCuts.heads], fun E _ => ?_⟩
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers, CalculusRule.HoldsAwayFromExcludedPointsWithPowers,
     CalculusRule.HoldsForIntegrandWithPowers, CalculusRule.awayFromBranchCuts, rubi01_01_02_07Rule029OneOverProductOfLinearAndQuadraticBinomialReductionAwayFromBranchCuts, rubi01_01_02_07Rule029OneOverProductOfLinearAndQuadraticBinomialReduction]

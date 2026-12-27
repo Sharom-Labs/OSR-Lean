@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_11.StatedRules001To022
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter06.Section06_01_11.Lemmas.ReversedBinomials
 
 @[expose] public section
@@ -213,7 +215,7 @@ theorem rubi06_01_11Rule009BinomialPowerTimesSinhUnevaluated_holds_of_laws (I : 
 theorem rubi06_01_11Rule009BinomialPowerTimesSinhUnevaluated_holds_real : rubi06_01_11Rule009BinomialPowerTimesSinhUnevaluated.HoldsForAllExponents .real :=
   rubi06_01_11Rule009BinomialPowerTimesSinhUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi06_01_11Rule009BinomialPowerTimesSinhUnevaluated_holds_complex : rubi06_01_11Rule009BinomialPowerTimesSinhUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi06_01_11Rule009BinomialPowerTimesSinhUnevaluated_holds_complex : rubi06_01_11Rule009BinomialPowerTimesSinhUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_11Rule009BinomialPowerTimesSinhUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -231,7 +233,7 @@ theorem rubi06_01_11Rule010BinomialPowerTimesCoshUnevaluated_holds_of_laws (I : 
 theorem rubi06_01_11Rule010BinomialPowerTimesCoshUnevaluated_holds_real : rubi06_01_11Rule010BinomialPowerTimesCoshUnevaluated.HoldsForAllExponents .real :=
   rubi06_01_11Rule010BinomialPowerTimesCoshUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi06_01_11Rule010BinomialPowerTimesCoshUnevaluated_holds_complex : rubi06_01_11Rule010BinomialPowerTimesCoshUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi06_01_11Rule010BinomialPowerTimesCoshUnevaluated_holds_complex : rubi06_01_11Rule010BinomialPowerTimesCoshUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_11Rule010BinomialPowerTimesCoshUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -273,7 +275,7 @@ theorem rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewriting_holds_of_l
 theorem rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewriting_holds_real : rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewriting.HoldsForAllExponents .real :=
   rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewriting_holds_complex : rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewriting.HoldsForAllExponents .complex :=
+theorem rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewriting_holds_complex : rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
 

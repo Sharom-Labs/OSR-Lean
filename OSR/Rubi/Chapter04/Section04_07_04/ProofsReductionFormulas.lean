@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedReductionFormulas
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules034To053OfThreePowersOfSinOrCos
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerPowerShift
 import OSR.Toolkit.TrigReduction
 
@@ -65,7 +67,7 @@ theorem rubi04_07_04Rule034CosPowerTimesTwoSinPowersClosedFormCorrected_holds_of
 theorem rubi04_07_04Rule034CosPowerTimesTwoSinPowersClosedFormCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule034CosPowerTimesTwoSinPowersClosedFormCorrected.heads rubi04_07_04Rule034CosPowerTimesTwoSinPowersClosedFormCorrected .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_04Rule034CosPowerTimesTwoSinPowersClosedFormCorrected.heads], fun E _ => (rubi04_07_04Rule034CosPowerTimesTwoSinPowersClosedFormCorrected_holds_of_laws (InterpretationLaws.realWithHeads E)).antiderivative_holds_of_no_integrals⟩
 
-theorem rubi04_07_04Rule034CosPowerTimesTwoSinPowersClosedFormCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule034CosPowerTimesTwoSinPowersClosedFormCorrected.heads rubi04_07_04Rule034CosPowerTimesTwoSinPowersClosedFormCorrected .complex :=
+theorem rubi04_07_04Rule034CosPowerTimesTwoSinPowersClosedFormCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule034CosPowerTimesTwoSinPowersClosedFormCorrected.heads rubi04_07_04Rule034CosPowerTimesTwoSinPowersClosedFormCorrected .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_04Rule034CosPowerTimesTwoSinPowersClosedFormCorrected.heads], fun E _ => (rubi04_07_04Rule034CosPowerTimesTwoSinPowersClosedFormCorrected_holds_of_laws (InterpretationLaws.complexWithHeads E)).antiderivative_holds_of_no_integrals⟩
 
 theorem rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected_holds_of_laws {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
@@ -118,7 +120,7 @@ theorem rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected_holds_of
 theorem rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected.heads rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected.heads], fun E _ => (rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected_holds_of_laws (InterpretationLaws.realWithHeads E)).antiderivative_holds_of_no_integrals⟩
 
-theorem rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected.heads rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected .complex :=
+theorem rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected.heads rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected.heads], fun E _ => (rubi04_07_04Rule035TwoSinPowersTimesCosPowerClosedFormCorrected_holds_of_laws (InterpretationLaws.complexWithHeads E)).antiderivative_holds_of_no_integrals⟩
 
 theorem rubi04_07_04Rule047CosPowerTimesTwoSinPowersReduction_holds_of_laws {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
@@ -173,7 +175,7 @@ theorem rubi04_07_04Rule047CosPowerTimesTwoSinPowersReduction_holds_of_laws {�
 
 theorem rubi04_07_04Rule047CosPowerTimesTwoSinPowersReduction_holds_real : rubi04_07_04Rule047CosPowerTimesTwoSinPowersReduction.HoldsForAllExponents .real := rubi04_07_04Rule047CosPowerTimesTwoSinPowersReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_07_04Rule047CosPowerTimesTwoSinPowersReduction_holds_complex : rubi04_07_04Rule047CosPowerTimesTwoSinPowersReduction.HoldsForAllExponents .complex := rubi04_07_04Rule047CosPowerTimesTwoSinPowersReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi04_07_04Rule047CosPowerTimesTwoSinPowersReduction_holds_complex : rubi04_07_04Rule047CosPowerTimesTwoSinPowersReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_07_04Rule047CosPowerTimesTwoSinPowersReduction_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction_holds_of_laws {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction.conditions rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction.body rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction.result rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction.integrals := by
@@ -227,6 +229,6 @@ theorem rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction_holds_of_laws {�
 
 theorem rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction_holds_real : rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction.HoldsForAllExponents .real := rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction_holds_complex : rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction.HoldsForAllExponents .complex := rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction_holds_complex : rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_07_04Rule048TwoSinPowersTimesCosPowerReduction_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

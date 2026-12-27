@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCoordinateInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter07.Section07_03_06.ProofsRule039FunctionTimesBinomialPowerTimesExpOfArctanhRewriting
 import OSR.Toolkit.ConjugatePowers
 import OSR.Toolkit.IntegralCoordinateCut
@@ -100,8 +102,8 @@ private theorem rubi07_03_06Rule039FunctionTimesBinomialPowerTimesExpOfArctanhRe
     linear_combination -I.ext.fn "u" [x] * hk
 
 theorem rubi07_03_06Rule039FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule039FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIntegralXPower.heads rubi07_03_06Rule039FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIntegralXPower .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule039FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIntegralXPower.heads rubi07_03_06Rule039FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi07_03_06Rule039FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIntegralXPower.heads, rubi07_03_06Rule039FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.heads]) (fun E => ?_) (.inl rfl) fun E => ?_
   · exact branchCutsAreThin_of_subset (by simp [rubi07_03_06Rule039FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIntegralXPower, rubi07_03_06Rule039FunctionTimesBinomialPowerTimesExpOfArctanhRewriting])
       (fun env h c hc => h c (by simp [rubi07_03_06Rule039FunctionTimesBinomialPowerTimesExpOfArctanhRewritingIntegralXPower]; tauto)) (rubi07_03_06Rule039FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_branch_cuts_thin_complex E)

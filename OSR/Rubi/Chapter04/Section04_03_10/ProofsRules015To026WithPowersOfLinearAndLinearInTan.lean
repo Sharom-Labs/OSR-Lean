@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules005To028
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.ExponentialForm
 import OSR.Toolkit.IntegerLiterals
@@ -182,7 +184,7 @@ theorem rubi04_03_10Rule026LinearPowerTimesPowerOfLinearInTanUnevaluated_holds_o
 theorem rubi04_03_10Rule026LinearPowerTimesPowerOfLinearInTanUnevaluated_holds_real : rubi04_03_10Rule026LinearPowerTimesPowerOfLinearInTanUnevaluated.HoldsForAllExponents .real :=
   rubi04_03_10Rule026LinearPowerTimesPowerOfLinearInTanUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_03_10Rule026LinearPowerTimesPowerOfLinearInTanUnevaluated_holds_complex : rubi04_03_10Rule026LinearPowerTimesPowerOfLinearInTanUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_03_10Rule026LinearPowerTimesPowerOfLinearInTanUnevaluated_holds_complex : rubi04_03_10Rule026LinearPowerTimesPowerOfLinearInTanUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_10Rule026LinearPowerTimesPowerOfLinearInTanUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -227,7 +229,7 @@ theorem rubi04_03_10Rule023LinearOverSqrtOfLinearInTanExpansion_holds_of_laws [C
   subst eD1
   ring
 
-theorem rubi04_03_10Rule023LinearOverSqrtOfLinearInTanExpansion_holds_complex : rubi04_03_10Rule023LinearOverSqrtOfLinearInTanExpansion.HoldsForAllExponents .complex := rubi04_03_10Rule023LinearOverSqrtOfLinearInTanExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi04_03_10Rule023LinearOverSqrtOfLinearInTanExpansion_holds_complex : rubi04_03_10Rule023LinearOverSqrtOfLinearInTanExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_03_10Rule023LinearOverSqrtOfLinearInTanExpansion_holds_of_laws InterpretationLaws.complex
 
 end
 
@@ -319,7 +321,7 @@ private theorem rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting_h
 def rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting.heads : List HeadSemantics := []
 
 /-- Instance: `a = i`, `b = c = d = f = 1`, `e = 0`, `m = 1` and `n = −1`, near `x = 0`. -/
-theorem rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting.heads rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting .complex :=
+theorem rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting.heads rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting.heads], fun E _ =>
     rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E)⟩
 

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_01.StatedRules003To008
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanLogarithm
 import OSR.Toolkit.ArctanPowers
 import OSR.Toolkit.CutResultSeveral
@@ -18,8 +20,8 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value. -/
-theorem rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewriting.heads rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_rewriting (n := "I1") (by decide) ⟨rfl, rfl, by decide⟩ (by simp [AllHeadsHaveMeaning, rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewriting.heads rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_rewriting (n := "I1") (by decide) ⟨rfl, rfl, by decide⟩ (by simp [AllHeadsHaveMeaning, rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewriting.heads, Heads.imaginaryUnit])
     (fun E hE => by
       obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewriting.heads) (by simp [rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewriting.heads]) hE
       exact (branchCutsAreThin_arctan_monomial (fun env hc => by
@@ -46,8 +48,8 @@ theorem rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewriting_holds_complex 
     exact ⟨by tauto, trivial⟩
 
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value. -/
-theorem rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewriting.heads rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_rewriting (n := "I1") (by decide) ⟨rfl, rfl, by decide⟩ (by simp [AllHeadsHaveMeaning, rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewriting.heads rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_rewriting (n := "I1") (by decide) ⟨rfl, rfl, by decide⟩ (by simp [AllHeadsHaveMeaning, rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewriting.heads, Heads.imaginaryUnit])
     (fun E hE => by
       obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewriting.heads) (by simp [rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewriting.heads]) hE
       exact (branchCutsAreThin_arccot_monomial (fun env hc => by

@@ -2,8 +2,10 @@ module
 
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules001To074
 public import OSR.Toolkit.HyperbolicSine
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ChainRuleSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerValues
@@ -349,9 +351,11 @@ theorem rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerat
   rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
     StrictOrderLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate_holds_complex : rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate_holds_off_all_cuts : rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex StrictOrderLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate_holds_complex : rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -359,15 +363,15 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReduction_holds_complex : rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReduction_holds_complex : rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate) rfl []
     (by simp [rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReduction, rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate, rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionCopy, Toolkit.variableExpression, Toolkit.integerExpression, Toolkit.productExpression, Toolkit.sumExpression]) (by simp)
-    rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate_holds_complex
+    rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReduction_holds_real : rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReduction_holds_real : rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate) rfl []
     (by simp [rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReduction, rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate, rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionCopy, Toolkit.variableExpression, Toolkit.integerExpression, Toolkit.productExpression, Toolkit.sumExpression]) (by simp)
-    rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate_holds_real
+    rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReduction_holds_real_integer_exponents : rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionNondegenerate) rfl []

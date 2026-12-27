@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_03.Lemmas
 public import OSR.Rubi.Chapter08.Section08_03.StatedRules001To027
 public import OSR.Toolkit.LogIntegral
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCutLogarithm
@@ -56,7 +58,7 @@ theorem rubi08_03Rule002XPowerTimesExpIntegralEReduction_holds_of_laws (K : Powe
 theorem rubi08_03Rule002XPowerTimesExpIntegralEReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule002XPowerTimesExpIntegralEReduction.heads rubi08_03Rule002XPowerTimesExpIntegralEReduction .real :=
   ⟨Section08_03.expIntegralE_allHeadsHaveMeaning_real, fun E hE => rubi08_03Rule002XPowerTimesExpIntegralEReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_03.ExponentialIntegralEDerivativeLaws.real hE)⟩
 
-theorem rubi08_03Rule002XPowerTimesExpIntegralEReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule002XPowerTimesExpIntegralEReduction.heads rubi08_03Rule002XPowerTimesExpIntegralEReduction .complex :=
+theorem rubi08_03Rule002XPowerTimesExpIntegralEReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule002XPowerTimesExpIntegralEReduction.heads rubi08_03Rule002XPowerTimesExpIntegralEReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_03.expIntegralE_allHeadsHaveMeaning_complex, fun E hE => rubi08_03Rule002XPowerTimesExpIntegralEReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_03.ExponentialIntegralEDerivativeLaws.complex hE)⟩
 
 theorem rubi08_03Rule004XPowerTimesExpIntegralEReduction_holds_of_laws (K : PowerDerivativeLaws I P) (ec : Section08_03.ExponentialIntegralEDerivativeLaws I Eₙ Dₙ) (oc : ∀ a b, I.lt a b → a ≠ b) :
@@ -84,20 +86,20 @@ theorem rubi08_03Rule004XPowerTimesExpIntegralEReduction_holds_real : CalculusRu
   ⟨Section08_03.expIntegralE_allHeadsHaveMeaning_real, fun E hE => rubi08_03Rule004XPowerTimesExpIntegralEReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_03.ExponentialIntegralEDerivativeLaws.real hE)
     StrictOrderLaws.real.ne⟩
 
-theorem rubi08_03Rule004XPowerTimesExpIntegralEReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule004XPowerTimesExpIntegralEReduction.heads rubi08_03Rule004XPowerTimesExpIntegralEReduction .complex :=
+theorem rubi08_03Rule004XPowerTimesExpIntegralEReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule004XPowerTimesExpIntegralEReduction.heads rubi08_03Rule004XPowerTimesExpIntegralEReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_03.expIntegralE_allHeadsHaveMeaning_complex, fun E hE => rubi08_03Rule004XPowerTimesExpIntegralEReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_03.ExponentialIntegralEDerivativeLaws.complex hE)
     StrictOrderLaws.complex.ne⟩
 
 theorem rubi08_03Rule009LinearPowerTimesExpIntegralEUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule009LinearPowerTimesExpIntegralEUnevaluated.heads rubi08_03Rule009LinearPowerTimesExpIntegralEUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_03Rule009LinearPowerTimesExpIntegralEUnevaluated.heads, Heads.expIntegralE], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi08_03Rule009LinearPowerTimesExpIntegralEUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule009LinearPowerTimesExpIntegralEUnevaluated.heads rubi08_03Rule009LinearPowerTimesExpIntegralEUnevaluated .complex :=
+theorem rubi08_03Rule009LinearPowerTimesExpIntegralEUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule009LinearPowerTimesExpIntegralEUnevaluated.heads rubi08_03Rule009LinearPowerTimesExpIntegralEUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_03Rule009LinearPowerTimesExpIntegralEUnevaluated.heads, Heads.expIntegralE], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 theorem rubi08_03Rule012ExpIntegralEiOverLinearUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule012ExpIntegralEiOverLinearUnevaluated.heads rubi08_03Rule012ExpIntegralEiOverLinearUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_03Rule012ExpIntegralEiOverLinearUnevaluated.heads, Heads.expIntegralEi], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi08_03Rule012ExpIntegralEiOverLinearUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule012ExpIntegralEiOverLinearUnevaluated.heads rubi08_03Rule012ExpIntegralEiOverLinearUnevaluated .complex :=
+theorem rubi08_03Rule012ExpIntegralEiOverLinearUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule012ExpIntegralEiOverLinearUnevaluated.heads rubi08_03Rule012ExpIntegralEiOverLinearUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_03Rule012ExpIntegralEiOverLinearUnevaluated.heads, Heads.expIntegralEi], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 
@@ -120,7 +122,7 @@ theorem rubi08_03Rule015XPowerTimesExpIntegralEiSquaredReduction_holds_real : Ca
   ⟨Section08_03.expIntegralEi_allHeadsHaveMeaning_real, fun E hE => rubi08_03Rule015XPowerTimesExpIntegralEiSquaredReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_03.expIntegralEi_integralFunctionDerivativeLaws_real hE)
     (fun _ => add_one_ne_zero_of_pos_real)⟩
 
-theorem rubi08_03Rule015XPowerTimesExpIntegralEiSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule015XPowerTimesExpIntegralEiSquaredReduction.heads rubi08_03Rule015XPowerTimesExpIntegralEiSquaredReduction .complex :=
+theorem rubi08_03Rule015XPowerTimesExpIntegralEiSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule015XPowerTimesExpIntegralEiSquaredReduction.heads rubi08_03Rule015XPowerTimesExpIntegralEiSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_03.expIntegralEi_allHeadsHaveMeaning_complex, fun E hE => rubi08_03Rule015XPowerTimesExpIntegralEiSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_03.expIntegralEi_integralFunctionDerivativeLaws_complex hE)
     (fun _ => add_one_ne_zero_of_pos_complex)⟩
 
@@ -183,13 +185,13 @@ theorem rubi08_03Rule025LogIntegralOverXClosedForm_holds_of_laws (K : PowerDeriv
 theorem rubi08_03Rule025LogIntegralOverXClosedForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule025LogIntegralOverXClosedForm.heads rubi08_03Rule025LogIntegralOverXClosedForm .real :=
   ⟨logIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_03Rule025LogIntegralOverXClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (LogarithmIntegralDerivativeLaws.real hE)⟩
 
-theorem rubi08_03Rule025LogIntegralOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule025LogIntegralOverXClosedForm.heads rubi08_03Rule025LogIntegralOverXClosedForm .complex :=
+theorem rubi08_03Rule025LogIntegralOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule025LogIntegralOverXClosedForm.heads rubi08_03Rule025LogIntegralOverXClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨logIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_03Rule025LogIntegralOverXClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (LogarithmIntegralDerivativeLaws.complex hE)⟩
 
 theorem rubi08_03Rule026LogIntegralOverLinearUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule026LogIntegralOverLinearUnevaluated.heads rubi08_03Rule026LogIntegralOverLinearUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_03Rule026LogIntegralOverLinearUnevaluated.heads, Heads.logIntegral], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi08_03Rule026LogIntegralOverLinearUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule026LogIntegralOverLinearUnevaluated.heads rubi08_03Rule026LogIntegralOverLinearUnevaluated .complex :=
+theorem rubi08_03Rule026LogIntegralOverLinearUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule026LogIntegralOverLinearUnevaluated.heads rubi08_03Rule026LogIntegralOverLinearUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_03Rule026LogIntegralOverLinearUnevaluated.heads, Heads.logIntegral], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 
@@ -202,8 +204,8 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- `rubi08_03Rule021ExpIntegralEiOfLinearInLogOfXPowerReduction` over ℂ, off the branch cuts. -/
-theorem rubi08_03Rule021ExpIntegralEiOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule021ExpIntegralEiOfLinearInLogOfXPowerReduction.heads rubi08_03Rule021ExpIntegralEiOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) Section08_03.expIntegralEi_allHeadsHaveMeaning_complex
+theorem rubi08_03Rule021ExpIntegralEiOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule021ExpIntegralEiOfLinearInLogOfXPowerReduction.heads rubi08_03Rule021ExpIntegralEiOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) Section08_03.expIntegralEi_allHeadsHaveMeaning_complex
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_03Rule021ExpIntegralEiOfLinearInLogOfXPowerReduction]) (by simp [rubi08_03Rule021ExpIntegralEiOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let H := Section08_03.expIntegralEi_integralFunctionDerivativeLaws_complex hE

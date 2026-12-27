@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules038To041
 public import OSR.Toolkit.Nonconstant
 public import OSR.Toolkit.OffCutThin

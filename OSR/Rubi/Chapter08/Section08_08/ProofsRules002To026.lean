@@ -1,8 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_08.StatedRules002To026
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.PowerBase
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutPolyLog
 import OSR.Toolkit.BranchCutShapes
@@ -51,7 +54,7 @@ theorem rubi08_08Rule002PolylogOfXPowerReduction_holds_real :
     (PowerAlgebraLaws.real_with_heads E)⟩
 
 theorem rubi08_08Rule002PolylogOfXPowerReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule002PolylogOfXPowerReduction.heads rubi08_08Rule002PolylogOfXPowerReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule002PolylogOfXPowerReduction.heads rubi08_08Rule002PolylogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => rubi08_08Rule002PolylogOfXPowerReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PolyLogDerivativeLaws.complex hE)
     (PowerAlgebraLaws.complex_with_heads E)⟩
 
@@ -80,7 +83,7 @@ theorem rubi08_08Rule003PolylogOfXPowerReduction_holds_real :
     (PowerAlgebraLaws.real_with_heads E)⟩
 
 theorem rubi08_08Rule003PolylogOfXPowerReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule003PolylogOfXPowerReduction.heads rubi08_08Rule003PolylogOfXPowerReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule003PolylogOfXPowerReduction.heads rubi08_08Rule003PolylogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => rubi08_08Rule003PolylogOfXPowerReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PolyLogDerivativeLaws.complex hE)
     (PowerAlgebraLaws.complex_with_heads E)⟩
 
@@ -110,7 +113,7 @@ theorem rubi08_08Rule005PolylogOfLinearPowerOverLinearClosedForm_holds_real :
     (PowerAlgebraLaws.real_with_heads E)⟩
 
 theorem rubi08_08Rule005PolylogOfLinearPowerOverLinearClosedForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule005PolylogOfLinearPowerOverLinearClosedForm.heads rubi08_08Rule005PolylogOfLinearPowerOverLinearClosedForm .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule005PolylogOfLinearPowerOverLinearClosedForm.heads rubi08_08Rule005PolylogOfLinearPowerOverLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => rubi08_08Rule005PolylogOfLinearPowerOverLinearClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PolyLogDerivativeLaws.complex hE)
     (PowerAlgebraLaws.complex_with_heads E)⟩
 
@@ -135,7 +138,7 @@ theorem rubi08_08Rule006PolylogOfXPowerOverXClosedForm_holds_real :
     (PowerAlgebraLaws.real_with_heads E)⟩
 
 theorem rubi08_08Rule006PolylogOfXPowerOverXClosedForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule006PolylogOfXPowerOverXClosedForm.heads rubi08_08Rule006PolylogOfXPowerOverXClosedForm .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule006PolylogOfXPowerOverXClosedForm.heads rubi08_08Rule006PolylogOfXPowerOverXClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => rubi08_08Rule006PolylogOfXPowerOverXClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PolyLogDerivativeLaws.complex hE)
     (PowerAlgebraLaws.complex_with_heads E)⟩
 
@@ -170,7 +173,7 @@ theorem rubi08_08Rule007XPowerTimesPolylogOfXPowerReduction_holds_real :
     (PowerAlgebraLaws.real_with_heads E)⟩
 
 theorem rubi08_08Rule007XPowerTimesPolylogOfXPowerReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule007XPowerTimesPolylogOfXPowerReduction.heads rubi08_08Rule007XPowerTimesPolylogOfXPowerReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule007XPowerTimesPolylogOfXPowerReduction.heads rubi08_08Rule007XPowerTimesPolylogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => rubi08_08Rule007XPowerTimesPolylogOfXPowerReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PolyLogDerivativeLaws.complex hE)
     (PowerAlgebraLaws.complex_with_heads E)⟩
 
@@ -204,7 +207,7 @@ theorem rubi08_08Rule008XPowerTimesPolylogOfXPowerReduction_holds_real :
     (PowerAlgebraLaws.real_with_heads E)⟩
 
 theorem rubi08_08Rule008XPowerTimesPolylogOfXPowerReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule008XPowerTimesPolylogOfXPowerReduction.heads rubi08_08Rule008XPowerTimesPolylogOfXPowerReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule008XPowerTimesPolylogOfXPowerReduction.heads rubi08_08Rule008XPowerTimesPolylogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => rubi08_08Rule008XPowerTimesPolylogOfXPowerReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PolyLogDerivativeLaws.complex hE)
     (PowerAlgebraLaws.complex_with_heads E)⟩
 
@@ -220,7 +223,7 @@ theorem rubi08_08Rule004PolylogOfXPowerUnevaluated_holds_real :
   ⟨polyLog_allHeadsHaveMeaning_real, fun _ hE => rubi08_08Rule004PolylogOfXPowerUnevaluated_holds_of_laws (PolyLogDerivativeLaws.real hE)⟩
 
 theorem rubi08_08Rule004PolylogOfXPowerUnevaluated_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule004PolylogOfXPowerUnevaluated.heads rubi08_08Rule004PolylogOfXPowerUnevaluated .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule004PolylogOfXPowerUnevaluated.heads rubi08_08Rule004PolylogOfXPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun _ hE => rubi08_08Rule004PolylogOfXPowerUnevaluated_holds_of_laws (PolyLogDerivativeLaws.complex hE)⟩
 
 theorem rubi08_08Rule009XPowerTimesPolylogOfXPowerUnevaluated_holds_of_laws (lc : PolyLogDerivativeLaws I L D) :
@@ -235,7 +238,7 @@ theorem rubi08_08Rule009XPowerTimesPolylogOfXPowerUnevaluated_holds_real :
   ⟨polyLog_allHeadsHaveMeaning_real, fun _ hE => rubi08_08Rule009XPowerTimesPolylogOfXPowerUnevaluated_holds_of_laws (PolyLogDerivativeLaws.real hE)⟩
 
 theorem rubi08_08Rule009XPowerTimesPolylogOfXPowerUnevaluated_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule009XPowerTimesPolylogOfXPowerUnevaluated.heads rubi08_08Rule009XPowerTimesPolylogOfXPowerUnevaluated .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule009XPowerTimesPolylogOfXPowerUnevaluated.heads rubi08_08Rule009XPowerTimesPolylogOfXPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun _ hE => rubi08_08Rule009XPowerTimesPolylogOfXPowerUnevaluated_holds_of_laws (PolyLogDerivativeLaws.complex hE)⟩
 
 /-- RUBI 8.8 #9, strengthened: `p` is free of `x`, and `p ≠ 0` and `q ≠ 0` are appended. -/
@@ -295,8 +298,8 @@ theorem rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionNond
 
 /-- Off the branch cut of `ln(c x^m)`, over ℂ. -/
 theorem rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionNondegenerate.heads rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionNondegenerate .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) polyLog_allHeadsHaveMeaning_complex (fun _ _ => branchCutsAreThin_of_moves (by decide))
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionNondegenerate.heads rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionNondegenerate .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) polyLog_allHeadsHaveMeaning_complex (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E hE => rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionNondegenerate_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (PolyLogDerivativeLaws.complex_away_from_log_cut hE)
       (InterpretationLaws.complex_away_from_log_cut E).alg (LogDerivativeLaws.complex_away_from_log_cut E)
 
@@ -327,7 +330,7 @@ theorem rubi08_08Rule011PolylogOfLinearPowerReduction_holds_real :
     (PowerAlgebraLaws.real_with_heads E)⟩
 
 theorem rubi08_08Rule011PolylogOfLinearPowerReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule011PolylogOfLinearPowerReduction.heads rubi08_08Rule011PolylogOfLinearPowerReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule011PolylogOfLinearPowerReduction.heads rubi08_08Rule011PolylogOfLinearPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => rubi08_08Rule011PolylogOfLinearPowerReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PolyLogDerivativeLaws.complex hE)
     (PowerAlgebraLaws.complex_with_heads E)⟩
 
@@ -356,7 +359,7 @@ theorem rubi08_08Rule018LogOfLinearTimesPolylogOverXClosedForm_holds_real :
   ⟨polyLog_allHeadsHaveMeaning_real, fun E hE => rubi08_08Rule018LogOfLinearTimesPolylogOverXClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PolyLogDerivativeLaws.real hE)⟩
 
 theorem rubi08_08Rule018LogOfLinearTimesPolylogOverXClosedForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule018LogOfLinearTimesPolylogOverXClosedForm.heads rubi08_08Rule018LogOfLinearTimesPolylogOverXClosedForm .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule018LogOfLinearTimesPolylogOverXClosedForm.heads rubi08_08Rule018LogOfLinearTimesPolylogOverXClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => rubi08_08Rule018LogOfLinearTimesPolylogOverXClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PolyLogDerivativeLaws.complex hE)⟩
 
 theorem rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansion_holds_of_laws (K : PowerDerivativeLaws I P) (lc : PolyLogDerivativeLaws I L D) :
@@ -374,7 +377,7 @@ theorem rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansion_holds_real
   ⟨polyLog_allHeadsHaveMeaning_real, fun E hE => rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansion_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PolyLogDerivativeLaws.real hE)⟩
 
 theorem rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansion_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansion.heads rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansion .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansion.heads rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PolyLogDerivativeLaws.complex hE)⟩
 
 theorem rubi08_08Rule025PolylogOfExpPowerClosedForm_holds_of_laws (K : PowerDerivativeLaws I P) (lc : PolyLogDerivativeLaws I L D) (A : PowerAlgebraLaws I P)
@@ -399,7 +402,7 @@ theorem rubi08_08Rule025PolylogOfExpPowerClosedForm_holds_real :
     (PowerAlgebraLaws.real_with_heads E) (BaseLogarithm.realWithHeads E)⟩
 
 theorem rubi08_08Rule025PolylogOfExpPowerClosedForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule025PolylogOfExpPowerClosedForm.heads rubi08_08Rule025PolylogOfExpPowerClosedForm .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule025PolylogOfExpPowerClosedForm.heads rubi08_08Rule025PolylogOfExpPowerClosedForm .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => rubi08_08Rule025PolylogOfExpPowerClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PolyLogDerivativeLaws.complex hE)
     (PowerAlgebraLaws.complex_with_heads E) (BaseLogarithm.complexWithHeads E)⟩
 
@@ -432,7 +435,7 @@ theorem rubi08_08Rule026LinearPowerTimesPolylogOfExpPowerReduction_holds_real :
     (PowerAlgebraLaws.real_with_heads E) (BaseLogarithm.realWithHeads E)⟩
 
 theorem rubi08_08Rule026LinearPowerTimesPolylogOfExpPowerReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule026LinearPowerTimesPolylogOfExpPowerReduction.heads rubi08_08Rule026LinearPowerTimesPolylogOfExpPowerReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule026LinearPowerTimesPolylogOfExpPowerReduction.heads rubi08_08Rule026LinearPowerTimesPolylogOfExpPowerReduction .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => rubi08_08Rule026LinearPowerTimesPolylogOfExpPowerReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PolyLogDerivativeLaws.complex hE)
     (PowerAlgebraLaws.complex_with_heads E) (BaseLogarithm.complexWithHeads E)⟩
 
@@ -445,7 +448,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi08_08Rule024XPowerTimesPolynomialTimesLinearInLogOfLinearPowerTimesPolylogOfLinearUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule024XPowerTimesPolynomialTimesLinearInLogOfLinearPowerTimesPolylogOfLinearUnevaluated.heads rubi08_08Rule024XPowerTimesPolynomialTimesLinearInLogOfLinearPowerTimesPolylogOfLinearUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_08Rule024XPowerTimesPolynomialTimesLinearInLogOfLinearPowerTimesPolylogOfLinearUnevaluated.heads, Heads.isPolynomial, Heads.polyLog], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi08_08Rule024XPowerTimesPolynomialTimesLinearInLogOfLinearPowerTimesPolylogOfLinearUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule024XPowerTimesPolynomialTimesLinearInLogOfLinearPowerTimesPolylogOfLinearUnevaluated.heads rubi08_08Rule024XPowerTimesPolynomialTimesLinearInLogOfLinearPowerTimesPolylogOfLinearUnevaluated .complex :=
+theorem rubi08_08Rule024XPowerTimesPolynomialTimesLinearInLogOfLinearPowerTimesPolylogOfLinearUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule024XPowerTimesPolynomialTimesLinearInLogOfLinearPowerTimesPolylogOfLinearUnevaluated.heads rubi08_08Rule024XPowerTimesPolynomialTimesLinearInLogOfLinearPowerTimesPolylogOfLinearUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_08Rule024XPowerTimesPolynomialTimesLinearInLogOfLinearPowerTimesPolylogOfLinearUnevaluated.heads, Heads.isPolynomial, Heads.polyLog], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 end

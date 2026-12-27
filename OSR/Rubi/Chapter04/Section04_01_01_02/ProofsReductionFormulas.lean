@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerPowerShift
 import OSR.Toolkit.ReductionFormula
 
@@ -53,6 +55,6 @@ theorem rubi04_01_01_02Rule034CosPowerTimesPowerOfLinearInSinReduction_holds_of_
 
 theorem rubi04_01_01_02Rule034CosPowerTimesPowerOfLinearInSinReduction_holds_real : rubi04_01_01_02Rule034CosPowerTimesPowerOfLinearInSinReduction.HoldsForAllExponents .real := rubi04_01_01_02Rule034CosPowerTimesPowerOfLinearInSinReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_01_01_02Rule034CosPowerTimesPowerOfLinearInSinReduction_holds_complex : rubi04_01_01_02Rule034CosPowerTimesPowerOfLinearInSinReduction.HoldsForAllExponents .complex := rubi04_01_01_02Rule034CosPowerTimesPowerOfLinearInSinReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi04_01_01_02Rule034CosPowerTimesPowerOfLinearInSinReduction_holds_complex : rubi04_01_01_02Rule034CosPowerTimesPowerOfLinearInSinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_01_02Rule034CosPowerTimesPowerOfLinearInSinReduction_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

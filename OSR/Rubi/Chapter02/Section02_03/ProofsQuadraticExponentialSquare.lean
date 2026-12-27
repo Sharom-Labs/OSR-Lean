@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.LinearCombinationFunctions
 import OSR.Toolkit.SubstitutionDomain
 
@@ -100,7 +102,7 @@ theorem rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare_holds_real :
   exact holds_quadratic_exp (InverseFunctionLawsNearPoint.realWithHeads E)
 
 theorem rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare_holds_complex :
-    rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare.HoldsForAllExponentsWithHeads rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare.heads .complex := by
+    rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare.HoldsForAllExponentsWithHeads rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["v0", "v1", "v2"] (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare.heads], fun E _ => ?_⟩
   exact holds_quadratic_exp (InverseFunctionLawsNearPoint.complexWithHeads E)
 
@@ -113,7 +115,7 @@ theorem rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare
   exact holds_weighted_quadratic_exp (InverseFunctionLawsNearPoint.realWithHeads E)
 
 theorem rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare_holds_complex :
-    rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare.HoldsForAllExponentsWithHeads rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare.heads .complex := by
+    rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare.HoldsForAllExponentsWithHeads rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["v0", "v1", "v2"] (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare.heads], fun E _ => ?_⟩
   exact holds_weighted_quadratic_exp (InverseFunctionLawsNearPoint.complexWithHeads E)
 

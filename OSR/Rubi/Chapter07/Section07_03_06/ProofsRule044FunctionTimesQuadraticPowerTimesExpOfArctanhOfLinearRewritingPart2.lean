@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules041To047OfExpOfArctanhOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.OppositeArguments
 
@@ -40,9 +42,9 @@ def rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewri
 
 def rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
-theorem rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts.heads rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts.heads])
+theorem rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts.heads rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t _ e he => ?_) fun E _ env hcs t hF hD => ?_
   · have hb : env "b" ≠ 0 := by
       have h := hcs _ (List.mem_of_getElem? (i := 3) rfl)
@@ -114,5 +116,8 @@ theorem rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearR
   rw [key, eQ, Section07_03_06.mul_cpow_of_int_or_pos hp, eS, Complex.cpow_add _ _ hA0, Complex.cpow_neg,
     Complex.cpow_add _ _ hB0]
   ring
+
+theorem rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts.heads rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts_holds_off_all_cuts
 
 end OSR.Rubi

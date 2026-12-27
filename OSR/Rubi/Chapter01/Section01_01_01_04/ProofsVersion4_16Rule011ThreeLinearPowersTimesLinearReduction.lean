@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedVersion4_16Rules008To024WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
@@ -98,7 +100,7 @@ theorem rubi01_01_01_04Version4_16Rule011ThreeLinearPowersTimesLinearReductionNo
   rubi01_01_01_04Version4_16Rule011ThreeLinearPowersTimesLinearReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 theorem rubi01_01_01_04Version4_16Rule011ThreeLinearPowersTimesLinearReductionNondegenerate_holds_complex : rubi01_01_01_04Version4_16Rule011ThreeLinearPowersTimesLinearReductionNondegenerate.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Version4_16Rule011ThreeLinearPowersTimesLinearReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 end

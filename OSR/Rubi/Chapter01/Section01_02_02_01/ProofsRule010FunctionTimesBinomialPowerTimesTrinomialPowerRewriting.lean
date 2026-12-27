@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsSqrtQuarticSubstitutionComplex -- shake: keep (export reads the proof through this layout module)
 public import OSR.Toolkit.WeightedRecurrence
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerPowerProducts
 import OSR.Toolkit.WeakerConditions
 
@@ -212,7 +214,7 @@ theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewri
   rule
 claims `sqrt (z^2) = sqrt z * sqrt z` for `z = 1 + i x`, which fails at `z = -1 + i`. -/
 theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingNondegenerate_not_holds_complex :
-    ¬rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingNondegenerate.HoldsForAllExponents .complex := by
+    ¬rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingNondegenerate.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "b" then 2 * Complex.I else if s = "c" then -1 else
     if s = "e" then Complex.I else if s = "n2" then 2 else if s = "p" then 1 / 2 else
@@ -273,10 +275,10 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting_holds_real : rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting_holds_real : rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingNondegenerate) rfl []
     (by simp [rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting, rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingNondegenerate]) (by simp)
-    rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingNondegenerate_holds_real
+    rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting_holds_real_integer_exponents : rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingNondegenerate) rfl []

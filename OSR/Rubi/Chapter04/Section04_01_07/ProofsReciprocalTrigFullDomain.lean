@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedOffCutFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.ReciprocalPowerAcrossCut
 import OSR.Toolkit.ReciprocalTrigCutInstances
@@ -24,7 +26,7 @@ noncomputable def rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewritingF
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain.heads rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain.heads rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
@@ -68,7 +70,7 @@ noncomputable def rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewritingF
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain.heads rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain.heads rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
@@ -117,7 +119,7 @@ noncomputable def rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewritingF
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain.heads rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain.heads rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewritingFullSourceDomain.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

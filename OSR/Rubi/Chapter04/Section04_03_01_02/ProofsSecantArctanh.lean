@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_03_01_02.StatedRules001To034AndVersion4_16Rules022To026
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantTrigonometric
@@ -31,7 +33,7 @@ theorem rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwa
   · exact ⟨.of_forall fun v => by slope_values [rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwayFromBranchCuts], ((hv.const_mul (show (-1 : ℂ) ≠ 0 by norm_num)).const_add 1).congr fun v => by slope_values [rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwayFromBranchCuts]⟩
 
 /-- Instance: `a = b = f = 1` and `e = x = 0`. -/
-theorem rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwayFromBranchCuts.heads rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwayFromBranchCuts .complex := by
+theorem rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwayFromBranchCuts.heads rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwayFromBranchCuts.heads], fun E hE => ⟨rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
   change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwayFromBranchCuts.body rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwayFromBranchCuts.offCutComplex) rubi04_03_01_02Version4_16Rule022SquareOfLinearInTanOverSecClosedFormAwayFromBranchCuts.result
   intro env hcs t hF'

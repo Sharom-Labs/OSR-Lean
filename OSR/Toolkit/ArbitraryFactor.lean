@@ -17,7 +17,7 @@ constants isn't needed for the function: the theorem is used for `u = 1`.
 * `isCombinationOfIntegrals x holes G`: `G` is a combination of the integrals without a term of its
   own;
 * `IsFunctionFactorVariant u r r'`: `r'` is the rule `r` with the function `u(x)` in place of `u`;
-* `holdsForAllExponentsWithHeads_real_of_constant_factor`, `holdsForAllExponentsWithHeads_complex_of_constant_factor`: `r'` holds if `r` does,
+* `holdsOffAllCutsWithHeads_real_of_constant_factor`, `holdsOffAllCutsWithHeads_complex_of_constant_factor`: `r'` holds if `r` does,
   with branch cuts over ℂ and excluded points too.
 -/
 
@@ -464,9 +464,9 @@ theorem is_function_times_body (hr : constantFactorReplaceable u r = true)
   exact is_function_times_with_functions hr.1.1.1.1.1.1.1.1.1.2 hr.1.1.1.1.1.1.1.1.2 hr.1.1.1.1.1.1.1.2
 
 /-- **A rule with a constant factor over ℝ gives the rule for every function as the factor.** -/
-theorem holdsForAllExponentsWithHeads_real_of_constant_factor (hr : constantFactorReplaceable u r = true)
+theorem holdsOffAllCutsWithHeads_real_of_constant_factor (hr : constantFactorReplaceable u r = true)
     (hv : IsFunctionFactorVariant u r r')
-    (h : r.HoldsForAllExponentsWithHeads hs .real) : r'.HoldsForAllExponentsWithHeads hs .real := by
+    (h : r.HoldsOffAllCutsWithHeads hs .real) : r'.HoldsOffAllCutsWithHeads hs .real := by
   refine ⟨h.1, fun E hE => ?_⟩
   have hR : r.offCutReal = [] := by
     simp only [constantFactorReplaceable, Bool.and_eq_true, List.isEmpty_iff] at hr
@@ -477,9 +477,9 @@ theorem holdsForAllExponentsWithHeads_real_of_constant_factor (hr : constantFact
   exact holdsAwayFromExcludedPointsWithPowers_of_constant_factor hr hv (is_function_times_body hr hv) h'
 
 /-- **A rule with a constant factor over ℂ gives the rule for every function as the factor.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_constant_factor (hr : constantFactorReplaceable u r = true)
+theorem holdsOffAllCutsWithHeads_complex_of_constant_factor (hr : constantFactorReplaceable u r = true)
     (hv : IsFunctionFactorVariant u r r')
-    (h : r.HoldsForAllExponentsWithHeads hs .complex) : r'.HoldsForAllExponentsWithHeads hs .complex := by
+    (h : r.HoldsOffAllCutsWithHeads hs .complex) : r'.HoldsOffAllCutsWithHeads hs .complex := by
   refine ⟨h.1, fun E hE => ?_⟩
   have hF := is_function_times_body (I := FieldInterpretation.complex.withHeadInterpretation E) (P := PowerExtension.complexWithHeads E)
       hr hv

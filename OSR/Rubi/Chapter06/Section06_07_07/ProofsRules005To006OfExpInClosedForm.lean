@@ -1,7 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.WeakerConditions
 
@@ -116,9 +119,11 @@ theorem rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate_holds_of_law
 theorem rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate_holds_real : rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate.HoldsForAllExponents .real :=
   rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
 
-theorem rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate_holds_complex : rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate_holds_off_all_cuts : rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate.HoldsOffAllCuts .complex :=
   rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex
+
+theorem rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate_holds_complex : rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate_holds_off_all_cuts
 
 /-- 6.7.7 #6: closed form. -/
 theorem rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
@@ -177,9 +182,11 @@ theorem rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate_holds_of_law
 theorem rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate_holds_real : rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate.HoldsForAllExponents .real :=
   rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
 
-theorem rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate_holds_complex : rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate_holds_off_all_cuts : rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate.HoldsOffAllCuts .complex :=
   rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex
+
+theorem rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate_holds_complex : rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate_holds_off_all_cuts
 
 end
 
@@ -187,8 +194,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi06_07_07Rule005ExpTimesSinhPowerClosedForm_holds_complex : rubi06_07_07Rule005ExpTimesSinhPowerClosedForm.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0))]
+theorem OSR.Rubi.rubi06_07_07Rule005ExpTimesSinhPowerClosedForm_holds_complex : rubi06_07_07Rule005ExpTimesSinhPowerClosedForm.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0))]
     (by simp [rubi06_07_07Rule005ExpTimesSinhPowerClosedForm, rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0)) (by simp [rubi06_07_07Rule005ExpTimesSinhPowerClosedForm])
@@ -204,10 +211,10 @@ theorem OSR.Rubi.rubi06_07_07Rule005ExpTimesSinhPowerClosedForm_holds_complex : 
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate_holds_complex
+    rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi06_07_07Rule005ExpTimesSinhPowerClosedForm_holds_real : rubi06_07_07Rule005ExpTimesSinhPowerClosedForm.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0))]
+theorem OSR.Rubi.rubi06_07_07Rule005ExpTimesSinhPowerClosedForm_holds_real : rubi06_07_07Rule005ExpTimesSinhPowerClosedForm.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0))]
     (by simp [rubi06_07_07Rule005ExpTimesSinhPowerClosedForm, rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0)) (by simp [rubi06_07_07Rule005ExpTimesSinhPowerClosedForm])
@@ -222,10 +229,10 @@ theorem OSR.Rubi.rubi06_07_07Rule005ExpTimesSinhPowerClosedForm_holds_real : rub
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate_holds_real
+    rubi06_07_07Rule005ExpTimesSinhPowerClosedFormNondegenerate_holds_real.off_all_cuts_real
 
-theorem OSR.Rubi.rubi06_07_07Rule006ExpTimesCoshPowerClosedForm_holds_complex : rubi06_07_07Rule006ExpTimesCoshPowerClosedForm.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0))]
+theorem OSR.Rubi.rubi06_07_07Rule006ExpTimesCoshPowerClosedForm_holds_complex : rubi06_07_07Rule006ExpTimesCoshPowerClosedForm.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0))]
     (by simp [rubi06_07_07Rule006ExpTimesCoshPowerClosedForm, rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0)) (by simp [rubi06_07_07Rule006ExpTimesCoshPowerClosedForm])
@@ -241,10 +248,10 @@ theorem OSR.Rubi.rubi06_07_07Rule006ExpTimesCoshPowerClosedForm_holds_complex : 
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate_holds_complex
+    rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi06_07_07Rule006ExpTimesCoshPowerClosedForm_holds_real : rubi06_07_07Rule006ExpTimesCoshPowerClosedForm.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0))]
+theorem OSR.Rubi.rubi06_07_07Rule006ExpTimesCoshPowerClosedForm_holds_real : rubi06_07_07Rule006ExpTimesCoshPowerClosedForm.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.var "n") (.int 2))) (.int 0))]
     (by simp [rubi06_07_07Rule006ExpTimesCoshPowerClosedForm, rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "e") (.int 2)) (.pow (.app2 .add (.var "n") (.int 2)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "c") (.int 2))) (.pow (.app1 .ln (.var "F")) (.int 2)))) (.int 0)) (by simp [rubi06_07_07Rule006ExpTimesCoshPowerClosedForm])
@@ -259,4 +266,4 @@ theorem OSR.Rubi.rubi06_07_07Rule006ExpTimesCoshPowerClosedForm_holds_real : rub
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate_holds_real
+    rubi06_07_07Rule006ExpTimesCoshPowerClosedFormNondegenerate_holds_real.off_all_cuts_real

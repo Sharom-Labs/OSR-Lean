@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_04.StatedRules002To040
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
@@ -36,7 +38,7 @@ theorem rubi03_04Rule007PowerOfLinearInLogOfBinomialPowerUnevaluated_holds_of_la
 theorem rubi03_04Rule007PowerOfLinearInLogOfBinomialPowerUnevaluated_holds_real : rubi03_04Rule007PowerOfLinearInLogOfBinomialPowerUnevaluated.HoldsForAllExponents .real :=
   rubi03_04Rule007PowerOfLinearInLogOfBinomialPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi03_04Rule007PowerOfLinearInLogOfBinomialPowerUnevaluated_holds_complex : rubi03_04Rule007PowerOfLinearInLogOfBinomialPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi03_04Rule007PowerOfLinearInLogOfBinomialPowerUnevaluated_holds_complex : rubi03_04Rule007PowerOfLinearInLogOfBinomialPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi03_04Rule007PowerOfLinearInLogOfBinomialPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -105,8 +107,8 @@ theorem rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReduction_holds_real : 
     rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReduction.heads rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReduction.heads])
+theorem rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReduction.heads rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
 
@@ -171,8 +173,8 @@ theorem rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReductionListCopy_holds
 
 /-- Off the branch cuts, over ℂ. -/
 theorem rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReductionListCopy_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReductionListCopy.heads rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReductionListCopy .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReductionListCopy.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReductionListCopy.heads rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReductionListCopy .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReductionListCopy.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReductionListCopy_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
 

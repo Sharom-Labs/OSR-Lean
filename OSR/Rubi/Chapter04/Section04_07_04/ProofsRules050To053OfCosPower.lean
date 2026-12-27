@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules034To053OfThreePowersOfSinOrCos
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_07_04.Lemmas.DoubleAnglePowers
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.AbsoluteRatios
@@ -128,7 +130,7 @@ theorem rubi04_07_04Rule050TwoSinPowersTimesCosPowerReduction_holds_of_laws (I :
 theorem rubi04_07_04Rule050TwoSinPowersTimesCosPowerReduction_holds_real : rubi04_07_04Rule050TwoSinPowersTimesCosPowerReduction.HoldsForAllExponents .real :=
   rubi04_07_04Rule050TwoSinPowersTimesCosPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_07_04Rule050TwoSinPowersTimesCosPowerReduction_holds_complex : rubi04_07_04Rule050TwoSinPowersTimesCosPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi04_07_04Rule050TwoSinPowersTimesCosPowerReduction_holds_complex : rubi04_07_04Rule050TwoSinPowersTimesCosPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_04Rule050TwoSinPowersTimesCosPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 end
@@ -253,8 +255,8 @@ theorem rubi04_07_04Rule052CosPowerTimesTwoSinPowersRewritingAwayFromBranchCuts_
   · exact ⟨.of_forall fun v => by simp [DefinedWithPowers, evalWithPowers], ((hasNonzeroDerivativeNear_sine (E := E) (t := t) (a := env "a") (b := env "b") b0).const_mul (c := env "f") (by tauto)).congr fun v => by
       slope_values [evalWithPowers]⟩
 
-theorem rubi04_07_04Rule052CosPowerTimesTwoSinPowersRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule052CosPowerTimesTwoSinPowersRewritingAwayFromBranchCuts.heads rubi04_07_04Rule052CosPowerTimesTwoSinPowersRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_04Rule052CosPowerTimesTwoSinPowersRewritingAwayFromBranchCuts.heads]) rubi04_07_04Rule052CosPowerTimesTwoSinPowersRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_07_04Rule052CosPowerTimesTwoSinPowersRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule052CosPowerTimesTwoSinPowersRewritingAwayFromBranchCuts.heads rubi04_07_04Rule052CosPowerTimesTwoSinPowersRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_04Rule052CosPowerTimesTwoSinPowersRewritingAwayFromBranchCuts.heads]) rubi04_07_04Rule052CosPowerTimesTwoSinPowersRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_07_04Rule052CosPowerTimesTwoSinPowersRewritingAwayFromBranchCuts_holds_of_laws E (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_04Rule052CosPowerTimesTwoSinPowersRewritingAwayFromBranchCuts]))
 
 end OSR.Rubi

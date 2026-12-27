@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantRatios
 
@@ -103,8 +105,8 @@ theorem rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBin
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting.heads rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting.heads]) rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting.heads rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting.heads]) rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting]))
 
 theorem rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -194,8 +196,8 @@ theorem rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_b
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.heads rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.heads]) rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.heads rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.heads]) rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting]))
 
 end OSR.Rubi

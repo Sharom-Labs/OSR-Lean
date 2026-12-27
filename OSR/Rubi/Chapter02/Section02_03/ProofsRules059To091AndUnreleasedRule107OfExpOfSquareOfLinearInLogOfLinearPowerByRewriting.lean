@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter02.Section02_03.StatedConstantFactor
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules022To106AndUnreleasedRule107AndVersion4_16Rules004To030
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules077To111AndUnreleasedRule090OfExpOfPowersOfLinearInLogAndGeneralForms
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules089To091AndUnreleasedRule107
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.ExponentialRules
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter02.Section02_03.ProofsConstantFactor -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutShapes
@@ -339,7 +341,7 @@ theorem rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_rea
       simp [rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewriting, DefinedWithPowers] at h
       exact h.1.1.2)⟩
 
-theorem rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_complex : rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponentsWithHeads rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads .complex :=
+theorem rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_off_all_cuts : rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewriting.HoldsOffAllCutsWithHeads rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide),
     rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E)
     (.complex E _ _)⟩⟩
@@ -350,10 +352,21 @@ theorem rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRew
       simp [rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting, DefinedWithPowers] at h
       exact h.2.1.1.2)⟩
 
-theorem rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_complex : rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponentsWithHeads rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads .complex :=
+theorem rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_off_all_cuts : rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.HoldsOffAllCutsWithHeads rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide),
     rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E) powDefined_pos_mul_complex inv_pos_complex
     (.complex E _ _)⟩⟩
+
+open OSR.Calculus in
+/-- `rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.withConstantsOffCut with id := "integration.rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads
+
+theorem rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads]) rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_off_all_cuts
 
 theorem rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewritingNondegenerate_holds_real : rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewritingNondegenerate.HoldsForAllExponentsWithHeads rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewritingNondegenerate.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewritingNondegenerate.heads], fun E _ => rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E) (TrigAndExpLaws.realWithHeads E) (ExponentialBaseLaws.real E) (by simp [rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewriting, rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewritingNondegenerate])
@@ -369,7 +382,7 @@ theorem rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewritingNondegener
       rw [((FieldInterpretation.real.withHeadInterpretation E).toInt?_eq _ _).1 hk]
       exact K.int_defined _ _ (K.ne_zero _ _ h.1.1)⟩
 
-theorem rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_complex : rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponentsWithHeads rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads .complex :=
+theorem rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_complex : rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponentsWithHeads rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["f"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), by
     have O := IsRestrictionOffBranchCuts.complex E rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewriting.body rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewriting.offCutComplex
     refine rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E) (List.Subset.refl _)
@@ -407,7 +420,7 @@ theorem rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRew
           exact .inl (pos_of_mul_pos_right (h6 ▸ h5) (le_of_lt h1))
       · exact fin k hk⟩
 
-theorem rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_complex : rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponentsWithHeads rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads .complex :=
+theorem rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_complex : rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponentsWithHeads rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["f"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), by
     have O := IsRestrictionOffBranchCuts.complex E rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.body rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.offCutComplex
     refine rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E) (List.Subset.refl _)
@@ -416,7 +429,7 @@ theorem rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRew
     have := (O.dom _ h).2 (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (by simp [rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting])
     simpa [evalWithPowers] using (this.1.2 _).1⟩⟩
 
-theorem rubi02_03Rule059ExpTimesPowerOfLinearInExpRewriting_holds_complex : rubi02_03Rule059ExpTimesPowerOfLinearInExpRewriting.HoldsForAllExponentsWithHeads rubi02_03Rule059ExpTimesPowerOfLinearInExpRewriting.heads .complex :=
+theorem rubi02_03Rule059ExpTimesPowerOfLinearInExpRewriting_holds_complex : rubi02_03Rule059ExpTimesPowerOfLinearInExpRewriting.HoldsForAllExponentsWithHeads rubi02_03Rule059ExpTimesPowerOfLinearInExpRewriting.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F", "G"] ["e", "h"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule059ExpTimesPowerOfLinearInExpRewriting.heads], fun E _ => ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       simp [rubi02_03Rule059ExpTimesPowerOfLinearInExpRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, (PowerDerivativeLaws.complexWithHeads E).pow_neg_one, -eventually_and] at hcs hF ⊢
@@ -459,7 +472,7 @@ theorem rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingNon
       simp [rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingNondegenerate, rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewriting, DefinedWithPowers, evalWithPowers] at h
       exact pos_or_ne_zero_of_pow_pow_defined_real h.1.2.1 h.1.2.2 hcs.2.2.2.2⟩
 
-theorem rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewriting_holds_complex : rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewriting.HoldsForAllExponentsWithHeads rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewriting.heads .complex :=
+theorem rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewriting_holds_off_all_cuts : rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewriting.HoldsOffAllCutsWithHeads rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewriting.heads .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewriting.heads, Heads.isPolynomial], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), by
     have O := IsRestrictionOffBranchCuts.complex E rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewriting.body rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewriting.offCutComplex
     refine rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewriting_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)

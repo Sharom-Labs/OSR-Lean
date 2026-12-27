@@ -20,59 +20,59 @@ import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRule064LinearPowerTimesQuadra
 # Rules of section 1.1.2.7 with principal values, by rotating the parameters
 
 Each theorem follows from the old theorem of the rule for rotated parameters
-(`holdsWithPrincipalValuesWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
+(`holdsForAllExponentsWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
 -/
 
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-theorem rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients_holds_with_principal_values :
-    rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients.HoldsWithPrincipalValuesWithHeads rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["n", "p"]
+theorem rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients_holds_complex :
+    rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["n", "p"]
     [("a", [([], -4)]), ("c", [([], -2)]), ("x", [([], -2)])]
-    rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_01_02_07Rule049OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_with_principal_values :
-    rubi01_01_02_07Rule049OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsWithPrincipalValuesWithHeads rubi01_01_02_07Rule049OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_01_02_07Rule049OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex :
+    rubi01_01_02_07Rule049OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule049OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     []
-    rubi01_01_02_07Rule049OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_01_02_07Rule049OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_with_principal_values :
-    rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsWithPrincipalValuesWithHeads rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex :
+    rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("a", [([], -12)]), ("d", [([], 6)]), ("x", [([], -6)])]
-    rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_01_02_07Rule057LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_01_02_07Rule057LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_01_02_07Rule057LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["n", "p"]
+theorem rubi01_01_02_07Rule057LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts_holds_complex :
+    rubi01_01_02_07Rule057LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule057LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["n", "p"]
     [("a", [([], 4)]), ("d", [([], -2)]), ("x", [([], 2)])]
-    rubi01_01_02_07Rule057LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_01_02_07Rule057LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex :
+    rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("b", [([], 4)]), ("c", [([], -2)]), ("x", [([], -2)])]
-    rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex :
+    rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("b", [([], 4)]), ("c", [([], -2)]), ("x", [([], -2)])]
-    rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients_holds_with_principal_values :
-    rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated ["n", "p"]
+theorem rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients_holds_complex :
+    rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["n", "p"]
     [("b", [([], 4)]), ("c", [([], -2)]), ("x", [([], -2)])]
-    rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients_holds_complex (by decide)
+    rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients_holds_off_all_cuts (by decide)
 
-theorem rubi01_01_02_07Rule066LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_01_02_07Rule066LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_01_02_07Rule066LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["n", "p"]
+theorem rubi01_01_02_07Rule066LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts_holds_complex :
+    rubi01_01_02_07Rule066LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule066LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["n", "p"]
     [("a", [([], 4)]), ("d", [([], -2)]), ("x", [([], 2)])]
-    rubi01_01_02_07Rule066LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_01_02_07Rule066LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
 end OSR.Rubi

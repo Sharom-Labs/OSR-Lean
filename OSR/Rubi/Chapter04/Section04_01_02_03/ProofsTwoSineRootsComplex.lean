@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_03.ProofsRules015To021WithPowersOfSinAndLinearInSin
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ComplexTrigRadicand
 import OSR.Toolkit.EllipticRoot
@@ -15,7 +17,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 /-- The printed reduction over ℂ, with no extra point exclusions. Instance:
 `a=b=c=f=1, d=-1, e=π/4, x=0`. -/
 theorem rubi04_01_02_03Rule021TwoSqrtsOfLinearInSinOverSinRewriting_holds_complex :
-    rubi04_01_02_03Rule021TwoSqrtsOfLinearInSinOverSinRewriting.HoldsForAllExponents .complex := by
+    rubi04_01_02_03Rule021TwoSqrtsOfLinearInSinOverSinRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   intro env hc t hF
   simp only [rubi04_01_02_03Rule021TwoSqrtsOfLinearInSinOverSinRewriting,
     rubi04_01_02_03Rule021TwoSqrtsOfLinearInSinOverSinRewritingCopy,

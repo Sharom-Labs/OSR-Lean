@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules027To028
 public import OSR.Toolkit.InverseTangentSubstitution
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutSubstitution
 import OSR.Toolkit.OffLogLaws
 import OSR.Toolkit.SubstitutionRule
@@ -129,8 +131,8 @@ theorem rubi05_03_07Rule028FunctionOfArccotOfLinearTimesQuadraticPowerSubstituti
     rubi05_03_07Rule028FunctionOfArccotOfLinearTimesQuadraticPowerSubstitution_holds_of_laws (.realWithHeads E) (.realWithHeads E) (.realWithHeads E)⟩
 
 /-- Off the branch cut of the arctangent. -/
-theorem rubi05_03_07Rule027FunctionOfArctanOfLinearTimesQuadraticPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule027FunctionOfArctanOfLinearTimesQuadraticPowerSubstitution.heads rubi05_03_07Rule027FunctionOfArctanOfLinearTimesQuadraticPowerSubstitution .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule027FunctionOfArctanOfLinearTimesQuadraticPowerSubstitution.heads]) (fun E _ => by
+theorem rubi05_03_07Rule027FunctionOfArctanOfLinearTimesQuadraticPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule027FunctionOfArctanOfLinearTimesQuadraticPowerSubstitution.heads rubi05_03_07Rule027FunctionOfArctanOfLinearTimesQuadraticPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule027FunctionOfArctanOfLinearTimesQuadraticPowerSubstitution.heads]) (fun E _ => by
     refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t _ e he => ?_
     obtain rfl := List.mem_singleton.1 he
     have hb : env "b" ≠ 0 := ne_zero_of_conditionHoldsWithPowers hc "b" (by simp [rubi05_03_07Rule027FunctionOfArctanOfLinearTimesQuadraticPowerSubstitution])
@@ -141,8 +143,8 @@ theorem rubi05_03_07Rule027FunctionOfArctanOfLinearTimesQuadraticPowerSubstituti
     fun E _ => rubi05_03_07Rule027FunctionOfArctanOfLinearTimesQuadraticPowerSubstitution_holds_of_laws (.complex_away_from_log_cut E) (.complex_away_from_log_cut E) (TrigAndExpLaws.complex_away_from_log_cut E)
 
 /-- Off the branch cut of the arctangent. -/
-theorem rubi05_03_07Rule028FunctionOfArccotOfLinearTimesQuadraticPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule028FunctionOfArccotOfLinearTimesQuadraticPowerSubstitution.heads rubi05_03_07Rule028FunctionOfArccotOfLinearTimesQuadraticPowerSubstitution .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule028FunctionOfArccotOfLinearTimesQuadraticPowerSubstitution.heads]) (fun E _ => by
+theorem rubi05_03_07Rule028FunctionOfArccotOfLinearTimesQuadraticPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule028FunctionOfArccotOfLinearTimesQuadraticPowerSubstitution.heads rubi05_03_07Rule028FunctionOfArccotOfLinearTimesQuadraticPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule028FunctionOfArccotOfLinearTimesQuadraticPowerSubstitution.heads]) (fun E _ => by
     have K := (InterpretationLaws.complexWithHeads E).pow
     refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t ht e he => ?_
     obtain rfl := List.mem_singleton.1 he

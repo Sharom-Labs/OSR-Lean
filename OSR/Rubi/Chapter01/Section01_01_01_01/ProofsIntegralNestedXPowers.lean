@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralXOrder
 import OSR.Toolkit.LocallyConstantSlope
 
@@ -77,7 +79,7 @@ theorem rubi01_01_01_01Rule029TwoXPowersRewritingIntegralXPower_holds_of_laws {�
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem rubi01_01_01_01Rule029TwoXPowersRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule029TwoXPowersRewritingIntegralXPower.heads rubi01_01_01_01Rule029TwoXPowersRewritingIntegralXPower .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule029TwoXPowersRewritingIntegralXPower.heads rubi01_01_01_01Rule029TwoXPowersRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule029TwoXPowersRewritingIntegralXPower.heads, rubi01_01_01_01Rule029TwoXPowersRewriting.heads], fun E _ => ?_⟩
   exact rubi01_01_01_01Rule029TwoXPowersRewritingIntegralXPower_holds_of_laws (InterpretationLaws.complexWithHeads E)
 
@@ -149,7 +151,7 @@ theorem rubi01_01_01_01Rule040FunctionTimesXPowerRewritingIntegralXPower_holds_o
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem rubi01_01_01_01Rule040FunctionTimesXPowerRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule040FunctionTimesXPowerRewritingIntegralXPower.heads rubi01_01_01_01Rule040FunctionTimesXPowerRewritingIntegralXPower .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule040FunctionTimesXPowerRewritingIntegralXPower.heads rubi01_01_01_01Rule040FunctionTimesXPowerRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule040FunctionTimesXPowerRewritingIntegralXPower.heads, rubi01_01_01_01Rule040FunctionTimesXPowerRewriting.heads], fun E _ => ?_⟩
   exact rubi01_01_01_01Rule040FunctionTimesXPowerRewritingIntegralXPower_holds_of_laws (InterpretationLaws.complexWithHeads E)
 

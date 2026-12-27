@@ -46,9 +46,9 @@ def rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedFormAway
 
 def rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.heads : List HeadSemantics := rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedForm.heads
 
-theorem rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.heads rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
+theorem rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.heads rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
     ellipticE_allHeadsHaveMeaning_complex (fun E _ => branchCutsAreThin_scaledArcsineAxisCuts (E := E))
     fun E hE env hc t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
@@ -243,8 +243,8 @@ def rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAway
 
 def rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.heads : List HeadSemantics := rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedForm.heads
 
-theorem rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.heads rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts .complex := by
+theorem rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.heads rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts .complex := by
   refine ⟨ellipticE_allHeadsHaveMeaning_complex, fun E hE => ⟨branchCutsAreThin_scaledArcsineAxisCuts, ?_⟩⟩
   intro env hc t hF
   have hsub : ∀ c ∈ rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.conditions,
@@ -253,7 +253,7 @@ theorem rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedForm
     apply hc c
     simp only [rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts, rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedForm, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl | rfl | rfl <;> simp [CalculusRule.awayFromBranchCuts, rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts, rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedForm]
-  exact rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_complex.2 E hE |>.2 env hsub t hF
+  exact rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts.2 E hE |>.2 env hsub t hF
 
 private def weightedExteriorSample (s : String) : ℂ := if s = "a" ∨ s = "d" then -1 else 1
 
@@ -300,24 +300,6 @@ theorem rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedForm
       complex_sqrt_one, show intValue? (1 : ℂ) = some 1 from (intValue?_eq_some_iff _ _).mpr (by norm_num)]
   have ht : -1 + ((2 : ℂ) * Complex.I) ^ 4 ∈ Complex.slitPlane := by
     rw [weighted_exterior_sample_t_four]; exact Or.inl (by norm_num)
-  have bad := (h.2 E hE weightedExteriorSample hc _ (weighted_exterior_sample_body E ht)).1.self_of_nhds
-  norm_num [rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedForm, weightedExteriorSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
-    evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
-    FieldInterpretation.withHeadInterpretation, intValue?_two_complex, intValue?_neg_one_complex, complex_sqrt_one,
-    weighted_exterior_sample_t_sq, weighted_exterior_sample_t_four, Complex.mem_slitPlane_iff] at bad
-
-theorem rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedForm_not_holds_with_principal_values :
-    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedForm.heads rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedForm .complex := by
-  intro h
-  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
-  have K := PowerDerivativeLaws.complexWithHeads E
-  have hc : ∀ c ∈ rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
-      (PowerExtension.complexWithHeads E) weightedExteriorSample c := by
-    norm_num [rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedForm, weightedExteriorSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
-      K.pow_two, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, intValue?_two_complex,
-      complex_sqrt_one, show intValue? (1 : ℂ) = some 1 from (intValue?_eq_some_iff _ _).mpr (by norm_num)]
-  have ht : -1 + ((2 : ℂ) * Complex.I) ^ 4 ∈ Complex.slitPlane := by
-    rw [weighted_exterior_sample_t_four]; exact Or.inl (by norm_num)
   have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE weightedExteriorSample (by constants_off_cuts [rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedForm, weightedExteriorSample]) hc _ (weighted_exterior_sample_body E ht)).1.self_of_nhds
   norm_num [rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedForm, weightedExteriorSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
     evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
@@ -334,24 +316,6 @@ theorem rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedForm
 /-- At `a = d = -1`, `c = e = 1`, and `x = 2i`, the amplitude root is cut but the integrand is not. -/
 theorem rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedForm_not_holds_complex :
     ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedForm.heads rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedForm .complex := by
-  intro h
-  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
-  have K := PowerDerivativeLaws.complexWithHeads E
-  have hc : ∀ c ∈ rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
-      (PowerExtension.complexWithHeads E) weightedExteriorSample c := by
-    norm_num [rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedForm, weightedExteriorSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
-      K.pow_two, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, intValue?_two_complex,
-      complex_sqrt_one, show intValue? (1 : ℂ) = some 1 from (intValue?_eq_some_iff _ _).mpr (by norm_num)]
-  have ht : -1 + ((2 : ℂ) * Complex.I) ^ 4 ∈ Complex.slitPlane := by
-    rw [weighted_exterior_sample_t_four]; exact Or.inl (by norm_num)
-  have bad := (h.2 E hE weightedExteriorSample hc _ (weighted_exterior_sample_body E ht)).1.self_of_nhds
-  norm_num [rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedForm, weightedExteriorSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
-    evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
-    FieldInterpretation.withHeadInterpretation, intValue?_two_complex, intValue?_neg_one_complex, complex_sqrt_one,
-    weighted_exterior_sample_t_sq, weighted_exterior_sample_t_four, Complex.mem_slitPlane_iff] at bad
-
-theorem rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedForm_not_holds_with_principal_values :
-    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedForm.heads rubi01_02_02_03Rule038QuadraticBinomialOverSqrtQuarticBinomialClosedForm .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have K := PowerDerivativeLaws.complexWithHeads E

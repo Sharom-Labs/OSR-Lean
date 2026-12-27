@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules001To056AndVersion4_16Rules002To052
 public import OSR.Toolkit.ReciprocalSubstitution
 public import OSR.Toolkit.SubstitutionRange
@@ -7,6 +8,7 @@ import Aesop.Frontend.Tactic
 import Aesop.Main
 import Mathlib.Data.String.Basic
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01.Lemmas
 import OSR.Toolkit.IntegerLiterals
@@ -199,7 +201,7 @@ theorem rubi01_01_03_01Rule038BinomialPowerUnevaluated_holds_of_laws (I : FieldI
 theorem rubi01_01_03_01Rule038BinomialPowerUnevaluated_holds_real : rubi01_01_03_01Rule038BinomialPowerUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_03_01Rule038BinomialPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_03_01Rule038BinomialPowerUnevaluated_holds_complex : rubi01_01_03_01Rule038BinomialPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_01Rule038BinomialPowerUnevaluated_holds_complex : rubi01_01_03_01Rule038BinomialPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_01Rule038BinomialPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- 1.1.3.1 #2: rewriting as another integral. -/
@@ -239,7 +241,7 @@ theorem rubi01_01_03_01Version4_16Rule002BinomialPowerSubstitution_holds_of_laws
 theorem rubi01_01_03_01Version4_16Rule002BinomialPowerSubstitution_holds_real : rubi01_01_03_01Version4_16Rule002BinomialPowerSubstitution.HoldsForAllExponents .real :=
   rubi01_01_03_01Version4_16Rule002BinomialPowerSubstitution_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi01_01_03_01Version4_16Rule002BinomialPowerSubstitution_holds_complex : rubi01_01_03_01Version4_16Rule002BinomialPowerSubstitution.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_01Version4_16Rule002BinomialPowerSubstitution_holds_complex : rubi01_01_03_01Version4_16Rule002BinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_01Version4_16Rule002BinomialPowerSubstitution_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 end
@@ -311,9 +313,12 @@ theorem rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate_holds_of_laws 
 theorem rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate_holds_real : rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real StrictOrderLaws.real
 
-theorem rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate_holds_complex : rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate.HoldsForAllExponents
+theorem rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate_holds_off_all_cuts : rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate.HoldsOffAllCuts
   .complex :=
   rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex StrictOrderLaws.complex
+
+theorem rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate_holds_complex : rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate.HoldsForAllExponents
+  .complex := .of_off_all_cuts (by decide) rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -371,7 +376,7 @@ theorem rubi01_01_03_01Rule047TwoBinomialPowersRewriting_holds_of_laws (I : Fiel
 theorem rubi01_01_03_01Rule047TwoBinomialPowersRewriting_holds_real : rubi01_01_03_01Rule047TwoBinomialPowersRewriting.HoldsForAllExponents .real :=
   rubi01_01_03_01Rule047TwoBinomialPowersRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_pow_add_mul_intCast Toolkit.real_mul_pow_of_opposite_linears
 
-theorem rubi01_01_03_01Rule047TwoBinomialPowersRewriting_holds_complex : rubi01_01_03_01Rule047TwoBinomialPowersRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_01Rule047TwoBinomialPowersRewriting_holds_complex : rubi01_01_03_01Rule047TwoBinomialPowersRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_01Rule047TwoBinomialPowersRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_pow_add_mul_intCast Toolkit.complex_mul_pow_of_opposite_linears
 
 omit [CharZero 𝕜] in
@@ -405,8 +410,10 @@ theorem rubi01_01_03_01Rule056BinomialPowerSubstitution_holds_of_laws (I : Field
 theorem rubi01_01_03_01Rule056BinomialPowerSubstitution_holds_real : rubi01_01_03_01Rule056BinomialPowerSubstitution.HoldsForAllExponents .real :=
   rubi01_01_03_01Rule056BinomialPowerSubstitution_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_03_01Rule056BinomialPowerSubstitution_holds_complex : rubi01_01_03_01Rule056BinomialPowerSubstitution.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_01Rule056BinomialPowerSubstitution_holds_off_all_cuts : rubi01_01_03_01Rule056BinomialPowerSubstitution.HoldsOffAllCuts .complex :=
   rubi01_01_03_01Rule056BinomialPowerSubstitution_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_01_03_01Rule056BinomialPowerSubstitution_holds_complex : rubi01_01_03_01Rule056BinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_03_01Rule056BinomialPowerSubstitution_holds_off_all_cuts
 
 end
 
@@ -427,7 +434,7 @@ theorem rubi01_01_03_01Rule036BinomialPowerSubstitution_holds_of_laws {𝕜 : Ty
 theorem rubi01_01_03_01Rule036BinomialPowerSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_03_01Rule036BinomialPowerSubstitution .real :=
   rubi01_01_03_01Rule036BinomialPowerSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real PowersOfReciprocalsLaw.real
 
-theorem rubi01_01_03_01Rule036BinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_03_01Rule036BinomialPowerSubstitution .complex :=
+theorem rubi01_01_03_01Rule036BinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_03_01Rule036BinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_01Rule036BinomialPowerSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex PowersOfReciprocalsLaw.complex
 
 theorem rubi01_01_03_01Rule050TwoBinomialPowersSubstitution_holds_of_laws {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : FieldInterpretation 𝕜}
@@ -442,7 +449,7 @@ theorem rubi01_01_03_01Rule050TwoBinomialPowersSubstitution_holds_of_laws {𝕜 
 theorem rubi01_01_03_01Rule050TwoBinomialPowersSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_03_01Rule050TwoBinomialPowersSubstitution .real :=
   rubi01_01_03_01Rule050TwoBinomialPowersSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real PowersOfReciprocalsLaw.real
 
-theorem rubi01_01_03_01Rule050TwoBinomialPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_03_01Rule050TwoBinomialPowersSubstitution .complex :=
+theorem rubi01_01_03_01Rule050TwoBinomialPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_03_01Rule050TwoBinomialPowersSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_01Rule050TwoBinomialPowersSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex PowersOfReciprocalsLaw.complex
 
 end
@@ -571,25 +578,25 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi01_01_03_01Rule041BinomialPowerReduction_holds_complex : rubi01_01_03_01Rule041BinomialPowerReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_03_01Rule041BinomialPowerReduction_holds_complex : rubi01_01_03_01Rule041BinomialPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate) rfl []
     (by simp [rubi01_01_03_01Rule041BinomialPowerReduction, rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate]) (by simp)
-    rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate_holds_complex
+    rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_03_01Rule041BinomialPowerReduction_holds_real : rubi01_01_03_01Rule041BinomialPowerReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_03_01Rule041BinomialPowerReduction_holds_real : rubi01_01_03_01Rule041BinomialPowerReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate) rfl []
     (by simp [rubi01_01_03_01Rule041BinomialPowerReduction, rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate]) (by simp)
-    rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate_holds_real
+    rubi01_01_03_01Rule041BinomialPowerReductionNondegenerate_holds_real.off_all_cuts_real
 
-theorem OSR.Rubi.rubi01_01_03_01Version4_16Rule052BinomialPowerSubstitution_holds_complex : rubi01_01_03_01Version4_16Rule052BinomialPowerSubstitution.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_03_01Rule056BinomialPowerSubstitution) rfl []
+theorem OSR.Rubi.rubi01_01_03_01Version4_16Rule052BinomialPowerSubstitution_holds_complex : rubi01_01_03_01Version4_16Rule052BinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_03_01Rule056BinomialPowerSubstitution) rfl []
     (by simp [rubi01_01_03_01Version4_16Rule052BinomialPowerSubstitution, rubi01_01_03_01Rule056BinomialPowerSubstitution]) (by simp)
-    rubi01_01_03_01Rule056BinomialPowerSubstitution_holds_complex
+    rubi01_01_03_01Rule056BinomialPowerSubstitution_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_03_01Version4_16Rule052BinomialPowerSubstitution_holds_real : rubi01_01_03_01Version4_16Rule052BinomialPowerSubstitution.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_03_01Rule056BinomialPowerSubstitution) rfl []
+theorem OSR.Rubi.rubi01_01_03_01Version4_16Rule052BinomialPowerSubstitution_holds_real : rubi01_01_03_01Version4_16Rule052BinomialPowerSubstitution.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_03_01Rule056BinomialPowerSubstitution) rfl []
     (by simp [rubi01_01_03_01Version4_16Rule052BinomialPowerSubstitution, rubi01_01_03_01Rule056BinomialPowerSubstitution]) (by simp)
-    rubi01_01_03_01Rule056BinomialPowerSubstitution_holds_real
+    rubi01_01_03_01Rule056BinomialPowerSubstitution_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_03_01Version4_16Rule052BinomialPowerSubstitution_holds_real_integer_exponents : rubi01_01_03_01Version4_16Rule052BinomialPowerSubstitution.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_03_01Rule056BinomialPowerSubstitution) rfl []

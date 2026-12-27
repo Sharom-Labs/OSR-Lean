@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules012To083AndUnreleasedRule072
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedDerivatives
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReadsDerivative
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LogAbs
@@ -133,7 +135,7 @@ theorem rubi04_07_05Rule067DerivativeTimesThreeFunctionPowersClosedForm_holds_re
 does not: for `y = z = i` at some points and `y = z = -i` at the others, `y z = -1` and the integrand is 0, but
 `y^(3/2) z^(3/2)` is `-i` or `i`. So `y` has to be differentiable, unless `m` is an integer. -/
 theorem rubi04_07_05Rule067DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule067DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction.heads rubi04_07_05Rule067DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule067DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction.heads rubi04_07_05Rule067DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule067DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction.heads, Heads.derivative, Heads.differentiable], fun E hE =>
     rubi04_07_05Rule067DerivativeTimesThreeFunctionPowersClosedForm_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi04_07_05Rule067DerivativeTimesThreeFunctionPowersClosedFormDifferentiableFunction.heads]) hE)
       (Section04_07_05.productPowerDerivativeLaw_complex E) fun env hc => by
@@ -146,7 +148,7 @@ theorem rubi04_07_05Rule066DerivativeTimesFunctionPowerClosedForm_holds_real : C
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule066DerivativeTimesFunctionPowerClosedForm.heads, Heads.derivative], fun E hE =>
     rubi04_07_05Rule066DerivativeTimesFunctionPowerClosedForm_holds_of_laws (.realWithHeads E) (derivativeHeadHasItsMeaning_real (by simp [rubi04_07_05Rule066DerivativeTimesFunctionPowerClosedForm.heads]) hE)⟩
 
-theorem rubi04_07_05Rule066DerivativeTimesFunctionPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule066DerivativeTimesFunctionPowerClosedForm.heads rubi04_07_05Rule066DerivativeTimesFunctionPowerClosedForm .complex :=
+theorem rubi04_07_05Rule066DerivativeTimesFunctionPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule066DerivativeTimesFunctionPowerClosedForm.heads rubi04_07_05Rule066DerivativeTimesFunctionPowerClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule066DerivativeTimesFunctionPowerClosedForm.heads, Heads.derivative], fun E hE =>
     rubi04_07_05Rule066DerivativeTimesFunctionPowerClosedForm_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi04_07_05Rule066DerivativeTimesFunctionPowerClosedForm.heads]) hE)⟩
 
@@ -168,8 +170,8 @@ theorem rubi04_07_05Rule064DerivativeOverFunctionClosedFormAbsoluteValueForm_hol
     · rw [ln_defined_abs_real, ln_abs_real]
       exact ⟨⟨⟨⟨hc.2.1, hv.2.1⟩, trivial⟩, mul_ne_zero hc.2.2 hv.2.2⟩, rfl⟩⟩
 
-theorem rubi04_07_05Rule064DerivativeOverFunctionClosedFormNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule064DerivativeOverFunctionClosedFormNonconstantFunction.heads rubi04_07_05Rule064DerivativeOverFunctionClosedFormNonconstantFunction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi04_07_05Rule064DerivativeOverFunctionClosedFormNonconstantFunction])
+theorem rubi04_07_05Rule064DerivativeOverFunctionClosedFormNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule064DerivativeOverFunctionClosedFormNonconstantFunction.heads rubi04_07_05Rule064DerivativeOverFunctionClosedFormNonconstantFunction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi04_07_05Rule064DerivativeOverFunctionClosedFormNonconstantFunction])
     (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule064DerivativeOverFunctionClosedFormNonconstantFunction.heads, Heads.derivative, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t hF e he => ?_) fun E hE env hc t hF hC => ?_
   all_goals
@@ -224,8 +226,8 @@ theorem rubi04_07_05Rule065DerivativeOverTwoFunctionsClosedFormAbsoluteValueForm
     · rw [ln_defined_abs_real, ln_abs_real]
       exact ⟨⟨⟨⟨hc.2.1, hv.2.1⟩, trivial⟩, mul_ne_zero hc.2.2 hv.2.2⟩, rfl⟩⟩
 
-theorem rubi04_07_05Rule065DerivativeOverTwoFunctionsClosedFormNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule065DerivativeOverTwoFunctionsClosedFormNonconstantFunction.heads rubi04_07_05Rule065DerivativeOverTwoFunctionsClosedFormNonconstantFunction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi04_07_05Rule065DerivativeOverTwoFunctionsClosedFormNonconstantFunction])
+theorem rubi04_07_05Rule065DerivativeOverTwoFunctionsClosedFormNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule065DerivativeOverTwoFunctionsClosedFormNonconstantFunction.heads rubi04_07_05Rule065DerivativeOverTwoFunctionsClosedFormNonconstantFunction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi04_07_05Rule065DerivativeOverTwoFunctionsClosedFormNonconstantFunction])
     (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule065DerivativeOverTwoFunctionsClosedFormNonconstantFunction.heads, Heads.derivative, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t hF e he => ?_) fun E hE env hc t hF hC => ?_
   all_goals

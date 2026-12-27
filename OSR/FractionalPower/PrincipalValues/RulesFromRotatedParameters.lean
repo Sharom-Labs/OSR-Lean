@@ -10,7 +10,7 @@ import OSR.FractionalPower.PrincipalValues.Transfer
 /-!
 # The statement of a rule with principal values, from its old theorem
 
-`holdsWithPrincipalValuesWithHeads_of_rotated` takes the old theorem of the rule as it is.  The weights `ω` of the parameters say how
+`holdsForAllExponentsWithHeads_of_rotated` takes the old theorem of the rule as it is.  The weights `ω` of the parameters say how
 they are rotated; `by decide` checks that every sum has terms of one weight and that every constant base has a positive weight.  `ex` are
 the variables of the exponents.
 -/
@@ -77,8 +77,8 @@ theorem cuts_are_thin_of_rotated {r : CalculusRule} {w wF : Weight} {F : Expr} (
 end
 
 /-- A rule with principal values from its old theorem, if its cuts are thin. -/
-theorem holdsWithPrincipalValuesWithHeads_of_rotated_of_thin {hs : List HeadSemantics} {r : CalculusRule} (ex : List String)
-    (ω : List (String × Weight)) (h : r.HoldsForAllExponentsWithHeads hs .complex) (hr : r.canUseRotatedParameters ex ω = true)
+theorem holdsForAllExponentsWithHeads_of_rotated_of_thin {hs : List HeadSemantics} {r : CalculusRule} (ex : List String)
+    (ω : List (String × Weight)) (h : r.HoldsOffAllCutsWithHeads hs .complex) (hr : r.canUseRotatedParameters ex ω = true)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → r.offCutComplex ≠ [] → ∀ env : String → ℂ,
       (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E)
         (PowerExtension.complexWithHeads E) .complex env c) → ∀ t : ℂ,
@@ -86,7 +86,7 @@ theorem holdsWithPrincipalValuesWithHeads_of_rotated_of_thin {hs : List HeadSema
         r.varyingVariables (Function.update env r.x v) r.body) →
       ∃ᶠ s in 𝓝 t, ∀ᶠ v in 𝓝 s, HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E)
         (PowerExtension.complexWithHeads E) .complex r.varyingVariables (Function.update env r.x v) r.bodyOffCuts)
-    (hex : r.excluded = [] ∨ r.excluded = [.var r.x]) : r.HoldsWithPrincipalValuesWithHeads hs .complex := by
+    (hex : r.excluded = [] ∨ r.excluded = [.var r.x]) : r.HoldsForAllExponentsWithHeads hs .complex := by
   unfold CalculusRule.canUseRotatedParameters at hr
   split at hr
   · refine ⟨h.1, fun E hE => ?_⟩
@@ -103,12 +103,12 @@ theorem holdsWithPrincipalValuesWithHeads_of_rotated_of_thin {hs : List HeadSema
   · cases hr
 
 /-- **A rule with principal values from its old theorem.** -/
-theorem holdsWithPrincipalValuesWithHeads_of_rotated {hs : List HeadSemantics} {r : CalculusRule} (ex : List String)
-    (ω : List (String × Weight)) (h : r.HoldsForAllExponentsWithHeads hs .complex) (hr : r.canUseRotatedParameters ex ω = true)
+theorem holdsForAllExponentsWithHeads_of_rotated {hs : List HeadSemantics} {r : CalculusRule} (ex : List String)
+    (ω : List (String × Weight)) (h : r.HoldsOffAllCutsWithHeads hs .complex) (hr : r.canUseRotatedParameters ex ω = true)
     (hthin : r.cutsStay ex ω = true ∨ ∀ E : HeadInterpretation ℂ, BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditionsWithoutConstantBases r.partsWithoutConstantBases r.offCutComplex)
-    (hex : r.excluded = [] ∨ r.excluded = [.var r.x]) : r.HoldsWithPrincipalValuesWithHeads hs .complex := by
-  refine holdsWithPrincipalValuesWithHeads_of_rotated_of_thin ex ω h hr (fun E hE hne env hc t => ?_) hex
+    (hex : r.excluded = [] ∨ r.excluded = [.var r.x]) : r.HoldsForAllExponentsWithHeads hs .complex := by
+  refine holdsForAllExponentsWithHeads_of_rotated_of_thin ex ω h hr (fun E hE hne env hc t => ?_) hex
   rcases hthin with hthin | hthin
   · unfold CalculusRule.canUseRotatedParameters at hr
     split at hr
@@ -119,10 +119,10 @@ theorem holdsWithPrincipalValuesWithHeads_of_rotated {hs : List HeadSemantics} {
   · exact cuts_are_thin_of_parts (hthin E) env hc t
 
 /-- The same for a rule without heads, cuts, and excluded points. -/
-theorem holdsWithPrincipalValues_of_rotated {r : CalculusRule} (ex : List String) (ω : List (String × Weight))
-    (h : r.HoldsForAllExponents .complex) (hr : (match r.body.weight? r.varyingVariables ex ω with
+theorem holdsForAllExponents_of_rotated {r : CalculusRule} (ex : List String) (ω : List (String × Weight))
+    (h : r.HoldsOffAllCuts .complex) (hr : (match r.body.weight? r.varyingVariables ex ω with
       | some w => r.canBeRotated ex (r.weightsWithHoles ex ω) w r.body
-      | none => false) = true) : r.HoldsWithPrincipalValues .complex := by
+      | none => false) = true) : r.HoldsForAllExponents .complex := by
   split at hr
   · exact holdsOnDomain_of_rotated (E := FieldInterpretation.complex.ext) hr h
   · cases hr

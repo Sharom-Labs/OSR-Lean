@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_04_02.StatedRules045To048
 public import OSR.Toolkit.RealNestedPowerReduction
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 /-! # Flatten powers of secant and cosecant on their full real domain. -/
 
@@ -19,7 +21,7 @@ def rubi04_05_04_02Rule045PowerOfLinearInSecTimesSecPowerTimesQuadraticInSecRewr
     (some (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (nestedTrigBase .sec))) (.var "m"))) true
 
 theorem rubi04_05_04_02Rule045PowerOfLinearInSecTimesSecPowerTimesQuadraticInSecRewritingAbsoluteBase_holds_real :
-    rubi04_05_04_02Rule045PowerOfLinearInSecTimesSecPowerTimesQuadraticInSecRewritingAbsoluteBase.HoldsForAllExponents .real := by
+    rubi04_05_04_02Rule045PowerOfLinearInSecTimesSecPowerTimesQuadraticInSecRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
   refine nestedRealPowerReduction_holds_ordered true _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl ?_ (by decide)
   intro env x hx
   simp only [nestedTrigBase, TermIsDefined, exprValue, Function.update_self,
@@ -53,7 +55,7 @@ def rubi04_05_04_02Rule046PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscRewr
     (some (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (nestedTrigBase .csc))) (.var "m"))) true
 
 theorem rubi04_05_04_02Rule046PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscRewritingAbsoluteBase_holds_real :
-    rubi04_05_04_02Rule046PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscRewritingAbsoluteBase.HoldsForAllExponents .real := by
+    rubi04_05_04_02Rule046PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
   refine nestedRealPowerReduction_holds_ordered true _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl ?_ (by decide)
   intro env x hx
   simp only [nestedTrigBase, TermIsDefined, exprValue, Function.update_self,
@@ -87,7 +89,7 @@ def rubi04_05_04_02Rule047PowerOfLinearInSecTimesSecPowerTimesQuadraticBinomialI
     (some (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (nestedTrigBase .sec))) (.var "m"))) true
 
 theorem rubi04_05_04_02Rule047PowerOfLinearInSecTimesSecPowerTimesQuadraticBinomialInSecRewritingAbsoluteBase_holds_real :
-    rubi04_05_04_02Rule047PowerOfLinearInSecTimesSecPowerTimesQuadraticBinomialInSecRewritingAbsoluteBase.HoldsForAllExponents .real := by
+    rubi04_05_04_02Rule047PowerOfLinearInSecTimesSecPowerTimesQuadraticBinomialInSecRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
   refine nestedRealPowerReduction_holds_ordered true _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl ?_ (by decide)
   intro env x hx
   simp only [nestedTrigBase, TermIsDefined, exprValue, Function.update_self,
@@ -121,7 +123,7 @@ def rubi04_05_04_02Rule048PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialI
     (some (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (nestedTrigBase .csc))) (.var "m"))) true
 
 theorem rubi04_05_04_02Rule048PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscRewritingAbsoluteBase_holds_real :
-    rubi04_05_04_02Rule048PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscRewritingAbsoluteBase.HoldsForAllExponents .real := by
+    rubi04_05_04_02Rule048PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
   refine nestedRealPowerReduction_holds_ordered true _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl ?_ (by decide)
   intro env x hx
   simp only [nestedTrigBase, TermIsDefined, exprValue, Function.update_self,

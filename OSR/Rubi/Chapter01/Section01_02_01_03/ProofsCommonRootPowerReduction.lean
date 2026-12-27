@@ -1,6 +1,6 @@
 module
 
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules025To042WithPowersOfLinearAndQuadratic
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionDomain
@@ -225,10 +225,21 @@ example :
   exact ⟨(0 : ℤ), by simp⟩
 
 
-theorem rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight_holds_complex :
-    rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads .complex :=
+theorem rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight_holds_off_all_cuts :
+    rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.HoldsOffAllCutsWithHeads rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads .complex :=
   ⟨by simp [rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads, AllHeadsHaveMeaning],
     fun E _ => rewrite_holds (InterpretationLaws.complexWithHeads E)⟩
+
+open OSR.Calculus in
+/-- `rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.withConstantsOffCut with id := "integration.rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut" }
+
+/-- The heads of `rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut`. -/
+noncomputable def rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads
+
+theorem rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads]) rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight_holds_off_all_cuts
 
 example :
     let env : String → ℂ := fun k => if k = "n" then 1/2 else if k = "m" then 0 else if k = "p" then -3/2
@@ -282,10 +293,21 @@ example :
   exact ⟨(0 : ℤ), by simp⟩
 
 
-theorem rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight_holds_complex :
-    rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads .complex :=
+theorem rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight_holds_off_all_cuts :
+    rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.HoldsOffAllCutsWithHeads rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads .complex :=
   ⟨by simp [rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads, AllHeadsHaveMeaning],
     fun E _ => rewrite_holds (InterpretationLaws.complexWithHeads E)⟩
+
+open OSR.Calculus in
+/-- `rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.withConstantsOffCut with id := "integration.rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut" }
+
+/-- The heads of `rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut`. -/
+noncomputable def rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads
+
+theorem rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads]) rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight_holds_off_all_cuts
 
 example :
     let env : String → ℂ := fun k => if k = "n" then 1/2 else if k = "m" then 0 else if k = "p" then -3/2
@@ -333,7 +355,7 @@ example :
 
 
 theorem rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionZeroRootArbitraryWeight_holds_complex :
-    rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionZeroRootArbitraryWeight.HoldsForAllExponents .complex :=
+    rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionZeroRootArbitraryWeight.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   zero_rewrite_holds InterpretationLaws.complex
 
 example :

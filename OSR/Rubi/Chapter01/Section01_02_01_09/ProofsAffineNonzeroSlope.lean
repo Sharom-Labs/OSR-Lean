@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_09.StatedRules021To026
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
@@ -28,7 +30,7 @@ theorem rubi01_02_01_09Rule021TwoPowersOfQuadraticInLinearTimesQuadraticInLinear
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 /-- Instance: `u0 = 0`, all other parameters `1`, at `x = 1`. -/
-theorem rubi01_02_01_09Rule021TwoPowersOfQuadraticInLinearTimesQuadraticInLinearSubstitutionNonzeroSlope_holds_complex : rubi01_02_01_09Rule021TwoPowersOfQuadraticInLinearTimesQuadraticInLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_09Rule021TwoPowersOfQuadraticInLinearTimesQuadraticInLinearSubstitutionNonzeroSlope_holds_complex : rubi01_02_01_09Rule021TwoPowersOfQuadraticInLinearTimesQuadraticInLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 /-- The affine change of variable requires only a nonzero slope. -/
@@ -42,7 +44,7 @@ theorem rubi01_02_01_09Rule022TwoPowersOfQuadraticInLinearTimesLinearSubstitutio
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 /-- Instance: `u0 = 0`, all other parameters `1`, at `x = 1`. -/
-theorem rubi01_02_01_09Rule022TwoPowersOfQuadraticInLinearTimesLinearSubstitutionNonzeroSlope_holds_complex : rubi01_02_01_09Rule022TwoPowersOfQuadraticInLinearTimesLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_09Rule022TwoPowersOfQuadraticInLinearTimesLinearSubstitutionNonzeroSlope_holds_complex : rubi01_02_01_09Rule022TwoPowersOfQuadraticInLinearTimesLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 /-- The affine change of variable requires only a nonzero slope. -/
@@ -56,7 +58,7 @@ theorem rubi01_02_01_09Rule023TwoPowersOfQuadraticInLinearTimesQuadraticBinomial
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 /-- Instance: `u0 = 0`, all other parameters `1`, at `x = 1`. -/
-theorem rubi01_02_01_09Rule023TwoPowersOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitutionNonzeroSlope_holds_complex : rubi01_02_01_09Rule023TwoPowersOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_09Rule023TwoPowersOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitutionNonzeroSlope_holds_complex : rubi01_02_01_09Rule023TwoPowersOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 /-- The affine change of variable requires only a nonzero slope. -/
@@ -70,7 +72,7 @@ theorem rubi01_02_01_09Rule024PowerOfQuadraticBinomialInLinearTimesPowerOfQuadra
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 /-- Instance: `u0 = 0`, all other parameters `1`, at `x = 1`. -/
-theorem rubi01_02_01_09Rule024PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticInLinearSubstitutionNonzeroSlope_holds_complex : rubi01_02_01_09Rule024PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticInLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_09Rule024PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticInLinearSubstitutionNonzeroSlope_holds_complex : rubi01_02_01_09Rule024PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticInLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 /-- The affine change of variable requires only a nonzero slope. -/
@@ -84,7 +86,7 @@ theorem rubi01_02_01_09Rule025PowerOfQuadraticBinomialInLinearTimesPowerOfQuadra
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 /-- Instance: `u0 = 0`, all other parameters `1`, at `x = 1`. -/
-theorem rubi01_02_01_09Rule025PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesLinearSubstitutionNonzeroSlope_holds_complex : rubi01_02_01_09Rule025PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_09Rule025PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesLinearSubstitutionNonzeroSlope_holds_complex : rubi01_02_01_09Rule025PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 /-- The affine change of variable requires only a nonzero slope. -/
@@ -98,7 +100,7 @@ theorem rubi01_02_01_09Rule026PowerOfQuadraticBinomialInLinearTimesPowerOfQuadra
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 /-- Instance: `u0 = 0`, all other parameters `1`, at `x = 1`. -/
-theorem rubi01_02_01_09Rule026PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitutionNonzeroSlope_holds_complex : rubi01_02_01_09Rule026PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_09Rule026PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitutionNonzeroSlope_holds_complex : rubi01_02_01_09Rule026PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 end OSR.Rubi

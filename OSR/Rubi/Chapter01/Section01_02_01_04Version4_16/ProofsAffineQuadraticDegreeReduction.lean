@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules094To109OfTwoPowersOfLinearAndQuadraticPower
 public import OSR.Toolkit.AffineQuadraticDegree
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -36,7 +38,7 @@ example :
     Complex.cpow_natCast, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
 
 theorem rubi01_02_01_04Version4_16Rule096TwoLinearPowersTimesQuadraticPowerReductionByDegree_holds_complex :
-    rubi01_02_01_04Version4_16Rule096TwoLinearPowersTimesQuadraticPowerReductionByDegree.HoldsForAllExponents .complex := holds InterpretationLaws.complex false
+    rubi01_02_01_04Version4_16Rule096TwoLinearPowersTimesQuadraticPowerReductionByDegree.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| holds InterpretationLaws.complex false
 
 example :
     let env : String → ℂ := fun k => if k = "m" ∨ k = "n" ∨ k = "p" then 1/2 else 1
@@ -71,7 +73,7 @@ example :
     Complex.cpow_natCast, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
 
 theorem rubi01_02_01_04Version4_16Rule097TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree_holds_complex :
-    rubi01_02_01_04Version4_16Rule097TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree.HoldsForAllExponents .complex := holds InterpretationLaws.complex true
+    rubi01_02_01_04Version4_16Rule097TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| holds InterpretationLaws.complex true
 
 example :
     let env : String → ℂ := fun k => if k = "m" ∨ k = "n" ∨ k = "p" then 1/2 else 1

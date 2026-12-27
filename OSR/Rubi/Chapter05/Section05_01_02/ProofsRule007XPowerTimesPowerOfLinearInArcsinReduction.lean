@@ -2,9 +2,11 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_02.StatedRules003To016
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.InverseSine
 
 @[expose] public section
@@ -161,7 +163,7 @@ theorem rubi05_01_02Rule007XPowerTimesPowerOfLinearInArcsinReduction_holds_of_la
 theorem rubi05_01_02Rule007XPowerTimesPowerOfLinearInArcsinReduction_holds_real : rubi05_01_02Rule007XPowerTimesPowerOfLinearInArcsinReduction.HoldsForAllExponents .real :=
   rubi05_01_02Rule007XPowerTimesPowerOfLinearInArcsinReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real PositiveAddOneNonzeroLaws.real StrictOrderLaws.real
 
-theorem rubi05_01_02Rule007XPowerTimesPowerOfLinearInArcsinReduction_holds_complex : rubi05_01_02Rule007XPowerTimesPowerOfLinearInArcsinReduction.HoldsForAllExponents .complex :=
+theorem rubi05_01_02Rule007XPowerTimesPowerOfLinearInArcsinReduction_holds_complex : rubi05_01_02Rule007XPowerTimesPowerOfLinearInArcsinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_01_02Rule007XPowerTimesPowerOfLinearInArcsinReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex PositiveAddOneNonzeroLaws.complex
     StrictOrderLaws.complex
 

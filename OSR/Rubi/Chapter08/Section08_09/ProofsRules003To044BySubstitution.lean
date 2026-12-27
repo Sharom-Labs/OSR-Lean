@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_09.LemmasProductLogPositivityAndOpenMap
 public import OSR.Rubi.Chapter08.Section08_09.StatedRules001To043
 public import OSR.Rubi.Chapter08.Section08_09.StatedRule044
 public import OSR.Toolkit.PowerSubstitution
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
@@ -60,7 +62,7 @@ theorem rubi08_09Rule003LinearPowerTimesPowerOfProductLogOfLinearSubstitution_ho
       (Section08_09.ProductLogarithmDerivativeLaws.real (hE.of_single_head (by simp [rubi08_09Rule003LinearPowerTimesPowerOfProductLogOfLinearSubstitution.heads])))⟩
 
 /-- RUBI 8.9 #3, over ℂ. -/
-theorem rubi08_09Rule003LinearPowerTimesPowerOfProductLogOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule003LinearPowerTimesPowerOfProductLogOfLinearSubstitution.heads rubi08_09Rule003LinearPowerTimesPowerOfProductLogOfLinearSubstitution .complex :=
+theorem rubi08_09Rule003LinearPowerTimesPowerOfProductLogOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule003LinearPowerTimesPowerOfProductLogOfLinearSubstitution.heads rubi08_09Rule003LinearPowerTimesPowerOfProductLogOfLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule003LinearPowerTimesPowerOfProductLogOfLinearSubstitution.heads, Heads.productLog],
     fun E hE => rubi08_09Rule003LinearPowerTimesPowerOfProductLogOfLinearSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (Section08_09.ProductLogarithmDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_09Rule003LinearPowerTimesPowerOfProductLogOfLinearSubstitution.heads])))⟩
@@ -104,7 +106,7 @@ theorem rubi08_09Rule006PowerOfProductLogOfXPowerSubstitution_holds_real : Calcu
       (Section08_09.ProductLogarithmDerivativeLaws.real (hE.of_single_head (by simp [rubi08_09Rule006PowerOfProductLogOfXPowerSubstitution.heads])))⟩
 
 /-- RUBI 8.9 #6, over ℂ. -/
-theorem rubi08_09Rule006PowerOfProductLogOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule006PowerOfProductLogOfXPowerSubstitution.heads rubi08_09Rule006PowerOfProductLogOfXPowerSubstitution .complex :=
+theorem rubi08_09Rule006PowerOfProductLogOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule006PowerOfProductLogOfXPowerSubstitution.heads rubi08_09Rule006PowerOfProductLogOfXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule006PowerOfProductLogOfXPowerSubstitution.heads, Heads.productLog],
     fun E hE => rubi08_09Rule006PowerOfProductLogOfXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (InverseAndHalfIntegerPowerLaws.complex E)
       (Section08_09.ProductLogarithmDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_09Rule006PowerOfProductLogOfXPowerSubstitution.heads])))⟩
@@ -155,7 +157,7 @@ theorem rubi08_09Rule010XPowerTimesPowerOfProductLogOfXPowerSubstitution_holds_r
       (Section08_09.ProductLogarithmDerivativeLaws.real (hE.of_single_head (by simp [rubi08_09Rule010XPowerTimesPowerOfProductLogOfXPowerSubstitution.heads])))⟩
 
 /-- RUBI 8.9 #10, over ℂ. -/
-theorem rubi08_09Rule010XPowerTimesPowerOfProductLogOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule010XPowerTimesPowerOfProductLogOfXPowerSubstitution.heads rubi08_09Rule010XPowerTimesPowerOfProductLogOfXPowerSubstitution .complex :=
+theorem rubi08_09Rule010XPowerTimesPowerOfProductLogOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule010XPowerTimesPowerOfProductLogOfXPowerSubstitution.heads rubi08_09Rule010XPowerTimesPowerOfProductLogOfXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule010XPowerTimesPowerOfProductLogOfXPowerSubstitution.heads, Heads.productLog],
     fun E hE => rubi08_09Rule010XPowerTimesPowerOfProductLogOfXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (InverseAndHalfIntegerPowerLaws.complex E)
       (Section08_09.ProductLogarithmDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_09Rule010XPowerTimesPowerOfProductLogOfXPowerSubstitution.heads])))⟩
@@ -192,7 +194,7 @@ theorem rubi08_09Rule019LinearPowerOverLinearInProductLogOfLinearSubstitution_ho
       (Section08_09.ProductLogarithmDerivativeLaws.real (hE.of_single_head (by simp [rubi08_09Rule019LinearPowerOverLinearInProductLogOfLinearSubstitution.heads])))⟩
 
 /-- RUBI 8.9 #19, over ℂ. -/
-theorem rubi08_09Rule019LinearPowerOverLinearInProductLogOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule019LinearPowerOverLinearInProductLogOfLinearSubstitution.heads rubi08_09Rule019LinearPowerOverLinearInProductLogOfLinearSubstitution .complex :=
+theorem rubi08_09Rule019LinearPowerOverLinearInProductLogOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule019LinearPowerOverLinearInProductLogOfLinearSubstitution.heads rubi08_09Rule019LinearPowerOverLinearInProductLogOfLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule019LinearPowerOverLinearInProductLogOfLinearSubstitution.heads, Heads.productLog],
     fun E hE => rubi08_09Rule019LinearPowerOverLinearInProductLogOfLinearSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (Section08_09.ProductLogarithmDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_09Rule019LinearPowerOverLinearInProductLogOfLinearSubstitution.heads])))⟩
@@ -231,7 +233,7 @@ theorem rubi08_09Rule020LinearPowerTimesPowerOfProductLogOfLinearOverLinearInPro
       (Section08_09.ProductLogarithmDerivativeLaws.real (hE.of_single_head (by simp [rubi08_09Rule020LinearPowerTimesPowerOfProductLogOfLinearOverLinearInProductLogOfLinearSubstitution.heads])))⟩
 
 /-- RUBI 8.9 #20, over ℂ. -/
-theorem rubi08_09Rule020LinearPowerTimesPowerOfProductLogOfLinearOverLinearInProductLogOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule020LinearPowerTimesPowerOfProductLogOfLinearOverLinearInProductLogOfLinearSubstitution.heads rubi08_09Rule020LinearPowerTimesPowerOfProductLogOfLinearOverLinearInProductLogOfLinearSubstitution .complex :=
+theorem rubi08_09Rule020LinearPowerTimesPowerOfProductLogOfLinearOverLinearInProductLogOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule020LinearPowerTimesPowerOfProductLogOfLinearOverLinearInProductLogOfLinearSubstitution.heads rubi08_09Rule020LinearPowerTimesPowerOfProductLogOfLinearOverLinearInProductLogOfLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule020LinearPowerTimesPowerOfProductLogOfLinearOverLinearInProductLogOfLinearSubstitution.heads, Heads.productLog],
     fun E hE => rubi08_09Rule020LinearPowerTimesPowerOfProductLogOfLinearOverLinearInProductLogOfLinearSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (Section08_09.ProductLogarithmDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_09Rule020LinearPowerTimesPowerOfProductLogOfLinearOverLinearInProductLogOfLinearSubstitution.heads])))⟩
@@ -279,7 +281,7 @@ theorem rubi08_09Rule021OneOverLinearInProductLogOfXPowerSubstitution_holds_real
       (Section08_09.ProductLogarithmDerivativeLaws.real (hE.of_single_head (by simp [rubi08_09Rule021OneOverLinearInProductLogOfXPowerSubstitution.heads])))⟩
 
 /-- RUBI 8.9 #21, over ℂ. -/
-theorem rubi08_09Rule021OneOverLinearInProductLogOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule021OneOverLinearInProductLogOfXPowerSubstitution.heads rubi08_09Rule021OneOverLinearInProductLogOfXPowerSubstitution .complex :=
+theorem rubi08_09Rule021OneOverLinearInProductLogOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule021OneOverLinearInProductLogOfXPowerSubstitution.heads rubi08_09Rule021OneOverLinearInProductLogOfXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule021OneOverLinearInProductLogOfXPowerSubstitution.heads, Heads.productLog],
     fun E hE => rubi08_09Rule021OneOverLinearInProductLogOfXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (InverseAndHalfIntegerPowerLaws.complex E)
       (Section08_09.ProductLogarithmDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_09Rule021OneOverLinearInProductLogOfXPowerSubstitution.heads])))⟩
@@ -330,7 +332,7 @@ theorem rubi08_09Rule028PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerS
       (Section08_09.ProductLogarithmDerivativeLaws.real (hE.of_single_head (by simp [rubi08_09Rule028PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution.heads])))⟩
 
 /-- RUBI 8.9 #28, over ℂ. -/
-theorem rubi08_09Rule028PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule028PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution.heads rubi08_09Rule028PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution .complex :=
+theorem rubi08_09Rule028PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule028PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution.heads rubi08_09Rule028PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule028PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution.heads, Heads.productLog],
     fun E hE => rubi08_09Rule028PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (InverseAndHalfIntegerPowerLaws.complex E)
       (Section08_09.ProductLogarithmDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_09Rule028PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution.heads])))⟩
@@ -384,7 +386,7 @@ theorem rubi08_09Rule034XPowerOverLinearInProductLogOfXPowerSubstitution_holds_r
       (Section08_09.ProductLogarithmDerivativeLaws.real (hE.of_single_head (by simp [rubi08_09Rule034XPowerOverLinearInProductLogOfXPowerSubstitution.heads])))⟩
 
 /-- RUBI 8.9 #34, over ℂ. -/
-theorem rubi08_09Rule034XPowerOverLinearInProductLogOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule034XPowerOverLinearInProductLogOfXPowerSubstitution.heads rubi08_09Rule034XPowerOverLinearInProductLogOfXPowerSubstitution .complex :=
+theorem rubi08_09Rule034XPowerOverLinearInProductLogOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule034XPowerOverLinearInProductLogOfXPowerSubstitution.heads rubi08_09Rule034XPowerOverLinearInProductLogOfXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule034XPowerOverLinearInProductLogOfXPowerSubstitution.heads, Heads.productLog],
     fun E hE => rubi08_09Rule034XPowerOverLinearInProductLogOfXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (InverseAndHalfIntegerPowerLaws.complex E)
       (Section08_09.ProductLogarithmDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_09Rule034XPowerOverLinearInProductLogOfXPowerSubstitution.heads])))⟩
@@ -441,7 +443,7 @@ theorem rubi08_09Rule043XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductL
       (Section08_09.ProductLogarithmDerivativeLaws.real (hE.of_single_head (by simp [rubi08_09Rule043XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution.heads])))⟩
 
 /-- RUBI 8.9 #43, over ℂ. -/
-theorem rubi08_09Rule043XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule043XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution.heads rubi08_09Rule043XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution .complex :=
+theorem rubi08_09Rule043XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule043XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution.heads rubi08_09Rule043XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule043XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution.heads, Heads.productLog],
     fun E hE => rubi08_09Rule043XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (InverseAndHalfIntegerPowerLaws.complex E)
       (Section08_09.ProductLogarithmDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_09Rule043XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerSubstitution.heads])))⟩
@@ -471,7 +473,7 @@ theorem rubi08_09Rule044FunctionOfProductLogSubstitution_holds_real : CalculusRu
       (Section08_09.ProductLogarithmOpenMapLaws.real E)⟩
 
 /-- RUBI 8.9 #44, over ℂ. -/
-theorem rubi08_09Rule044FunctionOfProductLogSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule044FunctionOfProductLogSubstitution.heads rubi08_09Rule044FunctionOfProductLogSubstitution .complex :=
+theorem rubi08_09Rule044FunctionOfProductLogSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule044FunctionOfProductLogSubstitution.heads rubi08_09Rule044FunctionOfProductLogSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule044FunctionOfProductLogSubstitution.heads, Heads.productLog],
     fun E hE => rubi08_09Rule044FunctionOfProductLogSubstitution_holds_of_laws (TrigAndExpLaws.complexWithHeads E)
       (Section08_09.ProductLogarithmDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_09Rule044FunctionOfProductLogSubstitution.heads])))

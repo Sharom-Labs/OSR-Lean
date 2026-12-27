@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules027To044
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -36,7 +38,7 @@ theorem rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluated_holds_of_law
 theorem rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluated.heads rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluated.heads], fun E _ => rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluated_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluated.heads rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluated .complex :=
+theorem rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluated.heads rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluated.heads], fun E _ => rubi01_02_02_02Rule027XPowerOverQuarticTrinomialUnevaluated_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end

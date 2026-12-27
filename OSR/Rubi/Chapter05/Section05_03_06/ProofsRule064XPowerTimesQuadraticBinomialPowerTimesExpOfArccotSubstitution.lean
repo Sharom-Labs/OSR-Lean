@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
 public import OSR.Toolkit.InverseTangentValues
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.BranchCutSubstitution
 import OSR.Toolkit.InverseSecantSubstitution
@@ -106,8 +108,8 @@ theorem rubi05_03_06Rule064XPowerTimesQuadraticBinomialPowerTimesExpOfArccotSubs
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule064XPowerTimesQuadraticBinomialPowerTimesExpOfArccotSubstitution.heads], fun E _ => rubi05_03_06Rule064XPowerTimesQuadraticBinomialPowerTimesExpOfArccotSubstitution_holds_of_laws (.realWithHeads E) (.realWithHeads E) nonzeroDerivativeMapsAreOpen_real⟩
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule064XPowerTimesQuadraticBinomialPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule064XPowerTimesQuadraticBinomialPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule064XPowerTimesQuadraticBinomialPowerTimesExpOfArccotSubstitution .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule064XPowerTimesQuadraticBinomialPowerTimesExpOfArccotSubstitution.heads])
+theorem rubi05_03_06Rule064XPowerTimesQuadraticBinomialPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule064XPowerTimesQuadraticBinomialPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule064XPowerTimesQuadraticBinomialPowerTimesExpOfArccotSubstitution .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule064XPowerTimesQuadraticBinomialPowerTimesExpOfArccotSubstitution.heads])
     (fun E _ => branchCutsAreThin_arctan_inv (by decide) (by decide)) fun E _ =>
       rubi05_03_06Rule064XPowerTimesQuadraticBinomialPowerTimesExpOfArccotSubstitution_holds_of_laws (.complex_away_from_log_cut E) (.complex_away_from_log_cut E) nonzeroDerivativeMapsAreOpen_complex
 

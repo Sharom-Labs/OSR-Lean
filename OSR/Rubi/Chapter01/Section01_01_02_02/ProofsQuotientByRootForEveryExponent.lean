@@ -6,6 +6,7 @@ public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules008To040
 public import OSR.Toolkit.QuotientOfRoots
 public import OSR.Toolkit.RootSubstitution
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.EulerShiftCovers
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LocalSubstitution
@@ -126,46 +127,6 @@ def rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionQuotientO
 
 /-- Over ℂ at `a = b = p = 1`, `m = 0`, `x = i/2`: the integrand is `3/4`, but `y = x^2/(1 + x^2) = -1/3`, and `y^(-1/2)` has no value. -/
 theorem rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionPositiveVariableAndBase_not_holds_complex : ¬rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionPositiveVariableAndBase.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionPositiveVariableAndBase.heads .complex := fun h => by
-  obtain ⟨E, hE, h⟩ := exists_substitutionHolds_complex_with_functions_equal_one ⟨rfl, rfl, rfl⟩ h
-  have hD : DenominatorHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation (withFunctionsEqualOne E)) := (hE Heads.denominator (by simp [rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionPositiveVariableAndBase.heads]) _ rfl)
-  have L := InterpretationLaws.complexWithHeads (withFunctionsEqualOne E)
-  have hd := DenominatorHeadHasItsMeaning.evalWithPowers_denominator_eq_den (P := PowerExtension.complexWithHeads (withFunctionsEqualOne E)) hD (A := rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionQuotientOnCutSample) (m := "p") (q := 1)
-    (by simp [rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionQuotientOnCutSample])
-  refine not_substitutionHoldsForAllExponents_of_new_integrand_undefined rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionQuotientOnCutSample (Complex.I / 2) (fun k hk => ?_) ?_ (fun h1 => ?_) h
-  · simp only [rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionPositiveVariableAndBase, List.mem_cons, List.not_mem_nil, or_false] at hk
-    rcases hk with rfl | rfl | rfl
-    · refine .inr ⟨⟨⟨trivial, trivial⟩, trivial⟩, hd.1, ?_⟩
-      rw [hd.2]
-      exact Nat.cast_one.symm
-    · exact ⟨trivial, 1, by simp [rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionQuotientOnCutSample, evalWithPowers]⟩
-    · simp [rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionQuotientOnCutSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
-      exact complexWithHeads_zero_lt_one _
-  · have k1 : ContinuousAt (fun v : ℂ => 1 + v ^ 2) (Complex.I / 2) := by fun_prop
-    filter_upwards [isOpen_ne.mem_nhds (show Complex.I / 2 ≠ 0 by simp), k1.eventually_ne (show (1 : ℂ) + (Complex.I / 2) ^ 2 ≠ 0 by rw [half_I_sq]; norm_num)] with v h1 h2
-    refine (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 ?_
-    simp only [rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionPositiveVariableAndBase, rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution]
-    read_rule
-    simp [rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionQuotientOnCutSample]
-    exact ⟨.inr ⟨h1, 0, by simp⟩, .inr ⟨h2, 1, by simp⟩⟩
-  · have f1 : ∀ n xs, (FieldInterpretation.complex.withHeadInterpretation (withFunctionsEqualOne E)).ext.fn n xs = 1 := fun _ _ => rfl
-    have hg : evalWithPowers (FieldInterpretation.complex.withHeadInterpretation (withFunctionsEqualOne E)) (PowerExtension.complexWithHeads (withFunctionsEqualOne E)) (Function.update rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionQuotientOnCutSample "x" (Complex.I / 2))
-        (.app2 .mul (.pow (.var "x") (.app2 .mul (.int 2) (.pow (.fn "k" (.args [(.var "p")])) (.int (-1))))) (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.int 1) (.pow (.fn "k" (.args [(.var "p")])) (.int (-1))))) (.int (-1)))) = ((-1 / 3 : ℝ) : ℂ) := by
-      have e2 : ∀ z : ℂ, (PowerExtension.complexWithHeads (withFunctionsEqualOne E)).pow z 2 = z ^ 2 := fun z => Complex.cpow_ofNat z 2
-      have e1 : ∀ z : ℂ, (PowerExtension.complexWithHeads (withFunctionsEqualOne E)).pow z 1 = z := fun z => Complex.cpow_one z
-      rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1]
-      read_rule
-      simp [rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionQuotientOnCutSample, f1, e1, e2, half_I_sq]
-      norm_num
-    have h1 := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 (hg ▸ h1)
-    simp only [show rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionPositiveVariableAndBase.x = "x" from rfl] at h1
-    read_rule at h1
-    simp [rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionQuotientOnCutSample, f1] at h1
-    refine not_powDefined_neg_half (E := withFunctionsEqualOne E) (y := -1 / 3) (by norm_num) ?_
-    have h2 := h1.1.2
-    rw [show (2 : ℂ)⁻¹ + -1 = -(2 : ℂ)⁻¹ by norm_num] at h2
-    simpa using h2
-
-theorem rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionPositiveVariableAndBase_not_holds_with_principal_values : ¬rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionPositiveVariableAndBase.HoldsWithPrincipalValuesWithHeads rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionPositiveVariableAndBase.heads .complex := fun h => by
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have hE := admits_withFunctionsEqualOne hE
   have hD : DenominatorHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation (withFunctionsEqualOne E)) := (hE Heads.denominator (by simp [rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionPositiveVariableAndBase.heads]) _ rfl)
@@ -217,8 +178,8 @@ def rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveB
 /-- The heads `rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase` uses, with their registered meanings. -/
 def rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase.heads : List HeadSemantics := []
 
-theorem rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase_holds_real : rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase.heads .real := by
-  refine holdsForAllExponentsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase.heads]) (fun E env hc ⟨t, ht⟩ => ?_) fun E => ?_
+theorem rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase_holds_real : rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase.heads .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase.heads]) (fun E env hc ⟨t, ht⟩ => ?_) fun E => ?_
   · have L := InterpretationLaws.realWithHeads E
     have hc := L.allConditionsHold_of_conditions hc
     simp only [rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase, rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitution] at hc ht ⊢
@@ -281,7 +242,7 @@ theorem rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPosit
 def rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionNegativeBaseSample : String → ℂ := fun _ => 1
 
 /-- Over ℂ at `a = b = m = p = 1`, `x = 2 i`: the integrand has a value, and `y = x/(1 + x^2)^(1/2)` has none, because `1 + x^2 = -3` lies on the cut. -/
-theorem rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase_not_holds_complex : ¬rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase.heads .complex := fun h => by
+theorem rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase_not_holds_complex : ¬rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionPositiveBase.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| fun h => by
   have L := InterpretationLaws.complexWithHeads (functionsEqualOne ℂ)
   have e : (1 : ℂ) + (2 * Complex.I) ^ 2 = -3 := by rw [mul_pow, Complex.I_sq]; norm_num
   refine not_substitutionHoldsForAllExponents_of_variable_undefined rubi01_01_02_02Rule029XPowerTimesQuadraticBinomialPowerSubstitutionNegativeBaseSample (2 * Complex.I) (fun k hk => ?_) ?_ (fun h => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)

@@ -7,7 +7,7 @@ public import OSR.Toolkit.BranchCutLogarithm
 /-!
 # Rules that leave out a branch cut of the result only
 
-`holdsForAllExponentsWithHeads_awayFromBranchCuts` gives the proof in `offLog` only that the integrand is defined, so the listed cuts have to
+`holdsOffAllCutsWithHeads_awayFromBranchCuts` gives the proof in `offLog` only that the integrand is defined, so the listed cuts have to
 follow from it. Here the proof may also use that every listed expression is off its cut, which a result
 with a logarithm that the integrand does not have needs.
 -/
@@ -16,8 +16,8 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- `holdsForAllExponentsWithHeads_awayFromBranchCuts` for a rule without residual integrals whose result has further branch cuts. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_result {hs : List HeadSemantics} {r : CalculusRule}
+/-- `holdsOffAllCutsWithHeads_awayFromBranchCuts` for a rule without residual integrals whose result has further branch cuts. -/
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_result {hs : List HeadSemantics} {r : CalculusRule}
     (hr : (decide (r.shape = .antideriv) && satisfiesOffCutRequirements r) = true) (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.offCutComplex)
@@ -29,7 +29,7 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_result {hs : List HeadS
       (∀ᶠ v in 𝓝 t, DefinedWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env r.x v) r.result) ∧
         HasDerivAt (fun v => evalWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env r.x v) r.result)
           (evalWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env r.x t) r.body) t) :
-    r.HoldsForAllExponentsWithHeads hs .complex := by
+    r.HoldsOffAllCutsWithHeads hs .complex := by
   refine ⟨hsup, fun E hE => ?_⟩
   have h1 := hthin E hE
   have h2 := h E hE
@@ -50,8 +50,8 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_result {hs : List HeadS
   simp only [evalWithPowers_complexAwayFromLogCut] at h4
   simpa only [evalWithPowers_undefinedOnBranchCutsOf] using h4
 
-/-- `holdsForAllExponentsWithHeads_awayFromBranchCuts_result` for a rule with residual integrals. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence {hs : List HeadSemantics} {r : CalculusRule}
+/-- `holdsOffAllCutsWithHeads_awayFromBranchCuts_result` for a rule with residual integrals. -/
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence {hs : List HeadSemantics} {r : CalculusRule}
     (hr : (decide (r.shape = .antiderivRec) && satisfiesOffCutRequirements r) = true)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
@@ -71,7 +71,7 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence {hs :
             HasDerivAt (fun v => evalWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E)
               (assignmentWithIntegralValues env (r.integrals.map (·.1)) Φ r.x v) r.result)
               (evalWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env r.x t) r.body) t) :
-    r.HoldsForAllExponentsWithHeads hs .complex := by
+    r.HoldsOffAllCutsWithHeads hs .complex := by
   refine ⟨hsup, fun E hE => ?_⟩
   have h1 := hthin E hE
   have h2 := h E hE

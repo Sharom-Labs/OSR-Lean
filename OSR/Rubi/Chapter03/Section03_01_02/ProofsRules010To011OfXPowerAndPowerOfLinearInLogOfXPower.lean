@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_02.StatedRules001To011
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
@@ -229,7 +230,7 @@ theorem rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNu
 /-- 3.1.2 #11, the form with a power weight, fails over `ℂ` at `c = d = -1`, `n = q = 1`, `m =
   1/2`, `a = p = 1`,
 `b = 0` and `x = -1`: the integrand contains `(-x) ^ (1/2)`, the new integral `x ^ (1/2)`. -/
-theorem rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNumerator_not_holds_complex : ¬rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNumerator.HoldsForAllExponents .complex := by
+theorem rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNumerator_not_holds_off_all_cuts : ¬rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNumerator.HoldsOffAllCuts .complex := by
   intro h
   let env : String → ℂ := fun s => if s = "c" ∨ s = "d" then -1 else if s = "m" then 2⁻¹ else
     if s = "b" then 0 else 1

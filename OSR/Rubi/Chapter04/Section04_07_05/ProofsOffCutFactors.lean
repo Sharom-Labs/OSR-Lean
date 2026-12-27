@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedOffCutFactors
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LocallyConstantTrigonometric
@@ -19,7 +21,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 set_option linter.unusedSimpArgs false
 
-theorem rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingAwayFromBranchCuts.heads rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingAwayFromBranchCuts.heads rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingAwayFromBranchCuts.heads, Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol], fun E hE => ⟨?_, ?_⟩⟩
   · refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t hF e he => ?_
     have L := InterpretationLaws.complexWithHeads E
@@ -91,7 +93,7 @@ theorem rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingAwayFromBranchCuts
     repeat' apply And.intro
     all_goals first | exact h0 | exact ha | exact hd _ | exact hc.1.1 | exact h.1 | exact h.2.1 | exact h.2.2 | exact hv.2 | exact hv.1 | exact hv.2.2 | exact hv.2.1 | exact hv.1.2 | exact hv.1.1 | exact hv.2.1.2 | exact hv.2.1.1 | exact hv.2.2.2 | exact hv.2.2.1 | exact hv.1.2.2 | exact hv.1.2.1 | rfl
 
-theorem rubi04_07_05Rule080FunctionTimesFunctionPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule080FunctionTimesFunctionPowerRewritingAwayFromBranchCuts.heads rubi04_07_05Rule080FunctionTimesFunctionPowerRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_05Rule080FunctionTimesFunctionPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule080FunctionTimesFunctionPowerRewritingAwayFromBranchCuts.heads rubi04_07_05Rule080FunctionTimesFunctionPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule080FunctionTimesFunctionPowerRewritingAwayFromBranchCuts.heads, Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol], fun E hE => ⟨?_, ?_⟩⟩
   · refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t hF e he => ?_
     have L := InterpretationLaws.complexWithHeads E
@@ -162,7 +164,7 @@ theorem rubi04_07_05Rule080FunctionTimesFunctionPowerRewritingAwayFromBranchCuts
     repeat' apply And.intro
     all_goals first | exact h0 | exact ha | exact hd _ | exact hc.1.1 | exact h.1 | exact h.2.1 | exact h.2.2 | exact hv.2 | exact hv.1 | exact hv.2.2 | exact hv.2.1 | exact hv.1.2 | exact hv.1.1 | exact hv.2.1.2 | exact hv.2.1.1 | exact hv.2.2.2 | exact hv.2.2.1 | exact hv.1.2.2 | exact hv.1.2.1 | rfl
 
-theorem rubi04_07_05Rule014PowerOfFunctionOfLinearRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule014PowerOfFunctionOfLinearRewritingAwayFromBranchCuts.heads rubi04_07_05Rule014PowerOfFunctionOfLinearRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_05Rule014PowerOfFunctionOfLinearRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule014PowerOfFunctionOfLinearRewritingAwayFromBranchCuts.heads rubi04_07_05Rule014PowerOfFunctionOfLinearRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule014PowerOfFunctionOfLinearRewritingAwayFromBranchCuts.heads, Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol], fun E hE => ⟨?_, ?_⟩⟩
   · refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t hF e he => ?_
     have L := InterpretationLaws.complexWithHeads E
@@ -234,7 +236,7 @@ theorem rubi04_07_05Rule014PowerOfFunctionOfLinearRewritingAwayFromBranchCuts_ho
     repeat' apply And.intro
     all_goals first | exact h0 | exact ha | exact hd _ | exact hc.1.1 | exact h.1 | exact h.2.1 | exact h.2.2 | exact hv.2 | exact hv.1 | exact hv.2.2 | exact hv.2.1 | exact hv.1.2 | exact hv.1.1 | exact hv.2.1.2 | exact hv.2.1.1 | exact hv.2.2.2 | exact hv.2.2.1 | exact hv.1.2.2 | exact hv.1.2.1 | rfl
 
-theorem rubi04_07_05Rule069FunctionTimesPowerOfFunctionOfLinearRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule069FunctionTimesPowerOfFunctionOfLinearRewritingAwayFromBranchCuts.heads rubi04_07_05Rule069FunctionTimesPowerOfFunctionOfLinearRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_05Rule069FunctionTimesPowerOfFunctionOfLinearRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule069FunctionTimesPowerOfFunctionOfLinearRewritingAwayFromBranchCuts.heads rubi04_07_05Rule069FunctionTimesPowerOfFunctionOfLinearRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule069FunctionTimesPowerOfFunctionOfLinearRewritingAwayFromBranchCuts.heads, Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol], fun E hE => ⟨?_, ?_⟩⟩
   · refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t hF e he => ?_
     have L := InterpretationLaws.complexWithHeads E

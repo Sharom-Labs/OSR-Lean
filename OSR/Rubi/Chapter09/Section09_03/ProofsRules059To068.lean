@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules009To068
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.SubstitutionRule
 
@@ -19,7 +21,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi09_03Rule068FunctionUnevaluated_holds_real : rubi09_03Rule068FunctionUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi09_03Rule068FunctionUnevaluated_holds_complex : rubi09_03Rule068FunctionUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi09_03Rule068FunctionUnevaluated_holds_complex : rubi09_03Rule068FunctionUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 end
@@ -92,7 +94,7 @@ theorem rubi09_03Rule059OneOverQuadraticBinomialInFunctionExpansionNondegenerate
 
 theorem rubi09_03Rule059OneOverQuadraticBinomialInFunctionExpansionNondegenerate_holds_real : rubi09_03Rule059OneOverQuadraticBinomialInFunctionExpansionNondegenerate.HoldsForAllExponents .real := rubi09_03Rule059OneOverQuadraticBinomialInFunctionExpansionNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi09_03Rule059OneOverQuadraticBinomialInFunctionExpansionNondegenerate_holds_complex : rubi09_03Rule059OneOverQuadraticBinomialInFunctionExpansionNondegenerate.HoldsForAllExponents .complex := rubi09_03Rule059OneOverQuadraticBinomialInFunctionExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
+theorem rubi09_03Rule059OneOverQuadraticBinomialInFunctionExpansionNondegenerate_holds_complex : rubi09_03Rule059OneOverQuadraticBinomialInFunctionExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi09_03Rule059OneOverQuadraticBinomialInFunctionExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end
 

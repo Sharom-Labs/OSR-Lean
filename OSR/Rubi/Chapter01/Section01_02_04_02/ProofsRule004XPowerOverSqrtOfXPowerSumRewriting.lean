@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_04_02.StatedRule004
 public import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.EvenPower
 import OSR.Toolkit.LinearCombinationPowerFactor
 import OSR.Toolkit.LogarithmicDerivative
@@ -104,7 +106,7 @@ theorem rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewriting_holds_real : Ca
       have h3 := (mul_nonneg_iff_of_pos_left h0).1 h1.2
       exact ⟨⟨h1.1, h3⟩, fun h => h2 (by rw [h, mul_zero]; exact Real.sqrt_zero)⟩⟩
 
-theorem rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewriting.heads rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewriting .complex :=
+theorem rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewriting.heads rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewriting.heads], fun E _ => ⟨by
     refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t ht e he => ?_
     obtain rfl := List.mem_singleton.1 he

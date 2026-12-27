@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_05_02.StatedRules001To032
 public import OSR.Toolkit.ExponentialInverseHyperbolic
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.CutResultLaws
 import OSR.Toolkit.InverseHyperbolicSecantFunctions
@@ -51,8 +53,8 @@ theorem Section07_05_02.hasDerivAt_mul_exp_arcsech_add_log (L : InterpretationLa
   ring
 
 /-- Off the branch cut of `ln(x)`. -/
-theorem rubi07_05_02Rule019ExpOfArcsechReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule019ExpOfArcsechReduction.heads rubi07_05_02Rule019ExpOfArcsechReduction .complex := by
-  refine holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi07_05_02Rule019ExpOfArcsechReduction.heads])
+theorem rubi07_05_02Rule019ExpOfArcsechReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule019ExpOfArcsechReduction.heads rubi07_05_02Rule019ExpOfArcsechReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi07_05_02Rule019ExpOfArcsechReduction.heads])
     (fun E => branchCutsAreThin_of_moves (by decide)) fun E _ env hc t hF => ?_
   simp only [rubi07_05_02Rule019ExpOfArcsechReduction, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hF ⊢
   read_rule at hF ⊢
@@ -267,19 +269,19 @@ theorem rubi07_05_02Rule025XPowerTimesExpOfArcsechOfXPowerReduction_holds_of_law
 theorem rubi07_05_02Rule020ExpOfArcsechOfXPowerReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule020ExpOfArcsechOfXPowerReduction.heads rubi07_05_02Rule020ExpOfArcsechOfXPowerReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule020ExpOfArcsechOfXPowerReduction.heads], fun E _ => rubi07_05_02Rule020ExpOfArcsechOfXPowerReduction_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E) (.real E) (.real E) (ExponentialOfInverseHyperbolicLaws.realWithHeads E)⟩
 
-theorem rubi07_05_02Rule020ExpOfArcsechOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule020ExpOfArcsechOfXPowerReduction.heads rubi07_05_02Rule020ExpOfArcsechOfXPowerReduction .complex :=
+theorem rubi07_05_02Rule020ExpOfArcsechOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule020ExpOfArcsechOfXPowerReduction.heads rubi07_05_02Rule020ExpOfArcsechOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule020ExpOfArcsechOfXPowerReduction.heads], fun E _ => rubi07_05_02Rule020ExpOfArcsechOfXPowerReduction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E) (.complex E) (.complex E) (ExponentialOfInverseHyperbolicLaws.complexWithHeads E)⟩
 
 theorem rubi07_05_02Rule024ExpOfArcsechOfXPowerOverXReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule024ExpOfArcsechOfXPowerOverXReduction.heads rubi07_05_02Rule024ExpOfArcsechOfXPowerOverXReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule024ExpOfArcsechOfXPowerOverXReduction.heads], fun E _ => rubi07_05_02Rule024ExpOfArcsechOfXPowerOverXReduction_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E) (.real E) (.real E) (ExponentialOfInverseHyperbolicLaws.realWithHeads E)⟩
 
-theorem rubi07_05_02Rule024ExpOfArcsechOfXPowerOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule024ExpOfArcsechOfXPowerOverXReduction.heads rubi07_05_02Rule024ExpOfArcsechOfXPowerOverXReduction .complex :=
+theorem rubi07_05_02Rule024ExpOfArcsechOfXPowerOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule024ExpOfArcsechOfXPowerOverXReduction.heads rubi07_05_02Rule024ExpOfArcsechOfXPowerOverXReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule024ExpOfArcsechOfXPowerOverXReduction.heads], fun E _ => rubi07_05_02Rule024ExpOfArcsechOfXPowerOverXReduction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E) (.complex E) (.complex E) (ExponentialOfInverseHyperbolicLaws.complexWithHeads E)⟩
 
 theorem rubi07_05_02Rule025XPowerTimesExpOfArcsechOfXPowerReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule025XPowerTimesExpOfArcsechOfXPowerReduction.heads rubi07_05_02Rule025XPowerTimesExpOfArcsechOfXPowerReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule025XPowerTimesExpOfArcsechOfXPowerReduction.heads], fun E _ => rubi07_05_02Rule025XPowerTimesExpOfArcsechOfXPowerReduction_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E) (.real E) (.real E) (ExponentialOfInverseHyperbolicLaws.realWithHeads E)⟩
 
-theorem rubi07_05_02Rule025XPowerTimesExpOfArcsechOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule025XPowerTimesExpOfArcsechOfXPowerReduction.heads rubi07_05_02Rule025XPowerTimesExpOfArcsechOfXPowerReduction .complex :=
+theorem rubi07_05_02Rule025XPowerTimesExpOfArcsechOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule025XPowerTimesExpOfArcsechOfXPowerReduction.heads rubi07_05_02Rule025XPowerTimesExpOfArcsechOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule025XPowerTimesExpOfArcsechOfXPowerReduction.heads], fun E _ => rubi07_05_02Rule025XPowerTimesExpOfArcsechOfXPowerReduction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E) (.complex E) (.complex E) (ExponentialOfInverseHyperbolicLaws.complexWithHeads E)⟩
 
 /-- `arccosh(1/(c + d x))` by parts; `c ≠ 0` is not needed. -/
@@ -328,7 +330,7 @@ theorem rubi07_05_02Rule001ArcsechOfLinearReduction_neg_one_add_inv_ne_zero_of_a
 theorem rubi07_05_02Rule001ArcsechOfLinearReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule001ArcsechOfLinearReduction.heads rubi07_05_02Rule001ArcsechOfLinearReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule001ArcsechOfLinearReduction.heads], fun E _ => rubi07_05_02Rule001ArcsechOfLinearReduction_holds_of_laws (.realWithHeads E) (ArccoshDerivativeLaws.real_with_heads E) (.real E) (.real E) (ExponentialOfInverseHyperbolicLaws.realWithHeads E) (rubi07_05_02Rule001ArcsechOfLinearReduction_neg_one_add_inv_ne_zero_of_arccosh_defined (ArccoshDerivativeLaws.real_with_heads E))⟩
 
-theorem rubi07_05_02Rule001ArcsechOfLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule001ArcsechOfLinearReduction.heads rubi07_05_02Rule001ArcsechOfLinearReduction .complex :=
+theorem rubi07_05_02Rule001ArcsechOfLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule001ArcsechOfLinearReduction.heads rubi07_05_02Rule001ArcsechOfLinearReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule001ArcsechOfLinearReduction.heads], fun E _ => rubi07_05_02Rule001ArcsechOfLinearReduction_holds_of_laws (.complexWithHeads E) (ArccoshDerivativeLaws.complex_with_heads E) (.complex E) (.complex E) (ExponentialOfInverseHyperbolicLaws.complexWithHeads E) (rubi07_05_02Rule001ArcsechOfLinearReduction_neg_one_add_inv_ne_zero_of_arccosh_defined (ArccoshDerivativeLaws.complex_with_heads E))⟩
 
 end OSR.Rubi

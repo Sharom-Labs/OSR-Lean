@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules001To020OfTwoPowersOfLinearAndQuadraticPower
 public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules041To066OfTwoPowersOfLinearAndQuadraticPower
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -49,7 +51,7 @@ example :
     evalWithPowers, exprValue, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff,
     Complex.div_re, Complex.div_im]
 
-theorem rubi01_02_01_04Version4_16Rule003ExtractConstantSharedRootPower_holds_complex : rubi01_02_01_04Version4_16Rule003ExtractConstantSharedRootPower.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_04Version4_16Rule003ExtractConstantSharedRootPower_holds_complex : rubi01_02_01_04Version4_16Rule003ExtractConstantSharedRootPower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_04Version4_16Rule003ExtractConstantSharedRootPower_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -96,7 +98,7 @@ example :
     evalWithPowers, exprValue, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff,
     Complex.div_re, Complex.div_im]
 
-theorem rubi01_02_01_04Version4_16Rule007ExtractConstantSharedRootPower_holds_complex : rubi01_02_01_04Version4_16Rule007ExtractConstantSharedRootPower.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_04Version4_16Rule007ExtractConstantSharedRootPower_holds_complex : rubi01_02_01_04Version4_16Rule007ExtractConstantSharedRootPower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_04Version4_16Rule007ExtractConstantSharedRootPower_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -143,7 +145,7 @@ example :
     evalWithPowers, exprValue, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff,
     Complex.div_re, Complex.div_im]
 
-theorem rubi01_02_01_04Version4_16Rule044ExtractConstantSharedRootPower_holds_complex : rubi01_02_01_04Version4_16Rule044ExtractConstantSharedRootPower.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_04Version4_16Rule044ExtractConstantSharedRootPower_holds_complex : rubi01_02_01_04Version4_16Rule044ExtractConstantSharedRootPower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_04Version4_16Rule044ExtractConstantSharedRootPower_holds_of_laws InterpretationLaws.complex
 
 example :

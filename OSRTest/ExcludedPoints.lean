@@ -95,16 +95,16 @@ theorem with_holds (I : FieldInterpretation 𝕜) (P : PowerExtension I) :
     rw [show (rule (.var "I1") [dNe] [u]).x = "x" from rfl, hv] at h
     exact h.congr_of_eventuallyEq (.of_forall fun v => by simp [evalWithPowers, assignmentWithIntegralValues])
 
-theorem with_real : (rule (.var "I1") [dNe] [u]).HoldsForAllExponentsWithHeads [] .real :=
+theorem with_real : (rule (.var "I1") [dNe] [u]).HoldsOffAllCutsWithHeads [] .real :=
   ⟨by simp [AllHeadsHaveMeaning], fun _ _ => with_holds _ _⟩
 
-theorem with_complex : (rule (.var "I1") [dNe] [u]).HoldsForAllExponentsWithHeads [] .complex :=
+theorem with_complex : (rule (.var "I1") [dNe] [u]).HoldsOffAllCutsWithHeads [] .complex :=
   ⟨by simp [AllHeadsHaveMeaning], fun _ _ => with_holds _ _⟩
 
 /-! ## 4. Must fail: wrong away from the excluded point -/
 
 theorem wrong_refuted :
-    ¬ (rule (.app2 .mul (.int 2) (.var "I1")) [dNe] [u]).HoldsForAllExponentsWithHeads [] .real := by
+    ¬ (rule (.app2 .mul (.int 2) (.var "I1")) [dNe] [u]).HoldsOffAllCutsWithHeads [] .real := by
   rintro ⟨-, h⟩
   have h := reductionHoldsForAllExponents_excludedExpressionsNonzero.1 (h HeadInterpretation.none (by simp [HeadInterpretation.Admits])).2
   have hne : ∀ᶠ v : ℝ in 𝓝 1, v ≠ 0 := eventually_ne_nhds one_ne_zero

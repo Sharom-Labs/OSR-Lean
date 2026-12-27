@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantBases
 
 @[expose] public section
@@ -32,8 +34,8 @@ def rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewritingIntegralConjugateCan
 noncomputable def rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewritingIntegralConjugateCancellation.heads : List HeadSemantics := []
 
 theorem rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewritingIntegralConjugateCancellation_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewritingIntegralConjugateCancellation.heads rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewritingIntegralConjugateCancellation .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewritingIntegralConjugateCancellation.heads rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewritingIntegralConjugateCancellation .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewritingIntegralConjugateCancellation.heads]) (fun _ => branchCutsAreThin_of_moves (by decide)) (.inl rfl) fun E => ?_
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_equal_logarithmic_derivatives

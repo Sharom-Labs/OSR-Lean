@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter04.Section04_01_05.StatedOffCutPhase
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.Phase
@@ -57,9 +58,20 @@ theorem rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts_b
   exact ⟨.of_forall fun v => by slope_values [rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts]; tauto,
     ((hasNonzeroDerivativeNear_cosine_add_sine (E := E) (t := t) (b := 0) (d := env "c") hxy (show env "d" ≠ 0 by tauto)).const_mul (inv_ne_zero (show (FieldInterpretation.complex.withHeadInterpretation E).root (env "a" ^ 2 + env "b" ^ 2) 2 ≠ 0 by tauto))).congr fun v => by slope_values [rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts]; ring⟩
 
-theorem rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts.heads rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts.heads rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts .complex := by
   refine ⟨atan2_allHeadsHaveMeaning_complex, fun E hE => ⟨rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts_branch_cuts_thin_complex E hE, ?_⟩⟩
   exact rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (PhaseAngleLaws.complex hE) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ [] _ (by simp [rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts]))
+
+open OSR.Calculus in
+/-- `rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCutsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts.withConstantsOffCut with id := "integration.rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCutsWithConstantsOffCut" }
+
+/-- The heads of `rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCutsWithConstantsOffCut`. -/
+noncomputable def rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCutsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts.heads
+
+theorem rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCutsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCutsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCutsWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts.heads] <;> decide) rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts_holds_off_all_cuts
 
 theorem rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts.heads rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts .real := by
   refine ⟨atan2_allHeadsHaveMeaning_real, fun E hE => rubi04_01_05Rule008PowerOfLinearInCosAndSinRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.realWithHeads E) (PhaseAngleLaws.real hE) (restrictedIntegrandHasValueAndPowers_real E _ _ [] _ fun env hc x hN _ z hz => ?_)⟩

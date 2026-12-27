@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 
 @[expose] public section
@@ -98,8 +100,8 @@ theorem rubi01_03_01Rule003CubicPowerRewriting_branch_cuts_thin_complex (E : Hea
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_03_01Rule003CubicPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule003CubicPowerRewriting.heads rubi01_03_01Rule003CubicPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule003CubicPowerRewriting.heads]) rubi01_03_01Rule003CubicPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_03_01Rule003CubicPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule003CubicPowerRewriting.heads rubi01_03_01Rule003CubicPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule003CubicPowerRewriting.heads]) rubi01_03_01Rule003CubicPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_03_01Rule003CubicPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_03_01Rule003CubicPowerRewriting]))
 
 theorem rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -184,8 +186,8 @@ theorem rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting_branch_cuts_thin_
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting.heads rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting.heads]) rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting.heads rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting.heads]) rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting]))
 
 theorem rubi01_03_01Rule019LinearPowerTimesCubicPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -278,8 +280,8 @@ theorem rubi01_03_01Rule019LinearPowerTimesCubicPowerRewriting_branch_cuts_thin_
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_03_01Rule019LinearPowerTimesCubicPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule019LinearPowerTimesCubicPowerRewriting.heads rubi01_03_01Rule019LinearPowerTimesCubicPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule019LinearPowerTimesCubicPowerRewriting.heads]) rubi01_03_01Rule019LinearPowerTimesCubicPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_03_01Rule019LinearPowerTimesCubicPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule019LinearPowerTimesCubicPowerRewriting.heads rubi01_03_01Rule019LinearPowerTimesCubicPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule019LinearPowerTimesCubicPowerRewriting.heads]) rubi01_03_01Rule019LinearPowerTimesCubicPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_03_01Rule019LinearPowerTimesCubicPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_03_01Rule019LinearPowerTimesCubicPowerRewriting]))
 
 end OSR.Rubi

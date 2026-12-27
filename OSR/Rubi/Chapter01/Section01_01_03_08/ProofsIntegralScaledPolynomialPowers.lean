@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_08.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
 public import OSR.Toolkit.IntegralScaledPolynomialInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralScaledMonomial
 import OSR.Toolkit.LocallyConstantSlope
 
@@ -25,7 +27,7 @@ def rubi01_01_03_08Rule007XPowerTimesPolynomialInXPowerTimesBinomialPowerRewriti
 noncomputable def rubi01_01_03_08Rule007XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower.heads : List HeadSemantics := rubi01_01_03_08Rule007XPowerTimesPolynomialInXPowerTimesBinomialPowerRewriting.heads
 
 theorem rubi01_01_03_08Rule007XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule007XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower.heads rubi01_01_03_08Rule007XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule007XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower.heads rubi01_01_03_08Rule007XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_08Rule007XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower.heads, rubi01_01_03_08Rule007XPowerTimesPolynomialInXPowerTimesBinomialPowerRewriting.heads], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
@@ -58,7 +60,7 @@ def rubi01_01_03_08Rule025XPowerTimesPolynomialTimesBinomialPowerRewritingIntegr
 noncomputable def rubi01_01_03_08Rule025XPowerTimesPolynomialTimesBinomialPowerRewritingIntegralXPower.heads : List HeadSemantics := rubi01_01_03_08Rule025XPowerTimesPolynomialTimesBinomialPowerRewriting.heads
 
 theorem rubi01_01_03_08Rule025XPowerTimesPolynomialTimesBinomialPowerRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule025XPowerTimesPolynomialTimesBinomialPowerRewritingIntegralXPower.heads rubi01_01_03_08Rule025XPowerTimesPolynomialTimesBinomialPowerRewritingIntegralXPower .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule025XPowerTimesPolynomialTimesBinomialPowerRewritingIntegralXPower.heads rubi01_01_03_08Rule025XPowerTimesPolynomialTimesBinomialPowerRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_08Rule025XPowerTimesPolynomialTimesBinomialPowerRewritingIntegralXPower.heads, rubi01_01_03_08Rule025XPowerTimesPolynomialTimesBinomialPowerRewriting.heads], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
@@ -91,7 +93,7 @@ def rubi01_01_03_08Rule027XPowerTimesPolynomialInXPowerTimesBinomialPowerRewriti
 noncomputable def rubi01_01_03_08Rule027XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower.heads : List HeadSemantics := rubi01_01_03_08Rule027XPowerTimesPolynomialInXPowerTimesBinomialPowerRewriting.heads
 
 theorem rubi01_01_03_08Rule027XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule027XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower.heads rubi01_01_03_08Rule027XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule027XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower.heads rubi01_01_03_08Rule027XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_08Rule027XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower.heads, rubi01_01_03_08Rule027XPowerTimesPolynomialInXPowerTimesBinomialPowerRewriting.heads], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

@@ -2,9 +2,11 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsNestedQuadraticRootReal -- shake: keep (also exports the real proofs)
 import OSR.FractionalPower.HalfPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Semantics
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.NestedQuadraticRootsComplex
+public import OSR.FractionalPower.PrincipalValues.Statement
 
 @[expose] public section
 noncomputable section
@@ -73,7 +75,7 @@ private theorem nested_complex_result (v : String → ℂ) (x : ℂ)
     simpa only [div_eq_mul_inv, mul_inv_rev, one_mul] using h'
 
 private theorem nested_holds_complex (useCopy : Bool) :
-    (if useCopy then copyRule else original).HoldsForAllExponents .complex := by
+    (if useCopy then copyRule else original).HoldsOffAllCuts .complex := by
   let r := if useCopy then copyRule else original
   suffices AntiderivativeHoldsForAllExponents .complex PowerExtension.complex "x" r.conditions (copyRule).body (copyRule).result by
     cases useCopy <;> exact this
@@ -95,10 +97,10 @@ private theorem nested_holds_complex (useCopy : Bool) :
     (hasDerivAt_nestedComplexR hS hR)).congr_of_eventuallyEq (hdata.mono fun _ hx => hx.2)
 
 theorem rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedForm_holds_complex :
-    (original).HoldsForAllExponents .complex := nested_holds_complex false
+    (original).HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| nested_holds_complex false
 
 theorem rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03_holds_complex :
-    (copyRule).HoldsForAllExponents .complex := nested_holds_complex true
+    (copyRule).HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| nested_holds_complex true
 
 private theorem nested_complex_applies (useCopy : Bool) :
     let r := if useCopy then copyRule else original

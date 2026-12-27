@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_11.StatedRules001To018
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Rubi.Stated.Common
 import OSR.SymbolicDerivative.OneIntegral
@@ -406,7 +408,7 @@ theorem rubi04_05_11Rule004PowerOfLinearInCscOfBinomialUnevaluated_holds_of_laws
 theorem rubi04_05_11Rule004PowerOfLinearInCscOfBinomialUnevaluated_holds_real : rubi04_05_11Rule004PowerOfLinearInCscOfBinomialUnevaluated.HoldsForAllExponents .real :=
   rubi04_05_11Rule004PowerOfLinearInCscOfBinomialUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_05_11Rule004PowerOfLinearInCscOfBinomialUnevaluated_holds_complex : rubi04_05_11Rule004PowerOfLinearInCscOfBinomialUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_05_11Rule004PowerOfLinearInCscOfBinomialUnevaluated_holds_complex : rubi04_05_11Rule004PowerOfLinearInCscOfBinomialUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_11Rule004PowerOfLinearInCscOfBinomialUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -425,7 +427,7 @@ theorem rubi04_05_11Rule011XPowerTimesPowerOfLinearInSecOfBinomialUnevaluated_ho
 theorem rubi04_05_11Rule011XPowerTimesPowerOfLinearInSecOfBinomialUnevaluated_holds_real : rubi04_05_11Rule011XPowerTimesPowerOfLinearInSecOfBinomialUnevaluated.HoldsForAllExponents .real :=
   rubi04_05_11Rule011XPowerTimesPowerOfLinearInSecOfBinomialUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_05_11Rule011XPowerTimesPowerOfLinearInSecOfBinomialUnevaluated_holds_complex : rubi04_05_11Rule011XPowerTimesPowerOfLinearInSecOfBinomialUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_05_11Rule011XPowerTimesPowerOfLinearInSecOfBinomialUnevaluated_holds_complex : rubi04_05_11Rule011XPowerTimesPowerOfLinearInSecOfBinomialUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_11Rule011XPowerTimesPowerOfLinearInSecOfBinomialUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -524,7 +526,7 @@ theorem rubi04_05_11Rule001PowerOfLinearInSecOfBinomialSubstitution_holds_of_law
 theorem rubi04_05_11Rule001PowerOfLinearInSecOfBinomialSubstitution_holds_real : rubi04_05_11Rule001PowerOfLinearInSecOfBinomialSubstitution.HoldsForAllExponents .real :=
   rubi04_05_11Rule001PowerOfLinearInSecOfBinomialSubstitution_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section04_05_11.real_pow_zpow_eq_self_of_mul_eq_one Section04_05_11.real_pow_neg Toolkit.real_trig_eventually_defined_and_continuousAt Section04_05_11.real_tanDefined_of_sec_defined
 
-theorem rubi04_05_11Rule001PowerOfLinearInSecOfBinomialSubstitution_holds_complex : rubi04_05_11Rule001PowerOfLinearInSecOfBinomialSubstitution.HoldsForAllExponents .complex :=
+theorem rubi04_05_11Rule001PowerOfLinearInSecOfBinomialSubstitution_holds_complex : rubi04_05_11Rule001PowerOfLinearInSecOfBinomialSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_11Rule001PowerOfLinearInSecOfBinomialSubstitution_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section04_05_11.complex_pow_zpow_eq_self_of_mul_eq_one Section04_05_11.complex_pow_neg
     Toolkit.complex_trig_eventually_defined_and_continuousAt Section04_05_11.complex_tanDefined_of_sec_defined
 
@@ -569,7 +571,7 @@ theorem rubi04_05_11Rule002PowerOfLinearInCscOfBinomialSubstitution_holds_of_law
 theorem rubi04_05_11Rule002PowerOfLinearInCscOfBinomialSubstitution_holds_real : rubi04_05_11Rule002PowerOfLinearInCscOfBinomialSubstitution.HoldsForAllExponents .real :=
   rubi04_05_11Rule002PowerOfLinearInCscOfBinomialSubstitution_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section04_05_11.real_pow_zpow_eq_self_of_mul_eq_one Section04_05_11.real_pow_neg Toolkit.real_trig_eventually_defined_and_continuousAt
 
-theorem rubi04_05_11Rule002PowerOfLinearInCscOfBinomialSubstitution_holds_complex : rubi04_05_11Rule002PowerOfLinearInCscOfBinomialSubstitution.HoldsForAllExponents .complex :=
+theorem rubi04_05_11Rule002PowerOfLinearInCscOfBinomialSubstitution_holds_complex : rubi04_05_11Rule002PowerOfLinearInCscOfBinomialSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_11Rule002PowerOfLinearInCscOfBinomialSubstitution_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section04_05_11.complex_pow_zpow_eq_self_of_mul_eq_one Section04_05_11.complex_pow_neg
     Toolkit.complex_trig_eventually_defined_and_continuousAt
 
@@ -623,9 +625,11 @@ theorem rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialRedu
   rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_trig_derivatives Toolkit.real_trig_quotients Toolkit.real_sin_ne_zero_of_csc_defined
     Toolkit.real_cot_eq_cos_mul_inv_sin
 
-theorem rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate_holds_complex : rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate_holds_off_all_cuts : rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_derivatives
     Toolkit.complex_trig_quotients Toolkit.complex_sin_ne_zero_of_csc_defined Toolkit.complex_cot_eq_cos_mul_inv_sin
+
+theorem rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate_holds_complex : rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate_holds_off_all_cuts
 
 omit [CharZero 𝕜] in
 /-- 4.5.11 #18: lowering `p` by 1. -/
@@ -677,9 +681,11 @@ theorem rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialRedu
   rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_trig_derivatives Toolkit.real_trig_quotients Toolkit.real_sin_ne_zero_of_csc_defined
     Toolkit.real_cot_eq_cos_mul_inv_sin
 
-theorem rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate_holds_complex : rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate_holds_off_all_cuts : rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_derivatives
     Toolkit.complex_trig_quotients Toolkit.complex_sin_ne_zero_of_csc_defined Toolkit.complex_cot_eq_cos_mul_inv_sin
+
+theorem rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate_holds_complex : rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -690,13 +696,13 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi04_05_11Rule003PowerOfLinearInSecOfBinomialUnevaluated_holds_real : rubi04_05_11Rule003PowerOfLinearInSecOfBinomialUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi04_05_11Rule003PowerOfLinearInSecOfBinomialUnevaluated_holds_complex : rubi04_05_11Rule003PowerOfLinearInSecOfBinomialUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_05_11Rule003PowerOfLinearInSecOfBinomialUnevaluated_holds_complex : rubi04_05_11Rule003PowerOfLinearInSecOfBinomialUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 theorem rubi04_05_11Rule012XPowerTimesPowerOfLinearInCscOfBinomialUnevaluated_holds_real : rubi04_05_11Rule012XPowerTimesPowerOfLinearInCscOfBinomialUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi04_05_11Rule012XPowerTimesPowerOfLinearInCscOfBinomialUnevaluated_holds_complex : rubi04_05_11Rule012XPowerTimesPowerOfLinearInCscOfBinomialUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_05_11Rule012XPowerTimesPowerOfLinearInCscOfBinomialUnevaluated_holds_complex : rubi04_05_11Rule012XPowerTimesPowerOfLinearInCscOfBinomialUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 end
@@ -710,13 +716,13 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi04_05_11Rule005PowerOfLinearInSecOfBinomialInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_05_11Rule005PowerOfLinearInSecOfBinomialInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi04_05_11Rule005PowerOfLinearInSecOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_11Rule005PowerOfLinearInSecOfBinomialInLinearSubstitution .complex :=
+theorem rubi04_05_11Rule005PowerOfLinearInSecOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_11Rule005PowerOfLinearInSecOfBinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 theorem rubi04_05_11Rule006PowerOfLinearInCscOfBinomialInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_05_11Rule006PowerOfLinearInCscOfBinomialInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi04_05_11Rule006PowerOfLinearInCscOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_11Rule006PowerOfLinearInCscOfBinomialInLinearSubstitution .complex :=
+theorem rubi04_05_11Rule006PowerOfLinearInCscOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_11Rule006PowerOfLinearInCscOfBinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
@@ -739,7 +745,7 @@ theorem rubi04_05_11Rule009XPowerTimesPowerOfLinearInSecOfBinomialSubstitution_h
 theorem rubi04_05_11Rule009XPowerTimesPowerOfLinearInSecOfBinomialSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_05_11Rule009XPowerTimesPowerOfLinearInSecOfBinomialSubstitution .real :=
   rubi04_05_11Rule009XPowerTimesPowerOfLinearInSecOfBinomialSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi04_05_11Rule009XPowerTimesPowerOfLinearInSecOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_11Rule009XPowerTimesPowerOfLinearInSecOfBinomialSubstitution .complex :=
+theorem rubi04_05_11Rule009XPowerTimesPowerOfLinearInSecOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_11Rule009XPowerTimesPowerOfLinearInSecOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_11Rule009XPowerTimesPowerOfLinearInSecOfBinomialSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 theorem rubi04_05_11Rule010XPowerTimesPowerOfLinearInCscOfBinomialSubstitution_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
@@ -754,7 +760,7 @@ theorem rubi04_05_11Rule010XPowerTimesPowerOfLinearInCscOfBinomialSubstitution_h
 theorem rubi04_05_11Rule010XPowerTimesPowerOfLinearInCscOfBinomialSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_05_11Rule010XPowerTimesPowerOfLinearInCscOfBinomialSubstitution .real :=
   rubi04_05_11Rule010XPowerTimesPowerOfLinearInCscOfBinomialSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi04_05_11Rule010XPowerTimesPowerOfLinearInCscOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_11Rule010XPowerTimesPowerOfLinearInCscOfBinomialSubstitution .complex :=
+theorem rubi04_05_11Rule010XPowerTimesPowerOfLinearInCscOfBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_11Rule010XPowerTimesPowerOfLinearInCscOfBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_11Rule010XPowerTimesPowerOfLinearInCscOfBinomialSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 end
@@ -847,7 +853,7 @@ theorem rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialRedu
 
 theorem rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReduction_holds_real : rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReduction.HoldsForAllExponents .real := rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReduction_holds_complex : rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReduction.HoldsForAllExponents .complex := rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReduction_holds_complex : rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReduction_holds_of_laws InterpretationLaws.complex
 
 end
 
@@ -855,8 +861,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopy_holds_complex : rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopy.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]
+theorem OSR.Rubi.rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopy_holds_complex : rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]
     (by simp [rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopy, rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "n")) (by simp [rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopy])
@@ -873,10 +879,10 @@ theorem OSR.Rubi.rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBin
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate_holds_complex
+    rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopy_holds_real : rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopy.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]
+theorem OSR.Rubi.rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopy_holds_real : rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopy.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]
     (by simp [rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopy, rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "n")) (by simp [rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopy])
@@ -892,7 +898,7 @@ theorem OSR.Rubi.rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBin
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate_holds_real
+    rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopy_holds_real_integer_exponents : rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopy.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]
@@ -913,8 +919,8 @@ theorem OSR.Rubi.rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBin
         | grind)
     rubi04_05_11Rule017XPowerTimesPowerOfSecOfBinomialTimesSinOfBinomialReductionListCopyNondegenerate_holds_real_integer_exponents
 
-theorem OSR.Rubi.rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReduction_holds_complex : rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]
+theorem OSR.Rubi.rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReduction_holds_complex : rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]
     (by simp [rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReduction, rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "n")) (by simp [rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReduction])
@@ -931,10 +937,10 @@ theorem OSR.Rubi.rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBin
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate_holds_complex
+    rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReduction_holds_real : rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]
+theorem OSR.Rubi.rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReduction_holds_real : rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]
     (by simp [rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReduction, rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "n")) (by simp [rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReduction])
@@ -950,7 +956,7 @@ theorem OSR.Rubi.rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBin
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate_holds_real
+    rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReduction_holds_real_integer_exponents : rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_05_11Rule018XPowerTimesPowerOfCscOfBinomialTimesCosOfBinomialReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.int 0))]

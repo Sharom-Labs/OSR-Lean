@@ -84,24 +84,24 @@ theorem reductionHoldsForAllExponents_withHeadInterpretation {𝕜 : Type} [Nont
   simp only [(evalWithPowers_and_definedWithPowers_withHeadInterpretation P E _ hF).1, (evalWithPowers_and_definedWithPowers_withHeadInterpretation P E _ hG).1]
   exact ⟨h₃.mono fun v => (evalWithPowers_and_definedWithPowers_withHeadInterpretation P E _ hG).2.2, h₄⟩
 
-/-- `CalculusRule.HoldsForAllExponents` over ℝ gives the core v2 statement, for a reduction without heads. -/
-theorem holdsForAllExponentsWithHeads_real_of_holds_f {r : CalculusRule} (hr : isReductionWithoutHeads r = true)
-    (h : r.HoldsForAllExponents .real) :
-    r.HoldsForAllExponentsWithHeads [] .real := by
+/-- `CalculusRule.HoldsOffAllCuts` over ℝ gives the core v2 statement, for a reduction without heads. -/
+theorem holdsOffAllCutsWithHeads_real_of_holds_f {r : CalculusRule} (hr : isReductionWithoutHeads r = true)
+    (h : r.HoldsOffAllCuts .real) :
+    r.HoldsOffAllCutsWithHeads [] .real := by
   simp only [isReductionWithoutHeads, Bool.and_eq_true, decide_eq_true_eq, List.isEmpty_iff] at hr
   obtain ⟨⟨⟨⟨⟨⟨⟨hs, hF⟩, hG⟩, hi⟩, hc⟩, hx⟩, hR⟩, -⟩ := hr
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
-  simp only [CalculusRule.HoldsForAllExponents, hs] at h
+  simp only [CalculusRule.HoldsOffAllCuts, hs] at h
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers, hR, CalculusRule.HoldsAwayFromExcludedPointsWithPowers, hx, CalculusRule.HoldsForIntegrandWithPowers, hs]
   exact reductionHoldsForAllExponents_withHeadInterpretation E hF hG hi hc h
 
-/-- `CalculusRule.HoldsForAllExponents` over ℂ gives the core v2 statement, for a reduction without heads. -/
-theorem holdsForAllExponentsWithHeads_complex_of_holds_f {r : CalculusRule} (hr : isReductionWithoutHeads r = true)
-    (h : r.HoldsForAllExponents .complex) : r.HoldsForAllExponentsWithHeads [] .complex := by
+/-- `CalculusRule.HoldsOffAllCuts` over ℂ gives the core v2 statement, for a reduction without heads. -/
+theorem holdsOffAllCutsWithHeads_complex_of_holds_f {r : CalculusRule} (hr : isReductionWithoutHeads r = true)
+    (h : r.HoldsOffAllCuts .complex) : r.HoldsOffAllCutsWithHeads [] .complex := by
   simp only [isReductionWithoutHeads, Bool.and_eq_true, decide_eq_true_eq, List.isEmpty_iff] at hr
   obtain ⟨⟨⟨⟨⟨⟨⟨hs, hF⟩, hG⟩, hi⟩, hc⟩, hx⟩, -⟩, hC⟩ := hr
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
-  simp only [CalculusRule.HoldsForAllExponents, hs] at h
+  simp only [CalculusRule.HoldsOffAllCuts, hs] at h
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers, hC, CalculusRule.HoldsAwayFromExcludedPointsWithPowers, hx, CalculusRule.HoldsForIntegrandWithPowers, hs]
   exact reductionHoldsForAllExponents_withHeadInterpretation E hF hG hi hc h
 

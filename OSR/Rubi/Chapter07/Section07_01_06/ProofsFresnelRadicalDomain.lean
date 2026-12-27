@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter07.Section07_01_06.StatedRules005To009
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.HalfAnglePairExamples
@@ -108,7 +109,7 @@ private theorem rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClose
       (I.fn .cosh (a * (b⁻¹ * 2⁻¹)) + c * I.fn .sinh (a * (b⁻¹ * 2⁻¹))) *
         GS (I.root (-(c * (b⁻¹ * I.pi⁻¹))) 2 * I.root (a + b * θ v) 2))) * h7
 
-theorem rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads
+theorem rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads
     rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads, rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads, Heads.fresnelS, Heads.fresnelC],
     fun E hE => rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (HalfPowerDerivativeLaws.complex E)
@@ -116,6 +117,17 @@ theorem rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWit
       (fun z hz hz0 => fresnel_radical_complex E z (hz.2.resolve_right hz0))
       (FresnelSHeadHasItsMeaning.complex (by simp [rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads, rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads]) hE)
       (FresnelCHeadHasItsMeaning.complex (by simp [rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads, rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads]) hE)⟩
+
+open OSR.Calculus in
+/-- `rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.withConstantsOffCut with id := "integration.rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut" }
+
+/-- The heads of `rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut`. -/
+noncomputable def rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads
+
+theorem rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut_holds_complex : OSR.Rubi.rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads, rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads] <;> decide) rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical_holds_off_all_cuts
 
 /-- Require the principal Fresnel radical itself to be defined, rather than taking `b` real. -/
 def rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical : CalculusRule :=
@@ -213,7 +225,7 @@ private theorem rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQua
       (I.fn .cosh (a * (b⁻¹ * 2⁻¹)) + c * I.fn .sinh (a * (b⁻¹ * 2⁻¹))) *
         GS (I.root (-(c * (b⁻¹ * I.pi⁻¹))) 2 * I.root (a + b * θ v) 2))) * h7
 
-theorem rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads
+theorem rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads
     rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads, rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads, Heads.fresnelS, Heads.fresnelC],
     fun E hE => rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (HalfPowerDerivativeLaws.complex E)
@@ -221,5 +233,16 @@ theorem rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBi
       (fun z hz hz0 => fresnel_radical_complex E z (hz.2.resolve_right hz0))
       (FresnelSHeadHasItsMeaning.complex (by simp [rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads, rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads]) hE)
       (FresnelCHeadHasItsMeaning.complex (by simp [rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads, rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads]) hE)⟩
+
+open OSR.Calculus in
+/-- `rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.withConstantsOffCut with id := "integration.rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut" }
+
+/-- The heads of `rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut`. -/
+noncomputable def rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads
+
+theorem rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut_holds_complex : OSR.Rubi.rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads, rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads] <;> decide) rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical_holds_off_all_cuts
 
 end OSR.Rubi

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_01.ProofsRules027To046
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticRatio
 import OSR.Toolkit.EllipticRoot
@@ -73,7 +75,7 @@ theorem rubi04_05_02_01Rule030TwoSqrtsOfLinearInCscRewritingWhereCotNonzero_hold
 
 /-- Instance: `a = b = d = f = 1`, `c = -1`, `e = π/4`, and `x = 0`. -/
 theorem rubi04_05_02_01Rule030TwoSqrtsOfLinearInCscRewritingWhereCotNonzero_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule030TwoSqrtsOfLinearInCscRewritingWhereCotNonzero.heads rubi04_05_02_01Rule030TwoSqrtsOfLinearInCscRewritingWhereCotNonzero .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule030TwoSqrtsOfLinearInCscRewritingWhereCotNonzero.heads rubi04_05_02_01Rule030TwoSqrtsOfLinearInCscRewritingWhereCotNonzero .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨⟨by simp [rubi04_05_02_01Rule030TwoSqrtsOfLinearInCscRewritingWhereCotNonzero.heads], by
     simp [rubi04_05_02_01Rule030TwoSqrtsOfLinearInCscRewritingWhereCotNonzero.heads]⟩, fun E _ => ⟨fun env hcs t _ e he => ?_,
     reductionHoldsForAllExponents_excludedExpressionsNonzero.2 fun env hcs t hF => ?_⟩⟩

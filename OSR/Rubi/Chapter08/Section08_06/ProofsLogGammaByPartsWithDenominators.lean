@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_06.ProofsRules001To017
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.IntegralFunctionsAffine
@@ -50,7 +52,7 @@ theorem rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditio
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditions.heads, rubi08_06Rule013LinearPowerTimesLogGammaReduction.heads, Heads.logGamma, Heads.polyGamma], fun E hE =>
     rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (.real (by simp [rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditions.heads, rubi08_06Rule013LinearPowerTimesLogGammaReduction.heads]) hE) (.real (by simp [rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditions.heads, rubi08_06Rule013LinearPowerTimesLogGammaReduction.heads]) hE)⟩
 
-theorem rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditions.heads rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditions .complex :=
+theorem rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditions.heads rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditions.heads, rubi08_06Rule013LinearPowerTimesLogGammaReduction.heads, Heads.logGamma, Heads.polyGamma], fun E hE =>
     rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (.complex (by simp [rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditions.heads, rubi08_06Rule013LinearPowerTimesLogGammaReduction.heads]) hE) (.complex (by simp [rubi08_06Rule013LinearPowerTimesLogGammaReductionWithDenominatorConditions.heads, rubi08_06Rule013LinearPowerTimesLogGammaReduction.heads]) hE)⟩
 

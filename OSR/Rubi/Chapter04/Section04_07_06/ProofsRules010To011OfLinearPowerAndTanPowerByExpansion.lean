@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_06.StatedRules001To024
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -207,7 +209,7 @@ theorem rubi04_07_06Rule010LinearPowerTimesSecTimesTanPowerExpansion_holds_of_la
 theorem rubi04_07_06Rule010LinearPowerTimesSecTimesTanPowerExpansion_holds_real : rubi04_07_06Rule010LinearPowerTimesSecTimesTanPowerExpansion.HoldsForAllExponents .real :=
   rubi04_07_06Rule010LinearPowerTimesSecTimesTanPowerExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi04_07_06Rule010LinearPowerTimesSecTimesTanPowerExpansion_holds_complex : rubi04_07_06Rule010LinearPowerTimesSecTimesTanPowerExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_07_06Rule010LinearPowerTimesSecTimesTanPowerExpansion_holds_complex : rubi04_07_06Rule010LinearPowerTimesSecTimesTanPowerExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_06Rule010LinearPowerTimesSecTimesTanPowerExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
 
@@ -271,7 +273,7 @@ theorem rubi04_07_06Rule011LinearPowerTimesSecPowerTimesTanPowerExpansion_holds_
 theorem rubi04_07_06Rule011LinearPowerTimesSecPowerTimesTanPowerExpansion_holds_real : rubi04_07_06Rule011LinearPowerTimesSecPowerTimesTanPowerExpansion.HoldsForAllExponents .real :=
   rubi04_07_06Rule011LinearPowerTimesSecPowerTimesTanPowerExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi04_07_06Rule011LinearPowerTimesSecPowerTimesTanPowerExpansion_holds_complex : rubi04_07_06Rule011LinearPowerTimesSecPowerTimesTanPowerExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_07_06Rule011LinearPowerTimesSecPowerTimesTanPowerExpansion_holds_complex : rubi04_07_06Rule011LinearPowerTimesSecPowerTimesTanPowerExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_06Rule011LinearPowerTimesSecPowerTimesTanPowerExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
 

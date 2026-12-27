@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_03.StatedRules001To025
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain
@@ -107,7 +109,7 @@ theorem rubi07_02_03Rule014QuadraticBinomialPowerTimesPowerOfLinearInArccoshRedu
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03Rule014QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction.heads], fun E _ =>
     rubi07_02_03Rule014QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_03Rule014QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule014QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction.heads rubi07_02_03Rule014QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction .complex :=
+theorem rubi07_02_03Rule014QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule014QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction.heads rubi07_02_03Rule014QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03Rule014QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction.heads], fun E _ =>
     rubi07_02_03Rule014QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
@@ -207,7 +209,7 @@ theorem rubi07_02_03Rule015TwoLinearPowersTimesPowerOfLinearInArccoshReduction_h
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03Rule015TwoLinearPowersTimesPowerOfLinearInArccoshReduction.heads], fun E _ =>
     rubi07_02_03Rule015TwoLinearPowersTimesPowerOfLinearInArccoshReduction_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_03Rule015TwoLinearPowersTimesPowerOfLinearInArccoshReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule015TwoLinearPowersTimesPowerOfLinearInArccoshReduction.heads rubi07_02_03Rule015TwoLinearPowersTimesPowerOfLinearInArccoshReduction .complex :=
+theorem rubi07_02_03Rule015TwoLinearPowersTimesPowerOfLinearInArccoshReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule015TwoLinearPowersTimesPowerOfLinearInArccoshReduction.heads rubi07_02_03Rule015TwoLinearPowersTimesPowerOfLinearInArccoshReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03Rule015TwoLinearPowersTimesPowerOfLinearInArccoshReduction.heads], fun E _ =>
     rubi07_02_03Rule015TwoLinearPowersTimesPowerOfLinearInArccoshReduction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
@@ -297,7 +299,7 @@ theorem rubi07_02_03Rule017QuadraticBinomialPowerTimesPowerOfLinearInArccoshRedu
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03Rule017QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction.heads], fun E _ =>
     rubi07_02_03Rule017QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_03Rule017QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule017QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction.heads rubi07_02_03Rule017QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction .complex :=
+theorem rubi07_02_03Rule017QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule017QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction.heads rubi07_02_03Rule017QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03Rule017QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction.heads], fun E _ =>
     rubi07_02_03Rule017QuadraticBinomialPowerTimesPowerOfLinearInArccoshReduction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
@@ -411,7 +413,7 @@ theorem rubi07_02_03Rule018TwoLinearPowersTimesPowerOfLinearInArccoshReduction_h
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03Rule018TwoLinearPowersTimesPowerOfLinearInArccoshReduction.heads], fun E _ =>
     rubi07_02_03Rule018TwoLinearPowersTimesPowerOfLinearInArccoshReduction_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_03Rule018TwoLinearPowersTimesPowerOfLinearInArccoshReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule018TwoLinearPowersTimesPowerOfLinearInArccoshReduction.heads rubi07_02_03Rule018TwoLinearPowersTimesPowerOfLinearInArccoshReduction .complex :=
+theorem rubi07_02_03Rule018TwoLinearPowersTimesPowerOfLinearInArccoshReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule018TwoLinearPowersTimesPowerOfLinearInArccoshReduction.heads rubi07_02_03Rule018TwoLinearPowersTimesPowerOfLinearInArccoshReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_03Rule018TwoLinearPowersTimesPowerOfLinearInArccoshReduction.heads], fun E _ =>
     rubi07_02_03Rule018TwoLinearPowersTimesPowerOfLinearInArccoshReduction_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 

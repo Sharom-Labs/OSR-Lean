@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.LocallyConstantExcluded
 public import OSR.Toolkit.PowerIdentities
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantRatios
@@ -141,8 +143,8 @@ theorem rubi01_02_03_04Rule104XPowerTimesBinomialPowerTimesTrinomialPowerRewriti
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_03_04Rule104XPowerTimesBinomialPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule104XPowerTimesBinomialPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_04Rule104XPowerTimesBinomialPowerTimesTrinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule104XPowerTimesBinomialPowerTimesTrinomialPowerRewriting.heads]) rubi01_02_03_04Rule104XPowerTimesBinomialPowerTimesTrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_03_04Rule104XPowerTimesBinomialPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule104XPowerTimesBinomialPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_04Rule104XPowerTimesBinomialPowerTimesTrinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule104XPowerTimesBinomialPowerTimesTrinomialPowerRewriting.heads]) rubi01_02_03_04Rule104XPowerTimesBinomialPowerTimesTrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_03_04Rule104XPowerTimesBinomialPowerTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_03_04Rule104XPowerTimesBinomialPowerTimesTrinomialPowerRewriting]))
 
 theorem rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -246,8 +248,8 @@ theorem rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting_branch_cuts_
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting.heads rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_cuts_and_zeros ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting.heads]) rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting_branch_cuts_thin_complex 
+theorem rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting.heads rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_cuts_and_zeros ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting.heads]) rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting_branch_cuts_thin_complex 
     (fun E => rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting_excluded_points_are_simple_zeros (InterpretationLaws.complexWithHeads E))
     fun E => rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (PowerIdentities.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewriting]))

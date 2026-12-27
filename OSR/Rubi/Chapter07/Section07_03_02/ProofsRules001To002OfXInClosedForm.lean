@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_02.StatedRules001To002
 public import OSR.Toolkit.PolyLog
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ArctanhLogarithm
 import OSR.Toolkit.BranchCutPolyLog
@@ -129,7 +131,7 @@ theorem rubi07_03_02Rule001LinearInArctanhOverXClosedForm_holds_real : CalculusR
     (PowerDerivativeLaws.realWithHeads E) (PolyLogDerivativeLaws.real hE) (Section07_03_02.arctanh_eq_half_ln_sub_ln_real E)
     fun _ hz => ⟨hz, Real.hasDerivAt_log hz.ne'⟩⟩⟩
 
-theorem rubi07_03_02Rule001LinearInArctanhOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule001LinearInArctanhOverXClosedForm.heads rubi07_03_02Rule001LinearInArctanhOverXClosedForm .complex :=
+theorem rubi07_03_02Rule001LinearInArctanhOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule001LinearInArctanhOverXClosedForm.heads rubi07_03_02Rule001LinearInArctanhOverXClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => ⟨branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (x := "x") (by decide) fun env _ t _ e he => by
       obtain rfl := List.mem_singleton.1 he
       exact (HasNonzeroDerivativeNear.var t).congr fun v => by simp [evalWithPowers],
@@ -138,7 +140,7 @@ theorem rubi07_03_02Rule001LinearInArctanhOverXClosedForm_holds_complex : Calcul
       fun _ hz => ⟨Complex.slitPlane_ne_zero hz, Complex.hasDerivAt_log hz⟩⟩⟩
 
 theorem rubi07_03_02Rule001LinearInArctanhOverXClosedFormZeroConstantCase_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule001LinearInArctanhOverXClosedFormZeroConstantCase.heads rubi07_03_02Rule001LinearInArctanhOverXClosedFormZeroConstantCase .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule001LinearInArctanhOverXClosedFormZeroConstantCase.heads rubi07_03_02Rule001LinearInArctanhOverXClosedFormZeroConstantCase .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE env hcs t hF => ?_⟩
   have ha : env "a" = 0 := by
     have := hcs (.eq (.var "a") (.int 0)) (by simp [rubi07_03_02Rule001LinearInArctanhOverXClosedFormZeroConstantCase])
@@ -223,7 +225,7 @@ theorem rubi07_03_02Rule002LinearInArccothOverXClosedForm_holds_real : CalculusR
     (PowerDerivativeLaws.realWithHeads E) (PolyLogDerivativeLaws.real hE) (Section07_03_02.arctanh_eq_half_ln_sub_ln_real E)
     fun _ hz => ⟨hz, Real.hasDerivAt_log hz.ne'⟩⟩⟩
 
-theorem rubi07_03_02Rule002LinearInArccothOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule002LinearInArccothOverXClosedForm.heads rubi07_03_02Rule002LinearInArccothOverXClosedForm .complex :=
+theorem rubi07_03_02Rule002LinearInArccothOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule002LinearInArccothOverXClosedForm.heads rubi07_03_02Rule002LinearInArccothOverXClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => ⟨branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (x := "x") (by decide) fun env _ t _ e he => by
       obtain rfl := List.mem_singleton.1 he
       exact (HasNonzeroDerivativeNear.var t).congr fun v => by simp [evalWithPowers],
@@ -232,7 +234,7 @@ theorem rubi07_03_02Rule002LinearInArccothOverXClosedForm_holds_complex : Calcul
       fun _ hz => ⟨Complex.slitPlane_ne_zero hz, Complex.hasDerivAt_log hz⟩⟩⟩
 
 theorem rubi07_03_02Rule002LinearInArccothOverXClosedFormZeroConstantCase_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule002LinearInArccothOverXClosedFormZeroConstantCase.heads rubi07_03_02Rule002LinearInArccothOverXClosedFormZeroConstantCase .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule002LinearInArccothOverXClosedFormZeroConstantCase.heads rubi07_03_02Rule002LinearInArccothOverXClosedFormZeroConstantCase .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE env hcs t hF => ?_⟩
   have ha : env "a" = 0 := by
     have := hcs (.eq (.var "a") (.int 0)) (by simp [rubi07_03_02Rule002LinearInArccothOverXClosedFormZeroConstantCase])

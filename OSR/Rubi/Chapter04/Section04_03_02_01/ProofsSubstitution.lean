@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To021WithProductsOfPowerAndLinearInTan
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedSubstitution
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSubstitution
 
 @[expose] public section
@@ -92,7 +94,7 @@ theorem rubi04_03_02_01Rule011LinearInTanOverSqrtTanSubstitution_holds_of_laws {
 
 theorem rubi04_03_02_01Rule011LinearInTanOverSqrtTanSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule011LinearInTanOverSqrtTanSubstitution .real := rubi04_03_02_01Rule011LinearInTanOverSqrtTanSubstitution_holds_of_laws InterpretationLaws.real nonzeroDerivativeMapsAreOpen_real
 
-theorem rubi04_03_02_01Rule011LinearInTanOverSqrtTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule011LinearInTanOverSqrtTanSubstitution .complex :=
+theorem rubi04_03_02_01Rule011LinearInTanOverSqrtTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule011LinearInTanOverSqrtTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_02_01Rule011LinearInTanOverSqrtTanSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 theorem rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitution_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -166,7 +168,7 @@ theorem rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitution_holds_of_laws {
       | (clear * - u0 v0 w0 rel0 p1 p2 p3 p4 n1 hB0 hD0 rs1; grind)
       | grind
 
-theorem rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitution .complex :=
+theorem rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 theorem rubi04_03_02_01Rule015LinearInTanOverSqrtTanSubstitution_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -243,7 +245,7 @@ theorem rubi04_03_02_01Rule015LinearInTanOverSqrtTanSubstitution_holds_of_laws {
 
 theorem rubi04_03_02_01Rule015LinearInTanOverSqrtTanSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule015LinearInTanOverSqrtTanSubstitution .real := rubi04_03_02_01Rule015LinearInTanOverSqrtTanSubstitution_holds_of_laws InterpretationLaws.real nonzeroDerivativeMapsAreOpen_real
 
-theorem rubi04_03_02_01Rule015LinearInTanOverSqrtTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule015LinearInTanOverSqrtTanSubstitution .complex :=
+theorem rubi04_03_02_01Rule015LinearInTanOverSqrtTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule015LinearInTanOverSqrtTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_02_01Rule015LinearInTanOverSqrtTanSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 theorem rubi04_03_02_01Rule016LinearInTanOverSqrtOfLinearInTanSubstitution_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -326,7 +328,7 @@ theorem rubi04_03_02_01Rule016LinearInTanOverSqrtOfLinearInTanSubstitution_holds
 
 theorem rubi04_03_02_01Rule016LinearInTanOverSqrtOfLinearInTanSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule016LinearInTanOverSqrtOfLinearInTanSubstitution .real := rubi04_03_02_01Rule016LinearInTanOverSqrtOfLinearInTanSubstitution_holds_of_laws InterpretationLaws.real nonzeroDerivativeMapsAreOpen_real
 
-theorem rubi04_03_02_01Rule016LinearInTanOverSqrtOfLinearInTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule016LinearInTanOverSqrtOfLinearInTanSubstitution .complex :=
+theorem rubi04_03_02_01Rule016LinearInTanOverSqrtOfLinearInTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule016LinearInTanOverSqrtOfLinearInTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_02_01Rule016LinearInTanOverSqrtOfLinearInTanSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 theorem rubi04_03_02_01Rule025SqrtOfLinearInTanOverSqrtOfLinearInTanSubstitutionNondegenerate_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -419,7 +421,7 @@ theorem rubi04_03_02_01Rule025SqrtOfLinearInTanOverSqrtOfLinearInTanSubstitution
       | (clear * - u0 v0 w0 p0 rel1 p2 p3 p4 p5 n1 n2 hB0 hB1 hD0 rs1 rs2; grind)
       | grind
 
-theorem rubi04_03_02_01Rule025SqrtOfLinearInTanOverSqrtOfLinearInTanSubstitutionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule025SqrtOfLinearInTanOverSqrtOfLinearInTanSubstitutionNondegenerate .complex :=
+theorem rubi04_03_02_01Rule025SqrtOfLinearInTanOverSqrtOfLinearInTanSubstitutionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule025SqrtOfLinearInTanOverSqrtOfLinearInTanSubstitutionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_02_01Rule025SqrtOfLinearInTanOverSqrtOfLinearInTanSubstitutionNondegenerate_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 end OSR.Rubi

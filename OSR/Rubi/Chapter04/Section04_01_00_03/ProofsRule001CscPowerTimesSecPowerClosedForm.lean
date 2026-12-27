@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_03.StatedRules001To014
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -60,6 +62,6 @@ theorem rubi04_01_00_03Rule001CscPowerTimesSecPowerClosedForm_holds_of_laws [Cha
 
 theorem rubi04_01_00_03Rule001CscPowerTimesSecPowerClosedForm_holds_real : rubi04_01_00_03Rule001CscPowerTimesSecPowerClosedForm.HoldsForAllExponents .real := (rubi04_01_00_03Rule001CscPowerTimesSecPowerClosedForm_holds_of_laws InterpretationLaws.real).antiderivative_holds_of_no_integrals
 
-theorem rubi04_01_00_03Rule001CscPowerTimesSecPowerClosedForm_holds_complex : rubi04_01_00_03Rule001CscPowerTimesSecPowerClosedForm.HoldsForAllExponents .complex := (rubi04_01_00_03Rule001CscPowerTimesSecPowerClosedForm_holds_of_laws InterpretationLaws.complex).antiderivative_holds_of_no_integrals
+theorem rubi04_01_00_03Rule001CscPowerTimesSecPowerClosedForm_holds_complex : rubi04_01_00_03Rule001CscPowerTimesSecPowerClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| (rubi04_01_00_03Rule001CscPowerTimesSecPowerClosedForm_holds_of_laws InterpretationLaws.complex).antiderivative_holds_of_no_integrals
 
 end OSR.Rubi

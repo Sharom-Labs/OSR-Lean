@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules046To052
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.SqrtRatio
@@ -129,7 +131,7 @@ private theorem quadratic_root_constant_eq_mul (E : HeadInterpretation ℂ) {c :
 
 set_option maxHeartbeats 800000 in
 theorem rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormLogarithm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormLogarithm.heads rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormLogarithm .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormLogarithm.heads rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormLogarithm .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormLogarithm.heads, AllHeadsHaveMeaning], fun E _ => ⟨?_, ?_⟩⟩
   · apply branchCutsAreThin_of_hasNonzeroDerivativeNear
     intro env hc t hF e he
@@ -239,7 +241,7 @@ def rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormReciprocal
 
 theorem rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormReciprocal_holds_complex :
     rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormReciprocal.HoldsForAllExponentsWithHeads
-      rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormReciprocal.heads .complex := by
+      rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormReciprocal.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormReciprocal.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   change AntiderivativeHoldsForAllExponents (qInterp E) (PowerExtension.complexWithHeads E) "x" _ _ _
   intro env hc t hF

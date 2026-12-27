@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules078To088AndUnreleasedRules129To137AndVersion4_16Rules001To002WithRootsOfQuadratic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.CubeRootConstants
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.LinearFactorsOfQuadratic
@@ -24,7 +26,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi01_02_01_02Rule088LinearPowerTimesPowerOfQuadraticInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_02_01_02Rule088LinearPowerTimesPowerOfQuadraticInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi01_02_01_02Rule088LinearPowerTimesPowerOfQuadraticInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_01_02Rule088LinearPowerTimesPowerOfQuadraticInLinearSubstitution .complex :=
+theorem rubi01_02_01_02Rule088LinearPowerTimesPowerOfQuadraticInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_01_02Rule088LinearPowerTimesPowerOfQuadraticInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
@@ -44,8 +46,8 @@ def rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewritingA
 def rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = 2/9`, `b = c = e = 1`, `d = 0`, near `x = 1`. -/
-theorem rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewritingAwayFromBranchCuts.heads rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+theorem rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewritingAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewritingAwayFromBranchCuts.heads rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewritingAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor
     ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewritingAwayFromBranchCuts])
     (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E

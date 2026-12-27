@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_04.StatedRule011
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.WithExt

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRules012To016OfPowerOfLinearInCosAndSin
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_01_05.Lemmas.Provenance -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_05.Lemmas.ThreeIntegralExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_05.ProofsRule029SinPowerOverLinearInCosAndSinReduction -- shake: keep (proof discovery)
@@ -62,7 +64,7 @@ theorem rubi04_01_05Rule016CosPowerTimesPowerOfLinearInCosAndSinRewritingNondege
 theorem rubi04_01_05Rule016CosPowerTimesPowerOfLinearInCosAndSinRewritingNondegenerate_holds_real : rubi04_01_05Rule016CosPowerTimesPowerOfLinearInCosAndSinRewritingNondegenerate.HoldsForAllExponents .real :=
   rubi04_01_05Rule016CosPowerTimesPowerOfLinearInCosAndSinRewritingNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_01_05Rule016CosPowerTimesPowerOfLinearInCosAndSinRewritingNondegenerate_holds_complex : rubi04_01_05Rule016CosPowerTimesPowerOfLinearInCosAndSinRewritingNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_05Rule016CosPowerTimesPowerOfLinearInCosAndSinRewritingNondegenerate_holds_complex : rubi04_01_05Rule016CosPowerTimesPowerOfLinearInCosAndSinRewritingNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_05Rule016CosPowerTimesPowerOfLinearInCosAndSinRewritingNondegenerate_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_01_05Rule021SinPowerTimesPowerOfLinearInCosAndSinRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -98,7 +100,7 @@ theorem rubi04_01_05Rule021SinPowerTimesPowerOfLinearInCosAndSinRewriting_holds_
   generalize (a * I.cos (c + d * x) + b * I.sin (c + d * x)) ^ k = U at *
   field_simp
 
-theorem rubi04_01_05Rule021SinPowerTimesPowerOfLinearInCosAndSinRewriting_holds_complex : rubi04_01_05Rule021SinPowerTimesPowerOfLinearInCosAndSinRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_01_05Rule021SinPowerTimesPowerOfLinearInCosAndSinRewriting_holds_complex : rubi04_01_05Rule021SinPowerTimesPowerOfLinearInCosAndSinRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_05Rule021SinPowerTimesPowerOfLinearInCosAndSinRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_01_05Rule022CosPowerTimesPowerOfLinearInCosAndSinRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -134,7 +136,7 @@ theorem rubi04_01_05Rule022CosPowerTimesPowerOfLinearInCosAndSinRewriting_holds_
   generalize (a * I.cos (c + d * x) + b * I.sin (c + d * x)) ^ k = U at *
   field_simp
 
-theorem rubi04_01_05Rule022CosPowerTimesPowerOfLinearInCosAndSinRewriting_holds_complex : rubi04_01_05Rule022CosPowerTimesPowerOfLinearInCosAndSinRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_01_05Rule022CosPowerTimesPowerOfLinearInCosAndSinRewriting_holds_complex : rubi04_01_05Rule022CosPowerTimesPowerOfLinearInCosAndSinRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_05Rule022CosPowerTimesPowerOfLinearInCosAndSinRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_01_05Rule040CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -170,7 +172,7 @@ theorem rubi04_01_05Rule040CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinRew
   generalize (a * I.cos (c + d * x) + b * I.sin (c + d * x)) ^ k = U at *
   field_simp
 
-theorem rubi04_01_05Rule040CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinRewriting_holds_complex : rubi04_01_05Rule040CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_01_05Rule040CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinRewriting_holds_complex : rubi04_01_05Rule040CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_05Rule040CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_01_05Rule041CosPowerTimesSinPowerOverLinearInCosAndSinExpansion_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -204,7 +206,7 @@ theorem rubi04_01_05Rule041CosPowerTimesSinPowerOverLinearInCosAndSinExpansion_h
 theorem rubi04_01_05Rule041CosPowerTimesSinPowerOverLinearInCosAndSinExpansion_holds_real : rubi04_01_05Rule041CosPowerTimesSinPowerOverLinearInCosAndSinExpansion.HoldsForAllExponents .real :=
   rubi04_01_05Rule041CosPowerTimesSinPowerOverLinearInCosAndSinExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_01_05Rule041CosPowerTimesSinPowerOverLinearInCosAndSinExpansion_holds_complex : rubi04_01_05Rule041CosPowerTimesSinPowerOverLinearInCosAndSinExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_01_05Rule041CosPowerTimesSinPowerOverLinearInCosAndSinExpansion_holds_complex : rubi04_01_05Rule041CosPowerTimesSinPowerOverLinearInCosAndSinExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_05Rule041CosPowerTimesSinPowerOverLinearInCosAndSinExpansion_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_01_05Rule043CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinExpansion_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -241,7 +243,7 @@ theorem rubi04_01_05Rule043CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinExp
 theorem rubi04_01_05Rule043CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinExpansion_holds_real : rubi04_01_05Rule043CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinExpansion.HoldsForAllExponents .real :=
   rubi04_01_05Rule043CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_01_05Rule043CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinExpansion_holds_complex : rubi04_01_05Rule043CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_01_05Rule043CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinExpansion_holds_complex : rubi04_01_05Rule043CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_05Rule043CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinExpansion_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

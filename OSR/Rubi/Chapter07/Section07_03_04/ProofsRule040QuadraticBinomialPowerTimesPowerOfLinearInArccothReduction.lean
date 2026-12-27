@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules030To044WithPowersOfQuadraticBinomial
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -87,7 +89,7 @@ theorem rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothRedu
     := rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReductionCopyFrom07_03_01_holds_of_laws InterpretationLaws.real .real .real
 
 theorem rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReductionCopyFrom07_03_01_holds_complex : rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReductionCopyFrom07_03_01.HoldsForAllExponents
-    .complex := rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReductionCopyFrom07_03_01_holds_of_laws InterpretationLaws.complex .complex .complex
+    .complex := .of_off_all_cuts (by decide) <| rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReductionCopyFrom07_03_01_holds_of_laws InterpretationLaws.complex .complex .complex
 
 theorem rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) (ic : InverseFunctionDerivativeLaws I) :
     ReductionHoldsForAllExponents I P "x" rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReduction.conditions rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReduction.body
@@ -151,7 +153,7 @@ theorem rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothRedu
 theorem rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReduction_holds_real : rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReduction.HoldsForAllExponents .real :=
     rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReduction_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReduction_holds_complex : rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReduction.HoldsForAllExponents .complex :=
+theorem rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReduction_holds_complex : rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi07_03_04Rule040QuadraticBinomialPowerTimesPowerOfLinearInArccothReduction_holds_of_laws InterpretationLaws.complex .complex .complex
 
 end

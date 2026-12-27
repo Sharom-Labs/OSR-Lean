@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_10.StatedRules001To006
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.PolynomialReduction
@@ -74,7 +76,7 @@ theorem rubi01_01_02_10Rule005PolynomialTimesQuadraticBinomialPowerReduction_hol
       (hE Heads.polynomialRemainder (by simp [rubi01_01_02_10Rule005PolynomialTimesQuadraticBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_02_10Rule005PolynomialTimesQuadraticBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_10Rule005PolynomialTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_10Rule005PolynomialTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_10Rule005PolynomialTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_10Rule005PolynomialTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_10Rule005PolynomialTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_10Rule005PolynomialTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_10Rule005PolynomialTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_02_10Rule005PolynomialTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -149,7 +151,7 @@ theorem rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReduction_hol
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReduction.heads]) _ rfl)⟩⟩
 
-theorem rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => ⟨excludedPointsAreIsolated_x _ _, rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)

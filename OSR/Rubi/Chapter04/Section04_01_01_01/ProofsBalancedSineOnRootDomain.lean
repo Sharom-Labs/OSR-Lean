@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules012To021
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.Hypergeometric2F1Calc
@@ -199,7 +201,7 @@ private theorem sine_binomial_cuts_thin (E : HeadInterpretation ℂ) :
 
 theorem rubi04_01_01_01Rule021PowerOfLinearInSinClosedFormOnRootDomain_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule021PowerOfLinearInSinClosedFormOnRootDomain.heads
-      rubi04_01_01_01Rule021PowerOfLinearInSinClosedFormOnRootDomain .complex := by
+      rubi04_01_01_01Rule021PowerOfLinearInSinClosedFormOnRootDomain .complex := .of_off_all_cuts (by decide) <| by
   let r := rubi04_01_01_01Rule021PowerOfLinearInSinClosedFormOnRootDomain
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => ⟨sine_binomial_cuts_thin E, ?_⟩⟩
   let K := PowerDerivativeLaws.complexWithHeads E

@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedMonomialRoot
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.MonomialTower
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantFactor
@@ -78,7 +80,7 @@ theorem rubi01_01_03_01Rule053BinomialPowerSubstitution_holds_real : rubi01_01_0
   read_rule at hc
   exact ⟨hc.2.2, fun v _ h => by simpa using NonintegerPowerImpliesAllPowers.real (env "q")⁻¹ h hc.2.1, hc.1⟩
 
-theorem rubi01_01_03_01Rule053BinomialPowerSubstitution_holds_complex : rubi01_01_03_01Rule053BinomialPowerSubstitution.HoldsForAllExponents .complex := by
+theorem rubi01_01_03_01Rule053BinomialPowerSubstitution_holds_complex : rubi01_01_03_01Rule053BinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine rubi01_01_03_01Rule053BinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex fun env hc => ?_
   simp only [rubi01_01_03_01Rule053BinomialPowerSubstitution] at hc
   read_rule at hc
@@ -138,7 +140,7 @@ theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitution_holds_real : 
   read_rule at hc
   exact ⟨hc.2.2, fun v _ h => by simpa using NonintegerPowerImpliesAllPowers.real (env "q")⁻¹ h hc.2.1, hc.1⟩
 
-theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitution_holds_complex : rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitution.HoldsForAllExponents .complex := by
+theorem rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitution_holds_complex : rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex fun env hc => ?_
   simp only [rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitution] at hc
   read_rule at hc
@@ -232,7 +234,7 @@ theorem rubi01_01_03_01Rule055BinomialPowerSubstitutionSmallExponents_holds_real
   refine ⟨.inl c0, .inl w0, T.1, T.2.trans ?_⟩
   rw [inv_mul_cancel₀ (mul_ne_zero n0 q0)]; exact Real.rpow_one _
 
-theorem rubi01_01_03_01Rule055BinomialPowerSubstitutionSmallExponents_holds_complex : rubi01_01_03_01Rule055BinomialPowerSubstitutionSmallExponents.HoldsForAllExponents .complex := by
+theorem rubi01_01_03_01Rule055BinomialPowerSubstitutionSmallExponents_holds_complex : rubi01_01_03_01Rule055BinomialPowerSubstitutionSmallExponents.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine rubi01_01_03_01Rule055BinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex fun env hc => ?_
   simp only [rubi01_01_03_01Rule055BinomialPowerSubstitutionSmallExponents] at hc
   read_rule at hc
@@ -342,7 +344,7 @@ theorem rubi01_01_03_01Version4_16Rule051BinomialPowerSubstitutionSmallExponents
   refine ⟨.inl c0, .inl w0, T.1, T.2.trans ?_⟩
   rw [inv_mul_cancel₀ (mul_ne_zero n0 q0)]; exact Real.rpow_one _
 
-theorem rubi01_01_03_01Version4_16Rule051BinomialPowerSubstitutionSmallExponents_holds_complex : rubi01_01_03_01Version4_16Rule051BinomialPowerSubstitutionSmallExponents.HoldsForAllExponents .complex := by
+theorem rubi01_01_03_01Version4_16Rule051BinomialPowerSubstitutionSmallExponents_holds_complex : rubi01_01_03_01Version4_16Rule051BinomialPowerSubstitutionSmallExponents.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine rubi01_01_03_01Version4_16Rule051BinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex fun env hc => ?_
   simp only [rubi01_01_03_01Version4_16Rule051BinomialPowerSubstitutionSmallExponents] at hc
   read_rule at hc
@@ -436,7 +438,7 @@ theorem rubi01_01_03_01Rule054BinomialPowerSubstitution_holds_real : CalculusRul
   have v0 := pos_of_pow_pos_of_not_even_exponent hq h1 ((mul_pos_iff_of_pos_left c0).1 u0)
   exact ⟨.realWithHeads E (.real c0 v0 q), fun k _ => .realWithHeads E (.real v0 _)⟩
 
-theorem rubi01_01_03_01Rule054BinomialPowerSubstitutionSmallExponents_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule054BinomialPowerSubstitutionSmallExponents.heads rubi01_01_03_01Rule054BinomialPowerSubstitutionSmallExponents .complex := by
+theorem rubi01_01_03_01Rule054BinomialPowerSubstitutionSmallExponents_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule054BinomialPowerSubstitutionSmallExponents.heads rubi01_01_03_01Rule054BinomialPowerSubstitutionSmallExponents .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule054BinomialPowerSubstitutionSmallExponents.heads, Heads.denominator], fun E hE =>
     rubi01_01_03_01Rule054BinomialPowerSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (hE Heads.denominator (by simp [rubi01_01_03_01Rule054BinomialPowerSubstitutionSmallExponents.heads]) _ rfl) fun env hc => ?_⟩
   simp only [rubi01_01_03_01Rule054BinomialPowerSubstitutionSmallExponents] at hc
@@ -523,7 +525,7 @@ theorem rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitution_holds_real : C
   have v0 := pos_of_pow_pos_of_not_even_exponent hq h1 ((mul_pos_iff_of_pos_left c0).1 u0)
   exact ⟨.realWithHeads E (.real c0 v0 q), fun k _ => .realWithHeads E (.real v0 _)⟩
 
-theorem rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionSmallExponents_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionSmallExponents.heads rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionSmallExponents .complex := by
+theorem rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionSmallExponents_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionSmallExponents.heads rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionSmallExponents .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionSmallExponents.heads, Heads.denominator], fun E hE =>
     rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (hE Heads.denominator (by simp [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionSmallExponents.heads]) _ rfl) fun env hc => ?_⟩
   simp only [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionSmallExponents] at hc

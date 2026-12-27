@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_11.StatedOffCutMonomials
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -45,8 +47,8 @@ theorem rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayF
   exact ⟨h0.mono fun v hv => by slope_values [rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayFromBranchCuts]; try exact hv,
     (HasNonzeroDerivativeNear.var t).congr fun v => by slope_values [rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayFromBranchCuts]⟩
 
-theorem rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayFromBranchCuts.heads rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayFromBranchCuts.heads]) rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayFromBranchCuts.heads rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayFromBranchCuts.heads]) rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_05_11Rule013XPowerTimesPowerOfLinearInSecOfBinomialRewritingAwayFromBranchCuts]))
 
 theorem rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts_holds_of_laws {F' : Expr} {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -82,8 +84,8 @@ theorem rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayF
   exact ⟨h0.mono fun v hv => by slope_values [rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts]; try exact hv,
     (HasNonzeroDerivativeNear.var t).congr fun v => by slope_values [rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts]⟩
 
-theorem rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts.heads rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts.heads]) rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts.heads rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts.heads]) rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_05_11Rule014XPowerTimesPowerOfLinearInCscOfBinomialRewritingAwayFromBranchCuts]))
 
 end OSR.Rubi

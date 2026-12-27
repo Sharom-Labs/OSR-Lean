@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules008To040
 public import OSR.Toolkit.LocallyConstantScale
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public section
@@ -35,8 +37,8 @@ theorem rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting_holds_r
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting.heads rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .mul (.var "c") (.var "x"))
+theorem rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting.heads rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting .complex :=
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .mul (.var "c") (.var "x"))
       (.app2 .mul (.var "c") (.var "x"))
       (.var "x")
       (.var "x")
@@ -44,6 +46,8 @@ theorem rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting_holds_c
       (.var "m")
     (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting.heads]) (fun E => powerOfProductSplits_mul_var (by decide))
     fun E => rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (equalValuesAwayFromCut_complex E _ _)
+
+theorem rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting.heads rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting_holds_off_all_cuts
 
 theorem rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
     (S : PowerOfProductSplitLaws P) {G : Expr}
@@ -64,8 +68,8 @@ theorem rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting_holds_r
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting.heads rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .mul (.var "c") (.var "x"))
+theorem rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting.heads rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting .complex :=
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .mul (.var "c") (.var "x"))
       (.app2 .mul (.var "c") (.var "x"))
       (.var "x")
       (.var "x")
@@ -73,6 +77,8 @@ theorem rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting_holds_c
       (.var "m")
     (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting.heads]) (fun E => powerOfProductSplits_mul_var (by decide))
     fun E => rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (equalValuesAwayFromCut_complex E _ _)
+
+theorem rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting.heads rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting_holds_off_all_cuts
 
 theorem rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
     (S : PowerOfProductSplitLaws P) {G : Expr}
@@ -93,8 +99,8 @@ theorem rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting_holds_real : 
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting.heads rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .mul (.var "c") (.var "x"))
+theorem rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting.heads rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting .complex :=
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .mul (.var "c") (.var "x"))
       (.app2 .mul (.var "c") (.var "x"))
       (.var "x")
       (.var "x")
@@ -102,6 +108,8 @@ theorem rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting_holds_complex
       (.var "m")
     (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting.heads]) (fun E => powerOfProductSplits_mul_var (by decide))
     fun E => rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (equalValuesAwayFromCut_complex E _ _)
+
+theorem rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting.heads rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting .complex := .of_off_all_cuts (by decide) rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting_holds_off_all_cuts
 
 theorem rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting_integrand_splits {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
     PowerOfProductSplits I P rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting.conditions
@@ -138,8 +146,8 @@ theorem rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting_holds_r
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting.heads rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))))
+theorem rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting.heads rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting .complex :=
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))))
       (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))))
       (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))
         (.pow (.var "a") (.int (-1)))))
@@ -149,5 +157,7 @@ theorem rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting_holds_c
       (.var "p")
     (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting.heads]) (fun E => rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting_integrand_splits (InterpretationLaws.complexWithHeads E))
     fun E => rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (equalValuesAwayFromCut_complex E _ _)
+
+theorem rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting.heads rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting_holds_off_all_cuts
 
 end OSR.Rubi

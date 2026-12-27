@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules027To028
 import OSR.Toolkit.InverseSecantSubstitution
 import OSR.Toolkit.InverseTangentSubstitution

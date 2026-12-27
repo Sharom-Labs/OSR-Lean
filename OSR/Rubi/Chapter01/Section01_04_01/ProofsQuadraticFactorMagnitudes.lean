@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To076
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -98,7 +100,7 @@ example :
     Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Real.one_rpow, Complex.one_cpow]
 
 theorem rubi01_04_01Rule001TransferQuadraticPowerMagnitude_holds_complex :
-    rubi01_04_01Rule001TransferQuadraticPowerMagnitude.HoldsForAllExponents .complex :=
+    rubi01_04_01Rule001TransferQuadraticPowerMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   first_holds InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :
@@ -126,7 +128,7 @@ example :
     Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Real.one_rpow, Complex.one_cpow]
 
 theorem rubi01_04_01Rule002TransferQuadraticPowerMagnitude_holds_complex :
-    rubi01_04_01Rule002TransferQuadraticPowerMagnitude.HoldsForAllExponents .complex :=
+    rubi01_04_01Rule002TransferQuadraticPowerMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   second_holds InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :

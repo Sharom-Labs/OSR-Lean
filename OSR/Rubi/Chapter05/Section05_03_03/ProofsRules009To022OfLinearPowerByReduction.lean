@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_03.StatedRules001To022
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.SymbolicDerivative.RealLaws
@@ -420,7 +422,7 @@ theorem rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevalua
 theorem rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated_holds_real : rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated.HoldsForAllExponents .real :=
   rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated_holds_complex : rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated_holds_complex : rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -439,7 +441,7 @@ theorem rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevalua
 theorem rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated_holds_real : rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated.HoldsForAllExponents .real :=
   rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated_holds_complex : rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated_holds_complex : rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -520,8 +522,8 @@ theorem rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction_holds_
     rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction.heads rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction.heads])
+theorem rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction.heads rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
@@ -601,8 +603,8 @@ theorem rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction_holds_
     rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction.heads rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction.heads])
+theorem rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction.heads rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
@@ -656,8 +658,8 @@ theorem rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction_holds
     rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction.heads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction.heads])
+theorem rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction.heads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
@@ -715,8 +717,8 @@ theorem rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCo
 
 /-- Off the branch cuts, over ℂ. -/
 theorem rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy.heads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy.heads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 
@@ -774,8 +776,8 @@ theorem rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction_holds
     rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction.heads rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction.heads])
+theorem rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction.heads rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
 

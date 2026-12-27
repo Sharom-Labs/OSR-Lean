@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules001To056AndVersion4_16Rules002To052
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BinomialQuotient
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
@@ -27,8 +29,8 @@ noncomputable def rubi01_01_03_01Rule039BinomialPowerSubstitutionAwayFromBranchC
 /-- Instance: `a = b = 1`, `n = 2`, `p = -1/2`, at `x = 1`. -/
 theorem rubi01_01_03_01Rule039BinomialPowerSubstitutionAwayFromBranchCuts_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule039BinomialPowerSubstitutionAwayFromBranchCuts.heads
-      rubi01_01_03_01Rule039BinomialPowerSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule039BinomialPowerSubstitutionAwayFromBranchCuts.heads]) ?_ ?_
+      rubi01_01_03_01Rule039BinomialPowerSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule039BinomialPowerSubstitutionAwayFromBranchCuts.heads]) ?_ ?_
   · intro E
     have L := InterpretationLaws.complexWithHeads E
     refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_

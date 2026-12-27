@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter03.Section03_01_05.StatedRules001To051
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.Toolkit.BranchCutDirect
@@ -123,9 +124,9 @@ theorem rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionForDefinedReal
     rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionForDefinedRealPowers.HoldsForAllExponents .real :=
   rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders_holds_of_laws InterpretationLaws.real LogDerivativeLaws.real []
 
-theorem rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders_holds_complex :
-    rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders.HoldsForAllExponentsWithHeads rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders.heads .complex := by
-  apply holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders.heads])
+theorem rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders_holds_off_all_cuts :
+    rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders.HoldsOffAllCutsWithHeads rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders.heads .complex := by
+  apply holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders.heads])
   · intro E _
     refine branchCutsAreThin_of_hasNonzeroDerivativeNear_or_mem_slitPlane fun env hc t hF arg ha => ?_
     simp only [rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders, List.mem_cons, List.not_mem_nil, or_false] at ha
@@ -138,6 +139,17 @@ theorem rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelecti
         hF.self_of_nhds.2.1.2.2.2 (two_log_chart_slit E env _ _ (hc _ (List.mem_cons_of_mem _ List.mem_cons_self)))
   · intro E _
     exact rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) _
+
+open OSR.Calculus in
+/-- `rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrdersWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders.withConstantsOffCut with id := "integration.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrdersWithConstantsOffCut" }
+
+/-- The heads of `rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrdersWithConstantsOffCut`. -/
+noncomputable def rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrdersWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders.heads
+
+theorem rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrdersWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrdersWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrdersWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders.heads]) rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionWithoutSelectionOrders_holds_off_all_cuts
 
 def twoLogPowerSample {F : Type} [Field F] (k : String) : F :=
   if k = "p" ∨ k = "q" then 1 / 2 else if k = "n" ∨ k = "r" then 0 else 1
@@ -204,9 +216,9 @@ def rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPo
 
 def rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPower.heads : List HeadSemantics := []
 
-theorem rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPower_holds_complex :
-    rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPower.HoldsForAllExponentsWithHeads rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPower.heads .complex := by
-  apply holdsForAllExponentsWithHeads_awayFromBranchCuts_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPower.heads])
+theorem rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPower_holds_off_all_cuts :
+    rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPower.HoldsOffAllCutsWithHeads rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPower.heads .complex := by
+  apply holdsOffAllCutsWithHeads_awayFromBranchCuts_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPower.heads])
   · intro E _
     refine branchCutsAreThin_of_hasNonzeroDerivativeNear_or_mem_slitPlane fun env hc t hF arg ha => ?_
     obtain rfl := List.mem_singleton.1 ha
@@ -240,6 +252,17 @@ theorem rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstL
       field_simp
       ring
 
+open OSR.Calculus in
+/-- `rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPower`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPowerWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPower.withConstantsOffCut with id := "integration.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPowerWithConstantsOffCut" }
+
+/-- The heads of `rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPowerWithConstantsOffCut`. -/
+noncomputable def rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPowerWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPower.heads
+
+theorem rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPowerWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPowerWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPowerWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPower.heads]) rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantFirstLogPower_holds_off_all_cuts
+
 def rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower : CalculusRule :=
   { rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReduction with
     id := "integration.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower"
@@ -251,9 +274,9 @@ def rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogP
 
 def rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower.heads : List HeadSemantics := []
 
-theorem rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower_holds_complex :
-    rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower.HoldsForAllExponentsWithHeads rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower.heads .complex := by
-  apply holdsForAllExponentsWithHeads_awayFromBranchCuts_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower.heads])
+theorem rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower_holds_off_all_cuts :
+    rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower.HoldsOffAllCutsWithHeads rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower.heads .complex := by
+  apply holdsOffAllCutsWithHeads_awayFromBranchCuts_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower.heads])
   · intro E _
     refine branchCutsAreThin_of_hasNonzeroDerivativeNear_or_mem_slitPlane fun env hc t hF arg ha => ?_
     obtain rfl := List.mem_singleton.1 ha
@@ -287,6 +310,17 @@ theorem rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecond
       field_simp
       ring
 
+open OSR.Calculus in
+/-- `rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPowerWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower.withConstantsOffCut with id := "integration.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPowerWithConstantsOffCut" }
+
+/-- The heads of `rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPowerWithConstantsOffCut`. -/
+noncomputable def rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPowerWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower.heads
+
+theorem rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPowerWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPowerWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPowerWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower.heads]) rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantSecondLogPower_holds_off_all_cuts
+
 def rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantLogPowers : CalculusRule :=
   { rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReduction with
     id := "integration.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantLogPowers"
@@ -297,7 +331,7 @@ def rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantLogPowers 
     description := "Integrate two constant logarithm powers, including on both cuts" }
 
 theorem rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantLogPowers_holds_complex :
-    rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantLogPowers.HoldsForAllExponents .complex := by
+    rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantLogPowers.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change AntiderivativeHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _
   intro env hc t hF
   simp [rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReductionConstantLogPowers, rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReduction, twoLogPowerBoundary,

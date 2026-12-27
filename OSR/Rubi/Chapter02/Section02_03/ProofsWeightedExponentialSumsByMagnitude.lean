@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.ProofsNormalizeExponentialSumsByMagnitude
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules101To104WithFunctionFactor
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.PositiveFactor
 import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.ReductionTwoIntegrals
@@ -96,7 +98,7 @@ theorem rubi02_03Rule101NormalizeWeightedExponentialSum_holds_real :
         MagnitudePowerTransfer.real.addPow⟩ (@scale_real)⟩
 
 theorem rubi02_03Rule101NormalizeWeightedExponentialSum_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule101NormalizeWeightedExponentialSum.heads rubi02_03Rule101NormalizeWeightedExponentialSum .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule101NormalizeWeightedExponentialSum.heads rubi02_03Rule101NormalizeWeightedExponentialSum .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["v0", "v1", "w0", "w1"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule101NormalizeWeightedExponentialSum.heads], fun E _ =>
     rubi02_03Rule101NormalizeWeightedExponentialSum_holds_of_laws (InterpretationLaws.complexWithHeads E)
       ⟨MagnitudePowerTransfer.complex.absDefined, MagnitudePowerTransfer.complex.pos,
@@ -141,7 +143,7 @@ theorem rubi02_03Rule102NormalizeWeightedExponentialSum_holds_real :
         MagnitudePowerTransfer.real.addPow⟩ (@scale_real)⟩
 
 theorem rubi02_03Rule102NormalizeWeightedExponentialSum_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule102NormalizeWeightedExponentialSum.heads rubi02_03Rule102NormalizeWeightedExponentialSum .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule102NormalizeWeightedExponentialSum.heads rubi02_03Rule102NormalizeWeightedExponentialSum .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F", "G"] ["v0", "v1", "w0", "w1"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule102NormalizeWeightedExponentialSum.heads], fun E _ =>
     rubi02_03Rule102NormalizeWeightedExponentialSum_holds_of_laws (InterpretationLaws.complexWithHeads E)
       ⟨MagnitudePowerTransfer.complex.absDefined, MagnitudePowerTransfer.complex.pos,

@@ -1,10 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_01.StatedRules002To015
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.ReductionExponent
@@ -285,14 +288,18 @@ theorem rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenera
 theorem rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate_holds_real : rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate.HoldsForAllExponents .real :=
   rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate_holds_complex : rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate_holds_off_all_cuts : rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate.HoldsOffAllCuts .complex :=
   rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate_holds_complex : rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["g"] (by decide) rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate_holds_off_all_cuts
 
 theorem rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate_holds_real : rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate.HoldsForAllExponents .real :=
   rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate_holds_complex : rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate_holds_off_all_cuts : rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate.HoldsOffAllCuts .complex :=
   rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate_holds_complex : rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["g"] (by decide) rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate_holds_off_all_cuts
 
 /-- Release 2.1 #14: rewriting as the same integral. -/
 theorem rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) :
@@ -305,7 +312,7 @@ theorem rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_of
 
 theorem rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_real : rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluated.HoldsForAllExponents .real := rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real
 
-theorem rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_complex : rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_complex : rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluated.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["g"] (by decide) <|
   rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex
 
 end
@@ -331,7 +338,7 @@ theorem rubi02_01Rule009LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_of
 theorem rubi02_01Rule009LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_real : rubi02_01Rule009LinearPowerTimesPowerOfBinomialInExpUnevaluated.HoldsForAllExponents .real :=
   rubi02_01Rule009LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi02_01Rule009LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_complex : rubi02_01Rule009LinearPowerTimesPowerOfBinomialInExpUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi02_01Rule009LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_complex : rubi02_01Rule009LinearPowerTimesPowerOfBinomialInExpUnevaluated.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["g"] (by decide) <|
   rubi02_01Rule009LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -350,7 +357,7 @@ theorem rubi02_01Rule015LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_of
 theorem rubi02_01Rule015LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_real : rubi02_01Rule015LinearPowerTimesPowerOfBinomialInExpUnevaluated.HoldsForAllExponents .real :=
   rubi02_01Rule015LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi02_01Rule015LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_complex : rubi02_01Rule015LinearPowerTimesPowerOfBinomialInExpUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi02_01Rule015LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_complex : rubi02_01Rule015LinearPowerTimesPowerOfBinomialInExpUnevaluated.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["g"] (by decide) <|
   rubi02_01Rule015LinearPowerTimesPowerOfBinomialInExpUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -409,7 +416,7 @@ theorem rubi02_01Rule002LinearPowerTimesExpPowerReduction_holds_of_laws [CharZer
 
 theorem rubi02_01Rule002LinearPowerTimesExpPowerReduction_holds_real : rubi02_01Rule002LinearPowerTimesExpPowerReduction.HoldsForAllExponents .real := rubi02_01Rule002LinearPowerTimesExpPowerReduction_holds_of_laws InterpretationLaws.real (.real .none)
 
-theorem rubi02_01Rule002LinearPowerTimesExpPowerReduction_holds_complex : rubi02_01Rule002LinearPowerTimesExpPowerReduction.HoldsForAllExponents .complex := rubi02_01Rule002LinearPowerTimesExpPowerReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi02_01Rule002LinearPowerTimesExpPowerReduction_holds_complex : rubi02_01Rule002LinearPowerTimesExpPowerReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["g"] (by decide) <| rubi02_01Rule002LinearPowerTimesExpPowerReduction_holds_of_laws InterpretationLaws.complex
     (.complex .none)
 
 theorem rubi02_01Rule003LinearPowerTimesExpPowerReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) (K : ExponentialBaseLaws I P) :
@@ -465,7 +472,7 @@ theorem rubi02_01Rule003LinearPowerTimesExpPowerReduction_holds_of_laws [CharZer
 
 theorem rubi02_01Rule003LinearPowerTimesExpPowerReduction_holds_real : rubi02_01Rule003LinearPowerTimesExpPowerReduction.HoldsForAllExponents .real := rubi02_01Rule003LinearPowerTimesExpPowerReduction_holds_of_laws InterpretationLaws.real .real (.real .none)
 
-theorem rubi02_01Rule003LinearPowerTimesExpPowerReduction_holds_complex : rubi02_01Rule003LinearPowerTimesExpPowerReduction.HoldsForAllExponents .complex := rubi02_01Rule003LinearPowerTimesExpPowerReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi02_01Rule003LinearPowerTimesExpPowerReduction_holds_complex : rubi02_01Rule003LinearPowerTimesExpPowerReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["g"] (by decide) <| rubi02_01Rule003LinearPowerTimesExpPowerReduction_holds_of_laws InterpretationLaws.complex .complex
     (.complex .none)
 
 end
@@ -474,18 +481,18 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansion_holds_complex : rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansion.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate) rfl []
+theorem OSR.Rubi.rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansion_holds_complex : rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansion.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["g"] (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate) rfl []
     (by simp [rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansion, rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate]) (by simp)
-    rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate_holds_complex
+    rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansion_holds_real : rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansion.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate) rfl []
+theorem OSR.Rubi.rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansion_holds_real : rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansion.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate) rfl []
     (by simp [rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansion, rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate]) (by simp)
-    rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate_holds_real
+    rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate_holds_real.off_all_cuts_real
 
-theorem OSR.Rubi.rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopy_holds_complex : rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopy.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopy_holds_complex : rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopy.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["g"] (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
     (by simp [rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopy, rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "m")) (by simp [rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopy])
@@ -500,10 +507,10 @@ theorem OSR.Rubi.rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopy_h
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate_holds_complex
+    rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopy_holds_real : rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopy.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopy_holds_real : rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopy.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.var "m") (.int 1))) (.int 0))]
     (by simp [rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopy, rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "m")) (by simp [rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopy])
@@ -517,4 +524,4 @@ theorem OSR.Rubi.rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopy_h
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate_holds_real
+    rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate_holds_real.off_all_cuts_real

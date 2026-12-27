@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_03_04_01.StatedRules001To015
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.ReductionFormula
@@ -138,7 +140,7 @@ def rubi04_03_04_01Rule005PowerOfLinearInTanTimesQuadraticInTanReductionRealRema
 def rubi04_03_04_01Rule005PowerOfLinearInTanTimesQuadraticInTanReductionRealRemainder.heads : List HeadSemantics := []
 
 theorem rubi04_03_04_01Rule005PowerOfLinearInTanTimesQuadraticInTanReductionRealRemainder_holds_real :
-    rubi04_03_04_01Rule005PowerOfLinearInTanTimesQuadraticInTanReductionRealRemainder.HoldsForAllExponentsWithHeads rubi04_03_04_01Rule005PowerOfLinearInTanTimesQuadraticInTanReductionRealRemainder.heads .real := by
+    rubi04_03_04_01Rule005PowerOfLinearInTanTimesQuadraticInTanReductionRealRemainder.HoldsForAllExponentsWithHeads rubi04_03_04_01Rule005PowerOfLinearInTanTimesQuadraticInTanReductionRealRemainder.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_04_01Rule005PowerOfLinearInTanTimesQuadraticInTanReductionRealRemainder.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_04_01Rule005PowerOfLinearInTanTimesQuadraticInTanReduction true
 
@@ -162,7 +164,7 @@ def rubi04_03_04_01Rule006PowerOfLinearInTanTimesQuadraticBinomialInTanReduction
 def rubi04_03_04_01Rule006PowerOfLinearInTanTimesQuadraticBinomialInTanReductionRealRemainder.heads : List HeadSemantics := []
 
 theorem rubi04_03_04_01Rule006PowerOfLinearInTanTimesQuadraticBinomialInTanReductionRealRemainder_holds_real :
-    rubi04_03_04_01Rule006PowerOfLinearInTanTimesQuadraticBinomialInTanReductionRealRemainder.HoldsForAllExponentsWithHeads rubi04_03_04_01Rule006PowerOfLinearInTanTimesQuadraticBinomialInTanReductionRealRemainder.heads .real := by
+    rubi04_03_04_01Rule006PowerOfLinearInTanTimesQuadraticBinomialInTanReductionRealRemainder.HoldsForAllExponentsWithHeads rubi04_03_04_01Rule006PowerOfLinearInTanTimesQuadraticBinomialInTanReductionRealRemainder.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_04_01Rule006PowerOfLinearInTanTimesQuadraticBinomialInTanReductionRealRemainder.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_04_01Rule006PowerOfLinearInTanTimesQuadraticBinomialInTanReduction false
 

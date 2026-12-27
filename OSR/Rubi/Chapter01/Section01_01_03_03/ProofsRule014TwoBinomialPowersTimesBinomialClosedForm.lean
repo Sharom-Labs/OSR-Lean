@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.IntegerLiterals
@@ -253,8 +255,10 @@ theorem rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegener
 theorem rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate_holds_real : rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_pow_add_mul_intCast
 
-theorem rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate_holds_complex : rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate_holds_off_all_cuts : rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_pow_add_mul_intCast
+
+theorem rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate_holds_complex : rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate_holds_off_all_cuts
 
 end
 
@@ -280,8 +284,8 @@ theorem OSR.Rubi.rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm_
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm_holds_complex : rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.var "a1") (.var "a2")) (.int 0))]
+theorem OSR.Rubi.rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm_holds_complex : rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.var "a1") (.var "a2")) (.int 0))]
     (by simp [rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm, rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int 0)) (by simp [rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm])
@@ -296,10 +300,10 @@ theorem OSR.Rubi.rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm_
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate_holds_complex
+    rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm_holds_real : rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.var "a1") (.var "a2")) (.int 0))]
+theorem OSR.Rubi.rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm_holds_real : rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.var "a1") (.var "a2")) (.int 0))]
     (by simp [rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm, rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int 0)) (by simp [rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm])
@@ -313,7 +317,7 @@ theorem OSR.Rubi.rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm_
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate_holds_real
+    rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm_holds_real_integer_exponents : rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedForm.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_03_03Rule014TwoBinomialPowersTimesBinomialClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.var "a1") (.var "a2")) (.int 0))]

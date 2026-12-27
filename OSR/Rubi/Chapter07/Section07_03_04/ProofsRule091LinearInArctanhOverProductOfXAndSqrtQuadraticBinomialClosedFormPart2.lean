@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.RePolyLog
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules023To092
 public import OSR.Toolkit.SqrtRatio

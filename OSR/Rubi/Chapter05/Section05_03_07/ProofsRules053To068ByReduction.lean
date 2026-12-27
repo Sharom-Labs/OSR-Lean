@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules003To079AndUnreleasedRules076To079
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanByParts
 import OSR.Toolkit.ErrorIntegrals
 import OSR.Toolkit.Nonconstant
@@ -22,8 +24,8 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule053ArctanOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule053ArctanOfLinearInTanhReduction.heads rubi05_03_07Rule053ArctanOfLinearInTanhReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule053ArctanOfLinearInTanhReduction.heads]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule053ArctanOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule053ArctanOfLinearInTanhReduction.heads rubi05_03_07Rule053ArctanOfLinearInTanhReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule053ArctanOfLinearInTanhReduction.heads]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     simp only [rubi05_03_07Rule053ArctanOfLinearInTanhReduction] at hc ht ⊢
     read_rule at hc ht ⊢
@@ -53,8 +55,8 @@ theorem rubi05_03_07Rule053ArctanOfLinearInTanhReduction_holds_complex : Calculu
   · ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule054ArccotOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule054ArccotOfLinearInTanhReduction.heads rubi05_03_07Rule054ArccotOfLinearInTanhReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule054ArccotOfLinearInTanhReduction.heads]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule054ArccotOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule054ArccotOfLinearInTanhReduction.heads rubi05_03_07Rule054ArccotOfLinearInTanhReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule054ArccotOfLinearInTanhReduction.heads]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     simp only [rubi05_03_07Rule054ArccotOfLinearInTanhReduction] at hc ht ⊢
     read_rule at hc ht ⊢
@@ -84,8 +86,8 @@ theorem rubi05_03_07Rule054ArccotOfLinearInTanhReduction_holds_complex : Calculu
   · ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule055ArctanOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule055ArctanOfLinearInCothReduction.heads rubi05_03_07Rule055ArctanOfLinearInCothReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule055ArctanOfLinearInCothReduction.heads]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule055ArctanOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule055ArctanOfLinearInCothReduction.heads rubi05_03_07Rule055ArctanOfLinearInCothReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule055ArctanOfLinearInCothReduction.heads]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     simp only [rubi05_03_07Rule055ArctanOfLinearInCothReduction] at hc ht ⊢
     read_rule at hc ht ⊢
@@ -115,8 +117,8 @@ theorem rubi05_03_07Rule055ArctanOfLinearInCothReduction_holds_complex : Calculu
   · ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule056ArccotOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule056ArccotOfLinearInCothReduction.heads rubi05_03_07Rule056ArccotOfLinearInCothReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule056ArccotOfLinearInCothReduction.heads]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule056ArccotOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule056ArccotOfLinearInCothReduction.heads rubi05_03_07Rule056ArccotOfLinearInCothReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule056ArccotOfLinearInCothReduction.heads]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     simp only [rubi05_03_07Rule056ArccotOfLinearInCothReduction] at hc ht ⊢
     read_rule at hc ht ⊢
@@ -146,8 +148,8 @@ theorem rubi05_03_07Rule056ArccotOfLinearInCothReduction_holds_complex : Calculu
   · ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule057ArctanOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule057ArctanOfLinearInTanhReduction.heads rubi05_03_07Rule057ArctanOfLinearInTanhReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule057ArctanOfLinearInTanhReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule057ArctanOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule057ArctanOfLinearInTanhReduction.heads rubi05_03_07Rule057ArctanOfLinearInTanhReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule057ArctanOfLinearInTanhReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_07Rule057ArctanOfLinearInTanhReduction.heads) (by simp [rubi05_03_07Rule057ArctanOfLinearInTanhReduction.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -188,8 +190,8 @@ theorem rubi05_03_07Rule057ArctanOfLinearInTanhReduction_holds_complex : Calculu
   · ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule058ArccotOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule058ArccotOfLinearInTanhReduction.heads rubi05_03_07Rule058ArccotOfLinearInTanhReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule058ArccotOfLinearInTanhReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule058ArccotOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule058ArccotOfLinearInTanhReduction.heads rubi05_03_07Rule058ArccotOfLinearInTanhReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule058ArccotOfLinearInTanhReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_07Rule058ArccotOfLinearInTanhReduction.heads) (by simp [rubi05_03_07Rule058ArccotOfLinearInTanhReduction.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -230,8 +232,8 @@ theorem rubi05_03_07Rule058ArccotOfLinearInTanhReduction_holds_complex : Calculu
   · ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule059ArctanOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule059ArctanOfLinearInCothReduction.heads rubi05_03_07Rule059ArctanOfLinearInCothReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule059ArctanOfLinearInCothReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule059ArctanOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule059ArctanOfLinearInCothReduction.heads rubi05_03_07Rule059ArctanOfLinearInCothReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule059ArctanOfLinearInCothReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_07Rule059ArctanOfLinearInCothReduction.heads) (by simp [rubi05_03_07Rule059ArctanOfLinearInCothReduction.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -272,8 +274,8 @@ theorem rubi05_03_07Rule059ArctanOfLinearInCothReduction_holds_complex : Calculu
   · ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule060ArccotOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule060ArccotOfLinearInCothReduction.heads rubi05_03_07Rule060ArccotOfLinearInCothReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule060ArccotOfLinearInCothReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule060ArccotOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule060ArccotOfLinearInCothReduction.heads rubi05_03_07Rule060ArccotOfLinearInCothReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule060ArccotOfLinearInCothReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_07Rule060ArccotOfLinearInCothReduction.heads) (by simp [rubi05_03_07Rule060ArccotOfLinearInCothReduction.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -314,8 +316,8 @@ theorem rubi05_03_07Rule060ArccotOfLinearInCothReduction_holds_complex : Calculu
   · ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule061LinearPowerTimesArctanOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule061LinearPowerTimesArctanOfLinearInTanhReduction.heads rubi05_03_07Rule061LinearPowerTimesArctanOfLinearInTanhReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule061LinearPowerTimesArctanOfLinearInTanhReduction.heads]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule061LinearPowerTimesArctanOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule061LinearPowerTimesArctanOfLinearInTanhReduction.heads rubi05_03_07Rule061LinearPowerTimesArctanOfLinearInTanhReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule061LinearPowerTimesArctanOfLinearInTanhReduction.heads]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     simp only [rubi05_03_07Rule061LinearPowerTimesArctanOfLinearInTanhReduction] at hc ht ⊢
     read_rule at hc ht ⊢
@@ -349,8 +351,8 @@ theorem rubi05_03_07Rule061LinearPowerTimesArctanOfLinearInTanhReduction_holds_c
     ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule062LinearPowerTimesArccotOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule062LinearPowerTimesArccotOfLinearInTanhReduction.heads rubi05_03_07Rule062LinearPowerTimesArccotOfLinearInTanhReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule062LinearPowerTimesArccotOfLinearInTanhReduction.heads]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule062LinearPowerTimesArccotOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule062LinearPowerTimesArccotOfLinearInTanhReduction.heads rubi05_03_07Rule062LinearPowerTimesArccotOfLinearInTanhReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule062LinearPowerTimesArccotOfLinearInTanhReduction.heads]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     simp only [rubi05_03_07Rule062LinearPowerTimesArccotOfLinearInTanhReduction] at hc ht ⊢
     read_rule at hc ht ⊢
@@ -384,8 +386,8 @@ theorem rubi05_03_07Rule062LinearPowerTimesArccotOfLinearInTanhReduction_holds_c
     ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReduction.heads rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReduction.heads]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReduction.heads rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReduction.heads]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     simp only [rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReduction] at hc ht ⊢
     read_rule at hc ht ⊢
@@ -419,8 +421,8 @@ theorem rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReduction_holds_c
     ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule064LinearPowerTimesArccotOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule064LinearPowerTimesArccotOfLinearInCothReduction.heads rubi05_03_07Rule064LinearPowerTimesArccotOfLinearInCothReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule064LinearPowerTimesArccotOfLinearInCothReduction.heads]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule064LinearPowerTimesArccotOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule064LinearPowerTimesArccotOfLinearInCothReduction.heads rubi05_03_07Rule064LinearPowerTimesArccotOfLinearInCothReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule064LinearPowerTimesArccotOfLinearInCothReduction.heads]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     simp only [rubi05_03_07Rule064LinearPowerTimesArccotOfLinearInCothReduction] at hc ht ⊢
     read_rule at hc ht ⊢
@@ -454,8 +456,8 @@ theorem rubi05_03_07Rule064LinearPowerTimesArccotOfLinearInCothReduction_holds_c
     ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReduction.heads rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReduction.heads rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReduction.heads) (by simp [rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReduction.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -500,8 +502,8 @@ theorem rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReduction_holds_c
     ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReduction.heads rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReduction.heads rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReduction.heads) (by simp [rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReduction.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -546,8 +548,8 @@ theorem rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReduction_holds_c
     ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReduction.heads rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReduction.heads rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReduction.heads) (by simp [rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReduction.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -592,8 +594,8 @@ theorem rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReduction_holds_c
     ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReduction.heads rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
+theorem rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReduction.heads rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReduction.heads, Heads.imaginaryUnit]) (fun E hE => ?_) fun E hE => ?_
   · refine branchCutsAreThin_arctan_of_deriv fun env hc t ht => ?_
     obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReduction.heads) (by simp [rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReduction.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi

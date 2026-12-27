@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedRule035
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticPiComplex
@@ -54,8 +55,8 @@ theorem rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm_b
     simp [evalWithPowers, K.pow_neg_one, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, ha, hb, hc, hd, he', hf]; ring
 
 /-- RUBI 4.5.2.1 #34, over ℂ. -/
-theorem rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm.heads rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
+theorem rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm.heads rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm]) ellipticPi_allHeadsHaveMeaning_complex
     (fun E _ => rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm_branch_cuts_thin_complex E) fun E hE env hcs t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have hv : ∀ n φ m, E.head ⟨"rubi1", "EllipticPi"⟩ [n, φ, m] = _ :=

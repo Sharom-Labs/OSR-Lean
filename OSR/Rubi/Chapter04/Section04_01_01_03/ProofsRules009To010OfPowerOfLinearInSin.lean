@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules001To028
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.Trigonometric
 
@@ -64,7 +66,7 @@ theorem rubi04_01_01_03Rule009TanFourthPowerTimesPowerOfLinearInSinExpansion_hol
 theorem rubi04_01_01_03Rule009TanFourthPowerTimesPowerOfLinearInSinExpansion_holds_real : rubi04_01_01_03Rule009TanFourthPowerTimesPowerOfLinearInSinExpansion.HoldsForAllExponents .real :=
   rubi04_01_01_03Rule009TanFourthPowerTimesPowerOfLinearInSinExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_trig_derivatives Toolkit.real_trig_quotients
 
-theorem rubi04_01_01_03Rule009TanFourthPowerTimesPowerOfLinearInSinExpansion_holds_complex : rubi04_01_01_03Rule009TanFourthPowerTimesPowerOfLinearInSinExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_01_01_03Rule009TanFourthPowerTimesPowerOfLinearInSinExpansion_holds_complex : rubi04_01_01_03Rule009TanFourthPowerTimesPowerOfLinearInSinExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_03Rule009TanFourthPowerTimesPowerOfLinearInSinExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
 
 /-- #10: at `a = b = e = 1`, `f = 0` the integrand is a constant, but the result divides by `f`. -/
@@ -100,7 +102,7 @@ theorem rubi04_01_01_03Rule010PowerOfLinearInSinOverTanSquaredReduction_not_hold
 
 /-- The same constants over `ℂ`. -/
 theorem rubi04_01_01_03Rule010PowerOfLinearInSinOverTanSquaredReduction_not_holds_complex :
-    ¬rubi04_01_01_03Rule010PowerOfLinearInSinOverTanSquaredReduction.HoldsForAllExponents .complex := by
+    ¬rubi04_01_01_03Rule010PowerOfLinearInSinOverTanSquaredReduction.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "f" then 0 else if s = "m" then -(3 * 2⁻¹) else 1
   have hs1 : 0 < Real.sin 1 := Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three])
@@ -244,7 +246,7 @@ theorem rubi04_01_01_03Rule010PowerOfLinearInSinOverTanSquaredReductionNondegene
 theorem rubi04_01_01_03Rule010PowerOfLinearInSinOverTanSquaredReductionNondegenerate_holds_real : rubi04_01_01_03Rule010PowerOfLinearInSinOverTanSquaredReductionNondegenerate.HoldsForAllExponents .real :=
     rubi04_01_01_03Rule010PowerOfLinearInSinOverTanSquaredReductionNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_01_01_03Rule010PowerOfLinearInSinOverTanSquaredReductionNondegenerate_holds_complex : rubi04_01_01_03Rule010PowerOfLinearInSinOverTanSquaredReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_01_03Rule010PowerOfLinearInSinOverTanSquaredReductionNondegenerate_holds_complex : rubi04_01_01_03Rule010PowerOfLinearInSinOverTanSquaredReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_01_01_03Rule010PowerOfLinearInSinOverTanSquaredReductionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end

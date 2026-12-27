@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules044To049AndVersion4_16Rules030To031
 public import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 
 @[expose] public section
@@ -100,7 +102,7 @@ theorem rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormNondegenerate_
 
 /-- RUBI 1.1.1.2 #30 for `n > 0` or `d/(b c - a d) > 0`, over ℂ. -/
 theorem rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormNondegenerate.heads rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormNondegenerate .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormNondegenerate.heads rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Hypergeometric2F1DerivativeLaws.complex (by simp [rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormNondegenerate.heads, rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedForm.heads]) hE)
     (fun u h => by
@@ -190,7 +192,7 @@ theorem rubi01_01_01_02Rule048TwoLinearPowersClosedFormNondegenerate_holds_real 
 
 /-- RUBI release 1.1.1.2 #48 for `b c - a d ≠ 0`, and `n > 0` or `d/(b c - a d) > 0`, over ℂ. -/
 theorem rubi01_01_01_02Rule048TwoLinearPowersClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule048TwoLinearPowersClosedFormNondegenerate.heads rubi01_01_01_02Rule048TwoLinearPowersClosedFormNondegenerate .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule048TwoLinearPowersClosedFormNondegenerate.heads rubi01_01_01_02Rule048TwoLinearPowersClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_02Rule048TwoLinearPowersClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Hypergeometric2F1DerivativeLaws.complex (by simp [rubi01_01_01_02Rule048TwoLinearPowersClosedFormNondegenerate.heads, rubi01_01_01_02Rule048TwoLinearPowersClosedForm.heads]) hE)
     (fun u h => by

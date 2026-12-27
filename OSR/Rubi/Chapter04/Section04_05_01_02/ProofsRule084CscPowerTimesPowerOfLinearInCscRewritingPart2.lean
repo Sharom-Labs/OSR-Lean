@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.OffCutWeights
 import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.WeightedIntegral
@@ -26,8 +28,8 @@ def rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAwayFromBranch
 def rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 theorem rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts.heads rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_off_cuts_of_complexAwayFromLogCut (by decide) (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts.heads rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cuts_of_complexAwayFromLogCut (by decide) (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAwayFromBranchCuts.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t _ e he => by
       obtain rfl := List.mem_singleton.1 he
       refine ⟨.of_forall fun v => by simp [DefinedWithPowers], (hasNonzeroDerivativeNear_sin (env "e")

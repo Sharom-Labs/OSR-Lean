@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules001To042
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.MiscellaneousTrigonometric
 import OSR.Toolkit.ReductionExponent
@@ -244,7 +246,7 @@ theorem rubi04_07_07Rule041XPowerTimesExpTimesSinReductionNondegenerate_holds_of
 theorem rubi04_07_07Rule041XPowerTimesExpTimesSinReductionNondegenerate_holds_real : rubi04_07_07Rule041XPowerTimesExpTimesSinReductionNondegenerate.HoldsForAllExponents .real :=
     rubi04_07_07Rule041XPowerTimesExpTimesSinReductionNondegenerate_holds_of_laws InterpretationLaws.real (.real .none)
 
-theorem rubi04_07_07Rule041XPowerTimesExpTimesSinReductionNondegenerate_holds_complex : rubi04_07_07Rule041XPowerTimesExpTimesSinReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_07_07Rule041XPowerTimesExpTimesSinReductionNondegenerate_holds_complex : rubi04_07_07Rule041XPowerTimesExpTimesSinReductionNondegenerate.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
     rubi04_07_07Rule041XPowerTimesExpTimesSinReductionNondegenerate_holds_of_laws InterpretationLaws.complex (.complex .none)
 
 /-- `rubi04_07_07Rule042XPowerTimesExpTimesCosReduction` where the denominators of the result are not zero. -/
@@ -301,7 +303,7 @@ theorem rubi04_07_07Rule042XPowerTimesExpTimesCosReductionNondegenerate_holds_of
 theorem rubi04_07_07Rule042XPowerTimesExpTimesCosReductionNondegenerate_holds_real : rubi04_07_07Rule042XPowerTimesExpTimesCosReductionNondegenerate.HoldsForAllExponents .real :=
     rubi04_07_07Rule042XPowerTimesExpTimesCosReductionNondegenerate_holds_of_laws InterpretationLaws.real (.real .none)
 
-theorem rubi04_07_07Rule042XPowerTimesExpTimesCosReductionNondegenerate_holds_complex : rubi04_07_07Rule042XPowerTimesExpTimesCosReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_07_07Rule042XPowerTimesExpTimesCosReductionNondegenerate_holds_complex : rubi04_07_07Rule042XPowerTimesExpTimesCosReductionNondegenerate.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
     rubi04_07_07Rule042XPowerTimesExpTimesCosReductionNondegenerate_holds_of_laws InterpretationLaws.complex (.complex .none)
 
 end

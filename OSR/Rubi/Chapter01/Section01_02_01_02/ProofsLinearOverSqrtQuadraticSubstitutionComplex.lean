@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules084To128WithRootsOfQuadraticAndGeneralForms
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.SubstitutionDomain
 
@@ -12,7 +14,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- Instance: `a=b=c=d=e=1` at `x=0`. -/
 theorem rubi01_02_01_02Version4_16Rule097OneOverProductOfLinearAndSqrtQuadraticSubstitution_holds_complex :
-    rubi01_02_01_02Version4_16Rule097OneOverProductOfLinearAndSqrtQuadraticSubstitution.HoldsForAllExponents .complex := by
+    rubi01_02_01_02Version4_16Rule097OneOverProductOfLinearAndSqrtQuadraticSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine InterpretationLaws.complex.substitution_holds_of_symbolic_derivative _ _ rfl rfl (by decide)
     fun env hc t hF _ => ?_
   simp only [rubi01_02_01_02Version4_16Rule097OneOverProductOfLinearAndSqrtQuadraticSubstitution] at hc hF ⊢

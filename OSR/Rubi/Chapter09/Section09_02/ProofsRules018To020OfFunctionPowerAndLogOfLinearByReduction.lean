@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_02.StatedRules001To020
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReadsDerivative
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.Nonconstant
@@ -57,8 +59,8 @@ theorem rubi09_02Rule018FunctionPowerTimesLogOfLinearReduction_holds_real : Calc
     rubi09_02Rule018FunctionPowerTimesLogOfLinearReduction_holds_of_laws (.realWithHeads E) (LogDerivativeLaws.real_with_heads E) (derivativeHeadHasItsMeaning_real (by simp [rubi09_02Rule018FunctionPowerTimesLogOfLinearReduction.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule018FunctionPowerTimesLogOfLinearReduction.heads]) _ rfl)⟩
 
-theorem rubi09_02Rule018FunctionPowerTimesLogOfLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule018FunctionPowerTimesLogOfLinearReduction.heads rubi09_02Rule018FunctionPowerTimesLogOfLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi09_02Rule018FunctionPowerTimesLogOfLinearReduction.heads, Heads.derivative, Heads.piecewiseLinear])
+theorem rubi09_02Rule018FunctionPowerTimesLogOfLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule018FunctionPowerTimesLogOfLinearReduction.heads rubi09_02Rule018FunctionPowerTimesLogOfLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi09_02Rule018FunctionPowerTimesLogOfLinearReduction.heads, Heads.derivative, Heads.piecewiseLinear])
     (fun E hE => branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (by decide) fun env hc t hw e he => by
       have hb : env "b" ≠ 0 := by
         have := (InterpretationLaws.complexWithHeads E).allConditionsHold_of_conditions hc
@@ -117,8 +119,8 @@ theorem rubi09_02Rule020FunctionPowerTimesLinearPowerTimesLogOfLinearReduction_h
     rubi09_02Rule020FunctionPowerTimesLinearPowerTimesLogOfLinearReduction_holds_of_laws (.realWithHeads E) (LogDerivativeLaws.real_with_heads E) (derivativeHeadHasItsMeaning_real (by simp [rubi09_02Rule020FunctionPowerTimesLinearPowerTimesLogOfLinearReduction.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule020FunctionPowerTimesLinearPowerTimesLogOfLinearReduction.heads]) _ rfl)⟩
 
-theorem rubi09_02Rule020FunctionPowerTimesLinearPowerTimesLogOfLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule020FunctionPowerTimesLinearPowerTimesLogOfLinearReduction.heads rubi09_02Rule020FunctionPowerTimesLinearPowerTimesLogOfLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi09_02Rule020FunctionPowerTimesLinearPowerTimesLogOfLinearReduction.heads, Heads.derivative, Heads.piecewiseLinear])
+theorem rubi09_02Rule020FunctionPowerTimesLinearPowerTimesLogOfLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule020FunctionPowerTimesLinearPowerTimesLogOfLinearReduction.heads rubi09_02Rule020FunctionPowerTimesLinearPowerTimesLogOfLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi09_02Rule020FunctionPowerTimesLinearPowerTimesLogOfLinearReduction.heads, Heads.derivative, Heads.piecewiseLinear])
     (fun E hE => branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (by decide) fun env hc t hw e he => by
       have hb : env "b" ≠ 0 := by
         have := (InterpretationLaws.complexWithHeads E).allConditionsHold_of_conditions hc

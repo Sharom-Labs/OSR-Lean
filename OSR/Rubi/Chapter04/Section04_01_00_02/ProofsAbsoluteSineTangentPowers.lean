@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_02.StatedRules001To025
 public import OSR.Toolkit.RealSineTangentFactors
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealPowerValues
 
 /-! # Combine the sine and tangent powers on the whole source domain. -/
@@ -51,7 +53,7 @@ def rubi04_01_00_02Rule013SinPowerTimesTanPowerRewritingAbsoluteBase : CalculusR
   realPowerFactorRule rubi04_01_00_02Rule013SinPowerTimesTanPowerRewriting sineTangentFactor sineTangentMagnitude none
 
 theorem rubi04_01_00_02Rule013SinPowerTimesTanPowerRewritingAbsoluteBase_holds_real :
-    rubi04_01_00_02Rule013SinPowerTimesTanPowerRewritingAbsoluteBase.HoldsForAllExponents .real :=
+    rubi04_01_00_02Rule013SinPowerTimesTanPowerRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   realPowerFactorRule_holds _ _ _ _ rfl rfl rfl (by decide) sine_tangent_factor_replacement
 
 theorem rubi04_01_00_02Rule013SinPowerTimesTanPowerRewritingAbsoluteBase_instance :
@@ -63,7 +65,7 @@ def rubi04_01_00_02Rule014SinPowerTimesTanPowerRewritingAbsoluteBase : CalculusR
   realPowerFactorRule rubi04_01_00_02Rule014SinPowerTimesTanPowerRewriting sineTangentFactor sineTangentMagnitude none
 
 theorem rubi04_01_00_02Rule014SinPowerTimesTanPowerRewritingAbsoluteBase_holds_real :
-    rubi04_01_00_02Rule014SinPowerTimesTanPowerRewritingAbsoluteBase.HoldsForAllExponents .real :=
+    rubi04_01_00_02Rule014SinPowerTimesTanPowerRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   realPowerFactorRule_holds _ _ _ _ rfl rfl rfl (by decide) sine_tangent_factor_replacement
 
 theorem rubi04_01_00_02Rule014SinPowerTimesTanPowerRewritingAbsoluteBase_instance :

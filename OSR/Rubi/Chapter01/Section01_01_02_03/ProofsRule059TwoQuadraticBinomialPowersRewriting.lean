@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules022To059
 public import OSR.Toolkit.LocallyConstantScale
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public section
@@ -51,8 +53,8 @@ theorem rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting_holds_real : C
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting.heads rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))))
+theorem rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting.heads rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting .complex :=
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))))
       (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))))
       (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))
         (.pow (.var "a") (.int (-1)))))
@@ -62,5 +64,7 @@ theorem rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting_holds_complex 
       (.var "p")
     (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting.heads]) (fun E => rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting_integrand_splits (InterpretationLaws.complexWithHeads E))
     fun E => rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (equalValuesAwayFromCut_complex E _ _)
+
+theorem rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting.heads rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) rubi01_01_02_03Rule059TwoQuadraticBinomialPowersRewriting_holds_off_all_cuts
 
 end OSR.Rubi

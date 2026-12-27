@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter05.Section05_03_01.StatedRules001To010
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
@@ -225,7 +227,7 @@ theorem rubi05_03_01Rule009PowerOfLinearInArctanOfXPowerUnevaluated_holds_of_law
 theorem rubi05_03_01Rule009PowerOfLinearInArctanOfXPowerUnevaluated_holds_real : rubi05_03_01Rule009PowerOfLinearInArctanOfXPowerUnevaluated.HoldsForAllExponents .real :=
   rubi05_03_01Rule009PowerOfLinearInArctanOfXPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi05_03_01Rule009PowerOfLinearInArctanOfXPowerUnevaluated_holds_complex : rubi05_03_01Rule009PowerOfLinearInArctanOfXPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi05_03_01Rule009PowerOfLinearInArctanOfXPowerUnevaluated_holds_complex : rubi05_03_01Rule009PowerOfLinearInArctanOfXPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_03_01Rule009PowerOfLinearInArctanOfXPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -243,7 +245,7 @@ theorem rubi05_03_01Rule010PowerOfLinearInArccotOfXPowerUnevaluated_holds_of_law
 theorem rubi05_03_01Rule010PowerOfLinearInArccotOfXPowerUnevaluated_holds_real : rubi05_03_01Rule010PowerOfLinearInArccotOfXPowerUnevaluated.HoldsForAllExponents .real :=
   rubi05_03_01Rule010PowerOfLinearInArccotOfXPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi05_03_01Rule010PowerOfLinearInArccotOfXPowerUnevaluated_holds_complex : rubi05_03_01Rule010PowerOfLinearInArccotOfXPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi05_03_01Rule010PowerOfLinearInArccotOfXPowerUnevaluated_holds_complex : rubi05_03_01Rule010PowerOfLinearInArccotOfXPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_03_01Rule010PowerOfLinearInArccotOfXPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end

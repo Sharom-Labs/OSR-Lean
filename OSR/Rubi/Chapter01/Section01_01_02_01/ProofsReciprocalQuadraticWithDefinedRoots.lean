@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_01.Lemmas.ReciprocalSquare
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.LocallyConstantSlope
@@ -72,9 +73,9 @@ def rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedFormWithDefinedRoots : C
 
 def rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedFormWithDefinedRoots.heads : List HeadSemantics := []
 
-theorem rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedFormWithDefinedRoots_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedFormWithDefinedRoots.heads rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedFormWithDefinedRoots .complex := by
-  refine Section01_01_02_01.holdsForAllExponentsWithHeads_reciprocal_quadratic_of_hasDerivAt rfl rfl rfl rfl rfl (by simp [rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedForm])
+theorem rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedFormWithDefinedRoots_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedFormWithDefinedRoots.heads rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedFormWithDefinedRoots .complex := by
+  refine Section01_01_02_01.holdsOffAllCutsWithHeads_reciprocal_quadratic_of_hasDerivAt rfl rfl rfl rfl rfl (by simp [rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedForm])
     (by simp [rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedForm]) fun E env hc a0 b0 t h => ?_
   simp only [rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedForm, List.forall_mem_cons, ConditionHoldsWithPowers] at hc
   slope_values [rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedFormWithDefinedRoots] at hc ⊢
@@ -93,9 +94,9 @@ theorem rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedFormWithDefinedRoots
     (by rw [ea']; field_simp) h
   exact ⟨h1.mono fun v hv => ⟨⟨⟨.inl ma, .inl mb⟩, mul_ne_zero na nb⟩, ⟨.inl mb, .inl ma, na⟩, hv⟩, h2⟩
 
-theorem rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedFormWithDefinedRoots_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedFormWithDefinedRoots.heads rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedFormWithDefinedRoots .complex := by
-  refine Section01_01_02_01.holdsForAllExponentsWithHeads_reciprocal_quadratic_of_hasDerivAt rfl rfl rfl rfl rfl (by simp [rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedForm])
+theorem rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedFormWithDefinedRoots_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedFormWithDefinedRoots.heads rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedFormWithDefinedRoots .complex := by
+  refine Section01_01_02_01.holdsOffAllCutsWithHeads_reciprocal_quadratic_of_hasDerivAt rfl rfl rfl rfl rfl (by simp [rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedForm])
     (by simp [rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedForm]) fun E env hc a0 b0 t h => ?_
   simp only [rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedForm, List.forall_mem_cons, ConditionHoldsWithPowers] at hc
   slope_values [rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedFormWithDefinedRoots] at hc ⊢
@@ -111,9 +112,9 @@ theorem rubi01_01_02_01Rule012OneOverQuadraticBinomialClosedFormWithDefinedRoots
     (by field_simp) h
   exact ⟨h1.mono fun v hv => ⟨⟨⟨b0, .inl mc⟩, a0⟩, ⟨⟨b0, .inl mc⟩, nc⟩, hv⟩, h2⟩
 
-theorem rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedFormWithDefinedRoots_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedFormWithDefinedRoots.heads rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedFormWithDefinedRoots .complex := by
-  refine Section01_01_02_01.holdsForAllExponentsWithHeads_reciprocal_quadratic_of_hasDerivAt rfl rfl rfl rfl rfl (by simp [rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedForm])
+theorem rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedFormWithDefinedRoots_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedFormWithDefinedRoots.heads rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedFormWithDefinedRoots .complex := by
+  refine Section01_01_02_01.holdsOffAllCutsWithHeads_reciprocal_quadratic_of_hasDerivAt rfl rfl rfl rfl rfl (by simp [rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedForm])
     (by simp [rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedForm]) fun E env hc a0 b0 t h => ?_
   simp only [rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedForm, List.forall_mem_cons, ConditionHoldsWithPowers] at hc
   slope_values [rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedFormWithDefinedRoots] at hc ⊢
@@ -132,9 +133,9 @@ theorem rubi01_01_02_01Rule013OneOverQuadraticBinomialClosedFormWithDefinedRoots
     (by rw [ea']; field_simp) h
   exact ⟨h1.mono fun v hv => ⟨⟨⟨.inl ma, .inl mb⟩, mul_ne_zero na nb⟩, ⟨.inl mb, .inl ma, na⟩, hv⟩, h2⟩
 
-theorem rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedFormWithDefinedRoots_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedFormWithDefinedRoots.heads rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedFormWithDefinedRoots .complex := by
-  refine Section01_01_02_01.holdsForAllExponentsWithHeads_reciprocal_quadratic_of_hasDerivAt rfl rfl rfl rfl rfl (by simp [rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedForm])
+theorem rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedFormWithDefinedRoots_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedFormWithDefinedRoots.heads rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedFormWithDefinedRoots .complex := by
+  refine Section01_01_02_01.holdsOffAllCutsWithHeads_reciprocal_quadratic_of_hasDerivAt rfl rfl rfl rfl rfl (by simp [rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedForm])
     (by simp [rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedForm]) fun E env hc a0 b0 t h => ?_
   simp only [rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedForm, List.forall_mem_cons, ConditionHoldsWithPowers] at hc
   slope_values [rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedFormWithDefinedRoots] at hc ⊢
@@ -153,9 +154,9 @@ theorem rubi01_01_02_01Rule014OneOverQuadraticBinomialClosedFormWithDefinedRoots
     (by rw [ea']; field_simp) h
   exact ⟨h1.mono fun v hv => ⟨⟨⟨.inl ma, .inl mb⟩, mul_ne_zero na nb⟩, ⟨.inl mb, .inl ma, na⟩, hv⟩, h2⟩
 
-theorem rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedFormWithDefinedRoots_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedFormWithDefinedRoots.heads rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedFormWithDefinedRoots .complex := by
-  refine Section01_01_02_01.holdsForAllExponentsWithHeads_reciprocal_quadratic_of_hasDerivAt rfl rfl rfl rfl rfl (by simp [rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedForm])
+theorem rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedFormWithDefinedRoots_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedFormWithDefinedRoots.heads rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedFormWithDefinedRoots .complex := by
+  refine Section01_01_02_01.holdsOffAllCutsWithHeads_reciprocal_quadratic_of_hasDerivAt rfl rfl rfl rfl rfl (by simp [rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedForm])
     (by simp [rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedForm]) fun E env hc a0 b0 t h => ?_
   simp only [rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedFormWithDefinedRoots, rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedForm, List.forall_mem_cons, ConditionHoldsWithPowers] at hc
   slope_values [rubi01_01_02_01Rule015OneOverQuadraticBinomialClosedFormWithDefinedRoots] at hc ⊢

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsLinearWeightedNestedRoot
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearWeightedNestedRoot
 
@@ -61,7 +63,7 @@ private theorem lin_square_read_real (v : String → ℝ) (x : ℝ) (hh : v "h" 
     hh, he, hQ, hU, linearWeightedSquarePrimitive, ← sub_eq_add_neg, mul_assoc]
 
 private theorem lin_square_holds_real (useCopy : Bool) :
-    (nestedLinearSquare (if useCopy then copyRule else original)).HoldsForAllExponents .real := by
+    (nestedLinearSquare (if useCopy then copyRule else original)).HoldsOffAllCuts .real := by
   suffices AntiderivativeHoldsForAllExponents .real PowerExtension.real "x"
       (nestedLinearSquare (if useCopy then copyRule else original)).conditions (copyRule).body nestedLinearSquareResult by
     cases useCopy <;> exact this
@@ -263,7 +265,7 @@ private theorem lin_real_regular_k_pos {A E B f x V : ℝ}
       (fun hn => (not_lt_of_ge hU hn.1).elim)
 
 private theorem lin_real_chart_holds (chart : RealLinearChart) (useCopy : Bool) :
-    (nestedLinearReal (if useCopy then copyRule else original) chart).HoldsForAllExponents .real := by
+    (nestedLinearReal (if useCopy then copyRule else original) chart).HoldsOffAllCuts .real := by
   let r := if useCopy then copyRule else original
   suffices AntiderivativeHoldsForAllExponents .real PowerExtension.real "x"
       (nestedLinearReal r chart).conditions (copyRule).body (nestedLinearReal r chart).result by
@@ -430,7 +432,7 @@ def rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCentered
   nestedLinearReal original .ordinary
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredRealNonzeroRoot_holds_real :
-    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredRealNonzeroRoot.HoldsForAllExponents .real :=
+    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredRealNonzeroRoot.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   lin_real_chart_holds .ordinary false
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredRealNonzeroRoot_applies_real :
@@ -443,7 +445,7 @@ def rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCentered
   nestedLinearReal original .regular
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredRealRegular_holds_real :
-    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredRealRegular.HoldsForAllExponents .real :=
+    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredRealRegular.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   lin_real_chart_holds .regular false
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredRealRegular_applies_real :
@@ -456,7 +458,7 @@ def rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCentered
   nestedLinearReal original .zero
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredRealZeroConstant_holds_real :
-    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredRealZeroConstant.HoldsForAllExponents .real :=
+    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredRealZeroConstant.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   lin_real_chart_holds .zero false
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCenteredRealZeroConstant_applies_real :
@@ -479,7 +481,7 @@ def rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom
   nestedLinearReal copyRule .ordinary
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredRealNonzeroRoot_holds_real :
-    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredRealNonzeroRoot.HoldsForAllExponents .real :=
+    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredRealNonzeroRoot.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   lin_real_chart_holds .ordinary true
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredRealNonzeroRoot_applies_real :
@@ -492,7 +494,7 @@ def rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom
   nestedLinearReal copyRule .regular
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredRealRegular_holds_real :
-    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredRealRegular.HoldsForAllExponents .real :=
+    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredRealRegular.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   lin_real_chart_holds .regular true
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredRealRegular_applies_real :
@@ -505,7 +507,7 @@ def rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom
   nestedLinearReal copyRule .zero
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredRealZeroConstant_holds_real :
-    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredRealZeroConstant.HoldsForAllExponents .real :=
+    rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredRealZeroConstant.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   lin_real_chart_holds .zero true
 
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03CenteredRealZeroConstant_applies_real :

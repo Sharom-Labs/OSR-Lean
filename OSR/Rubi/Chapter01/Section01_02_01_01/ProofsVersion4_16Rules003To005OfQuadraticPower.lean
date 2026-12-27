@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules001To025AndVersion4_16Rules002To012
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter01.Section01_02_01_01.ProofsRules001To025AndVersion4_16Rules003To005OfQuadraticPower -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -55,7 +57,7 @@ theorem rubi01_02_01_01Version4_16Rule005QuadraticPowerReduction_holds_of_laws [
 
 theorem rubi01_02_01_01Version4_16Rule005QuadraticPowerReduction_holds_real : rubi01_02_01_01Version4_16Rule005QuadraticPowerReduction.HoldsForAllExponents .real := rubi01_02_01_01Version4_16Rule005QuadraticPowerReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_02_01_01Version4_16Rule005QuadraticPowerReduction_holds_complex : rubi01_02_01_01Version4_16Rule005QuadraticPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_01Version4_16Rule005QuadraticPowerReduction_holds_complex : rubi01_02_01_01Version4_16Rule005QuadraticPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi01_02_01_01Version4_16Rule005QuadraticPowerReduction_holds_of_laws InterpretationLaws.complex .complex
 
 theorem rubi01_02_01_01Version4_16Rule003QuadraticPowerClosedForm_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -96,7 +98,7 @@ theorem rubi01_02_01_01Version4_16Rule003QuadraticPowerClosedForm_holds_of_laws 
 theorem rubi01_02_01_01Version4_16Rule003QuadraticPowerClosedForm_holds_real : rubi01_02_01_01Version4_16Rule003QuadraticPowerClosedForm.HoldsForAllExponents .real :=
     (rubi01_02_01_01Version4_16Rule003QuadraticPowerClosedForm_holds_of_laws InterpretationLaws.real).antiderivative_holds_of_no_integrals
 
-theorem rubi01_02_01_01Version4_16Rule003QuadraticPowerClosedForm_holds_complex : rubi01_02_01_01Version4_16Rule003QuadraticPowerClosedForm.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_01Version4_16Rule003QuadraticPowerClosedForm_holds_complex : rubi01_02_01_01Version4_16Rule003QuadraticPowerClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     (rubi01_02_01_01Version4_16Rule003QuadraticPowerClosedForm_holds_of_laws InterpretationLaws.complex).antiderivative_holds_of_no_integrals
 
 end OSR.Rubi

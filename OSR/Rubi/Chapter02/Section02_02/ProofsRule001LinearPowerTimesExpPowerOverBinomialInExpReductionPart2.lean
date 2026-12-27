@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_02.StatedRule001
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter02.Section02_02.ProofsRule001LinearPowerTimesExpPowerOverBinomialInExpReduction

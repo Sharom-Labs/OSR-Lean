@@ -1,7 +1,7 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules015To099
-public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.IntegerLiterals
@@ -113,10 +113,21 @@ theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReducti
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction.heads rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction .complex :=
+theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction.heads rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+open OSR.Calculus in
+/-- `rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction.withConstantsOffCut with id := "integration.rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionWithConstantsOffCut" }
+
+/-- The heads of `rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionWithConstantsOffCut`. -/
+noncomputable def rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction.heads
+
+theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction.heads]) rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction_holds_off_all_cuts
 
 theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P)
  :
@@ -209,10 +220,21 @@ theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction_holds_real :
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction.heads rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction .complex :=
+theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction.heads rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+open OSR.Calculus in
+/-- `rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction.withConstantsOffCut with id := "integration.rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionWithConstantsOffCut" }
+
+/-- The heads of `rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionWithConstantsOffCut`. -/
+noncomputable def rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction.heads
+
+theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction.heads]) rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction_holds_off_all_cuts
 
 theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P)
  :
@@ -317,10 +339,21 @@ theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReducti
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction.heads rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction .complex :=
+theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction.heads rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+open OSR.Calculus in
+/-- `rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction.withConstantsOffCut with id := "integration.rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionWithConstantsOffCut" }
+
+/-- The heads of `rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionWithConstantsOffCut`. -/
+noncomputable def rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction.heads
+
+theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction.heads]) rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction_holds_off_all_cuts
 
 theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P)
  :
@@ -425,9 +458,20 @@ theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction_holds_real :
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction.heads rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction .complex :=
+theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction.heads rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+open OSR.Calculus in
+/-- `rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction.withConstantsOffCut with id := "integration.rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionWithConstantsOffCut" }
+
+/-- The heads of `rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionWithConstantsOffCut`. -/
+noncomputable def rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction.heads
+
+theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction.heads]) rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction_holds_off_all_cuts
 
 end OSR.Rubi

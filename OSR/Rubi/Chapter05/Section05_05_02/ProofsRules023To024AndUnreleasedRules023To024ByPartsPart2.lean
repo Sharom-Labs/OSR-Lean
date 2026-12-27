@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_05_02.StatedRules023To024AndUnreleasedRules023To024
 public import OSR.Toolkit.InverseSecantFunctions
 public import OSR.Toolkit.OffCutThin
 public import OSR.Toolkit.ReciprocalRoots
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SharedIntegrals
 
 @[expose] public section
@@ -113,7 +115,7 @@ theorem rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconsta
 theorem rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction_branch_cuts_thin_real : rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction.OffCutThinReal rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction.heads := fun _ hE => rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction_branch_cuts_thin_real_of_admits hE
 
 /-- Off the branch cut of `√(u²)`. -/
-theorem rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction.heads rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction .complex :=
+theorem rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction.heads rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨branchCutsAreThin_inverseFunctionOfReciprocalU_complex (f := .arccos) (by decide) (by decide)
         (differentiableHeadHasItsMeaning_complex (by simp [rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_complex (by simp [rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction.heads]) hE) (defined_trigonometric_vTimesInverseFunctionOfReciprocalU (.complexWithHeads E) (by decide) (by decide) (by decide)) fun _ h => List.mem_append_right _ h,
@@ -215,7 +217,7 @@ theorem rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsNonconsta
 theorem rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction_branch_cuts_thin_real : rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction.OffCutThinReal rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction.heads := fun _ hE => rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction_branch_cuts_thin_real_of_admits hE
 
 /-- Off the branch cut of `√(u²)`. -/
-theorem rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction.heads rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction .complex :=
+theorem rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction.heads rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨branchCutsAreThin_inverseFunctionOfReciprocalU_complex (f := .arcsin) (by decide) (by decide)
         (differentiableHeadHasItsMeaning_complex (by simp [rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_complex (by simp [rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction.heads]) hE) (defined_trigonometric_vTimesInverseFunctionOfReciprocalU (.complexWithHeads E) (by decide) (by decide) (by decide)) fun _ h => List.mem_append_right _ h,
@@ -317,7 +319,7 @@ theorem rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPart
 theorem rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction_branch_cuts_thin_real : rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction.OffCutThinReal rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction.heads := fun _ hE => rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction_branch_cuts_thin_real_of_admits hE
 
 /-- Off the branch cut of `√(u²)`. -/
-theorem rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction.heads rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction .complex :=
+theorem rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction.heads rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨branchCutsAreThin_inverseFunctionOfReciprocalU_complex (f := .arccos) (by decide) (by decide)
         (differentiableHeadHasItsMeaning_complex (by simp [rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_complex (by simp [rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsNonconstantFunction.heads]) hE) (defined_trigonometric_vTimesInverseFunctionOfReciprocalU (.complexWithHeads E) (by decide) (by decide) (by decide)) fun _ h => List.mem_append_right _ h,
@@ -419,7 +421,7 @@ theorem rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPart
 theorem rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction_branch_cuts_thin_real : rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction.OffCutThinReal rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction.heads := fun _ hE => rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction_branch_cuts_thin_real_of_admits hE
 
 /-- Off the branch cut of `√(u²)`. -/
-theorem rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction.heads rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction .complex :=
+theorem rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction.heads rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨branchCutsAreThin_inverseFunctionOfReciprocalU_complex (f := .arcsin) (by decide) (by decide)
         (differentiableHeadHasItsMeaning_complex (by simp [rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_complex (by simp [rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsNonconstantFunction.heads]) hE) (defined_trigonometric_vTimesInverseFunctionOfReciprocalU (.complexWithHeads E) (by decide) (by decide) (by decide)) fun _ h => List.mem_append_right _ h,

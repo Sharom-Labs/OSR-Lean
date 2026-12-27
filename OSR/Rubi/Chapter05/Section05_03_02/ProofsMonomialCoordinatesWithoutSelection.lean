@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules005To009WithPowersOfXBySubstitution
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.BranchCutShapes
@@ -76,8 +78,8 @@ theorem rubi05_03_02Rule005PowerOfLinearInArctanOfXPowerOverXSubstitutionWithDen
       (ArctanDerivativeLaws.real_with_heads E) (Toolkit.PowerAlgebraLaws.real_with_heads E)⟩
 
 theorem rubi05_03_02Rule005PowerOfLinearInArctanOfXPowerOverXSubstitutionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule005PowerOfLinearInArctanOfXPowerOverXSubstitutionWithDenominatorConditions.heads rubi05_03_02Rule005PowerOfLinearInArctanOfXPowerOverXSubstitutionWithDenominatorConditions .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide)
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule005PowerOfLinearInArctanOfXPowerOverXSubstitutionWithDenominatorConditions.heads rubi05_03_02Rule005PowerOfLinearInArctanOfXPowerOverXSubstitutionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide)
     (by simp [AllHeadsHaveMeaning, rubi05_03_02Rule005PowerOfLinearInArctanOfXPowerOverXSubstitutionWithDenominatorConditions.heads])
     (fun E _ => branchCutsAreThin_of_parameter_ne_zero_or_mem_slitPlane "c" (branchCutsAreThin_of_moves (by decide))
       fun env h0 _ v hv e he => by
@@ -152,8 +154,8 @@ theorem rubi05_03_02Rule006PowerOfLinearInArccotOfXPowerOverXSubstitutionWithDen
       (ArctanDerivativeLaws.real_with_heads E) (Toolkit.PowerAlgebraLaws.real_with_heads E)⟩
 
 theorem rubi05_03_02Rule006PowerOfLinearInArccotOfXPowerOverXSubstitutionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule006PowerOfLinearInArccotOfXPowerOverXSubstitutionWithDenominatorConditions.heads rubi05_03_02Rule006PowerOfLinearInArccotOfXPowerOverXSubstitutionWithDenominatorConditions .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide)
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule006PowerOfLinearInArccotOfXPowerOverXSubstitutionWithDenominatorConditions.heads rubi05_03_02Rule006PowerOfLinearInArccotOfXPowerOverXSubstitutionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide)
     (by simp [AllHeadsHaveMeaning, rubi05_03_02Rule006PowerOfLinearInArccotOfXPowerOverXSubstitutionWithDenominatorConditions.heads])
     (fun E _ => branchCutsAreThin_of_parameter_ne_zero_or_mem_slitPlane "c" (branchCutsAreThin_of_moves (by decide))
       fun env h0 _ v hv e he => by
@@ -187,7 +189,7 @@ theorem rubi05_03_02Rule015XPowerTimesPowerOfLinearInArctanOfXPowerRewritingWith
   rubi05_03_02Rule015XPowerTimesPowerOfLinearInArctanOfXPowerRewritingWithDenominatorConditions_holds_of_laws (.real)
 
 theorem rubi05_03_02Rule015XPowerTimesPowerOfLinearInArctanOfXPowerRewritingWithDenominatorConditions_holds_complex :
-    rubi05_03_02Rule015XPowerTimesPowerOfLinearInArctanOfXPowerRewritingWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi05_03_02Rule015XPowerTimesPowerOfLinearInArctanOfXPowerRewritingWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_03_02Rule015XPowerTimesPowerOfLinearInArctanOfXPowerRewritingWithDenominatorConditions_holds_of_laws (.complex)
 
 end OSR.Rubi

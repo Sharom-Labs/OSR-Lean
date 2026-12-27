@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_02.StatedRules001To025
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.MonomialCarry
 
 @[expose] public section
@@ -58,7 +60,7 @@ theorem rubi04_01_00_02Rule019SecPowerTimesTanPowerSubstitutionWithParityAndSlop
 theorem rubi04_01_00_02Rule019SecPowerTimesTanPowerSubstitutionWithParityAndSlope_holds_real : CalculusRule.HoldsForAllExponents rubi04_01_00_02Rule019SecPowerTimesTanPowerSubstitutionWithParityAndSlope .real :=
   rubi04_01_00_02Rule019SecPowerTimesTanPowerSubstitutionWithParityAndSlope_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_01_00_02Rule019SecPowerTimesTanPowerSubstitutionWithParityAndSlope_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_00_02Rule019SecPowerTimesTanPowerSubstitutionWithParityAndSlope .complex :=
+theorem rubi04_01_00_02Rule019SecPowerTimesTanPowerSubstitutionWithParityAndSlope_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_00_02Rule019SecPowerTimesTanPowerSubstitutionWithParityAndSlope .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_00_02Rule019SecPowerTimesTanPowerSubstitutionWithParityAndSlope_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end OSR.Rubi

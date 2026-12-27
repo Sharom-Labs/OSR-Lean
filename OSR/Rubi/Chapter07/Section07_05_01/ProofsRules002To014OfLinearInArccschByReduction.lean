@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_05_01.StatedRules001To036
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReciprocalSubstitution
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.ReductionScale
 
@@ -71,7 +73,7 @@ theorem rubi07_05_01Rule002ArccschReduction_holds_of_laws (I : FieldInterpretati
 theorem rubi07_05_01Rule002ArccschReduction_holds_real : rubi07_05_01Rule002ArccschReduction.HoldsForAllExponents .real :=
   rubi07_05_01Rule002ArccschReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real
 
-theorem rubi07_05_01Rule002ArccschReduction_holds_complex : rubi07_05_01Rule002ArccschReduction.HoldsForAllExponents .complex :=
+theorem rubi07_05_01Rule002ArccschReduction_holds_complex : rubi07_05_01Rule002ArccschReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_05_01Rule002ArccschReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
 
 /-- 7.5.1 #8: lowering `m` by 1. -/
@@ -149,7 +151,7 @@ theorem rubi07_05_01Rule008XPowerTimesLinearInArccschReduction_holds_of_laws (I 
 theorem rubi07_05_01Rule008XPowerTimesLinearInArccschReduction_holds_real : rubi07_05_01Rule008XPowerTimesLinearInArccschReduction.HoldsForAllExponents .real :=
   rubi07_05_01Rule008XPowerTimesLinearInArccschReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real
 
-theorem rubi07_05_01Rule008XPowerTimesLinearInArccschReduction_holds_complex : rubi07_05_01Rule008XPowerTimesLinearInArccschReduction.HoldsForAllExponents .complex :=
+theorem rubi07_05_01Rule008XPowerTimesLinearInArccschReduction_holds_complex : rubi07_05_01Rule008XPowerTimesLinearInArccschReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_05_01Rule008XPowerTimesLinearInArccschReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
 
 end
@@ -171,7 +173,7 @@ theorem rubi07_05_01Rule005LinearInArcsechOverXSubstitution_holds_of_laws {𝕜 
 theorem rubi07_05_01Rule005LinearInArcsechOverXSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi07_05_01Rule005LinearInArcsechOverXSubstitution .real :=
   rubi07_05_01Rule005LinearInArcsechOverXSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real PowersOfReciprocalsLaw.real
 
-theorem rubi07_05_01Rule005LinearInArcsechOverXSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi07_05_01Rule005LinearInArcsechOverXSubstitution .complex :=
+theorem rubi07_05_01Rule005LinearInArcsechOverXSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi07_05_01Rule005LinearInArcsechOverXSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi07_05_01Rule005LinearInArcsechOverXSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex PowersOfReciprocalsLaw.complex
 
 theorem rubi07_05_01Rule006LinearInArccschOverXSubstitution_holds_of_laws {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {I : FieldInterpretation 𝕜}
@@ -185,7 +187,7 @@ theorem rubi07_05_01Rule006LinearInArccschOverXSubstitution_holds_of_laws {𝕜 
 theorem rubi07_05_01Rule006LinearInArccschOverXSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi07_05_01Rule006LinearInArccschOverXSubstitution .real :=
   rubi07_05_01Rule006LinearInArccschOverXSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real PowersOfReciprocalsLaw.real
 
-theorem rubi07_05_01Rule006LinearInArccschOverXSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi07_05_01Rule006LinearInArccschOverXSubstitution .complex :=
+theorem rubi07_05_01Rule006LinearInArccschOverXSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi07_05_01Rule006LinearInArccschOverXSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi07_05_01Rule006LinearInArccschOverXSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex PowersOfReciprocalsLaw.complex
 
 end
@@ -248,7 +250,7 @@ theorem rubi07_05_01Rule014LinearPowerTimesLinearInArccschReduction_holds_of_law
 
 theorem rubi07_05_01Rule014LinearPowerTimesLinearInArccschReduction_holds_real : rubi07_05_01Rule014LinearPowerTimesLinearInArccschReduction.HoldsForAllExponents .real := rubi07_05_01Rule014LinearPowerTimesLinearInArccschReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi07_05_01Rule014LinearPowerTimesLinearInArccschReduction_holds_complex : rubi07_05_01Rule014LinearPowerTimesLinearInArccschReduction.HoldsForAllExponents .complex := rubi07_05_01Rule014LinearPowerTimesLinearInArccschReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi07_05_01Rule014LinearPowerTimesLinearInArccschReduction_holds_complex : rubi07_05_01Rule014LinearPowerTimesLinearInArccschReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi07_05_01Rule014LinearPowerTimesLinearInArccschReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end
 

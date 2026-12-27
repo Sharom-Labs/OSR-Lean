@@ -1,12 +1,14 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules001To028
 public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules001To002WithPowersOfCosAndLinearInSin
 public import OSR.Rubi.Chapter04.Section04_03_11.StatedRules001To024
 public import OSR.Rubi.Chapter04.Section04_05_11.StatedRules001To018
 public import OSR.Toolkit.Sine
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.RealLaws
 import OSR.SymbolicDerivative.TwoIntegrals
@@ -196,9 +198,11 @@ theorem rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegener
 theorem rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate_holds_real : rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate.HoldsForAllExponents .real :=
   rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_trig_derivatives Toolkit.real_trig_quotients
 
-theorem rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate_holds_complex : rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate_holds_off_all_cuts : rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_derivatives
     Toolkit.complex_trig_quotients
+
+theorem rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate_holds_complex : rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate_holds_off_all_cuts
 
 end
 
@@ -276,7 +280,7 @@ theorem rubi04_01_01_03Rule002TanPowerTimesPowerOfLinearInSinSubstitution_holds_
 theorem rubi04_01_01_03Rule002TanPowerTimesPowerOfLinearInSinSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_01_01_03Rule002TanPowerTimesPowerOfLinearInSinSubstitution .real :=
   rubi04_01_01_03Rule002TanPowerTimesPowerOfLinearInSinSubstitution_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_01_01_03Rule002TanPowerTimesPowerOfLinearInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_01_03Rule002TanPowerTimesPowerOfLinearInSinSubstitution .complex :=
+theorem rubi04_01_01_03Rule002TanPowerTimesPowerOfLinearInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_01_03Rule002TanPowerTimesPowerOfLinearInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_03Rule002TanPowerTimesPowerOfLinearInSinSubstitution_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end
@@ -287,8 +291,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy_holds_complex : rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "g")) (.int 0))]
+theorem OSR.Rubi.rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy_holds_complex : rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "g")) (.int 0))]
     (by simp [rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy, rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy])
@@ -302,10 +306,10 @@ theorem OSR.Rubi.rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy_
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate_holds_complex
+    rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy_holds_real : rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "g")) (.int 0))]
+theorem OSR.Rubi.rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy_holds_real : rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "g")) (.int 0))]
     (by simp [rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy, rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy])
@@ -318,7 +322,7 @@ theorem OSR.Rubi.rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy_
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate_holds_real
+    rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy_holds_real_integer_exponents : rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopy.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_01_01_03Rule001TanPowerOverLinearInSinExpansionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "g")) (.int 0))]

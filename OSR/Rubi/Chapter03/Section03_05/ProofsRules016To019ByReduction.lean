@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules003To045
 public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.SquareRootCalc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.LawsWithHeads
@@ -150,8 +152,8 @@ theorem rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReduction_holds_real : rubi03
     ring⟩
 
 /-- RUBI 3.5 #9, off the branch cut. -/
-theorem rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReduction_holds_complex : rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReduction.HoldsForAllExponentsWithHeads rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReduction.heads])
+theorem rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReduction_holds_complex : rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReduction.HoldsForAllExponentsWithHeads rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReduction.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have K := PowerDerivativeLaws.complexWithHeads E
@@ -189,8 +191,8 @@ theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReduction_holds_real 
     ring⟩
 
 /-- Rubi 4.17.3.0, 3.5 #17, off the branch cut. -/
-theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReduction_holds_complex : rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReduction.HoldsForAllExponentsWithHeads rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReduction.heads])
+theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReduction_holds_complex : rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReduction.HoldsForAllExponentsWithHeads rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReduction.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have K := PowerDerivativeLaws.complexWithHeads E
@@ -228,8 +230,8 @@ theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy_hol
     ring⟩
 
 /-- RUBI 3.5 #10, off the branch cut. -/
-theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy_holds_complex : rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy.HoldsForAllExponentsWithHeads rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy.heads])
+theorem rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy_holds_complex : rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy.HoldsForAllExponentsWithHeads rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have K := PowerDerivativeLaws.complexWithHeads E
@@ -285,8 +287,8 @@ theorem rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReduction_holds_re
     ring⟩
 
 /-- RUBI 3.5 #11, off the branch cut. -/
-theorem rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReduction_holds_complex : rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReduction.HoldsForAllExponentsWithHeads rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReduction.heads])
+theorem rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReduction_holds_complex : rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReduction.HoldsForAllExponentsWithHeads rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReduction.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have K := PowerDerivativeLaws.complexWithHeads E
@@ -360,8 +362,8 @@ theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReduction_
     ring⟩
 
 /-- Rubi 4.17.3.0, 3.5 #19, off the branch cut. -/
-theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReduction_holds_complex : rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReduction.HoldsForAllExponentsWithHeads rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReduction.heads])
+theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReduction_holds_complex : rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReduction.HoldsForAllExponentsWithHeads rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReduction.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have K := PowerDerivativeLaws.complexWithHeads E
@@ -435,8 +437,8 @@ theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionL
     ring⟩
 
 /-- RUBI 3.5 #12, off the branch cut. -/
-theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy_holds_complex : rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy.HoldsForAllExponentsWithHeads rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy.heads])
+theorem rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy_holds_complex : rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy.HoldsForAllExponentsWithHeads rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule019XPowerTimesLogOfSumOfXAndSqrtQuadraticBinomialReductionListCopy.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have K := PowerDerivativeLaws.complexWithHeads E

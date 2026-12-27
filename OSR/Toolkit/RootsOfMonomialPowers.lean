@@ -454,7 +454,7 @@ theorem exists_sign_of_pow_pos {E : HeadInterpretation ℝ} {q t : ℝ} (h1 : (P
 
 /-- A complex substitution rule with heads and without cuts, for functions with the listed meanings. -/
 theorem substitutionHolds_of_admits_complex {r : CalculusRule} {hs : List HeadSemantics} {E : HeadInterpretation ℂ} (hE : E.Admits HeadSemantics.complex hs)
-    (hr : r.shape = .antiderivSubst ∧ r.excluded = [] ∧ r.offCutComplex = []) (h : r.HoldsForAllExponentsWithHeads hs .complex) :
+    (hr : r.shape = .antiderivSubst ∧ r.excluded = [] ∧ r.offCutComplex = []) (h : r.HoldsOffAllCutsWithHeads hs .complex) :
     SubstitutionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
       r.x r.conditions r.body r.result r.integrals r.substs := by
   have h4 := h.2 E hE

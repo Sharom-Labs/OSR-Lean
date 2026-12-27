@@ -14,7 +14,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 -- The two powers have the same logarithmic derivative: the variable factor
 -- of both bases is the same affine function, and the scale is constant.
 macro "opposite_affine_chart" r:ident heads:ident a:term:max b:term:max q:term:max scale:term : tactic => `(tactic| (
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, $heads:ident]) ?_ (.inl rfl) ?_
   · intro E
     refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_

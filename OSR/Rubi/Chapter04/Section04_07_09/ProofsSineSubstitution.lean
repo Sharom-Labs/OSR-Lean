@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules032To079WithSinOrCosOfFunctionOrReciprocal
 public import OSR.Toolkit.SubstitutionDomain
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule026LinearPowerTimesSinPowerTimesCosPowerOverLinearInCosExpansion -- shake: keep (proof discovery)
@@ -11,6 +12,7 @@ import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule047PowerOfSinOfOneOverLinear
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule048PowerOfCosOfOneOverLinearSubstitution -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules031To032OfLinearPowerByExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules049To050WithPowersOfCosOrSinOfQuotientOfLinearByLinearBySubstitution -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSubstitution
 
 @[expose] public section
@@ -100,7 +102,7 @@ theorem rubi04_07_09Rule049PowerOfSinOfQuotientOfLinearByLinearSubstitution_hold
     | exact .inr (.inl (by simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; grind))
     | exact .inr (.inl (by grind))
 
-theorem rubi04_07_09Rule049PowerOfSinOfQuotientOfLinearByLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_07_09Rule049PowerOfSinOfQuotientOfLinearByLinearSubstitution .complex :=
+theorem rubi04_07_09Rule049PowerOfSinOfQuotientOfLinearByLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_07_09Rule049PowerOfSinOfQuotientOfLinearByLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_09Rule049PowerOfSinOfQuotientOfLinearByLinearSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 theorem rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitution_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -182,7 +184,7 @@ theorem rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitution_hold
     | exact .inr (.inl (by simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; grind))
     | exact .inr (.inl (by grind))
 
-theorem rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitution .complex :=
+theorem rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 end OSR.Rubi

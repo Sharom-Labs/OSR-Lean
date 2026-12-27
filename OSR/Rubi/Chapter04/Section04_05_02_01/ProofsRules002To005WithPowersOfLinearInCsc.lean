@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedRules002To046
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.CosecantReduction
 import OSR.Toolkit.SubstitutionRule
@@ -83,7 +85,7 @@ theorem rubi04_05_02_01Rule002TwoPowersOfLinearInCscRewriting_holds_of_laws [Cha
 theorem rubi04_05_02_01Rule002TwoPowersOfLinearInCscRewriting_holds_real : rubi04_05_02_01Rule002TwoPowersOfLinearInCscRewriting.HoldsForAllExponents .real :=
   rubi04_05_02_01Rule002TwoPowersOfLinearInCscRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_05_02_01Rule002TwoPowersOfLinearInCscRewriting_holds_complex : rubi04_05_02_01Rule002TwoPowersOfLinearInCscRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_05_02_01Rule002TwoPowersOfLinearInCscRewriting_holds_complex : rubi04_05_02_01Rule002TwoPowersOfLinearInCscRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_02_01Rule002TwoPowersOfLinearInCscRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end
@@ -179,7 +181,7 @@ theorem rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReduction_
       env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 5) rfl))⟩,
     ((rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (.realWithHeads E)).holds_away_from_excluded_expression _)⟩⟩
 
-theorem rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReduction.heads rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReduction .complex :=
+theorem rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReduction.heads rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by
       simp [AllHeadsHaveMeaning, rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReduction.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_cosecant_sum
         (TrigAndExpLaws.complexWithHeads E) (by decide) (by decide) (by decide)
@@ -272,7 +274,7 @@ theorem rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReduction_
       env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 5) rfl))⟩,
     ((rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (.realWithHeads E)).holds_away_from_excluded_expression _)⟩⟩
 
-theorem rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReduction.heads rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReduction .complex :=
+theorem rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReduction.heads rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by
       simp [AllHeadsHaveMeaning, rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReduction.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_cosecant_sum
         (TrigAndExpLaws.complexWithHeads E) (by decide) (by decide) (by decide)

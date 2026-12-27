@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_05.StatedRules001To032
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -34,7 +36,7 @@ theorem rubi07_01_05Rule013LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLin
   rubi07_01_05Rule013LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingWithoutSelectionTests_holds_of_laws .real
 
 theorem rubi07_01_05Rule013LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingWithoutSelectionTests_holds_complex :
-    rubi07_01_05Rule013LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingWithoutSelectionTests.HoldsForAllExponents .complex :=
+    rubi07_01_05Rule013LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingWithoutSelectionTests.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_01_05Rule013LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingWithoutSelectionTests_holds_of_laws .complex
 
 end OSR.Rubi

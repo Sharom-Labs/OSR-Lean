@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules032To097AndVersion4_16Rules028To030WithFunctionsInPlaceOfConstants
 public import OSR.Toolkit.ArbitraryFunctions
 public import OSR.Toolkit.BasePowers
 public import OSR.Toolkit.FactorOfArbitraryFunction
 public import OSR.Toolkit.RewrittenFunctions
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 
 @[expose] public section
 
@@ -53,8 +55,8 @@ theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingFunctionVaria
   exact ⟨⟨hd _ _ hc, hc, hd _ _ hz⟩, by ring⟩
 
 theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingFunctionVariables.heads
-    rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_constants (us := ["u", "v", "z"])
+    rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constants (us := ["u", "v", "z"])
       (F := .app2 .mul (.var "u") (.pow (.var "F") (.app2 .mul (.var "a")
       (.app2 .add (.var "v") (.app2 .mul (.var "b") (.app1 .ln (.var "z")))))))
     (ints := [("I1", .app2 .mul (.app2 .mul (.var "u")
@@ -90,10 +92,10 @@ theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExpone
   rw [Section02_03.pow_mul_add_ln L X hf hz]
   exact ⟨⟨hd _ _ hf hr, hf, hk ▸ L.pow.int_defined z k (h0 z hz)⟩, by ring⟩
 
-theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads
     rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables.heads rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables
     .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constants (us := ["u", "v", "z"])
+  holdsOffAllCutsWithHeads_complex_of_constants (us := ["u", "v", "z"])
       (F := .app2 .mul (.var "u") (.pow (.var "F") (.app2 .mul (.var "a")
       (.app2 .add (.var "v") (.app2 .mul (.var "b") (.app1 .ln (.var "z")))))))
     (ints := [("I1", .app2 .mul (.app2 .mul (.var "u")
@@ -102,6 +104,17 @@ theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExpone
     (by decide) (by decide) {} fun E => rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables_constants
         (.complexWithHeads E) PowEqExpMulLnLaw.complex (fun _ h => h)
       fun _ _ h h' => .inl (h'.2.resolve_right h)
+
+open OSR.Calculus in
+/-- `rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariablesWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables.withConstantsOffCut with id := "integration.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariablesWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariablesWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariablesWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables.heads
+
+theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariablesWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariablesWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariablesWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables.heads]) rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables_holds_off_all_cuts
 
 /-- `F^(n v) = (F^v)^n` over ℝ where `F^n` and `F^v` have values. -/
 theorem Section02_03.rpow_mul_of_rpow_defined {F n v : ℝ} (hn : 0 < F ∨ (F ≠ 0 ∧ ∃ k : ℤ, n = k))
@@ -156,67 +169,111 @@ theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingFunctionVariab
     linear_combination A * u * inv_mul_cancel₀ (show B ≠ 0 from k4)
 
 theorem rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables.heads
-    rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
-theorem rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables.heads
+theorem rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables.heads
     rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
+
+open OSR.Calculus in
+/-- `rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariablesWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables.withConstantsOffCut with id := "integration.rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariablesWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariablesWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariablesWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables.heads
+
+theorem rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariablesWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariablesWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariablesWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables.heads] <;> decide) rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables_holds_off_all_cuts
 
 theorem rubi02_03Rule034PolynomialTimesExpOfBinomialInLinearUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule034PolynomialTimesExpOfBinomialInLinearUnevaluatedFunctionVariables.heads
-    rubi02_03Rule034PolynomialTimesExpOfBinomialInLinearUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi02_03Rule034PolynomialTimesExpOfBinomialInLinearUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
-theorem rubi02_03Rule034PolynomialTimesExpOfBinomialInLinearUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule034PolynomialTimesExpOfBinomialInLinearUnevaluatedFunctionVariables.heads
+theorem rubi02_03Rule034PolynomialTimesExpOfBinomialInLinearUnevaluatedFunctionVariables_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule034PolynomialTimesExpOfBinomialInLinearUnevaluatedFunctionVariables.heads
     rubi02_03Rule034PolynomialTimesExpOfBinomialInLinearUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariables.heads
-    rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
-theorem rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariables.heads
+theorem rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariables_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariables.heads
     rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
+
+open OSR.Calculus in
+/-- `rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariables`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariablesWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariables.withConstantsOffCut with id := "integration.rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariablesWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariablesWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariablesWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariables.heads
+
+theorem rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariablesWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariablesWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariablesWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariables.heads] <;> decide) rubi02_03Rule042ExpOfQuadraticUnevaluatedFunctionVariables_holds_off_all_cuts
 
 theorem rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariables.heads
-    rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
-theorem rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariables.heads
+theorem rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariables_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariables.heads
     rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
+
+open OSR.Calculus in
+/-- `rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariables`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariablesWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariables.withConstantsOffCut with id := "integration.rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariablesWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariablesWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariablesWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariables.heads
+
+theorem rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariablesWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariablesWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariablesWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariables.heads] <;> decide) rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedFunctionVariables_holds_off_all_cuts
 
 theorem rubi02_03Rule060ExpTimesPowerOfLinearInExpUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule060ExpTimesPowerOfLinearInExpUnevaluatedFunctionVariables.heads
-    rubi02_03Rule060ExpTimesPowerOfLinearInExpUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi02_03Rule060ExpTimesPowerOfLinearInExpUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
-theorem rubi02_03Rule060ExpTimesPowerOfLinearInExpUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule060ExpTimesPowerOfLinearInExpUnevaluatedFunctionVariables.heads
+theorem rubi02_03Rule060ExpTimesPowerOfLinearInExpUnevaluatedFunctionVariables_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule060ExpTimesPowerOfLinearInExpUnevaluatedFunctionVariables.heads
     rubi02_03Rule060ExpTimesPowerOfLinearInExpUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi02_03Rule069TwoExpsTimesPowerOfLinearInExpUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule069TwoExpsTimesPowerOfLinearInExpUnevaluatedFunctionVariables.heads
-    rubi02_03Rule069TwoExpsTimesPowerOfLinearInExpUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi02_03Rule069TwoExpsTimesPowerOfLinearInExpUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
-theorem rubi02_03Rule069TwoExpsTimesPowerOfLinearInExpUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule069TwoExpsTimesPowerOfLinearInExpUnevaluatedFunctionVariables.heads
+theorem rubi02_03Rule069TwoExpsTimesPowerOfLinearInExpUnevaluatedFunctionVariables_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule069TwoExpsTimesPowerOfLinearInExpUnevaluatedFunctionVariables.heads
     rubi02_03Rule069TwoExpsTimesPowerOfLinearInExpUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables.heads rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables.heads rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
-theorem rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads
     rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables.heads rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
+
+open OSR.Calculus in
+/-- `rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariablesWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables.withConstantsOffCut with id := "integration.rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariablesWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariablesWithConstantsOffCut`. -/
+noncomputable def rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariablesWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables.heads
+
+theorem rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariablesWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariablesWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariablesWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables.heads] <;> decide) rubi02_03Version4_16Rule028LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables_holds_off_all_cuts
 
 theorem rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluatedFunctionVariables.heads rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluatedFunctionVariables.heads rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluatedFunctionVariables.heads rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluatedFunctionVariables.heads rubi02_03Version4_16Rule030PolynomialTimesExpOfLinearInFunctionUnevaluatedFunctionVariables .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 end OSR.Rubi

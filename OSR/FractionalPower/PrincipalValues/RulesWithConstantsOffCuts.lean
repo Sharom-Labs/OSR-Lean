@@ -8,7 +8,7 @@ public import OSR.FractionalPower.PrincipalValues.CoveredCuts
 /-!
 # The statement of a rule whose conditions keep its constants off their cuts
 
-`holdsWithPrincipalValuesWithHeads_of_constants_off_cut` takes the old theorem of the rule, its constant bases
+`holdsForAllExponentsWithHeads_of_constants_off_cut` takes the old theorem of the rule, its constant bases
 (`CalculusRule.constantBases`), and a proof that they are off the cut or 0 wherever some of the conditions hold.
 -/
 
@@ -104,9 +104,9 @@ theorem conditionsKeepConstants_of_canKeepConstants {r : CalculusRule} {L : List
   exact of_decide_eq_true he ▸ hd
 
 /-- **A rule with principal values whose conditions `cs` keep its constants `L` off their cuts.** -/
-theorem holdsWithPrincipalValuesWithHeads_of_constants_off_cut {r : CalculusRule} {hs : List HeadSemantics} (L : List Expr) (cs : List Condition)
-    (h : r.HoldsForAllExponentsWithHeads hs .complex) (hr : r.canKeepConstants L cs = true) (hoff : ConditionsKeepConstants cs L) :
-    r.HoldsWithPrincipalValuesWithHeads hs .complex := by
+theorem holdsForAllExponentsWithHeads_of_constants_off_cut {r : CalculusRule} {hs : List HeadSemantics} (L : List Expr) (cs : List Condition)
+    (h : r.HoldsOffAllCutsWithHeads hs .complex) (hr : r.canKeepConstants L cs = true) (hoff : ConditionsKeepConstants cs L) :
+    r.HoldsForAllExponentsWithHeads hs .complex := by
   replace hoff := conditionsKeepConstants_of_canKeepConstants hr hoff
   simp only [CalculusRule.canKeepConstants, Bool.and_eq_true, Bool.not_eq_true', decide_eq_false_iff_not, List.all_eq_true] at hr
   obtain ⟨⟨⟨hs, hv⟩, -⟩, -⟩ := hr
@@ -132,15 +132,15 @@ theorem holdsWithPrincipalValuesWithHeads_of_constants_off_cut {r : CalculusRule
   · exact (h2 env (conditions_hold_of_conditionsKeepConstants hoff hc) t (ht.mono fun _ =>
       definedWithPowers_of_conditionsKeepConstants hoff hc b2 _) e he).mono fun _ => And.imp_left (hasValueOffCuts_of_definedWithPowers L _)
 
-/-- `holdsWithPrincipalValuesWithHeads_of_constants_off_cut` for a rule without heads. -/
-theorem holdsWithPrincipalValues_of_constants_off_cut {r : CalculusRule} (L : List Expr) (cs : List Condition)
-    (h : r.HoldsForAllExponents .complex) (hr : r.canKeepConstants L cs = true) (hoff : ConditionsKeepConstants cs L) :
-    r.HoldsWithPrincipalValues .complex := by
+/-- `holdsForAllExponentsWithHeads_of_constants_off_cut` for a rule without heads. -/
+theorem holdsForAllExponents_of_constants_off_cut {r : CalculusRule} (L : List Expr) (cs : List Condition)
+    (h : r.HoldsOffAllCuts .complex) (hr : r.canKeepConstants L cs = true) (hoff : ConditionsKeepConstants cs L) :
+    r.HoldsForAllExponents .complex := by
   replace hoff := conditionsKeepConstants_of_canKeepConstants hr hoff
   simp only [CalculusRule.canKeepConstants, Bool.and_eq_true, Bool.not_eq_true', decide_eq_false_iff_not] at hr
   exact holdsOnDomain_mono_of_conditions hr.1.1.1
     (fun env hc => definedWithPowers_of_conditionsKeepConstants (E := FieldInterpretation.complex.ext) hoff hc fun _ => mem_constantBases_of_body)
     (fun env => conditions_hold_of_conditionsKeepConstants (E := FieldInterpretation.complex.ext) hoff)
-    (fun _ _ _ => hasValueOffCuts_of_definedWithPowers PrincipalValueLaws.complex _) (holdsForAllExponents_complex_iff.1 h)
+    (fun _ _ _ => hasValueOffCuts_of_definedWithPowers PrincipalValueLaws.complex _) (holdsOffAllCuts_complex_iff.1 h)
 
 end OSR.FractionalPower

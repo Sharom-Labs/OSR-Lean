@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRules002To048
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.PolynomialDerivative
@@ -78,7 +80,7 @@ theorem rubi01_01_03_07Rule007PolynomialTimesBinomialPowerReduction_holds_real :
       (hE Heads.isPolynomial (by simp [rubi01_01_03_07Rule007PolynomialTimesBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.derivative (by simp [rubi01_01_03_07Rule007PolynomialTimesBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_07Rule007PolynomialTimesBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule007PolynomialTimesBinomialPowerReduction.heads rubi01_01_03_07Rule007PolynomialTimesBinomialPowerReduction .complex :=
+theorem rubi01_01_03_07Rule007PolynomialTimesBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule007PolynomialTimesBinomialPowerReduction.heads rubi01_01_03_07Rule007PolynomialTimesBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_07Rule007PolynomialTimesBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree, Heads.derivative],
     fun E hE => rubi01_01_03_07Rule007PolynomialTimesBinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)

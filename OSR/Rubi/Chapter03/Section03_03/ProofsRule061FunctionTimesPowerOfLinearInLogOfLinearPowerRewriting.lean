@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_03.StatedRule061
 public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.WithExt
@@ -51,7 +52,7 @@ theorem rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewriting_in
   tauto
 
 /-- Over ℂ the points where `e + f x` is a negative real number are left out. -/
-theorem rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewriting.heads rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewriting .complex := by
+theorem rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewriting.heads rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewriting .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewriting.heads], fun E _ => ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t _ e he => ?_,
     reductionHoldsForAllExponents_of_equal_integrands (by decide) fun env hc v hF => ?_⟩⟩
   · obtain rfl := List.mem_singleton.1 he

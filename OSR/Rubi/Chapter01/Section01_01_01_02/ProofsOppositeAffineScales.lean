@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules025To050AndUnreleasedRule040AndVersion4_16Rules016To032
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.OppositeAffineChart
 
 @[expose] public section
@@ -32,7 +34,7 @@ def rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingOppositeAffine : Calcul
 noncomputable def rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingOppositeAffine.heads : List HeadSemantics := []
 
 theorem rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingOppositeAffine_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingOppositeAffine.heads rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingOppositeAffine .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingOppositeAffine.heads rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingOppositeAffine .complex := .of_off_all_cuts (by decide) <| by
   opposite_affine_chart rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingOppositeAffine rubi01_01_01_02Rule046XPowerTimesLinearPowerRewritingOppositeAffine.heads (fun e => e "c") "d" "n"
     (fun e => -1 * (e "c")⁻¹)
 
@@ -73,7 +75,7 @@ def rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingOppositeAffine : Calcul
 noncomputable def rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingOppositeAffine.heads : List HeadSemantics := []
 
 theorem rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingOppositeAffine_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingOppositeAffine.heads rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingOppositeAffine .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingOppositeAffine.heads rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingOppositeAffine .complex := .of_off_all_cuts (by decide) <| by
   opposite_affine_chart rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingOppositeAffine rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingOppositeAffine.heads (fun _ => 0) "b" "m"
     (fun e => (e "d" * (e "c")⁻¹) * (e "b")⁻¹)
 
@@ -105,7 +107,7 @@ def rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingOppositeAffine : Ca
 noncomputable def rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingOppositeAffine.heads : List HeadSemantics := []
 
 theorem rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingOppositeAffine_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingOppositeAffine.heads rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingOppositeAffine .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingOppositeAffine.heads rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingOppositeAffine .complex := .of_off_all_cuts (by decide) <| by
   opposite_affine_chart rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingOppositeAffine rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingOppositeAffine.heads (fun e => e "c") "d" "n"
     (fun e => (-1 * e "b") * (e "b" * e "c" + -1 * (e "a" * e "d"))⁻¹)
 

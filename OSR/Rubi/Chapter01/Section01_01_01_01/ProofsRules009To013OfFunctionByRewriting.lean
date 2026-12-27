@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To037AndVersion4_16Rules001To005
 public import OSR.Toolkit.RealLinePowerLaws
 public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_01_01.Lemmas.PowerLaws
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.WeakerConditions
@@ -91,8 +93,10 @@ theorem rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate_hold
 theorem rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate_holds_real : rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate_holds_complex : rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate_holds_off_all_cuts : rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate_holds_complex : rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate_holds_off_all_cuts
 
 /-- The common power of `x` in 2 terms moves into the power of `e x`. -/
 theorem rubi01_01_01_01Rule011FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_of_laws [CharZero 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
@@ -134,8 +138,10 @@ theorem rubi01_01_01_01Rule011FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_
 theorem rubi01_01_01_01Rule011FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_real : rubi01_01_01_01Rule011FunctionTimesXPowerTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .real :=
   rubi01_01_01_01Rule011FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section01_01_01_01.PowerLaws.real
 
-theorem rubi01_01_01_01Rule011FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_complex : rubi01_01_01_01Rule011FunctionTimesXPowerTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_01Rule011FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_off_all_cuts : rubi01_01_01_01Rule011FunctionTimesXPowerTimesPowerOfXPowerSumRewriting.HoldsOffAllCuts .complex :=
   rubi01_01_01_01Rule011FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section01_01_01_01.PowerLaws.complex
+
+theorem rubi01_01_01_01Rule011FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_complex : rubi01_01_01_01Rule011FunctionTimesXPowerTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_01_01Rule011FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_off_all_cuts
 
 /-- The common power of `x` in 3 terms moves into the power of `e x`. -/
 theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_of_laws [CharZero 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
@@ -181,8 +187,10 @@ theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_
 theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_real : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .real :=
   rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section01_01_01_01.PowerLaws.real
 
-theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_complex : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_off_all_cuts : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting.HoldsOffAllCuts .complex :=
   rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section01_01_01_01.PowerLaws.complex
+
+theorem rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_complex : rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_01_01Rule012FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_off_all_cuts
 
 /-- The common power of `x` in 4 terms moves into the power of `e x`. -/
 theorem rubi01_01_01_01Rule013FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_of_laws [CharZero 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
@@ -232,8 +240,10 @@ theorem rubi01_01_01_01Rule013FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_
 theorem rubi01_01_01_01Rule013FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_real : rubi01_01_01_01Rule013FunctionTimesXPowerTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .real :=
   rubi01_01_01_01Rule013FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section01_01_01_01.PowerLaws.real
 
-theorem rubi01_01_01_01Rule013FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_complex : rubi01_01_01_01Rule013FunctionTimesXPowerTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_01Rule013FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_off_all_cuts : rubi01_01_01_01Rule013FunctionTimesXPowerTimesPowerOfXPowerSumRewriting.HoldsOffAllCuts .complex :=
   rubi01_01_01_01Rule013FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section01_01_01_01.PowerLaws.complex
+
+theorem rubi01_01_01_01Rule013FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_complex : rubi01_01_01_01Rule013FunctionTimesXPowerTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_01_01Rule013FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_off_all_cuts
 
 end
 
@@ -260,8 +270,8 @@ theorem OSR.Rubi.rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting_holds_co
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting_holds_complex : rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate) rfl [(.or (.ne (.var "a") (.int 0)) (.eq (.var "m") (.int 0)))]
+theorem OSR.Rubi.rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting_holds_off_all_cuts : rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting.HoldsOffAllCuts .complex :=
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate) rfl [(.or (.ne (.var "a") (.int 0)) (.eq (.var "m") (.int 0)))]
     (by simp [rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting, rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "m")) (by simp [rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting])
@@ -275,10 +285,12 @@ theorem OSR.Rubi.rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting_holds_co
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate_holds_complex
+    rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting_holds_real : rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate) rfl [(.or (.ne (.var "a") (.int 0)) (.eq (.var "m") (.int 0)))]
+theorem OSR.Rubi.rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting_holds_complex : rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) OSR.Rubi.rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting_holds_off_all_cuts
+
+theorem OSR.Rubi.rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting_holds_real : rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate) rfl [(.or (.ne (.var "a") (.int 0)) (.eq (.var "m") (.int 0)))]
     (by simp [rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting, rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "m")) (by simp [rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting])
@@ -291,7 +303,7 @@ theorem OSR.Rubi.rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting_holds_re
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate_holds_real
+    rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting_holds_real_integer_exponents : rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewriting.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_01_01Rule009FunctionTimesTwoXPowersRewritingNondegenerate) rfl [(.or (.ne (.var "a") (.int 0)) (.eq (.var "m") (.int 0)))]

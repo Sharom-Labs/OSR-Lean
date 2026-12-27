@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules009To039AndVersion4_16Rules004To007
 public import OSR.Toolkit.LocallyConstantFactor
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -23,7 +25,7 @@ theorem rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting_hold
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
     rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting .complex :=
+theorem rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
     rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -36,7 +38,7 @@ theorem rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewriting_holds_real : Ca
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
     rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewriting .complex :=
+theorem rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
     rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -50,7 +52,7 @@ theorem rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewriting_holds_real : Ca
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
     rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E)⟩
 
-theorem rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewriting .complex :=
+theorem rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
     rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E)⟩
 
@@ -64,7 +66,7 @@ theorem rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewriting_holds_real : Ca
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
     rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E)⟩
 
-theorem rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewriting .complex :=
+theorem rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
     rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E)⟩
 

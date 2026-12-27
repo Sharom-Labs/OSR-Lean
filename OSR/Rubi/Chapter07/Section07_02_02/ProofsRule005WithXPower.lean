@@ -2,9 +2,11 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_02.StatedRules001To007
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowerSteps
@@ -226,8 +228,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReduction_holds_real : rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "n") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReduction_holds_real : rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "n") (.int 1))) (.int 0))]
     (by simp [rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReduction, rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReductionNondegenerate]) (by
       intro env h
       have h0 := h (.gt (.int (-2)) (.var "n")) (by simp [rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReduction])
@@ -240,7 +242,7 @@ theorem OSR.Rubi.rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReduction_h
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReductionNondegenerate_holds_real
+    rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReduction_holds_real_integer_exponents : rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi07_02_02Rule005XPowerTimesPowerOfLinearInArccoshReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "n") (.int 1))) (.int 0))]

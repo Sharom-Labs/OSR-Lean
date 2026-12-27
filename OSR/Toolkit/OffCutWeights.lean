@@ -13,7 +13,7 @@ import OSR.Toolkit.Nonconstant
 A result such as `(b u) ^ p / u ^ p ∫ …` has a weight with the derivative zero. Over ℂ this holds
 for every `b` and `p`, except at points where `u` is on the branch cut of the power.
 
-* `holdsForAllExponentsWithHeads_off_cuts_of_complexAwayFromLogCut`: a rule off its cuts, from a proof that may use that the expressions
+* `holdsOffAllCutsWithHeads_off_cuts_of_complexAwayFromLogCut`: a rule off its cuts, from a proof that may use that the expressions
   left out are off the cut;
 * `ReductionHoldsForAllExponents.plain`: a rule without integrals in its result, from the statement for
   reductions;
@@ -35,7 +35,7 @@ theorem definedWithPowers_undefinedOnBranchCutsOf_complexAwayFromLogCut {E : Hea
 
 /-- **A rule off its branch cuts over ℂ**, from a proof in `complexAwayFromLogCut` for the integrand without the
 cuts, if the expressions left out are always defined where the integrand is. -/
-theorem holdsForAllExponentsWithHeads_off_cuts_of_complexAwayFromLogCut {hs : List HeadSemantics} {r : CalculusRule}
+theorem holdsOffAllCutsWithHeads_off_cuts_of_complexAwayFromLogCut {hs : List HeadSemantics} {r : CalculusRule}
     (hr : (decide (r.shape = .antiderivRec) && satisfiesOffCutRequirements r) = true)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
@@ -43,8 +43,8 @@ theorem holdsForAllExponentsWithHeads_off_cuts_of_complexAwayFromLogCut {hs : Li
     (hdef : ∀ E : HeadInterpretation ℂ, ∀ env : String → ℂ, DefinedWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) env r.body →
       ∀ e ∈ r.offCutComplex, DefinedWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) env e)
     (h : ∀ E : HeadInterpretation ℂ, ReductionHoldsForAllExponents (complexAwayFromLogCut E) (powerAwayFromLogCut E) r.x r.conditions
-      (undefinedOnBranchCutsOf r.body r.offCutComplex) r.result r.integrals) : r.HoldsForAllExponentsWithHeads hs .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence hr hsup hthin fun E _ env hcs t hF hD => by
+      (undefinedOnBranchCutsOf r.body r.offCutComplex) r.result r.integrals) : r.HoldsOffAllCutsWithHeads hs .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence hr hsup hthin fun E _ env hcs t hF hD => by
     obtain ⟨h1, h2⟩ := h E env hcs t (by
       filter_upwards [hF, hD] with v hv hv'
       exact (definedWithPowers_undefinedOnBranchCutsOf_complexAwayFromLogCut _ _).2 ⟨hv, fun e he => ⟨hdef E _ hv e he, hv' e he⟩⟩)

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_04_02.StatedRule004
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
@@ -58,7 +60,7 @@ private theorem coordinate_trinomial_holds {𝕜 : Type} [NontriviallyNormedFiel
   simpa [N] using And.intro hN h2N
 
 theorem rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingUnsplitRoot_holds_complex :
-    rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingUnsplitRoot.HoldsForAllExponents .complex :=
+    rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingUnsplitRoot.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   coordinate_trinomial_holds .complex
 
 /-- An odd coordinate order at `x = -1` is in the unsplit chart, not the release rule. -/

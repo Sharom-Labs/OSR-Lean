@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_09.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantTrigonometric
 
@@ -98,8 +100,8 @@ theorem rubi04_03_09Rule003PowerOfTrinomialInTanRewriting_branch_cuts_thin_compl
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_03_09Rule003PowerOfTrinomialInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule003PowerOfTrinomialInTanRewriting.heads rubi04_03_09Rule003PowerOfTrinomialInTanRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule003PowerOfTrinomialInTanRewriting.heads]) rubi04_03_09Rule003PowerOfTrinomialInTanRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_03_09Rule003PowerOfTrinomialInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule003PowerOfTrinomialInTanRewriting.heads rubi04_03_09Rule003PowerOfTrinomialInTanRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule003PowerOfTrinomialInTanRewriting.heads]) rubi04_03_09Rule003PowerOfTrinomialInTanRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_03_09Rule003PowerOfTrinomialInTanRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_03_09Rule003PowerOfTrinomialInTanRewriting]))
 
 theorem rubi04_03_09Rule004PowerOfTrinomialInCotRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -183,8 +185,8 @@ theorem rubi04_03_09Rule004PowerOfTrinomialInCotRewriting_branch_cuts_thin_compl
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_03_09Rule004PowerOfTrinomialInCotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule004PowerOfTrinomialInCotRewriting.heads rubi04_03_09Rule004PowerOfTrinomialInCotRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule004PowerOfTrinomialInCotRewriting.heads]) rubi04_03_09Rule004PowerOfTrinomialInCotRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_03_09Rule004PowerOfTrinomialInCotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule004PowerOfTrinomialInCotRewriting.heads rubi04_03_09Rule004PowerOfTrinomialInCotRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule004PowerOfTrinomialInCotRewriting.heads]) rubi04_03_09Rule004PowerOfTrinomialInCotRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_03_09Rule004PowerOfTrinomialInCotRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_03_09Rule004PowerOfTrinomialInCotRewriting]))
 
 theorem rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -267,8 +269,8 @@ theorem rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting_branch_cu
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting.heads rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting.heads]) rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting.heads rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting.heads]) rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting]))
 
 theorem rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -352,8 +354,8 @@ theorem rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting_branch_cu
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting.heads rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting.heads]) rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting.heads rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting.heads]) rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting]))
 
 theorem rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -436,8 +438,8 @@ theorem rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting_branch_cu
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting.heads rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting.heads]) rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting.heads rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting.heads]) rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting]))
 
 theorem rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -521,8 +523,8 @@ theorem rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting_branch_cu
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting.heads rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting.heads]) rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting.heads rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting.heads]) rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting]))
 
 theorem rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -583,8 +585,8 @@ theorem rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting_branch
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting.heads rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting.heads]) rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting.heads rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting.heads]) rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting]))
 
 theorem rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -646,8 +648,8 @@ theorem rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting_branch
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting.heads rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting.heads]) rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting.heads rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting.heads]) rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting]))
 
 end OSR.Rubi

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules017To072WithFunctionsInPlaceOfConstants
 public import OSR.Toolkit.RewrittenFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,35 +18,35 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi06_01_12Rule017PowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule017PowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables.heads
-    rubi06_01_12Rule017PowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi06_01_12Rule017PowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi06_01_12Rule017PowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule017PowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables.heads
-    rubi06_01_12Rule017PowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi06_01_12Rule017PowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi06_01_12Rule018PowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule018PowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables.heads
-    rubi06_01_12Rule018PowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi06_01_12Rule018PowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi06_01_12Rule018PowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule018PowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables.heads
-    rubi06_01_12Rule018PowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi06_01_12Rule018PowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi06_01_12Rule071XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule071XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables.heads
-    rubi06_01_12Rule071XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi06_01_12Rule071XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi06_01_12Rule071XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule071XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables.heads
-    rubi06_01_12Rule071XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi06_01_12Rule071XPowerTimesPowerOfLinearInSinhOfBinomialUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi06_01_12Rule072XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule072XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables.heads
-    rubi06_01_12Rule072XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi06_01_12Rule072XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi06_01_12Rule072XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule072XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables.heads
-    rubi06_01_12Rule072XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi06_01_12Rule072XPowerTimesPowerOfLinearInCoshOfBinomialUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 end OSR.Rubi

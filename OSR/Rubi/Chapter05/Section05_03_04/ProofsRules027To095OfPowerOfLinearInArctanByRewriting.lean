@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules013To033WithPowersOfQuadraticBinomial
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules093To104WithPowersOfLinearInArccotOrArctan
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanPolyLog
 
 @[expose] public section
@@ -48,8 +50,8 @@ theorem rubi05_03_04Rule027PowerOfLinearInArctanOverSqrtQuadraticBinomialRewriti
       exact .inl (by positivity))⟩
 
 /-- Off the branch cut of `√(1 + c² x²)`, over ℂ. -/
-theorem rubi05_03_04Rule027PowerOfLinearInArctanOverSqrtQuadraticBinomialRewriting_holds_complex : rubi05_03_04Rule027PowerOfLinearInArctanOverSqrtQuadraticBinomialRewriting.HoldsForAllExponentsWithHeads rubi05_03_04Rule027PowerOfLinearInArctanOverSqrtQuadraticBinomialRewriting.heads .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule027PowerOfLinearInArctanOverSqrtQuadraticBinomialRewriting.heads])
+theorem rubi05_03_04Rule027PowerOfLinearInArctanOverSqrtQuadraticBinomialRewriting_holds_complex : rubi05_03_04Rule027PowerOfLinearInArctanOverSqrtQuadraticBinomialRewriting.HoldsForAllExponentsWithHeads rubi05_03_04Rule027PowerOfLinearInArctanOverSqrtQuadraticBinomialRewriting.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule027PowerOfLinearInArctanOverSqrtQuadraticBinomialRewriting.heads])
     (fun E => branchCutsAreThin_of_condition (.ne (.var "c") (.int 0))
       (branchCutsAreThin_of_varying_bases fun env hc t _ _ e he => by
         slope_values [rubi05_03_04Rule027PowerOfLinearInArctanOverSqrtQuadraticBinomialRewriting] at hc
@@ -99,8 +101,8 @@ theorem rubi05_03_04Rule095PowerOfLinearInArctanOverProductOfXAndSqrtQuadraticBi
       exact .inl (by positivity))⟩
 
 /-- Off the branch cut of `√(1 + c² x²)`, over ℂ. -/
-theorem rubi05_03_04Rule095PowerOfLinearInArctanOverProductOfXAndSqrtQuadraticBinomialRewriting_holds_complex : rubi05_03_04Rule095PowerOfLinearInArctanOverProductOfXAndSqrtQuadraticBinomialRewriting.HoldsForAllExponentsWithHeads rubi05_03_04Rule095PowerOfLinearInArctanOverProductOfXAndSqrtQuadraticBinomialRewriting.heads .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule095PowerOfLinearInArctanOverProductOfXAndSqrtQuadraticBinomialRewriting.heads])
+theorem rubi05_03_04Rule095PowerOfLinearInArctanOverProductOfXAndSqrtQuadraticBinomialRewriting_holds_complex : rubi05_03_04Rule095PowerOfLinearInArctanOverProductOfXAndSqrtQuadraticBinomialRewriting.HoldsForAllExponentsWithHeads rubi05_03_04Rule095PowerOfLinearInArctanOverProductOfXAndSqrtQuadraticBinomialRewriting.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule095PowerOfLinearInArctanOverProductOfXAndSqrtQuadraticBinomialRewriting.heads])
     (fun E => branchCutsAreThin_of_condition (.ne (.var "c") (.int 0))
       (branchCutsAreThin_of_varying_bases fun env hc t _ _ e he => by
         slope_values [rubi05_03_04Rule095PowerOfLinearInArctanOverProductOfXAndSqrtQuadraticBinomialRewriting] at hc

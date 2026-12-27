@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules001To044
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ComplexTrigRadicand
 import OSR.Toolkit.EllipticPiComplex
@@ -59,9 +61,9 @@ private theorem cosecant_root_log_cut_thin (E : HeadInterpretation ℂ) :
 /-- Rubi's printed logarithmic formula; for instance `a = b = d = f = 1, c = -1, e = π/6, x = 0`. -/
 theorem rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts_holds_complex :
     rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads
-      rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts.heads .complex := by
+      rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   let R := rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative
     (r := R) rfl rfl (by simp [R,rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts])
     (by simp [AllHeadsHaveMeaning, rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts.heads]) (fun E _ => cosecant_root_log_cut_thin E) fun E _ env hc t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E

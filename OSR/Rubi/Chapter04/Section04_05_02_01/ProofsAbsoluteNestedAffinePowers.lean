@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedRules001To048
 public import OSR.Toolkit.RealNestedAffinePower
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 /-! # Flatten nested trigonometric powers while retaining the affine weight. -/
 
@@ -17,7 +19,7 @@ def rubi04_05_02_01Rule047PowerOfLinearInSecTimesSecPowerRewritingAbsoluteBase :
     (.app2 .mul (.var "d") (nestedTrigBase (TrigMonomial.sec).op)) "c" "p" "n" (nestedAffineTrigWeight .sec)
 
 theorem rubi04_05_02_01Rule047PowerOfLinearInSecTimesSecPowerRewritingAbsoluteBase_holds_real :
-    rubi04_05_02_01Rule047PowerOfLinearInSecTimesSecPowerRewritingAbsoluteBase.HoldsForAllExponents .real :=
+    rubi04_05_02_01Rule047PowerOfLinearInSecTimesSecPowerRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   trailingNestedRealPowerReduction_holds _ _ _ _ _ _ (by decide) (by decide) (by decide)
     rfl rfl rfl (nestedTrigBase_scaled_cont .sec "d" (by decide)) (by decide)
 

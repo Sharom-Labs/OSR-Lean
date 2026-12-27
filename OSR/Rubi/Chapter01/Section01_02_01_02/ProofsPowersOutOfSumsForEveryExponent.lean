@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
 public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.CutResultSeveral
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.PowersOfFunctionsOutOfSums
@@ -66,7 +67,7 @@ theorem rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingAbsoluteBases_ho
 def rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingAbsoluteBasesSample : String → ℂ := fun s => if s = "b" ∨ s = "e" then 1 else if s = "p" then 2⁻¹ else 0
 
 /-- Over ℂ, at `b = e = 1`, `p = 1/2`, the others `0`, and `x = i`: the integrand is a root of `i`, the new integrand is `1`. -/
-theorem rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingAbsoluteBases_not_holds_complex : ¬rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingAbsoluteBases.HoldsForAllExponents .complex := fun h => by
+theorem rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingAbsoluteBases_not_holds_complex : ¬rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingAbsoluteBases.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| fun h => by
   have hP : PowerExtension.complex.pow = fun u p => u ^ p := rfl
   have hD : ∀ u p : ℂ, PowerExtension.complex.powDefined u p ↔ u ∈ Complex.slitPlane ∨ (u ≠ 0 ∧ ∃ k : ℤ, p = k) := fun _ _ => Iff.rfl
   have ha : ∀ z, FieldInterpretation.complex.fn .abs z = (‖z‖ : ℂ) := fun _ => rfl
@@ -89,8 +90,8 @@ def rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable : C
 /-- The heads `rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable` uses, with their registered meanings. -/
 def rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable.heads : List HeadSemantics := []
 
-theorem rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable_holds_real : rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable.heads .real := by
-  refine holdsForAllExponentsWithHeads_real_of_reductionAt_pos rfl rfl rfl (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable.heads]) (fun E env hc t _ => ?_)
+theorem rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable_holds_real : rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable.heads .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_real_of_reductionAt_pos rfl rfl rfl (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable.heads]) (fun E env hc t _ => ?_)
     fun E env hc t ht hF => ?_
   · simp [rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hc
     obtain ⟨he, hc⟩ := hc
@@ -145,29 +146,7 @@ def rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariableSamp
 
 /-- Over ℂ, at `c = e = 1`, `p = 1/2`, the others `0`, and `x = (1 + 2 i)² = -3 + 4 i`: the integrand is `3 - 4 i`, the new one `-3 + 4 i`. -/
 theorem rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable_not_holds_complex : ¬rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable.heads .complex := by
-  refine not_holdsForAllExponentsWithHeads_complex_of_not_reductionAt rfl rfl rfl rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariableSample (t := (1 + 2 * Complex.I) ^ 2) ?_ fun E => ⟨?_, ?_, ?_⟩
-  · simp [Complex.mem_slitPlane_iff, pow_two]
-  · norm_num [rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable, rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariableSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex]
-  · have h1 : ((1 + 2 * Complex.I) ^ 2) ^ 2 ∈ Complex.slitPlane := by rw [← pow_mul]; exact eventually_fourth_power_mem_slitPlane.self_of_nhds.1
-    have h2 : ContinuousAt (fun v : ℂ => v ^ 2) ((1 + 2 * Complex.I) ^ 2) := by fun_prop
-    have hP : (PowerExtension.complexWithHeads E).pow = fun u p => u ^ p := rfl
-    have hD : ∀ u p : ℂ, (PowerExtension.complexWithHeads E).powDefined u p ↔ u ∈ Complex.slitPlane ∨ (u ≠ 0 ∧ ∃ k : ℤ, p = k) := fun _ _ => Iff.rfl
-    filter_upwards [h2.eventually (Complex.isOpen_slitPlane.mem_nhds h1)] with v hv
-    have hv' : v ^ 2 ∈ Complex.slitPlane := hv
-    have h3 : v ≠ 0 := by rintro rfl; simp at hv'
-    simp [rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable, rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewriting, rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariableSample, DefinedWithPowers, evalWithPowers, hD, hP, hv', h3]
-    exact .inr ⟨0, by simp⟩
-  · have hP : (PowerExtension.complexWithHeads E).pow = fun u p => u ^ p := rfl
-    have h1 : (1 + 2 * Complex.I) ^ 2 ≠ 0 := pow_ne_zero 2 eventually_fourth_power_mem_slitPlane.self_of_nhds.2
-    have h2 : ((1 + 2 * Complex.I) ^ 2) ^ (2 : ℂ)⁻¹ * ((1 + 2 * Complex.I) ^ 2) ^ (2 : ℂ)⁻¹ = (1 + 2 * Complex.I) ^ 2 := by
-      rw [← Complex.cpow_add _ _ h1, show (2 : ℂ)⁻¹ + 2⁻¹ = 1 by norm_num, Complex.cpow_one]
-    have h3 : ((1 + 2 * Complex.I) ^ 2) ^ 2 = (1 + 2 * Complex.I) ^ 4 := by ring
-    refine not_reductionAt_of_value_ne' (fun Φ v => by simp [rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable, rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewriting, rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariableSample, evalWithPowers, assignmentWithIntegralValues, hP]) ?_
-    simp [rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable, rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewriting, rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariableSample, evalWithPowers, hP, h2, h3]
-    exact fourth_power_root_ne
-
-theorem rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable_not_holds_with_principal_values : ¬rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable.HoldsWithPrincipalValuesWithHeads rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable.heads .complex := by
-  refine not_holdsWithPrincipalValuesWithHeads_of_not_reductionAt rfl rfl rfl rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariableSample (fun _ => by constants_off_cuts [rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable, rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariableSample, rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewriting]) (t := (1 + 2 * Complex.I) ^ 2) ?_ fun E => ⟨?_, ?_, ?_⟩
+  refine not_holdsForAllExponentsWithHeads_of_not_reductionAt rfl rfl rfl rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariableSample (fun _ => by constants_off_cuts [rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable, rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariableSample, rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewriting]) (t := (1 + 2 * Complex.I) ^ 2) ?_ fun E => ⟨?_, ?_, ?_⟩
   · simp [Complex.mem_slitPlane_iff, pow_two]
   · norm_num [rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariable, rubi01_02_01_02Rule023XPowerTimesQuadraticPowerRewritingPositiveVariableSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex]
   · have h1 : ((1 + 2 * Complex.I) ^ 2) ^ 2 ∈ Complex.slitPlane := by rw [← pow_mul]; exact eventually_fourth_power_mem_slitPlane.self_of_nhds.1

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules084To128WithRootsOfQuadraticAndGeneralForms
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.QuadraticRadicands
 
@@ -44,7 +46,7 @@ local notation "rule87" => rubi01_02_01_02Version4_16Rule087LinearPowerOverSqrtQ
 
 /-- Instance: `b=2`, `c=-1`, `d=e=1`, `m=1/2`, at `x=1`. -/
 theorem rubi01_02_01_02Version4_16Rule087LinearPowerOverSqrtQuadraticRewritingNondegenerate_holds_complex :
-    (rule87).HoldsForAllExponents .complex := by
+    (rule87).HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   have K := PowerDerivativeLaws.complex
   change ReductionHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x"
     (rule87).conditions (rule87).body (rule87).result (rule87).integrals

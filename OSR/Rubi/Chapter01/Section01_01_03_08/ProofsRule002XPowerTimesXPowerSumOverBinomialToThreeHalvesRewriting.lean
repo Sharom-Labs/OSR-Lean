@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_08.StatedRules001To033
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantFactor
 
 @[expose] public section
@@ -29,7 +31,7 @@ theorem rubi01_01_03_08Rule002XPowerTimesXPowerSumOverBinomialToThreeHalvesRewri
 theorem rubi01_01_03_08Rule002XPowerTimesXPowerSumOverBinomialToThreeHalvesRewriting_holds_real : rubi01_01_03_08Rule002XPowerTimesXPowerSumOverBinomialToThreeHalvesRewriting.HoldsForAllExponents .real :=
   rubi01_01_03_08Rule002XPowerTimesXPowerSumOverBinomialToThreeHalvesRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_03_08Rule002XPowerTimesXPowerSumOverBinomialToThreeHalvesRewriting_holds_complex : rubi01_01_03_08Rule002XPowerTimesXPowerSumOverBinomialToThreeHalvesRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_08Rule002XPowerTimesXPowerSumOverBinomialToThreeHalvesRewriting_holds_complex : rubi01_01_03_08Rule002XPowerTimesXPowerSumOverBinomialToThreeHalvesRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_08Rule002XPowerTimesXPowerSumOverBinomialToThreeHalvesRewriting_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

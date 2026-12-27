@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To022WithPowersOfLinear
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LogAbs
@@ -72,7 +74,7 @@ theorem rubi01_01_02_08Rule009LinearSquaredOverProductOfXAndQuadraticBinomialRed
 
 /-- Instance: `a = b = c = d = 1`, at `x = 1`. -/
 theorem rubi01_01_02_08Rule009LinearSquaredOverProductOfXAndQuadraticBinomialReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi01_01_02_08Rule009LinearSquaredOverProductOfXAndQuadraticBinomialReductionAwayFromBranchCuts.heads rubi01_01_02_08Rule009LinearSquaredOverProductOfXAndQuadraticBinomialReductionAwayFromBranchCuts .complex := by
+    rubi01_01_02_08Rule009LinearSquaredOverProductOfXAndQuadraticBinomialReductionAwayFromBranchCuts.heads rubi01_01_02_08Rule009LinearSquaredOverProductOfXAndQuadraticBinomialReductionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule009LinearSquaredOverProductOfXAndQuadraticBinomialReductionAwayFromBranchCuts.heads], fun E _ => ⟨?_, ?_⟩⟩
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ _ e he => ?_
     obtain rfl := List.mem_singleton.1 he

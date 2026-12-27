@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.LocallyConstantSquares
@@ -91,8 +93,8 @@ theorem rubi01_01_03_01Rule052TwoBinomialPowersRewriting_branch_cuts_thin_comple
       exact h2)
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_03_01Rule052TwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule052TwoBinomialPowersRewriting.heads rubi01_01_03_01Rule052TwoBinomialPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule052TwoBinomialPowersRewriting.heads]) rubi01_01_03_01Rule052TwoBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_01_03_01Rule052TwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule052TwoBinomialPowersRewriting.heads rubi01_01_03_01Rule052TwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule052TwoBinomialPowersRewriting.heads]) rubi01_01_03_01Rule052TwoBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_01_03_01Rule052TwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_03_01Rule052TwoBinomialPowersRewriting]))
 
 theorem rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -177,8 +179,8 @@ theorem rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewriting_branch_cuts_th
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewriting.heads rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewriting.heads]) rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewriting.heads rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewriting.heads]) rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewriting]))
 
 theorem rubi01_01_03_01Version4_16Rule001XPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -254,8 +256,8 @@ theorem rubi01_01_03_01Version4_16Rule001XPowerRewriting_branch_cuts_thin_comple
       slope_values [rubi01_01_03_01Version4_16Rule001XPowerRewriting]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_03_01Version4_16Rule001XPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule001XPowerRewriting.heads rubi01_01_03_01Version4_16Rule001XPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Version4_16Rule001XPowerRewriting.heads]) rubi01_01_03_01Version4_16Rule001XPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_01_03_01Version4_16Rule001XPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule001XPowerRewriting.heads rubi01_01_03_01Version4_16Rule001XPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Version4_16Rule001XPowerRewriting.heads]) rubi01_01_03_01Version4_16Rule001XPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_01_03_01Version4_16Rule001XPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_03_01Version4_16Rule001XPowerRewriting]))
 
 theorem rubi01_01_03_01Rule030OneOverQuarticBinomialToThreeFourthsRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -361,8 +363,8 @@ theorem rubi01_01_03_01Rule030OneOverQuarticBinomialToThreeFourthsRewriting_bran
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_03_01Rule030OneOverQuarticBinomialToThreeFourthsRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule030OneOverQuarticBinomialToThreeFourthsRewriting.heads rubi01_01_03_01Rule030OneOverQuarticBinomialToThreeFourthsRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule030OneOverQuarticBinomialToThreeFourthsRewriting.heads]) rubi01_01_03_01Rule030OneOverQuarticBinomialToThreeFourthsRewriting_branch_cuts_thin_complex (.inr rfl)
+theorem rubi01_01_03_01Rule030OneOverQuarticBinomialToThreeFourthsRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule030OneOverQuarticBinomialToThreeFourthsRewriting.heads rubi01_01_03_01Rule030OneOverQuarticBinomialToThreeFourthsRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule030OneOverQuarticBinomialToThreeFourthsRewriting.heads]) rubi01_01_03_01Rule030OneOverQuarticBinomialToThreeFourthsRewriting_branch_cuts_thin_complex (.inr rfl)
     fun E => rubi01_01_03_01Rule030OneOverQuarticBinomialToThreeFourthsRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_03_01Rule030OneOverQuarticBinomialToThreeFourthsRewriting]))
 
 end OSR.Rubi

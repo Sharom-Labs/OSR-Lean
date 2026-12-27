@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_12.StatedRule014
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.LinearCombinationSums
 
@@ -67,7 +69,7 @@ theorem rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerEx
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree,
       Heads.finiteSum], fun E hE => rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion.heads]) _ rfl) (hE Heads.finiteSum (by simp [rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion.heads rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion .complex :=
+theorem rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion.heads rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree,
       Heads.finiteSum], fun E hE => rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion.heads]) _ rfl) (hE Heads.finiteSum (by simp [rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansion.heads]) _ rfl)⟩
 

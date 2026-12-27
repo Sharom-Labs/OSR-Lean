@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_09.Lemmas
 public import OSR.Rubi.Chapter08.Section08_09.StatedRules001To043
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 
@@ -57,7 +59,7 @@ theorem rubi08_09Rule001PowerOfProductLogOfLinearReductionWithDenominatorConditi
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule001PowerOfProductLogOfLinearReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule001PowerOfProductLogOfLinearReductionWithDenominatorConditions.heads rubi08_09Rule001PowerOfProductLogOfLinearReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule001PowerOfProductLogOfLinearReductionWithDenominatorConditions.heads rubi08_09Rule001PowerOfProductLogOfLinearReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule001PowerOfProductLogOfLinearReductionWithDenominatorConditions_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 
@@ -101,7 +103,7 @@ theorem rubi08_09Rule013PowerOfProductLogOfLinearOverLinearInProductLogOfLinearR
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule013PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule013PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReductionWithDenominatorConditions.heads rubi08_09Rule013PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule013PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReductionWithDenominatorConditions.heads rubi08_09Rule013PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule013PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReductionWithDenominatorConditions_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 
@@ -146,7 +148,7 @@ theorem rubi08_09Rule017PowerOfProductLogOfLinearOverLinearInProductLogOfLinearR
     (PowerDerivativeLaws.realWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.real hE)⟩
 
 theorem rubi08_09Rule017PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule017PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReductionWithDenominatorConditions.heads rubi08_09Rule017PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule017PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReductionWithDenominatorConditions.heads rubi08_09Rule017PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_09.allHeadsHaveMeaning_productLog_complex, fun E hE => rubi08_09Rule017PowerOfProductLogOfLinearOverLinearInProductLogOfLinearReductionWithDenominatorConditions_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Section08_09.ProductLogarithmDerivativeLaws.complex hE)⟩
 

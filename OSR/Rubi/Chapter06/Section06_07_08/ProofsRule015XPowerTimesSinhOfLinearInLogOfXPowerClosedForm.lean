@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_08.Lemmas.LogarithmBranches
 public import OSR.Toolkit.MiscellaneousHyperbolic
 import Mathlib.Tactic.Linter.Style
 import OSR.Calculus -- shake: keep (Lean needs it here; no declaration says why)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerPowerSteps
@@ -281,8 +283,8 @@ theorem rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedFormNondege
   subst hw1 hw2
   grind
 
-theorem rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedFormNondegenerate_holds_real : rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedFormNondegenerate.HoldsForAllExponents .real := by
-  show rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedFormNondegenerateCopy.HoldsForAllExponents .real
+theorem rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedFormNondegenerate_holds_real : rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedFormNondegenerate.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
+  show rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedFormNondegenerateCopy.HoldsOffAllCuts .real
   exact rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedFormNondegenerateCopy_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real LogDerivativeLaws.real
 
 end

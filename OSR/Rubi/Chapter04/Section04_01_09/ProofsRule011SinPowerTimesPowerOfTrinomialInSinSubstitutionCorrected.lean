@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_09.StatedCorrected
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSubstitution
 
 @[expose] public section
@@ -243,10 +245,10 @@ theorem rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrect
       | exact .inr (.inl (by simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; grind))
       | exact .inr (.inl (by grind))
 
-theorem rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected.heads rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected .real :=
-  (holdsForAllExponentsWithHeads_substitution_away_from_zeros ⟨rfl, rfl, rfl⟩ rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected.heads]) rfl
+theorem rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected.heads rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected .real := .of_off_all_cuts_real <|
+  (holdsOffAllCutsWithHeads_substitution_away_from_zeros ⟨rfl, rfl, rfl⟩ rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected_excluded_points_isolated).1 (by simp [AllHeadsHaveMeaning, rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected.heads]) rfl
 
-theorem rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected.heads rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected .complex :=
-  (holdsForAllExponentsWithHeads_substitution_away_from_zeros ⟨rfl, rfl, rfl⟩ rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected.heads]) rfl
+theorem rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected.heads rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected .complex := .of_off_all_cuts (by decide) <|
+  (holdsOffAllCutsWithHeads_substitution_away_from_zeros ⟨rfl, rfl, rfl⟩ rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected_excluded_points_isolated).2 (by simp [AllHeadsHaveMeaning, rubi04_01_09Rule011SinPowerTimesPowerOfTrinomialInSinSubstitutionCorrected.heads]) rfl
 
 end OSR.Rubi

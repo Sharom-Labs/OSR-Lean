@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_03.StatedRules001To036
 public import OSR.Toolkit.RealTrigReciprocalDistribution
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 /-! # Redistribute the two powers without a paired sign condition. -/
 
@@ -20,7 +22,7 @@ def rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCsc
     (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (nestedTrigBase (reciprocalPairDirect false)))) (.var "m"))
 
 theorem rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAbsoluteBases_holds_real :
-    rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAbsoluteBases.HoldsForAllExponents .real :=
+    rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAbsoluteBases.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   distributedPowerRule_holds _ _ _ _ _ _ rfl rfl rfl (by decide) (reciprocal_pair_factor_replacement false)
 
 theorem rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAbsoluteBases_instance :

@@ -40,10 +40,10 @@ private theorem linear_radicand_off_cut {E : HeadInterpretation ℂ}
         (conditionHoldsWithPowers_of_conditionHoldsWithPrincipalValues (PrincipalValueLaws.complexWithHeads E) (by decide) h2)).2
       simpa [d0, evalWithPowers] using hc
 
-theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_with_principal_values :
-    rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.HoldsWithPrincipalValuesWithHeads rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned_of_radicands [.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))] (by decide) rfl rfl rfl
-    rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_complex.1
+theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_complex :
+    rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned_of_radicands [.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))] (by decide) rfl rfl rfl
+    rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_off_all_cuts.1
     (fun E hE env hc v hv e he => by
       obtain rfl := List.mem_singleton.1 he
       have h1 := hc _ (List.mem_cons_self ..)
@@ -55,10 +55,10 @@ theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansio
     fun E _ δ h0 h1 => (rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLawsNearPoint.turned E h0 h1)
       (root_defined_of_pow_defined_of_not_int_turned E δ)).of_implied_conditions (.of_subset fun _ => List.mem_append_left _)
 
-theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_with_principal_values :
-    rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.HoldsWithPrincipalValuesWithHeads rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned_of_radicands [.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))] (by decide) rfl rfl rfl
-    rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_complex.1
+theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_complex :
+    rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned_of_radicands [.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))] (by decide) rfl rfl rfl
+    rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_off_all_cuts.1
     (fun E hE env hc v hv e he => by
       obtain rfl := List.mem_singleton.1 he
       have h1 := hc _ (List.mem_cons_self ..)
@@ -70,10 +70,10 @@ theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansio
     fun E _ δ h0 h1 => (rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLawsNearPoint.turned E h0 h1)
       (root_defined_of_pow_defined_of_not_int_turned E δ)).of_implied_conditions (.of_subset fun _ => List.mem_append_left _)
 
-theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_with_principal_values :
-    rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.HoldsWithPrincipalValuesWithHeads rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned_of_radicands [.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))] (by decide) rfl rfl rfl
-    rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_complex.1
+theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_complex :
+    rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned_of_radicands [.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))] (by decide) rfl rfl rfl
+    rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_off_all_cuts.1
     (fun E hE env hc v hv e he => by
       obtain rfl := List.mem_singleton.1 he
       have h1 := hc _ (List.mem_cons_self ..)
@@ -85,10 +85,10 @@ theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialE
     fun E _ δ h0 h1 => (rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)
       (root_defined_of_pow_defined_of_not_int_turned E δ)).of_implied_conditions (.of_subset fun _ => List.mem_append_left _)
 
-theorem rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_with_principal_values :
-    rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.HoldsWithPrincipalValuesWithHeads rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned_of_radicands [.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))] (by decide) rfl rfl rfl
-    rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_complex.1
+theorem rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_complex :
+    rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned_of_radicands [.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))] (by decide) rfl rfl rfl
+    rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_off_all_cuts.1
     (fun E hE env hc v hv e he => by
       obtain rfl := List.mem_singleton.1 he
       have h1 := hc _ (List.mem_cons_self ..)
@@ -100,10 +100,10 @@ theorem rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialE
     fun E _ δ h0 h1 => (rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)
       (root_defined_of_pow_defined_of_not_int_turned E δ)).of_implied_conditions (.of_subset fun _ => List.mem_append_left _)
 
-theorem rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers_holds_with_principal_values :
-    rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers.HoldsWithPrincipalValuesWithHeads rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned_of_radicands [.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))] (by decide) rfl rfl rfl
-    rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers_holds_complex.1
+theorem rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers_holds_complex :
+    rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned_of_radicands [.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))] (by decide) rfl rfl rfl
+    rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers_holds_off_all_cuts.1
     (fun E hE env hc v hv e he => by
       obtain rfl := List.mem_singleton.1 he
       have h1 := hc _ (List.mem_cons_self ..)
@@ -115,10 +115,10 @@ theorem rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialRe
     fun E _ δ h0 h1 => (rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1) (QuadraticRadicandNonzeroLaw.turned E h0 h1)
       (root_defined_of_pow_defined_of_not_int_turned E δ)).of_implied_conditions (.of_subset fun _ => List.mem_append_left _)
 
-theorem rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers_holds_with_principal_values :
-    rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers.HoldsWithPrincipalValuesWithHeads rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned_of_radicands [.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))] (by decide) rfl rfl rfl
-    rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers_holds_complex.1
+theorem rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers_holds_complex :
+    rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned_of_radicands [.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))] (by decide) rfl rfl rfl
+    rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers_holds_off_all_cuts.1
     (fun E hE env hc v hv e he => by
       obtain rfl := List.mem_singleton.1 he
       have h1 := hc _ (List.mem_cons_self ..)

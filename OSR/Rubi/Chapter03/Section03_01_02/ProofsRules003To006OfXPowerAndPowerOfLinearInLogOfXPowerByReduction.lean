@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_02.StatedRules001To011
 public import OSR.Toolkit.NonzeroFactors
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter03.Section03_01_02.ProofsRule005XPowerTimesPowerOfLinearInLogOfXPowerReduction
 import OSR.Rubi.Chapter03.Section03_01_02.ProofsRule006XPowerTimesPowerOfLinearInLogOfXPowerReduction
@@ -44,8 +46,8 @@ theorem rubi03_01_02Rule005XPowerTimesPowerOfLinearInLogOfXPowerReductionListCop
 
 /-- Off the branch cuts, over ℂ. -/
 theorem rubi03_01_02Rule005XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_02Rule005XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy.heads rubi03_01_02Rule005XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule005XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_02Rule005XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy.heads rubi03_01_02Rule005XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule005XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ =>
       rubi03_01_02Rule005XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy_holds_of_laws _ _ (InterpretationLaws.complex_away_from_log_cut E).pow (LogDerivativeLaws.complex_away_from_log_cut E) (StrictOrderLaws.complex_away_from_log_cut E)
@@ -71,8 +73,8 @@ theorem rubi03_01_02Rule006XPowerTimesPowerOfLinearInLogOfXPowerReductionListCop
 
 /-- Off the branch cuts, over ℂ. -/
 theorem rubi03_01_02Rule006XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_02Rule006XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy.heads rubi03_01_02Rule006XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule006XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_02Rule006XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy.heads rubi03_01_02Rule006XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule006XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ =>
       rubi03_01_02Rule006XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy_holds_of_laws _ _ (InterpretationLaws.complex_away_from_log_cut E).pow
@@ -92,8 +94,8 @@ theorem rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedForm_holds_real :
     rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedForm_holds_of_laws _ _ (PowerDerivativeLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E) (.realWithHeads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedForm.heads rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedForm.heads])
+theorem rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedForm.heads rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedForm.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedForm_holds_of_laws _ _ (InterpretationLaws.complex_away_from_log_cut E).pow (LogDerivativeLaws.complex_away_from_log_cut E) (.complex_away_from_log_cut E)
 

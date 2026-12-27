@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_08.StatedRules001To054
 public import OSR.Toolkit.IntegralCoordinateInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules011To048ByRewriting
 import OSR.Toolkit.IntegralCutPointInstances
@@ -47,8 +49,8 @@ def rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewritingIntegralXPower : Calculu
 noncomputable def rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewritingIntegralXPower.heads : List HeadSemantics := rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewriting.heads
 
 theorem rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewritingIntegralXPower.heads rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewritingIntegralXPower .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewritingIntegralXPower.heads rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewritingIntegralXPower.heads, rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewriting.heads]) (fun E => ?_) (.inl rfl) fun E => ?_
   · exact branchCutsAreThin_of_subset (by simp [rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewritingIntegralXPower, rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewriting])
       (fun env h c hc => h c (List.mem_append_right _ hc)) (rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewriting_branch_cuts_thin_complex E)
@@ -117,8 +119,8 @@ def rubi06_07_08Rule041PowerOfSechOfLinearInLogRewritingIntegralXPower : Calculu
 noncomputable def rubi06_07_08Rule041PowerOfSechOfLinearInLogRewritingIntegralXPower.heads : List HeadSemantics := rubi06_07_08Rule041PowerOfSechOfLinearInLogRewriting.heads
 
 theorem rubi06_07_08Rule041PowerOfSechOfLinearInLogRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule041PowerOfSechOfLinearInLogRewritingIntegralXPower.heads rubi06_07_08Rule041PowerOfSechOfLinearInLogRewritingIntegralXPower .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule041PowerOfSechOfLinearInLogRewritingIntegralXPower.heads rubi06_07_08Rule041PowerOfSechOfLinearInLogRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule041PowerOfSechOfLinearInLogRewritingIntegralXPower.heads, rubi06_07_08Rule041PowerOfSechOfLinearInLogRewriting.heads]) (fun E => ?_) (.inl rfl) fun E => ?_
   · exact branchCutsAreThin_of_subset (by simp [rubi06_07_08Rule041PowerOfSechOfLinearInLogRewritingIntegralXPower, rubi06_07_08Rule041PowerOfSechOfLinearInLogRewriting])
       (fun env h c hc => h c (List.mem_append_right _ hc)) (rubi06_07_08Rule041PowerOfSechOfLinearInLogRewriting_branch_cuts_thin_complex E)

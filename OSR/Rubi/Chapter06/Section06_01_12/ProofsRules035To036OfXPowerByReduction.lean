@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules035To036
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -74,7 +76,7 @@ theorem rubi06_01_12Rule035XPowerTimesPowerOfSinhOfBinomialReduction_holds_real 
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule035XPowerTimesPowerOfSinhOfBinomialReduction.heads], fun E _ =>
     rubi06_01_12Rule035XPowerTimesPowerOfSinhOfBinomialReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (.realWithHeads E)⟩
 
-theorem rubi06_01_12Rule035XPowerTimesPowerOfSinhOfBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule035XPowerTimesPowerOfSinhOfBinomialReduction.heads rubi06_01_12Rule035XPowerTimesPowerOfSinhOfBinomialReduction .complex :=
+theorem rubi06_01_12Rule035XPowerTimesPowerOfSinhOfBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule035XPowerTimesPowerOfSinhOfBinomialReduction.heads rubi06_01_12Rule035XPowerTimesPowerOfSinhOfBinomialReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule035XPowerTimesPowerOfSinhOfBinomialReduction.heads], fun E _ =>
     rubi06_01_12Rule035XPowerTimesPowerOfSinhOfBinomialReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complexWithHeads E)⟩
 
@@ -137,7 +139,7 @@ theorem rubi06_01_12Rule036XPowerTimesPowerOfCoshOfBinomialReduction_holds_real 
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule036XPowerTimesPowerOfCoshOfBinomialReduction.heads], fun E _ =>
     rubi06_01_12Rule036XPowerTimesPowerOfCoshOfBinomialReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (.realWithHeads E)⟩
 
-theorem rubi06_01_12Rule036XPowerTimesPowerOfCoshOfBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule036XPowerTimesPowerOfCoshOfBinomialReduction.heads rubi06_01_12Rule036XPowerTimesPowerOfCoshOfBinomialReduction .complex :=
+theorem rubi06_01_12Rule036XPowerTimesPowerOfCoshOfBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_12Rule036XPowerTimesPowerOfCoshOfBinomialReduction.heads rubi06_01_12Rule036XPowerTimesPowerOfCoshOfBinomialReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_12Rule036XPowerTimesPowerOfCoshOfBinomialReduction.heads], fun E _ =>
     rubi06_01_12Rule036XPowerTimesPowerOfCoshOfBinomialReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complexWithHeads E)⟩
 

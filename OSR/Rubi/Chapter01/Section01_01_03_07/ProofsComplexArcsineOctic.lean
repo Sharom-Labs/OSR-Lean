@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.ImaginaryUnit
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRule035
 public import OSR.Toolkit.RuleApplicability
 import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.Elliptic
 import OSR.Toolkit.EllipticOcticComplex
@@ -94,8 +96,8 @@ private theorem complex_octic_cut_thin (E : HeadInterpretation ℂ) (body : Expr
       FieldInterpretation.complex, k, P, M, div_eq_mul_inv]
 
 theorem rubi01_01_03_07Rule035QuadraticBinomialOverSqrtBinomialClosedFormComplexArcsines_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule035QuadraticBinomialOverSqrtBinomialClosedFormComplexArcsines.heads rubi01_01_03_07Rule035QuadraticBinomialOverSqrtBinomialClosedFormComplexArcsines .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule035QuadraticBinomialOverSqrtBinomialClosedFormComplexArcsines.heads rubi01_01_03_07Rule035QuadraticBinomialOverSqrtBinomialClosedFormComplexArcsines .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
     (by simp [rubi01_01_03_07Rule035QuadraticBinomialOverSqrtBinomialClosedFormComplexArcsines.heads, AllHeadsHaveMeaning, ellipticF, imaginaryUnit])
     (fun E _ => complex_octic_cut_thin E _) fun E hE env hc t hF hC => ?_
   obtain ⟨ha, hb, hd, hkb⟩ := complex_octic_conditions E hc

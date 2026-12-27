@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_05.StatedRules001To034
 public import OSR.Toolkit.LogInversePowerOrder
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.ComplexArccosh
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.HalfShiftInverseWeight
 
 /-! # Arccosh reduction with arbitrary powers of two linear radicands. -/
@@ -104,7 +106,7 @@ private theorem rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshR
 
 theorem rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReductionWithoutOrder_holds_real : rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReductionWithoutOrder.HoldsForAllExponents .real := rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReductionWithoutOrder_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReductionWithoutOrder_holds_complex : rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReductionWithoutOrder.HoldsForAllExponents .complex :=
+theorem rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReductionWithoutOrder_holds_complex : rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReductionWithoutOrder.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi07_02_05Rule018ThreeLinearPowersTimesPowerOfLinearInArccoshReductionWithoutOrder_holds_of_laws InterpretationLaws.complex .complex .complex
 
 /-- The three weight exponents and the inverse-function order can be zero. -/

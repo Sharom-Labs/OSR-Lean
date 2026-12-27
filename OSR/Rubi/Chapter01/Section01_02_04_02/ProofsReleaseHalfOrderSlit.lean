@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_04_02.StatedLocallyConstantFactor
 public import OSR.Rubi.Chapter01.Section01_02_04_02.StatedRule004
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_04_02.ProofsLocallyConstantFactor
 import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.AbsoluteFactors
@@ -32,8 +34,8 @@ noncomputable def rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingHalfOr
   rubi01_02_04_02Version4_16Rule004XPowerOverSqrtOfXPowerSumRewriting.heads
 
 theorem rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingHalfOrderSlit_holds_complex :
-    rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingHalfOrderSlit.HoldsForAllExponentsWithHeads rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingHalfOrderSlit.heads .complex :=
-  rubi01_02_04_02Version4_16Rule004XPowerOverSqrtOfXPowerSumRewriting_holds_complex
+    rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingHalfOrderSlit.HoldsForAllExponentsWithHeads rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingHalfOrderSlit.heads .complex := .of_off_all_cuts (by decide) <|
+  rubi01_02_04_02Version4_16Rule004XPowerOverSqrtOfXPowerSumRewriting_holds_off_all_cuts
 
 /-- At x = 1, odd q = 1 with integer m = 1, n = 2 is in this chart. -/
 private theorem release_half_order_slit_applies_complex :

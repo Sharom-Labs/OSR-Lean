@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_11.StatedRules001To022
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -48,7 +50,7 @@ theorem rubi06_01_11Rule005BinomialPowerTimesSinhRewriting_holds_of_laws (I : Fi
 theorem rubi06_01_11Rule005BinomialPowerTimesSinhRewriting_holds_real : rubi06_01_11Rule005BinomialPowerTimesSinhRewriting.HoldsForAllExponents .real :=
   rubi06_01_11Rule005BinomialPowerTimesSinhRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi06_01_11Rule005BinomialPowerTimesSinhRewriting_holds_complex : rubi06_01_11Rule005BinomialPowerTimesSinhRewriting.HoldsForAllExponents .complex :=
+theorem rubi06_01_11Rule005BinomialPowerTimesSinhRewriting_holds_complex : rubi06_01_11Rule005BinomialPowerTimesSinhRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_11Rule005BinomialPowerTimesSinhRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
 
@@ -84,7 +86,7 @@ theorem rubi06_01_11Rule006BinomialPowerTimesCoshRewriting_holds_of_laws (I : Fi
 theorem rubi06_01_11Rule006BinomialPowerTimesCoshRewriting_holds_real : rubi06_01_11Rule006BinomialPowerTimesCoshRewriting.HoldsForAllExponents .real :=
   rubi06_01_11Rule006BinomialPowerTimesCoshRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi06_01_11Rule006BinomialPowerTimesCoshRewriting_holds_complex : rubi06_01_11Rule006BinomialPowerTimesCoshRewriting.HoldsForAllExponents .complex :=
+theorem rubi06_01_11Rule006BinomialPowerTimesCoshRewriting_holds_complex : rubi06_01_11Rule006BinomialPowerTimesCoshRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_11Rule006BinomialPowerTimesCoshRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
 
@@ -166,7 +168,7 @@ theorem rubi06_01_11Rule004BinomialPowerTimesCoshReduction_holds_of_laws [CharZe
 
 theorem rubi06_01_11Rule004BinomialPowerTimesCoshReduction_holds_real : rubi06_01_11Rule004BinomialPowerTimesCoshReduction.HoldsForAllExponents .real := rubi06_01_11Rule004BinomialPowerTimesCoshReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi06_01_11Rule004BinomialPowerTimesCoshReduction_holds_complex : rubi06_01_11Rule004BinomialPowerTimesCoshReduction.HoldsForAllExponents .complex := rubi06_01_11Rule004BinomialPowerTimesCoshReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi06_01_11Rule004BinomialPowerTimesCoshReduction_holds_complex : rubi06_01_11Rule004BinomialPowerTimesCoshReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi06_01_11Rule004BinomialPowerTimesCoshReduction_holds_of_laws InterpretationLaws.complex .complex
 
 theorem rubi06_01_11Rule004BinomialPowerTimesCoshReductionListCopy_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) :
     ReductionHoldsForAllExponents I P "x" rubi06_01_11Rule004BinomialPowerTimesCoshReductionListCopy.conditions rubi06_01_11Rule004BinomialPowerTimesCoshReductionListCopy.body
@@ -242,7 +244,7 @@ theorem rubi06_01_11Rule004BinomialPowerTimesCoshReductionListCopy_holds_of_laws
 theorem rubi06_01_11Rule004BinomialPowerTimesCoshReductionListCopy_holds_real : rubi06_01_11Rule004BinomialPowerTimesCoshReductionListCopy.HoldsForAllExponents .real :=
     rubi06_01_11Rule004BinomialPowerTimesCoshReductionListCopy_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi06_01_11Rule004BinomialPowerTimesCoshReductionListCopy_holds_complex : rubi06_01_11Rule004BinomialPowerTimesCoshReductionListCopy.HoldsForAllExponents .complex :=
+theorem rubi06_01_11Rule004BinomialPowerTimesCoshReductionListCopy_holds_complex : rubi06_01_11Rule004BinomialPowerTimesCoshReductionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi06_01_11Rule004BinomialPowerTimesCoshReductionListCopy_holds_of_laws InterpretationLaws.complex .complex
 
 end

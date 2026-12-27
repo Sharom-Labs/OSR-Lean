@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules023To026AndVersion4_16Rule022
 public import OSR.Toolkit.SlitRoots
 import OSR.FractionalPower.WithExt
@@ -221,7 +222,7 @@ theorem rubi01_01_03_01Rule024OneOverSqrtQuarticBinomialClosedForm_holds_of_laws
   rw [o3]; field_simp
 
 /-- Rubi 4.17.3.0 1.1.3.1 #24, over ℂ. -/
-theorem rubi01_01_03_01Rule024OneOverSqrtQuarticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule024OneOverSqrtQuarticBinomialClosedForm.heads rubi01_01_03_01Rule024OneOverSqrtQuarticBinomialClosedForm .complex :=
+theorem rubi01_01_03_01Rule024OneOverSqrtQuarticBinomialClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_01Rule024OneOverSqrtQuarticBinomialClosedForm.heads rubi01_01_03_01Rule024OneOverSqrtQuarticBinomialClosedForm .complex :=
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_03_01Rule024OneOverSqrtQuarticBinomialClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E) (BranchCutPointLaws.complex E)
     (EllipticFHeadHasItsMeaning.complex hE) (PowerAlgebraLaws.complex_with_heads E)⟩

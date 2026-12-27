@@ -2,8 +2,11 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To012OfArctanhOrArccothOfBinomialPowerOrLinearInExp
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.InverseHyperbolicTangent
 
 @[expose] public section
@@ -116,7 +119,7 @@ theorem rubi07_03_07Rule007ArctanhOfLinearInExpExpansion_holds_of_laws (I : Fiel
 theorem rubi07_03_07Rule007ArctanhOfLinearInExpExpansion_holds_real : rubi07_03_07Rule007ArctanhOfLinearInExpExpansion.HoldsForAllExponents .real :=
   rubi07_03_07Rule007ArctanhOfLinearInExpExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real InverseFunctionValueLaws.real
 
-theorem rubi07_03_07Rule007ArctanhOfLinearInExpExpansion_holds_complex : rubi07_03_07Rule007ArctanhOfLinearInExpExpansion.HoldsForAllExponents .complex :=
+theorem rubi07_03_07Rule007ArctanhOfLinearInExpExpansion_holds_complex : rubi07_03_07Rule007ArctanhOfLinearInExpExpansion.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["f"] ["c", "d"] (by decide) <|
   rubi07_03_07Rule007ArctanhOfLinearInExpExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     InverseFunctionValueLaws.complex
 
@@ -207,7 +210,7 @@ theorem rubi07_03_07Rule006XPowerTimesArccothOfBinomialReduction_holds_of_laws (
 theorem rubi07_03_07Rule006XPowerTimesArccothOfBinomialReduction_holds_real : rubi07_03_07Rule006XPowerTimesArccothOfBinomialReduction.HoldsForAllExponents .real :=
   rubi07_03_07Rule006XPowerTimesArccothOfBinomialReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi07_03_07Rule006XPowerTimesArccothOfBinomialReduction_holds_complex : rubi07_03_07Rule006XPowerTimesArccothOfBinomialReduction.HoldsForAllExponents .complex :=
+theorem rubi07_03_07Rule006XPowerTimesArccothOfBinomialReduction_holds_complex : rubi07_03_07Rule006XPowerTimesArccothOfBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_03_07Rule006XPowerTimesArccothOfBinomialReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     PowerAlgebraLaws.complex
 

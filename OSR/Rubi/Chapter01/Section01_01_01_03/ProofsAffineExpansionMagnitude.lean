@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules058To081AndUnreleasedRules070To072AndVersion4_16Rules001To004WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules030To069WithPowersOfLinear
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
@@ -148,7 +150,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_03Rule062ThreeLinearPowersExpansionWithMagnitudeCoefficients_holds_complex :
-    rubi01_01_01_03Rule062ThreeLinearPowersExpansionWithMagnitudeCoefficients.HoldsForAllExponents .complex :=
+    rubi01_01_01_03Rule062ThreeLinearPowersExpansionWithMagnitudeCoefficients.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   first_holds .complex MagnitudePowerTransfer.complex
 
 example :
@@ -183,7 +185,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_03Version4_16Rule054ThreeLinearPowersExpansionWithMagnitudeCoefficients_holds_complex :
-    rubi01_01_01_03Version4_16Rule054ThreeLinearPowersExpansionWithMagnitudeCoefficients.HoldsForAllExponents .complex :=
+    rubi01_01_01_03Version4_16Rule054ThreeLinearPowersExpansionWithMagnitudeCoefficients.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   first_holds .complex MagnitudePowerTransfer.complex
 
 example :
@@ -218,7 +220,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_03Rule063ThreeLinearPowersExpansionWithMagnitudeCoefficients_holds_complex :
-    rubi01_01_01_03Rule063ThreeLinearPowersExpansionWithMagnitudeCoefficients.HoldsForAllExponents .complex :=
+    rubi01_01_01_03Rule063ThreeLinearPowersExpansionWithMagnitudeCoefficients.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   second_holds .complex MagnitudePowerTransfer.complex
 
 example :
@@ -253,7 +255,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_03Version4_16Rule055ThreeLinearPowersExpansionWithMagnitudeCoefficients_holds_complex :
-    rubi01_01_01_03Version4_16Rule055ThreeLinearPowersExpansionWithMagnitudeCoefficients.HoldsForAllExponents .complex :=
+    rubi01_01_01_03Version4_16Rule055ThreeLinearPowersExpansionWithMagnitudeCoefficients.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   second_holds .complex MagnitudePowerTransfer.complex
 
 example :

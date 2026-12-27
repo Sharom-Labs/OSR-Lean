@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_05_01.StatedRules015To034AndUnreleasedRules031To036
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SharedIntegrals
 
 @[expose] public section
@@ -54,7 +56,7 @@ theorem rubi07_05_01Rule034FunctionTimesLinearInArccschByParts_holds_of_laws [Ch
 theorem rubi07_05_01Rule034FunctionTimesLinearInArccschByParts_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule034FunctionTimesLinearInArccschByParts.heads rubi07_05_01Rule034FunctionTimesLinearInArccschByParts .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_01Rule034FunctionTimesLinearInArccschByParts.heads], fun E _ => rubi07_05_01Rule034FunctionTimesLinearInArccschByParts_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_05_01Rule034FunctionTimesLinearInArccschByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule034FunctionTimesLinearInArccschByParts.heads rubi07_05_01Rule034FunctionTimesLinearInArccschByParts .complex :=
+theorem rubi07_05_01Rule034FunctionTimesLinearInArccschByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule034FunctionTimesLinearInArccschByParts.heads rubi07_05_01Rule034FunctionTimesLinearInArccschByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_01Rule034FunctionTimesLinearInArccschByParts.heads], fun E _ => rubi07_05_01Rule034FunctionTimesLinearInArccschByParts_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
 
@@ -98,7 +100,7 @@ theorem rubi07_05_01UnreleasedRule036FunctionTimesLinearInArccschByParts_holds_r
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_01UnreleasedRule036FunctionTimesLinearInArccschByParts.heads], fun E _ => rubi07_05_01UnreleasedRule036FunctionTimesLinearInArccschByParts_holds_of_laws (.realWithHeads E)
       (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_05_01UnreleasedRule036FunctionTimesLinearInArccschByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01UnreleasedRule036FunctionTimesLinearInArccschByParts.heads rubi07_05_01UnreleasedRule036FunctionTimesLinearInArccschByParts .complex :=
+theorem rubi07_05_01UnreleasedRule036FunctionTimesLinearInArccschByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01UnreleasedRule036FunctionTimesLinearInArccschByParts.heads rubi07_05_01UnreleasedRule036FunctionTimesLinearInArccschByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_01UnreleasedRule036FunctionTimesLinearInArccschByParts.heads], fun E _ => rubi07_05_01UnreleasedRule036FunctionTimesLinearInArccschByParts_holds_of_laws (.complexWithHeads E)
       (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
 

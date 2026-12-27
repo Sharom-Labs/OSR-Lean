@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules008To052
 public import OSR.Toolkit.SlitRoots
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.EllipticPiComplex
@@ -432,8 +434,8 @@ theorem rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm_branc
       simp [evalWithPowers, K.pow_two, K.pow_neg_one]; field_simp)⟩
 
 /-- RUBI 1.1.2.3 #25, over ℂ, off the cut of the elliptic integral. -/
-theorem rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm.heads rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm]) ellipticF_allHeadsHaveMeaning_complex
+theorem rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm.heads rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm]) ellipticF_allHeadsHaveMeaning_complex
     (fun E₀ _ => rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm_branch_cuts_thin_complex E₀) fun E₀ hE env hcs t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E₀
   refine rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm_result_hasDerivAt_integrand K (EllipticRadicandLaws.complex E₀) (EllipticIntegralDerivativeLaws.complex E₀) (PositivityLaws.complex E₀)
@@ -456,9 +458,9 @@ theorem rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm_condi
   all_goals exact hcs _ (by simp [rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormNondegenerate])
 
 /-- RUBI 1.1.2.3 #25, over ℂ: `ln c` has a value for every `c ≠ 0`. -/
-theorem rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormNondegenerate.heads
+theorem rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormNondegenerate_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormNondegenerate.heads
     rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormNondegenerate .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormNondegenerate]) ellipticF_allHeadsHaveMeaning_complex
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormNondegenerate]) ellipticF_allHeadsHaveMeaning_complex
     (fun E₀ _ => branchCutsAreThin_of_implied (rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm_conditions_of_rule_implied E₀) (rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm_branch_cuts_thin_complex E₀)) fun E₀ hE env hcs t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E₀
   refine rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm_result_hasDerivAt_integrand K (EllipticRadicandLaws.complex E₀) (EllipticIntegralDerivativeLaws.complex E₀) (PositivityLaws.complex E₀)
@@ -574,7 +576,7 @@ theorem rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClos
   linear_combination d * t ^ 2 * (sC - sU - qc)
 
 /-- RUBI 1.1.2.3 #61, over ℂ. -/
-theorem rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedForm.heads rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedForm .complex :=
+theorem rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedForm.heads rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticE_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_02_03Rule049SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (BranchCutPointLaws.complex E)
     (EllipticEHeadHasItsMeaning.complex hE) (SqrtOneSubDivLaw.complex E) InverseFunctionDerivativeLaws.complex.root⟩
@@ -624,7 +626,7 @@ theorem Section01_01_02_03.hasDerivAt_root_ratio_zero {α γ ω : ℂ → ℂ} {
   rw [h, hw, sub_self, mul_zero, zero_mul]
 
 /-- `rubi01_01_02_03Rule043OneOverTwoSqrtsOfQuadraticBinomialClosedForm` over ℂ, off the branch cuts of the arctangent and of the last square root. -/
-theorem rubi01_01_02_03Rule043OneOverTwoSqrtsOfQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule043OneOverTwoSqrtsOfQuadraticBinomialClosedForm.heads rubi01_01_02_03Rule043OneOverTwoSqrtsOfQuadraticBinomialClosedForm .complex := by
+theorem rubi01_01_02_03Rule043OneOverTwoSqrtsOfQuadraticBinomialClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_03Rule043OneOverTwoSqrtsOfQuadraticBinomialClosedForm.heads rubi01_01_02_03Rule043OneOverTwoSqrtsOfQuadraticBinomialClosedForm .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule043OneOverTwoSqrtsOfQuadraticBinomialClosedForm.heads, Heads.ellipticF], fun E hE => ?_⟩
   have K := PowerDerivativeLaws.complexWithHeads E
   have R := SquareRootLaws.complex E

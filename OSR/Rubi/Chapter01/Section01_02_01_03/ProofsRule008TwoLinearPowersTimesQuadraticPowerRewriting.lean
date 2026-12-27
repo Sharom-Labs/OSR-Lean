@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
 import Aesop.Frontend.Tactic
 import Aesop.Main
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02.Lemmas
 import OSR.Toolkit.Algebraic
 
@@ -106,7 +108,7 @@ theorem rubi01_02_01_03Rule008TwoLinearPowersTimesQuadraticPowerRewriting_holds_
 theorem rubi01_02_01_03Rule008TwoLinearPowersTimesQuadraticPowerRewriting_holds_real : rubi01_02_01_03Rule008TwoLinearPowersTimesQuadraticPowerRewriting.HoldsForAllExponents .real :=
   rubi01_02_01_03Rule008TwoLinearPowersTimesQuadraticPowerRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section01_02.real_pow_mul_of_opposite_slopes
 
-theorem rubi01_02_01_03Rule008TwoLinearPowersTimesQuadraticPowerRewriting_holds_complex : rubi01_02_01_03Rule008TwoLinearPowersTimesQuadraticPowerRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_03Rule008TwoLinearPowersTimesQuadraticPowerRewriting_holds_complex : rubi01_02_01_03Rule008TwoLinearPowersTimesQuadraticPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_03Rule008TwoLinearPowersTimesQuadraticPowerRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section01_02.complex_pow_mul_of_opposite_slopes
 
 end

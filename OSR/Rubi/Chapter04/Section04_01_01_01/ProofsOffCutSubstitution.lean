@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedOffCutSubstitution
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSubstitution
 import OSR.Toolkit.LocallyConstantTrigonometric
 
@@ -97,8 +99,8 @@ theorem rubi04_01_01_01Rule035PowerOfLinearInSinSubstitutionAwayFromBranchCuts_b
         try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi04_01_01_01Rule035PowerOfLinearInSinSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule035PowerOfLinearInSinSubstitutionAwayFromBranchCuts.heads rubi04_01_01_01Rule035PowerOfLinearInSinSubstitutionAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_01_01Rule035PowerOfLinearInSinSubstitutionAwayFromBranchCuts.heads]) rubi04_01_01_01Rule035PowerOfLinearInSinSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
+theorem rubi04_01_01_01Rule035PowerOfLinearInSinSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule035PowerOfLinearInSinSubstitutionAwayFromBranchCuts.heads rubi04_01_01_01Rule035PowerOfLinearInSinSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_01_01Rule035PowerOfLinearInSinSubstitutionAwayFromBranchCuts.heads]) rubi04_01_01_01Rule035PowerOfLinearInSinSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
     fun E => rubi04_01_01_01Rule035PowerOfLinearInSinSubstitutionAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_01_01Rule035PowerOfLinearInSinSubstitutionAwayFromBranchCuts]))
 

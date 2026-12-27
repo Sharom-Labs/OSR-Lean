@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_07Version4_16.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralProportionalPowerInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralProportionalPowers
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.LocallyConstantSlope
@@ -25,7 +27,7 @@ def rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRew
 noncomputable def rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingIntegralProportionalPower.heads : List HeadSemantics := rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting.heads
 
 theorem rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingIntegralProportionalPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingIntegralProportionalPower.heads rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingIntegralProportionalPower .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingIntegralProportionalPower.heads rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingIntegralProportionalPower .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingIntegralProportionalPower.heads, rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_
@@ -72,7 +74,7 @@ def rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingIn
 noncomputable def rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingIntegralProportionalPower.heads : List HeadSemantics := rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting.heads
 
 theorem rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingIntegralProportionalPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingIntegralProportionalPower.heads rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingIntegralProportionalPower .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingIntegralProportionalPower.heads rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingIntegralProportionalPower .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingIntegralProportionalPower.heads, rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_

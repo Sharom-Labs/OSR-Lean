@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules056To058
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
@@ -162,25 +163,58 @@ theorem rubi09_03Rule056FunctionSubstitution_holds_real : CalculusRule.HoldsForA
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule056FunctionSubstitution.heads], fun E _ =>
     ⟨excludedPointsAreIsolated_x _ _, rubi09_03Rule056FunctionSubstitution_holds_of_laws (.realWithHeads E) (.realWithHeads E)⟩⟩
 
-theorem rubi09_03Rule056FunctionSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule056FunctionSubstitution.heads rubi09_03Rule056FunctionSubstitution .complex :=
+theorem rubi09_03Rule056FunctionSubstitution_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi09_03Rule056FunctionSubstitution.heads rubi09_03Rule056FunctionSubstitution .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule056FunctionSubstitution.heads], fun E _ =>
     ⟨excludedPointsAreIsolated_x _ _, rubi09_03Rule056FunctionSubstitution_holds_of_laws (.complexWithHeads E) (.complexWithHeads E)⟩⟩
+
+open OSR.Calculus in
+/-- `rubi09_03Rule056FunctionSubstitution`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi09_03Rule056FunctionSubstitutionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi09_03Rule056FunctionSubstitution.withConstantsOffCut with id := "integration.rubi09_03Rule056FunctionSubstitutionWithConstantsOffCut" }
+
+/-- The heads of `rubi09_03Rule056FunctionSubstitutionWithConstantsOffCut`. -/
+noncomputable def rubi09_03Rule056FunctionSubstitutionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi09_03Rule056FunctionSubstitution.heads
+
+theorem rubi09_03Rule056FunctionSubstitutionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi09_03Rule056FunctionSubstitutionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi09_03Rule056FunctionSubstitutionWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi09_03Rule056FunctionSubstitution.heads]) rubi09_03Rule056FunctionSubstitution_holds_off_all_cuts
 
 theorem rubi09_03Rule057FunctionSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule057FunctionSubstitution.heads rubi09_03Rule057FunctionSubstitution .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule057FunctionSubstitution.heads], fun E _ =>
     rubi09_03Rule057FunctionSubstitution_holds_of_laws (.realWithHeads E) (.realWithHeads E)⟩
 
-theorem rubi09_03Rule057FunctionSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule057FunctionSubstitution.heads rubi09_03Rule057FunctionSubstitution .complex :=
+theorem rubi09_03Rule057FunctionSubstitution_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi09_03Rule057FunctionSubstitution.heads rubi09_03Rule057FunctionSubstitution .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule057FunctionSubstitution.heads], fun E _ =>
     rubi09_03Rule057FunctionSubstitution_holds_of_laws (.complexWithHeads E) (.complexWithHeads E)⟩
+
+open OSR.Calculus in
+/-- `rubi09_03Rule057FunctionSubstitution`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi09_03Rule057FunctionSubstitutionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi09_03Rule057FunctionSubstitution.withConstantsOffCut with id := "integration.rubi09_03Rule057FunctionSubstitutionWithConstantsOffCut" }
+
+/-- The heads of `rubi09_03Rule057FunctionSubstitutionWithConstantsOffCut`. -/
+noncomputable def rubi09_03Rule057FunctionSubstitutionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi09_03Rule057FunctionSubstitution.heads
+
+theorem rubi09_03Rule057FunctionSubstitutionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi09_03Rule057FunctionSubstitutionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi09_03Rule057FunctionSubstitutionWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi09_03Rule057FunctionSubstitution.heads]) rubi09_03Rule057FunctionSubstitution_holds_off_all_cuts
 
 theorem rubi09_03Rule058FunctionSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule058FunctionSubstitution.heads rubi09_03Rule058FunctionSubstitution .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule058FunctionSubstitution.heads], fun E _ =>
     rubi09_03Rule058FunctionSubstitution_holds_of_laws (.realWithHeads E) (.realWithHeads E)⟩
 
-theorem rubi09_03Rule058FunctionSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule058FunctionSubstitution.heads rubi09_03Rule058FunctionSubstitution .complex :=
+theorem rubi09_03Rule058FunctionSubstitution_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi09_03Rule058FunctionSubstitution.heads rubi09_03Rule058FunctionSubstitution .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule058FunctionSubstitution.heads], fun E _ =>
     rubi09_03Rule058FunctionSubstitution_holds_of_laws (.complexWithHeads E) (.complexWithHeads E)⟩
+
+open OSR.Calculus in
+/-- `rubi09_03Rule058FunctionSubstitution`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi09_03Rule058FunctionSubstitutionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi09_03Rule058FunctionSubstitution.withConstantsOffCut with id := "integration.rubi09_03Rule058FunctionSubstitutionWithConstantsOffCut" }
+
+/-- The heads of `rubi09_03Rule058FunctionSubstitutionWithConstantsOffCut`. -/
+noncomputable def rubi09_03Rule058FunctionSubstitutionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi09_03Rule058FunctionSubstitution.heads
+
+theorem rubi09_03Rule058FunctionSubstitutionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi09_03Rule058FunctionSubstitutionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi09_03Rule058FunctionSubstitutionWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi09_03Rule058FunctionSubstitution.heads]) rubi09_03Rule058FunctionSubstitution_holds_off_all_cuts
 
 end
 

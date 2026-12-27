@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedRules001To048
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.WeightedIntegral
@@ -73,10 +74,23 @@ theorem rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleCondition_
   cosecant_binomial_normalization InterpretationLaws.real PowerDefinedOfPositiveScaleLaw.real fun _ =>
     ⟨.inl zero_lt_one, Real.one_rpow _⟩
 
-theorem rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleCondition_holds_complex :
-    rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleCondition.HoldsForAllExponents .complex :=
+theorem rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleCondition_holds_off_all_cuts :
+    rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleCondition.HoldsOffAllCuts .complex :=
   cosecant_binomial_normalization InterpretationLaws.complex PowerDefinedOfPositiveScaleLaw.complex fun _ =>
     ⟨.inl Complex.one_mem_slitPlane, Complex.one_cpow _⟩
+
+open OSR.Calculus in
+/-- `rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleCondition`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+@[expose]
+def rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleConditionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleCondition.withConstantsOffCut with id := "integration.rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleConditionWithConstantsOffCut" }
+
+/-- The heads of `rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleConditionWithConstantsOffCut`. -/
+@[expose]
+noncomputable def rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleConditionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
+
+theorem rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleConditionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleConditionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleConditionWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi04_05_02_01Rule001TwoPowersOfLinearInCscRewritingWithScaleCondition_holds_off_all_cuts
 
 def cosecantScaleSample (s : String) : ℝ :=
   if s = "n" then 0 else if s = "e" then Real.pi / 2 else if s = "c" then -2 else 1

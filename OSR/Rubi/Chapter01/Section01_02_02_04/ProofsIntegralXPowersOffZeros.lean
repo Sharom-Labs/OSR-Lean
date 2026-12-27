@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.PowerIdentities
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsLocallyConstantFactor
 import OSR.Toolkit.IntegralXOrder
 import OSR.Toolkit.ReductionWithSimpleZeros
@@ -62,8 +64,8 @@ theorem rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinom
   field_simp
 
 theorem rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewritingIntegralXPower.heads rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewritingIntegralXPower .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_simple_zeros ⟨rfl, rfl, rfl, rfl⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewritingIntegralXPower.heads rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_simple_zeros ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewritingIntegralXPower.heads, rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewriting.heads])
     (fun E env hc => rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewriting_excluded_points_are_simple_zeros (InterpretationLaws.complexWithHeads E) env hc.2)
     fun E => rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewritingIntegralXPower_holds_of_laws (InterpretationLaws.complexWithHeads E) (PowerIdentities.complexWithHeads E)

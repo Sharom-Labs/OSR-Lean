@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_04.StatedRules001To011
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.SquareRootCalc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.EvenPolynomials
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.ReductionScale
@@ -79,7 +81,7 @@ theorem rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitu
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree], fun E hE =>
     rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E) (.real E) (.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution.heads rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution .complex :=
+theorem rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution.heads rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree], fun E hE =>
     rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_03_04Rule011SqrtOfPolynomialInXSquaredOverQuarticBinomialSubstitution.heads]) _ rfl)⟩
 

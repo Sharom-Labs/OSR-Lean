@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules006To080
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedPolynomialAbsoluteValues
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocallyConstantPowers
 import OSR.Toolkit.LogAbs
@@ -20,8 +22,8 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Heads OSR.Rubi.Stated.Common Polynomial Filter Topology
 
-theorem rubi01_04_01Rule008FunctionTimesLinearPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule008FunctionTimesLinearPowerRewriting.heads rubi01_04_01Rule008FunctionTimesLinearPowerRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_04_01Rule008FunctionTimesLinearPowerRewriting])
+theorem rubi01_04_01Rule008FunctionTimesLinearPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule008FunctionTimesLinearPowerRewriting.heads rubi01_04_01Rule008FunctionTimesLinearPowerRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_04_01Rule008FunctionTimesLinearPowerRewriting])
     (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule008FunctionTimesLinearPowerRewriting.heads]) fun E hE env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E
   simp only [rubi01_04_01Rule008FunctionTimesLinearPowerRewriting, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
@@ -100,8 +102,8 @@ theorem rubi01_04_01Rule008FunctionTimesLinearPowerRewritingCorrected_holds_real
     all_goals first | trivial | exact H0 | exact H1 | exact dX _ | exact aX _ | exact nX
   · rw [mul_left_comm, mul_assoc, inv_mul_cancel₀ nX, mul_one]
 
-theorem rubi01_04_01Rule080FunctionTimesQuadraticBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule080FunctionTimesQuadraticBinomialPowerRewriting.heads rubi01_04_01Rule080FunctionTimesQuadraticBinomialPowerRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_04_01Rule080FunctionTimesQuadraticBinomialPowerRewriting])
+theorem rubi01_04_01Rule080FunctionTimesQuadraticBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule080FunctionTimesQuadraticBinomialPowerRewriting.heads rubi01_04_01Rule080FunctionTimesQuadraticBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_04_01Rule080FunctionTimesQuadraticBinomialPowerRewriting])
     (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule080FunctionTimesQuadraticBinomialPowerRewriting.heads]) fun E hE env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E
   simp only [rubi01_04_01Rule080FunctionTimesQuadraticBinomialPowerRewriting, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,

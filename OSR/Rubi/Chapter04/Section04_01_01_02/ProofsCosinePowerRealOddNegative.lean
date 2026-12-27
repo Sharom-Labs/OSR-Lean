@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.Binomial
 public import OSR.Heads.Sum
 public import OSR.Rubi.Chapter04.Section04_01_01_02.ProofsCosinePowerRealEndpoint

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 public import OSR.Toolkit.TrigReduction
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.CosecantReduction
 import OSR.Toolkit.SubstitutionRule
@@ -132,7 +134,7 @@ theorem rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenomin
     exact ⟨by simpa [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using hab, hf⟩
   · exact (rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_of_laws (InterpretationLaws.realWithHeads E)).holds_away_from_excluded_expression _
 
-theorem rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.heads rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions .complex := by
+theorem rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.heads rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.heads], fun E _ => ⟨?_, ?_⟩⟩
   · apply csc_radicand_eventually_nonzero (TrigAndExpLaws.complexWithHeads E)
     intro env hc
@@ -216,7 +218,7 @@ theorem rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenomin
     exact ⟨by simpa [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using hab, hf⟩
   · exact (rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_of_laws (InterpretationLaws.realWithHeads E)).holds_away_from_excluded_expression _
 
-theorem rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.heads rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions .complex := by
+theorem rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.heads rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.heads], fun E _ => ⟨?_, ?_⟩⟩
   · apply csc_radicand_eventually_nonzero (TrigAndExpLaws.complexWithHeads E)
     intro env hc

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules025To042WithPowersOfLinearAndQuadratic
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.PowersOfFunctionsOutOfSums
 import OSR.Toolkit.PowersOfXOutOfSums
 
@@ -62,7 +64,7 @@ theorem rubi01_02_01_03Rule026TwoLinearPowersTimesQuadraticPowerRewritingAbsolut
 def rubi01_02_01_03Rule026TwoLinearPowersTimesQuadraticPowerRewritingAbsoluteBasesSample : String → ℂ := fun s => if s = "b" ∨ s = "d" ∨ s = "f" then 1 else if s = "p" then 2⁻¹ else 0
 
 /-- Over ℂ, at `b = d = f = 1`, `p = 1/2`, the others `0`, and `x = i`: the integrand is a root of `i`, the new integrand is `1`. -/
-theorem rubi01_02_01_03Rule026TwoLinearPowersTimesQuadraticPowerRewritingAbsoluteBases_not_holds_complex : ¬rubi01_02_01_03Rule026TwoLinearPowersTimesQuadraticPowerRewritingAbsoluteBases.HoldsForAllExponents .complex := fun h => by
+theorem rubi01_02_01_03Rule026TwoLinearPowersTimesQuadraticPowerRewritingAbsoluteBases_not_holds_complex : ¬rubi01_02_01_03Rule026TwoLinearPowersTimesQuadraticPowerRewritingAbsoluteBases.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| fun h => by
   have hP : PowerExtension.complex.pow = fun u p => u ^ p := rfl
   have hD : ∀ u p : ℂ, PowerExtension.complex.powDefined u p ↔ u ∈ Complex.slitPlane ∨ (u ≠ 0 ∧ ∃ k : ℤ, p = k) := fun _ _ => Iff.rfl
   have ha : ∀ z, FieldInterpretation.complex.fn .abs z = (‖z‖ : ℂ) := fun _ => rfl

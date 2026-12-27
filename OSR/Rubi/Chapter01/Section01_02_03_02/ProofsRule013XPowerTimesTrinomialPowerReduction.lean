@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules005To041AndVersion4_16Rule006
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -110,7 +112,7 @@ theorem rubi01_02_03_02Rule013XPowerTimesTrinomialPowerReduction_holds_of_laws [
 
 theorem rubi01_02_03_02Rule013XPowerTimesTrinomialPowerReduction_holds_real : rubi01_02_03_02Rule013XPowerTimesTrinomialPowerReduction.HoldsForAllExponents .real := rubi01_02_03_02Rule013XPowerTimesTrinomialPowerReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_02_03_02Rule013XPowerTimesTrinomialPowerReduction_holds_complex : rubi01_02_03_02Rule013XPowerTimesTrinomialPowerReduction.HoldsForAllExponents .complex := rubi01_02_03_02Rule013XPowerTimesTrinomialPowerReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi01_02_03_02Rule013XPowerTimesTrinomialPowerReduction_holds_complex : rubi01_02_03_02Rule013XPowerTimesTrinomialPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_03_02Rule013XPowerTimesTrinomialPowerReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end
 

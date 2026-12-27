@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules033To060WithFunctionsInPlaceOfConstants
 public import OSR.Toolkit.RewrittenFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,27 +18,27 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi03_03Rule033BinomialPowerTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule033BinomialPowerTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables.heads
-    rubi03_03Rule033BinomialPowerTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi03_03Rule033BinomialPowerTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi03_03Rule033BinomialPowerTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule033BinomialPowerTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables.heads
-    rubi03_03Rule033BinomialPowerTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi03_03Rule033BinomialPowerTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi03_03Rule052TwoFactorsOfLogOfLinearOverXUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule052TwoFactorsOfLogOfLinearOverXUnevaluatedFunctionVariables.heads
-    rubi03_03Rule052TwoFactorsOfLogOfLinearOverXUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi03_03Rule052TwoFactorsOfLogOfLinearOverXUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi03_03Rule052TwoFactorsOfLogOfLinearOverXUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule052TwoFactorsOfLogOfLinearOverXUnevaluatedFunctionVariables.heads
-    rubi03_03Rule052TwoFactorsOfLogOfLinearOverXUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi03_03Rule052TwoFactorsOfLogOfLinearOverXUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi03_03Rule060FunctionTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule060FunctionTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables.heads
-    rubi03_03Rule060FunctionTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi03_03Rule060FunctionTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi03_03Rule060FunctionTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule060FunctionTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables.heads
-    rubi03_03Rule060FunctionTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi03_03Rule060FunctionTimesPowerOfLinearInLogOfLinearPowerUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 end OSR.Rubi

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules006To071ByPartialFractions
 public import OSR.Toolkit.PartialFractions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,19 +18,19 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedPartialFractions_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedPartialFractions.heads
-    rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedPartialFractions .real :=
-  holdsForAllExponentsWithHeads_real_of_quadratic_partial_fractions {}
+    rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedPartialFractions .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_quadratic_partial_fractions {}
 
 theorem rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedPartialFractions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedPartialFractions.heads
-    rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedPartialFractions .complex :=
-  holdsForAllExponentsWithHeads_complex_of_quadratic_partial_fractions {}
+    rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedPartialFractions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_quadratic_partial_fractions {}
 
 theorem rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedPartialFractions_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedPartialFractions.heads
-    rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedPartialFractions .real :=
-  holdsForAllExponentsWithHeads_real_of_quadratic_partial_fractions {}
+    rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedPartialFractions .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_quadratic_partial_fractions {}
 
 theorem rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedPartialFractions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedPartialFractions.heads
-    rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedPartialFractions .complex :=
-  holdsForAllExponentsWithHeads_complex_of_quadratic_partial_fractions {}
+    rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedPartialFractions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_quadratic_partial_fractions {}
 
 end OSR.Rubi

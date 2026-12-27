@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
 public import OSR.Toolkit.IntegralReciprocalBinomial
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSlope
 
 @[expose] public section
@@ -26,7 +28,7 @@ noncomputable def rubi01_01_03_04Rule080XPowerTimesTwoBinomialPowersRewritingInt
 
 set_option maxHeartbeats 800000 in
 theorem rubi01_01_03_04Rule080XPowerTimesTwoBinomialPowersRewritingIntegralBinomialOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule080XPowerTimesTwoBinomialPowersRewritingIntegralBinomialOrder.heads rubi01_01_03_04Rule080XPowerTimesTwoBinomialPowersRewritingIntegralBinomialOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule080XPowerTimesTwoBinomialPowersRewritingIntegralBinomialOrder.heads rubi01_01_03_04Rule080XPowerTimesTwoBinomialPowersRewritingIntegralBinomialOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_01_03_04Rule080XPowerTimesTwoBinomialPowersRewritingIntegralBinomialOrder.heads, rubi01_01_03_04Rule080XPowerTimesTwoBinomialPowersRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.reduction_holds_of_factor_derivative_zero (by decide) fun env hc t hN => ?_
@@ -81,7 +83,7 @@ noncomputable def rubi01_01_03_04Version4_16Rule070XPowerTimesTwoBinomialPowersR
 
 set_option maxHeartbeats 800000 in
 theorem rubi01_01_03_04Version4_16Rule070XPowerTimesTwoBinomialPowersRewritingIntegralBinomialOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Version4_16Rule070XPowerTimesTwoBinomialPowersRewritingIntegralBinomialOrder.heads rubi01_01_03_04Version4_16Rule070XPowerTimesTwoBinomialPowersRewritingIntegralBinomialOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Version4_16Rule070XPowerTimesTwoBinomialPowersRewritingIntegralBinomialOrder.heads rubi01_01_03_04Version4_16Rule070XPowerTimesTwoBinomialPowersRewritingIntegralBinomialOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_01_03_04Version4_16Rule070XPowerTimesTwoBinomialPowersRewritingIntegralBinomialOrder.heads, rubi01_01_03_04Version4_16Rule070XPowerTimesTwoBinomialPowersRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.reduction_holds_of_factor_derivative_zero (by decide) fun env hc t hN => ?_

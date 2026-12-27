@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedAbsoluteRadicands
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.AbsoluteRatios
 import OSR.Toolkit.LocallyConstantSubstitution
@@ -102,8 +104,8 @@ theorem rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionRealFor
   · simp only [s0, c0, f0, true_or, or_true, true_and, and_true, and_self, not_false_eq_true, mul_eq_zero, or_false, false_or, not_or, inv_eq_zero, neg_eq_zero, one_ne_zero, ne_eq]
 
 /-- Over ℝ, away from the zeros of the cotangent. -/
-theorem rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.heads rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionRealForm .real :=
-  holdsForAllExponentsWithHeads_real_of_one_excluded_expression ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.heads]) fun E =>
+theorem rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.heads rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionRealForm .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_one_excluded_expression ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.heads]) fun E =>
     ⟨rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_excluded_points_isolated E, rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_of_laws E⟩
 
 end OSR.Rubi

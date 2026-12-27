@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To076
 public import OSR.Toolkit.MiscellaneousAlgebraic
 public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.WeakerConditions
 
@@ -122,8 +124,10 @@ theorem rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewri
 theorem rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate_holds_real : rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate.HoldsForAllExponents .real :=
   rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate_holds_complex : rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate_holds_off_all_cuts : rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate_holds_complex : rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate_holds_off_all_cuts
 
 /-- #57: at `b = c = d = e = n = 1`, `p = 1/2`, `a = u = 0` and `x = -2` the integrand contains
 `(x / (1 + x))^(1/2)`, a power of `2`, but the integral contains `x^(1/2)`. -/
@@ -154,7 +158,7 @@ theorem rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewri
   exact hI.1.2.elim (by norm_num) hk
 
 /-- The same constants over `ℂ`, where the powers are principal. -/
-theorem rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting_not_holds_complex : ¬rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting.HoldsForAllExponents .complex := by
+theorem rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting_not_holds_complex : ¬rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "p" then 1 / 2 else if s = "a" ∨ s = "u" then 0 else 1
   have hcs : ∀ c ∈ rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c := by
@@ -191,15 +195,17 @@ theorem OSR.Rubi.rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBino
     (by simp [rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting, rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate]) (by simp)
     rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting_holds_complex : rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting_holds_off_all_cuts : rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting.HoldsOffAllCuts .complex :=
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate) rfl []
     (by simp [rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting, rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate]) (by simp)
-    rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate_holds_complex
+    rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting_holds_real : rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting_holds_complex : rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) OSR.Rubi.rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting_holds_off_all_cuts
+
+theorem OSR.Rubi.rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting_holds_real : rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate) rfl []
     (by simp [rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting, rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate]) (by simp)
-    rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate_holds_real
+    rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting_holds_real_integer_exponents : rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_04_01Rule056FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate) rfl []

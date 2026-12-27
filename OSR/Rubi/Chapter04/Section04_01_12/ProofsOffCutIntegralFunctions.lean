@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedOffCutIntegralFunctions
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Heads.CoshIntegral
 import OSR.Heads.ImaginaryUnit
@@ -28,7 +30,7 @@ theorem rubi04_01_12Rule026CosOfXPowerOverXClosedFormAwayFromBranchCuts_branch_c
       simpa [PowerExtension.complexWithHeads] using h)).const_mul (show env "d" ≠ 0 by tauto))).congr fun v => by
         slope_values [rubi04_01_12Rule026CosOfXPowerOverXClosedFormAwayFromBranchCuts]; try simp [PowerExtension.complexWithHeads]⟩
 
-theorem rubi04_01_12Rule026CosOfXPowerOverXClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule026CosOfXPowerOverXClosedFormAwayFromBranchCuts.heads rubi04_01_12Rule026CosOfXPowerOverXClosedFormAwayFromBranchCuts .complex := by
+theorem rubi04_01_12Rule026CosOfXPowerOverXClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule026CosOfXPowerOverXClosedFormAwayFromBranchCuts.heads rubi04_01_12Rule026CosOfXPowerOverXClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule026CosOfXPowerOverXClosedFormAwayFromBranchCuts.heads, Heads.cosIntegral, Heads.coshIntegral, Heads.imaginaryUnit], fun E hE => ⟨rubi04_01_12Rule026CosOfXPowerOverXClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
   change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_01_12Rule026CosOfXPowerOverXClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_01_12Rule026CosOfXPowerOverXClosedFormAwayFromBranchCuts.body rubi04_01_12Rule026CosOfXPowerOverXClosedFormAwayFromBranchCuts.offCutComplex) rubi04_01_12Rule026CosOfXPowerOverXClosedFormAwayFromBranchCuts.result
   intro env hcs t hF'

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_03.StatedOffCutFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantTrigonometric
 
 @[expose] public section
@@ -79,8 +81,8 @@ theorem rubi04_01_02_03Rule028SinPowerTimesTwoPowersOfLinearInCscRewritingAwayFr
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_01_02_03Rule028SinPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_03Rule028SinPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.heads rubi04_01_02_03Rule028SinPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_02_03Rule028SinPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.heads]) rubi04_01_02_03Rule028SinPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_02_03Rule028SinPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_03Rule028SinPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.heads rubi04_01_02_03Rule028SinPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_02_03Rule028SinPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.heads]) rubi04_01_02_03Rule028SinPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_02_03Rule028SinPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_02_03Rule028SinPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts]))
 
 theorem rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAwayFromBranchCuts_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -162,8 +164,8 @@ theorem rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearI
         try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAwayFromBranchCuts.heads rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAwayFromBranchCuts.heads]) rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAwayFromBranchCuts.heads rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAwayFromBranchCuts.heads]) rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_02_03Rule032SinPowerTimesPowerOfLinearInSinTimesPowerOfLinearInCscRewritingAwayFromBranchCuts]))
 
 theorem rubi04_01_02_03Rule034CscPowerTimesTwoPowersOfLinearInSinRewritingAwayFromBranchCuts_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -229,8 +231,8 @@ theorem rubi04_01_02_03Rule034CscPowerTimesTwoPowersOfLinearInSinRewritingAwayFr
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_01_02_03Rule034CscPowerTimesTwoPowersOfLinearInSinRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_03Rule034CscPowerTimesTwoPowersOfLinearInSinRewritingAwayFromBranchCuts.heads rubi04_01_02_03Rule034CscPowerTimesTwoPowersOfLinearInSinRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_02_03Rule034CscPowerTimesTwoPowersOfLinearInSinRewritingAwayFromBranchCuts.heads]) rubi04_01_02_03Rule034CscPowerTimesTwoPowersOfLinearInSinRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_02_03Rule034CscPowerTimesTwoPowersOfLinearInSinRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_03Rule034CscPowerTimesTwoPowersOfLinearInSinRewritingAwayFromBranchCuts.heads rubi04_01_02_03Rule034CscPowerTimesTwoPowersOfLinearInSinRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_02_03Rule034CscPowerTimesTwoPowersOfLinearInSinRewritingAwayFromBranchCuts.heads]) rubi04_01_02_03Rule034CscPowerTimesTwoPowersOfLinearInSinRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_02_03Rule034CscPowerTimesTwoPowersOfLinearInSinRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_02_03Rule034CscPowerTimesTwoPowersOfLinearInSinRewritingAwayFromBranchCuts]))
 
 end OSR.Rubi

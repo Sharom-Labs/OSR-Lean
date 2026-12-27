@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantRatios
 
@@ -61,8 +63,8 @@ theorem rubi01_02_01_05Rule005LinearPowerTimesTwoQuadraticPowersRewriting_branch
       slope_values [rubi01_02_01_05Rule005LinearPowerTimesTwoQuadraticPowersRewriting]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_05Rule005LinearPowerTimesTwoQuadraticPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule005LinearPowerTimesTwoQuadraticPowersRewriting.heads rubi01_02_01_05Rule005LinearPowerTimesTwoQuadraticPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_05Rule005LinearPowerTimesTwoQuadraticPowersRewriting.heads]) rubi01_02_01_05Rule005LinearPowerTimesTwoQuadraticPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_05Rule005LinearPowerTimesTwoQuadraticPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule005LinearPowerTimesTwoQuadraticPowersRewriting.heads rubi01_02_01_05Rule005LinearPowerTimesTwoQuadraticPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_05Rule005LinearPowerTimesTwoQuadraticPowersRewriting.heads]) rubi01_02_01_05Rule005LinearPowerTimesTwoQuadraticPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_05Rule005LinearPowerTimesTwoQuadraticPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_05Rule005LinearPowerTimesTwoQuadraticPowersRewriting]))
 
 theorem rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -107,8 +109,8 @@ theorem rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomi
       slope_values [rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting.heads rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting.heads]) rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting.heads rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting.heads]) rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_05Rule006LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting]))
 
 theorem rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -191,8 +193,8 @@ theorem rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting_branch
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting.heads rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting.heads]) rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting.heads rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting.heads]) rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting]))
 
 theorem rubi01_02_01_05Rule022LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -275,8 +277,8 @@ theorem rubi01_02_01_05Rule022LinearOverProductOfCubeRootOfQuadraticBinomialAndQ
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_05Rule022LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule022LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialRewriting.heads rubi01_02_01_05Rule022LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_05Rule022LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialRewriting.heads]) rubi01_02_01_05Rule022LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_05Rule022LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule022LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialRewriting.heads rubi01_02_01_05Rule022LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_05Rule022LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialRewriting.heads]) rubi01_02_01_05Rule022LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_05Rule022LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_05Rule022LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialRewriting]))
 
 end OSR.Rubi

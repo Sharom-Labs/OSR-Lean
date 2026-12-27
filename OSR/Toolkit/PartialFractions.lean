@@ -396,21 +396,21 @@ theorem holdsAwayFromExcludedPointsWithPowers_of_partial_fractions [CharZero �
   rw [hr.integrals]
   exact h
 
-theorem holdsForAllExponentsWithHeads_real_of_partial_fractions {e : Expr} (hr : IsPartialFractions r e A B u v D p q)
+theorem holdsOffAllCutsWithHeads_real_of_partial_fractions {e : Expr} (hr : IsPartialFractions r e A B u v D p q)
     (he : ∀ E : HeadInterpretation ℝ, ReadsNegativePowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
       r.conditions e A B p q)
     (hD : ∀ E : HeadInterpretation ℝ, IsDeterminant (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) A B u v D) :
-    r.HoldsForAllExponentsWithHeads [binomial, finiteSum] .real := by
+    r.HoldsOffAllCutsWithHeads [binomial, finiteSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, binomial, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutReal]
   exact holdsAwayFromExcludedPointsWithPowers_of_partial_fractions (PolynomialLawsNearPoint.realWithHeads E) (hE binomial (by simp) _ rfl)
     (hE finiteSum (by simp) _ rfl) hr (he E) (hD E)
 
-theorem holdsForAllExponentsWithHeads_complex_of_partial_fractions {e : Expr} (hr : IsPartialFractions r e A B u v D p q)
+theorem holdsOffAllCutsWithHeads_complex_of_partial_fractions {e : Expr} (hr : IsPartialFractions r e A B u v D p q)
     (he : ∀ E : HeadInterpretation ℂ, ReadsNegativePowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
       r.conditions e A B p q)
     (hD : ∀ E : HeadInterpretation ℂ, IsDeterminant (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
-      A B u v D) : r.HoldsForAllExponentsWithHeads [binomial, finiteSum] .complex := by
+      A B u v D) : r.HoldsOffAllCutsWithHeads [binomial, finiteSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, binomial, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutComplex]
   exact holdsAwayFromExcludedPointsWithPowers_of_partial_fractions (PolynomialLawsNearPoint.complexWithHeads E) (hE binomial (by simp) _ rfl)
@@ -452,18 +452,18 @@ abbrev IsLinearPartialFractions (r : CalculusRule) (a b c d p q : String) : Prop
     (.linearDeterminant a b c d) p q
 
 /-- **`∫ C (a + b x)^p (c + d x)^q dx` in partial fractions over ℝ**, for `b c - a d ≠ 0`. -/
-theorem holdsForAllExponentsWithHeads_real_of_linear_partial_fractions (a b c d p q : String)
+theorem holdsOffAllCutsWithHeads_real_of_linear_partial_fractions (a b c d p q : String)
     (hr : IsLinearPartialFractions r a b c d p q)
-    (hn : a ≠ "x" ∧ b ≠ "x" ∧ c ≠ "x" ∧ d ≠ "x") : r.HoldsForAllExponentsWithHeads [binomial, finiteSum] .real :=
-  holdsForAllExponentsWithHeads_real_of_partial_fractions hr
+    (hn : a ≠ "x" ∧ b ≠ "x" ∧ c ≠ "x" ∧ d ≠ "x") : r.HoldsOffAllCutsWithHeads [binomial, finiteSum] .real :=
+  holdsOffAllCutsWithHeads_real_of_partial_fractions hr
     (fun E => reads_negative_powers_mul (PowerDerivativeLaws.realWithHeads E) _ _ _ _ _)
     fun _ => is_determinant_linear_factors hn
 
 /-- **`∫ C (a + b x)^p (c + d x)^q dx` in partial fractions over ℂ**, for `b c - a d ≠ 0`. -/
-theorem holdsForAllExponentsWithHeads_complex_of_linear_partial_fractions (a b c d p q : String)
+theorem holdsOffAllCutsWithHeads_complex_of_linear_partial_fractions (a b c d p q : String)
     (hr : IsLinearPartialFractions r a b c d p q)
-    (hn : a ≠ "x" ∧ b ≠ "x" ∧ c ≠ "x" ∧ d ≠ "x") : r.HoldsForAllExponentsWithHeads [binomial, finiteSum] .complex :=
-  holdsForAllExponentsWithHeads_complex_of_partial_fractions hr
+    (hn : a ≠ "x" ∧ b ≠ "x" ∧ c ≠ "x" ∧ d ≠ "x") : r.HoldsOffAllCutsWithHeads [binomial, finiteSum] .complex :=
+  holdsOffAllCutsWithHeads_complex_of_partial_fractions hr
     (fun E => reads_negative_powers_mul (PowerDerivativeLaws.complexWithHeads E) _ _ _ _ _)
     fun _ => is_determinant_linear_factors hn
 
@@ -513,18 +513,18 @@ abbrev IsQuadraticPartialFractions (r : CalculusRule) : Prop :=
     (.app2 .mul (.int (-1)) (.var "c")) (.int 1) (.var "b") "p" "p"
 
 /-- **`∫ C (a + b x + c x^2)^p dx` in partial fractions over ℝ**, for `a = 0` and `b ≠ 0`. -/
-theorem holdsForAllExponentsWithHeads_real_of_quadratic_partial_fractions (hr : IsQuadraticPartialFractions r)
+theorem holdsOffAllCutsWithHeads_real_of_quadratic_partial_fractions (hr : IsQuadraticPartialFractions r)
     (ha : (r.conditions.any fun c => decide (c = .eq (.var "a") (.int 0))) = true := by decide) :
-    r.HoldsForAllExponentsWithHeads [binomial, finiteSum] .real :=
-  holdsForAllExponentsWithHeads_real_of_partial_fractions hr
+    r.HoldsOffAllCutsWithHeads [binomial, finiteSum] .real :=
+  holdsOffAllCutsWithHeads_real_of_partial_fractions hr
     (fun E => reads_negative_powers_quadratic (PowerDerivativeLaws.realWithHeads E) (mem_of_any ha) _)
     fun _ => is_determinant_quadratic
 
 /-- **`∫ C (a + b x + c x^2)^p dx` in partial fractions over ℂ**, for `a = 0` and `b ≠ 0`. -/
-theorem holdsForAllExponentsWithHeads_complex_of_quadratic_partial_fractions (hr : IsQuadraticPartialFractions r)
+theorem holdsOffAllCutsWithHeads_complex_of_quadratic_partial_fractions (hr : IsQuadraticPartialFractions r)
     (ha : (r.conditions.any fun c => decide (c = .eq (.var "a") (.int 0))) = true := by decide) :
-    r.HoldsForAllExponentsWithHeads [binomial, finiteSum] .complex :=
-  holdsForAllExponentsWithHeads_complex_of_partial_fractions hr
+    r.HoldsOffAllCutsWithHeads [binomial, finiteSum] .complex :=
+  holdsOffAllCutsWithHeads_complex_of_partial_fractions hr
     (fun E => reads_negative_powers_quadratic (PowerDerivativeLaws.complexWithHeads E) (mem_of_any ha) _)
     fun _ => is_determinant_quadratic
 

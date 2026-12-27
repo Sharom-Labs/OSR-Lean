@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_05_09.StatedRules001To022
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_05_09.Lemmas.DoubledExponents
 import OSR.Toolkit.IntegerLiterals
@@ -188,7 +190,7 @@ theorem rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate_holds_of_
 theorem rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate_holds_real : rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate.HoldsForAllExponents .real :=
   rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section04_05_09.real_pow_two_mul
 
-theorem rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate_holds_complex : rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate_holds_off_all_cuts : rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section04_05_09.complex_pow_two_mul
 
 end
@@ -197,8 +199,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_05_09Rule001PowerOfTrinomialInSecRewriting_holds_complex : rubi04_05_09Rule001PowerOfTrinomialInSecRewriting.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate) rfl [(.ne (.app2 .mul (.pow (.int 4) (.var "p")) (.pow (.var "c") (.var "p"))) (.int 0))]
+theorem OSR.Rubi.rubi04_05_09Rule001PowerOfTrinomialInSecRewriting_holds_complex : rubi04_05_09Rule001PowerOfTrinomialInSecRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate) rfl [(.ne (.app2 .mul (.pow (.int 4) (.var "p")) (.pow (.var "c") (.var "p"))) (.int 0))]
     (by simp [rubi04_05_09Rule001PowerOfTrinomialInSecRewriting, rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)) (by simp [rubi04_05_09Rule001PowerOfTrinomialInSecRewriting])
@@ -219,10 +221,10 @@ theorem OSR.Rubi.rubi04_05_09Rule001PowerOfTrinomialInSecRewriting_holds_complex
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate_holds_complex
+    rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_05_09Rule001PowerOfTrinomialInSecRewriting_holds_real : rubi04_05_09Rule001PowerOfTrinomialInSecRewriting.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate) rfl [(.ne (.app2 .mul (.pow (.int 4) (.var "p")) (.pow (.var "c") (.var "p"))) (.int 0))]
+theorem OSR.Rubi.rubi04_05_09Rule001PowerOfTrinomialInSecRewriting_holds_real : rubi04_05_09Rule001PowerOfTrinomialInSecRewriting.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate) rfl [(.ne (.app2 .mul (.pow (.int 4) (.var "p")) (.pow (.var "c") (.var "p"))) (.int 0))]
     (by simp [rubi04_05_09Rule001PowerOfTrinomialInSecRewriting, rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)) (by simp [rubi04_05_09Rule001PowerOfTrinomialInSecRewriting])
@@ -242,7 +244,7 @@ theorem OSR.Rubi.rubi04_05_09Rule001PowerOfTrinomialInSecRewriting_holds_real : 
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate_holds_real
+    rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_05_09Rule001PowerOfTrinomialInSecRewriting_holds_real_integer_exponents : rubi04_05_09Rule001PowerOfTrinomialInSecRewriting.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_05_09Rule001PowerOfTrinomialInSecRewritingNondegenerate) rfl [(.ne (.app2 .mul (.pow (.int 4) (.var "p")) (.pow (.var "c") (.var "p"))) (.int 0))]

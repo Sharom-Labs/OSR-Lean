@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules014To039OfLinearInLogOfLinearTimesXPowersOrLog
 public import OSR.Toolkit.GeometricDivisionExpressions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExpandedFactors
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.SubstitutionDomain
@@ -73,7 +75,7 @@ theorem rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewritingWithGeometricDi
     (hE monomialRemainderHead (by simp [rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewritingWithGeometricDivision.heads]) _ rfl)
 
 theorem rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewritingWithGeometricDivision_holds_complex :
-    rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewritingWithGeometricDivision.HoldsForAllExponentsWithHeads rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewritingWithGeometricDivision.heads .complex := by
+    rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewritingWithGeometricDivision.HoldsForAllExponentsWithHeads rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewritingWithGeometricDivision.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewritingWithGeometricDivision.heads, AllHeadsHaveMeaning, monomialQuotientHead, monomialRemainderHead, monomialQuotientSymbol, monomialRemainderSymbol], fun E hE => ?_⟩
   exact rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewritingWithGeometricDivision_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
     (hE monomialQuotientHead (by simp [rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewritingWithGeometricDivision.heads]) _ rfl)

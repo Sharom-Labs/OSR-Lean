@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules007To080AndUnreleasedRules071To073AndVersion4_16Rules007To068
 public import OSR.Toolkit.LocallyConstantScale
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public section
@@ -51,8 +53,8 @@ theorem rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting_holds_real : C
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting.heads rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
+theorem rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting.heads rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting .complex :=
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
       (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
       (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "d") (.var "x"))
         (.pow (.var "c") (.int (-1)))))
@@ -62,6 +64,8 @@ theorem rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting_holds_complex 
       (.var "n")
     (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting.heads]) (fun E => rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting_integrand_splits (InterpretationLaws.complexWithHeads E))
     fun E => rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (equalValuesAwayFromCut_complex E _ _)
+
+theorem rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting.heads rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Rule075XPowerTimesTwoLinearPowersRewriting_holds_off_all_cuts
 
 theorem rubi01_01_01_03Rule077ThreeLinearPowersRewriting_integrand_splits {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
     PowerOfProductSplits I P rubi01_01_01_03Rule077ThreeLinearPowersRewriting.conditions
@@ -116,8 +120,8 @@ theorem rubi01_01_01_03Rule077ThreeLinearPowersRewriting_holds_real : CalculusRu
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_01_03Rule077ThreeLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule077ThreeLinearPowersRewriting.heads rubi01_01_01_03Rule077ThreeLinearPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
+theorem rubi01_01_01_03Rule077ThreeLinearPowersRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Rule077ThreeLinearPowersRewriting.heads rubi01_01_01_03Rule077ThreeLinearPowersRewriting .complex :=
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
       (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
       (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))
         (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c"))
@@ -133,6 +137,8 @@ theorem rubi01_01_01_03Rule077ThreeLinearPowersRewriting_holds_complex : Calculu
       (.var "n")
     (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule077ThreeLinearPowersRewriting.heads]) (fun E => rubi01_01_01_03Rule077ThreeLinearPowersRewriting_integrand_splits (InterpretationLaws.complexWithHeads E))
     fun E => rubi01_01_01_03Rule077ThreeLinearPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (equalValuesAwayFromCut_complex E _ _)
+
+theorem rubi01_01_01_03Rule077ThreeLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule077ThreeLinearPowersRewriting.heads rubi01_01_01_03Rule077ThreeLinearPowersRewriting .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Rule077ThreeLinearPowersRewriting_holds_off_all_cuts
 
 theorem rubi01_01_01_03Rule079ThreeLinearPowersRewriting_integrand_splits {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
     PowerOfProductSplits I P rubi01_01_01_03Rule079ThreeLinearPowersRewriting.conditions
@@ -187,8 +193,8 @@ theorem rubi01_01_01_03Rule079ThreeLinearPowersRewriting_holds_real : CalculusRu
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_01_03Rule079ThreeLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule079ThreeLinearPowersRewriting.heads rubi01_01_01_03Rule079ThreeLinearPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))
+theorem rubi01_01_01_03Rule079ThreeLinearPowersRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Rule079ThreeLinearPowersRewriting.heads rubi01_01_01_03Rule079ThreeLinearPowersRewriting .complex :=
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))
       (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))
       (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))
         (.pow (.app2 .add (.app2 .mul (.var "b") (.var "e"))
@@ -204,6 +210,8 @@ theorem rubi01_01_01_03Rule079ThreeLinearPowersRewriting_holds_complex : Calculu
       (.var "p")
     (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule079ThreeLinearPowersRewriting.heads]) (fun E => rubi01_01_01_03Rule079ThreeLinearPowersRewriting_integrand_splits (InterpretationLaws.complexWithHeads E))
     fun E => rubi01_01_01_03Rule079ThreeLinearPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (equalValuesAwayFromCut_complex E _ _)
+
+theorem rubi01_01_01_03Rule079ThreeLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule079ThreeLinearPowersRewriting.heads rubi01_01_01_03Rule079ThreeLinearPowersRewriting .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Rule079ThreeLinearPowersRewriting_holds_off_all_cuts
 
 theorem rubi01_01_01_03Rule080ThreeLinearPowersRewriting_integrand_splits {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
     PowerOfProductSplits I P rubi01_01_01_03Rule080ThreeLinearPowersRewriting.conditions
@@ -258,8 +266,8 @@ theorem rubi01_01_01_03Rule080ThreeLinearPowersRewriting_holds_real : CalculusRu
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_01_03Rule080ThreeLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule080ThreeLinearPowersRewriting.heads rubi01_01_01_03Rule080ThreeLinearPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
+theorem rubi01_01_01_03Rule080ThreeLinearPowersRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Rule080ThreeLinearPowersRewriting.heads rubi01_01_01_03Rule080ThreeLinearPowersRewriting .complex :=
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
       (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
       (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))
         (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c"))
@@ -275,6 +283,8 @@ theorem rubi01_01_01_03Rule080ThreeLinearPowersRewriting_holds_complex : Calculu
       (.var "n")
     (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule080ThreeLinearPowersRewriting.heads]) (fun E => rubi01_01_01_03Rule080ThreeLinearPowersRewriting_integrand_splits (InterpretationLaws.complexWithHeads E))
     fun E => rubi01_01_01_03Rule080ThreeLinearPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (equalValuesAwayFromCut_complex E _ _)
+
+theorem rubi01_01_01_03Rule080ThreeLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule080ThreeLinearPowersRewriting.heads rubi01_01_01_03Rule080ThreeLinearPowersRewriting .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Rule080ThreeLinearPowersRewriting_holds_off_all_cuts
 
 theorem rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewriting_integrand_splits {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
     PowerOfProductSplits I P rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewriting.conditions
@@ -312,8 +322,8 @@ theorem rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewriting_hol
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewriting.heads rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
+theorem rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewriting.heads rubi01_01_01_03Version4_16Rule063XPowerTimesTwoLinearPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
       (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
       (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "d") (.var "x"))
         (.pow (.var "c") (.int (-1)))))
@@ -379,8 +389,8 @@ theorem rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewriting_holds_real :
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewriting.heads rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
+theorem rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewriting.heads rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
       (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
       (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))
         (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c"))
@@ -452,8 +462,8 @@ theorem rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting_holds_real :
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting.heads rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))
+theorem rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting.heads rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting .complex :=
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))
       (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))
       (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))
         (.pow (.app2 .add (.app2 .mul (.var "b") (.var "e"))
@@ -470,6 +480,8 @@ theorem rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting_holds_comple
     (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting.heads]) (fun E => rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting_integrand_splits
       (InterpretationLaws.complexWithHeads E))
     fun E => rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (equalValuesAwayFromCut_complex E _ _)
+
+theorem rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting.heads rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewriting_holds_off_all_cuts
 
 theorem rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting_integrand_splits {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
     PowerOfProductSplits I P rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting.conditions
@@ -525,8 +537,8 @@ theorem rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting_holds_real :
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting.heads rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
+theorem rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting.heads rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting .complex :=
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
       (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
       (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))
         (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c"))
@@ -543,5 +555,7 @@ theorem rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting_holds_comple
     (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting.heads]) (fun E => rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting_integrand_splits
       (InterpretationLaws.complexWithHeads E))
     fun E => rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (equalValuesAwayFromCut_complex E _ _)
+
+theorem rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting.heads rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewriting_holds_off_all_cuts
 
 end OSR.Rubi

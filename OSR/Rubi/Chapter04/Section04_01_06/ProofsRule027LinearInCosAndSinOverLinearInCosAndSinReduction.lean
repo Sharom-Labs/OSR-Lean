@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_01_06.Lemmas
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.CosineSineSum
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.SamplePhasePi
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.ThinLogarithmCuts
@@ -178,8 +180,8 @@ theorem rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReductionCorrec
     hasDerivAt_const _ _, by simpa using hs, by simpa [N0, e0, abs_defined_real, ln_defined_abs_real] using hs, by ring⟩
 
 theorem rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReductionAwayFromBranchCutsNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReductionAwayFromBranchCutsNondegenerate.heads rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReductionAwayFromBranchCutsNondegenerate .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReductionAwayFromBranchCutsNondegenerate.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReductionAwayFromBranchCutsNondegenerate.heads rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReductionAwayFromBranchCutsNondegenerate .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReductionAwayFromBranchCutsNondegenerate.heads])
     (fun E _ => Section04_01_06.branchCutsAreThin_ln_cosine_add_sine (by simp [rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReductionAwayFromBranchCutsNondegenerate, rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReduction]) (by simp [rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReductionAwayFromBranchCutsNondegenerate, rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReduction])) fun E _ env hc t hF => ?_
   replace hF := hF.self_of_nhds
   simp only [rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReductionAwayFromBranchCutsNondegenerate, rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReduction, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢

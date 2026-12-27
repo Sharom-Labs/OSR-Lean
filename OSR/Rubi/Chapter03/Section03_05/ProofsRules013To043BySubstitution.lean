@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules001To043AndUnreleasedRule042
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.BranchCutSubstitution
@@ -83,8 +85,8 @@ theorem rubi03_05Rule043FunctionOfLogOfXPowerOverXSubstitution_holds_real : rubi
   ⟨by simp [AllHeadsHaveMeaning, rubi03_05Rule043FunctionOfLogOfXPowerOverXSubstitution.heads], fun E _ => rubi03_05Rule043FunctionOfLogOfXPowerOverXSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- RUBI 3.5 #44, off the branch cut. -/
-theorem rubi03_05Rule043FunctionOfLogOfXPowerOverXSubstitution_holds_complex : rubi03_05Rule043FunctionOfLogOfXPowerOverXSubstitution.HoldsForAllExponentsWithHeads rubi03_05Rule043FunctionOfLogOfXPowerOverXSubstitution.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule043FunctionOfLogOfXPowerOverXSubstitution.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi03_05Rule043FunctionOfLogOfXPowerOverXSubstitution_holds_complex : rubi03_05Rule043FunctionOfLogOfXPowerOverXSubstitution.HoldsForAllExponentsWithHeads rubi03_05Rule043FunctionOfLogOfXPowerOverXSubstitution.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule043FunctionOfLogOfXPowerOverXSubstitution.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_05Rule043FunctionOfLogOfXPowerOverXSubstitution_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (LogDerivativeLaws.complex_away_from_log_cut E)
 
 /-- RUBI 3.5 #39, over ℝ. -/
@@ -92,7 +94,7 @@ theorem rubi03_05Rule013FunctionOfLinearPowerTimesLinearInLogOfFunctionOfLinearP
   ⟨by simp [AllHeadsHaveMeaning, rubi03_05Rule013FunctionOfLinearPowerTimesLinearInLogOfFunctionOfLinearPowerSubstitution.heads], fun E _ => rubi03_05Rule013FunctionOfLinearPowerTimesLinearInLogOfFunctionOfLinearPowerSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 /-- RUBI 3.5 #39, over ℂ. -/
-theorem rubi03_05Rule013FunctionOfLinearPowerTimesLinearInLogOfFunctionOfLinearPowerSubstitution_holds_complex : rubi03_05Rule013FunctionOfLinearPowerTimesLinearInLogOfFunctionOfLinearPowerSubstitution.HoldsForAllExponentsWithHeads rubi03_05Rule013FunctionOfLinearPowerTimesLinearInLogOfFunctionOfLinearPowerSubstitution.heads .complex :=
+theorem rubi03_05Rule013FunctionOfLinearPowerTimesLinearInLogOfFunctionOfLinearPowerSubstitution_holds_complex : rubi03_05Rule013FunctionOfLinearPowerTimesLinearInLogOfFunctionOfLinearPowerSubstitution.HoldsForAllExponentsWithHeads rubi03_05Rule013FunctionOfLinearPowerTimesLinearInLogOfFunctionOfLinearPowerSubstitution.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi03_05Rule013FunctionOfLinearPowerTimesLinearInLogOfFunctionOfLinearPowerSubstitution.heads], fun E _ => rubi03_05Rule013FunctionOfLinearPowerTimesLinearInLogOfFunctionOfLinearPowerSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end OSR.Rubi

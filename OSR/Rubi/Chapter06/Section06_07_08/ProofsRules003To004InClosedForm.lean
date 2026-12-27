@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_08.StatedRules001To054
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.OffCutWeights
 import OSR.Toolkit.ReductionFormula
 
@@ -53,8 +55,8 @@ def rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts : C
 def rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
 
 theorem rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts])
       (by simp [rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts]) (by decide) (by decide))
     fun E _ => ReductionHoldsForAllExponents.antiderivativeHolds_of_reduction_without_integrals (rubi06_07_08Rule003SinhOfLinearInLogOfXPowerClosedForm_holds_of_laws_logDerivativeLaws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E))
@@ -98,8 +100,8 @@ def rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts : C
 def rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
 
 theorem rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts])
       (by simp [rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedFormAwayFromBranchCuts]) (by decide) (by decide))
     fun E _ => ReductionHoldsForAllExponents.antiderivativeHolds_of_reduction_without_integrals (rubi06_07_08Rule004CoshOfLinearInLogOfXPowerClosedForm_holds_of_laws_logDerivativeLaws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E))

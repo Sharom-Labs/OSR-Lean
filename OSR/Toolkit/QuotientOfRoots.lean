@@ -459,7 +459,7 @@ theorem admits_withFunctionsEqualOne {α : Type} [One α] {E : HeadInterpretatio
 
 /-- A complex substitution rule with heads and without cuts, for functions equal to 1. -/
 theorem exists_substitutionHolds_complex_with_functions_equal_one {r : CalculusRule} {hs : List HeadSemantics} (hr : r.shape = .antiderivSubst ∧ r.excluded = [] ∧ r.offCutComplex = [])
-    (h : r.HoldsForAllExponentsWithHeads hs .complex) :
+    (h : r.HoldsOffAllCutsWithHeads hs .complex) :
     ∃ E : HeadInterpretation ℂ, (withFunctionsEqualOne E).Admits HeadSemantics.complex hs ∧
       SubstitutionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation (withFunctionsEqualOne E)) (PowerExtension.complexWithHeads (withFunctionsEqualOne E))
         r.x r.conditions r.body r.result r.integrals r.substs := by

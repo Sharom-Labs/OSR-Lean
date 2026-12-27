@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules023To092
 public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.SqrtRatio
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ArctanhLogarithm
@@ -180,8 +182,8 @@ theorem rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomial
     fun E hE => ⟨rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm_branch_cuts_cover_real E, rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_real_with_heads_aux hE⟩⟩
 
 /-- RUBI 7.3.1 #103, over ℂ off the segment where `PolyLog[2, y]` has no value. -/
-theorem rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads, Heads.polyLog])
+theorem rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads, Heads.polyLog])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
       refine branchCutsAreThin_of_hasNonzeroDerivativeNear (x := "x") fun env hcs t hF e he => ?_

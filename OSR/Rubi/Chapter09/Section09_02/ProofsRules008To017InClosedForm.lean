@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_02.StatedRules001To020
 public import OSR.Toolkit.Hypergeometric2F1Calc
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.Hypergeometric2F1Range
 import OSR.Toolkit.InverseTangentSubstitution
@@ -502,8 +504,8 @@ theorem rubi09_02Rule017TwoFunctionPowersClosedFormNegativeArgument_holds_real :
       ((InterpretationLaws.realWithHeads E).allConditionsHold_of_conditions hcs) (hF.mono fun v hv => ((InterpretationLaws.realWithHeads E).evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 hv)
       (hE Heads.differByPositiveReal (by simp [rubi09_02Rule017TwoFunctionPowersClosedFormNegativeArgument.heads]) _ rfl) fun r r0 => ⟨.inl r0, by change 1 - r < 1; linarith⟩⟩
 
-theorem rubi09_02Rule008FunctionPowerOverFunctionClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule008FunctionPowerOverFunctionClosedForm.heads rubi09_02Rule008FunctionPowerOverFunctionClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_02Rule008FunctionPowerOverFunctionClosedForm])
+theorem rubi09_02Rule008FunctionPowerOverFunctionClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule008FunctionPowerOverFunctionClosedForm.heads rubi09_02Rule008FunctionPowerOverFunctionClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_02Rule008FunctionPowerOverFunctionClosedForm])
     (by simp [AllHeadsHaveMeaning, rubi09_02Rule008FunctionPowerOverFunctionClosedForm.heads, Heads.hypergeometric2F1, Heads.derivative, Heads.nowhereEqual, Heads.piecewiseLinear])
     (fun E hE => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => ?_) fun E hE env hcs t hF hC => ?_
   · have L := InterpretationLaws.complexWithHeads E
@@ -552,8 +554,8 @@ theorem rubi09_02Rule008FunctionPowerOverFunctionClosedForm_holds_complex : Calc
     read_rule at h
     exact (by change 1 - (1 - _) ∈ _; rw [sub_sub_cancel]; exact h)
 
-theorem rubi09_02Rule017TwoFunctionPowersClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule017TwoFunctionPowersClosedForm.heads rubi09_02Rule017TwoFunctionPowersClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_02Rule017TwoFunctionPowersClosedForm])
+theorem rubi09_02Rule017TwoFunctionPowersClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule017TwoFunctionPowersClosedForm.heads rubi09_02Rule017TwoFunctionPowersClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_02Rule017TwoFunctionPowersClosedForm])
     (by simp [AllHeadsHaveMeaning, rubi09_02Rule017TwoFunctionPowersClosedForm.heads, Heads.hypergeometric2F1, Heads.derivative, Heads.nowhereEqual, Heads.piecewiseLinear])
     (fun E hE => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => ?_) fun E hE env hcs t hF hC => ?_
   · have L := InterpretationLaws.complexWithHeads E

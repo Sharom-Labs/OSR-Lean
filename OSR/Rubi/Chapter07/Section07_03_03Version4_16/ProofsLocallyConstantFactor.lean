@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_03Version4_16.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 
 @[expose] public section
@@ -95,11 +97,13 @@ theorem rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctan
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.heads rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.heads]) rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_branch_cuts_thin_complex
+theorem rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.heads rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.heads]) rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_branch_cuts_thin_complex
       (.inl rfl)
     fun E => rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
       (by simp [rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting]))
+
+theorem rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.heads rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting .complex := .of_off_all_cuts (by decide) rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_off_all_cuts
 
 theorem rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
     Expr}
@@ -193,11 +197,13 @@ theorem rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctan
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.heads rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.heads]) rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_branch_cuts_thin_complex
+theorem rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.heads rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.heads]) rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_branch_cuts_thin_complex
       (.inl rfl)
     fun E => rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
       (by simp [rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting]))
+
+theorem rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.heads rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting .complex := .of_off_all_cuts (by decide) rubi07_03_03Version4_16Rule037FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_off_all_cuts
 
 theorem rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
     Expr}
@@ -282,10 +288,12 @@ theorem rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothR
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting.heads rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting.heads]) rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting_branch_cuts_thin_complex
+theorem rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting.heads rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting.heads]) rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting_branch_cuts_thin_complex
       (.inl rfl)
     fun E => rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
       (by simp [rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting]))
+
+theorem rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting.heads rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting .complex := .of_off_all_cuts (by decide) rubi07_03_03Version4_16Rule054FunctionTimesLinearPowerTimesExpOfArccothRewriting_holds_off_all_cuts
 
 end OSR.Rubi

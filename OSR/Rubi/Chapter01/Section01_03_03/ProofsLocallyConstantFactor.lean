@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantQuotients
 
@@ -131,8 +133,10 @@ theorem rubi01_03_03Rule021PowerOfXPowerSumRewriting_branch_cuts_thin_complex (E
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_03_03Rule021PowerOfXPowerSumRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule021PowerOfXPowerSumRewriting.heads rubi01_03_03Rule021PowerOfXPowerSumRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_03_03Rule021PowerOfXPowerSumRewriting.heads]) rubi01_03_03Rule021PowerOfXPowerSumRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_03_03Rule021PowerOfXPowerSumRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_03_03Rule021PowerOfXPowerSumRewriting.heads rubi01_03_03Rule021PowerOfXPowerSumRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_03_03Rule021PowerOfXPowerSumRewriting.heads]) rubi01_03_03Rule021PowerOfXPowerSumRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_03_03Rule021PowerOfXPowerSumRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_03_03Rule021PowerOfXPowerSumRewriting]))
+
+theorem rubi01_03_03Rule021PowerOfXPowerSumRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule021PowerOfXPowerSumRewriting.heads rubi01_03_03Rule021PowerOfXPowerSumRewriting .complex := .of_off_all_cuts (by decide) rubi01_03_03Rule021PowerOfXPowerSumRewriting_holds_off_all_cuts
 
 end OSR.Rubi

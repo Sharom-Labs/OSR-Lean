@@ -64,8 +64,8 @@ def realPowerFactorRule (r : CalculusRule) (F H : Expr) (weight : Option (Bool �
 theorem realPowerFactorRule_holds (r : CalculusRule) (F H : Expr) (weight : Option (Bool × Expr))
     (hs : r.shape = .antiderivRec) (hx : r.x = "x") (hb : r.body = withPowerWeight weight F)
     (hClean : containsNoIntegral ["I1"] (.app2 .div F H) = true)
-    (h : RealPowerFactorReplacement F H) : (realPowerFactorRule r F H weight).HoldsForAllExponents .real := by
-  simp only [CalculusRule.HoldsForAllExponents,realPowerFactorRule, hs,hx,hb]
+    (h : RealPowerFactorReplacement F H) : (realPowerFactorRule r F H weight).HoldsOffAllCuts .real := by
+  simp only [CalculusRule.HoldsOffAllCuts,realPowerFactorRule, hs,hx,hb]
   refine InterpretationLaws.real.reduction_holds_of_factor_values ⟨by decide,hClean⟩ ?_
   intro env _ t ht
   simp only [← (InterpretationLaws.real.evalWithPowers_eq_exprValue_and_defined_iff _ _).2] at ht

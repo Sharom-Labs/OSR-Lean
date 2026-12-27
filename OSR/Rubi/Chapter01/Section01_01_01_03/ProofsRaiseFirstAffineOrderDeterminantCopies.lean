@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules058To081AndUnreleasedRules070To072AndVersion4_16Rules001To004WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules030To069WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRaiseFirstAffineOrderByDeterminants
 import OSR.Toolkit.LinearCombination
 
@@ -36,8 +38,8 @@ example :
     ConditionHoldsWithPowers, TermIsDefined, exprValue, evalWithPowers, DefinedWithPowers,
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
-theorem rubi01_01_01_03Rule067ThreeLinearPowersReductionWithDeterminantConditions_holds_complex : rubi01_01_01_03Rule067ThreeLinearPowersReductionWithDeterminantConditions.HoldsForAllExponents .complex :=
-  rubi01_01_01_03Rule033ThreeLinearPowersReductionWithDeterminantConditions_holds_complex
+theorem rubi01_01_01_03Rule067ThreeLinearPowersReductionWithDeterminantConditions_holds_complex : rubi01_01_01_03Rule067ThreeLinearPowersReductionWithDeterminantConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Rule033ThreeLinearPowersReductionWithDeterminantConditions_holds_off_all_cuts
 
 example :
     let env : String → ℂ := fun k =>
@@ -67,8 +69,8 @@ example :
     ConditionHoldsWithPowers, TermIsDefined, exprValue, evalWithPowers, DefinedWithPowers,
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
-theorem rubi01_01_01_03Version4_16Rule059ThreeLinearPowersReductionWithDeterminantConditions_holds_complex : rubi01_01_01_03Version4_16Rule059ThreeLinearPowersReductionWithDeterminantConditions.HoldsForAllExponents .complex :=
-  rubi01_01_01_03Rule033ThreeLinearPowersReductionWithDeterminantConditions_holds_complex
+theorem rubi01_01_01_03Version4_16Rule059ThreeLinearPowersReductionWithDeterminantConditions_holds_complex : rubi01_01_01_03Version4_16Rule059ThreeLinearPowersReductionWithDeterminantConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Rule033ThreeLinearPowersReductionWithDeterminantConditions_holds_off_all_cuts
 
 example :
     let env : String → ℂ := fun k =>

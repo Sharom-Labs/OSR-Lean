@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter08.Section08_07.StatedRules001To005
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.PowersOfSquares
@@ -101,7 +103,7 @@ theorem rubi08_07Rule001ZetaRewriting_holds_of_laws (zc : Section08_07.ZetaDeriv
 theorem rubi08_07Rule001ZetaRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule001ZetaRewriting.heads rubi08_07Rule001ZetaRewriting .real :=
   ⟨Section08_07.polyGamma_zeta_allHeadsHaveMeaning_real, fun _ hE => rubi08_07Rule001ZetaRewriting_holds_of_laws (Section08_07.ZetaDerivativeLaws.real hE (.tail _ (.head _))) (Section08_07.TrigammaDerivativeLaws.real hE)⟩
 
-theorem rubi08_07Rule001ZetaRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule001ZetaRewriting.heads rubi08_07Rule001ZetaRewriting .complex :=
+theorem rubi08_07Rule001ZetaRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule001ZetaRewriting.heads rubi08_07Rule001ZetaRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_07.allHeadsHaveMeaning_polyGamma_zeta_complex, fun _ hE =>
     rubi08_07Rule001ZetaRewriting_holds_of_laws (Section08_07.ZetaDerivativeLaws.complex hE (.tail _ (.head _))) (Section08_07.TrigammaDerivativeLaws.complex hE)⟩
 
@@ -123,7 +125,7 @@ theorem rubi08_07Rule002ZetaClosedForm_holds_of_laws (K : PowerDerivativeLaws I 
 theorem rubi08_07Rule002ZetaClosedForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule002ZetaClosedForm.heads rubi08_07Rule002ZetaClosedForm .real :=
   ⟨Section08_07.allHeadsHaveMeaning_real, fun E hE => rubi08_07Rule002ZetaClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_07.ZetaDerivativeLaws.real hE (.head _))⟩
 
-theorem rubi08_07Rule002ZetaClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule002ZetaClosedForm.heads rubi08_07Rule002ZetaClosedForm .complex :=
+theorem rubi08_07Rule002ZetaClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule002ZetaClosedForm.heads rubi08_07Rule002ZetaClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_07.allHeadsHaveMeaning_complex, fun E hE =>
     rubi08_07Rule002ZetaClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_07.ZetaDerivativeLaws.complex hE (.head _))⟩
 
@@ -138,7 +140,7 @@ theorem rubi08_07Rule003LinearPowerTimesZetaRewriting_holds_of_laws (zc : Sectio
 theorem rubi08_07Rule003LinearPowerTimesZetaRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule003LinearPowerTimesZetaRewriting.heads rubi08_07Rule003LinearPowerTimesZetaRewriting .real :=
   ⟨Section08_07.polyGamma_zeta_allHeadsHaveMeaning_real, fun _ hE => rubi08_07Rule003LinearPowerTimesZetaRewriting_holds_of_laws (Section08_07.ZetaDerivativeLaws.real hE (.tail _ (.head _))) (Section08_07.TrigammaDerivativeLaws.real hE)⟩
 
-theorem rubi08_07Rule003LinearPowerTimesZetaRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule003LinearPowerTimesZetaRewriting.heads rubi08_07Rule003LinearPowerTimesZetaRewriting .complex :=
+theorem rubi08_07Rule003LinearPowerTimesZetaRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule003LinearPowerTimesZetaRewriting.heads rubi08_07Rule003LinearPowerTimesZetaRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_07.allHeadsHaveMeaning_polyGamma_zeta_complex, fun _ hE =>
     rubi08_07Rule003LinearPowerTimesZetaRewriting_holds_of_laws (Section08_07.ZetaDerivativeLaws.complex hE (.tail _ (.head _))) (Section08_07.TrigammaDerivativeLaws.complex hE)⟩
 
@@ -165,7 +167,7 @@ theorem rubi08_07Rule004LinearPowerTimesZetaReduction_holds_of_laws (K : PowerDe
 theorem rubi08_07Rule004LinearPowerTimesZetaReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule004LinearPowerTimesZetaReduction.heads rubi08_07Rule004LinearPowerTimesZetaReduction .real :=
   ⟨Section08_07.allHeadsHaveMeaning_real, fun E hE => rubi08_07Rule004LinearPowerTimesZetaReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_07.ZetaDerivativeLaws.real hE (.head _))⟩
 
-theorem rubi08_07Rule004LinearPowerTimesZetaReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule004LinearPowerTimesZetaReduction.heads rubi08_07Rule004LinearPowerTimesZetaReduction .complex :=
+theorem rubi08_07Rule004LinearPowerTimesZetaReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule004LinearPowerTimesZetaReduction.heads rubi08_07Rule004LinearPowerTimesZetaReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_07.allHeadsHaveMeaning_complex, fun E hE =>
     rubi08_07Rule004LinearPowerTimesZetaReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_07.ZetaDerivativeLaws.complex hE (.head _))⟩
 
@@ -197,7 +199,7 @@ theorem rubi08_07Rule005LinearPowerTimesZetaReductionNondegenerate_holds_real :
     (Section08_07.ZetaDerivativeLaws.real hE (.head _)) fun m (h : m < -1) h' => by linarith⟩
 
 theorem rubi08_07Rule005LinearPowerTimesZetaReductionNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule005LinearPowerTimesZetaReductionNondegenerate.heads rubi08_07Rule005LinearPowerTimesZetaReductionNondegenerate .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule005LinearPowerTimesZetaReductionNondegenerate.heads rubi08_07Rule005LinearPowerTimesZetaReductionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_07.allHeadsHaveMeaning_complex, fun E hE => rubi08_07Rule005LinearPowerTimesZetaReductionNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Section08_07.ZetaDerivativeLaws.complex hE (.head _)) fun m h h' => by
       have h2 : m.re < (-1 : ℂ).re := h.2.2
@@ -234,7 +236,7 @@ theorem rubi08_07Rule005LinearPowerTimesZetaReduction_not_holds_real : ¬ Calcul
     (Ioi_mem_nhds one_pos) (show (-2 : ℝ) < -1 by norm_num) two_ne_zero (h E hE)
 
 /-- 8.7 #5 fails over `ℂ` at the same point. -/
-theorem rubi08_07Rule005LinearPowerTimesZetaReduction_not_holds_complex : ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule005LinearPowerTimesZetaReduction.heads rubi08_07Rule005LinearPowerTimesZetaReduction .complex := by
+theorem rubi08_07Rule005LinearPowerTimesZetaReduction_not_holds_complex : ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule005LinearPowerTimesZetaReduction.heads rubi08_07Rule005LinearPowerTimesZetaReduction .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
   rintro ⟨hsup, h⟩
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning HeadSemantics.complex rubi08_07Rule005LinearPowerTimesZetaReduction.heads hsup
   exact rubi08_07Rule005LinearPowerTimesZetaReduction_not_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_07.ZetaDerivativeLaws.complex hE (.head _))

@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.MonomialCarry
 
 @[expose] public section
@@ -86,7 +88,7 @@ theorem rubi04_01_01_02Rule001CosPowerTimesPowerOfLinearInSinSubstitution_holds_
 theorem rubi04_01_01_02Rule001CosPowerTimesPowerOfLinearInSinSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_01_01_02Rule001CosPowerTimesPowerOfLinearInSinSubstitution .real :=
   rubi04_01_01_02Rule001CosPowerTimesPowerOfLinearInSinSubstitution_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_01_01_02Rule001CosPowerTimesPowerOfLinearInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_01_02Rule001CosPowerTimesPowerOfLinearInSinSubstitution .complex :=
+theorem rubi04_01_01_02Rule001CosPowerTimesPowerOfLinearInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_01_02Rule001CosPowerTimesPowerOfLinearInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_02Rule001CosPowerTimesPowerOfLinearInSinSubstitution_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 theorem rubi04_01_01_02Rule002CosPowerTimesPowerOfLinearInSinSubstitution_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
@@ -139,7 +141,7 @@ theorem rubi04_01_01_02Rule002CosPowerTimesPowerOfLinearInSinSubstitution_holds_
 theorem rubi04_01_01_02Rule002CosPowerTimesPowerOfLinearInSinSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_01_01_02Rule002CosPowerTimesPowerOfLinearInSinSubstitution .real :=
   rubi04_01_01_02Rule002CosPowerTimesPowerOfLinearInSinSubstitution_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_01_01_02Rule002CosPowerTimesPowerOfLinearInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_01_02Rule002CosPowerTimesPowerOfLinearInSinSubstitution .complex :=
+theorem rubi04_01_01_02Rule002CosPowerTimesPowerOfLinearInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_01_02Rule002CosPowerTimesPowerOfLinearInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_02Rule002CosPowerTimesPowerOfLinearInSinSubstitution_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end

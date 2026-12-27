@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.IntegrationFindings
 import OSR.Rubi.Stated.Common
 
@@ -95,8 +97,8 @@ theorem rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewriting_branch_cuts_thin
         exact congrArg Complex.sinh (by ring)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewriting.heads rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewriting.heads]) rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewriting.heads rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewriting .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewriting.heads]) rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewriting]))
 
 /-- `(sinh(d/2 + e x/2)^2)^n` in place of `sinh(d/2 + e x/2)^(2 n)`: it has a value for both signs of `sinh`. -/

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules027To058WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.RealTrigProductPowers
 import OSR.Toolkit.SubstitutionDomain
@@ -37,7 +39,7 @@ def absoluteReduction (r : CalculusRule) (quadratic plainLinear : Bool) : Calcul
 theorem absoluteReduction_holds (r : CalculusRule) (quadratic plainLinear : Bool)
     (hx : r.x = "x") (hs : r.shape = .antiderivRec) (he : r.excluded = []) (hc : r.offCutReal = [])
     (hf : r.body = .app2 .mul (if plainLinear then sharedLinearFactor else .pow sharedLinearFactor (.var "m")) (.pow sharedQuadratic (.var "p"))) :
-    (absoluteReduction r quadratic plainLinear).HoldsForAllExponentsWithHeads [] .real := by
+    (absoluteReduction r quadratic plainLinear).HoldsOffAllCutsWithHeads [] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.real.withHeadInterpretation E
   let P := PowerExtension.realWithHeads E
@@ -149,7 +151,7 @@ def rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors
 def rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors.heads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors .real :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors.heads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors .real := .of_off_all_cuts_real <|
   absoluteReduction_holds rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewriting false false rfl rfl rfl rfl rfl
 
 private noncomputable def testLeft (k : String) : ℝ :=
@@ -177,7 +179,7 @@ def rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors
 def rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors.heads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors .real :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors.heads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors .real := .of_off_all_cuts_real <|
   absoluteReduction_holds rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewriting true false rfl rfl rfl rfl rfl
 
 private noncomputable def testRight (k : String) : ℝ :=
@@ -205,7 +207,7 @@ def rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingAbso
 def rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors.heads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors .real :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors.heads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors .real := .of_off_all_cuts_real <|
   absoluteReduction_holds rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewriting true false rfl rfl rfl rfl rfl
 
 example : (∀ c ∈ rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors.conditions,

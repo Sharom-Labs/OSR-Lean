@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules001To007AndVersion4_16Rules001To007WithExplicitExpansions
 public import OSR.Toolkit.PolynomialExpansion
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -14,35 +16,35 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi01_01_01_04Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected.heads
-    rubi01_01_01_04Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_coefficient_expansion {} (by decide)
+    rubi01_01_01_04Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_01_01_04Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected.heads
-    rubi01_01_01_04Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_coefficient_expansion {} (by decide)
+    rubi01_01_01_04Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_01_01_04Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected.heads
-    rubi01_01_01_04Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_coefficient_expansion {} (by decide)
+    rubi01_01_01_04Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_01_01_04Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected.heads
-    rubi01_01_01_04Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_coefficient_expansion {} (by decide)
+    rubi01_01_01_04Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected.heads
-    rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_coefficient_expansion {} (by decide)
+    rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected.heads
-    rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_coefficient_expansion {} (by decide)
+    rubi01_01_01_04Version4_16Rule001TwoLinearPowersTimesTwoLinearsUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected.heads
-    rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_coefficient_expansion {} (by decide)
+    rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected.heads
-    rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_coefficient_expansion {} (by decide)
+    rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_coefficient_expansion {} (by decide)
 
 end OSR.Rubi

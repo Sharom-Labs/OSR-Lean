@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_09.StatedRules007To018
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.TanCarry
@@ -54,7 +56,7 @@ theorem rubi04_05_09Rule009SinPowerTimesPowerOfTrinomialInSecSubstitution_holds_
   ⟨by simp [AllHeadsHaveMeaning, rubi04_05_09Rule009SinPowerTimesPowerOfTrinomialInSecSubstitution.heads], fun E _ =>
     rubi04_05_09Rule009SinPowerTimesPowerOfTrinomialInSecSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_05_09Rule009SinPowerTimesPowerOfTrinomialInSecSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_09Rule009SinPowerTimesPowerOfTrinomialInSecSubstitution.heads rubi04_05_09Rule009SinPowerTimesPowerOfTrinomialInSecSubstitution .complex :=
+theorem rubi04_05_09Rule009SinPowerTimesPowerOfTrinomialInSecSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_09Rule009SinPowerTimesPowerOfTrinomialInSecSubstitution.heads rubi04_05_09Rule009SinPowerTimesPowerOfTrinomialInSecSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_05_09Rule009SinPowerTimesPowerOfTrinomialInSecSubstitution.heads], fun E _ =>
     rubi04_05_09Rule009SinPowerTimesPowerOfTrinomialInSecSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -95,7 +97,7 @@ theorem rubi04_05_09Rule010CosPowerTimesPowerOfTrinomialInCscSubstitution_holds_
   ⟨by simp [AllHeadsHaveMeaning, rubi04_05_09Rule010CosPowerTimesPowerOfTrinomialInCscSubstitution.heads], fun E _ =>
     rubi04_05_09Rule010CosPowerTimesPowerOfTrinomialInCscSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_05_09Rule010CosPowerTimesPowerOfTrinomialInCscSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_09Rule010CosPowerTimesPowerOfTrinomialInCscSubstitution.heads rubi04_05_09Rule010CosPowerTimesPowerOfTrinomialInCscSubstitution .complex :=
+theorem rubi04_05_09Rule010CosPowerTimesPowerOfTrinomialInCscSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_09Rule010CosPowerTimesPowerOfTrinomialInCscSubstitution.heads rubi04_05_09Rule010CosPowerTimesPowerOfTrinomialInCscSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_05_09Rule010CosPowerTimesPowerOfTrinomialInCscSubstitution.heads], fun E _ =>
     rubi04_05_09Rule010CosPowerTimesPowerOfTrinomialInCscSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 

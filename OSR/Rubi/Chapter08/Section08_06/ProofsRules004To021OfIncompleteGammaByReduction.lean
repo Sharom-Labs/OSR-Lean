@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_06.Lemmas
 public import OSR.Rubi.Chapter08.Section08_06.StatedRules001To025
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCutPoints
@@ -52,7 +54,7 @@ theorem rubi08_06Rule004IncompleteGammaOverXReduction_holds_of_laws (K : PowerDe
 theorem rubi08_06Rule004IncompleteGammaOverXReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule004IncompleteGammaOverXReduction.heads rubi08_06Rule004IncompleteGammaOverXReduction .real :=
   ⟨Section08_06.incompleteGamma_allHeadsHaveMeaning_real, fun E hE => rubi08_06Rule004IncompleteGammaOverXReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_06.IncompleteGammaDerivativeLaws.real hE)⟩
 
-theorem rubi08_06Rule004IncompleteGammaOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule004IncompleteGammaOverXReduction.heads rubi08_06Rule004IncompleteGammaOverXReduction .complex :=
+theorem rubi08_06Rule004IncompleteGammaOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule004IncompleteGammaOverXReduction.heads rubi08_06Rule004IncompleteGammaOverXReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_06.incompleteGamma_allHeadsHaveMeaning_complex, fun E hE => rubi08_06Rule004IncompleteGammaOverXReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_06.IncompleteGammaDerivativeLaws.complex hE)⟩
 
 theorem rubi08_06Rule005IncompleteGammaOverXReduction_holds_of_laws (K : PowerDerivativeLaws I P) (gc : Section08_06.IncompleteGammaDerivativeLaws I Γ Dₐ) (oc : ∀ a b, I.lt a b → a ≠ b) :
@@ -79,14 +81,14 @@ theorem rubi08_06Rule005IncompleteGammaOverXReduction_holds_real : CalculusRule.
   ⟨Section08_06.incompleteGamma_allHeadsHaveMeaning_real, fun E hE => rubi08_06Rule005IncompleteGammaOverXReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_06.IncompleteGammaDerivativeLaws.real hE)
     StrictOrderLaws.real.ne⟩
 
-theorem rubi08_06Rule005IncompleteGammaOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule005IncompleteGammaOverXReduction.heads rubi08_06Rule005IncompleteGammaOverXReduction .complex :=
+theorem rubi08_06Rule005IncompleteGammaOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule005IncompleteGammaOverXReduction.heads rubi08_06Rule005IncompleteGammaOverXReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_06.incompleteGamma_allHeadsHaveMeaning_complex, fun E hE => rubi08_06Rule005IncompleteGammaOverXReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_06.IncompleteGammaDerivativeLaws.complex hE)
     StrictOrderLaws.complex.ne⟩
 
 theorem rubi08_06Rule011LinearPowerTimesIncompleteGammaUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule011LinearPowerTimesIncompleteGammaUnevaluated.heads rubi08_06Rule011LinearPowerTimesIncompleteGammaUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule011LinearPowerTimesIncompleteGammaUnevaluated.heads, Heads.incompleteGamma], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi08_06Rule011LinearPowerTimesIncompleteGammaUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule011LinearPowerTimesIncompleteGammaUnevaluated.heads rubi08_06Rule011LinearPowerTimesIncompleteGammaUnevaluated .complex :=
+theorem rubi08_06Rule011LinearPowerTimesIncompleteGammaUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule011LinearPowerTimesIncompleteGammaUnevaluated.heads rubi08_06Rule011LinearPowerTimesIncompleteGammaUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule011LinearPowerTimesIncompleteGammaUnevaluated.heads, Heads.incompleteGamma], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 
@@ -154,8 +156,8 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- `rubi08_06Rule021IncompleteGammaOfLinearInLogOfXPowerReduction` over ℂ, off the branch cut and the excluded points. -/
-theorem rubi08_06Rule021IncompleteGammaOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule021IncompleteGammaOfLinearInLogOfXPowerReduction.heads rubi08_06Rule021IncompleteGammaOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero (by decide) Section08_06.incompleteGamma_allHeadsHaveMeaning_complex
+theorem rubi08_06Rule021IncompleteGammaOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule021IncompleteGammaOfLinearInLogOfXPowerReduction.heads rubi08_06Rule021IncompleteGammaOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero (by decide) Section08_06.incompleteGamma_allHeadsHaveMeaning_complex
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_06Rule021IncompleteGammaOfLinearInLogOfXPowerReduction]) (by simp [rubi08_06Rule021IncompleteGammaOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let H := Section08_06.IncompleteGammaDerivativeLaws.complex hE

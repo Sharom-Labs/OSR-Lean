@@ -12,7 +12,7 @@ open OSR.Calculus OSR.FractionalPower
 
 /-- Build a reduction over ℂ with the simple zeros of its new denominator
 still excluded, but without a slit-plane restriction. -/
-theorem holdsForAllExponentsWithHeads_reduction_off_simple_zeros {hs : List HeadSemantics}
+theorem holdsOffAllCutsWithHeads_reduction_off_simple_zeros {hs : List HeadSemantics}
     {r : CalculusRule} {p : Expr} {ps : List Expr}
     (hr : r.shape = .antiderivRec ∧ r.x = "x" ∧ r.offCutComplex = [] ∧ r.excluded = p :: ps)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
@@ -20,7 +20,7 @@ theorem holdsForAllExponentsWithHeads_reduction_off_simple_zeros {hs : List Head
       (PowerExtension.complexWithHeads E) r.conditions r.body (p :: ps))
     (h : ∀ E : HeadInterpretation ℂ, ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) "x" r.conditions (undefinedAtZerosOf r.body (p :: ps)) r.result r.integrals) :
-    CalculusRule.HoldsForAllExponentsWithHeads hs r .complex := by
+    CalculusRule.HoldsOffAllCutsWithHeads hs r .complex := by
   obtain ⟨hshape, hx, hcut, hz⟩ := hr
   refine ⟨hsup, fun E _ => ?_⟩
   simp only [hcut, CalculusRule.HoldsOffBranchCutsWithPowers, CalculusRule.HoldsAwayFromExcludedPointsWithPowers,

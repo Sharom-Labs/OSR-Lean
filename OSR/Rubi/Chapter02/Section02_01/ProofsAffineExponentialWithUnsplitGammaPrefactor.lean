@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_01.StatedRules004To007
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_06.Lemmas
 import OSR.Toolkit.BranchCuts
@@ -149,7 +151,7 @@ def rubi02_01Rule005LinearPowerTimesExpClosedFormWithUnsplitGammaPrefactorOffCut
 
 noncomputable def rubi02_01Rule005LinearPowerTimesExpClosedFormWithUnsplitGammaPrefactorOffCut.heads : List HeadSemantics := rubi02_01Rule005LinearPowerTimesExpClosedFormWithUnsplitGammaPrefactor.heads
 
-theorem rubi02_01Rule005LinearPowerTimesExpClosedFormWithUnsplitGammaPrefactorOffCut_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule005LinearPowerTimesExpClosedFormWithUnsplitGammaPrefactorOffCut.heads rubi02_01Rule005LinearPowerTimesExpClosedFormWithUnsplitGammaPrefactorOffCut .complex :=
+theorem rubi02_01Rule005LinearPowerTimesExpClosedFormWithUnsplitGammaPrefactorOffCut_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule005LinearPowerTimesExpClosedFormWithUnsplitGammaPrefactorOffCut.heads rubi02_01Rule005LinearPowerTimesExpClosedFormWithUnsplitGammaPrefactorOffCut .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["g"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_01Rule005LinearPowerTimesExpClosedFormWithUnsplitGammaPrefactorOffCut.heads, rubi02_01Rule005LinearPowerTimesExpClosedFormWithUnsplitGammaPrefactor.heads, rubi02_01Rule005LinearPowerTimesExpClosedForm.heads, Heads.incompleteGamma], fun E hE =>
     ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he

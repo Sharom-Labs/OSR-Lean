@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules008To040
 public import OSR.Toolkit.IntegralScaleInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_02_02.ProofsRules031To040OfXPowerAndQuadraticBinomialPowerByRewriting
 import OSR.Toolkit.IntegralScaledFactor
 
@@ -25,8 +27,8 @@ noncomputable def rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriti
   rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting.heads
 
 theorem rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewritingIntegralPolynomialOrder_holds_complex :
-    rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewritingIntegralPolynomialOrder.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewritingIntegralPolynomialOrder.heads .complex := by
-  obtain ⟨hs, -⟩ := rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting_holds_complex
+    rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewritingIntegralPolynomialOrder.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewritingIntegralPolynomialOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, -⟩ := rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewriting_holds_off_all_cuts
   refine ⟨hs, fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_integral_split_powers (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))))

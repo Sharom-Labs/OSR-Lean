@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules001To037
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules009To032
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter04.Section04_01_10.ProofsRules033To037OfLinearPowerAndPowerOfLinearInSinInUnevaluated -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -45,7 +47,7 @@ theorem rubi04_01_10Rule011SinOverSqrtLinearExpansion_holds_of_laws [CharZero ù
 theorem rubi04_01_10Rule011SinOverSqrtLinearExpansion_holds_real : rubi04_01_10Rule011SinOverSqrtLinearExpansion.HoldsForAllExponents .real :=
   rubi04_01_10Rule011SinOverSqrtLinearExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_01_10Rule011SinOverSqrtLinearExpansion_holds_complex : rubi04_01_10Rule011SinOverSqrtLinearExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_01_10Rule011SinOverSqrtLinearExpansion_holds_complex : rubi04_01_10Rule011SinOverSqrtLinearExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_10Rule011SinOverSqrtLinearExpansion_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_01_10Rule034LinearPowerTimesPowerOfLinearInSinReduction_holds_of_laws [CharZero ùïú] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) :
@@ -107,6 +109,6 @@ theorem rubi04_01_10Rule034LinearPowerTimesPowerOfLinearInSinReduction_holds_of_
 
 theorem rubi04_01_10Rule034LinearPowerTimesPowerOfLinearInSinReduction_holds_real : rubi04_01_10Rule034LinearPowerTimesPowerOfLinearInSinReduction.HoldsForAllExponents .real := rubi04_01_10Rule034LinearPowerTimesPowerOfLinearInSinReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi04_01_10Rule034LinearPowerTimesPowerOfLinearInSinReduction_holds_complex : rubi04_01_10Rule034LinearPowerTimesPowerOfLinearInSinReduction.HoldsForAllExponents .complex := rubi04_01_10Rule034LinearPowerTimesPowerOfLinearInSinReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_01_10Rule034LinearPowerTimesPowerOfLinearInSinReduction_holds_complex : rubi04_01_10Rule034LinearPowerTimesPowerOfLinearInSinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_10Rule034LinearPowerTimesPowerOfLinearInSinReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end OSR.Rubi

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules004To015
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.Toolkit
 
 @[expose] public noncomputable section
@@ -39,7 +41,7 @@ theorem rubi01_03_01Rule004CubicPowerRewritingZeroOrder_holds_real :
   cubic_power_zero_order PowerDerivativeLaws.real
 
 theorem rubi01_03_01Rule004CubicPowerRewritingZeroOrder_holds_complex :
-    rubi01_03_01Rule004CubicPowerRewritingZeroOrder.HoldsForAllExponents .complex :=
+    rubi01_03_01Rule004CubicPowerRewritingZeroOrder.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   cubic_power_zero_order PowerDerivativeLaws.complex
 
 /-- The constant cubic 1 needs no Cardano parameters at zero order. -/

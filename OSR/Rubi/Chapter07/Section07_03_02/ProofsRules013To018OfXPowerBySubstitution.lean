@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_02.StatedRules013To022
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 
@@ -32,7 +34,7 @@ theorem rubi07_03_02Rule013XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi07_03_02Rule013XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi07_03_02Rule013XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule013XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution.heads rubi07_03_02Rule013XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution .complex :=
+theorem rubi07_03_02Rule013XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule013XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution.heads rubi07_03_02Rule013XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_02Rule013XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution.heads, Heads.denominator], fun E hE => rubi07_03_02Rule013XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi07_03_02Rule013XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution.heads]) _ rfl)⟩
@@ -52,7 +54,7 @@ theorem rubi07_03_02Rule014XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi07_03_02Rule014XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi07_03_02Rule014XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule014XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution.heads rubi07_03_02Rule014XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution .complex :=
+theorem rubi07_03_02Rule014XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule014XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution.heads rubi07_03_02Rule014XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_02Rule014XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution.heads, Heads.denominator], fun E hE => rubi07_03_02Rule014XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi07_03_02Rule014XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution.heads]) _ rfl)⟩
@@ -71,7 +73,7 @@ theorem rubi07_03_02Rule017XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi07_03_02Rule017XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi07_03_02Rule017XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule017XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution.heads rubi07_03_02Rule017XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution .complex :=
+theorem rubi07_03_02Rule017XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule017XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution.heads rubi07_03_02Rule017XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_02Rule017XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution.heads, Heads.denominator], fun E hE => rubi07_03_02Rule017XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi07_03_02Rule017XPowerTimesPowerOfLinearInArctanhOfXPowerSubstitution.heads]) _ rfl)⟩
@@ -91,7 +93,7 @@ theorem rubi07_03_02Rule018XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi07_03_02Rule018XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi07_03_02Rule018XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule018XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution.heads rubi07_03_02Rule018XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution .complex :=
+theorem rubi07_03_02Rule018XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_02Rule018XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution.heads rubi07_03_02Rule018XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_02Rule018XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution.heads, Heads.denominator], fun E hE => rubi07_03_02Rule018XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi07_03_02Rule018XPowerTimesPowerOfLinearInArccothOfXPowerSubstitution.heads]) _ rfl)⟩

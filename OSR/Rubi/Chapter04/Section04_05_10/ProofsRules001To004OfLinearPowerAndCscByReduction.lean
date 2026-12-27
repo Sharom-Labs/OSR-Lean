@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_10.StatedRules001To004
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ErrorIntegrals
 import OSR.Toolkit.ImaginaryLogarithmFactor
@@ -45,7 +47,7 @@ theorem rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts_branch
 
 /-- Instance: `c = 0`, `d = f = fz = k = m = 1`, `e = −π/2 − I`, at `x = 1`.
 The exponential is `−I`, so both logarithm arguments have positive real part. -/
-theorem rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts.heads rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts .complex := by
+theorem rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts.heads rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts_branch_cuts_thin_complex hE, ?_⟩⟩
   have eI := imaginaryUnit_complex (l := rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts.heads) (by simp [rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts.heads]) hE
   change ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts.body rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts.offCutComplex) rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts.result rubi04_05_10Rule001LinearPowerTimesCscReductionAwayFromBranchCuts.integrals
@@ -139,7 +141,7 @@ theorem rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts_branch
 
 /-- Instance: `c = 0`, `d = f = k = m = 1`, `e = −π/2 − 1`, at `x = 1`.
 The exponential is `I`, so both logarithm arguments have positive real part. -/
-theorem rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts.heads rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts .complex := by
+theorem rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts.heads rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts_branch_cuts_thin_complex hE, ?_⟩⟩
   have eI := imaginaryUnit_complex (l := rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts.heads) (by simp [rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts.heads]) hE
   change ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts.body rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts.offCutComplex) rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts.result rubi04_05_10Rule002LinearPowerTimesCscReductionAwayFromBranchCuts.integrals
@@ -230,7 +232,7 @@ theorem rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts_branch
 
 /-- Instance: `c = 0`, `d = f = fz = m = 1`, `e = π/2 − I`, at `x = 1`.
 The exponential is `−I`, so both logarithm arguments have positive real part. -/
-theorem rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts.heads rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts .complex := by
+theorem rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts.heads rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts_branch_cuts_thin_complex hE, ?_⟩⟩
   have eI := imaginaryUnit_complex (l := rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts.heads) (by simp [rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts.heads]) hE
   change ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts.body rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts.offCutComplex) rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts.result rubi04_05_10Rule003LinearPowerTimesCscReductionAwayFromBranchCuts.integrals
@@ -321,7 +323,7 @@ theorem rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts_branch
 
 /-- Instance: `c = 0`, `d = f = m = 1`, `e = π/2 − 1`, at `x = 1`.
 The exponential is `I`, so both logarithm arguments have positive real part. -/
-theorem rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts.heads rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts .complex := by
+theorem rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts.heads rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts_branch_cuts_thin_complex hE, ?_⟩⟩
   have eI := imaginaryUnit_complex (l := rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts.heads) (by simp [rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts.heads]) hE
   change ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts.body rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts.offCutComplex) rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts.result rubi04_05_10Rule004LinearPowerTimesCscReductionAwayFromBranchCuts.integrals

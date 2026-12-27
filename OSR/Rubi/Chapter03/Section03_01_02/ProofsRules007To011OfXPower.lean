@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter03.Section03_01_02.ProofsRule007XPowerOverLogOfXPowerSubstitution
 public import OSR.Rubi.Chapter03.Section03_01_02.ProofsRules008To009OfXPower -- shake: keep (proof discovery)
 public import OSR.Toolkit.BasePowers
@@ -52,8 +53,19 @@ theorem rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondege
 theorem rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerate_holds_real : rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerate.HoldsForAllExponents .real :=
     rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerate_holds_of_laws InterpretationLaws.real OffCutPowers.real
 
-theorem rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerate_holds_complex : rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerate_holds_off_all_cuts : rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerate.HoldsOffAllCuts .complex :=
     rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerate_holds_of_laws InterpretationLaws.complex OffCutPowers.complex
+
+open OSR.Calculus in
+/-- `rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerate.withConstantsOffCut with id := "integration.rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerateWithConstantsOffCut" }
+
+/-- The heads of `rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerateWithConstantsOffCut`. -/
+noncomputable def rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
+
+theorem rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerateWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerate_holds_off_all_cuts
 
 theorem rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting.conditions rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting.body rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting.result rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting.integrals := by
@@ -87,7 +99,7 @@ theorem rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting_holds_of_laws [CharZer
 
 theorem rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting_holds_real : rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting.HoldsForAllExponents .real := rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting_holds_complex : rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting.HoldsForAllExponents .complex := rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting_holds_complex : rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi03_01_02Rule008XPowerOverLogOfXPowerRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate_holds_of_laws_subst {𝕂 : Type} [RCLike 𝕂] {I : FieldInterpretation 𝕂} {P : PowerExtension I}
     (L : InterpretationLaws I P) :
@@ -114,7 +126,7 @@ theorem rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate_holds_
       zpow_neg_one]
   field_simp
 
-theorem rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate_holds_complex : rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate_holds_complex : rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate_holds_of_laws_subst InterpretationLaws.complex
 
 theorem rubi03_01_02Rule009XPowerTimesPowerOfLinearInLogSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi03_01_02Rule009XPowerTimesPowerOfLinearInLogSubstitution .real :=

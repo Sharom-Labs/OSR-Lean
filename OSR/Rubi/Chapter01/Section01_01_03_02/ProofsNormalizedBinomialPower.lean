@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersion4_16Rules074To075
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NormalizedBinomialPower
 
 @[expose] public section
@@ -29,7 +31,7 @@ local notation "rule" => rubi01_01_03_02Rule105XPowerTimesBinomialPowerRewriting
 theorem rubi01_01_03_02Rule105XPowerTimesBinomialPowerRewritingConstantScale_holds_real : (rule).HoldsForAllExponents .real :=
   normalized_binomial_constant_scale_holds_real false (.pow (.app2 .mul (.var "c") (.var "x")) (.var "m"))
 
-theorem rubi01_01_03_02Rule105XPowerTimesBinomialPowerRewritingConstantScale_holds_complex : (rule).HoldsForAllExponents .complex :=
+theorem rubi01_01_03_02Rule105XPowerTimesBinomialPowerRewritingConstantScale_holds_complex : (rule).HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   normalized_binomial_constant_scale_holds_complex false (.pow (.app2 .mul (.var "c") (.var "x")) (.var "m"))
 
 end OSR.Rubi

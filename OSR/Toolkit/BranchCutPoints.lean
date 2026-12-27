@@ -9,7 +9,7 @@ import OSR.Toolkit.ExcludedPoints
 /-!
 # Rules that leave out a branch cut and isolated points
 
-`holdsForAllExponentsWithHeads_awayFromBranchCuts` for a rule that also has excluded points (`CalculusRule.excluded`), such as those where a
+`holdsOffAllCutsWithHeads_awayFromBranchCuts` for a rule that also has excluded points (`CalculusRule.excluded`), such as those where a
 residual integrand divides by `a + b ln(c x^n)`.  Every logarithm and arctangent in the
 excluded expressions has to be listed in `CalculusRule.offCutComplex` too.
 -/
@@ -82,7 +82,7 @@ theorem sharedIntegralReductionHoldsForAllExponents_awayFromBranchCuts_excludedE
   simp only [evalWithPowers_complexAwayFromLogCut] at h4
   simpa only [evalWithPowers_undefinedOnBranchCutsOf] using h4
 
-/-- What `holdsForAllExponentsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero` asks of a rule besides its proof; `by decide` shows it. -/
+/-- What `holdsOffAllCutsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero` asks of a rule besides its proof; `by decide` shows it. -/
 def satisfiesOffCutRequirementsWithExcludedPoints (r : CalculusRule) : Bool :=
   decide (r.shape = .antiderivRec ∨ r.shape = .antiderivShared) && !r.excluded.isEmpty &&
     !r.offCutComplex.isEmpty && hasLogarithmFreeBinderBodies r.body && hasLogarithmFreeBinderBodies r.result &&
@@ -90,12 +90,12 @@ def satisfiesOffCutRequirementsWithExcludedPoints (r : CalculusRule) : Bool :=
     r.excluded.all hasLogarithmFreeBinderBodies && r.excluded.all (allLogarithmArgumentsAreListed r.offCutComplex) && r.conditions.all isLogarithmFreeCondition
 
 /-- **A rule off its branch cuts and its excluded points over ℂ**, from a proof in `complexAwayFromLogCut`. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero {hs : List HeadSemantics} {r : CalculusRule} (hr : satisfiesOffCutRequirementsWithExcludedPoints r = true)
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero {hs : List HeadSemantics} {r : CalculusRule} (hr : satisfiesOffCutRequirementsWithExcludedPoints r = true)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.offCutComplex)
     (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs →
-      r.HoldsAwayFromExcludedPointsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E)) : r.HoldsForAllExponentsWithHeads hs .complex := by
+      r.HoldsAwayFromExcludedPointsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E)) : r.HoldsOffAllCutsWithHeads hs .complex := by
   refine ⟨hsup, fun E hE => ?_⟩
   have h1 := hthin E hE
   have h2 := h E hE

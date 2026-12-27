@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To024WithPowersOfLinear
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.EllipticPiComplex
@@ -118,7 +120,7 @@ open OSR.Calculus OSR.Toolkit OSR.FractionalPower Filter Topology
 
 /-- Instance: `a = b = c = e = f = 1`, `d = -1`, at `x = 0`. -/
 theorem rubi01_01_01_03Rule008LinearTimesSqrtLinearOverSqrtLinearClosedForm_holds_complex :
-    rubi01_01_01_03Rule008LinearTimesSqrtLinearOverSqrtLinearClosedForm.HoldsForAllExponents .complex := by
+    rubi01_01_01_03Rule008LinearTimesSqrtLinearOverSqrtLinearClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change AntiderivativeHoldsForAllExponents _ _ "x" rubi01_01_01_03Rule008LinearTimesSqrtLinearOverSqrtLinearClosedForm.conditions
     rubi01_01_01_03Rule008LinearTimesSqrtLinearOverSqrtLinearClosedForm.body rubi01_01_01_03Rule008LinearTimesSqrtLinearOverSqrtLinearClosedForm.result
   have L := InterpretationLaws.complex

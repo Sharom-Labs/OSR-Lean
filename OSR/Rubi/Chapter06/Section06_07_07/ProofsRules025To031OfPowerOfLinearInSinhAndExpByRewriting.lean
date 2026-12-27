@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Rubi.Stated.Common
 
 @[expose] public section
@@ -61,7 +63,7 @@ theorem Section06_07_07.isotropic_linear_sinh_half_angle_complex {f g : ℂ} (h 
     rw [mul_assoc (2 * (i * g)), this, h4, h2]
     linear_combination (g * U⁻¹ / 2 + g * U / 2) * hi
 
-theorem rubi06_07_07Rule025ExpTimesPowerOfLinearInSinhRewriting_holds_complex : rubi06_07_07Rule025ExpTimesPowerOfLinearInSinhRewriting.HoldsForAllExponents .complex := by
+theorem rubi06_07_07Rule025ExpTimesPowerOfLinearInSinhRewriting_holds_off_all_cuts : rubi06_07_07Rule025ExpTimesPowerOfLinearInSinhRewriting.HoldsOffAllCuts .complex := by
   have L := InterpretationLaws.complex
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi06_07_07Rule025ExpTimesPowerOfLinearInSinhRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
@@ -87,7 +89,7 @@ theorem rubi06_07_07Rule025ExpTimesPowerOfLinearInSinhRewriting_holds_complex : 
   norm_cast
   ring
 
-theorem rubi06_07_07Rule031ExpTimesCoshPowerTimesPowerOfLinearInSinhRewriting_holds_complex : rubi06_07_07Rule031ExpTimesCoshPowerTimesPowerOfLinearInSinhRewriting.HoldsForAllExponents .complex := by
+theorem rubi06_07_07Rule031ExpTimesCoshPowerTimesPowerOfLinearInSinhRewriting_holds_off_all_cuts : rubi06_07_07Rule031ExpTimesCoshPowerTimesPowerOfLinearInSinhRewriting.HoldsOffAllCuts .complex := by
   have L := InterpretationLaws.complex
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi06_07_07Rule031ExpTimesCoshPowerTimesPowerOfLinearInSinhRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
@@ -187,8 +189,8 @@ theorem rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting_branch_cuts_thin
         exact congrArg Complex.cosh (by ring)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting.heads rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting.heads]) rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting.heads rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting.heads]) rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting_holds_complex_with_heads_aux E (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting]))
 
 end

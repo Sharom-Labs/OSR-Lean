@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_06.StatedRules007To010
 public import OSR.Toolkit.HalfPowerLaws
 public import OSR.Toolkit.IntegralFunctions
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_05.Lemmas
 import OSR.Rubi.Stated.Common
@@ -171,7 +173,7 @@ theorem rubi07_01_06Rule010OneOverSquareOfLinearInArcsinhOfQuadraticBinomialClos
     c * (I.fn .cosh (a * (b⁻¹ * 2⁻¹)) * Shi ((a + b * θ v) * (b⁻¹ * 2⁻¹)) -
       I.fn .sinh (a * (b⁻¹ * 2⁻¹)) * Chi ((a + b * θ v) * (b⁻¹ * 2⁻¹))))) * h6
 
-theorem rubi07_01_06Rule007OneOverLinearInArcsinhOfQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule007OneOverLinearInArcsinhOfQuadraticBinomialClosedForm.heads rubi07_01_06Rule007OneOverLinearInArcsinhOfQuadraticBinomialClosedForm .complex :=
+theorem rubi07_01_06Rule007OneOverLinearInArcsinhOfQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule007OneOverLinearInArcsinhOfQuadraticBinomialClosedForm.heads rubi07_01_06Rule007OneOverLinearInArcsinhOfQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_06Rule007OneOverLinearInArcsinhOfQuadraticBinomialClosedForm.heads, Heads.sinhIntegral, Heads.coshIntegral], fun E hE => by
     refine ⟨(Section07_01_06.branchCutsAreThin_linearInArcsinhOverTwoB (F := rubi07_01_06Rule007OneOverLinearInArcsinhOfQuadraticBinomialClosedForm.body) (cs := rubi07_01_06Rule007OneOverLinearInArcsinhOfQuadraticBinomialClosedForm.conditions) (fun env hc => ?_) fun env h => ?_), fun env hc t hF => ?_⟩
     · simp only [rubi07_01_06Rule007OneOverLinearInArcsinhOfQuadraticBinomialClosedForm] at hc
@@ -187,7 +189,7 @@ theorem rubi07_01_06Rule007OneOverLinearInArcsinhOfQuadraticBinomialClosedForm_h
         (fun _ => trivial) env hc t (hF'.mono fun v hv => hv.1) (hF'.mono fun v hv => (hv.2 _ List.mem_cons_self).2)
       exact ⟨h.1, h.2.congr_deriv (evalWithPowers_undefinedOnBranchCutsOf rubi07_01_06Rule007OneOverLinearInArcsinhOfQuadraticBinomialClosedForm.body [Section07_01_06.linearInArcsinhOverTwoB]).symm⟩⟩
 
-theorem rubi07_01_06Rule010OneOverSquareOfLinearInArcsinhOfQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule010OneOverSquareOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads rubi07_01_06Rule010OneOverSquareOfLinearInArcsinhOfQuadraticBinomialClosedForm .complex :=
+theorem rubi07_01_06Rule010OneOverSquareOfLinearInArcsinhOfQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule010OneOverSquareOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads rubi07_01_06Rule010OneOverSquareOfLinearInArcsinhOfQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_06Rule010OneOverSquareOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads, Heads.sinhIntegral, Heads.coshIntegral], fun E hE => by
     refine ⟨(Section07_01_06.branchCutsAreThin_linearInArcsinhOverTwoB (F := rubi07_01_06Rule010OneOverSquareOfLinearInArcsinhOfQuadraticBinomialClosedForm.body) (cs := rubi07_01_06Rule010OneOverSquareOfLinearInArcsinhOfQuadraticBinomialClosedForm.conditions) (fun env hc => ?_) fun env h => ?_), fun env hc t hF => ?_⟩
     · simp only [rubi07_01_06Rule010OneOverSquareOfLinearInArcsinhOfQuadraticBinomialClosedForm] at hc

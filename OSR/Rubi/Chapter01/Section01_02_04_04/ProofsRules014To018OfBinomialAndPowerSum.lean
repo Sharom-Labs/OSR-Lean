@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_02_04_04.StatedRules001To018
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AffineSubstitution
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.HalfRoot
@@ -42,7 +44,7 @@ theorem rubi01_02_04_04Rule018LinearPowerTimesBinomialInLinearTimesPowerOfPowerS
 theorem rubi01_02_04_04Rule018LinearPowerTimesBinomialInLinearTimesPowerOfPowerSumInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_02_04_04Rule018LinearPowerTimesBinomialInLinearTimesPowerOfPowerSumInLinearSubstitution .real :=
   rubi01_02_04_04Rule018LinearPowerTimesBinomialInLinearTimesPowerOfPowerSumInLinearSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi01_02_04_04Rule018LinearPowerTimesBinomialInLinearTimesPowerOfPowerSumInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_04_04Rule018LinearPowerTimesBinomialInLinearTimesPowerOfPowerSumInLinearSubstitution .complex :=
+theorem rubi01_02_04_04Rule018LinearPowerTimesBinomialInLinearTimesPowerOfPowerSumInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_04_04Rule018LinearPowerTimesBinomialInLinearTimesPowerOfPowerSumInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_04_04Rule018LinearPowerTimesBinomialInLinearTimesPowerOfPowerSumInLinearSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 end
@@ -66,8 +68,8 @@ def rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewritin
 def rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `n = 3`, `q = 1`, `r = 5`, `j = 2`, `m = 1/2`, all coefficients `1`, at `x = 1`. -/
-theorem rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewritingAwayFromBranchCuts.heads rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+theorem rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewritingAwayFromBranchCuts.heads rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor
     ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewritingAwayFromBranchCuts])
     (by simp [AllHeadsHaveMeaning, rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E

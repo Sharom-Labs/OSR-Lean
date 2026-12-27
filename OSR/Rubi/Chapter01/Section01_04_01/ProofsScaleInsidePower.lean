@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To076
 public import OSR.Toolkit.PowerIdentities
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.SubstitutionDomain
 
@@ -52,7 +54,7 @@ theorem rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitutionScaleInsidePower_
 
 theorem rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitutionScaleInsidePower_holds_real : rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitutionScaleInsidePower.HoldsForAllExponents .real := rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitutionScaleInsidePower_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitutionScaleInsidePower_holds_complex : rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitutionScaleInsidePower.HoldsForAllExponents .complex := rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitutionScaleInsidePower_holds_of_laws InterpretationLaws.complex
+theorem rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitutionScaleInsidePower_holds_complex : rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitutionScaleInsidePower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitutionScaleInsidePower_holds_of_laws InterpretationLaws.complex
 
 /-- `(d/y)^m` in place of `d^m/y^m` in the new integral: the only condition on `d` is `d ≠ 0`. -/
 def rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitutionScaleInsidePower : CalculusRule := { rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution with
@@ -85,7 +87,7 @@ theorem rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitutionScaleInsidePower
 
 theorem rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitutionScaleInsidePower_holds_real : rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitutionScaleInsidePower.HoldsForAllExponents .real := rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitutionScaleInsidePower_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitutionScaleInsidePower_holds_complex : rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitutionScaleInsidePower.HoldsForAllExponents .complex := rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitutionScaleInsidePower_holds_of_laws InterpretationLaws.complex
+theorem rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitutionScaleInsidePower_holds_complex : rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitutionScaleInsidePower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitutionScaleInsidePower_holds_of_laws InterpretationLaws.complex
 
 /-- `(y/d)^(2 n)` in place of `y^(2 n)/d^(2 n)` in the new integral: the only condition on `d` is `d ≠ 0`. -/
 def rubi01_04_01Rule074TrinomialPowerSubstitutionScaleInsidePower : CalculusRule := { rubi01_04_01Rule074TrinomialPowerSubstitution with
@@ -125,7 +127,7 @@ theorem rubi01_04_01Rule074TrinomialPowerSubstitutionScaleInsidePower_holds_of_l
 
 theorem rubi01_04_01Rule074TrinomialPowerSubstitutionScaleInsidePower_holds_real : rubi01_04_01Rule074TrinomialPowerSubstitutionScaleInsidePower.HoldsForAllExponents .real := rubi01_04_01Rule074TrinomialPowerSubstitutionScaleInsidePower_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_04_01Rule074TrinomialPowerSubstitutionScaleInsidePower_holds_complex : rubi01_04_01Rule074TrinomialPowerSubstitutionScaleInsidePower.HoldsForAllExponents .complex := rubi01_04_01Rule074TrinomialPowerSubstitutionScaleInsidePower_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi01_04_01Rule074TrinomialPowerSubstitutionScaleInsidePower_holds_complex : rubi01_04_01Rule074TrinomialPowerSubstitutionScaleInsidePower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_04_01Rule074TrinomialPowerSubstitutionScaleInsidePower_holds_of_laws InterpretationLaws.complex .complex
 
 /-- `(d/y)^m` and `(y/d)^(2 n)` in place of `d^m/y^m` and `y^(2 n)/d^(2 n)` in the new integral: the only condition on `d` is `d ≠ 0`. -/
 def rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitutionScaleInsidePower : CalculusRule := { rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution with
@@ -167,6 +169,6 @@ theorem rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitutionScaleInsidePower
 
 theorem rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitutionScaleInsidePower_holds_real : rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitutionScaleInsidePower.HoldsForAllExponents .real := rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitutionScaleInsidePower_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitutionScaleInsidePower_holds_complex : rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitutionScaleInsidePower.HoldsForAllExponents .complex := rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitutionScaleInsidePower_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitutionScaleInsidePower_holds_complex : rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitutionScaleInsidePower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitutionScaleInsidePower_holds_of_laws InterpretationLaws.complex .complex
 
 end OSR.Rubi

@@ -12,35 +12,35 @@ import OSR.Rubi.Chapter01.Section01_02_01_01.ProofsRules007To012AndUnreleasedRul
 # Rules of section 1.2.1.1 with principal values, by rotating the parameters
 
 Each theorem follows from the old theorem of the rule for rotated parameters
-(`holdsWithPrincipalValuesWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
+(`holdsForAllExponentsWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
 -/
 
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-theorem rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_holds_with_principal_values :
-    rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.HoldsWithPrincipalValuesWithHeads rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["p"]
+theorem rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_holds_complex :
+    rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["p"]
     [("a", [([], 2)]), ("b", [([], 2)]), ("c", [([], 2)])]
-    rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["p"]
+theorem rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts_holds_complex :
+    rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["p"]
     [("a", [([], 2)]), ("b", [([], 2)]), ("c", [([], 2)])]
-    rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients_holds_with_principal_values :
-    rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients.HoldsWithPrincipalValuesWithHeads rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["p"]
+theorem rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients_holds_complex :
+    rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients.HoldsForAllExponentsWithHeads rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["p"]
     [("a", [([], 2)]), ("b", [([], 2)]), ("c", [([], 2)])]
-    rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["p"]
+theorem rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCuts_holds_complex :
+    rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["p"]
     [("a", [([], 2)]), ("b", [([], 2)]), ("c", [([], 2)])]
-    rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
 end OSR.Rubi

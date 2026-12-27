@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.PowerIdentities
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantRatios
 
@@ -105,8 +107,8 @@ theorem rubi01_04_03Rule023QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewri
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rubi01_04_03Rule023QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule023QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting.heads
-    rubi01_04_03Rule023QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule023QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting.heads])
+    rubi01_04_03Rule023QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule023QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting.heads])
       rubi01_04_03Rule023QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_03Rule023QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_03Rule023QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting]))
@@ -194,8 +196,8 @@ theorem rubi01_04_03Rule024QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadra
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rubi01_04_03Rule024QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule024QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting.heads
-    rubi01_04_03Rule024QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule024QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting.heads])
+    rubi01_04_03Rule024QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule024QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting.heads])
       rubi01_04_03Rule024QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_03Rule024QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_03Rule024QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting]))
@@ -281,8 +283,8 @@ theorem rubi01_04_03Rule025QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewri
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rubi01_04_03Rule025QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule025QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting.heads
-    rubi01_04_03Rule025QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule025QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting.heads])
+    rubi01_04_03Rule025QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule025QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting.heads])
       rubi01_04_03Rule025QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_03Rule025QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_03Rule025QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticRewriting]))
@@ -365,8 +367,8 @@ theorem rubi01_04_03Rule026QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadra
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rubi01_04_03Rule026QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule026QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting.heads
-    rubi01_04_03Rule026QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule026QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting.heads])
+    rubi01_04_03Rule026QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule026QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting.heads])
       rubi01_04_03Rule026QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_03Rule026QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_03Rule026QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialRewriting]))
@@ -443,8 +445,8 @@ theorem rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewriting_branch_cuts_thi
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewriting.heads rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewriting.heads]) rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewriting.heads rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewriting.heads]) rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (PowerIdentities.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_04_03Rule061XPowerTimesTwoBinomialPowersRewriting]))
 

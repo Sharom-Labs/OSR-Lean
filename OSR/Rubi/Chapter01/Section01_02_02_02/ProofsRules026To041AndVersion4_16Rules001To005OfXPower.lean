@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnreleasedRules024To027AndVersion4_16Rules001To015
 public import OSR.Toolkit.ReductionFormula
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules014To016OfQuarticTrinomialPower
@@ -210,7 +212,7 @@ theorem rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevalu
 theorem rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluated_holds_real : rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluated.HoldsForAllExponents .real :=
   rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluated_holds_complex : rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluated_holds_complex : rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_02_02Version4_16Rule002XPowerTimesQuarticTrinomialPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -295,9 +297,12 @@ theorem rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedF
 theorem rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate_holds_real : rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate.HoldsForAllExponents .real :=
   rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate_holds_complex : rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate.HoldsForAllExponents
+theorem rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate_holds_off_all_cuts : rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate.HoldsOffAllCuts
   .complex :=
   rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate_holds_complex : rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate.HoldsForAllExponents
+  .complex := .of_off_all_cuts (by decide) rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate_holds_off_all_cuts
 
 end
 
@@ -355,7 +360,7 @@ theorem rubi01_02_02_02Rule041XSquaredOverSqrtQuarticTrinomialExpansion_holds_of
 
 theorem rubi01_02_02_02Rule041XSquaredOverSqrtQuarticTrinomialExpansion_holds_real : rubi01_02_02_02Rule041XSquaredOverSqrtQuarticTrinomialExpansion.HoldsForAllExponents .real := rubi01_02_02_02Rule041XSquaredOverSqrtQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_02_02Rule041XSquaredOverSqrtQuarticTrinomialExpansion_holds_complex : rubi01_02_02_02Rule041XSquaredOverSqrtQuarticTrinomialExpansion.HoldsForAllExponents .complex := rubi01_02_02_02Rule041XSquaredOverSqrtQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_02_02Rule041XSquaredOverSqrtQuarticTrinomialExpansion_holds_off_all_cuts : rubi01_02_02_02Rule041XSquaredOverSqrtQuarticTrinomialExpansion.HoldsOffAllCuts .complex := rubi01_02_02_02Rule041XSquaredOverSqrtQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansion_holds_of_laws {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜}
     {P : PowerExtension I} (L : InterpretationLaws I P) :
@@ -378,7 +383,7 @@ theorem rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansion_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansion.heads], fun E _ =>
     rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansion_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansion.heads rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansion .complex :=
+theorem rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansion.heads rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansion.heads], fun E _ =>
     rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -433,8 +438,8 @@ theorem OSR.Rubi.rubi01_02_02_02Rule026XPowerOverQuarticTrinomialReduction_holds
         | grind)
     rubi01_02_02_02Rule026XPowerOverQuarticTrinomialReductionNondegenerate_holds_real_integer_exponents
 
-theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedForm_holds_complex : rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedForm.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .add (.var "p") (.int 1)) (.int 0))]
+theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedForm_holds_complex : rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .add (.var "p") (.int 1)) (.int 0))]
     (by simp [rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedForm, rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.nint (.var "p")) (by simp [rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedForm])
@@ -448,10 +453,10 @@ theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPow
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate_holds_complex
+    rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedForm_holds_real : rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedForm.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .add (.var "p") (.int 1)) (.int 0))]
+theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedForm_holds_real : rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedForm.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate) rfl [(.ne (.app2 .add (.var "p") (.int 1)) (.int 0))]
     (by simp [rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedForm, rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate]) (by
       intro env h
       have h0 := h (.nint (.var "p")) (by simp [rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedForm])
@@ -464,17 +469,17 @@ theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPow
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate_holds_real
+    rubi01_02_02_02Version4_16Rule004XPowerTimesQuarticTrinomialPowerClosedFormNondegenerate_holds_real.off_all_cuts_real
 
-theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule005XPowerTimesQuarticTrinomialPowerSubstitution_holds_complex : rubi01_02_02_02Version4_16Rule005XPowerTimesQuarticTrinomialPowerSubstitution.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution) rfl []
+theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule005XPowerTimesQuarticTrinomialPowerSubstitution_holds_complex : rubi01_02_02_02Version4_16Rule005XPowerTimesQuarticTrinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution) rfl []
     (by simp [rubi01_02_02_02Version4_16Rule005XPowerTimesQuarticTrinomialPowerSubstitution, rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution]) (by simp)
-    rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution_holds_complex
+    rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule005XPowerTimesQuarticTrinomialPowerSubstitution_holds_real : rubi01_02_02_02Version4_16Rule005XPowerTimesQuarticTrinomialPowerSubstitution.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution) rfl []
+theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule005XPowerTimesQuarticTrinomialPowerSubstitution_holds_real : rubi01_02_02_02Version4_16Rule005XPowerTimesQuarticTrinomialPowerSubstitution.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution) rfl []
     (by simp [rubi01_02_02_02Version4_16Rule005XPowerTimesQuarticTrinomialPowerSubstitution, rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution]) (by simp)
-    rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution_holds_real
+    rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution_holds_real.off_all_cuts_real
 
 /-! ### Results that are linear combinations of integrals -/
 
@@ -503,7 +508,7 @@ theorem rubi01_02_02_02Rule039XSquaredOverSqrtQuarticTrinomialExpansion_holds_of
 
 theorem rubi01_02_02_02Rule039XSquaredOverSqrtQuarticTrinomialExpansion_holds_real : rubi01_02_02_02Rule039XSquaredOverSqrtQuarticTrinomialExpansion.HoldsForAllExponents .real := rubi01_02_02_02Rule039XSquaredOverSqrtQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_02_02Rule039XSquaredOverSqrtQuarticTrinomialExpansion_holds_complex : rubi01_02_02_02Rule039XSquaredOverSqrtQuarticTrinomialExpansion.HoldsForAllExponents .complex := rubi01_02_02_02Rule039XSquaredOverSqrtQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_02_02Rule039XSquaredOverSqrtQuarticTrinomialExpansion_holds_off_all_cuts : rubi01_02_02_02Rule039XSquaredOverSqrtQuarticTrinomialExpansion.HoldsOffAllCuts .complex := rubi01_02_02_02Rule039XSquaredOverSqrtQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion.conditions rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion.body rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion.result rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion.integrals := by
@@ -524,7 +529,7 @@ theorem rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion_holds_of
 
 theorem rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion_holds_real : rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion.HoldsForAllExponents .real := rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion_holds_complex : rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion.HoldsForAllExponents .complex := rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion_holds_off_all_cuts : rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion.HoldsOffAllCuts .complex := rubi01_02_02_02Rule040XSquaredOverSqrtQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.complex
 
 /-- RUBI 1.2.2.2 #26, with b^2 - 4 a c ≥ 0. -/
 def rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionNondegenerate : CalculusRule where
@@ -600,7 +605,7 @@ theorem rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionNondegenerate_h
 
 theorem rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionNondegenerate_holds_real : rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionNondegenerate.HoldsForAllExponents .real := rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionNondegenerate_holds_complex : rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionNondegenerate.HoldsForAllExponents .complex := rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionNondegenerate_holds_complex : rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 /-- Rubi 4.17.3.0 1.2.2.2 #33, with b^2 - 4 a c ≥ 0. -/
 def rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionNondegenerate : CalculusRule where
@@ -671,7 +676,7 @@ theorem rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionNondegenerate_h
 
 theorem rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionNondegenerate_holds_real : rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionNondegenerate.HoldsForAllExponents .real := rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionNondegenerate_holds_complex : rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionNondegenerate.HoldsForAllExponents .complex := rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionNondegenerate_holds_complex : rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end
 
@@ -717,7 +722,7 @@ theorem rubi01_02_02_02Rule028XPowerOverQuarticTrinomialReduction_holds_of_laws 
 
 theorem rubi01_02_02_02Rule028XPowerOverQuarticTrinomialReduction_holds_real : rubi01_02_02_02Rule028XPowerOverQuarticTrinomialReduction.HoldsForAllExponents .real := rubi01_02_02_02Rule028XPowerOverQuarticTrinomialReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_02_02_02Rule028XPowerOverQuarticTrinomialReduction_holds_complex : rubi01_02_02_02Rule028XPowerOverQuarticTrinomialReduction.HoldsForAllExponents .complex := rubi01_02_02_02Rule028XPowerOverQuarticTrinomialReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi01_02_02_02Rule028XPowerOverQuarticTrinomialReduction_holds_complex : rubi01_02_02_02Rule028XPowerOverQuarticTrinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_02_02Rule028XPowerOverQuarticTrinomialReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end
 
@@ -771,7 +776,7 @@ theorem rubi01_02_02_02Rule030XPowerOverQuarticTrinomialExpansion_holds_of_laws 
 
 theorem rubi01_02_02_02Rule030XPowerOverQuarticTrinomialExpansion_holds_real : rubi01_02_02_02Rule030XPowerOverQuarticTrinomialExpansion.HoldsForAllExponents .real := rubi01_02_02_02Rule030XPowerOverQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_02_02Rule030XPowerOverQuarticTrinomialExpansion_holds_complex : rubi01_02_02_02Rule030XPowerOverQuarticTrinomialExpansion.HoldsForAllExponents .complex := rubi01_02_02_02Rule030XPowerOverQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_02_02Rule030XPowerOverQuarticTrinomialExpansion_holds_off_all_cuts : rubi01_02_02_02Rule030XPowerOverQuarticTrinomialExpansion.HoldsOffAllCuts .complex := rubi01_02_02_02Rule030XPowerOverQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion.conditions rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion.body rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion.result rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion.integrals := by
@@ -813,7 +818,7 @@ theorem rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion_holds_of_laws 
 
 theorem rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion_holds_real : rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion.HoldsForAllExponents .real := rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion_holds_complex : rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion.HoldsForAllExponents .complex := rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion_holds_off_all_cuts : rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion.HoldsOffAllCuts .complex := rubi01_02_02_02Rule031XPowerOverQuarticTrinomialExpansion_holds_of_laws InterpretationLaws.complex
 
 end
 
@@ -882,8 +887,8 @@ def rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewritingAwayFromBranc
 def rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = b = 1`, `c = -1`, near `x = 1/2`. -/
-theorem rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.heads rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+theorem rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.heads rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor
     ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts])
     (by simp [AllHeadsHaveMeaning, rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E

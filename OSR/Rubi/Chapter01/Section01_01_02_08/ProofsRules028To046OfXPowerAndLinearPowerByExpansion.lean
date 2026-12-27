@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules017To089
 public import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationSums
 
 @[expose] public section
@@ -77,7 +79,7 @@ theorem rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerE
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads, Heads.finiteSum, Heads.binomial],
       fun E hE => rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion_holds_of_laws (PolynomialLawsNearPoint.realWithHeads E) (hE Heads.finiteSum (by simp [rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads]) _ rfl) (hE Heads.binomial (by simp [rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion .complex :=
+theorem rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads, Heads.finiteSum, Heads.binomial],
       fun E hE => rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E) (hE Heads.finiteSum (by simp [rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads]) _ rfl) (hE Heads.binomial (by simp [rubi01_01_02_08Rule028XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads]) _ rfl)⟩
 
@@ -138,7 +140,7 @@ theorem rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerE
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads, Heads.finiteSum, Heads.binomial],
       fun E hE => rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion_holds_of_laws (PolynomialLawsNearPoint.realWithHeads E) (hE Heads.finiteSum (by simp [rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads]) _ rfl) (hE Heads.binomial (by simp [rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion .complex :=
+theorem rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads, Heads.finiteSum, Heads.binomial],
       fun E hE => rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E) (hE Heads.finiteSum (by simp [rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads]) _ rfl) (hE Heads.binomial (by simp [rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansion.heads]) _ rfl)⟩
 

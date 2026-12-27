@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_01.StatedRules002To029
 public import OSR.Toolkit.MonomialPower
 import OSR.Toolkit.FactorReduction

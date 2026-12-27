@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.ProofsIntegralOuterFunctionPower
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules037To045
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExpandedFactors
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.SubstitutionPowers
@@ -46,7 +48,7 @@ theorem rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewriti
   exact holds_zero_inner_order (InterpretationLaws.realWithHeads E)
 
 theorem rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingZeroInnerOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingZeroInnerOrder.heads rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingZeroInnerOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingZeroInnerOrder.heads rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingZeroInnerOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingZeroInnerOrder.heads], fun E _ => ?_⟩
   exact holds_zero_inner_order (InterpretationLaws.complexWithHeads E)
 

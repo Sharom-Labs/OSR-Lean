@@ -101,7 +101,7 @@ macro "opposite_binomial_thin" r:ident E:ident y:term:max : tactic => `(tactic| 
   simpa only [hn, Complex.cpow_zero, Complex.cpow_neg_one, mul_one] using hW))
 
 macro "opposite_binomial_chart" r:ident heads:ident y:term:max : tactic => `(tactic| (
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, $heads:ident]) ?_ (.inl rfl) ?_
   · intro E
     first

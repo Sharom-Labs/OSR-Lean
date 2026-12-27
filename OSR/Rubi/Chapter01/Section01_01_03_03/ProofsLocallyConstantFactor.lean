@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantQuotients
 
@@ -122,9 +124,11 @@ theorem rubi01_01_03_03Rule073TwoBinomialPowersRewriting_branch_cuts_thin_comple
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_01_03_03Rule073TwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule073TwoBinomialPowersRewriting.heads rubi01_01_03_03Rule073TwoBinomialPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule073TwoBinomialPowersRewriting.heads]) rubi01_01_03_03Rule073TwoBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_01_03_03Rule073TwoBinomialPowersRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_03Rule073TwoBinomialPowersRewriting.heads rubi01_01_03_03Rule073TwoBinomialPowersRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule073TwoBinomialPowersRewriting.heads]) rubi01_01_03_03Rule073TwoBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_01_03_03Rule073TwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_03_03Rule073TwoBinomialPowersRewriting]))
+
+theorem rubi01_01_03_03Rule073TwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule073TwoBinomialPowersRewriting.heads rubi01_01_03_03Rule073TwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) rubi01_01_03_03Rule073TwoBinomialPowersRewriting_holds_off_all_cuts
 
 theorem rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
     Expr}
@@ -230,10 +234,12 @@ theorem rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting_branch_cuts_
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting.heads rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting.heads]) rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting_branch_cuts_thin_complex
+theorem rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting.heads rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting.heads]) rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting_branch_cuts_thin_complex
       (.inl rfl)
     fun E => rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
       (by simp [rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting]))
+
+theorem rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting.heads rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) rubi01_01_03_03Version4_16Rule057TwoBinomialPowersRewriting_holds_off_all_cuts
 
 end OSR.Rubi

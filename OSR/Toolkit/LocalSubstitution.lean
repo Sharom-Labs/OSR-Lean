@@ -14,7 +14,7 @@ import OSR.Toolkit.ReciprocalSubstitution
 # Substitutions with a factor that is constant only near each point
 
 * `InterpretationLaws.substitution_holds_with_locally_constant_factor`: a substitution with a factor that is constant only near each point, such as (u x)^m/(v x)^m;
-* `holdsForAllExponentsWithHeads_substitution_off_branch_cuts`, `termIsDefined_and_mem_slitPlane_of_undefinedOnBranchCutsOf`: the same over ℂ, with the branch cut of one expression left out;
+* `holdsOffAllCutsWithHeads_substitution_off_branch_cuts`, `termIsDefined_and_mem_slitPlane_of_undefinedOnBranchCutsOf`: the same over ℂ, with the branch cut of one expression left out;
 * `exists_eventually_pow_eq_const_mul_pow_complex`, `exists_eventually_pow_eq_const_mul_abs_pow_real`: the quotient of the powers of two multiples of each other is constant near each point;
 * `InterpretationLaws.pow_reciprocal`, `InterpretationLaws.pow_scaled_reciprocal`: powers of 1/x and of d/x;
 * `exists_eventually_scaled_pow_eq_const_mul_reciprocal_complex`, `exists_eventually_scaled_pow_eq_const_mul_reciprocal_real`: (e x)^m (d/x)^m is constant near each point.
@@ -60,14 +60,14 @@ theorem InterpretationLaws.substitution_holds_with_locally_constant_factor (L : 
 end
 
 /-- `InterpretationLaws.substitution_holds_with_locally_constant_factor` for a rule over ℂ that leaves out the branch cuts of some expressions. -/
-theorem holdsForAllExponentsWithHeads_substitution_off_branch_cuts {hs : List HeadSemantics} {r : CalculusRule} {e : Expr} {es : List Expr}
+theorem holdsOffAllCutsWithHeads_substitution_off_branch_cuts {hs : List HeadSemantics} {r : CalculusRule} {e : Expr} {es : List Expr}
     (hr : r.shape = .antiderivSubst ∧ r.x = "x" ∧ r.offCutComplex = e :: es ∧ r.excluded = [])
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
       r.conditions r.body (e :: es))
     (h : ∀ E : HeadInterpretation ℂ, SubstitutionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
       r.conditions (undefinedOnBranchCutsOf r.body (e :: es)) r.result r.integrals r.substs) :
-    CalculusRule.HoldsForAllExponentsWithHeads hs r .complex := by
+    CalculusRule.HoldsOffAllCutsWithHeads hs r .complex := by
   obtain ⟨h1, h2, h3, h4⟩ := hr
   refine ⟨hsup, fun E _ => ?_⟩
   rw [h3]

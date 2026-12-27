@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules001To074
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -152,7 +154,7 @@ theorem rubi06_01_12Rule031XPowerTimesSinhOfBinomialExpansion_holds_of_laws (I :
 theorem rubi06_01_12Rule031XPowerTimesSinhOfBinomialExpansion_holds_real : rubi06_01_12Rule031XPowerTimesSinhOfBinomialExpansion.HoldsForAllExponents .real :=
   rubi06_01_12Rule031XPowerTimesSinhOfBinomialExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi06_01_12Rule031XPowerTimesSinhOfBinomialExpansion_holds_complex : rubi06_01_12Rule031XPowerTimesSinhOfBinomialExpansion.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule031XPowerTimesSinhOfBinomialExpansion_holds_complex : rubi06_01_12Rule031XPowerTimesSinhOfBinomialExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule031XPowerTimesSinhOfBinomialExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
 
@@ -197,7 +199,7 @@ theorem rubi06_01_12Rule032XPowerTimesCoshOfBinomialExpansion_holds_of_laws (I :
 theorem rubi06_01_12Rule032XPowerTimesCoshOfBinomialExpansion_holds_real : rubi06_01_12Rule032XPowerTimesCoshOfBinomialExpansion.HoldsForAllExponents .real :=
   rubi06_01_12Rule032XPowerTimesCoshOfBinomialExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi06_01_12Rule032XPowerTimesCoshOfBinomialExpansion_holds_complex : rubi06_01_12Rule032XPowerTimesCoshOfBinomialExpansion.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule032XPowerTimesCoshOfBinomialExpansion_holds_complex : rubi06_01_12Rule032XPowerTimesCoshOfBinomialExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule032XPowerTimesCoshOfBinomialExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
 
@@ -278,7 +280,7 @@ theorem rubi06_01_12Rule033XPowerTimesPowerOfSinhOfBinomialReduction_holds_of_la
 
 theorem rubi06_01_12Rule033XPowerTimesPowerOfSinhOfBinomialReduction_holds_real : rubi06_01_12Rule033XPowerTimesPowerOfSinhOfBinomialReduction.HoldsForAllExponents .real := rubi06_01_12Rule033XPowerTimesPowerOfSinhOfBinomialReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi06_01_12Rule033XPowerTimesPowerOfSinhOfBinomialReduction_holds_complex : rubi06_01_12Rule033XPowerTimesPowerOfSinhOfBinomialReduction.HoldsForAllExponents .complex := rubi06_01_12Rule033XPowerTimesPowerOfSinhOfBinomialReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi06_01_12Rule033XPowerTimesPowerOfSinhOfBinomialReduction_holds_complex : rubi06_01_12Rule033XPowerTimesPowerOfSinhOfBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi06_01_12Rule033XPowerTimesPowerOfSinhOfBinomialReduction_holds_of_laws InterpretationLaws.complex
 
 end
 

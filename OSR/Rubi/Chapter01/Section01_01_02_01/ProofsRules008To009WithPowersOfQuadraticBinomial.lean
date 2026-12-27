@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_01.Lemmas.ReciprocalSquare
 public import OSR.Toolkit.BinomialConditions
 public import OSR.Toolkit.QuadraticBinomialReductionCopies
 public import OSR.Toolkit.QuadraticBinomialRuleCopies
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_02.Lemmas
 import OSR.Rubi.Chapter01.Section01_01_02_01.Lemmas.IntegerExponentFromDomain
 import OSR.Toolkit.AddedTerm
@@ -147,8 +149,10 @@ theorem rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate_holds
 theorem rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate_holds_real : rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section01_01_02.real_exponent_ne_zero_of_order_condition
 
-theorem rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate_holds_complex : rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate_holds_off_all_cuts : rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_ne_of_pos_and_ne_of_lt_neg_one
+
+theorem rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate_holds_complex : rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -158,15 +162,15 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi01_01_02_01Rule009QuadraticBinomialPowerReduction_holds_complex : rubi01_01_02_01Rule009QuadraticBinomialPowerReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_02_01Rule009QuadraticBinomialPowerReduction_holds_complex : rubi01_01_02_01Rule009QuadraticBinomialPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate) rfl []
     (by simp [rubi01_01_02_01Rule009QuadraticBinomialPowerReduction, rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate, rubi01_01_02_01Rule009QuadraticBinomialPowerReductionCopy]) (by simp)
-    rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate_holds_complex
+    rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_02_01Rule009QuadraticBinomialPowerReduction_holds_real : rubi01_01_02_01Rule009QuadraticBinomialPowerReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_02_01Rule009QuadraticBinomialPowerReduction_holds_real : rubi01_01_02_01Rule009QuadraticBinomialPowerReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate) rfl []
     (by simp [rubi01_01_02_01Rule009QuadraticBinomialPowerReduction, rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate, rubi01_01_02_01Rule009QuadraticBinomialPowerReductionCopy]) (by simp)
-    rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate_holds_real
+    rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_02_01Rule009QuadraticBinomialPowerReduction_holds_real_integer_exponents : rubi01_01_02_01Rule009QuadraticBinomialPowerReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate) rfl []
@@ -211,7 +215,7 @@ theorem rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitut
 
 /-- counterexample: at `a = -1`, `b = 1`, `x = 2` the integrand is `3^(-7/6)`, but the residual
 integrand needs the cube root of `1 - 4/3 < 0`, which is on the branch cut over ℂ. -/
-theorem rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitution_not_holds_complex : ¬ rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitution.HoldsForAllExponents .complex := by
+theorem rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitution_not_holds_complex : ¬ rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitution.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   change SubstitutionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation HeadInterpretation.none) (PowerExtension.complexWithHeads HeadInterpretation.none) "x"
     rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitution.conditions rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitution.body rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitution.result rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitution.integrals rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitution.substs at h
@@ -254,7 +258,7 @@ def rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionN
 def rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionNondegenerate.heads : List HeadSemantics := []
 
 theorem rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionNondegenerate.heads rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionNondegenerate .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionNondegenerate.heads rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionNondegenerate .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionNondegenerate.heads], fun E _ => ?_⟩
   have ha' : Condition.ne (.var "a") (.int 0) ∈ rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionNondegenerate.conditions := by
     simp [rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionNondegenerate, rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitution]

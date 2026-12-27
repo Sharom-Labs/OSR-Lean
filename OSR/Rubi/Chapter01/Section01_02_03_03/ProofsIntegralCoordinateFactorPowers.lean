@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCoordinateInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsLocallyConstantFactorRules010To051OfBinomialPowerByRewriting
 import OSR.Toolkit.IntegralCoordinateCut
 import OSR.Toolkit.IntegralCutPointInstances
@@ -115,8 +117,8 @@ private theorem rubi01_02_03_03Rule051BinomialPowerTimesTrinomialPowerRewritingI
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem rubi01_02_03_03Rule051BinomialPowerTimesTrinomialPowerRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule051BinomialPowerTimesTrinomialPowerRewritingIntegralXPower.heads rubi01_02_03_03Rule051BinomialPowerTimesTrinomialPowerRewritingIntegralXPower .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule051BinomialPowerTimesTrinomialPowerRewritingIntegralXPower.heads rubi01_02_03_03Rule051BinomialPowerTimesTrinomialPowerRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule051BinomialPowerTimesTrinomialPowerRewritingIntegralXPower.heads, rubi01_02_03_03Rule051BinomialPowerTimesTrinomialPowerRewriting.heads]) (fun E => ?_) (.inl rfl) fun E => ?_
   · exact branchCutsAreThin_of_subset (by simp [rubi01_02_03_03Rule051BinomialPowerTimesTrinomialPowerRewritingIntegralXPower, rubi01_02_03_03Rule051BinomialPowerTimesTrinomialPowerRewriting])
       (fun env h c hc => h c (by simp [rubi01_02_03_03Rule051BinomialPowerTimesTrinomialPowerRewritingIntegralXPower]; tauto))
@@ -234,8 +236,8 @@ private theorem rubi01_02_03_03Rule010BinomialPowerTimesPowerOfXPowerSumRewritin
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem rubi01_02_03_03Rule010BinomialPowerTimesPowerOfXPowerSumRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule010BinomialPowerTimesPowerOfXPowerSumRewritingIntegralXPower.heads rubi01_02_03_03Rule010BinomialPowerTimesPowerOfXPowerSumRewritingIntegralXPower .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule010BinomialPowerTimesPowerOfXPowerSumRewritingIntegralXPower.heads rubi01_02_03_03Rule010BinomialPowerTimesPowerOfXPowerSumRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule010BinomialPowerTimesPowerOfXPowerSumRewritingIntegralXPower.heads, rubi01_02_03_03Rule010BinomialPowerTimesPowerOfXPowerSumRewriting.heads]) (fun E => ?_) (.inl rfl) fun E => ?_
   · exact branchCutsAreThin_of_subset (by simp [rubi01_02_03_03Rule010BinomialPowerTimesPowerOfXPowerSumRewritingIntegralXPower, rubi01_02_03_03Rule010BinomialPowerTimesPowerOfXPowerSumRewriting])
       (fun env h c hc => h c (by simp [rubi01_02_03_03Rule010BinomialPowerTimesPowerOfXPowerSumRewritingIntegralXPower]; tauto))

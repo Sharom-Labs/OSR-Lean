@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules001To067
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import OSR.Toolkit.BinomialFractionSums
@@ -19,7 +20,7 @@ namespace OSR.Rubi
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Heads Filter Topology
 
-theorem rubi09_03Rule060OneOverBinomialInFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule060OneOverBinomialInFunctionRewriting.heads rubi09_03Rule060OneOverBinomialInFunctionRewriting .complex :=
+theorem rubi09_03Rule060OneOverBinomialInFunctionRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi09_03Rule060OneOverBinomialInFunctionRewriting.heads rubi09_03Rule060OneOverBinomialInFunctionRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule060OneOverBinomialInFunctionRewriting.heads, imaginaryUnit, finiteSum], fun E hE => by
     have L := InterpretationLaws.complexWithHeads E
     have hS := hE finiteSum (by simp [rubi09_03Rule060OneOverBinomialInFunctionRewriting.heads]) _ rfl
@@ -93,7 +94,7 @@ theorem rubi09_03Rule060OneOverBinomialInFunctionRewriting_holds_complex : Calcu
       rw [h3]
       field_simp⟩
 
-theorem rubi09_03Rule061OneOverBinomialInFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule061OneOverBinomialInFunctionRewriting.heads rubi09_03Rule061OneOverBinomialInFunctionRewriting .complex :=
+theorem rubi09_03Rule061OneOverBinomialInFunctionRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi09_03Rule061OneOverBinomialInFunctionRewriting.heads rubi09_03Rule061OneOverBinomialInFunctionRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule061OneOverBinomialInFunctionRewriting.heads, imaginaryUnit, finiteSum], fun E hE => by
     have L := InterpretationLaws.complexWithHeads E
     have hS := hE finiteSum (by simp [rubi09_03Rule061OneOverBinomialInFunctionRewriting.heads]) _ rfl

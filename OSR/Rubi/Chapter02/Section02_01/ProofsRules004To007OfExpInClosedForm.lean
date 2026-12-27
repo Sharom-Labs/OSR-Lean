@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_01.StatedRules004To007
 public import OSR.Rubi.Chapter08.Section08_06.Lemmas
 public import OSR.Rubi.Chapter08.Section08_06.LemmasGammaAndIncompleteGammaPowers
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.IntegralFunctions
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_03.Lemmas
 import OSR.Toolkit.BranchCuts
@@ -74,7 +76,7 @@ theorem rubi02_01Rule004ExpOverLinearClosedForm_holds_real : CalculusRule.HoldsF
         exact hF.mono fun v h => ⟨h, ⟨hl, .inl hd⟩, by
           simp [hf, hg, hd, K.ne_zero_of_ne_zero_or_powDefined_neg_one h.2, (ExponentialBaseLaws.real E).ln_ne _ hl h1]⟩)⟩
 
-theorem rubi02_01Rule004ExpOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule004ExpOverLinearClosedForm.heads rubi02_01Rule004ExpOverLinearClosedForm .complex :=
+theorem rubi02_01Rule004ExpOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule004ExpOverLinearClosedForm.heads rubi02_01Rule004ExpOverLinearClosedForm .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["g"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_01Rule004ExpOverLinearClosedForm.heads, Heads.expIntegralEi], fun E hE =>
     ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
@@ -172,7 +174,7 @@ theorem rubi02_01Rule007LinearPowerTimesExpClosedFormNondegenerate_holds_real : 
         have h3 : env "f" * env "g" * (FieldInterpretation.real.withHeadInterpretation E).ln (env "F") * (env "d")⁻¹ < 0 := hn
         exact mul_neg_of_neg_of_pos h3 h2)⟩
 
-theorem rubi02_01Rule007LinearPowerTimesExpClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule007LinearPowerTimesExpClosedForm.heads rubi02_01Rule007LinearPowerTimesExpClosedForm .complex :=
+theorem rubi02_01Rule007LinearPowerTimesExpClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_01Rule007LinearPowerTimesExpClosedForm.heads rubi02_01Rule007LinearPowerTimesExpClosedForm .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_01Rule007LinearPowerTimesExpClosedForm.heads, Heads.incompleteGamma], fun E hE =>
     ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he

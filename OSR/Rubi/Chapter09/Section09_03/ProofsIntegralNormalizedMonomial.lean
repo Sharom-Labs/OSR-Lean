@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules003To046
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationPowerFactor
 import OSR.Toolkit.LocallyConstantSlope
 
@@ -22,7 +24,7 @@ def rubi09_03Rule046FunctionTimesPowerOfXPowerSumRewritingIntegralNormalizedOrde
 noncomputable def rubi09_03Rule046FunctionTimesPowerOfXPowerSumRewritingIntegralNormalizedOrder.heads : List HeadSemantics := rubi09_03Rule046FunctionTimesPowerOfXPowerSumRewriting.heads
 
 theorem rubi09_03Rule046FunctionTimesPowerOfXPowerSumRewritingIntegralNormalizedOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule046FunctionTimesPowerOfXPowerSumRewritingIntegralNormalizedOrder.heads rubi09_03Rule046FunctionTimesPowerOfXPowerSumRewritingIntegralNormalizedOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule046FunctionTimesPowerOfXPowerSumRewritingIntegralNormalizedOrder.heads rubi09_03Rule046FunctionTimesPowerOfXPowerSumRewritingIntegralNormalizedOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi09_03Rule046FunctionTimesPowerOfXPowerSumRewritingIntegralNormalizedOrder.heads, rubi09_03Rule046FunctionTimesPowerOfXPowerSumRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

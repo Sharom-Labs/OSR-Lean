@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
@@ -90,8 +91,8 @@ theorem rubi01_02_03_01Version4_16Rule003TrinomialPowerRewriting_branch_cuts_thi
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_03_01Version4_16Rule003TrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_01Version4_16Rule003TrinomialPowerRewriting.heads rubi01_02_03_01Version4_16Rule003TrinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_01Version4_16Rule003TrinomialPowerRewriting.heads]) rubi01_02_03_01Version4_16Rule003TrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_03_01Version4_16Rule003TrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_01Version4_16Rule003TrinomialPowerRewriting.heads rubi01_02_03_01Version4_16Rule003TrinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_01Version4_16Rule003TrinomialPowerRewriting.heads]) rubi01_02_03_01Version4_16Rule003TrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_03_01Version4_16Rule003TrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_03_01Version4_16Rule003TrinomialPowerRewriting]))
 
 theorem rubi01_02_03_01Rule011PowerOfXPowerSumRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -212,9 +213,11 @@ theorem rubi01_02_03_01Rule011PowerOfXPowerSumRewriting_branch_cuts_thin_complex
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_03_01Rule011PowerOfXPowerSumRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_01Rule011PowerOfXPowerSumRewriting.heads rubi01_02_03_01Rule011PowerOfXPowerSumRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_01Rule011PowerOfXPowerSumRewriting.heads]) rubi01_02_03_01Rule011PowerOfXPowerSumRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_03_01Rule011PowerOfXPowerSumRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_01Rule011PowerOfXPowerSumRewriting.heads rubi01_02_03_01Rule011PowerOfXPowerSumRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_01Rule011PowerOfXPowerSumRewriting.heads]) rubi01_02_03_01Rule011PowerOfXPowerSumRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_03_01Rule011PowerOfXPowerSumRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_03_01Rule011PowerOfXPowerSumRewriting]))
+
+theorem rubi01_02_03_01Rule011PowerOfXPowerSumRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_01Rule011PowerOfXPowerSumRewriting.heads rubi01_02_03_01Rule011PowerOfXPowerSumRewriting .complex := .of_off_all_cuts (by decide) rubi01_02_03_01Rule011PowerOfXPowerSumRewriting_holds_off_all_cuts
 
 theorem rubi01_02_03_01Rule008TrinomialPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
     Expr}
@@ -368,8 +371,19 @@ theorem rubi01_02_03_01Rule008TrinomialPowerRewriting_branch_cuts_thin_complex (
         ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_03_01Rule008TrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_01Rule008TrinomialPowerRewriting.heads rubi01_02_03_01Rule008TrinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_01Rule008TrinomialPowerRewriting.heads]) rubi01_02_03_01Rule008TrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_03_01Rule008TrinomialPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_01Rule008TrinomialPowerRewriting.heads rubi01_02_03_01Rule008TrinomialPowerRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_01Rule008TrinomialPowerRewriting.heads]) rubi01_02_03_01Rule008TrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_03_01Rule008TrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_03_01Rule008TrinomialPowerRewriting]))
+
+open OSR.Calculus in
+/-- `rubi01_02_03_01Rule008TrinomialPowerRewriting`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_02_03_01Rule008TrinomialPowerRewritingWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_01Rule008TrinomialPowerRewriting.withConstantsOffCut with id := "integration.rubi01_02_03_01Rule008TrinomialPowerRewritingWithConstantsOffCut" }
+
+/-- The heads of `rubi01_02_03_01Rule008TrinomialPowerRewritingWithConstantsOffCut`. -/
+noncomputable def rubi01_02_03_01Rule008TrinomialPowerRewritingWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_01Rule008TrinomialPowerRewriting.heads
+
+theorem rubi01_02_03_01Rule008TrinomialPowerRewritingWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_01Rule008TrinomialPowerRewritingWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_01Rule008TrinomialPowerRewritingWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_01Rule008TrinomialPowerRewriting.heads]) rubi01_02_03_01Rule008TrinomialPowerRewriting_holds_off_all_cuts
 
 end OSR.Rubi

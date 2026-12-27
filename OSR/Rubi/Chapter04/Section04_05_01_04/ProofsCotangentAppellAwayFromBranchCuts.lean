@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_04.StatedRule011
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.CotangentAppell
 import OSR.Toolkit.EllipticPiComplex
@@ -72,9 +74,9 @@ private theorem cot_appell_cuts_thin (E : HeadInterpretation ℂ) :
 
 theorem rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedFormAwayFromBranchCuts_holds_complex :
     rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads
-      rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedFormAwayFromBranchCuts.heads .complex := by
+      rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   let R := rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedFormAwayFromBranchCuts
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative (r := R) rfl rfl
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative (r := R) rfl rfl
     (by simp [R,rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedFormAwayFromBranchCuts]) appellF1_allHeadsHaveMeaning_complex (fun E _ => cot_appell_cuts_thin E)
     fun E hE env hcs t hF hCuts => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E

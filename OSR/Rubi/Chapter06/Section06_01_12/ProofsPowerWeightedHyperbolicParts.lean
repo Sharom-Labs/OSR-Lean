@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules001To074
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -57,7 +59,7 @@ private theorem rubi06_01_12Rule029XPowerTimesSinhOfBinomialReductionWithUnsplit
 theorem rubi06_01_12Rule029XPowerTimesSinhOfBinomialReductionWithUnsplitScale_holds_real : rubi06_01_12Rule029XPowerTimesSinhOfBinomialReductionWithUnsplitScale.HoldsForAllExponents .real :=
   rubi06_01_12Rule029XPowerTimesSinhOfBinomialReductionWithUnsplitScale_holds_of_laws .real
 
-theorem rubi06_01_12Rule029XPowerTimesSinhOfBinomialReductionWithUnsplitScale_holds_complex : rubi06_01_12Rule029XPowerTimesSinhOfBinomialReductionWithUnsplitScale.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule029XPowerTimesSinhOfBinomialReductionWithUnsplitScale_holds_complex : rubi06_01_12Rule029XPowerTimesSinhOfBinomialReductionWithUnsplitScale.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule029XPowerTimesSinhOfBinomialReductionWithUnsplitScale_holds_of_laws .complex
 
 /-- In the remaining integrand keep the separate powers of `e*x` and `x`. -/
@@ -102,7 +104,7 @@ private theorem rubi06_01_12Rule030XPowerTimesCoshOfBinomialReductionWithUnsplit
 theorem rubi06_01_12Rule030XPowerTimesCoshOfBinomialReductionWithUnsplitScale_holds_real : rubi06_01_12Rule030XPowerTimesCoshOfBinomialReductionWithUnsplitScale.HoldsForAllExponents .real :=
   rubi06_01_12Rule030XPowerTimesCoshOfBinomialReductionWithUnsplitScale_holds_of_laws .real
 
-theorem rubi06_01_12Rule030XPowerTimesCoshOfBinomialReductionWithUnsplitScale_holds_complex : rubi06_01_12Rule030XPowerTimesCoshOfBinomialReductionWithUnsplitScale.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule030XPowerTimesCoshOfBinomialReductionWithUnsplitScale_holds_complex : rubi06_01_12Rule030XPowerTimesCoshOfBinomialReductionWithUnsplitScale.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule030XPowerTimesCoshOfBinomialReductionWithUnsplitScale_holds_of_laws .complex
 
 end OSR.Rubi

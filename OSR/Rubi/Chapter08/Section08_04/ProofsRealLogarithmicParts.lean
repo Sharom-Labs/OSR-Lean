@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_04.StatedRules003To004
 public import OSR.Toolkit.RealLogarithmicIntegralParts
 import OSR.Rubi.Chapter08.Section08_04.Lemmas

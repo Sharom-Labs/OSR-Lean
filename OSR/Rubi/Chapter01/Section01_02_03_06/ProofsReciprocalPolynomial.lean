@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_06.StatedRules001To022AndUnreleasedRule022AndVersion4_16Rules011To019
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReciprocalSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseSubstitution
 import OSR.Toolkit.LinearCombinationPolynomials
@@ -85,7 +87,7 @@ theorem rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstituti
       (hE Heads.isPolynomial (by simp [rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstitution.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstitution.heads rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstitution .complex :=
+theorem rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstitution.heads rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstitution.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstitution.heads]) _ rfl)

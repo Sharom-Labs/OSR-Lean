@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_03.StatedRules001To025
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.LogarithmOverRoot
@@ -65,8 +67,8 @@ theorem rubi07_02_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArcco
     exact ⟨hv.self_of_nhds.1.2, (k3.const_mul (env "b")).const_add (env "a"), mul_ne_zero b0 (mul_ne_zero c0 (inv_ne_zero k2))⟩
 
 /-- Off the branch cut of the logarithm in the result. -/
-theorem rubi07_02_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArccoshClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArccoshClosedForm.heads rubi07_02_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArccoshClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_02_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArccoshClosedForm.heads]) (fun E _ => rubi07_02_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArccoshClosedForm_branch_cuts_thin_complex E)
+theorem rubi07_02_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArccoshClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArccoshClosedForm.heads rubi07_02_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArccoshClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_02_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArccoshClosedForm.heads]) (fun E _ => rubi07_02_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArccoshClosedForm_branch_cuts_thin_complex E)
     fun E _ env hc t hF => ?_
   simp only [rubi07_02_03Rule003OneOverProductOfSqrtQuadraticBinomialAndLinearInArccoshClosedForm, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢
@@ -135,8 +137,8 @@ theorem rubi07_02_03Rule004OneOverProductOfTwoSqrtsOfLinearAndLinearInArccoshClo
     exact ⟨hv.self_of_nhds.1.2, (k3.const_mul (env "b")).const_add (env "a"), mul_ne_zero b0 (mul_ne_zero c0 (inv_ne_zero k2))⟩
 
 /-- Off the branch cut of the logarithm in the result. -/
-theorem rubi07_02_03Rule004OneOverProductOfTwoSqrtsOfLinearAndLinearInArccoshClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule004OneOverProductOfTwoSqrtsOfLinearAndLinearInArccoshClosedForm.heads rubi07_02_03Rule004OneOverProductOfTwoSqrtsOfLinearAndLinearInArccoshClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_02_03Rule004OneOverProductOfTwoSqrtsOfLinearAndLinearInArccoshClosedForm.heads]) (fun E _ => rubi07_02_03Rule004OneOverProductOfTwoSqrtsOfLinearAndLinearInArccoshClosedForm_branch_cuts_thin_complex E)
+theorem rubi07_02_03Rule004OneOverProductOfTwoSqrtsOfLinearAndLinearInArccoshClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_03Rule004OneOverProductOfTwoSqrtsOfLinearAndLinearInArccoshClosedForm.heads rubi07_02_03Rule004OneOverProductOfTwoSqrtsOfLinearAndLinearInArccoshClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_02_03Rule004OneOverProductOfTwoSqrtsOfLinearAndLinearInArccoshClosedForm.heads]) (fun E _ => rubi07_02_03Rule004OneOverProductOfTwoSqrtsOfLinearAndLinearInArccoshClosedForm_branch_cuts_thin_complex E)
     fun E _ env hc t hF => ?_
   simp only [rubi07_02_03Rule004OneOverProductOfTwoSqrtsOfLinearAndLinearInArccoshClosedForm, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢

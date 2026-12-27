@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules012To113
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.RootLeaves
@@ -38,7 +40,7 @@ theorem rubi01_01_02_09Rule018TwoLinearPowersOverQuadraticBinomialSubstitutionRa
     (Toolkit.PowerAlgebraLaws.real_with_heads E)
     (hE Heads.denominator (by simp [rubi01_01_02_09Rule018TwoLinearPowersOverQuadraticBinomialSubstitutionRationalRootAndNonzeroSlope.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_09Rule018TwoLinearPowersOverQuadraticBinomialSubstitutionRationalRootAndNonzeroSlope_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule018TwoLinearPowersOverQuadraticBinomialSubstitutionRationalRootAndNonzeroSlope.heads rubi01_01_02_09Rule018TwoLinearPowersOverQuadraticBinomialSubstitutionRationalRootAndNonzeroSlope .complex :=
+theorem rubi01_01_02_09Rule018TwoLinearPowersOverQuadraticBinomialSubstitutionRationalRootAndNonzeroSlope_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule018TwoLinearPowersOverQuadraticBinomialSubstitutionRationalRootAndNonzeroSlope.heads rubi01_01_02_09Rule018TwoLinearPowersOverQuadraticBinomialSubstitutionRationalRootAndNonzeroSlope .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_09Rule018TwoLinearPowersOverQuadraticBinomialSubstitutionRationalRootAndNonzeroSlope.heads, Heads.denominator], fun E hE => rubi01_01_02_09Rule018TwoLinearPowersOverQuadraticBinomialSubstitutionRationalRootAndNonzeroSlope_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E)
     (hE Heads.denominator (by simp [rubi01_01_02_09Rule018TwoLinearPowersOverQuadraticBinomialSubstitutionRationalRootAndNonzeroSlope.heads]) _ rfl)⟩

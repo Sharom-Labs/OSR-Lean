@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_02.StatedRule004
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.ReductionExponent
 
@@ -45,7 +47,7 @@ theorem rubi02_02Rule004LinearPowerTimesExpPowerTimesPowerOfBinomialInExpRewriti
 theorem rubi02_02Rule004LinearPowerTimesExpPowerTimesPowerOfBinomialInExpRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_02Rule004LinearPowerTimesExpPowerTimesPowerOfBinomialInExpRewriting.heads rubi02_02Rule004LinearPowerTimesExpPowerTimesPowerOfBinomialInExpRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_02Rule004LinearPowerTimesExpPowerTimesPowerOfBinomialInExpRewriting.heads], fun E _ => rubi02_02Rule004LinearPowerTimesExpPowerTimesPowerOfBinomialInExpRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (ExponentialBaseLaws.real E)⟩
 
-theorem rubi02_02Rule004LinearPowerTimesExpPowerTimesPowerOfBinomialInExpRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_02Rule004LinearPowerTimesExpPowerTimesPowerOfBinomialInExpRewriting.heads rubi02_02Rule004LinearPowerTimesExpPowerTimesPowerOfBinomialInExpRewriting .complex :=
+theorem rubi02_02Rule004LinearPowerTimesExpPowerTimesPowerOfBinomialInExpRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_02Rule004LinearPowerTimesExpPowerTimesPowerOfBinomialInExpRewriting.heads rubi02_02Rule004LinearPowerTimesExpPowerTimesPowerOfBinomialInExpRewriting .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F", "G"] ["g", "j"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_02Rule004LinearPowerTimesExpPowerTimesPowerOfBinomialInExpRewriting.heads], fun E _ => rubi02_02Rule004LinearPowerTimesExpPowerTimesPowerOfBinomialInExpRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (ExponentialBaseLaws.complex E)⟩
 

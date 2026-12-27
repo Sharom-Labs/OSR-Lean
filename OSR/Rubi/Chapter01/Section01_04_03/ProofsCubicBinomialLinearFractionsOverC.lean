@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedRules001To063
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules029To031WithSqrtOfSumWithSqrtQuadraticBinomial -- shake: keep (proof discovery)
@@ -82,8 +83,8 @@ theorem rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClose
     two_mem_slitPlane, three_mem_slitPlane, sq, sr, ac, ad, ln, ld, one_mul, true_or, true_and, and_true, or_self]
     simp only [q0, r0, d0, w0, hk, hu, mul_eq_zero, not_false_eq_true, true_and, and_true, or_self]
 
-theorem rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -109,6 +110,17 @@ theorem rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClose
   · have h' := hC.self_of_nhds
     have D := hasDerivAt_complex_linear_reciprocal_cubic_root h'.2.2.1.2 complex_sqrt_three_sq hq hk2 h q0 c0 d0 h'.1.2 h'.2.1 h'.2.2.2
     simpa only [two_cpow_four_thirds_and_seven_thirds.1, two_cpow_four_thirds_and_seven_thirds.2] using D
+
+open OSR.Calculus in
+/-- `rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.withConstantsOffCut with id := "integration.rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut" }
+
+/-- The heads of `rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut`. -/
+noncomputable def rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads
+
+theorem rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads]) rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts
 
 /-- At `a = -1`, `b = 1`, `c = 1`, `d = 1` the conditions of the variant hold, and the integrand is defined near `x = 2`. -/
 theorem rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_instance_complex (E : HeadInterpretation ℂ) : ∃ env : String → ℂ, (env "a" = -1 ∧ env "b" = 1 ∧ env "c" = 1 ∧ env "d" = 1) ∧
@@ -175,7 +187,7 @@ theorem rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClose
 
 /-- The printed rule fails over ℂ at `a = 1`, `b = -1`, `c = 1`, `d = 1` and `x = 0`: the integrand is defined there, and the printed `b^(1/3)` is `(-1)^(1/3)`,
 on the branch cut. -/
-theorem rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_not_holds_complex : ¬rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.HoldsForAllExponents .complex := by
+theorem rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_not_holds_off_all_cuts : ¬rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.HoldsOffAllCuts .complex := by
   obtain ⟨env, ⟨-, eb, -⟩, hc, hF⟩ := rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_instance_complex .none
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).ln u = Complex.log u := fun _ => rfl
@@ -242,8 +254,8 @@ theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialCl
     two_mem_slitPlane, three_mem_slitPlane, sq, sr, ac, ad, ln, ld, one_mul, true_or, true_and, and_true, or_self]
     simp only [q0, r0, d0, w0, hk, hu, mul_eq_zero, not_false_eq_true, true_and, and_true, or_self]
 
-theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -265,6 +277,17 @@ theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialCl
       q0, r0, d0, c0, w0, hk, hu, OfNat.ofNat_ne_zero, pow_eq_zero_iff, mul_eq_zero, ne_eq, not_false_eq_true, or_true, true_or, true_and, and_true, or_self, and_self]
   · have h' := hC.self_of_nhds
     exact hasDerivAt_complex_linear_quotient_cubic_root h'.2.2.1.2 complex_sqrt_three_sq hq h (by linear_combination he) q0 c0 d0 h'.1.2 h'.2.1 h'.2.2.2
+
+open OSR.Calculus in
+/-- `rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.withConstantsOffCut with id := "integration.rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut" }
+
+/-- The heads of `rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut`. -/
+noncomputable def rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads
+
+theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads]) rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts
 
 /-- At `a = 2`, `b = 1`, `c = 1`, `d = 1`, `e = -1`, `f = 1` the conditions of the variant hold, and the integrand is defined near `x = 0`. -/
 theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_instance_complex (E : HeadInterpretation ℂ) : ∃ env : String → ℂ, (env "a" = 2 ∧ env "b" = 1 ∧ env "c" = 1 ∧ env "d" = 1 ∧ env "e" = -1 ∧ env "f" = 1) ∧
@@ -331,7 +354,7 @@ theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialCl
 
 /-- The printed rule fails over ℂ at `a = -2`, `b = -1`, `c = 1`, `d = 1`, `e = -1`, `f = 1` and `x = -2`: the integrand is defined there, and the printed `b^(1/3)` is `(-1)^(1/3)`,
 on the branch cut. -/
-theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_not_holds_complex : ¬rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.HoldsForAllExponents .complex := by
+theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_not_holds_off_all_cuts : ¬rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.HoldsOffAllCuts .complex := by
   obtain ⟨env, ⟨-, eb, -⟩, hc, hF⟩ := rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_instance_complex .none
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).ln u = Complex.log u := fun _ => rfl
@@ -416,8 +439,8 @@ theorem rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClos
     two_mem_slitPlane, three_mem_slitPlane, sq, sr, ac, ad, ln, ld, one_mul, true_or, true_and, and_true, or_self]
     simp only [q0, r0, d0, w0, hk, hu, mul_eq_zero, not_false_eq_true, true_and, and_true, or_self]
 
-theorem rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate, rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -439,6 +462,17 @@ theorem rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClos
       q0, r0, d0, c0, w0, hk, hu, OfNat.ofNat_ne_zero, pow_eq_zero_iff, mul_eq_zero, ne_eq, not_false_eq_true, or_true, true_or, true_and, and_true, or_self, and_self]
   · have h' := hC.self_of_nhds
     exact hasDerivAt_complex_linear_reciprocal_cubic_two_thirds h'.2.2.2.1.1.2 complex_sqrt_three_sq hq h q0 c0 d0 h'.1.2 h'.2.1.2 h'.2.2.1 h'.2.2.2.1.2 h'.2.2.2.2.2
+
+open OSR.Calculus in
+/-- `rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.withConstantsOffCut with id := "integration.rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut" }
+
+/-- The heads of `rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut`. -/
+noncomputable def rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.heads
+
+theorem rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.heads]) rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts
 
 /-- At `a = 2`, `b = 1`, `c = 1`, `d = 1` the conditions of the variant hold, and the integrand is defined near `x = 0`. -/
 theorem rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate_instance_complex (E : HeadInterpretation ℂ) : ∃ env : String → ℂ, (env "a" = 2 ∧ env "b" = 1 ∧ env "c" = 1 ∧ env "d" = 1) ∧
@@ -505,7 +539,7 @@ theorem rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClos
 
 /-- The printed rule fails over ℂ at `a = -2`, `b = -1`, `c = 1`, `d = 1` and `x = -2`: the integrand is defined there, and the printed `b^(1/3)` is `(-1)^(1/3)`,
 on the branch cut. -/
-theorem rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm_not_holds_complex : ¬rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm.HoldsForAllExponents .complex := by
+theorem rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm_not_holds_off_all_cuts : ¬rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm.HoldsOffAllCuts .complex := by
   obtain ⟨env, ⟨-, eb, -⟩, hc, hF⟩ := rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm_instance_complex .none
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).ln u = Complex.log u := fun _ => rfl

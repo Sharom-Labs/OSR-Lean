@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_03.StatedRules001To014
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AddedTerm
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.FactorReduction
@@ -77,8 +79,8 @@ theorem rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingAwayFromBranchCuts_h
   field_simp
   ring
 
-theorem rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingAwayFromBranchCuts.heads rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingAwayFromBranchCuts.heads])
+theorem rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingAwayFromBranchCuts.heads rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingAwayFromBranchCuts.heads])
     (fun E _ => by
       change BranchCutsAreThin _ _ "x" rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingAwayFromBranchCuts.conditions rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingAwayFromBranchCuts.body _
       refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t _ e he => ?_

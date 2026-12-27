@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules007To012AndUnreleasedRule015
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.DefinedCondition
@@ -69,7 +70,7 @@ theorem rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients_holds_rea
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.heads],
     fun E _ => rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.heads rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients .complex :=
+theorem rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.heads rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.heads],
     fun E _ => rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -146,7 +147,7 @@ theorem rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_holds_real 
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.heads],
     fun E _ => rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.heads rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients .complex :=
+theorem rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.heads rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.heads],
     fun E _ => rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -224,7 +225,7 @@ theorem rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients_h
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients.heads],
     fun E _ => rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients.heads rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients .complex :=
+theorem rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients.heads rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients.heads],
     fun E _ => rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingAnyCoefficients_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

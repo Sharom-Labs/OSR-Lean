@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules077To085OfCscPower
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -68,7 +70,7 @@ theorem rubi04_05_01_02Rule081PowerOfLinearInCscTimesCscPowerReduction_holds_of_
 theorem rubi04_05_01_02Rule081PowerOfLinearInCscTimesCscPowerReduction_holds_real : rubi04_05_01_02Rule081PowerOfLinearInCscTimesCscPowerReduction.HoldsForAllExponents .real := rubi04_05_01_02Rule081PowerOfLinearInCscTimesCscPowerReduction_holds_of_laws InterpretationLaws.real
 
 /-- Instance: `a=2, b=d=f=m=1, n=1, e=π/2, x=0`. -/
-theorem rubi04_05_01_02Rule081PowerOfLinearInCscTimesCscPowerReduction_holds_complex : rubi04_05_01_02Rule081PowerOfLinearInCscTimesCscPowerReduction.HoldsForAllExponents .complex := rubi04_05_01_02Rule081PowerOfLinearInCscTimesCscPowerReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi04_05_01_02Rule081PowerOfLinearInCscTimesCscPowerReduction_holds_complex : rubi04_05_01_02Rule081PowerOfLinearInCscTimesCscPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_05_01_02Rule081PowerOfLinearInCscTimesCscPowerReduction_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction.conditions rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction.body rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction.result rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction.integrals := by
@@ -127,6 +129,6 @@ theorem rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction_holds_of_
 theorem rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction_holds_real : rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction.HoldsForAllExponents .real := rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction_holds_of_laws InterpretationLaws.real
 
 /-- Instance: `a=2, b=d=f=m=1, n=2, e=π/2, x=0`. -/
-theorem rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction_holds_complex : rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction.HoldsForAllExponents .complex := rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction_holds_complex : rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

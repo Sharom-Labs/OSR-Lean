@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule018TwoPowersOfLinearInSinTimesLinearInSinReduction
 public import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule019TwoPowersOfLinearInSinTimesLinearInSinReduction
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section
@@ -69,7 +71,7 @@ theorem rubi04_01_03_01Rule018TwoPowersOfLinearInSinTimesLinearInSinReductionWit
     ⟨TrigAndExpLaws.real.sin, TrigAndExpLaws.real.cos, TrigAndExpLaws.real.sq⟩
 
 theorem rubi04_01_03_01Rule018TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_03_01Rule018TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_03_01Rule018TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_03_01Rule018TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     ⟨TrigAndExpLaws.complex.sin, TrigAndExpLaws.complex.cos, TrigAndExpLaws.complex.sq⟩
 
@@ -131,7 +133,7 @@ theorem rubi04_01_03_01Rule019TwoPowersOfLinearInSinTimesLinearInSinReductionWit
     ⟨TrigAndExpLaws.real.sin, TrigAndExpLaws.real.cos, TrigAndExpLaws.real.sq⟩
 
 theorem rubi04_01_03_01Rule019TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_03_01Rule019TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_03_01Rule019TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_03_01Rule019TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     ⟨TrigAndExpLaws.complex.sin, TrigAndExpLaws.complex.cos, TrigAndExpLaws.complex.sq⟩
 

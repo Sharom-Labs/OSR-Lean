@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_05.StatedRules015To016
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionRule
 
 /-! # Hold inverse hyperbolic integrals unevaluated for any defined exponent -/
@@ -23,7 +25,7 @@ theorem rubi07_03_05Rule015ArctanhOfLinearOverBinomialUnevaluatedForAnyExponent_
   reductionHoldsForAllExponents_self (by decide)
 
 theorem rubi07_03_05Rule015ArctanhOfLinearOverBinomialUnevaluatedForAnyExponent_holds_complex :
-    rubi07_03_05Rule015ArctanhOfLinearOverBinomialUnevaluatedForAnyExponent.HoldsForAllExponents .complex :=
+    rubi07_03_05Rule015ArctanhOfLinearOverBinomialUnevaluatedForAnyExponent.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 /-- Return the original integral unevaluated without an exponent-selection test. -/
@@ -38,7 +40,7 @@ theorem rubi07_03_05Rule016ArccothOfLinearOverBinomialUnevaluatedForAnyExponent_
   reductionHoldsForAllExponents_self (by decide)
 
 theorem rubi07_03_05Rule016ArccothOfLinearOverBinomialUnevaluatedForAnyExponent_holds_complex :
-    rubi07_03_05Rule016ArccothOfLinearOverBinomialUnevaluatedForAnyExponent.HoldsForAllExponents .complex :=
+    rubi07_03_05Rule016ArccothOfLinearOverBinomialUnevaluatedForAnyExponent.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 end OSR.Rubi

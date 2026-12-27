@@ -78,7 +78,7 @@ section Statements
 variable {hs : List HeadSemantics} {r : CalculusRule}
 
 /-- A real rule with listed branch cuts from its derivative at each point where the listed expressions are positive. -/
-theorem holdsForAllExponentsWithHeads_real_off_cut_of_point (hsh : r.shape = .antideriv) (hex : r.excluded = []) (hne : r.offCutReal ≠ [])
+theorem holdsOffAllCutsWithHeads_real_off_cut_of_point (hsh : r.shape = .antideriv) (hex : r.excluded = []) (hne : r.offCutReal ≠ [])
     (hsup : AllHeadsHaveMeaning HeadSemantics.real hs)
     (hleave : ∀ E : HeadInterpretation ℝ, BranchCutsLeaveAPoint (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
       r.x r.conditions r.body r.offCutReal)
@@ -95,7 +95,7 @@ theorem holdsForAllExponentsWithHeads_real_off_cut_of_point (hsh : r.shape = .an
           (Function.update env r.x v) r.result)
           (evalWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
             (Function.update env r.x t) r.body) t) :
-    r.HoldsForAllExponentsWithHeads hs .real := by
+    r.HoldsOffAllCutsWithHeads hs .real := by
   refine ⟨hsup, fun E hE => ?_⟩
   have h1 := hleave E
   have h2 := h E hE
@@ -110,7 +110,7 @@ theorem holdsForAllExponentsWithHeads_real_off_cut_of_point (hsh : r.shape = .an
   exact ⟨h3, by simpa only [evalWithPowers_undefinedOnBranchCutsOf] using h4⟩
 
 /-- A complex rule with listed branch cuts from its derivative at each point where the listed expressions are off the cut, for a result with heads. -/
-theorem holdsForAllExponentsWithHeads_complex_off_cut_of_point (hsh : r.shape = .antideriv) (hex : r.excluded = []) (hne : r.offCutComplex ≠ [])
+theorem holdsOffAllCutsWithHeads_complex_off_cut_of_point (hsh : r.shape = .antideriv) (hex : r.excluded = []) (hne : r.offCutComplex ≠ [])
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
       r.x r.conditions r.body r.offCutComplex)
@@ -128,7 +128,7 @@ theorem holdsForAllExponentsWithHeads_complex_off_cut_of_point (hsh : r.shape = 
           (Function.update env r.x v) r.result)
           (evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
             (Function.update env r.x t) r.body) t) :
-    r.HoldsForAllExponentsWithHeads hs .complex := by
+    r.HoldsOffAllCutsWithHeads hs .complex := by
   refine ⟨hsup, fun E hE => ?_⟩
   have h1 := hthin E
   have h2 := h E hE

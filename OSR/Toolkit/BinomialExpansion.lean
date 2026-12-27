@@ -20,7 +20,7 @@ with numerals as exponents, but not `x^n` with a symbolic `n` (`Expr.hasNumeralP
 * `naturalExponent cs p`: the conditions `cs` say that `p` is a natural number;
 * `binomial_expansion_read`: the sum is defined and has the value `(u + w)^p`;
 * `IsBinomialExpansion r`: the rule `r` has the form above;
-* `holdsForAllExponentsWithHeads_real_of_binomial_expansion`, `holdsForAllExponentsWithHeads_complex_of_binomial_expansion`: `r` holds.
+* `holdsOffAllCutsWithHeads_real_of_binomial_expansion`, `holdsOffAllCutsWithHeads_complex_of_binomial_expansion`: `r` holds.
 -/
 
 namespace OSR
@@ -256,16 +256,16 @@ theorem holdsAwayFromExcludedPointsWithPowers_of_binomial_expansion [CharZero �
   exact h
 
 /-- **A rule that multiplies out a power of a sum of two terms holds over ℝ.** -/
-theorem holdsForAllExponentsWithHeads_real_of_binomial_expansion (hr : IsBinomialExpansion r) :
-    r.HoldsForAllExponentsWithHeads [binomial, finiteSum] .real := by
+theorem holdsOffAllCutsWithHeads_real_of_binomial_expansion (hr : IsBinomialExpansion r) :
+    r.HoldsOffAllCutsWithHeads [binomial, finiteSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, binomial, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutReal]
   exact holdsAwayFromExcludedPointsWithPowers_of_binomial_expansion (PolynomialLawsNearPoint.realWithHeads E) (hE binomial (by simp) _ rfl)
     (hE finiteSum (by simp) _ rfl) hr
 
 /-- **A rule that multiplies out a power of a sum of two terms holds over ℂ.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_binomial_expansion (hr : IsBinomialExpansion r) :
-    r.HoldsForAllExponentsWithHeads [binomial, finiteSum] .complex := by
+theorem holdsOffAllCutsWithHeads_complex_of_binomial_expansion (hr : IsBinomialExpansion r) :
+    r.HoldsOffAllCutsWithHeads [binomial, finiteSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, binomial, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutComplex]
   exact holdsAwayFromExcludedPointsWithPowers_of_binomial_expansion (PolynomialLawsNearPoint.complexWithHeads E) (hE binomial (by simp) _ rfl)

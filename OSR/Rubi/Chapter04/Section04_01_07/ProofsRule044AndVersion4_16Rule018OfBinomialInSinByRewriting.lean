@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedRule044AndVersion4_16Rule018
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import OSR.Toolkit.BinomialFractionSums
@@ -20,7 +21,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Heads Filter Topology
 
 /-- Instance: `a = -1`, `b = f = 1`, `e = x = 0`, `n = 2`, and `r(a,b,n) = 1`. -/
-theorem rubi04_01_07Rule044OneOverBinomialInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule044OneOverBinomialInSinRewriting.heads rubi04_01_07Rule044OneOverBinomialInSinRewriting .complex := by
+theorem rubi04_01_07Rule044OneOverBinomialInSinRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_07Rule044OneOverBinomialInSinRewriting.heads rubi04_01_07Rule044OneOverBinomialInSinRewriting .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule044OneOverBinomialInSinRewriting.heads, imaginaryUnit, finiteSum], ?_⟩
   intro E hE
   have L := InterpretationLaws.complexWithHeads E
@@ -95,8 +96,8 @@ theorem rubi04_01_07Rule044OneOverBinomialInSinRewriting_holds_complex : Calculu
     field_simp
 
 /-- Instance: `a = -1`, `b = f = 1`, `e = x = 0`, `n = 2`, and `r(a,b,n) = 1`. -/
-theorem rubi04_01_07Version4_16Rule018OneOverBinomialInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Version4_16Rule018OneOverBinomialInSinRewriting.heads rubi04_01_07Version4_16Rule018OneOverBinomialInSinRewriting .complex :=
-  rubi04_01_07Rule044OneOverBinomialInSinRewriting_holds_complex
+theorem rubi04_01_07Version4_16Rule018OneOverBinomialInSinRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_07Version4_16Rule018OneOverBinomialInSinRewriting.heads rubi04_01_07Version4_16Rule018OneOverBinomialInSinRewriting .complex :=
+  rubi04_01_07Rule044OneOverBinomialInSinRewriting_holds_off_all_cuts
 
 end
 

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_02.StatedRules001To003
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.ExponentialRules
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.SubstitutionRule
@@ -194,7 +196,7 @@ theorem rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReduction_holds
     rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E) (TrigAndExpLaws.realWithHeads E) (ExponentialBaseLaws.real E)
       (.undefinedOnBranchCutsOf_real E _ _)⟩⟩
 
-theorem rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReduction_holds_complex : rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReduction.HoldsForAllExponentsWithHeads rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReduction.heads .complex :=
+theorem rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReduction_holds_complex : rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReduction.HoldsForAllExponentsWithHeads rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReduction.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["g"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReduction.heads], fun E _ => ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       simp [rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, (PowerDerivativeLaws.complexWithHeads E).pow_neg_one, -eventually_and] at hcs hF ⊢
@@ -217,7 +219,7 @@ theorem rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCo
     rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCopy_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E) (TrigAndExpLaws.realWithHeads E) (ExponentialBaseLaws.real E)
       (.undefinedOnBranchCutsOf_real E _ _)⟩⟩
 
-theorem rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCopy_holds_complex : rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCopy.HoldsForAllExponentsWithHeads rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCopy.heads .complex :=
+theorem rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCopy_holds_complex : rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCopy.HoldsForAllExponentsWithHeads rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCopy.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["g"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCopy.heads], fun E _ => ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       simp [rubi02_02Rule001LinearPowerTimesExpPowerOverBinomialInExpReductionListCopy, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, (PowerDerivativeLaws.complexWithHeads E).pow_neg_one, -eventually_and] at hcs hF ⊢

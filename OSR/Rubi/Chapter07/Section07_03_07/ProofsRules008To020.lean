@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To012OfArctanhOrArccothOfBinomialPowerOrLinearInExp
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules013To024OfArctanhOrArccothOfQuotientOfXBySqrtQuadraticBinomial
 public import OSR.Toolkit.CutResultLaws
@@ -14,6 +15,8 @@ import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules006To007WithArccothOrArctan
 import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules009To012OfArctanhOfExpAndArccothOfBinomial -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules018To020WithPowersOfArccothOrArctanhOfQuotientOfXBySqrtQuadraticBinomial -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules023To024OfSqrtQuadraticBinomialByRewriting -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanhByParts
 import OSR.Toolkit.ArctanhLogarithm
 import OSR.Toolkit.BranchCutShapes
@@ -76,7 +79,7 @@ theorem rubi07_03_07Rule008ArccothOfLinearInExpExpansion_holds_of_laws (L : Inte
 theorem rubi07_03_07Rule008ArccothOfLinearInExpExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule008ArccothOfLinearInExpExpansion.heads rubi07_03_07Rule008ArccothOfLinearInExpExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule008ArccothOfLinearInExpExpansion.heads], fun E _ => rubi07_03_07Rule008ArccothOfLinearInExpExpansion_holds_of_laws (InterpretationLaws.realWithHeads E) (Section07_03_07.arctanhIsLogarithmDifference_real E) two_ne_zero⟩
 
-theorem rubi07_03_07Rule008ArccothOfLinearInExpExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule008ArccothOfLinearInExpExpansion.heads rubi07_03_07Rule008ArccothOfLinearInExpExpansion .complex :=
+theorem rubi07_03_07Rule008ArccothOfLinearInExpExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule008ArccothOfLinearInExpExpansion.heads rubi07_03_07Rule008ArccothOfLinearInExpExpansion .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["f"] ["c", "d"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule008ArccothOfLinearInExpExpansion.heads], fun E _ => rubi07_03_07Rule008ArccothOfLinearInExpExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E) (Section07_03_07.arctanhIsLogarithmDifference_complex E) two_ne_zero⟩
 
 theorem rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion_holds_of_laws (L : InterpretationLaws I P) (H : Section07_03_07.ArctanhIsLogarithmDifference I) (two : (2 : 𝕜) ≠ 0) :
@@ -98,7 +101,7 @@ theorem rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion_holds_of_law
 theorem rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion.heads rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion.heads], fun E _ => rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion_holds_of_laws (InterpretationLaws.realWithHeads E) (Section07_03_07.arctanhIsLogarithmDifference_real E) two_ne_zero⟩
 
-theorem rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion.heads rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion .complex :=
+theorem rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion.heads rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["f"] ["c", "d"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion.heads], fun E _ => rubi07_03_07Rule010XPowerTimesArccothOfLinearInExpExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E) (Section07_03_07.arctanhIsLogarithmDifference_complex E) two_ne_zero⟩
 
 /-- `arctanh w` and `arctanh (1/w)` have the derivative `c/√(a + c² x²)` for `w = c x/√(a + c² x²)`. -/
@@ -148,14 +151,16 @@ theorem rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction_
 theorem rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction.heads rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction.heads], fun E _ => rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) two_ne_zero⟩
 
-theorem rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction.heads rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction .complex :=
+theorem rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction.heads rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction.heads], fun E _ => rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) two_ne_zero⟩
+
+theorem rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction.heads rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_off_all_cuts
 
 theorem rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReductionCopyFrom07_03_04_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReductionCopyFrom07_03_04.heads rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReductionCopyFrom07_03_04 .real :=
   rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_real
 
-theorem rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReductionCopyFrom07_03_04_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReductionCopyFrom07_03_04.heads rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReductionCopyFrom07_03_04 .complex :=
-  rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_complex
+theorem rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReductionCopyFrom07_03_04_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReductionCopyFrom07_03_04.heads rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReductionCopyFrom07_03_04 .complex := .of_off_all_cuts (by decide) <|
+  rubi07_03_07Rule013ArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_off_all_cuts
 
 theorem rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_of_laws (L : InterpretationLaws I P) (A : InverseFunctionDerivativeLaws I) (two : (2 : 𝕜) ≠ 0) :
     ReductionHoldsForAllExponents I P rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction.x rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction.conditions rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction.body rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction.result rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction.integrals := by
@@ -173,7 +178,7 @@ theorem rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction_
 theorem rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction.heads rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction.heads], fun E _ => rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) two_ne_zero⟩
 
-theorem rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction.heads rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction .complex :=
+theorem rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction.heads rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction.heads], fun E _ => rubi07_03_07Rule014ArccothOfQuotientOfXBySqrtQuadraticBinomialReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) two_ne_zero⟩
 
 /-- `ln|x|` for `ln(x)`. -/
@@ -232,8 +237,8 @@ theorem Section07_03_07.isLogarithmOn_complex (E : HeadInterpretation ℂ) : IsL
   ⟨fun _ h => Complex.slitPlane_ne_zero h, fun _ h => Complex.hasDerivAt_log h⟩
 
 /-- Off the branch cut of the logarithm in the result, over ℂ. -/
-theorem rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction .complex := by
-  refine holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads])
+theorem rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction .complex := by
+  refine holdsOffAllCutsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads])
     (fun E => branchCutsAreThin_of_moves (by decide)) fun E _ env hc t hF => ?_
   have ht := hF.self_of_nhds
   simp only [rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc ht ⊢
@@ -244,12 +249,14 @@ theorem rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduc
   · exact ⟨Complex.slitPlane_ne_zero sx, hr, r0⟩
   · exact ⟨⟨⟨hr, r0⟩, hs⟩, Complex.slitPlane_ne_zero sx⟩
 
-theorem rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReductionCopyFrom07_03_04_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReductionCopyFrom07_03_04.heads rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReductionCopyFrom07_03_04 .complex :=
-  rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction_holds_complex
+theorem rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction .complex := .of_off_all_cuts (by decide) rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction_holds_off_all_cuts
+
+theorem rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReductionCopyFrom07_03_04_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReductionCopyFrom07_03_04.heads rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReductionCopyFrom07_03_04 .complex := .of_off_all_cuts (by decide) <|
+  rubi07_03_07Rule015ArctanhOfQuotientOfXBySqrtQuadraticBinomialOverXReduction_holds_off_all_cuts
 
 /-- Off the branch cut of the logarithm in the result, over ℂ. -/
-theorem rubi07_03_07Rule016ArccothOfQuotientOfXBySqrtQuadraticBinomialOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule016ArccothOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads rubi07_03_07Rule016ArccothOfQuotientOfXBySqrtQuadraticBinomialOverXReduction .complex := by
-  refine holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi07_03_07Rule016ArccothOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads])
+theorem rubi07_03_07Rule016ArccothOfQuotientOfXBySqrtQuadraticBinomialOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule016ArccothOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads rubi07_03_07Rule016ArccothOfQuotientOfXBySqrtQuadraticBinomialOverXReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi07_03_07Rule016ArccothOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads])
     (fun E => branchCutsAreThin_of_moves (by decide)) fun E _ env hc t hF => ?_
   have ht := hF.self_of_nhds
   simp only [rubi07_03_07Rule016ArccothOfQuotientOfXBySqrtQuadraticBinomialOverXReduction, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc ht ⊢
@@ -273,8 +280,8 @@ def rubi07_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccothOfQuotient
 noncomputable def rubi07_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccothOfQuotientOfXBySqrtQuadraticBinomialClosedFormCorrected.heads : List HeadSemantics := []
 
 /-- Off the branch cut of the logarithm in the result, over ℂ. -/
-theorem rubi07_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanhOfQuotientOfXBySqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanhOfQuotientOfXBySqrtQuadraticBinomialClosedForm.heads rubi07_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanhOfQuotientOfXBySqrtQuadraticBinomialClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanhOfQuotientOfXBySqrtQuadraticBinomialClosedForm.heads]) (fun E _ => ?_) fun E _ env hc t hF => ?_
+theorem rubi07_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanhOfQuotientOfXBySqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanhOfQuotientOfXBySqrtQuadraticBinomialClosedForm.heads rubi07_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanhOfQuotientOfXBySqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanhOfQuotientOfXBySqrtQuadraticBinomialClosedForm.heads]) (fun E _ => ?_) fun E _ env hc t hF => ?_
   · refine branchCutsAreThin_cons_of_deriv (branchCutsAreThin_of_moves (by decide)) fun env hc t hF => ?_
     simp only [rubi07_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanhOfQuotientOfXBySqrtQuadraticBinomialClosedForm] at hc hF ⊢
     read_rule at hc hF ⊢
@@ -298,8 +305,8 @@ theorem rubi07_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanhOfQuot
     exact ⟨hc0, HA, sy⟩
 
 /-- Off the branch cut of the logarithm in the result, over ℂ. -/
-theorem rubi07_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccothOfQuotientOfXBySqrtQuadraticBinomialClosedFormCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccothOfQuotientOfXBySqrtQuadraticBinomialClosedFormCorrected.heads rubi07_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccothOfQuotientOfXBySqrtQuadraticBinomialClosedFormCorrected .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccothOfQuotientOfXBySqrtQuadraticBinomialClosedFormCorrected.heads]) (fun E _ => ?_) fun E _ env hc t hF => ?_
+theorem rubi07_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccothOfQuotientOfXBySqrtQuadraticBinomialClosedFormCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccothOfQuotientOfXBySqrtQuadraticBinomialClosedFormCorrected.heads rubi07_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccothOfQuotientOfXBySqrtQuadraticBinomialClosedFormCorrected .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccothOfQuotientOfXBySqrtQuadraticBinomialClosedFormCorrected.heads]) (fun E _ => ?_) fun E _ env hc t hF => ?_
   · refine branchCutsAreThin_cons_of_deriv (branchCutsAreThin_of_moves (by decide)) fun env hc t hF => ?_
     simp only [rubi07_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccothOfQuotientOfXBySqrtQuadraticBinomialClosedFormCorrected, rubi07_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccothOfQuotientOfXBySqrtQuadraticBinomialClosedForm] at hc hF ⊢
     read_rule at hc hF ⊢

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralProportionalPowers
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantSlope
@@ -27,7 +29,7 @@ noncomputable def rubi01_03_03Rule021PowerOfXPowerSumRewritingIntegralNormalized
 
 set_option maxHeartbeats 800000 in
 theorem rubi01_03_03Rule021PowerOfXPowerSumRewritingIntegralNormalizedOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule021PowerOfXPowerSumRewritingIntegralNormalizedOrder.heads rubi01_03_03Rule021PowerOfXPowerSumRewritingIntegralNormalizedOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule021PowerOfXPowerSumRewritingIntegralNormalizedOrder.heads rubi01_03_03Rule021PowerOfXPowerSumRewritingIntegralNormalizedOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_03_03Rule021PowerOfXPowerSumRewritingIntegralNormalizedOrder.heads, rubi01_03_03Rule021PowerOfXPowerSumRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

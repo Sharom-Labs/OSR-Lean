@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedLogarithms
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.LocallyConstantSums
@@ -66,7 +68,7 @@ theorem rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionAwayFromBran
   exact ⟨.of_forall fun v => by simp [DefinedWithPowers, evalWithPowers],
     (hasNonzeroDerivativeNear_cosine_add_sine (E := E) (t := t) (b := env "a") (d := env "d") hbc he).congr fun v => by simp [evalWithPowers]⟩
 
-theorem rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionAwayFromBranchCuts.heads rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionAwayFromBranchCuts .complex := by
+theorem rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionAwayFromBranchCuts.heads rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionAwayFromBranchCuts.heads], fun E hE => ⟨rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
   change ReductionHoldsForAllExponents _ _ "x" rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionAwayFromBranchCuts.body rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionAwayFromBranchCuts.offCutComplex)
     rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionAwayFromBranchCuts.result rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionAwayFromBranchCuts.integrals
@@ -157,7 +159,7 @@ theorem rubi04_01_06Rule029LinearInCosOverLinearInCosAndSinReductionAwayFromBran
   exact ⟨.of_forall fun v => by simp [DefinedWithPowers, evalWithPowers],
     (hasNonzeroDerivativeNear_cosine_add_sine (E := E) (t := t) (b := env "a") (d := env "d") hbc he).congr fun v => by simp [evalWithPowers]⟩
 
-theorem rubi04_01_06Rule029LinearInCosOverLinearInCosAndSinReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule029LinearInCosOverLinearInCosAndSinReductionAwayFromBranchCuts.heads rubi04_01_06Rule029LinearInCosOverLinearInCosAndSinReductionAwayFromBranchCuts .complex := by
+theorem rubi04_01_06Rule029LinearInCosOverLinearInCosAndSinReductionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule029LinearInCosOverLinearInCosAndSinReductionAwayFromBranchCuts.heads rubi04_01_06Rule029LinearInCosOverLinearInCosAndSinReductionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_06Rule029LinearInCosOverLinearInCosAndSinReductionAwayFromBranchCuts.heads], fun E hE => ⟨rubi04_01_06Rule029LinearInCosOverLinearInCosAndSinReductionAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
   change ReductionHoldsForAllExponents _ _ "x" rubi04_01_06Rule029LinearInCosOverLinearInCosAndSinReductionAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_01_06Rule029LinearInCosOverLinearInCosAndSinReductionAwayFromBranchCuts.body rubi04_01_06Rule029LinearInCosOverLinearInCosAndSinReductionAwayFromBranchCuts.offCutComplex)
     rubi04_01_06Rule029LinearInCosOverLinearInCosAndSinReductionAwayFromBranchCuts.result rubi04_01_06Rule029LinearInCosOverLinearInCosAndSinReductionAwayFromBranchCuts.integrals

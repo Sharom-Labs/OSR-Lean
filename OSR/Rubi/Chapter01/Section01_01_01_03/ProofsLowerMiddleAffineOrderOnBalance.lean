@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To024WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules006To021WithPowersOfLinear
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -88,8 +90,10 @@ example :
     ConditionHoldsWithPowers, TermIsDefined, exprValue, evalWithPowers, DefinedWithPowers,
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
-theorem rubi01_01_01_03Rule024ThreeLinearPowersReductionOnBalance_holds_complex : rubi01_01_01_03Rule024ThreeLinearPowersReductionOnBalance.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_03Rule024ThreeLinearPowersReductionOnBalance_holds_off_all_cuts : rubi01_01_01_03Rule024ThreeLinearPowersReductionOnBalance.HoldsOffAllCuts .complex :=
   rubi01_01_01_03Rule024ThreeLinearPowersReductionOnBalance_holds_of_laws InterpretationLaws.complex
+
+theorem rubi01_01_01_03Rule024ThreeLinearPowersReductionOnBalance_holds_complex : rubi01_01_01_03Rule024ThreeLinearPowersReductionOnBalance.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Rule024ThreeLinearPowersReductionOnBalance_holds_off_all_cuts
 
 example :
     let env : String → ℂ := fun k =>
@@ -120,8 +124,8 @@ example :
     ConditionHoldsWithPowers, TermIsDefined, exprValue, evalWithPowers, DefinedWithPowers,
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
-theorem rubi01_01_01_03Version4_16Rule021ThreeLinearPowersReductionOnBalance_holds_complex : rubi01_01_01_03Version4_16Rule021ThreeLinearPowersReductionOnBalance.HoldsForAllExponents .complex :=
-  rubi01_01_01_03Rule024ThreeLinearPowersReductionOnBalance_holds_complex
+theorem rubi01_01_01_03Version4_16Rule021ThreeLinearPowersReductionOnBalance_holds_complex : rubi01_01_01_03Version4_16Rule021ThreeLinearPowersReductionOnBalance.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Rule024ThreeLinearPowersReductionOnBalance_holds_off_all_cuts
 
 example :
     let env : String → ℂ := fun k =>

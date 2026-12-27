@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_09.StatedRules001To043
 public import OSR.Rubi.Chapter08.Section08_09.StatedRules014To042
 public import OSR.Toolkit.BranchCuts
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_03.Lemmas
 import OSR.Rubi.Chapter08.Section08_06.Lemmas
@@ -191,7 +193,7 @@ theorem Section08_09.hasDerivAt_ei_productLog_monomial {t a n m d : ℂ} {p : �
   linear_combination a * T * e3 + wp * Xp * h5
 
 /-- What a rule over ℂ off its cuts has to show, in terms of `ℂ`. -/
-theorem Section08_09.holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative {hs : List HeadSemantics} {r : CalculusRule} {e : Expr}
+theorem Section08_09.holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative {hs : List HeadSemantics} {r : CalculusRule} {e : Expr}
     (hr : r = { r with shape := .antideriv, x := "x", excluded := [], offCutComplex := [e] })
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → ∀ env : String → ℂ,
@@ -208,7 +210,7 @@ theorem Section08_09.holdsForAllExponentsWithHeads_awayFromBranchCuts_antideriva
         HasDerivAt (fun v => evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
             (Function.update env "x" v) r.result)
           (evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
-            (Function.update env "x" t) r.body) t)) : r.HoldsForAllExponentsWithHeads hs .complex := by
+            (Function.update env "x" t) r.body) t)) : r.HoldsOffAllCutsWithHeads hs .complex := by
   rw [hr]
   refine ⟨hsup, fun E hE => ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e' he => ?_,
     antiderivativeHoldsForAllExponents_undefinedOnBranchCutsOf complex_power_half_defined_iff_mem_slitPlane fun env hcs t hF => ?_⟩⟩
@@ -218,8 +220,8 @@ theorem Section08_09.holdsForAllExponentsWithHeads_awayFromBranchCuts_antideriva
       (hF.mono fun v hv => (hv.2 e (List.mem_singleton.2 rfl)).2)
 
 /-- RUBI 8.9 #14, over ℂ off the cut of `Ei`. -/
-theorem rubi08_09Rule014OneOverProductOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule014OneOverProductOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads rubi08_09Rule014OneOverProductOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm .complex := by
-  refine Section08_09.holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative rfl
+theorem rubi08_09Rule014OneOverProductOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule014OneOverProductOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads rubi08_09Rule014OneOverProductOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine Section08_09.holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative rfl
     (by simp [AllHeadsHaveMeaning, rubi08_09Rule014OneOverProductOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads, Heads.productLog, Heads.expIntegralEi]) fun E hE env hcs t hF => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have wc := Section08_09.ProductLogarithmDerivativeLaws.complex (E := E) (hE.of_single_head (by simp [rubi08_09Rule014OneOverProductOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads]))
@@ -243,8 +245,8 @@ theorem rubi08_09Rule014OneOverProductOfProductLogOfLinearAndLinearInProductLogO
   field_simp
 
 /-- RUBI 8.9 #18, over ℂ off the cut of `Γ(p + 1, z)` and `z ^ p`. -/
-theorem rubi08_09Rule018PowerOfProductLogOfLinearOverLinearInProductLogOfLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule018PowerOfProductLogOfLinearOverLinearInProductLogOfLinearClosedForm.heads rubi08_09Rule018PowerOfProductLogOfLinearOverLinearInProductLogOfLinearClosedForm .complex := by
-  refine Section08_09.holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative rfl
+theorem rubi08_09Rule018PowerOfProductLogOfLinearOverLinearInProductLogOfLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule018PowerOfProductLogOfLinearOverLinearInProductLogOfLinearClosedForm.heads rubi08_09Rule018PowerOfProductLogOfLinearOverLinearInProductLogOfLinearClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine Section08_09.holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative rfl
     (by simp [AllHeadsHaveMeaning, rubi08_09Rule018PowerOfProductLogOfLinearOverLinearInProductLogOfLinearClosedForm.heads, Heads.productLog, Heads.incompleteGamma]) fun E hE env hcs t hF => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have wc := Section08_09.ProductLogarithmDerivativeLaws.complex (E := E) (hE.of_single_head (by simp [rubi08_09Rule018PowerOfProductLogOfLinearOverLinearInProductLogOfLinearClosedForm.heads]))
@@ -278,8 +280,8 @@ theorem rubi08_09Rule018PowerOfProductLogOfLinearOverLinearInProductLogOfLinearC
     ring
 
 /-- RUBI 8.9 #42, over ℂ off the cut of `Γ(m + p + 1, z)` and `z ^ (m + p)`. -/
-theorem rubi08_09Rule042XPowerTimesProductLogPowerOverLinearInProductLogClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule042XPowerTimesProductLogPowerOverLinearInProductLogClosedForm.heads rubi08_09Rule042XPowerTimesProductLogPowerOverLinearInProductLogClosedForm .complex := by
-  refine Section08_09.holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative rfl
+theorem rubi08_09Rule042XPowerTimesProductLogPowerOverLinearInProductLogClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule042XPowerTimesProductLogPowerOverLinearInProductLogClosedForm.heads rubi08_09Rule042XPowerTimesProductLogPowerOverLinearInProductLogClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine Section08_09.holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative rfl
     (by simp [AllHeadsHaveMeaning, rubi08_09Rule042XPowerTimesProductLogPowerOverLinearInProductLogClosedForm.heads, Heads.productLog, Heads.incompleteGamma]) fun E hE env hcs t hF => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have wc := Section08_09.ProductLogarithmDerivativeLaws.complex (E := E) (hE.of_single_head (by simp [rubi08_09Rule042XPowerTimesProductLogPowerOverLinearInProductLogClosedForm.heads]))
@@ -317,8 +319,8 @@ theorem rubi08_09Rule042XPowerTimesProductLogPowerOverLinearInProductLogClosedFo
     ring
 
 /-- RUBI 8.9 #32, over ℂ off the cut of `Γ(m + 1, z)` and `z ^ m`. -/
-theorem rubi08_09Rule032XPowerOverLinearInProductLogClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule032XPowerOverLinearInProductLogClosedForm.heads rubi08_09Rule032XPowerOverLinearInProductLogClosedForm .complex := by
-  refine Section08_09.holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative rfl
+theorem rubi08_09Rule032XPowerOverLinearInProductLogClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule032XPowerOverLinearInProductLogClosedForm.heads rubi08_09Rule032XPowerOverLinearInProductLogClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine Section08_09.holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative rfl
     (by simp [AllHeadsHaveMeaning, rubi08_09Rule032XPowerOverLinearInProductLogClosedForm.heads, Heads.productLog, Heads.incompleteGamma]) fun E hE env hcs t hF => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have wc := Section08_09.ProductLogarithmDerivativeLaws.complex (E := E) (hE.of_single_head (by simp [rubi08_09Rule032XPowerOverLinearInProductLogClosedForm.heads]))
@@ -359,8 +361,8 @@ theorem rubi08_09Rule032XPowerOverLinearInProductLogClosedForm_holds_complex : C
     ring
 
 /-- RUBI 8.9 #33, over ℂ off the cut of `ln` in the result. -/
-theorem rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm .complex := by
-  refine Section08_09.holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative rfl
+theorem rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine Section08_09.holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative rfl
     (by simp [AllHeadsHaveMeaning, rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm.heads, Heads.productLog]) fun E hE env hcs t hF => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have wc := Section08_09.ProductLogarithmDerivativeLaws.complex (E := E) (hE.of_single_head (by simp [rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm.heads]))
@@ -387,8 +389,8 @@ theorem rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm
   field_simp
 
 /-- RUBI 8.9 #23, over ℂ off the cut of `Ei`. -/
-theorem rubi08_09Rule023PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule023PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule023PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm .complex := by
-  refine Section08_09.holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative rfl
+theorem rubi08_09Rule023PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule023PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule023PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine Section08_09.holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative rfl
     (by simp [AllHeadsHaveMeaning, rubi08_09Rule023PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads, Heads.productLog, Heads.expIntegralEi]) fun E hE env hcs t hF => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have wc := Section08_09.ProductLogarithmDerivativeLaws.complex (E := E) (hE.of_single_head (by simp [rubi08_09Rule023PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads]))
@@ -415,8 +417,8 @@ theorem rubi08_09Rule023PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerC
     ring
 
 /-- RUBI 8.9 #37, over ℂ off the cut of `Ei`. -/
-theorem rubi08_09Rule037XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule037XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule037XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm .complex := by
-  refine Section08_09.holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative rfl
+theorem rubi08_09Rule037XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule037XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule037XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine Section08_09.holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative rfl
     (by simp [AllHeadsHaveMeaning, rubi08_09Rule037XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads, Heads.productLog, Heads.expIntegralEi]) fun E hE env hcs t hF => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have wc := Section08_09.ProductLogarithmDerivativeLaws.complex (E := E) (hE.of_single_head (by simp [rubi08_09Rule037XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads]))

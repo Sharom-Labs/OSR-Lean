@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralFactoredProducts
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantSlope
@@ -25,7 +27,7 @@ def rubi01_01_02_08Rule074XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewri
 noncomputable def rubi01_01_02_08Rule074XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralAffineOrder.heads : List HeadSemantics := rubi01_01_02_08Rule074XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.heads
 
 theorem rubi01_01_02_08Rule074XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralAffineOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule074XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralAffineOrder.heads rubi01_01_02_08Rule074XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralAffineOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule074XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralAffineOrder.heads rubi01_01_02_08Rule074XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralAffineOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule074XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralAffineOrder.heads, rubi01_01_02_08Rule074XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.heads], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

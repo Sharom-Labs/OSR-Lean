@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules001To037
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.LinearCombinationOfIntegrals
 import OSR.Toolkit.ReductionScale
 
@@ -118,7 +120,7 @@ theorem rubi05_01_06Rule026PowerOfLinearInArcsinOfQuadraticBinomialReductionWith
         rubi05_01_06Rule026PowerOfLinearInArcsinOfQuadraticBinomialReductionWithDenominatorConditions_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩⟩
 
 theorem rubi05_01_06Rule026PowerOfLinearInArcsinOfQuadraticBinomialReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule026PowerOfLinearInArcsinOfQuadraticBinomialReductionWithDenominatorConditions.heads rubi05_01_06Rule026PowerOfLinearInArcsinOfQuadraticBinomialReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule026PowerOfLinearInArcsinOfQuadraticBinomialReductionWithDenominatorConditions.heads rubi05_01_06Rule026PowerOfLinearInArcsinOfQuadraticBinomialReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule026PowerOfLinearInArcsinOfQuadraticBinomialReductionWithDenominatorConditions.heads], fun E _ =>
     ⟨excludedPointsAreIsolated_x _ _,
         rubi05_01_06Rule026PowerOfLinearInArcsinOfQuadraticBinomialReductionWithDenominatorConditions_holds_of_laws (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩⟩
@@ -226,7 +228,7 @@ theorem rubi05_01_06Rule027PowerOfLinearInArccosOfQuadraticBinomialReductionWith
         rubi05_01_06Rule027PowerOfLinearInArccosOfQuadraticBinomialReductionWithDenominatorConditions_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩⟩
 
 theorem rubi05_01_06Rule027PowerOfLinearInArccosOfQuadraticBinomialReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule027PowerOfLinearInArccosOfQuadraticBinomialReductionWithDenominatorConditions.heads rubi05_01_06Rule027PowerOfLinearInArccosOfQuadraticBinomialReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule027PowerOfLinearInArccosOfQuadraticBinomialReductionWithDenominatorConditions.heads rubi05_01_06Rule027PowerOfLinearInArccosOfQuadraticBinomialReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule027PowerOfLinearInArccosOfQuadraticBinomialReductionWithDenominatorConditions.heads], fun E _ =>
     ⟨excludedPointsAreIsolated_x _ _,
         rubi05_01_06Rule027PowerOfLinearInArccosOfQuadraticBinomialReductionWithDenominatorConditions_holds_of_laws (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩⟩

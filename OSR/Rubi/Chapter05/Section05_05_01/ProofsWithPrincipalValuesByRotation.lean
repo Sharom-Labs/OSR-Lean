@@ -11,23 +11,23 @@ import OSR.Rubi.Chapter05.Section05_05_01.ProofsRules011To012OfLinearByReduction
 # Rules of section 5.5.1 with principal values, by rotating the parameters
 
 Each theorem follows from the old theorem of the rule for rotated parameters
-(`holdsWithPrincipalValuesWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
+(`holdsForAllExponentsWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
 -/
 
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-theorem rubi05_05_01Rule011LinearInArcsecOverLinearReduction_holds_with_principal_values :
-    rubi05_05_01Rule011LinearInArcsecOverLinearReduction.HoldsWithPrincipalValuesWithHeads rubi05_05_01Rule011LinearInArcsecOverLinearReduction.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi05_05_01Rule011LinearInArcsecOverLinearReduction_holds_complex :
+    rubi05_05_01Rule011LinearInArcsecOverLinearReduction.HoldsForAllExponentsWithHeads rubi05_05_01Rule011LinearInArcsecOverLinearReduction.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("d", [([], 2)]), ("e", [([], 2)])]
-    rubi05_05_01Rule011LinearInArcsecOverLinearReduction_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi05_05_01Rule011LinearInArcsecOverLinearReduction_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi05_05_01Rule012LinearInArccscOverLinearReduction_holds_with_principal_values :
-    rubi05_05_01Rule012LinearInArccscOverLinearReduction.HoldsWithPrincipalValuesWithHeads rubi05_05_01Rule012LinearInArccscOverLinearReduction.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi05_05_01Rule012LinearInArccscOverLinearReduction_holds_complex :
+    rubi05_05_01Rule012LinearInArccscOverLinearReduction.HoldsForAllExponentsWithHeads rubi05_05_01Rule012LinearInArccscOverLinearReduction.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("d", [([], 2)]), ("e", [([], 2)])]
-    rubi05_05_01Rule012LinearInArccscOverLinearReduction_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi05_05_01Rule012LinearInArccscOverLinearReduction_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
 end OSR.Rubi

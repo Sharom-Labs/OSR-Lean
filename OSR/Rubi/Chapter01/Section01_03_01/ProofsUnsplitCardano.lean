@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_03_01.ProofsCardanoFactorsOffBranchCuts
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.DefinedCondition
@@ -54,12 +55,23 @@ theorem rubi01_03_01Rule015UnsplitCardanoFactors_holds_real : CalculusRule.Holds
       (isCardanoRoot_principal (InterpretationLaws.realWithHeads E)
         (isDiscriminantRoot_sqrt (InterpretationLaws.realWithHeads E)))⟩
 
-theorem rubi01_03_01Rule015UnsplitCardanoFactors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule015UnsplitCardanoFactors.heads rubi01_03_01Rule015UnsplitCardanoFactors .complex :=
+theorem rubi01_03_01Rule015UnsplitCardanoFactors_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_03_01Rule015UnsplitCardanoFactors.heads rubi01_03_01Rule015UnsplitCardanoFactors .complex :=
   ⟨by simp [rubi01_03_01Rule015UnsplitCardanoFactors.heads, AllHeadsHaveMeaning], fun E _ =>
     cardano_unsplit_holds (InterpretationLaws.complexWithHeads E) (fun n hn => by
       refine ⟨?_, ?_, ?_⟩ <;> simp [hn]) _
       (isCardanoRoot_principal (InterpretationLaws.complexWithHeads E)
         (isDiscriminantRoot_sqrt (InterpretationLaws.complexWithHeads E)))⟩
+
+open OSR.Calculus in
+/-- `rubi01_03_01Rule015UnsplitCardanoFactors`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_03_01Rule015UnsplitCardanoFactorsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_03_01Rule015UnsplitCardanoFactors.withConstantsOffCut with id := "integration.rubi01_03_01Rule015UnsplitCardanoFactorsWithConstantsOffCut" }
+
+/-- The heads of `rubi01_03_01Rule015UnsplitCardanoFactorsWithConstantsOffCut`. -/
+noncomputable def rubi01_03_01Rule015UnsplitCardanoFactorsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_03_01Rule015UnsplitCardanoFactors.heads
+
+theorem rubi01_03_01Rule015UnsplitCardanoFactorsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_03_01Rule015UnsplitCardanoFactorsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_03_01Rule015UnsplitCardanoFactorsWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_03_01Rule015UnsplitCardanoFactors.heads]) rubi01_03_01Rule015UnsplitCardanoFactors_holds_off_all_cuts
 
 /-- The opposite real cube root also factors the cubic when the written root is on its cut. -/
 def rubi01_03_01Rule015UnsplitOppositeCardanoFactors : CalculusRule :=
@@ -81,11 +93,22 @@ theorem rubi01_03_01Rule015UnsplitOppositeCardanoFactors_holds_real : CalculusRu
       (isCardanoRoot_opposite (InterpretationLaws.realWithHeads E)
         (isDiscriminantRoot_sqrt (InterpretationLaws.realWithHeads E)))⟩
 
-theorem rubi01_03_01Rule015UnsplitOppositeCardanoFactors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule015UnsplitOppositeCardanoFactors.heads rubi01_03_01Rule015UnsplitOppositeCardanoFactors .complex :=
+theorem rubi01_03_01Rule015UnsplitOppositeCardanoFactors_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_03_01Rule015UnsplitOppositeCardanoFactors.heads rubi01_03_01Rule015UnsplitOppositeCardanoFactors .complex :=
   ⟨by simp [rubi01_03_01Rule015UnsplitOppositeCardanoFactors.heads, AllHeadsHaveMeaning], fun E _ =>
     cardano_unsplit_holds (InterpretationLaws.complexWithHeads E) (fun n hn => by
       refine ⟨?_, ?_, ?_⟩ <;> simp [hn]) _
       (isCardanoRoot_opposite (InterpretationLaws.complexWithHeads E)
         (isDiscriminantRoot_sqrt (InterpretationLaws.complexWithHeads E)))⟩
+
+open OSR.Calculus in
+/-- `rubi01_03_01Rule015UnsplitOppositeCardanoFactors`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_03_01Rule015UnsplitOppositeCardanoFactorsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_03_01Rule015UnsplitOppositeCardanoFactors.withConstantsOffCut with id := "integration.rubi01_03_01Rule015UnsplitOppositeCardanoFactorsWithConstantsOffCut" }
+
+/-- The heads of `rubi01_03_01Rule015UnsplitOppositeCardanoFactorsWithConstantsOffCut`. -/
+noncomputable def rubi01_03_01Rule015UnsplitOppositeCardanoFactorsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_03_01Rule015UnsplitOppositeCardanoFactors.heads
+
+theorem rubi01_03_01Rule015UnsplitOppositeCardanoFactorsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_03_01Rule015UnsplitOppositeCardanoFactorsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_03_01Rule015UnsplitOppositeCardanoFactorsWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_03_01Rule015UnsplitOppositeCardanoFactors.heads]) rubi01_03_01Rule015UnsplitOppositeCardanoFactors_holds_off_all_cuts
 
 end OSR.Rubi

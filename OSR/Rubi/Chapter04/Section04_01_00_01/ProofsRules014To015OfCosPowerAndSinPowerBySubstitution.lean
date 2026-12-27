@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_01.StatedRules014To015
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionValues
 
@@ -203,7 +205,7 @@ def rubi04_01_00_01Rule014SinPowerTimesCosPowerSubstitutionLogarithmicRatioForm 
 
 /-- Instance: `a=b=f=1`, `m=1/2`, `n=-1/2`, `e=π/4`, and `x=0`. -/
 theorem rubi04_01_00_01Rule014SinPowerTimesCosPowerSubstitutionLogarithmicRatioForm_holds_complex :
-    rubi04_01_00_01Rule014SinPowerTimesCosPowerSubstitutionLogarithmicRatioForm.HoldsForAllExponents .complex := by
+    rubi04_01_00_01Rule014SinPowerTimesCosPowerSubstitutionLogarithmicRatioForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   let L := InterpretationLaws.complex
   refine L.substitution_holds_of_locally_constant_factor nonzeroDerivativeMapsAreOpen_complex (zs := [])
     (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ (by rfl) (by decide) fun env hc t h0 _ => ?_
@@ -267,7 +269,7 @@ def rubi04_01_00_01Rule015CosPowerTimesSinPowerSubstitutionLogarithmicRatioForm 
 
 /-- Instance: `a=b=f=1`, `m=1/2`, `n=-1/2`, `e=π/4`, and `x=0`. -/
 theorem rubi04_01_00_01Rule015CosPowerTimesSinPowerSubstitutionLogarithmicRatioForm_holds_complex :
-    rubi04_01_00_01Rule015CosPowerTimesSinPowerSubstitutionLogarithmicRatioForm.HoldsForAllExponents .complex := by
+    rubi04_01_00_01Rule015CosPowerTimesSinPowerSubstitutionLogarithmicRatioForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   let L := InterpretationLaws.complex
   refine L.substitution_holds_of_locally_constant_factor nonzeroDerivativeMapsAreOpen_complex (zs := [])
     (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ (by rfl) (by decide) fun env hc t h0 _ => ?_

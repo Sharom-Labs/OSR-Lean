@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersion4_16Rules074To075
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReciprocalRootBase
 import OSR.Toolkit.ReciprocalRootSubstitution
 
@@ -43,7 +45,7 @@ theorem rubi01_01_03_02Rule075XPowerTimesBinomialPowerSubstitutionScaleInsidePow
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule075XPowerTimesBinomialPowerSubstitutionScaleInsidePower.heads, Heads.denominator], fun E hE => rubi01_01_03_02Rule075XPowerTimesBinomialPowerSubstitutionScaleInsidePower_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_03_02Rule075XPowerTimesBinomialPowerSubstitutionScaleInsidePower.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_02Rule075XPowerTimesBinomialPowerSubstitutionScaleInsidePower_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule075XPowerTimesBinomialPowerSubstitutionScaleInsidePower.heads rubi01_01_03_02Rule075XPowerTimesBinomialPowerSubstitutionScaleInsidePower .complex :=
+theorem rubi01_01_03_02Rule075XPowerTimesBinomialPowerSubstitutionScaleInsidePower_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule075XPowerTimesBinomialPowerSubstitutionScaleInsidePower.heads rubi01_01_03_02Rule075XPowerTimesBinomialPowerSubstitutionScaleInsidePower .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule075XPowerTimesBinomialPowerSubstitutionScaleInsidePower.heads, Heads.denominator], fun E hE => rubi01_01_03_02Rule075XPowerTimesBinomialPowerSubstitutionScaleInsidePower_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_03_02Rule075XPowerTimesBinomialPowerSubstitutionScaleInsidePower.heads]) _ rfl)⟩
 
@@ -70,7 +72,7 @@ theorem rubi01_01_03_02Rule076XPowerTimesTwoBinomialPowersSubstitutionScaleInsid
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule076XPowerTimesTwoBinomialPowersSubstitutionScaleInsidePower.heads, Heads.denominator], fun E hE => rubi01_01_03_02Rule076XPowerTimesTwoBinomialPowersSubstitutionScaleInsidePower_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_03_02Rule076XPowerTimesTwoBinomialPowersSubstitutionScaleInsidePower.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_02Rule076XPowerTimesTwoBinomialPowersSubstitutionScaleInsidePower_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule076XPowerTimesTwoBinomialPowersSubstitutionScaleInsidePower.heads rubi01_01_03_02Rule076XPowerTimesTwoBinomialPowersSubstitutionScaleInsidePower .complex :=
+theorem rubi01_01_03_02Rule076XPowerTimesTwoBinomialPowersSubstitutionScaleInsidePower_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule076XPowerTimesTwoBinomialPowersSubstitutionScaleInsidePower.heads rubi01_01_03_02Rule076XPowerTimesTwoBinomialPowersSubstitutionScaleInsidePower .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule076XPowerTimesTwoBinomialPowersSubstitutionScaleInsidePower.heads, Heads.denominator], fun E hE => rubi01_01_03_02Rule076XPowerTimesTwoBinomialPowersSubstitutionScaleInsidePower_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_03_02Rule076XPowerTimesTwoBinomialPowersSubstitutionScaleInsidePower.heads]) _ rfl)⟩
 

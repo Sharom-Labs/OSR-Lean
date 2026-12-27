@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_02.StatedRules001To022
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanByParts
 import OSR.Toolkit.ArctanLogarithm
 import OSR.Toolkit.ArctanPowers
@@ -21,8 +23,8 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- Off the branch cut of the arctangent and where the `arctanh` in the result has a value. -/
-theorem rubi05_03_02Rule003PowerOfLinearInArctanOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule003PowerOfLinearInArctanOverXReduction.heads rubi05_03_02Rule003PowerOfLinearInArctanOverXReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_02Rule003PowerOfLinearInArctanOverXReduction.heads, Heads.imaginaryUnit])
+theorem rubi05_03_02Rule003PowerOfLinearInArctanOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule003PowerOfLinearInArctanOverXReduction.heads rubi05_03_02Rule003PowerOfLinearInArctanOverXReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_02Rule003PowerOfLinearInArctanOverXReduction.heads, Heads.imaginaryUnit])
     (fun E hE => by
       obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_02Rule003PowerOfLinearInArctanOverXReduction.heads) (by simp [rubi05_03_02Rule003PowerOfLinearInArctanOverXReduction.heads]) hE
       replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -72,8 +74,8 @@ theorem rubi05_03_02Rule003PowerOfLinearInArctanOverXReduction_holds_complex : C
       ring
 
 /-- Off the branch cut of the arctangent and where the `arctanh` in the result has a value. -/
-theorem rubi05_03_02Rule004PowerOfLinearInArccotOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule004PowerOfLinearInArccotOverXReduction.heads rubi05_03_02Rule004PowerOfLinearInArccotOverXReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_02Rule004PowerOfLinearInArccotOverXReduction.heads, Heads.imaginaryUnit])
+theorem rubi05_03_02Rule004PowerOfLinearInArccotOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule004PowerOfLinearInArccotOverXReduction.heads rubi05_03_02Rule004PowerOfLinearInArccotOverXReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_02Rule004PowerOfLinearInArccotOverXReduction.heads, Heads.imaginaryUnit])
     (fun E hE => by
       obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_02Rule004PowerOfLinearInArccotOverXReduction.heads) (by simp [rubi05_03_02Rule004PowerOfLinearInArccotOverXReduction.heads]) hE
       replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi

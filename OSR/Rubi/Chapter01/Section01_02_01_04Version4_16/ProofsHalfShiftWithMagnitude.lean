@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules041To066OfTwoPowersOfLinearAndQuadraticPower
 public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules094To109OfTwoPowersOfLinearAndQuadraticPower
 public import OSR.Toolkit.MagnitudeHalfShift
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -53,7 +55,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff, ComplexFunctions.sqrt, intValue?_eq_some_iff]
   exact ⟨1, by norm_num⟩
 
-theorem rubi01_02_01_04Version4_16Rule061HalfShiftWithMagnitude_holds_complex : rubi01_02_01_04Version4_16Rule061HalfShiftWithMagnitude.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_04Version4_16Rule061HalfShiftWithMagnitude_holds_complex : rubi01_02_01_04Version4_16Rule061HalfShiftWithMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_04Version4_16Rule061HalfShiftWithMagnitude_holds_of_laws InterpretationLaws.complex half_shift_complex
 
 example :
@@ -102,7 +104,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff, ComplexFunctions.sqrt, intValue?_eq_some_iff]
   exact ⟨1, by norm_num⟩
 
-theorem rubi01_02_01_04Version4_16Rule062HalfShiftWithMagnitude_holds_complex : rubi01_02_01_04Version4_16Rule062HalfShiftWithMagnitude.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_04Version4_16Rule062HalfShiftWithMagnitude_holds_complex : rubi01_02_01_04Version4_16Rule062HalfShiftWithMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_04Version4_16Rule062HalfShiftWithMagnitude_holds_of_laws InterpretationLaws.complex half_shift_complex
 
 example :
@@ -152,7 +154,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff, ComplexFunctions.sqrt, intValue?_eq_some_iff]
   exact ⟨1, by norm_num⟩
 
-theorem rubi01_02_01_04Version4_16Rule102HalfShiftWithMagnitude_holds_complex : rubi01_02_01_04Version4_16Rule102HalfShiftWithMagnitude.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_04Version4_16Rule102HalfShiftWithMagnitude_holds_complex : rubi01_02_01_04Version4_16Rule102HalfShiftWithMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_04Version4_16Rule102HalfShiftWithMagnitude_holds_of_laws InterpretationLaws.complex half_shift_complex
 
 example :

@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
 public import OSR.Toolkit.ExponentialBase
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
@@ -62,7 +64,7 @@ theorem rubi02_03Rule048LinearPowerTimesExpOfQuadraticReductionWithDenominatorCo
 theorem rubi02_03Rule048LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions_holds_real : rubi02_03Rule048LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions.HoldsForAllExponents .real :=
   rubi02_03Rule048LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions_holds_of_laws PowerDerivativeLaws.real (.real .none) TrigAndExpLaws.real
 
-theorem rubi02_03Rule048LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions_holds_complex : rubi02_03Rule048LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule048LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions_holds_complex : rubi02_03Rule048LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b", "c"] (by decide) <|
   rubi02_03Rule048LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions_holds_of_laws PowerDerivativeLaws.complex (.complex .none) TrigAndExpLaws.complex
 
 
@@ -114,7 +116,7 @@ theorem rubi02_03Rule049LinearPowerTimesExpOfQuadraticReductionWithDenominatorCo
       (ExponentialBaseLaws.real E) (TrigAndExpLaws.realWithHeads E)⟩
 
 theorem rubi02_03Rule049LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule049LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions.heads rubi02_03Rule049LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule049LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions.heads rubi02_03Rule049LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b", "c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule049LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions.heads], fun E _ =>
     rubi02_03Rule049LinearPowerTimesExpOfQuadraticReductionWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (ExponentialBaseLaws.complex E) (TrigAndExpLaws.complexWithHeads E)⟩

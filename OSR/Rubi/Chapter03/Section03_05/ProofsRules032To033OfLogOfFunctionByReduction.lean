@@ -1,11 +1,13 @@
 module
 
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.ProofsRules001To032OfLogOfFunction
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules001To043AndUnreleasedRule042
 public import OSR.Toolkit.BranchCutResult
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Nonconstant
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter03.Section03_05.ProofsRules001To032OfLogOfFunction
 import OSR.Toolkit.BranchCutResult
@@ -35,8 +37,8 @@ noncomputable def rubi03_05Rule032LogOfFunctionReductionNonconstantFunction.head
 
 /-- RUBI 3.5 #25 over ℂ, off the branch cut of `ln(u)`. -/
 theorem rubi03_05Rule032LogOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule032LogOfFunctionReductionNonconstantFunction.heads
-    rubi03_05Rule032LogOfFunctionReductionNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule032LogOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
+    rubi03_05Rule032LogOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule032LogOfFunctionReductionNonconstantFunction.heads, Heads.derivative,
       Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi03_05Rule032LogOfFunctionReductionNonconstantFunction.heads]) hE
@@ -72,8 +74,8 @@ noncomputable def rubi03_05Rule033LogOfFunctionOverLinearReductionNonconstantFun
 
 /-- RUBI 3.5 #26 over ℂ, off the branch cuts of `ln(u)` and `ln(a + b x)`. -/
 theorem rubi03_05Rule033LogOfFunctionOverLinearReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule033LogOfFunctionOverLinearReductionNonconstantFunction.heads
-    rubi03_05Rule033LogOfFunctionOverLinearReductionNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule033LogOfFunctionOverLinearReductionNonconstantFunction.heads,
+    rubi03_05Rule033LogOfFunctionOverLinearReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule033LogOfFunctionOverLinearReductionNonconstantFunction.heads,
       Heads.derivative, Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have dd := differentiableHeadHasItsMeaning_complex (by simp [rubi03_05Rule033LogOfFunctionOverLinearReductionNonconstantFunction.heads]) hE

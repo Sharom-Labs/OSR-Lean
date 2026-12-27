@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_02.StatedRules001To020
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.PiecewiseLinear
 import OSR.Toolkit.PiecewiseLinearIntegrals
 import OSR.Toolkit.ReductionFormula
@@ -47,7 +49,7 @@ theorem rubi09_02Rule002FunctionOverFunctionReduction_holds_real : CalculusRule.
     rubi09_02Rule002FunctionOverFunctionReduction_holds_of_laws (.realWithHeads E) (derivativeHeadHasItsMeaning_real (by simp [rubi09_02Rule002FunctionOverFunctionReduction.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule002FunctionOverFunctionReduction.heads]) _ rfl)⟩
 
-theorem rubi09_02Rule002FunctionOverFunctionReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule002FunctionOverFunctionReduction.heads rubi09_02Rule002FunctionOverFunctionReduction .complex :=
+theorem rubi09_02Rule002FunctionOverFunctionReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule002FunctionOverFunctionReduction.heads rubi09_02Rule002FunctionOverFunctionReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_02Rule002FunctionOverFunctionReduction.heads, Heads.derivative, Heads.piecewiseLinear], fun E hE =>
     rubi09_02Rule002FunctionOverFunctionReduction_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule002FunctionOverFunctionReduction.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule002FunctionOverFunctionReduction.heads]) _ rfl)⟩
@@ -89,7 +91,7 @@ theorem rubi09_02Rule003FunctionPowerOverFunctionReduction_holds_real : Calculus
     rubi09_02Rule003FunctionPowerOverFunctionReduction_holds_of_laws (.realWithHeads E) (derivativeHeadHasItsMeaning_real (by simp [rubi09_02Rule003FunctionPowerOverFunctionReduction.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule003FunctionPowerOverFunctionReduction.heads]) _ rfl)⟩
 
-theorem rubi09_02Rule003FunctionPowerOverFunctionReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule003FunctionPowerOverFunctionReduction.heads rubi09_02Rule003FunctionPowerOverFunctionReduction .complex :=
+theorem rubi09_02Rule003FunctionPowerOverFunctionReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule003FunctionPowerOverFunctionReduction.heads rubi09_02Rule003FunctionPowerOverFunctionReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_02Rule003FunctionPowerOverFunctionReduction.heads, Heads.derivative, Heads.piecewiseLinear], fun E hE =>
     rubi09_02Rule003FunctionPowerOverFunctionReduction_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule003FunctionPowerOverFunctionReduction.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule003FunctionPowerOverFunctionReduction.heads]) _ rfl)⟩
@@ -130,7 +132,7 @@ theorem rubi09_02Rule004OneOverTwoFunctionsExpansion_holds_real : CalculusRule.H
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule004OneOverTwoFunctionsExpansion.heads]) _ rfl)
       (apartHeadHasItsMeaning_real (by simp [rubi09_02Rule004OneOverTwoFunctionsExpansion.heads]) hE)⟩
 
-theorem rubi09_02Rule004OneOverTwoFunctionsExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule004OneOverTwoFunctionsExpansion.heads rubi09_02Rule004OneOverTwoFunctionsExpansion .complex :=
+theorem rubi09_02Rule004OneOverTwoFunctionsExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule004OneOverTwoFunctionsExpansion.heads rubi09_02Rule004OneOverTwoFunctionsExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_02Rule004OneOverTwoFunctionsExpansion.heads, Heads.derivative, Heads.piecewiseLinear, Heads.nowhereEqual], fun E hE =>
     rubi09_02Rule004OneOverTwoFunctionsExpansion_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule004OneOverTwoFunctionsExpansion.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule004OneOverTwoFunctionsExpansion.heads]) _ rfl)
@@ -178,7 +180,7 @@ theorem rubi09_02Rule007FunctionPowerOverFunctionReduction_holds_real : Calculus
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule007FunctionPowerOverFunctionReduction.heads]) _ rfl)
       (apartHeadHasItsMeaning_real (by simp [rubi09_02Rule007FunctionPowerOverFunctionReduction.heads]) hE)⟩
 
-theorem rubi09_02Rule007FunctionPowerOverFunctionReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule007FunctionPowerOverFunctionReduction.heads rubi09_02Rule007FunctionPowerOverFunctionReduction .complex :=
+theorem rubi09_02Rule007FunctionPowerOverFunctionReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule007FunctionPowerOverFunctionReduction.heads rubi09_02Rule007FunctionPowerOverFunctionReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_02Rule007FunctionPowerOverFunctionReduction.heads, Heads.derivative, Heads.piecewiseLinear, Heads.nowhereEqual], fun E hE =>
     rubi09_02Rule007FunctionPowerOverFunctionReduction_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule007FunctionPowerOverFunctionReduction.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule007FunctionPowerOverFunctionReduction.heads]) _ rfl)
@@ -229,7 +231,7 @@ theorem rubi09_02Rule011TwoFunctionPowersClosedForm_holds_real : CalculusRule.Ho
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule011TwoFunctionPowersClosedForm.heads]) _ rfl)
       (apartHeadHasItsMeaning_real (by simp [rubi09_02Rule011TwoFunctionPowersClosedForm.heads]) hE)⟩
 
-theorem rubi09_02Rule011TwoFunctionPowersClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule011TwoFunctionPowersClosedForm.heads rubi09_02Rule011TwoFunctionPowersClosedForm .complex :=
+theorem rubi09_02Rule011TwoFunctionPowersClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule011TwoFunctionPowersClosedForm.heads rubi09_02Rule011TwoFunctionPowersClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_02Rule011TwoFunctionPowersClosedForm.heads, Heads.derivative, Heads.piecewiseLinear, Heads.nowhereEqual], fun E hE =>
     rubi09_02Rule011TwoFunctionPowersClosedForm_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule011TwoFunctionPowersClosedForm.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule011TwoFunctionPowersClosedForm.heads]) _ rfl)
@@ -279,7 +281,7 @@ theorem rubi09_02Rule015TwoFunctionPowersReduction_holds_real : CalculusRule.Hol
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule015TwoFunctionPowersReduction.heads]) _ rfl)
       (apartHeadHasItsMeaning_real (by simp [rubi09_02Rule015TwoFunctionPowersReduction.heads]) hE)⟩
 
-theorem rubi09_02Rule015TwoFunctionPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule015TwoFunctionPowersReduction.heads rubi09_02Rule015TwoFunctionPowersReduction .complex :=
+theorem rubi09_02Rule015TwoFunctionPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule015TwoFunctionPowersReduction.heads rubi09_02Rule015TwoFunctionPowersReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_02Rule015TwoFunctionPowersReduction.heads, Heads.derivative, Heads.piecewiseLinear, Heads.nowhereEqual], fun E hE =>
     rubi09_02Rule015TwoFunctionPowersReduction_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule015TwoFunctionPowersReduction.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule015TwoFunctionPowersReduction.heads]) _ rfl)
@@ -329,7 +331,7 @@ theorem rubi09_02Rule016TwoFunctionPowersReduction_holds_real : CalculusRule.Hol
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule016TwoFunctionPowersReduction.heads]) _ rfl)
       (apartHeadHasItsMeaning_real (by simp [rubi09_02Rule016TwoFunctionPowersReduction.heads]) hE)⟩
 
-theorem rubi09_02Rule016TwoFunctionPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule016TwoFunctionPowersReduction.heads rubi09_02Rule016TwoFunctionPowersReduction .complex :=
+theorem rubi09_02Rule016TwoFunctionPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule016TwoFunctionPowersReduction.heads rubi09_02Rule016TwoFunctionPowersReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_02Rule016TwoFunctionPowersReduction.heads, Heads.derivative, Heads.piecewiseLinear, Heads.nowhereEqual], fun E hE =>
     rubi09_02Rule016TwoFunctionPowersReduction_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule016TwoFunctionPowersReduction.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule016TwoFunctionPowersReduction.heads]) _ rfl)
@@ -374,7 +376,7 @@ theorem rubi09_02Rule014TwoFunctionPowersReduction_holds_real : CalculusRule.Hol
     rubi09_02Rule014TwoFunctionPowersReduction_holds_of_laws (.realWithHeads E) (derivativeHeadHasItsMeaning_real (by simp [rubi09_02Rule014TwoFunctionPowersReduction.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule014TwoFunctionPowersReduction.heads]) _ rfl)⟩
 
-theorem rubi09_02Rule014TwoFunctionPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule014TwoFunctionPowersReduction.heads rubi09_02Rule014TwoFunctionPowersReduction .complex :=
+theorem rubi09_02Rule014TwoFunctionPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule014TwoFunctionPowersReduction.heads rubi09_02Rule014TwoFunctionPowersReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_02Rule014TwoFunctionPowersReduction.heads, Heads.derivative, Heads.piecewiseLinear], fun E hE =>
     rubi09_02Rule014TwoFunctionPowersReduction_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule014TwoFunctionPowersReduction.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule014TwoFunctionPowersReduction.heads]) _ rfl)⟩
@@ -399,7 +401,7 @@ theorem rubi09_02Rule001FunctionPowerSubstitution_holds_real : CalculusRule.Hold
     rubi09_02Rule001FunctionPowerSubstitution_holds_of_laws (.realWithHeads E) (derivativeHeadHasItsMeaning_real (by simp [rubi09_02Rule001FunctionPowerSubstitution.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule001FunctionPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi09_02Rule001FunctionPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule001FunctionPowerSubstitution.heads rubi09_02Rule001FunctionPowerSubstitution .complex :=
+theorem rubi09_02Rule001FunctionPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule001FunctionPowerSubstitution.heads rubi09_02Rule001FunctionPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_02Rule001FunctionPowerSubstitution.heads, Heads.derivative, Heads.piecewiseLinear], fun E hE =>
     rubi09_02Rule001FunctionPowerSubstitution_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule001FunctionPowerSubstitution.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule001FunctionPowerSubstitution.heads]) _ rfl)⟩

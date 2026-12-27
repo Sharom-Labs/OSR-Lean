@@ -17,7 +17,7 @@ noncomputable section
 Shared by the proofs of section 1.1.2.1: the values of `fractional_powers/1` at the literal exponents
 of the section (`cv_…` over ℂ, `rv_…` over ℝ), the derivatives of `c arctan w`, `c arctanh w` and
 `c ½ ln|(1 + w)/(1 - w)|` for `a (1 ± w²) = a + b x²`, and the frame of the variants off the cut
-(`holdsForAllExponentsWithHeads_reciprocal_quadratic_of_hasDerivAt`). -/
+(`holdsOffAllCutsWithHeads_reciprocal_quadratic_of_hasDerivAt`). -/
 
 namespace OSR.Rubi.Section01_01_02_01
 
@@ -349,7 +349,7 @@ theorem pos_and_neg_of_div_neg {a b : ℝ} (h : a * b⁻¹ < 0) (hab : 0 < a ∨
 def onePlusBTimesXSquaredOverA : Expr := .app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))
   (.pow (.var "a") (.int (-1))))
 
-theorem holdsForAllExponentsWithHeads_reciprocal_quadratic_of_hasDerivAt {r : CalculusRule} (hs : r.shape = .antideriv) (hx : r.x = "x")
+theorem holdsOffAllCutsWithHeads_reciprocal_quadratic_of_hasDerivAt {r : CalculusRule} (hs : r.shape = .antideriv) (hx : r.x = "x")
     (he : r.excluded = []) (hb : r.body = rubi01_01_02_01Rule010OneOverQuadraticBinomialClosedForm.body) (ho : r.offCutComplex = [onePlusBTimesXSquaredOverA])
     (ha : .ne (.var "a") (.int 0) ∈ r.conditions) (hb' : .ne (.var "b") (.int 0) ∈ r.conditions)
     (h : ∀ (E : HeadInterpretation ℂ) (env : String → ℂ), (∀ c ∈ r.conditions,
@@ -359,7 +359,7 @@ theorem holdsForAllExponentsWithHeads_reciprocal_quadratic_of_hasDerivAt {r : Ca
           (Function.update env "x" v) r.result) ∧
         HasDerivAt (fun v => evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
           (Function.update env "x" v) r.result) (env "a" + env "b" * t ^ 2)⁻¹ t) :
-    CalculusRule.HoldsForAllExponentsWithHeads [] r .complex := by
+    CalculusRule.HoldsOffAllCutsWithHeads [] r .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   rw [ho]
   refine ⟨?_, ?_⟩

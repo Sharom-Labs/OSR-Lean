@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules001To018OfLinearPowerByExpansion
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules019To031OfLinearPowerByExpansion
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -238,7 +240,7 @@ theorem rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion_hold
 theorem rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion_holds_real : rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion.HoldsForAllExponents .real :=
   rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion_holds_complex : rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion_holds_complex : rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
 

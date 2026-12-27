@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_07.StatedRules001To014AndVersion4_16Rules003To011
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
@@ -78,10 +80,13 @@ theorem rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfL
   :=
   rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real StrictOrderLaws.real
 
-theorem rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate_holds_complex : rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate.HoldsForAllExponents
+theorem rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate_holds_off_all_cuts : rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate.HoldsOffAllCuts
   .complex :=
   rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     StrictOrderLaws.complex
+
+theorem rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate_holds_complex : rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate.HoldsForAllExponents
+  .complex := .of_off_all_cuts (by decide) rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate_holds_off_all_cuts
 
 end
 
@@ -89,8 +94,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewriting_holds_complex : rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewriting.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate) rfl [(.ne (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 3)) (.int 0))]
+theorem OSR.Rubi.rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewriting_holds_complex : rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate) rfl [(.ne (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 3)) (.int 0))]
     (by simp [rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewriting, rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate]) (by
       intro env h
       have h0 := h (.int (.app2 .mul (.int 2) (.var "m"))) (by simp [rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewriting])
@@ -103,10 +108,10 @@ theorem OSR.Rubi.rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThre
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate_holds_complex
+    rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewriting_holds_real : rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewriting.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate) rfl [(.ne (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 3)) (.int 0))]
+theorem OSR.Rubi.rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewriting_holds_real : rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewriting.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate) rfl [(.ne (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 3)) (.int 0))]
     (by simp [rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewriting, rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate]) (by
       intro env h
       have h0 := h (.int (.app2 .mul (.int 2) (.var "m"))) (by simp [rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewriting])
@@ -118,7 +123,7 @@ theorem OSR.Rubi.rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThre
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate_holds_real
+    rubi01_01_01_07Version4_16Rule011LinearPowerTimesLinearOverThreeSqrtsOfLinearRewritingNondegenerate_holds_real.off_all_cuts_real
 
 /-! ### Results that are linear combinations of integrals -/
 
@@ -172,7 +177,9 @@ theorem rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting_
 
 theorem rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting_holds_real : rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .real := rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting_holds_complex : rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .complex := rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting_holds_off_all_cuts : rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting.HoldsOffAllCuts .complex := rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting_holds_of_laws InterpretationLaws.complex
+
+theorem rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting_holds_complex : rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting_holds_off_all_cuts
 
 theorem rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting.conditions rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting.body rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting.result rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting.integrals := by
@@ -226,7 +233,9 @@ theorem rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting_
 
 theorem rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting_holds_real : rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .real := rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting_holds_complex : rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .complex := rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting_holds_off_all_cuts : rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting.HoldsOffAllCuts .complex := rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting_holds_of_laws InterpretationLaws.complex
+
+theorem rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting_holds_complex : rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting_holds_off_all_cuts
 
 end
 

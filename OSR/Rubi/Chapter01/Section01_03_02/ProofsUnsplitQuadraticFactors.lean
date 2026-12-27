@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_03_02.StatedRules002To007
 import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.SubstitutionDomain
@@ -77,9 +78,20 @@ theorem rubi01_03_02Rule002UnsplitQuadraticFactors_holds_real : CalculusRule.Hol
   ⟨by simp [rubi01_03_02Rule002UnsplitQuadraticFactors.heads, AllHeadsHaveMeaning],
     fun E _ => rubi01_03_02Rule002UnsplitQuadraticFactors_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_03_02Rule002UnsplitQuadraticFactors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule002UnsplitQuadraticFactors.heads rubi01_03_02Rule002UnsplitQuadraticFactors .complex :=
+theorem rubi01_03_02Rule002UnsplitQuadraticFactors_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_03_02Rule002UnsplitQuadraticFactors.heads rubi01_03_02Rule002UnsplitQuadraticFactors .complex :=
   ⟨by simp [rubi01_03_02Rule002UnsplitQuadraticFactors.heads, AllHeadsHaveMeaning],
     fun E _ => rubi01_03_02Rule002UnsplitQuadraticFactors_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+open OSR.Calculus in
+/-- `rubi01_03_02Rule002UnsplitQuadraticFactors`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_03_02Rule002UnsplitQuadraticFactorsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_03_02Rule002UnsplitQuadraticFactors.withConstantsOffCut with id := "integration.rubi01_03_02Rule002UnsplitQuadraticFactorsWithConstantsOffCut" }
+
+/-- The heads of `rubi01_03_02Rule002UnsplitQuadraticFactorsWithConstantsOffCut`. -/
+noncomputable def rubi01_03_02Rule002UnsplitQuadraticFactorsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_03_02Rule002UnsplitQuadraticFactors.heads
+
+theorem rubi01_03_02Rule002UnsplitQuadraticFactorsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_03_02Rule002UnsplitQuadraticFactorsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_03_02Rule002UnsplitQuadraticFactorsWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_03_02Rule002UnsplitQuadraticFactors.heads]) rubi01_03_02Rule002UnsplitQuadraticFactors_holds_off_all_cuts
 /-- Preserve the power's branch by keeping the product of quadratic factors inside it. -/
 def rubi01_03_02Rule003UnsplitQuadraticFactors : CalculusRule :=
   { rubi01_03_02Rule003PolynomialTimesQuarticPowerRewritingAnyCoefficients with
@@ -115,9 +127,20 @@ theorem rubi01_03_02Rule003UnsplitQuadraticFactors_holds_real : CalculusRule.Hol
   ⟨by simp [rubi01_03_02Rule003UnsplitQuadraticFactors.heads, AllHeadsHaveMeaning],
     fun E _ => rubi01_03_02Rule003UnsplitQuadraticFactors_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_03_02Rule003UnsplitQuadraticFactors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule003UnsplitQuadraticFactors.heads rubi01_03_02Rule003UnsplitQuadraticFactors .complex :=
+theorem rubi01_03_02Rule003UnsplitQuadraticFactors_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_03_02Rule003UnsplitQuadraticFactors.heads rubi01_03_02Rule003UnsplitQuadraticFactors .complex :=
   ⟨by simp [rubi01_03_02Rule003UnsplitQuadraticFactors.heads, AllHeadsHaveMeaning],
     fun E _ => rubi01_03_02Rule003UnsplitQuadraticFactors_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+open OSR.Calculus in
+/-- `rubi01_03_02Rule003UnsplitQuadraticFactors`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_03_02Rule003UnsplitQuadraticFactorsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_03_02Rule003UnsplitQuadraticFactors.withConstantsOffCut with id := "integration.rubi01_03_02Rule003UnsplitQuadraticFactorsWithConstantsOffCut" }
+
+/-- The heads of `rubi01_03_02Rule003UnsplitQuadraticFactorsWithConstantsOffCut`. -/
+noncomputable def rubi01_03_02Rule003UnsplitQuadraticFactorsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_03_02Rule003UnsplitQuadraticFactors.heads
+
+theorem rubi01_03_02Rule003UnsplitQuadraticFactorsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_03_02Rule003UnsplitQuadraticFactorsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_03_02Rule003UnsplitQuadraticFactorsWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_03_02Rule003UnsplitQuadraticFactors.heads]) rubi01_03_02Rule003UnsplitQuadraticFactors_holds_off_all_cuts
 /-- Preserve the power's branch by keeping the product of quadratic factors inside it. -/
 def rubi01_03_02Rule006UnsplitQuadraticFactors : CalculusRule :=
   { rubi01_03_02Rule006XPowerTimesPolynomialTimesQuarticPowerRewritingAnyCoefficients with
@@ -153,9 +176,20 @@ theorem rubi01_03_02Rule006UnsplitQuadraticFactors_holds_real : CalculusRule.Hol
   ⟨by simp [rubi01_03_02Rule006UnsplitQuadraticFactors.heads, AllHeadsHaveMeaning],
     fun E _ => rubi01_03_02Rule006UnsplitQuadraticFactors_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_03_02Rule006UnsplitQuadraticFactors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule006UnsplitQuadraticFactors.heads rubi01_03_02Rule006UnsplitQuadraticFactors .complex :=
+theorem rubi01_03_02Rule006UnsplitQuadraticFactors_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_03_02Rule006UnsplitQuadraticFactors.heads rubi01_03_02Rule006UnsplitQuadraticFactors .complex :=
   ⟨by simp [rubi01_03_02Rule006UnsplitQuadraticFactors.heads, AllHeadsHaveMeaning],
     fun E _ => rubi01_03_02Rule006UnsplitQuadraticFactors_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+open OSR.Calculus in
+/-- `rubi01_03_02Rule006UnsplitQuadraticFactors`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_03_02Rule006UnsplitQuadraticFactorsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_03_02Rule006UnsplitQuadraticFactors.withConstantsOffCut with id := "integration.rubi01_03_02Rule006UnsplitQuadraticFactorsWithConstantsOffCut" }
+
+/-- The heads of `rubi01_03_02Rule006UnsplitQuadraticFactorsWithConstantsOffCut`. -/
+noncomputable def rubi01_03_02Rule006UnsplitQuadraticFactorsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_03_02Rule006UnsplitQuadraticFactors.heads
+
+theorem rubi01_03_02Rule006UnsplitQuadraticFactorsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_03_02Rule006UnsplitQuadraticFactorsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_03_02Rule006UnsplitQuadraticFactorsWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_03_02Rule006UnsplitQuadraticFactors.heads]) rubi01_03_02Rule006UnsplitQuadraticFactors_holds_off_all_cuts
 /-- Preserve the power's branch by keeping the product of quadratic factors inside it. -/
 def rubi01_03_02Rule007UnsplitQuadraticFactors : CalculusRule :=
   { rubi01_03_02Rule007XPowerTimesPolynomialTimesQuarticPowerRewritingAnyCoefficients with
@@ -191,8 +225,19 @@ theorem rubi01_03_02Rule007UnsplitQuadraticFactors_holds_real : CalculusRule.Hol
   ⟨by simp [rubi01_03_02Rule007UnsplitQuadraticFactors.heads, AllHeadsHaveMeaning],
     fun E _ => rubi01_03_02Rule007UnsplitQuadraticFactors_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_03_02Rule007UnsplitQuadraticFactors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule007UnsplitQuadraticFactors.heads rubi01_03_02Rule007UnsplitQuadraticFactors .complex :=
+theorem rubi01_03_02Rule007UnsplitQuadraticFactors_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_03_02Rule007UnsplitQuadraticFactors.heads rubi01_03_02Rule007UnsplitQuadraticFactors .complex :=
   ⟨by simp [rubi01_03_02Rule007UnsplitQuadraticFactors.heads, AllHeadsHaveMeaning],
     fun E _ => rubi01_03_02Rule007UnsplitQuadraticFactors_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+open OSR.Calculus in
+/-- `rubi01_03_02Rule007UnsplitQuadraticFactors`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_03_02Rule007UnsplitQuadraticFactorsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_03_02Rule007UnsplitQuadraticFactors.withConstantsOffCut with id := "integration.rubi01_03_02Rule007UnsplitQuadraticFactorsWithConstantsOffCut" }
+
+/-- The heads of `rubi01_03_02Rule007UnsplitQuadraticFactorsWithConstantsOffCut`. -/
+noncomputable def rubi01_03_02Rule007UnsplitQuadraticFactorsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_03_02Rule007UnsplitQuadraticFactors.heads
+
+theorem rubi01_03_02Rule007UnsplitQuadraticFactorsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_03_02Rule007UnsplitQuadraticFactorsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_03_02Rule007UnsplitQuadraticFactorsWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_03_02Rule007UnsplitQuadraticFactors.heads]) rubi01_03_02Rule007UnsplitQuadraticFactors_holds_off_all_cuts
 
 end OSR.Rubi

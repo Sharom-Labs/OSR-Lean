@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules001To085
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section
@@ -14,7 +16,7 @@ the body is `1`; the printed residual raises `-1` to `1/2`. -/
 theorem rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewriting_not_holds_complex :
     ¬CalculusRule.HoldsForAllExponentsWithHeads
       rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewriting.heads
-      rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewriting .complex := by
+      rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewriting .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
   intro h
   let E : HeadInterpretation ℂ := { HeadInterpretation.none with
     fn := fun s _ => if s = "v" ∨ s = "w" then -1 else if s = "u" then 1 else 0

@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
 public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.Refutations
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.LinearCombinationOfIntegrals
 import OSR.SymbolicDerivative.IntervalBounds
@@ -94,7 +95,7 @@ theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSq
 theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate_holds_real : rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate_holds_of_laws FieldInterpretation.real FractionalPower.PowerExtension.real FractionalPower.PowerDerivativeLaws.real
 
-theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate_holds_complex : rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate_holds_off_all_cuts : rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate_holds_of_laws FieldInterpretation.complex FractionalPower.PowerExtension.complex FractionalPower.PowerDerivativeLaws.complex
 
 end
@@ -174,7 +175,7 @@ theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSq
 theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder_holds_real : rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder.HoldsForAllExponents .real :=
   rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder_holds_of_laws FieldInterpretation.real FractionalPower.PowerExtension.real FractionalPower.PowerDerivativeLaws.real
 
-theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder_holds_complex : rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder_holds_off_all_cuts : rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder.HoldsOffAllCuts .complex :=
   rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder_holds_of_laws FieldInterpretation.complex FractionalPower.PowerExtension.complex FractionalPower.PowerDerivativeLaws.complex
 
 end
@@ -540,45 +541,6 @@ theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSq
         hi => ?_⟩
     obtain rfl := List.mem_singleton.1 hi
     exact ((hasDerivAt_id' _).const_mul _).congr_deriv (mul_one _)
-  have hG := ((h env hcs Complex.I hF).2 Φ hΦ).1.self_of_nhds
-  simp [rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, env, PowerExtension.complex,
-    FieldInterpretation.complex,
-    Function.update] at hG
-  exact hG.1.1.1.2.elim (by norm_num [Complex.mem_slitPlane_iff])
-    (Toolkit.not_intCast_of_not_dvd 3 2 (by norm_num) (by norm_num))
-
-theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder_not_holds_with_principal_values :
-    ¬rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder.HoldsWithPrincipalValues .complex := by
-  intro h
-  let env : String → ℂ := fun s => if s = "a" then 1 else if s = "b" then 1 else if s = "e" then
-    Complex.I else if s = "n" then 1/2 else 0
-  have hcs : ∀ c ∈ rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder.conditions,
-      ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c := by
-    simp [rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, env, PowerExtension.complex,
-      FieldInterpretation.complex]
-    exact Or.inl (by simp [Complex.mem_slitPlane_iff])
-  have hF : ∀ᶠ v in 𝓝 (Complex.I : ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex
-    (Function.update env "x" v)
-      rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder.body := by
-    simp [rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder, DefinedWithPowers, evalWithPowers, env, PowerExtension.complex,
-      FieldInterpretation.complex, Function.update]
-    have h0 : ∀ᶠ x in 𝓝 Complex.I, x ∈ Complex.slitPlane :=
-      Complex.isOpen_slitPlane.mem_nhds (by simp [Complex.mem_slitPlane_iff])
-    have h1 : ∀ᶠ x in 𝓝 Complex.I, x ≠ 1 :=
-      eventually_ne_nhds fun h => by simpa using congrArg Complex.re h
-    refine ⟨⟨h0.mono fun x h => Or.inr ⟨Complex.slitPlane_ne_zero h, 0, by simp⟩,
-      h0.mono fun x h => Or.inl h, h1.mono fun x h => Or.inr ⟨fun h' => h ?_, 0, by simp⟩⟩,
-      h0.mono fun x h => Or.inl h, 2, (intValue?_eq_some_iff _ _).2 (by norm_num), by norm_num⟩
-    rw [← Complex.cpow_ofNat_inv_pow x 2, eq_neg_of_add_eq_zero_right h']
-    norm_num
-  obtain ⟨Φ, hΦ⟩ : ∃ Φ : String → ℂ → ℂ, ∀ i ∈ rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder.integrals,
-      HasDerivAt (Φ i.1) (evalWithPowers FieldInterpretation.complex PowerExtension.complex
-        (Function.update env "x" Complex.I) i.2) Complex.I := by
-    refine ⟨fun _ v => evalWithPowers FieldInterpretation.complex PowerExtension.complex (Function.update env "x" Complex.I)
-      ((rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder.integrals.map Prod.snd).headD (.int 0)) * v, fun i
-        hi => ?_⟩
-    obtain rfl := List.mem_singleton.1 hi
-    exact ((hasDerivAt_id' _).const_mul _).congr_deriv (mul_one _)
   have hG := ((h.reduction_at rfl env (by constants_off_cuts [rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder, env]) hcs Complex.I hF).2 Φ hΦ).1.self_of_nhds
   simp [rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, env, PowerExtension.complex,
     FieldInterpretation.complex,
@@ -620,8 +582,8 @@ theorem OSR.Rubi.rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesB
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReduction_holds_complex : rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "e") (.app2 .add (.var "n") (.int 1)))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 2)))) (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReduction_holds_complex : rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "e") (.app2 .add (.var "n") (.int 1)))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 2)))) (.int 1))) (.int 0))]
     (by simp [rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReduction, rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder, rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate, rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionDenominator]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)) (by simp [rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReduction])
@@ -646,10 +608,10 @@ theorem OSR.Rubi.rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesB
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder_holds_complex
+    rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReduction_holds_real : rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "e") (.app2 .add (.var "n") (.int 1)))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 2)))) (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReduction_holds_real : rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "e") (.app2 .add (.var "n") (.int 1)))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 2)))) (.int 1))) (.int 0))]
     (by simp [rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReduction, rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder, rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionNondegenerate, rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionDenominator]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)) (by simp [rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReduction])
@@ -673,7 +635,7 @@ theorem OSR.Rubi.rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesB
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder_holds_real
+    rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReduction_holds_real_integer_exponents : rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionIntegerExponentsAnyOrder) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "e") (.app2 .add (.var "n") (.int 1)))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 2)))) (.int 1))) (.int 0))]
@@ -736,7 +698,7 @@ theorem rubi01_01_03_04Version4_16Rule051XPowerOverTwoSqrtsOfBinomialExpansion_h
 
 theorem rubi01_01_03_04Version4_16Rule051XPowerOverTwoSqrtsOfBinomialExpansion_holds_real : rubi01_01_03_04Version4_16Rule051XPowerOverTwoSqrtsOfBinomialExpansion.HoldsForAllExponents .real := rubi01_01_03_04Version4_16Rule051XPowerOverTwoSqrtsOfBinomialExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_03_04Version4_16Rule051XPowerOverTwoSqrtsOfBinomialExpansion_holds_complex : rubi01_01_03_04Version4_16Rule051XPowerOverTwoSqrtsOfBinomialExpansion.HoldsForAllExponents .complex := rubi01_01_03_04Version4_16Rule051XPowerOverTwoSqrtsOfBinomialExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_03_04Version4_16Rule051XPowerOverTwoSqrtsOfBinomialExpansion_holds_complex : rubi01_01_03_04Version4_16Rule051XPowerOverTwoSqrtsOfBinomialExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_03_04Version4_16Rule051XPowerOverTwoSqrtsOfBinomialExpansion_holds_of_laws InterpretationLaws.complex
 
 end
 

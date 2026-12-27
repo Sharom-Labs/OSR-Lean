@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_05.StatedRules005To029AndUnreleasedRules023To029
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.ReductionScale
@@ -88,7 +90,7 @@ theorem rubi07_02_05Rule005PolynomialTimesLinearInArccoshByParts_holds_of_laws [
        field_simp
        ring)
 
-theorem rubi07_02_05Rule005PolynomialTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule005PolynomialTimesLinearInArccoshByParts.heads rubi07_02_05Rule005PolynomialTimesLinearInArccoshByParts .complex :=
+theorem rubi07_02_05Rule005PolynomialTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule005PolynomialTimesLinearInArccoshByParts.heads rubi07_02_05Rule005PolynomialTimesLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05Rule005PolynomialTimesLinearInArccoshByParts.heads], fun E _ => ⟨Section07_02_05.branchCutsAreThin_one_sub_sq fun env v hv => by
       simp [rubi07_02_05Rule005PolynomialTimesLinearInArccoshByParts, DefinedWithPowers, evalWithPowers] at hv
       exact hv.2,
@@ -143,7 +145,7 @@ theorem rubi07_02_05Rule008PolynomialTimesLinearPowerTimesLinearInArccoshByParts
        field_simp
        ring)
 
-theorem rubi07_02_05Rule008PolynomialTimesLinearPowerTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule008PolynomialTimesLinearPowerTimesLinearInArccoshByParts.heads rubi07_02_05Rule008PolynomialTimesLinearPowerTimesLinearInArccoshByParts .complex :=
+theorem rubi07_02_05Rule008PolynomialTimesLinearPowerTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule008PolynomialTimesLinearPowerTimesLinearInArccoshByParts.heads rubi07_02_05Rule008PolynomialTimesLinearPowerTimesLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05Rule008PolynomialTimesLinearPowerTimesLinearInArccoshByParts.heads], fun E _ => ⟨Section07_02_05.branchCutsAreThin_one_sub_sq fun env v hv => by
       simp [rubi07_02_05Rule008PolynomialTimesLinearPowerTimesLinearInArccoshByParts, DefinedWithPowers, evalWithPowers] at hv
       exact hv.2,
@@ -198,7 +200,7 @@ theorem rubi07_02_05Rule027FunctionTimesLinearInArccoshByParts_holds_of_laws [Ch
        field_simp
        ring)
 
-theorem rubi07_02_05Rule027FunctionTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule027FunctionTimesLinearInArccoshByParts.heads rubi07_02_05Rule027FunctionTimesLinearInArccoshByParts .complex :=
+theorem rubi07_02_05Rule027FunctionTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule027FunctionTimesLinearInArccoshByParts.heads rubi07_02_05Rule027FunctionTimesLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05Rule027FunctionTimesLinearInArccoshByParts.heads], fun E _ => ⟨Section07_02_05.branchCutsAreThin_one_sub_sq fun env v hv => by
       simp [rubi07_02_05Rule027FunctionTimesLinearInArccoshByParts, DefinedWithPowers, evalWithPowers] at hv
       exact hv.2,
@@ -253,7 +255,7 @@ theorem rubi07_02_05UnreleasedRule023PolynomialTimesLinearInArccoshByParts_holds
        field_simp
        ring)
 
-theorem rubi07_02_05UnreleasedRule023PolynomialTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05UnreleasedRule023PolynomialTimesLinearInArccoshByParts.heads rubi07_02_05UnreleasedRule023PolynomialTimesLinearInArccoshByParts .complex :=
+theorem rubi07_02_05UnreleasedRule023PolynomialTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05UnreleasedRule023PolynomialTimesLinearInArccoshByParts.heads rubi07_02_05UnreleasedRule023PolynomialTimesLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05UnreleasedRule023PolynomialTimesLinearInArccoshByParts.heads], fun E _ => ⟨Section07_02_05.branchCutsAreThin_one_sub_sq fun env v hv => by
       simp [rubi07_02_05UnreleasedRule023PolynomialTimesLinearInArccoshByParts, DefinedWithPowers, evalWithPowers] at hv
       exact hv.2,
@@ -308,7 +310,7 @@ theorem rubi07_02_05UnreleasedRule024PolynomialTimesLinearPowerTimesLinearInArcc
        field_simp
        ring)
 
-theorem rubi07_02_05UnreleasedRule024PolynomialTimesLinearPowerTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05UnreleasedRule024PolynomialTimesLinearPowerTimesLinearInArccoshByParts.heads rubi07_02_05UnreleasedRule024PolynomialTimesLinearPowerTimesLinearInArccoshByParts .complex :=
+theorem rubi07_02_05UnreleasedRule024PolynomialTimesLinearPowerTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05UnreleasedRule024PolynomialTimesLinearPowerTimesLinearInArccoshByParts.heads rubi07_02_05UnreleasedRule024PolynomialTimesLinearPowerTimesLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05UnreleasedRule024PolynomialTimesLinearPowerTimesLinearInArccoshByParts.heads], fun E _ => ⟨Section07_02_05.branchCutsAreThin_one_sub_sq fun env v hv => by
       simp [rubi07_02_05UnreleasedRule024PolynomialTimesLinearPowerTimesLinearInArccoshByParts, DefinedWithPowers, evalWithPowers] at hv
       exact hv.2,
@@ -363,7 +365,7 @@ theorem rubi07_02_05UnreleasedRule029FunctionTimesLinearInArccoshByParts_holds_o
        field_simp
        ring)
 
-theorem rubi07_02_05UnreleasedRule029FunctionTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05UnreleasedRule029FunctionTimesLinearInArccoshByParts.heads rubi07_02_05UnreleasedRule029FunctionTimesLinearInArccoshByParts .complex :=
+theorem rubi07_02_05UnreleasedRule029FunctionTimesLinearInArccoshByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05UnreleasedRule029FunctionTimesLinearInArccoshByParts.heads rubi07_02_05UnreleasedRule029FunctionTimesLinearInArccoshByParts .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_05UnreleasedRule029FunctionTimesLinearInArccoshByParts.heads], fun E _ => ⟨Section07_02_05.branchCutsAreThin_one_sub_sq fun env v hv => by
       simp [rubi07_02_05UnreleasedRule029FunctionTimesLinearInArccoshByParts, DefinedWithPowers, evalWithPowers] at hv
       exact hv.2,

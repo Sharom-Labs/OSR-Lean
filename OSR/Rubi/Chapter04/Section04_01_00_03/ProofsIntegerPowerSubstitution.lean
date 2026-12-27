@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_03.StatedRules001To014
 public import OSR.Toolkit.SubstitutionDomain
 import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRule009CscPowerTimesSecPowerReduction -- shake: keep (proof discovery)
@@ -9,6 +10,7 @@ import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules005To006OfCscPowerAndSec
 import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules007To008OfCscPowerAndSecPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules011To013OfCscPowerAndSecPowerByRewriting -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules014To020OfPowersOfSecAndCsc -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
@@ -55,6 +57,6 @@ theorem rubi04_01_00_03Rule002CscPowerTimesSecPowerSubstitution_holds_of_laws {�
   generalize (I.cos (e + f * x))⁻¹ = D at *
   field_simp
 
-theorem rubi04_01_00_03Rule002CscPowerTimesSecPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_00_03Rule002CscPowerTimesSecPowerSubstitution .complex := rubi04_01_00_03Rule002CscPowerTimesSecPowerSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
+theorem rubi04_01_00_03Rule002CscPowerTimesSecPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_00_03Rule002CscPowerTimesSecPowerSubstitution .complex := .of_off_all_cuts (by decide) <| rubi04_01_00_03Rule002CscPowerTimesSecPowerSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 end OSR.Rubi

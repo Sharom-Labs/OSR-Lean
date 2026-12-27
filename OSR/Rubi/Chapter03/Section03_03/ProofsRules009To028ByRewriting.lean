@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To013WithPowersOfLinearInLogOfLinear
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules004To053
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules014To039OfLinearInLogOfLinearTimesXPowersOrLog
@@ -7,6 +8,7 @@ public import OSR.Rubi.Chapter03.Section03_03.StatedRules016To062AndUnreleasedRu
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.OppositeRoots
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.LawsWithHeads
@@ -33,7 +35,7 @@ theorem rubi03_03Rule021BinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriti
 
 theorem rubi03_03Rule021BinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_real : rubi03_03Rule021BinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponents .real := rubi03_03Rule021BinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_of_laws _ _
 
-theorem rubi03_03Rule021BinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_complex : rubi03_03Rule021BinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponents .complex := rubi03_03Rule021BinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_of_laws _ _
+theorem rubi03_03Rule021BinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_complex : rubi03_03Rule021BinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi03_03Rule021BinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_of_laws _ _
 
 /-- RUBI 3.3 #19: the same function, with its factors in another order. -/
 theorem rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewriting_holds_of_laws {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I) :
@@ -45,7 +47,7 @@ theorem rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewriting_holds_of_laws 
 
 theorem rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewriting_holds_real : rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewriting.HoldsForAllExponents .real := rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewriting_holds_of_laws _ _
 
-theorem rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewriting_holds_complex : rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewriting.HoldsForAllExponents .complex := rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewriting_holds_of_laws _ _
+theorem rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewriting_holds_complex : rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi03_03Rule022XPowerTimesLogOfLinearOverLinearRewriting_holds_of_laws _ _
 
 /-- RUBI 3.3 #23: the same function, with its factors in another order. -/
 theorem rubi03_03Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_of_laws {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I) :
@@ -57,7 +59,7 @@ theorem rubi03_03Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearP
 
 theorem rubi03_03Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_real : rubi03_03Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponents .real := rubi03_03Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_of_laws _ _
 
-theorem rubi03_03Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_complex : rubi03_03Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponents .complex := rubi03_03Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_of_laws _ _
+theorem rubi03_03Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_complex : rubi03_03Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi03_03Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_of_laws _ _
 
 /-- RUBI 3.3 #9: integration by parts with `(d + e x)/(f + g x)`. -/
 theorem rubi03_03Rule009PowerOfLinearInLogOfLinearPowerOverLinearSquaredReduction_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P) (L : LogDerivativeLaws I) :
@@ -95,8 +97,8 @@ theorem rubi03_03Rule009PowerOfLinearInLogOfLinearPowerOverLinearSquaredReductio
   ⟨by simp [AllHeadsHaveMeaning, rubi03_03Rule009PowerOfLinearInLogOfLinearPowerOverLinearSquaredReduction.heads], fun E _ => rubi03_03Rule009PowerOfLinearInLogOfLinearPowerOverLinearSquaredReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi03_03Rule009PowerOfLinearInLogOfLinearPowerOverLinearSquaredReduction_holds_complex : rubi03_03Rule009PowerOfLinearInLogOfLinearPowerOverLinearSquaredReduction.HoldsForAllExponentsWithHeads rubi03_03Rule009PowerOfLinearInLogOfLinearPowerOverLinearSquaredReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule009PowerOfLinearInLogOfLinearPowerOverLinearSquaredReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi03_03Rule009PowerOfLinearInLogOfLinearPowerOverLinearSquaredReduction_holds_complex : rubi03_03Rule009PowerOfLinearInLogOfLinearPowerOverLinearSquaredReduction.HoldsForAllExponentsWithHeads rubi03_03Rule009PowerOfLinearInLogOfLinearPowerOverLinearSquaredReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule009PowerOfLinearInLogOfLinearPowerOverLinearSquaredReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_03Rule009PowerOfLinearInLogOfLinearPowerOverLinearSquaredReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (LogDerivativeLaws.complex_away_from_log_cut E)
 
 /-- RUBI 3.3 #53: integration by parts with the integral of `1/√(f1 f2 + g1 g2 x²)`. -/
@@ -131,8 +133,8 @@ theorem rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByParts_hold
     fun E _ => rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByParts_holds_of_laws (InterpretationLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E) (OppositeRoots.realWithHeads E)⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByParts_holds_complex : rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByParts.HoldsForAllExponentsWithHeads rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByParts.heads .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByParts.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByParts_holds_complex : rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByParts.HoldsForAllExponentsWithHeads rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByParts.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByParts.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByParts_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) (OppositeRoots.complex_away_from_log_cut E)
 
 /-- RUBI 3.3 #17: the factor `√w/(√u √v)` with `u v = f1 f2 w` is locally constant. -/
@@ -176,8 +178,8 @@ theorem rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting_br
   exact mul_ne_zero h2 h3
 
 /-- Off the branch cut of the new root, over ℂ. -/
-theorem rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting_holds_complex : rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.HoldsForAllExponentsWithHeads rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.heads .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.heads]) rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting_holds_complex : rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.HoldsForAllExponentsWithHeads rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.heads]) rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (fun _ h => h) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting]))
 
 /-- RUBI 3.3 #17 for `f1 f2 > 0`, over ℝ. -/

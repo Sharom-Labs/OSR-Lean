@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules077To111AndUnreleasedRule090OfExpOfPowersOfLinearInLogAndGeneralForms
 public import OSR.Toolkit.IntegralCutPointInstances
 import OSR.FractionalPower.WithExt
@@ -34,8 +35,8 @@ def rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut :
 
 noncomputable def rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut.heads : List HeadSemantics := []
 
-theorem rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut.heads rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut .complex := by
+theorem rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut.heads rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut.heads], fun E _ => ?_⟩
   refine reductionHoldsForAllExponents_of_locally_constant_factor (by decide) fun env hcs t hF => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -83,8 +84,8 @@ def rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriti
 
 noncomputable def rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut.heads : List HeadSemantics := []
 
-theorem rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut.heads rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut .complex := by
+theorem rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut.heads rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut.heads], fun E _ => ?_⟩
   refine reductionHoldsForAllExponents_of_locally_constant_factor (by decide) fun env hcs t hF => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -151,6 +152,17 @@ theorem rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRew
   · filter_upwards [hF] with v h1
     simp [(hu v (key v h1.1).1 h1.2.1.1).1, h1.2.1.1, h1.2.1.2, hck, hL, hhm, hem, hem0]
     exact ⟨(hu v (key v h1.1).1 h1.2.1.1).1, ⟨hck, hem⟩, rfl⟩
+
+open OSR.Calculus in
+/-- `rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCutWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut.withConstantsOffCut with id := "integration.rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCutWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCutWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCutWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut.heads
+
+theorem rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCutWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCutWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCutWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut.heads]) rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut_holds_off_all_cuts
 
 def logSquareSample (s : String) : ℂ :=
   if s = "c" then -1 else if s = "F" then (Real.exp 1 : ℂ) else 1

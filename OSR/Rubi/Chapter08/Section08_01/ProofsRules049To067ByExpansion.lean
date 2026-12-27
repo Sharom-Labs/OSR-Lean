@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_01.StatedRules049To055OfErfErfcAndErfiOfLinearInLog
 public import OSR.Rubi.Chapter08.Section08_01.StatedRules056To067OfSinCosSinhOrCoshTimesErfErfcAndErfi
 public import OSR.Toolkit.ErrorIntegrals
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCutLogarithm
@@ -220,7 +222,7 @@ theorem rubi08_01Rule056SinOfQuadraticBinomialTimesErfExpansion_holds_of_laws (K
   ring
 
 /-- RUBI 8.1 #56, over ℂ. -/
-theorem rubi08_01Rule056SinOfQuadraticBinomialTimesErfExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule056SinOfQuadraticBinomialTimesErfExpansion.heads rubi08_01Rule056SinOfQuadraticBinomialTimesErfExpansion .complex :=
+theorem rubi08_01Rule056SinOfQuadraticBinomialTimesErfExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule056SinOfQuadraticBinomialTimesErfExpansion.heads rubi08_01Rule056SinOfQuadraticBinomialTimesErfExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule056SinOfQuadraticBinomialTimesErfExpansion.heads, Heads.imaginaryUnit, Heads.erf], fun E hE => rubi08_01Rule056SinOfQuadraticBinomialTimesErfExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_01Rule056SinOfQuadraticBinomialTimesErfExpansion.heads]) hE) (imaginaryUnit_complex (by simp [rubi08_01Rule056SinOfQuadraticBinomialTimesErfExpansion.heads]) hE).1 (imaginaryUnit_complex (by simp [rubi08_01Rule056SinOfQuadraticBinomialTimesErfExpansion.heads]) hE).2 complex_sin_exp⟩
 
@@ -242,7 +244,7 @@ theorem rubi08_01Rule057SinOfQuadraticBinomialTimesErfcExpansion_holds_of_laws (
   ring
 
 /-- RUBI 8.1 #57, over ℂ. -/
-theorem rubi08_01Rule057SinOfQuadraticBinomialTimesErfcExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule057SinOfQuadraticBinomialTimesErfcExpansion.heads rubi08_01Rule057SinOfQuadraticBinomialTimesErfcExpansion .complex :=
+theorem rubi08_01Rule057SinOfQuadraticBinomialTimesErfcExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule057SinOfQuadraticBinomialTimesErfcExpansion.heads rubi08_01Rule057SinOfQuadraticBinomialTimesErfcExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule057SinOfQuadraticBinomialTimesErfcExpansion.heads, Heads.imaginaryUnit, Heads.erfc], fun E hE => rubi08_01Rule057SinOfQuadraticBinomialTimesErfcExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (ErfcHeadHasItsMeaning.complex (by simp [rubi08_01Rule057SinOfQuadraticBinomialTimesErfcExpansion.heads]) hE) (imaginaryUnit_complex (by simp [rubi08_01Rule057SinOfQuadraticBinomialTimesErfcExpansion.heads]) hE).1 (imaginaryUnit_complex (by simp [rubi08_01Rule057SinOfQuadraticBinomialTimesErfcExpansion.heads]) hE).2 complex_sin_exp⟩
 
@@ -264,7 +266,7 @@ theorem rubi08_01Rule058SinOfQuadraticBinomialTimesErfiExpansion_holds_of_laws (
   ring
 
 /-- RUBI 8.1 #58, over ℂ. -/
-theorem rubi08_01Rule058SinOfQuadraticBinomialTimesErfiExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule058SinOfQuadraticBinomialTimesErfiExpansion.heads rubi08_01Rule058SinOfQuadraticBinomialTimesErfiExpansion .complex :=
+theorem rubi08_01Rule058SinOfQuadraticBinomialTimesErfiExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule058SinOfQuadraticBinomialTimesErfiExpansion.heads rubi08_01Rule058SinOfQuadraticBinomialTimesErfiExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule058SinOfQuadraticBinomialTimesErfiExpansion.heads, Heads.imaginaryUnit, Heads.erfi], fun E hE => rubi08_01Rule058SinOfQuadraticBinomialTimesErfiExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (ErfiHeadHasItsMeaning.complex (by simp [rubi08_01Rule058SinOfQuadraticBinomialTimesErfiExpansion.heads]) hE) (imaginaryUnit_complex (by simp [rubi08_01Rule058SinOfQuadraticBinomialTimesErfiExpansion.heads]) hE).1 (imaginaryUnit_complex (by simp [rubi08_01Rule058SinOfQuadraticBinomialTimesErfiExpansion.heads]) hE).2 complex_sin_exp⟩
 
@@ -286,7 +288,7 @@ theorem rubi08_01Rule059CosOfQuadraticBinomialTimesErfExpansion_holds_of_laws (K
   ring
 
 /-- RUBI 8.1 #59, over ℂ. -/
-theorem rubi08_01Rule059CosOfQuadraticBinomialTimesErfExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule059CosOfQuadraticBinomialTimesErfExpansion.heads rubi08_01Rule059CosOfQuadraticBinomialTimesErfExpansion .complex :=
+theorem rubi08_01Rule059CosOfQuadraticBinomialTimesErfExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule059CosOfQuadraticBinomialTimesErfExpansion.heads rubi08_01Rule059CosOfQuadraticBinomialTimesErfExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule059CosOfQuadraticBinomialTimesErfExpansion.heads, Heads.imaginaryUnit, Heads.erf], fun E hE => rubi08_01Rule059CosOfQuadraticBinomialTimesErfExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_01Rule059CosOfQuadraticBinomialTimesErfExpansion.heads]) hE) (imaginaryUnit_complex (by simp [rubi08_01Rule059CosOfQuadraticBinomialTimesErfExpansion.heads]) hE).1 (imaginaryUnit_complex (by simp [rubi08_01Rule059CosOfQuadraticBinomialTimesErfExpansion.heads]) hE).2 complex_cos_exp⟩
 
@@ -308,7 +310,7 @@ theorem rubi08_01Rule060CosOfQuadraticBinomialTimesErfcExpansion_holds_of_laws (
   ring
 
 /-- RUBI 8.1 #60, over ℂ. -/
-theorem rubi08_01Rule060CosOfQuadraticBinomialTimesErfcExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule060CosOfQuadraticBinomialTimesErfcExpansion.heads rubi08_01Rule060CosOfQuadraticBinomialTimesErfcExpansion .complex :=
+theorem rubi08_01Rule060CosOfQuadraticBinomialTimesErfcExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule060CosOfQuadraticBinomialTimesErfcExpansion.heads rubi08_01Rule060CosOfQuadraticBinomialTimesErfcExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule060CosOfQuadraticBinomialTimesErfcExpansion.heads, Heads.imaginaryUnit, Heads.erfc], fun E hE => rubi08_01Rule060CosOfQuadraticBinomialTimesErfcExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (ErfcHeadHasItsMeaning.complex (by simp [rubi08_01Rule060CosOfQuadraticBinomialTimesErfcExpansion.heads]) hE) (imaginaryUnit_complex (by simp [rubi08_01Rule060CosOfQuadraticBinomialTimesErfcExpansion.heads]) hE).1 (imaginaryUnit_complex (by simp [rubi08_01Rule060CosOfQuadraticBinomialTimesErfcExpansion.heads]) hE).2 complex_cos_exp⟩
 
@@ -330,7 +332,7 @@ theorem rubi08_01Rule061CosOfQuadraticBinomialTimesErfiExpansion_holds_of_laws (
   ring
 
 /-- RUBI 8.1 #61, over ℂ. -/
-theorem rubi08_01Rule061CosOfQuadraticBinomialTimesErfiExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule061CosOfQuadraticBinomialTimesErfiExpansion.heads rubi08_01Rule061CosOfQuadraticBinomialTimesErfiExpansion .complex :=
+theorem rubi08_01Rule061CosOfQuadraticBinomialTimesErfiExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule061CosOfQuadraticBinomialTimesErfiExpansion.heads rubi08_01Rule061CosOfQuadraticBinomialTimesErfiExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule061CosOfQuadraticBinomialTimesErfiExpansion.heads, Heads.imaginaryUnit, Heads.erfi], fun E hE => rubi08_01Rule061CosOfQuadraticBinomialTimesErfiExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (ErfiHeadHasItsMeaning.complex (by simp [rubi08_01Rule061CosOfQuadraticBinomialTimesErfiExpansion.heads]) hE) (imaginaryUnit_complex (by simp [rubi08_01Rule061CosOfQuadraticBinomialTimesErfiExpansion.heads]) hE).1 (imaginaryUnit_complex (by simp [rubi08_01Rule061CosOfQuadraticBinomialTimesErfiExpansion.heads]) hE).2 complex_cos_exp⟩
 
@@ -354,7 +356,7 @@ theorem rubi08_01Rule062SinhOfQuadraticBinomialTimesErfExpansion_holds_real : Ca
     (ErfHeadHasItsMeaning.real (by simp [rubi08_01Rule062SinhOfQuadraticBinomialTimesErfExpansion.heads]) hE)⟩
 
 /-- RUBI 8.1 #62, over ℂ. -/
-theorem rubi08_01Rule062SinhOfQuadraticBinomialTimesErfExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule062SinhOfQuadraticBinomialTimesErfExpansion.heads rubi08_01Rule062SinhOfQuadraticBinomialTimesErfExpansion .complex :=
+theorem rubi08_01Rule062SinhOfQuadraticBinomialTimesErfExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule062SinhOfQuadraticBinomialTimesErfExpansion.heads rubi08_01Rule062SinhOfQuadraticBinomialTimesErfExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule062SinhOfQuadraticBinomialTimesErfExpansion.heads, Heads.erf], fun E hE => rubi08_01Rule062SinhOfQuadraticBinomialTimesErfExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_01Rule062SinhOfQuadraticBinomialTimesErfExpansion.heads]) hE)⟩
 
@@ -378,7 +380,7 @@ theorem rubi08_01Rule063SinhOfQuadraticBinomialTimesErfcExpansion_holds_real : C
     (ErfcHeadHasItsMeaning.real (by simp [rubi08_01Rule063SinhOfQuadraticBinomialTimesErfcExpansion.heads]) hE)⟩
 
 /-- RUBI 8.1 #63, over ℂ. -/
-theorem rubi08_01Rule063SinhOfQuadraticBinomialTimesErfcExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule063SinhOfQuadraticBinomialTimesErfcExpansion.heads rubi08_01Rule063SinhOfQuadraticBinomialTimesErfcExpansion .complex :=
+theorem rubi08_01Rule063SinhOfQuadraticBinomialTimesErfcExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule063SinhOfQuadraticBinomialTimesErfcExpansion.heads rubi08_01Rule063SinhOfQuadraticBinomialTimesErfcExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule063SinhOfQuadraticBinomialTimesErfcExpansion.heads, Heads.erfc], fun E hE => rubi08_01Rule063SinhOfQuadraticBinomialTimesErfcExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
     (ErfcHeadHasItsMeaning.complex (by simp [rubi08_01Rule063SinhOfQuadraticBinomialTimesErfcExpansion.heads]) hE)⟩
 
@@ -402,7 +404,7 @@ theorem rubi08_01Rule064SinhOfQuadraticBinomialTimesErfiExpansion_holds_real : C
     (ErfiHeadHasItsMeaning.real (by simp [rubi08_01Rule064SinhOfQuadraticBinomialTimesErfiExpansion.heads]) hE)⟩
 
 /-- RUBI 8.1 #64, over ℂ. -/
-theorem rubi08_01Rule064SinhOfQuadraticBinomialTimesErfiExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule064SinhOfQuadraticBinomialTimesErfiExpansion.heads rubi08_01Rule064SinhOfQuadraticBinomialTimesErfiExpansion .complex :=
+theorem rubi08_01Rule064SinhOfQuadraticBinomialTimesErfiExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule064SinhOfQuadraticBinomialTimesErfiExpansion.heads rubi08_01Rule064SinhOfQuadraticBinomialTimesErfiExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule064SinhOfQuadraticBinomialTimesErfiExpansion.heads, Heads.erfi], fun E hE => rubi08_01Rule064SinhOfQuadraticBinomialTimesErfiExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
     (ErfiHeadHasItsMeaning.complex (by simp [rubi08_01Rule064SinhOfQuadraticBinomialTimesErfiExpansion.heads]) hE)⟩
 
@@ -426,7 +428,7 @@ theorem rubi08_01Rule065CoshOfQuadraticBinomialTimesErfExpansion_holds_real : Ca
     (ErfHeadHasItsMeaning.real (by simp [rubi08_01Rule065CoshOfQuadraticBinomialTimesErfExpansion.heads]) hE)⟩
 
 /-- RUBI 8.1 #65, over ℂ. -/
-theorem rubi08_01Rule065CoshOfQuadraticBinomialTimesErfExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule065CoshOfQuadraticBinomialTimesErfExpansion.heads rubi08_01Rule065CoshOfQuadraticBinomialTimesErfExpansion .complex :=
+theorem rubi08_01Rule065CoshOfQuadraticBinomialTimesErfExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule065CoshOfQuadraticBinomialTimesErfExpansion.heads rubi08_01Rule065CoshOfQuadraticBinomialTimesErfExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule065CoshOfQuadraticBinomialTimesErfExpansion.heads, Heads.erf], fun E hE => rubi08_01Rule065CoshOfQuadraticBinomialTimesErfExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_01Rule065CoshOfQuadraticBinomialTimesErfExpansion.heads]) hE)⟩
 
@@ -450,7 +452,7 @@ theorem rubi08_01Rule066CoshOfQuadraticBinomialTimesErfcExpansion_holds_real : C
     (ErfcHeadHasItsMeaning.real (by simp [rubi08_01Rule066CoshOfQuadraticBinomialTimesErfcExpansion.heads]) hE)⟩
 
 /-- RUBI 8.1 #66, over ℂ. -/
-theorem rubi08_01Rule066CoshOfQuadraticBinomialTimesErfcExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule066CoshOfQuadraticBinomialTimesErfcExpansion.heads rubi08_01Rule066CoshOfQuadraticBinomialTimesErfcExpansion .complex :=
+theorem rubi08_01Rule066CoshOfQuadraticBinomialTimesErfcExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule066CoshOfQuadraticBinomialTimesErfcExpansion.heads rubi08_01Rule066CoshOfQuadraticBinomialTimesErfcExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule066CoshOfQuadraticBinomialTimesErfcExpansion.heads, Heads.erfc], fun E hE => rubi08_01Rule066CoshOfQuadraticBinomialTimesErfcExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
     (ErfcHeadHasItsMeaning.complex (by simp [rubi08_01Rule066CoshOfQuadraticBinomialTimesErfcExpansion.heads]) hE)⟩
 
@@ -474,7 +476,7 @@ theorem rubi08_01Rule067CoshOfQuadraticBinomialTimesErfiExpansion_holds_real : C
     (ErfiHeadHasItsMeaning.real (by simp [rubi08_01Rule067CoshOfQuadraticBinomialTimesErfiExpansion.heads]) hE)⟩
 
 /-- RUBI 8.1 #67, over ℂ. -/
-theorem rubi08_01Rule067CoshOfQuadraticBinomialTimesErfiExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule067CoshOfQuadraticBinomialTimesErfiExpansion.heads rubi08_01Rule067CoshOfQuadraticBinomialTimesErfiExpansion .complex :=
+theorem rubi08_01Rule067CoshOfQuadraticBinomialTimesErfiExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule067CoshOfQuadraticBinomialTimesErfiExpansion.heads rubi08_01Rule067CoshOfQuadraticBinomialTimesErfiExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule067CoshOfQuadraticBinomialTimesErfiExpansion.heads, Heads.erfi], fun E hE => rubi08_01Rule067CoshOfQuadraticBinomialTimesErfiExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
     (ErfiHeadHasItsMeaning.complex (by simp [rubi08_01Rule067CoshOfQuadraticBinomialTimesErfiExpansion.heads]) hE)⟩
 
@@ -487,8 +489,8 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- `rubi08_01Rule049ErfOfLinearInLogOfXPowerReduction` over ℂ, off the branch cuts. -/
-theorem rubi08_01Rule049ErfOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule049ErfOfLinearInLogOfXPowerReduction.heads rubi08_01Rule049ErfOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_01Rule049ErfOfLinearInLogOfXPowerReduction.heads, Heads.erf])
+theorem rubi08_01Rule049ErfOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule049ErfOfLinearInLogOfXPowerReduction.heads rubi08_01Rule049ErfOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_01Rule049ErfOfLinearInLogOfXPowerReduction.heads, Heads.erf])
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_01Rule049ErfOfLinearInLogOfXPowerReduction]) (by simp [rubi08_01Rule049ErfOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let L := InterpretationLaws.complex_away_from_log_cut E
@@ -497,8 +499,8 @@ theorem rubi08_01Rule049ErfOfLinearInLogOfXPowerReduction_holds_complex : Calcul
       rubi08_01Rule049ErfOfLinearInLogOfXPowerReduction_holds_of_laws L.pow L.fn (LogDerivativeLaws.complex_away_from_log_cut E) ⟨S.sin_neg, S.cos_neg, S.pi_ne, S.rootPi, S.rootPi_ne, S.rootPi_sq, S.lt_int⟩ ⟨H.head, H.dom, H.deriv⟩
 
 /-- `rubi08_01Rule050ErfcOfLinearInLogOfXPowerReduction` over ℂ, off the branch cuts. -/
-theorem rubi08_01Rule050ErfcOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule050ErfcOfLinearInLogOfXPowerReduction.heads rubi08_01Rule050ErfcOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_01Rule050ErfcOfLinearInLogOfXPowerReduction.heads, Heads.erfc])
+theorem rubi08_01Rule050ErfcOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule050ErfcOfLinearInLogOfXPowerReduction.heads rubi08_01Rule050ErfcOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_01Rule050ErfcOfLinearInLogOfXPowerReduction.heads, Heads.erfc])
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_01Rule050ErfcOfLinearInLogOfXPowerReduction]) (by simp [rubi08_01Rule050ErfcOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let L := InterpretationLaws.complex_away_from_log_cut E
@@ -507,8 +509,8 @@ theorem rubi08_01Rule050ErfcOfLinearInLogOfXPowerReduction_holds_complex : Calcu
       rubi08_01Rule050ErfcOfLinearInLogOfXPowerReduction_holds_of_laws L.pow L.fn (LogDerivativeLaws.complex_away_from_log_cut E) ⟨S.sin_neg, S.cos_neg, S.pi_ne, S.rootPi, S.rootPi_ne, S.rootPi_sq, S.lt_int⟩ ⟨H.head, H.dom, H.deriv⟩
 
 /-- `rubi08_01Rule051ErfiOfLinearInLogOfXPowerReduction` over ℂ, off the branch cuts. -/
-theorem rubi08_01Rule051ErfiOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule051ErfiOfLinearInLogOfXPowerReduction.heads rubi08_01Rule051ErfiOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_01Rule051ErfiOfLinearInLogOfXPowerReduction.heads, Heads.erfi])
+theorem rubi08_01Rule051ErfiOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule051ErfiOfLinearInLogOfXPowerReduction.heads rubi08_01Rule051ErfiOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_01Rule051ErfiOfLinearInLogOfXPowerReduction.heads, Heads.erfi])
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_01Rule051ErfiOfLinearInLogOfXPowerReduction]) (by simp [rubi08_01Rule051ErfiOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let L := InterpretationLaws.complex_away_from_log_cut E
@@ -517,8 +519,8 @@ theorem rubi08_01Rule051ErfiOfLinearInLogOfXPowerReduction_holds_complex : Calcu
       rubi08_01Rule051ErfiOfLinearInLogOfXPowerReduction_holds_of_laws L.pow (LogDerivativeLaws.complex_away_from_log_cut E) ⟨S.sin_neg, S.cos_neg, S.pi_ne, S.rootPi, S.rootPi_ne, S.rootPi_sq, S.lt_int⟩ ⟨H.head, H.dom, H.deriv⟩
 
 /-- `rubi08_01Rule053XPowerTimesErfOfLinearInLogOfXPowerReduction` over ℂ, off the branch cuts. -/
-theorem rubi08_01Rule053XPowerTimesErfOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule053XPowerTimesErfOfLinearInLogOfXPowerReduction.heads rubi08_01Rule053XPowerTimesErfOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_01Rule053XPowerTimesErfOfLinearInLogOfXPowerReduction.heads, Heads.erf])
+theorem rubi08_01Rule053XPowerTimesErfOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule053XPowerTimesErfOfLinearInLogOfXPowerReduction.heads rubi08_01Rule053XPowerTimesErfOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_01Rule053XPowerTimesErfOfLinearInLogOfXPowerReduction.heads, Heads.erf])
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_01Rule053XPowerTimesErfOfLinearInLogOfXPowerReduction]) (by simp [rubi08_01Rule053XPowerTimesErfOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let L := InterpretationLaws.complex_away_from_log_cut E
@@ -527,8 +529,8 @@ theorem rubi08_01Rule053XPowerTimesErfOfLinearInLogOfXPowerReduction_holds_compl
       rubi08_01Rule053XPowerTimesErfOfLinearInLogOfXPowerReduction_holds_of_laws L.pow L.fn (LogDerivativeLaws.complex_away_from_log_cut E) ⟨S.sin_neg, S.cos_neg, S.pi_ne, S.rootPi, S.rootPi_ne, S.rootPi_sq, S.lt_int⟩ ⟨H.head, H.dom, H.deriv⟩
 
 /-- `rubi08_01Rule054XPowerTimesErfcOfLinearInLogOfXPowerReduction` over ℂ, off the branch cuts. -/
-theorem rubi08_01Rule054XPowerTimesErfcOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule054XPowerTimesErfcOfLinearInLogOfXPowerReduction.heads rubi08_01Rule054XPowerTimesErfcOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_01Rule054XPowerTimesErfcOfLinearInLogOfXPowerReduction.heads, Heads.erfc])
+theorem rubi08_01Rule054XPowerTimesErfcOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule054XPowerTimesErfcOfLinearInLogOfXPowerReduction.heads rubi08_01Rule054XPowerTimesErfcOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_01Rule054XPowerTimesErfcOfLinearInLogOfXPowerReduction.heads, Heads.erfc])
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_01Rule054XPowerTimesErfcOfLinearInLogOfXPowerReduction]) (by simp [rubi08_01Rule054XPowerTimesErfcOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let L := InterpretationLaws.complex_away_from_log_cut E
@@ -537,8 +539,8 @@ theorem rubi08_01Rule054XPowerTimesErfcOfLinearInLogOfXPowerReduction_holds_comp
       rubi08_01Rule054XPowerTimesErfcOfLinearInLogOfXPowerReduction_holds_of_laws L.pow L.fn (LogDerivativeLaws.complex_away_from_log_cut E) ⟨S.sin_neg, S.cos_neg, S.pi_ne, S.rootPi, S.rootPi_ne, S.rootPi_sq, S.lt_int⟩ ⟨H.head, H.dom, H.deriv⟩
 
 /-- `rubi08_01Rule055XPowerTimesErfiOfLinearInLogOfXPowerReduction` over ℂ, off the branch cuts. -/
-theorem rubi08_01Rule055XPowerTimesErfiOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule055XPowerTimesErfiOfLinearInLogOfXPowerReduction.heads rubi08_01Rule055XPowerTimesErfiOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_01Rule055XPowerTimesErfiOfLinearInLogOfXPowerReduction.heads, Heads.erfi])
+theorem rubi08_01Rule055XPowerTimesErfiOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule055XPowerTimesErfiOfLinearInLogOfXPowerReduction.heads rubi08_01Rule055XPowerTimesErfiOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_01Rule055XPowerTimesErfiOfLinearInLogOfXPowerReduction.heads, Heads.erfi])
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_01Rule055XPowerTimesErfiOfLinearInLogOfXPowerReduction]) (by simp [rubi08_01Rule055XPowerTimesErfiOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let L := InterpretationLaws.complex_away_from_log_cut E

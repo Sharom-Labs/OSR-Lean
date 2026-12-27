@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedRules001To010AndVersion4_16Rules001To008
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.ComplexSquareRoots
@@ -80,10 +81,10 @@ theorem rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut_on_slit (
   subst e1 e2
   ring
 
-theorem rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut.heads
+theorem rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut.heads
       rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut.heads])
     (fun E => branchCutsAreThin_x E _ _) (.inl rfl) fun E => ?_
   exact rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex

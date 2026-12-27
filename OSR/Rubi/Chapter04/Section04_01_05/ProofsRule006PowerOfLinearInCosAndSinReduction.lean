@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_05.StatedRules001To043
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
@@ -381,9 +383,11 @@ theorem rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate_holds_
 theorem rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate_holds_real : rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate.HoldsForAllExponents .real :=
   rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate_holds_complex : rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate_holds_off_all_cuts : rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate_holds_complex : rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -413,8 +417,8 @@ theorem OSR.Rubi.rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction_holds_comp
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction_holds_complex : rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2)))) (.int 0))]
+theorem OSR.Rubi.rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction_holds_complex : rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2)))) (.int 0))]
     (by simp [rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction, rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0)) (by simp [rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction])
@@ -431,10 +435,10 @@ theorem OSR.Rubi.rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction_holds_comp
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate_holds_complex
+    rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction_holds_real : rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2)))) (.int 0))]
+theorem OSR.Rubi.rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction_holds_real : rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2)))) (.int 0))]
     (by simp [rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction, rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0)) (by simp [rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction])
@@ -450,7 +454,7 @@ theorem OSR.Rubi.rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction_holds_real
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate_holds_real
+    rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction_holds_real_integer_exponents : rubi04_01_05Rule006PowerOfLinearInCosAndSinReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_01_05Rule006PowerOfLinearInCosAndSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2)))) (.int 0))]

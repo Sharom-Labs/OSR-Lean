@@ -241,8 +241,8 @@ theorem holdsAwayFromExcludedPointsWithPowers_of_multiple_angles (L : Polynomial
   exact h
 
 /-- **A rule that with a sum for `f(z)^p` or `(a + b f(z))^p` holds over ℝ.** -/
-theorem holdsForAllExponentsWithHeads_real_of_multiple_angle_sum (e : Expr) (hr : IsMultipleAngleRewriting r e)
-    (he : e.isProduct = false := by rfl) : r.HoldsForAllExponentsWithHeads [Heads.multipleAngleSum] .real := by
+theorem holdsOffAllCutsWithHeads_real_of_multiple_angle_sum (e : Expr) (hr : IsMultipleAngleRewriting r e)
+    (he : e.isProduct = false := by rfl) : r.HoldsOffAllCutsWithHeads [Heads.multipleAngleSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.multipleAngleSum], fun E hE => ?_⟩
   rw [hr.offCutReal]
   exact holdsAwayFromExcludedPointsWithPowers_of_multiple_angles (PolynomialLawsNearPoint.realWithHeads E) (reads_cosine_real E)
@@ -250,8 +250,8 @@ theorem holdsForAllExponentsWithHeads_real_of_multiple_angle_sum (e : Expr) (hr 
     (fun h => absurd (he.symm.trans h) (by decide)) hr
 
 /-- **A rule that with a sum for `f(z)^p` or `(a + b f(z))^p` holds over ℂ.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_multiple_angle_sum (e : Expr) (hr : IsMultipleAngleRewriting r e)
-    (he : e.isProduct = false := by rfl) : r.HoldsForAllExponentsWithHeads [Heads.multipleAngleSum] .complex := by
+theorem holdsOffAllCutsWithHeads_complex_of_multiple_angle_sum (e : Expr) (hr : IsMultipleAngleRewriting r e)
+    (he : e.isProduct = false := by rfl) : r.HoldsOffAllCutsWithHeads [Heads.multipleAngleSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.multipleAngleSum], fun E hE => ?_⟩
   rw [hr.offCutComplex]
   exact holdsAwayFromExcludedPointsWithPowers_of_multiple_angles (PolynomialLawsNearPoint.complexWithHeads E) (reads_cosine_complex E)
@@ -259,8 +259,8 @@ theorem holdsForAllExponentsWithHeads_complex_of_multiple_angle_sum (e : Expr) (
     (fun h => absurd (he.symm.trans h) (by decide)) hr
 
 /-- **A rule that with a sum for `f(y)^m g(z)^n` holds over ℝ.** -/
-theorem holdsForAllExponentsWithHeads_real_of_multiple_angle_product_sum (e : Expr) (hr : IsMultipleAngleRewriting r e)
-    (he : e.isProduct = true := by rfl) : r.HoldsForAllExponentsWithHeads [Heads.multipleAngleProductSum] .real := by
+theorem holdsOffAllCutsWithHeads_real_of_multiple_angle_product_sum (e : Expr) (hr : IsMultipleAngleRewriting r e)
+    (he : e.isProduct = true := by rfl) : r.HoldsOffAllCutsWithHeads [Heads.multipleAngleProductSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.multipleAngleProductSum], fun E hE => ?_⟩
   rw [hr.offCutReal]
   exact holdsAwayFromExcludedPointsWithPowers_of_multiple_angles (PolynomialLawsNearPoint.realWithHeads E) (reads_cosine_real E)
@@ -268,8 +268,8 @@ theorem holdsForAllExponentsWithHeads_real_of_multiple_angle_product_sum (e : Ex
     (fun _ => hE Heads.multipleAngleProductSum (by simp) _ rfl) hr
 
 /-- **A rule that with a sum for `f(y)^m g(z)^n` holds over ℂ.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_multiple_angle_product_sum (e : Expr) (hr : IsMultipleAngleRewriting r e)
-    (he : e.isProduct = true := by rfl) : r.HoldsForAllExponentsWithHeads [Heads.multipleAngleProductSum] .complex := by
+theorem holdsOffAllCutsWithHeads_complex_of_multiple_angle_product_sum (e : Expr) (hr : IsMultipleAngleRewriting r e)
+    (he : e.isProduct = true := by rfl) : r.HoldsOffAllCutsWithHeads [Heads.multipleAngleProductSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.multipleAngleProductSum], fun E hE => ?_⟩
   rw [hr.offCutComplex]
   exact holdsAwayFromExcludedPointsWithPowers_of_multiple_angles (PolynomialLawsNearPoint.complexWithHeads E) (reads_cosine_complex E)
@@ -331,9 +331,9 @@ theorem holdsAwayFromExcludedPointsWithPowers_of_shifted_cosine_product (L : Pol
   exact h
 
 /-- **A rule for powers of two functions that are cosines of shifted angles holds over ℝ.** -/
-theorem holdsForAllExponentsWithHeads_real_of_shifted_cosine_product (F G Y Z : Expr) (p q : String)
+theorem holdsOffAllCutsWithHeads_real_of_shifted_cosine_product (F G Y Z : Expr) (p q : String)
     (hr : IsShiftedCosineProduct r F G Y Z p q) :
-    r.HoldsForAllExponentsWithHeads [Heads.multipleAngleProductSum, Heads.rewrites] .real := by
+    r.HoldsOffAllCutsWithHeads [Heads.multipleAngleProductSum, Heads.rewrites] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.multipleAngleProductSum, Heads.rewrites,
     Heads.rewritesSymbol], fun E hE => ?_⟩
   rw [hr.offCutReal]
@@ -342,9 +342,9 @@ theorem holdsForAllExponentsWithHeads_real_of_shifted_cosine_product (F G Y Z : 
     (hE Heads.multipleAngleProductSum (by simp) _ rfl) hr
 
 /-- **A rule for powers of two functions that are cosines of shifted angles holds over ℂ.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_shifted_cosine_product (F G Y Z : Expr) (p q : String)
+theorem holdsOffAllCutsWithHeads_complex_of_shifted_cosine_product (F G Y Z : Expr) (p q : String)
     (hr : IsShiftedCosineProduct r F G Y Z p q) :
-    r.HoldsForAllExponentsWithHeads [Heads.multipleAngleProductSum, Heads.rewrites] .complex := by
+    r.HoldsOffAllCutsWithHeads [Heads.multipleAngleProductSum, Heads.rewrites] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.multipleAngleProductSum, Heads.rewrites,
     Heads.rewritesSymbol], fun E hE => ?_⟩
   rw [hr.offCutComplex]

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_02.StatedRules010To018
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.SubstitutionDomain
 
@@ -52,6 +54,6 @@ theorem rubi01_03_02Rule016LinearOverSqrtQuarticSubstitution_holds_of_laws [Char
 
 theorem rubi01_03_02Rule016LinearOverSqrtQuarticSubstitution_holds_real : rubi01_03_02Rule016LinearOverSqrtQuarticSubstitution.HoldsForAllExponents .real := rubi01_03_02Rule016LinearOverSqrtQuarticSubstitution_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_03_02Rule016LinearOverSqrtQuarticSubstitution_holds_complex : rubi01_03_02Rule016LinearOverSqrtQuarticSubstitution.HoldsForAllExponents .complex := rubi01_03_02Rule016LinearOverSqrtQuarticSubstitution_holds_of_laws InterpretationLaws.complex
+theorem rubi01_03_02Rule016LinearOverSqrtQuarticSubstitution_holds_complex : rubi01_03_02Rule016LinearOverSqrtQuarticSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_03_02Rule016LinearOverSqrtQuarticSubstitution_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

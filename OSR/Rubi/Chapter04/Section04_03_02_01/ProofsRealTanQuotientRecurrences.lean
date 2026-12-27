@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules022To042WithTwoPowersOfLinearInTan
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.ReductionFormula
@@ -179,7 +181,7 @@ def rubi04_03_02_01Rule030PowerOfLinearInTanOverLinearInTanReductionRealRemainde
 
 theorem rubi04_03_02_01Rule030PowerOfLinearInTanOverLinearInTanReductionRealRemainder_holds_real :
     rubi04_03_02_01Rule030PowerOfLinearInTanOverLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads
-      rubi04_03_02_01Rule030PowerOfLinearInTanOverLinearInTanReductionRealRemainder.heads .real := by
+      rubi04_03_02_01Rule030PowerOfLinearInTanOverLinearInTanReductionRealRemainder.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_02_01Rule030PowerOfLinearInTanOverLinearInTanReductionRealRemainder.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_02_01Rule030PowerOfLinearInTanOverLinearInTanReduction .middle
 
@@ -204,7 +206,7 @@ def rubi04_03_02_01Rule031PowerOfLinearInTanOverLinearInTanReductionRealRemainde
 
 theorem rubi04_03_02_01Rule031PowerOfLinearInTanOverLinearInTanReductionRealRemainder_holds_real :
     rubi04_03_02_01Rule031PowerOfLinearInTanOverLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads
-      rubi04_03_02_01Rule031PowerOfLinearInTanOverLinearInTanReductionRealRemainder.heads .real := by
+      rubi04_03_02_01Rule031PowerOfLinearInTanOverLinearInTanReductionRealRemainder.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_02_01Rule031PowerOfLinearInTanOverLinearInTanReductionRealRemainder.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_02_01Rule031PowerOfLinearInTanOverLinearInTanReduction .lower
 
@@ -229,7 +231,7 @@ def rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReductionRealRemainde
 
 theorem rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReductionRealRemainder_holds_real :
     rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads
-      rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReductionRealRemainder.heads .real := by
+      rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReductionRealRemainder.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReductionRealRemainder.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReduction .raise
 

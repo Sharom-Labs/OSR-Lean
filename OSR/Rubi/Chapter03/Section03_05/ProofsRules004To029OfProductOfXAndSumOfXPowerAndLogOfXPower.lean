@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules004To044AndUnreleasedRules041To043
 public import OSR.Toolkit.BranchCutShapes
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.LawsWithHeads
@@ -105,8 +107,8 @@ theorem Section03_05.branchCutsAreThin_power_add_ln {E : HeadInterpretation ℂ}
       rfl
 
 /-- RUBI 3.5 #14, off the branch cuts. -/
-theorem rubi03_05Rule021PowerOfLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction_holds_complex : rubi03_05Rule021PowerOfLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.HoldsForAllExponentsWithHeads rubi03_05Rule021PowerOfLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule021PowerOfLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.heads])
+theorem rubi03_05Rule021PowerOfLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction_holds_complex : rubi03_05Rule021PowerOfLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.HoldsForAllExponentsWithHeads rubi03_05Rule021PowerOfLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule021PowerOfLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.heads])
     (fun E _ => Section03_05.branchCutsAreThin_power_add_ln (by decide) (fun env hcs => by
       simp [rubi03_05Rule021PowerOfLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hcs
       tauto) fun env hF => by
@@ -189,8 +191,8 @@ theorem rubi03_05Rule021PowerOfLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXP
     ring⟩
 
 /-- RUBI 3.5 #17, off the branch cuts. -/
-theorem rubi03_05Rule024SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerClosedForm_holds_complex : rubi03_05Rule024SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerClosedForm.HoldsForAllExponentsWithHeads rubi03_05Rule024SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerClosedForm.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule024SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerClosedForm.heads])
+theorem rubi03_05Rule024SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerClosedForm_holds_complex : rubi03_05Rule024SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerClosedForm.HoldsForAllExponentsWithHeads rubi03_05Rule024SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerClosedForm.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule024SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerClosedForm.heads])
     (fun E _ => Section03_05.branchCutsAreThin_power_add_ln (by decide) (fun env hcs => by
       simp [rubi03_05Rule024SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hcs
       tauto) fun env hF => by
@@ -268,8 +270,8 @@ theorem rubi03_05Rule024SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAnd
     field_simp⟩
 
 /-- RUBI 3.5 #18, off the branch cuts. -/
-theorem rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction_holds_complex : rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.HoldsForAllExponentsWithHeads rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.heads])
+theorem rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction_holds_off_all_cuts : rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.HoldsOffAllCutsWithHeads rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.heads .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.heads])
     (fun E _ => Section03_05.branchCutsAreThin_power_add_ln (by decide) (fun env hcs => by
       simp [rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hcs
       tauto) fun env hF => by
@@ -317,6 +319,8 @@ theorem rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLog
     field_simp
     ring
 
+theorem rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction_holds_complex : rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.HoldsForAllExponentsWithHeads rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.heads .complex := .of_off_all_cuts (by decide) rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction_holds_off_all_cuts
+
 /-- RUBI 3.5 #18, with `ln |·|` over ℝ. -/
 theorem rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReductionRealForm_holds_real : rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReductionRealForm.HoldsForAllExponentsWithHeads rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReductionRealForm.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLogOfXPowerReductionRealForm.heads], fun E _ env hcs t hF => by
@@ -362,8 +366,8 @@ theorem rubi03_05Rule025SumOfXPowerAndFunctionOverProductOfXAndSumOfXPowerAndLog
     ring⟩
 
 /-- RUBI 3.5 #19, off the branch cuts. -/
-theorem rubi03_05Rule026SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction_holds_complex : rubi03_05Rule026SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.HoldsForAllExponentsWithHeads rubi03_05Rule026SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule026SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.heads])
+theorem rubi03_05Rule026SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction_holds_complex : rubi03_05Rule026SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.HoldsForAllExponentsWithHeads rubi03_05Rule026SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule026SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction.heads])
     (fun E _ => Section03_05.branchCutsAreThin_power_add_ln (by decide) (fun env hcs => by
       simp [rubi03_05Rule026SumOfXPowerAndLogOfXPowerOverProductOfXAndSumOfXPowerAndLogOfXPowerReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hcs
       tauto) fun env hF => by
@@ -472,8 +476,8 @@ theorem rubi03_05Rule029SumOfXPowerAndXOverProductOfXAndSquareOfSumOfXPowerAndLo
     ring⟩
 
 /-- RUBI 3.5 #22, off the branch cut. -/
-theorem rubi03_05Rule029SumOfXPowerAndXOverProductOfXAndSquareOfSumOfXPowerAndLogOfXPowerClosedForm_holds_complex : rubi03_05Rule029SumOfXPowerAndXOverProductOfXAndSquareOfSumOfXPowerAndLogOfXPowerClosedForm.HoldsForAllExponentsWithHeads rubi03_05Rule029SumOfXPowerAndXOverProductOfXAndSquareOfSumOfXPowerAndLogOfXPowerClosedForm.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule029SumOfXPowerAndXOverProductOfXAndSquareOfSumOfXPowerAndLogOfXPowerClosedForm.heads])
+theorem rubi03_05Rule029SumOfXPowerAndXOverProductOfXAndSquareOfSumOfXPowerAndLogOfXPowerClosedForm_holds_complex : rubi03_05Rule029SumOfXPowerAndXOverProductOfXAndSquareOfSumOfXPowerAndLogOfXPowerClosedForm.HoldsForAllExponentsWithHeads rubi03_05Rule029SumOfXPowerAndXOverProductOfXAndSquareOfSumOfXPowerAndLogOfXPowerClosedForm.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule029SumOfXPowerAndXOverProductOfXAndSquareOfSumOfXPowerAndLogOfXPowerClosedForm.heads])
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E _ env hcs t hF hD => by
     have K := (InterpretationLaws.complex_away_from_log_cut E).pow
     have L := LogDerivativeLaws.complex_away_from_log_cut E
@@ -518,8 +522,8 @@ theorem rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedFormRealForm_h
     ring⟩
 
 /-- RUBI 3.5 #2, off the branch cuts. -/
-theorem rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm_holds_complex : rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm.HoldsForAllExponentsWithHeads rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm.heads])
+theorem rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm_holds_complex : rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm.HoldsForAllExponentsWithHeads rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm.heads])
     (fun E _ => branchCutsAreThin_cons (branchCutsAreThin_ln_pow (by decide) (by decide)) (branchCutsAreThin_of_hasNonzeroDerivativeNear fun env _ t _ e he => by
       obtain rfl := List.mem_singleton.1 he
       exact ⟨.of_forall fun v => by simp [DefinedWithPowers], by simpa [evalWithPowers, rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm] using HasNonzeroDerivativeNear.var t⟩)) fun E _ env hcs t hF hD => by

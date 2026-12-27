@@ -83,8 +83,8 @@ theorem rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFou
     simp only [neg_mul, one_mul, neg_neg, sub_eq_add_neg] at hv hm ⊢
     simp only [hm, hu, hv, not_false_eq_true, true_or, true_and, and_true]
 
-theorem rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -177,26 +177,7 @@ theorem rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFou
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have h3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   have s3 : 0 < √3 := by positivity
-  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
-    (P := PowerExtension.complexWithHeads .none) (fun s => if s = "a" then -1 else if s = "b" then 2 else 1) (1 + ((√3 : ℝ) : ℂ)) (rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedForm_instance_complex .none).1 (rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedForm_instance_complex .none).2 fun h => ?_
-  dsimp only [rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedForm] at h
-  read_rule at h
-  simp only [pr, pn, toInt, complexWithHeads_powDefined_fourth_iff, sq, sr, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff,
-    exists_int_eq_two_iff, inv_four_int_or_iff, Complex.cpow_neg_one, Complex.cpow_two, one_mul, or_self, true_and, true_or] at h
-  refine h.1.2.1.2.2 ?_
-  have e : ComplexFunctions.sqrt (-1 + 2 * (1 + ((√3 : ℝ) : ℂ)) ^ 2) = ((2 + √3 : ℝ) : ℂ) := by
-    rw [show (-1 : ℂ) + 2 * (1 + ((√3 : ℝ) : ℂ)) ^ 2 = (((2 + √3) ^ 2 : ℝ) : ℂ) by
-      rw [show (2 + √3) ^ 2 = -1 + 2 * (1 + √3) ^ 2 by linear_combination -h3]; push_cast; ring,
-      complex_sqrt_ofReal (by positivity), Real.sqrt_sq (by positivity)]
-  rw [e]
-  norm_num
-  ring
-
-theorem rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedForm_not_holds_with_principal_values : ¬rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedForm.HoldsWithPrincipalValues .complex := by
-  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
-  have h3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  have s3 : 0 < √3 := by positivity
-  refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "a" then -1 else if s = "b" then 2 else 1) (by constants_off_cuts [rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedForm]) (1 + ((√3 : ℝ) : ℂ)) (rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedForm_instance_complex .none).1 (rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedForm_instance_complex .none).2 fun h => ?_
+  refine not_holdsForAllExponents_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "a" then -1 else if s = "b" then 2 else 1) (by constants_off_cuts [rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedForm]) (1 + ((√3 : ℝ) : ℂ)) (rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedForm_instance_complex .none).1 (rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedForm_instance_complex .none).2 fun h => ?_
   dsimp only [rubi01_01_02_08Rule085XOverProductOfLinearAndQuadraticBinomialToThreeFourthsClosedForm] at h
   read_rule at h
   simp only [pr, pn, toInt, complexWithHeads_powDefined_fourth_iff, sq, sr, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff,

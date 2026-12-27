@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules017To103
 public import OSR.Toolkit.LinearCombinationPolynomials
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PolynomialEvenDivision
 import OSR.Toolkit.PolynomialReduction
@@ -107,7 +109,7 @@ theorem rubi01_02_02_04Rule103XPowerTimesQuadraticBinomialPowerTimesQuarticTrino
       (hE Heads.polynomialRemainder (by simp [rubi01_02_02_04Rule103XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_04Rule103XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_02_02_04Rule103XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_04Rule103XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerReduction.heads rubi01_02_02_04Rule103XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerReduction .complex :=
+theorem rubi01_02_02_04Rule103XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_04Rule103XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerReduction.heads rubi01_02_02_04Rule103XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_04Rule103XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_02_04Rule103XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)

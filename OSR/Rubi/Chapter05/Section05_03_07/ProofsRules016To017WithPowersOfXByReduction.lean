@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -8,6 +9,7 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.FractionalPower.Functions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.SymbolicDerivative.RealLaws
@@ -288,8 +290,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadraticBinomialReductionListCopy_holds_real : rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadraticBinomialReductionListCopy.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadraticBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadraticBinomialReductionListCopy_holds_real : rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadraticBinomialReductionListCopy.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadraticBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int 0))]
     (by simp [rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadraticBinomialReductionListCopy, rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadraticBinomialReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.var "m") (.int (-1))) (by simp [rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadraticBinomialReductionListCopy])
@@ -302,7 +304,7 @@ theorem OSR.Rubi.rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadrati
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadraticBinomialReductionListCopyNondegenerate_holds_real
+    rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadraticBinomialReductionListCopyNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadraticBinomialReductionListCopy_holds_real_integer_exponents : rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadraticBinomialReductionListCopy.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi05_03_07Rule017XPowerTimesArctanOfQuotientOfXBySqrtQuadraticBinomialReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int 0))]

@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Toolkit.LogarithmProducts
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules001To015OfPowersOfLinearInLog
 import OSR.SymbolicDerivative.RealLaws
 import OSR.SymbolicDerivative.Substitution
@@ -230,8 +232,8 @@ theorem rubi03_01_05Rule037TwoPowersOfLinearInLogOfXPowerOverXSubstitutionNondeg
   subst hz3 hz6
   grind
 
-theorem rubi03_01_05Rule037TwoPowersOfLinearInLogOfXPowerOverXSubstitutionNondegenerate_holds_real : rubi03_01_05Rule037TwoPowersOfLinearInLogOfXPowerOverXSubstitutionNondegenerate.HoldsForAllExponents .real := by
-  show rubi03_01_05Rule037TwoPowersOfLinearInLogOfXPowerOverXSubstitutionNondegenerateCopy.HoldsForAllExponents .real
+theorem rubi03_01_05Rule037TwoPowersOfLinearInLogOfXPowerOverXSubstitutionNondegenerate_holds_real : rubi03_01_05Rule037TwoPowersOfLinearInLogOfXPowerOverXSubstitutionNondegenerate.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
+  show rubi03_01_05Rule037TwoPowersOfLinearInLogOfXPowerOverXSubstitutionNondegenerateCopy.HoldsOffAllCuts .real
   exact rubi03_01_05Rule037TwoPowersOfLinearInLogOfXPowerOverXSubstitutionNondegenerateCopy_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real LogDerivativeLaws.real
 
 end

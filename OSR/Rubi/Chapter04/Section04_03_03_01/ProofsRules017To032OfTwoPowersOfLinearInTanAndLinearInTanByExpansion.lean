@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_03_01.StatedRules017To032
 public import OSR.Toolkit.ImaginaryVariable
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -37,7 +39,7 @@ theorem rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansion_ho
   refine eq_of_eq_add_mul_sub (-(P.pow (a + b * I.tan (e + f * x)) m * P.pow (c + d * I.tan (e + f * x)) n * B * I.tan (e + f * x))) hq1 ?_
   ring
 
-theorem rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansion.heads rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansion .complex :=
+theorem rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansion.heads rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansion.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansion.heads]) rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansion (by decide) (by decide)
       (rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E))⟩
@@ -68,7 +70,7 @@ theorem rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansion_ho
   refine eq_of_eq_add_mul_sub (-(P.pow (a + b * I.tan (e + f * x)) m * P.pow (c + d * I.tan (e + f * x)) n * B * I.tan (e + f * x))) hq1 ?_
   ring
 
-theorem rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansion.heads rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansion .complex :=
+theorem rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansion.heads rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansion.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansion.heads]) rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansion (by decide) (by decide)
       (rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E))⟩

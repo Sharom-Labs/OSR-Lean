@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_02.StatedRules001To011
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.WeightedIntegral
 
@@ -54,7 +56,7 @@ theorem rubi03_01_02Rule008XPowerOverLogOfXPowerRewritingWithRealScalingConditio
   exact ⟨⟨hm, hx, hp⟩, ⟨hx, hh⟩, by field_simp, hasDerivAt_monomial_ratio L.pow L.alg hm hx⟩
 
 theorem rubi03_01_02Rule008XPowerOverLogOfXPowerRewritingWithUnsplitPowerOffCut_holds_complex :
-    rubi03_01_02Rule008XPowerOverLogOfXPowerRewritingWithUnsplitPowerOffCut.HoldsForAllExponentsWithHeads rubi03_01_02Rule008XPowerOverLogOfXPowerRewritingWithUnsplitPowerOffCut.heads .complex := by
+    rubi03_01_02Rule008XPowerOverLogOfXPowerRewritingWithUnsplitPowerOffCut.HoldsForAllExponentsWithHeads rubi03_01_02Rule008XPowerOverLogOfXPowerRewritingWithUnsplitPowerOffCut.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi03_01_02Rule008XPowerOverLogOfXPowerRewritingWithUnsplitPowerOffCut.heads], fun E _ => ⟨?_, ?_⟩⟩
   · exact branchCutsAreThin_of_moves (by decide)
   have L := InterpretationLaws.complexWithHeads E

@@ -108,7 +108,7 @@ theorem InterpretationLaws.hasDerivAt_product_pow_factor_zero (L : Interpretatio
 end
 
 /-- **A rule `∫ F dx = C ∫ H dx` over ℂ, off the branch cuts of functions that vary.** -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor {hs : List HeadSemantics} {r : CalculusRule} {C H : Expr} {n : String}
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor {hs : List HeadSemantics} {r : CalculusRule} {C H : Expr} {n : String}
     (hr : r.shape = .antiderivRec ∧ r.x = "x" ∧ r.excluded = [] ∧ r.result = .app2 .mul C (.var n) ∧
       r.integrals = [(n, H)])
     (hn : n ≠ "x" ∧ containsNoIntegral [n] C = true) (hc : r.offCutComplex ≠ [])
@@ -127,7 +127,7 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
         exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env "x" t) C *
           exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env "x" t) H =
             exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env "x" t) r.body)) :
-    r.HoldsForAllExponentsWithHeads hs .complex := by
+    r.HoldsOffAllCutsWithHeads hs .complex := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := hr
   refine ⟨hsup, fun E hE => ?_⟩
   have L := InterpretationLaws.complexWithHeads E

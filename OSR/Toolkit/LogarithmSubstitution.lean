@@ -15,7 +15,7 @@ import OSR.Toolkit.LawsWithHeads
 `∫ H(ln(c x ^ n)) / x dx = 1/n (∫ H(y) dy)[y = ln(c x ^ n)]`, for every `H`: the logarithm has the
 derivative `n / x` where it is defined, and this is not zero, so it maps a neighborhood of a point to
 a neighborhood of its value (`eventually_ln_pow`).  Nothing is asked of `H`; its domain need not be
-open.  `holdsForAllExponentsWithHeads_log_substitution_real` and `holdsForAllExponentsWithHeads_ln_complex` prove the rules of this form.
+open.  `holdsOffAllCutsWithHeads_log_substitution_real` and `holdsOffAllCutsWithHeads_ln_complex` prove the rules of this form.
 -/
 
 namespace OSR.Toolkit
@@ -81,7 +81,7 @@ theorem substitutionHoldsForAllExponents_ln {𝕜 : Type} [RCLike 𝕜] {I : Fie
     · simp [evalWithPowers, assignmentWithSubstitutedIntegralValuesWithPowers, K.pow_neg_one, hs]
 
 /-- **A rule with the substitution `y = ln(c x ^ n)` over ℝ.** -/
-theorem holdsForAllExponentsWithHeads_log_substitution_real {hs : List HeadSemantics} {r : CalculusRule} {H' H : Expr}
+theorem holdsOffAllCutsWithHeads_log_substitution_real {hs : List HeadSemantics} {r : CalculusRule} {H' H : Expr}
     (hr : r = { r with
       shape := .antiderivSubst, x := "x", excluded := [], offCutReal := []
       body := .app2 .mul H' (.pow (.var "x") (.int (-1)))
@@ -89,12 +89,12 @@ theorem holdsForAllExponentsWithHeads_log_substitution_real {hs : List HeadSeman
       integrals := [("I1", H)], substs := [("I1", .app1 .ln cTimesXToTheN)] })
     (hsup : AllHeadsHaveMeaning HeadSemantics.real hs) (hn : .ne (.var "n") (.int 0) ∈ r.conditions)
     (hH : ∀ E : HeadInterpretation ℝ, IsLogarithmComp (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) H' H) :
-    r.HoldsForAllExponentsWithHeads hs .real := by
+    r.HoldsOffAllCutsWithHeads hs .real := by
   rw [hr]
   exact ⟨hsup, fun E _ => substitutionHoldsForAllExponents_ln (PowerDerivativeLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E) hn (hH E)⟩
 
 /-- **A rule with the substitution `y = ln(c x ^ n)` over ℂ**, off the branch cut of the logarithm. -/
-theorem holdsForAllExponentsWithHeads_ln_complex {hs : List HeadSemantics} {r : CalculusRule} {H' H : Expr}
+theorem holdsOffAllCutsWithHeads_ln_complex {hs : List HeadSemantics} {r : CalculusRule} {H' H : Expr}
     (hr : r = { r with
       shape := .antiderivSubst, x := "x", excluded := [], offCutComplex := [cTimesXToTheN]
       body := .app2 .mul H' (.pow (.var "x") (.int (-1)))
@@ -105,8 +105,8 @@ theorem holdsForAllExponentsWithHeads_ln_complex {hs : List HeadSemantics} {r : 
     (hn : .ne (.var "n") (.int 0) ∈ r.conditions)
     (hw : containsSubterm cTimesXToTheN r.body = true) (hw' : containsSubterm (.pow (.var "x") (.var "n")) r.body = true)
     (hH : ∀ E : HeadInterpretation ℂ, IsLogarithmComp (complexAwayFromLogCut E) (powerAwayFromLogCut E) H' H) :
-    r.HoldsForAllExponentsWithHeads hs .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution hready hsup (fun E _ => ?_) fun E _ => ?_
+    r.HoldsOffAllCutsWithHeads hs .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution hready hsup (fun E _ => ?_) fun E _ => ?_
   · have hx : r.x = "x" := by rw [hr]
     have ho : r.offCutComplex = [cTimesXToTheN] := by rw [hr]
     rw [hx, ho]

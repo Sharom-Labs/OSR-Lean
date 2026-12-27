@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_02.ProofsCenteredQuartic
 public import OSR.Toolkit.RuleApplicability
 import Mathlib.Tactic.TypeStar
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
@@ -170,12 +172,12 @@ private theorem centered_quartic_real_proof (general positive zero : Bool) (v : 
 
 private theorem centered_quartic_real_holds (general positive zero : Bool) (suffix : String)
     (hz : general = false → zero = false) :
-    (centeredQuarticRealRule general positive zero suffix).HoldsForAllExponents .real := by
+    (centeredQuarticRealRule general positive zero suffix).HoldsOffAllCuts .real := by
   have hshape : (centeredQuarticRule general positive).shape = .antideriv := by
     cases general <;> cases positive <;> rfl
   have hx : (centeredQuarticRule general positive).x = "x" := by
     cases general <;> cases positive <;> rfl
-  simp only [CalculusRule.HoldsForAllExponents, centeredQuarticRealRule, hshape, hx]
+  simp only [CalculusRule.HoldsOffAllCuts, centeredQuarticRealRule, hshape, hx]
   change AntiderivativeHoldsForAllExponents .real PowerExtension.real "x"
     (centeredQuarticRealRule general positive zero suffix).conditions (centeredQuarticRule general positive).body
     (centeredQuarticRealExpr general positive zero)
@@ -204,19 +206,19 @@ private theorem centered_quartic_real_holds (general positive zero : Bool) (suff
     exact hg.2
 
 theorem rubi01_03_02Rule010QuadraticOverQuarticClosedFormRealLogarithm_holds_real :
-    rubi01_03_02Rule010QuadraticOverQuarticClosedFormRealLogarithm.HoldsForAllExponents .real :=
+    rubi01_03_02Rule010QuadraticOverQuarticClosedFormRealLogarithm.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   centered_quartic_real_holds true true false _ (by simp)
 
 theorem rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormRealLogarithm_holds_real :
-    rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormRealLogarithm.HoldsForAllExponents .real :=
+    rubi01_03_02Rule011QuadraticBinomialOverQuarticClosedFormRealLogarithm.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   centered_quartic_real_holds false true false _ (by simp)
 
 theorem rubi01_03_02Rule012QuadraticOverQuarticClosedFormCenteredArctangents_holds_real :
-    rubi01_03_02Rule012QuadraticOverQuarticClosedFormCenteredArctangents.HoldsForAllExponents .real :=
+    rubi01_03_02Rule012QuadraticOverQuarticClosedFormCenteredArctangents.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   centered_quartic_real_holds true false false _ (by simp)
 
 theorem rubi01_03_02Rule012QuadraticOverQuarticClosedFormSingleArctangent_holds_real :
-    rubi01_03_02Rule012QuadraticOverQuarticClosedFormSingleArctangent.HoldsForAllExponents .real :=
+    rubi01_03_02Rule012QuadraticOverQuarticClosedFormSingleArctangent.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   centered_quartic_real_holds true false true _ (by simp)
 
 /-- Centered numerator `y²` and denominator `y²(y²+1)` with `y=x+1`. -/

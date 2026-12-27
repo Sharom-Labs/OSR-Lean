@@ -90,7 +90,7 @@ theorem ReciprocalAffineNames.holds_complex (s : ReciprocalAffineNames) (r : Cal
     (hnames : s.aName ≠ "x" ∧ (∀ b ∈ s.bName, b ≠ "x") ∧ s.cName ≠ "x" ∧
       s.dName ≠ "x" ∧ s.eName ≠ "x" ∧ s.mName ≠ "x")
     (heMem : .ne s.e (.int 0) ∈ r.conditions) (hmMem : s.powerRelation ∈ r.conditions) (terminating : Bool := false) :
-    CalculusRule.HoldsForAllExponentsWithHeads [Heads.hypergeometric2F1] (s.chart r terminating) .complex := by
+    CalculusRule.HoldsOffAllCutsWithHeads [Heads.hypergeometric2F1] (s.chart r terminating) .complex := by
   obtain ⟨haX, hbX, hcX, hdX, heX, hmX⟩ := hnames
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => ?_⟩
   let K := PowerDerivativeLaws.complexWithHeads E

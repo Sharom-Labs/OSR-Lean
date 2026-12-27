@@ -1,7 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
 public import OSR.Toolkit.LinearCombinationFunctions
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
@@ -98,10 +101,13 @@ theorem rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate_holds_real : 
   rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
     Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate_holds_complex : rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate.HoldsForAllExponents
+theorem rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate_holds_off_all_cuts : rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate.HoldsOffAllCuts
   .complex :=
   rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate_holds_complex : rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate.HoldsForAllExponents
+  .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -109,15 +115,15 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi06_07_07Rule008ExpTimesCoshPowerReduction_holds_complex : rubi06_07_07Rule008ExpTimesCoshPowerReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi06_07_07Rule008ExpTimesCoshPowerReduction_holds_complex : rubi06_07_07Rule008ExpTimesCoshPowerReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate) rfl []
     (by simp [rubi06_07_07Rule008ExpTimesCoshPowerReduction, rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate]) (by simp)
-    rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate_holds_complex
+    rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi06_07_07Rule008ExpTimesCoshPowerReduction_holds_real : rubi06_07_07Rule008ExpTimesCoshPowerReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi06_07_07Rule008ExpTimesCoshPowerReduction_holds_real : rubi06_07_07Rule008ExpTimesCoshPowerReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate) rfl []
     (by simp [rubi06_07_07Rule008ExpTimesCoshPowerReduction, rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate]) (by simp)
-    rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate_holds_real
+    rubi06_07_07Rule008ExpTimesCoshPowerReductionNondegenerate_holds_real.off_all_cuts_real
 
 /-! ### Results that are linear combinations of integrals -/
 
@@ -193,7 +199,7 @@ theorem rubi06_07_07Rule011ExpTimesTanhPowerRewriting_holds_of_laws [CharZero ð
 
 theorem rubi06_07_07Rule011ExpTimesTanhPowerRewriting_holds_real : rubi06_07_07Rule011ExpTimesTanhPowerRewriting.HoldsForAllExponents .real := rubi06_07_07Rule011ExpTimesTanhPowerRewriting_holds_of_laws InterpretationLawsNearPoint.real
 
-theorem rubi06_07_07Rule011ExpTimesTanhPowerRewriting_holds_complex : rubi06_07_07Rule011ExpTimesTanhPowerRewriting.HoldsForAllExponents .complex := rubi06_07_07Rule011ExpTimesTanhPowerRewriting_holds_of_laws InterpretationLawsNearPoint.complex
+theorem rubi06_07_07Rule011ExpTimesTanhPowerRewriting_holds_complex : rubi06_07_07Rule011ExpTimesTanhPowerRewriting.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <| rubi06_07_07Rule011ExpTimesTanhPowerRewriting_holds_of_laws InterpretationLawsNearPoint.complex
 
 theorem rubi06_07_07Rule012ExpTimesCothPowerRewriting_holds_of_laws [CharZero ð•œ] (L : InverseFunctionLawsNearPoint I P) :
     ReductionHoldsForAllExponents I P "x" rubi06_07_07Rule012ExpTimesCothPowerRewriting.conditions rubi06_07_07Rule012ExpTimesCothPowerRewriting.body rubi06_07_07Rule012ExpTimesCothPowerRewriting.result rubi06_07_07Rule012ExpTimesCothPowerRewriting.integrals := by
@@ -236,7 +242,7 @@ theorem rubi06_07_07Rule012ExpTimesCothPowerRewriting_holds_of_laws [CharZero ð
 
 theorem rubi06_07_07Rule012ExpTimesCothPowerRewriting_holds_real : rubi06_07_07Rule012ExpTimesCothPowerRewriting.HoldsForAllExponents .real := rubi06_07_07Rule012ExpTimesCothPowerRewriting_holds_of_laws InverseFunctionLawsNearPoint.real
 
-theorem rubi06_07_07Rule012ExpTimesCothPowerRewriting_holds_complex : rubi06_07_07Rule012ExpTimesCothPowerRewriting.HoldsForAllExponents .complex := rubi06_07_07Rule012ExpTimesCothPowerRewriting_holds_of_laws InverseFunctionLawsNearPoint.complex
+theorem rubi06_07_07Rule012ExpTimesCothPowerRewriting_holds_complex : rubi06_07_07Rule012ExpTimesCothPowerRewriting.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <| rubi06_07_07Rule012ExpTimesCothPowerRewriting_holds_of_laws InverseFunctionLawsNearPoint.complex
 
 end
 

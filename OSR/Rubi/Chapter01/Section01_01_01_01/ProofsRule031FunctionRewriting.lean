@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules031To032
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -31,11 +33,11 @@ theorem rubi01_01_01_01Rule031FunctionRewriting_holds_of_laws [CharZero 𝕜] (L
 theorem rubi01_01_01_01Rule031FunctionRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule031FunctionRewriting.heads rubi01_01_01_01Rule031FunctionRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule031FunctionRewriting.heads], fun E _ => rubi01_01_01_01Rule031FunctionRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_01_01_01Rule031FunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule031FunctionRewriting.heads rubi01_01_01_01Rule031FunctionRewriting .complex :=
+theorem rubi01_01_01_01Rule031FunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule031FunctionRewriting.heads rubi01_01_01_01Rule031FunctionRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule031FunctionRewriting.heads], fun E _ => rubi01_01_01_01Rule031FunctionRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 /-- Instance: `a = 1` and `u(x) = x`, giving the constant multiple `I * ∫ x dx`. -/
-theorem rubi01_01_01_01Rule032FunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule032FunctionRewriting.heads rubi01_01_01_01Rule032FunctionRewriting .complex := by
+theorem rubi01_01_01_01Rule032FunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule032FunctionRewriting.heads rubi01_01_01_01Rule032FunctionRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule032FunctionRewriting.heads, Heads.imaginaryUnit], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env _ x hF => ?_
   simp only [rubi01_01_01_01Rule032FunctionRewriting, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals,

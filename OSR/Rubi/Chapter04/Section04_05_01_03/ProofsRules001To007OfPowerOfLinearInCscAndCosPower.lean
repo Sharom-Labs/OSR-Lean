@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_03.StatedRules001To007
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04.Lemmas
@@ -283,7 +285,7 @@ theorem rubi04_05_01_03Rule007CosPowerTimesPowerOfLinearInCscUnevaluated_holds_o
 theorem rubi04_05_01_03Rule007CosPowerTimesPowerOfLinearInCscUnevaluated_holds_real : rubi04_05_01_03Rule007CosPowerTimesPowerOfLinearInCscUnevaluated.HoldsForAllExponents .real :=
   rubi04_05_01_03Rule007CosPowerTimesPowerOfLinearInCscUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_05_01_03Rule007CosPowerTimesPowerOfLinearInCscUnevaluated_holds_complex : rubi04_05_01_03Rule007CosPowerTimesPowerOfLinearInCscUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_03Rule007CosPowerTimesPowerOfLinearInCscUnevaluated_holds_complex : rubi04_05_01_03Rule007CosPowerTimesPowerOfLinearInCscUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_03Rule007CosPowerTimesPowerOfLinearInCscUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -340,7 +342,7 @@ theorem rubi04_05_01_03Rule002CosPowerTimesPowerOfLinearInCscRewriting_holds_of_
 theorem rubi04_05_01_03Rule002CosPowerTimesPowerOfLinearInCscRewriting_holds_real : rubi04_05_01_03Rule002CosPowerTimesPowerOfLinearInCscRewriting.HoldsForAllExponents .real :=
   rubi04_05_01_03Rule002CosPowerTimesPowerOfLinearInCscRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_trig_quotients Toolkit.real_sin_ne_zero_of_csc_defined
 
-theorem rubi04_05_01_03Rule002CosPowerTimesPowerOfLinearInCscRewriting_holds_complex : rubi04_05_01_03Rule002CosPowerTimesPowerOfLinearInCscRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_03Rule002CosPowerTimesPowerOfLinearInCscRewriting_holds_complex : rubi04_05_01_03Rule002CosPowerTimesPowerOfLinearInCscRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_03Rule002CosPowerTimesPowerOfLinearInCscRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_quotients Toolkit.complex_sin_ne_zero_of_csc_defined
 
 /-- 4.5.1.3 #3: rewriting as another integral. -/
@@ -419,9 +421,11 @@ theorem rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondege
   rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq_eq_one_add_cot_sq Toolkit.hasDerivAt_real_csc_linear_and_cot_linear
     Toolkit.real_trig_quotients Toolkit.real_sin_ne_zero_of_csc_defined Toolkit.real_cot_eq_cos_mul_inv_sin Toolkit.real_trig_derivatives Toolkit.real_trig_eventually_defined_and_continuousAt
 
-theorem rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate_holds_complex : rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate_holds_off_all_cuts : rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_cot_defined_of_csc_defined
     Toolkit.complex_csc_sq_eq_one_add_cot_sq Toolkit.hasDerivAt_complex_csc_linear_and_cot_linear Toolkit.complex_trig_quotients Toolkit.complex_sin_ne_zero_of_csc_defined Toolkit.complex_cot_eq_cos_mul_inv_sin Toolkit.complex_trig_derivatives Toolkit.complex_trig_eventually_defined_and_continuousAt
+
+theorem rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate_holds_complex : rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate_holds_off_all_cuts
 
 omit [CharZero 𝕜] in
 /-- 4.5.1.3 #5: lowering `m` by 1. -/
@@ -481,9 +485,11 @@ theorem rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegene
   rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.hasDerivAt_real_fieldInterpretation_tan_linear Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq_eq_one_add_cot_sq
     Toolkit.hasDerivAt_real_csc_linear_and_cot_linear Toolkit.real_trig_quotients Toolkit.real_cot_eq_cos_mul_inv_sin Toolkit.real_sin_ne_zero_of_csc_defined Toolkit.real_trig_derivatives Section04_05_01_03.real_tanDefined_of_cos_ne_zero
 
-theorem rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate_holds_complex : rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate_holds_off_all_cuts : rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.hasDerivAt_complex_fieldInterpretation_tan_linear Toolkit.complex_cot_defined_of_csc_defined
     Toolkit.complex_csc_sq_eq_one_add_cot_sq Toolkit.hasDerivAt_complex_csc_linear_and_cot_linear Toolkit.complex_trig_quotients Toolkit.complex_cot_eq_cos_mul_inv_sin Toolkit.complex_sin_ne_zero_of_csc_defined Toolkit.complex_trig_derivatives Section04_05_01_03.complex_tanDefined_of_cos_ne_zero
+
+theorem rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate_holds_complex : rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -571,7 +577,7 @@ theorem rubi04_05_01_03Rule003CosPowerTimesPowerOfLinearInCscSubstitution_holds_
 theorem rubi04_05_01_03Rule003CosPowerTimesPowerOfLinearInCscSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_05_01_03Rule003CosPowerTimesPowerOfLinearInCscSubstitution .real :=
   rubi04_05_01_03Rule003CosPowerTimesPowerOfLinearInCscSubstitution_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_05_01_03Rule003CosPowerTimesPowerOfLinearInCscSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_01_03Rule003CosPowerTimesPowerOfLinearInCscSubstitution .complex :=
+theorem rubi04_05_01_03Rule003CosPowerTimesPowerOfLinearInCscSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_01_03Rule003CosPowerTimesPowerOfLinearInCscSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_03Rule003CosPowerTimesPowerOfLinearInCscSubstitution_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end
@@ -580,8 +586,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction_holds_complex : rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate) rfl [(.or (.ne (.var "m") (.int 0)) (.or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0)))), (.or (.ne (.var "m") (.int 0)) (.or (.eq (.var "b") (.int 0)) (.ge (.pow (.var "b") (.int 2)) (.pow (.var "a") (.int 2)))))]
+theorem OSR.Rubi.rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction_holds_complex : rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate) rfl [(.or (.ne (.var "m") (.int 0)) (.or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0)))), (.or (.ne (.var "m") (.int 0)) (.or (.eq (.var "b") (.int 0)) (.ge (.pow (.var "b") (.int 2)) (.pow (.var "a") (.int 2)))))]
     (by simp [rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction, rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.var "a") (.int 0)) (by simp [rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction])
@@ -595,10 +601,10 @@ theorem OSR.Rubi.rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate_holds_complex
+    rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction_holds_real : rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate) rfl [(.or (.ne (.var "m") (.int 0)) (.or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0)))), (.or (.ne (.var "m") (.int 0)) (.or (.eq (.var "b") (.int 0)) (.ge (.pow (.var "b") (.int 2)) (.pow (.var "a") (.int 2)))))]
+theorem OSR.Rubi.rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction_holds_real : rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate) rfl [(.or (.ne (.var "m") (.int 0)) (.or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0)))), (.or (.ne (.var "m") (.int 0)) (.or (.eq (.var "b") (.int 0)) (.ge (.pow (.var "b") (.int 2)) (.pow (.var "a") (.int 2)))))]
     (by simp [rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction, rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.var "a") (.int 0)) (by simp [rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction])
@@ -611,7 +617,7 @@ theorem OSR.Rubi.rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate_holds_real
+    rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction_holds_real_integer_exponents : rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate) rfl [(.or (.ne (.var "m") (.int 0)) (.or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0)))), (.or (.ne (.var "m") (.int 0)) (.or (.eq (.var "b") (.int 0)) (.ge (.pow (.var "b") (.int 2)) (.pow (.var "a") (.int 2)))))]
@@ -629,15 +635,15 @@ theorem OSR.Rubi.rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReduction
         | grind)
     rubi04_05_01_03Rule005PowerOfLinearInCscOverCosSquaredReductionNondegenerate_holds_real_integer_exponents
 
-theorem OSR.Rubi.rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitution_holds_complex : rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitution.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate) rfl []
+theorem OSR.Rubi.rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitution_holds_complex : rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate) rfl []
     (by simp [rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitution, rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate]) (by simp)
-    rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate_holds_complex
+    rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitution_holds_real : rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitution.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate) rfl []
+theorem OSR.Rubi.rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitution_holds_real : rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitution.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate) rfl []
     (by simp [rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitution, rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate]) (by simp)
-    rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate_holds_real
+    rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitution_holds_real_integer_exponents : rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitution.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_05_01_03Rule004CosPowerTimesPowerOfLinearInCscSubstitutionNondegenerate) rfl []

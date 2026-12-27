@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules003To104
 public import OSR.Toolkit.ImaginaryVariable
 public import OSR.Toolkit.ReductionScale
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialForm
 
 @[expose] public section
@@ -87,7 +89,7 @@ theorem rubi04_07_09Rule039TwoSinPowersRewritingWithPositiveScale_holds_of_laws 
   obtain ⟨hq2, hp2, hs, hs0, eq⟩ := common_positive_power_scale L.alg S S2 two_ne_zero hp hq
   exact ⟨⟨⟨X10, hq2⟩, ⟨X00, hp2⟩⟩, ⟨hs, hs0⟩, eq⟩
 
-theorem rubi04_07_09Rule039TwoSinPowersRewritingWithPositiveScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule039TwoSinPowersRewritingWithPositiveScale.heads rubi04_07_09Rule039TwoSinPowersRewritingWithPositiveScale .complex :=
+theorem rubi04_07_09Rule039TwoSinPowersRewritingWithPositiveScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule039TwoSinPowersRewritingWithPositiveScale.heads rubi04_07_09Rule039TwoSinPowersRewritingWithPositiveScale .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule039TwoSinPowersRewritingWithPositiveScale.heads, rubi04_07_09Rule039TwoSinPowersRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule039TwoSinPowersRewritingWithPositiveScale.heads, rubi04_07_09Rule039TwoSinPowersRewriting.heads]) rubi04_07_09Rule039TwoSinPowersRewritingWithPositiveScale (by decide)
       (by decide) (rubi04_07_09Rule039TwoSinPowersRewritingWithPositiveScale_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (PositiveScaleLaws.complexWithHeads E) (by simp [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]))⟩
@@ -138,7 +140,7 @@ theorem rubi04_07_09Rule040TwoCosPowersRewritingWithPositiveScale_holds_of_laws 
   obtain ⟨hq2, hp2, hs, hs0, eq⟩ := common_positive_power_scale L.alg S S2 two_ne_zero hp hq
   exact ⟨⟨hq2, hp2⟩, ⟨hs, hs0⟩, eq⟩
 
-theorem rubi04_07_09Rule040TwoCosPowersRewritingWithPositiveScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule040TwoCosPowersRewritingWithPositiveScale.heads rubi04_07_09Rule040TwoCosPowersRewritingWithPositiveScale .complex :=
+theorem rubi04_07_09Rule040TwoCosPowersRewritingWithPositiveScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule040TwoCosPowersRewritingWithPositiveScale.heads rubi04_07_09Rule040TwoCosPowersRewritingWithPositiveScale .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule040TwoCosPowersRewritingWithPositiveScale.heads, rubi04_07_09Rule040TwoCosPowersRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule040TwoCosPowersRewritingWithPositiveScale.heads, rubi04_07_09Rule040TwoCosPowersRewriting.heads]) rubi04_07_09Rule040TwoCosPowersRewritingWithPositiveScale (by decide)
       (by decide) (rubi04_07_09Rule040TwoCosPowersRewritingWithPositiveScale_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (PositiveScaleLaws.complexWithHeads E) (by simp [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]))⟩
@@ -188,7 +190,7 @@ theorem rubi04_07_09Rule041SinPowerTimesCosPowerRewritingWithPositiveScale_holds
   obtain ⟨hq2, hp2, hs, hs0, eq⟩ := common_positive_power_scale L.alg S S2 two_ne_zero hp hq
   exact ⟨⟨hq2, ⟨X00, hp2⟩⟩, ⟨hs, hs0⟩, eq⟩
 
-theorem rubi04_07_09Rule041SinPowerTimesCosPowerRewritingWithPositiveScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule041SinPowerTimesCosPowerRewritingWithPositiveScale.heads rubi04_07_09Rule041SinPowerTimesCosPowerRewritingWithPositiveScale .complex :=
+theorem rubi04_07_09Rule041SinPowerTimesCosPowerRewritingWithPositiveScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule041SinPowerTimesCosPowerRewritingWithPositiveScale.heads rubi04_07_09Rule041SinPowerTimesCosPowerRewritingWithPositiveScale .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule041SinPowerTimesCosPowerRewritingWithPositiveScale.heads, rubi04_07_09Rule041SinPowerTimesCosPowerRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule041SinPowerTimesCosPowerRewritingWithPositiveScale.heads, rubi04_07_09Rule041SinPowerTimesCosPowerRewriting.heads]) rubi04_07_09Rule041SinPowerTimesCosPowerRewritingWithPositiveScale (by decide)
       (by decide) (rubi04_07_09Rule041SinPowerTimesCosPowerRewritingWithPositiveScale_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (PositiveScaleLaws.complexWithHeads E) (by simp [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]))⟩
@@ -238,7 +240,7 @@ theorem rubi04_07_09Rule042CosPowerTimesSinPowerRewritingWithPositiveScale_holds
   obtain ⟨hq2, hp2, hs, hs0, eq⟩ := common_positive_power_scale L.alg S S2 two_ne_zero hp hq
   exact ⟨⟨⟨X00, hq2⟩, hp2⟩, ⟨hs, hs0⟩, eq⟩
 
-theorem rubi04_07_09Rule042CosPowerTimesSinPowerRewritingWithPositiveScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule042CosPowerTimesSinPowerRewritingWithPositiveScale.heads rubi04_07_09Rule042CosPowerTimesSinPowerRewritingWithPositiveScale .complex :=
+theorem rubi04_07_09Rule042CosPowerTimesSinPowerRewritingWithPositiveScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule042CosPowerTimesSinPowerRewritingWithPositiveScale.heads rubi04_07_09Rule042CosPowerTimesSinPowerRewritingWithPositiveScale .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule042CosPowerTimesSinPowerRewritingWithPositiveScale.heads, rubi04_07_09Rule042CosPowerTimesSinPowerRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule042CosPowerTimesSinPowerRewritingWithPositiveScale.heads, rubi04_07_09Rule042CosPowerTimesSinPowerRewriting.heads]) rubi04_07_09Rule042CosPowerTimesSinPowerRewritingWithPositiveScale (by decide)
       (by decide) (rubi04_07_09Rule042CosPowerTimesSinPowerRewritingWithPositiveScale_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (PositiveScaleLaws.complexWithHeads E) (by simp [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]))⟩

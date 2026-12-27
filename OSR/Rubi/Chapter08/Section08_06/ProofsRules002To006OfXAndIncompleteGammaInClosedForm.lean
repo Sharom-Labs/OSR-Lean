@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_06.StatedRules002To006
 public import OSR.Toolkit.IncompleteGammaSeries
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCutShapes
@@ -145,7 +147,7 @@ theorem rubi08_06Rule006IncompleteGammaOverXClosedFormNondegenerate_holds_real :
     fun a z ha => (h [a, z]).2.trans (mem_realIncompleteGammaDomain_iff_pos ha)
 
 theorem rubi08_06Rule002IncompleteGammaOverXClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule002IncompleteGammaOverXClosedFormNondegenerate.heads rubi08_06Rule002IncompleteGammaOverXClosedFormNondegenerate .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule002IncompleteGammaOverXClosedFormNondegenerate.heads rubi08_06Rule002IncompleteGammaOverXClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨Section08_06.allHeadsHaveMeaning_complex.1, fun E hE => ?_⟩
   have h := hE Heads.incompleteGamma (.head _) _ rfl
   have hg := hE Heads.eulerGamma (.tail _ (.tail _ (.head _))) _ rfl
@@ -154,8 +156,8 @@ theorem rubi08_06Rule002IncompleteGammaOverXClosedFormNondegenerate_holds_comple
     ((hg []).2.2 rfl) (fun a z => (h [a, z]).1) fun a z ha => (h [a, z]).2.trans (incompleteGammaDomain_iff ha)
 
 /-- Over ℂ, off the cut of `ln x` in the result. -/
-theorem rubi08_06Rule002IncompleteGammaOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule002IncompleteGammaOverXClosedForm.heads rubi08_06Rule002IncompleteGammaOverXClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi08_06Rule002IncompleteGammaOverXClosedForm]) Section08_06.allHeadsHaveMeaning_complex.1
+theorem rubi08_06Rule002IncompleteGammaOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule002IncompleteGammaOverXClosedForm.heads rubi08_06Rule002IncompleteGammaOverXClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi08_06Rule002IncompleteGammaOverXClosedForm]) Section08_06.allHeadsHaveMeaning_complex.1
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E hE env hcs t hF hC => ?_
   have h := hE Heads.incompleteGamma (.head _) _ rfl
   have hg := hE Heads.eulerGamma (.tail _ (.tail _ (.head _))) _ rfl
@@ -165,7 +167,7 @@ theorem rubi08_06Rule002IncompleteGammaOverXClosedForm_holds_complex : CalculusR
   simpa [evalWithPowers, rubi08_06Rule002IncompleteGammaOverXClosedForm] using hv (.var "x") (by simp [rubi08_06Rule002IncompleteGammaOverXClosedForm])
 
 theorem rubi08_06Rule006IncompleteGammaOverXClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule006IncompleteGammaOverXClosedFormNondegenerate.heads rubi08_06Rule006IncompleteGammaOverXClosedFormNondegenerate .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule006IncompleteGammaOverXClosedFormNondegenerate.heads rubi08_06Rule006IncompleteGammaOverXClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨Section08_06.allHeadsHaveMeaning_complex.2, fun E hE => ?_⟩
   have h := hE Heads.incompleteGamma (.tail _ (.head _)) _ rfl
   have hg := hE Heads.gamma (.head _) _ rfl
@@ -175,8 +177,8 @@ theorem rubi08_06Rule006IncompleteGammaOverXClosedFormNondegenerate_holds_comple
     fun a z ha => (h [a, z]).2.trans (incompleteGammaDomain_iff ha)
 
 /-- Over ℂ, off the cut of `ln x` in the result. -/
-theorem rubi08_06Rule006IncompleteGammaOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule006IncompleteGammaOverXClosedForm.heads rubi08_06Rule006IncompleteGammaOverXClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi08_06Rule006IncompleteGammaOverXClosedForm]) Section08_06.allHeadsHaveMeaning_complex.2
+theorem rubi08_06Rule006IncompleteGammaOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule006IncompleteGammaOverXClosedForm.heads rubi08_06Rule006IncompleteGammaOverXClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi08_06Rule006IncompleteGammaOverXClosedForm]) Section08_06.allHeadsHaveMeaning_complex.2
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E hE env hcs t hF hC => ?_
   have h := hE Heads.incompleteGamma (.tail _ (.head _)) _ rfl
   have hg := hE Heads.gamma (.head _) _ rfl

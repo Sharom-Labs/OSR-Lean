@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_03.StatedRules001To007
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_05_01_03.ProofsRules001To007OfPowerOfLinearInCscAndCosPower -- shake: keep (proof discovery)
 
 @[expose] public section
@@ -46,7 +48,7 @@ theorem rubi04_05_01_03Rule001CosPowerTimesPowerOfLinearInCscRewriting_holds_of_
 theorem rubi04_05_01_03Rule001CosPowerTimesPowerOfLinearInCscRewriting_holds_real : rubi04_05_01_03Rule001CosPowerTimesPowerOfLinearInCscRewriting.HoldsForAllExponents .real :=
   rubi04_05_01_03Rule001CosPowerTimesPowerOfLinearInCscRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_05_01_03Rule001CosPowerTimesPowerOfLinearInCscRewriting_holds_complex : rubi04_05_01_03Rule001CosPowerTimesPowerOfLinearInCscRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_03Rule001CosPowerTimesPowerOfLinearInCscRewriting_holds_complex : rubi04_05_01_03Rule001CosPowerTimesPowerOfLinearInCscRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_03Rule001CosPowerTimesPowerOfLinearInCscRewriting_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

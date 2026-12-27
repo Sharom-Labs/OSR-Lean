@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_07Version4_16.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantRatios
 
@@ -60,8 +62,8 @@ theorem rubi01_02_01_07Version4_16Rule006TwoQuadraticPowersTimesQuadraticBinomia
       slope_values [rubi01_02_01_07Version4_16Rule006TwoQuadraticPowersTimesQuadraticBinomialRewriting]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_07Version4_16Rule006TwoQuadraticPowersTimesQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule006TwoQuadraticPowersTimesQuadraticBinomialRewriting.heads rubi01_02_01_07Version4_16Rule006TwoQuadraticPowersTimesQuadraticBinomialRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule006TwoQuadraticPowersTimesQuadraticBinomialRewriting.heads]) rubi01_02_01_07Version4_16Rule006TwoQuadraticPowersTimesQuadraticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_07Version4_16Rule006TwoQuadraticPowersTimesQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule006TwoQuadraticPowersTimesQuadraticBinomialRewriting.heads rubi01_02_01_07Version4_16Rule006TwoQuadraticPowersTimesQuadraticBinomialRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule006TwoQuadraticPowersTimesQuadraticBinomialRewriting.heads]) rubi01_02_01_07Version4_16Rule006TwoQuadraticPowersTimesQuadraticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_07Version4_16Rule006TwoQuadraticPowersTimesQuadraticBinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_07Version4_16Rule006TwoQuadraticPowersTimesQuadraticBinomialRewriting]))
 
 theorem rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -106,8 +108,8 @@ theorem rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPow
       slope_values [rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticRewriting]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticRewriting.heads rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticRewriting.heads]) rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticRewriting.heads rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticRewriting.heads]) rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_07Version4_16Rule007QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticRewriting]))
 
 theorem rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -152,8 +154,8 @@ theorem rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPow
       slope_values [rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialRewriting]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialRewriting.heads rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialRewriting.heads]) rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialRewriting.heads rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialRewriting.heads]) rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_07Version4_16Rule008QuadraticPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialRewriting]))
 
 theorem rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -199,8 +201,8 @@ theorem rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriti
       slope_values [rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriting]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriting.heads rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriting.heads]) rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriting.heads rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriting.heads]) rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_07Version4_16Rule005TwoQuadraticPowersTimesQuadraticRewriting]))
 
 theorem rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -283,8 +285,8 @@ theorem rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriti
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting.heads rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting.heads]) rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting.heads rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting.heads]) rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting]))
 
 theorem rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -367,8 +369,8 @@ theorem rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomia
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting.heads rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting.heads]) rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting.heads rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting.heads]) rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting]))
 
 end OSR.Rubi

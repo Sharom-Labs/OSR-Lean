@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_01.StatedRules001To010
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RewrittenIntegrand
 import OSR.Toolkit.SubstitutionDomain
 
@@ -35,7 +37,7 @@ theorem rubi05_03_01Rule005PowerOfLinearInArctanOfXPowerRewritingWithNonzeroCoef
   rubi05_03_01Rule005PowerOfLinearInArctanOfXPowerRewritingWithNonzeroCoefficient_holds_of_laws (.real)
 
 theorem rubi05_03_01Rule005PowerOfLinearInArctanOfXPowerRewritingWithNonzeroCoefficient_holds_complex :
-    rubi05_03_01Rule005PowerOfLinearInArctanOfXPowerRewritingWithNonzeroCoefficient.HoldsForAllExponents .complex :=
+    rubi05_03_01Rule005PowerOfLinearInArctanOfXPowerRewritingWithNonzeroCoefficient.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_03_01Rule005PowerOfLinearInArctanOfXPowerRewritingWithNonzeroCoefficient_holds_of_laws (.complex)
 
 def rubi05_03_01Rule006PowerOfLinearInArccotOfXPowerRewritingWithoutSelectionConditions : CalculusRule := { rubi05_03_01Rule006PowerOfLinearInArccotOfXPowerRewriting with
@@ -61,7 +63,7 @@ theorem rubi05_03_01Rule006PowerOfLinearInArccotOfXPowerRewritingWithoutSelectio
   rubi05_03_01Rule006PowerOfLinearInArccotOfXPowerRewritingWithoutSelectionConditions_holds_of_laws (.real)
 
 theorem rubi05_03_01Rule006PowerOfLinearInArccotOfXPowerRewritingWithoutSelectionConditions_holds_complex :
-    rubi05_03_01Rule006PowerOfLinearInArccotOfXPowerRewritingWithoutSelectionConditions.HoldsForAllExponents .complex :=
+    rubi05_03_01Rule006PowerOfLinearInArccotOfXPowerRewritingWithoutSelectionConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_03_01Rule006PowerOfLinearInArccotOfXPowerRewritingWithoutSelectionConditions_holds_of_laws (.complex)
 
 end OSR.Rubi

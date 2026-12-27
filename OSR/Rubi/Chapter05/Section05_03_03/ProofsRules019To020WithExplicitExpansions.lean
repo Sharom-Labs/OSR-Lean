@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_03.StatedRules019To020WithExplicitExpansions
 public import OSR.Toolkit.BinomialExpansion
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -14,19 +16,19 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected.heads
-    rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+    rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomial_expansion {}
 
 theorem rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected.heads
-    rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+    rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomial_expansion {}
 
 theorem rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected.heads
-    rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+    rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomial_expansion {}
 
 theorem rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected.heads
-    rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+    rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomial_expansion {}
 
 end OSR.Rubi

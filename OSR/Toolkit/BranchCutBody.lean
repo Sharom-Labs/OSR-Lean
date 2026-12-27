@@ -7,7 +7,7 @@ public import OSR.Toolkit.BranchCutPoints
 /-!
 # Rules whose proof uses that the listed expressions are off their cuts
 
-`holdsForAllExponentsWithHeads_awayFromBranchCuts` and `holdsForAllExponentsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero` give the proof in `offLog` only that the integrand `F` is
+`holdsOffAllCutsWithHeads_awayFromBranchCuts` and `holdsOffAllCutsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero` give the proof in `offLog` only that the integrand `F` is
 defined. Here it is about `cutAway F es`, so it may use that every listed expression is off its cut;
 a
 result with a power or logarithm that the integrand does not have needs that. The proof can be the
@@ -79,23 +79,23 @@ theorem definedWithPowers_excludedExpressionsNonzero_congr {F F' : Expr} (ps : L
 
 /-- **A rule off its branch cuts over ℂ**, from a proof in `complexAwayFromLogCut` for the integrand without the
 cuts. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_of_restricted_integrand {hs : List HeadSemantics} {r : CalculusRule}
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_of_restricted_integrand {hs : List HeadSemantics} {r : CalculusRule}
     (hr : (satisfiesOffCutRequirements (r.awayFromBranchCuts r.offCutComplex) || satisfiesOffCutRequirementsWithExcludedPoints
         (r.awayFromBranchCuts r.offCutComplex)) = true)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.offCutComplex)
     (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs →
-      (r.awayFromBranchCuts r.offCutComplex).HoldsAwayFromExcludedPointsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E)) : r.HoldsForAllExponentsWithHeads hs .complex :=
+      (r.awayFromBranchCuts r.offCutComplex).HoldsAwayFromExcludedPointsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E)) : r.HoldsOffAllCutsWithHeads hs .complex :=
           by
   have hthin' : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditions (undefinedOnBranchCutsOf r.body r.offCutComplex) r.offCutComplex :=
     fun E hE env hc t ht => Eventually.frequently (by
       simp only [definedWithPowers_undefinedOnBranchCutsOf_twice]
       exact eventually_eventually_nhds.2 ht)
-  have key : (r.awayFromBranchCuts r.offCutComplex).HoldsForAllExponentsWithHeads hs .complex :=
-    (Bool.or_eq_true_iff.1 hr).elim (fun hr => holdsForAllExponentsWithHeads_awayFromBranchCuts hr hsup hthin' h)
-      fun hr => holdsForAllExponentsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero hr hsup hthin' h
+  have key : (r.awayFromBranchCuts r.offCutComplex).HoldsOffAllCutsWithHeads hs .complex :=
+    (Bool.or_eq_true_iff.1 hr).elim (fun hr => holdsOffAllCutsWithHeads_awayFromBranchCuts hr hsup hthin' h)
+      fun hr => holdsOffAllCutsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero hr hsup hthin' h
   have hshape : r.shape = .antideriv ∨ r.shape = .antiderivRec ∨ r.shape = .antiderivShared := by
     simp only [satisfiesOffCutRequirements, satisfiesOffCutRequirementsWithExcludedPoints, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq,
       CalculusRule.awayFromBranchCuts] at hr

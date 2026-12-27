@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantQuotients
 
@@ -132,9 +134,11 @@ theorem rubi01_02_03_03Rule056TwoBinomialPowersRewriting_branch_cuts_thin_comple
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_03_03Rule056TwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule056TwoBinomialPowersRewriting.heads rubi01_02_03_03Rule056TwoBinomialPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule056TwoBinomialPowersRewriting.heads]) rubi01_02_03_03Rule056TwoBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_03_03Rule056TwoBinomialPowersRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_03Rule056TwoBinomialPowersRewriting.heads rubi01_02_03_03Rule056TwoBinomialPowersRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule056TwoBinomialPowersRewriting.heads]) rubi01_02_03_03Rule056TwoBinomialPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_03_03Rule056TwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_03_03Rule056TwoBinomialPowersRewriting]))
+
+theorem rubi01_02_03_03Rule056TwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule056TwoBinomialPowersRewriting.heads rubi01_02_03_03Rule056TwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) rubi01_02_03_03Rule056TwoBinomialPowersRewriting_holds_off_all_cuts
 
 theorem rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
     Expr}
@@ -260,8 +264,10 @@ theorem rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting_branch
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting.heads rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting.heads]) rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting.heads rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting.heads]) rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting]))
+
+theorem rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting.heads rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting .complex := .of_off_all_cuts (by decide) rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting_holds_off_all_cuts
 
 end OSR.Rubi

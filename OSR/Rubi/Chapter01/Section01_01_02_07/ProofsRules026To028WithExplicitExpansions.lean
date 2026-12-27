@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules026To028WithExplicitExpansions
 public import OSR.Toolkit.BinomialExpansion
 public import OSR.Toolkit.PolynomialExpansion
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -15,19 +17,19 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi01_01_02_07Rule026LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule026LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected.heads
-    rubi01_01_02_07Rule026LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+    rubi01_01_02_07Rule026LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomial_expansion {}
 
 theorem rubi01_01_02_07Rule026LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule026LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected.heads
-    rubi01_01_02_07Rule026LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+    rubi01_01_02_07Rule026LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomial_expansion {}
 
 theorem rubi01_01_02_07Rule028LinearPowerOverQuadraticBinomialUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule028LinearPowerOverQuadraticBinomialUnevaluatedCorrected.heads
-    rubi01_01_02_07Rule028LinearPowerOverQuadraticBinomialUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_polynomial_division {} (by decide)
+    rubi01_01_02_07Rule028LinearPowerOverQuadraticBinomialUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_polynomial_division {} (by decide)
 
 theorem rubi01_01_02_07Rule028LinearPowerOverQuadraticBinomialUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule028LinearPowerOverQuadraticBinomialUnevaluatedCorrected.heads
-    rubi01_01_02_07Rule028LinearPowerOverQuadraticBinomialUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_polynomial_division {} (by decide)
+    rubi01_01_02_07Rule028LinearPowerOverQuadraticBinomialUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_polynomial_division {} (by decide)
 
 end OSR.Rubi

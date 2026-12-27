@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_04_01.StatedRules028To031
 public import OSR.Toolkit.SeparatePowerMagnitude
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain
 
@@ -45,7 +47,7 @@ private theorem rubi04_05_04_01Rule028ExtractNestedPowerMagnitude_holds_of_laws 
 theorem rubi04_05_04_01Rule028ExtractNestedPowerMagnitude_holds_real : rubi04_05_04_01Rule028ExtractNestedPowerMagnitude.HoldsForAllExponents .real :=
   rubi04_05_04_01Rule028ExtractNestedPowerMagnitude_holds_of_laws InterpretationLaws.real MagnitudePowerTransfer.real
 
-theorem rubi04_05_04_01Rule028ExtractNestedPowerMagnitude_holds_complex : rubi04_05_04_01Rule028ExtractNestedPowerMagnitude.HoldsForAllExponents .complex :=
+theorem rubi04_05_04_01Rule028ExtractNestedPowerMagnitude_holds_complex : rubi04_05_04_01Rule028ExtractNestedPowerMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_04_01Rule028ExtractNestedPowerMagnitude_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 /-- Extract the magnitude of the outer constant; keep the original outer phase. -/
@@ -80,7 +82,7 @@ private theorem rubi04_05_04_01Rule029ExtractNestedPowerMagnitude_holds_of_laws 
 theorem rubi04_05_04_01Rule029ExtractNestedPowerMagnitude_holds_real : rubi04_05_04_01Rule029ExtractNestedPowerMagnitude.HoldsForAllExponents .real :=
   rubi04_05_04_01Rule029ExtractNestedPowerMagnitude_holds_of_laws InterpretationLaws.real MagnitudePowerTransfer.real
 
-theorem rubi04_05_04_01Rule029ExtractNestedPowerMagnitude_holds_complex : rubi04_05_04_01Rule029ExtractNestedPowerMagnitude.HoldsForAllExponents .complex :=
+theorem rubi04_05_04_01Rule029ExtractNestedPowerMagnitude_holds_complex : rubi04_05_04_01Rule029ExtractNestedPowerMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_04_01Rule029ExtractNestedPowerMagnitude_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 /-- Extract the magnitude of the outer constant; keep the original outer phase. -/
@@ -115,7 +117,7 @@ private theorem rubi04_05_04_01Rule030ExtractNestedPowerMagnitude_holds_of_laws 
 theorem rubi04_05_04_01Rule030ExtractNestedPowerMagnitude_holds_real : rubi04_05_04_01Rule030ExtractNestedPowerMagnitude.HoldsForAllExponents .real :=
   rubi04_05_04_01Rule030ExtractNestedPowerMagnitude_holds_of_laws InterpretationLaws.real MagnitudePowerTransfer.real
 
-theorem rubi04_05_04_01Rule030ExtractNestedPowerMagnitude_holds_complex : rubi04_05_04_01Rule030ExtractNestedPowerMagnitude.HoldsForAllExponents .complex :=
+theorem rubi04_05_04_01Rule030ExtractNestedPowerMagnitude_holds_complex : rubi04_05_04_01Rule030ExtractNestedPowerMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_04_01Rule030ExtractNestedPowerMagnitude_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 /-- Extract the magnitude of the outer constant; keep the original outer phase. -/
@@ -150,7 +152,7 @@ private theorem rubi04_05_04_01Rule031ExtractNestedPowerMagnitude_holds_of_laws 
 theorem rubi04_05_04_01Rule031ExtractNestedPowerMagnitude_holds_real : rubi04_05_04_01Rule031ExtractNestedPowerMagnitude.HoldsForAllExponents .real :=
   rubi04_05_04_01Rule031ExtractNestedPowerMagnitude_holds_of_laws InterpretationLaws.real MagnitudePowerTransfer.real
 
-theorem rubi04_05_04_01Rule031ExtractNestedPowerMagnitude_holds_complex : rubi04_05_04_01Rule031ExtractNestedPowerMagnitude.HoldsForAllExponents .complex :=
+theorem rubi04_05_04_01Rule031ExtractNestedPowerMagnitude_holds_complex : rubi04_05_04_01Rule031ExtractNestedPowerMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_04_01Rule031ExtractNestedPowerMagnitude_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :

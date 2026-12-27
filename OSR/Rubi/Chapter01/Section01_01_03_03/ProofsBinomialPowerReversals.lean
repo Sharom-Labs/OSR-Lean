@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules020To070
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -41,7 +43,7 @@ theorem rubi01_01_03_03Rule020TwoBinomialPowersRewritingAnyExponents_holds_of_la
 theorem rubi01_01_03_03Rule020TwoBinomialPowersRewritingAnyExponents_holds_real : rubi01_01_03_03Rule020TwoBinomialPowersRewritingAnyExponents.HoldsForAllExponents .real :=
   rubi01_01_03_03Rule020TwoBinomialPowersRewritingAnyExponents_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_03_03Rule020TwoBinomialPowersRewritingAnyExponents_holds_complex : rubi01_01_03_03Rule020TwoBinomialPowersRewritingAnyExponents.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_03Rule020TwoBinomialPowersRewritingAnyExponents_holds_complex : rubi01_01_03_03Rule020TwoBinomialPowersRewritingAnyExponents.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_03Rule020TwoBinomialPowersRewritingAnyExponents_holds_of_laws InterpretationLaws.complex
 
 
@@ -86,7 +88,7 @@ theorem rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewritingDefinedInnerP
   · exact Or.inl (hx.resolve_right fun h => hm h.2)
 
 theorem rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewritingDefinedInnerPower_holds_complex :
-    rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewritingDefinedInnerPower.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewritingDefinedInnerPower.heads .complex := by
+    rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewritingDefinedInnerPower.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewritingDefinedInnerPower.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewritingDefinedInnerPower.heads, rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewritingDefinedInnerPower_holds_of_laws L fun {x m r} hx hr => ?_

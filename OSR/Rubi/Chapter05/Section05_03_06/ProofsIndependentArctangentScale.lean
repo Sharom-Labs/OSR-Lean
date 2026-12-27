@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078WithFunctionFactor
 import Aesop.Frontend.Tactic
 import Aesop.Main

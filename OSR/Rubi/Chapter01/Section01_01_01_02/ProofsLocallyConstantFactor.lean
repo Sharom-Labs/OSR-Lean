@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.LocallyConstantSquares
@@ -69,8 +71,8 @@ theorem rubi01_01_01_02Rule012TwoLinearPowersRewriting_branch_cuts_thin_complex 
   exact hasNonzeroDerivativeNear_of_varying_base _ hc (by decide) (.of_forall fun v => by slope_values [rubi01_01_01_02Rule012TwoLinearPowersRewriting])
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_01_02Rule012TwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule012TwoLinearPowersRewriting.heads rubi01_01_01_02Rule012TwoLinearPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_02Rule012TwoLinearPowersRewriting.heads]) rubi01_01_01_02Rule012TwoLinearPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_01_01_02Rule012TwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule012TwoLinearPowersRewriting.heads rubi01_01_01_02Rule012TwoLinearPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_02Rule012TwoLinearPowersRewriting.heads]) rubi01_01_01_02Rule012TwoLinearPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_01_01_02Rule012TwoLinearPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_01_02Rule012TwoLinearPowersRewriting]))
 
 theorem rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -156,9 +158,11 @@ theorem rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting_branch_cuts_
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting.heads rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting.heads]) rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting.heads rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting.heads]) rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting]))
+
+theorem rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting.heads rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting .complex := .of_off_all_cuts (by decide) rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting_holds_off_all_cuts
 
 theorem rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
     Expr}
@@ -224,8 +228,8 @@ theorem rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewriting_branch_cuts_th
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewriting.heads rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewriting.heads]) rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewriting_branch_cuts_thin_complex
+theorem rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewriting.heads rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewriting.heads]) rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewriting_branch_cuts_thin_complex
       (.inl rfl)
     fun E => rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
       (by simp [rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewriting]))
@@ -293,8 +297,8 @@ theorem rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewriting_branch_cuts_th
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewriting.heads rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewriting.heads]) rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewriting_branch_cuts_thin_complex
+theorem rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewriting.heads rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewriting.heads]) rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewriting_branch_cuts_thin_complex
       (.inl rfl)
     fun E => rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
       (by simp [rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewriting]))

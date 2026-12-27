@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_03.Lemmas.Provenance
 import Mathlib.Tactic.Linter.Style
 import OSR.Calculus -- shake: keep (Lean needs it here; no declaration says why)

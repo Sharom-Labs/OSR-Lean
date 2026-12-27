@@ -2,9 +2,11 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_02.StatedRules001To007
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.ComplexArccosh
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.InverseHyperbolicCosine
 
 @[expose] public section
@@ -173,7 +175,7 @@ theorem rubi07_02_02Rule003XPowerTimesPowerOfLinearInArccoshReduction_holds_real
   rubi07_02_02Rule003XPowerTimesPowerOfLinearInArccoshReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real ArccoshDerivativeLaws.real PositiveAddOneNonzeroLaws.real
     StrictOrderLaws.real
 
-theorem rubi07_02_02Rule003XPowerTimesPowerOfLinearInArccoshReduction_holds_complex : rubi07_02_02Rule003XPowerTimesPowerOfLinearInArccoshReduction.HoldsForAllExponents .complex :=
+theorem rubi07_02_02Rule003XPowerTimesPowerOfLinearInArccoshReduction_holds_complex : rubi07_02_02Rule003XPowerTimesPowerOfLinearInArccoshReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_02_02Rule003XPowerTimesPowerOfLinearInArccoshReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     ArccoshDerivativeLaws.complex PositiveAddOneNonzeroLaws.complex StrictOrderLaws.complex
 

@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_02.StatedRules001To019
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.LawsWithHeads
@@ -58,8 +60,8 @@ theorem rubi03_02_02Rule002LinearPowerTimesLinearTimesLinearInLogOfTwoLinearPowe
   ⟨by simp [AllHeadsHaveMeaning, rubi03_02_02Rule002LinearPowerTimesLinearTimesLinearInLogOfTwoLinearPowersReduction.heads], fun E _ =>
     rubi03_02_02Rule002LinearPowerTimesLinearTimesLinearInLogOfTwoLinearPowersReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E) (LogDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi03_02_02Rule002LinearPowerTimesLinearTimesLinearInLogOfTwoLinearPowersReduction_holds_complex : rubi03_02_02Rule002LinearPowerTimesLinearTimesLinearInLogOfTwoLinearPowersReduction.HoldsForAllExponentsWithHeads rubi03_02_02Rule002LinearPowerTimesLinearTimesLinearInLogOfTwoLinearPowersReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_02Rule002LinearPowerTimesLinearTimesLinearInLogOfTwoLinearPowersReduction.heads])
+theorem rubi03_02_02Rule002LinearPowerTimesLinearTimesLinearInLogOfTwoLinearPowersReduction_holds_complex : rubi03_02_02Rule002LinearPowerTimesLinearTimesLinearInLogOfTwoLinearPowersReduction.HoldsForAllExponentsWithHeads rubi03_02_02Rule002LinearPowerTimesLinearTimesLinearInLogOfTwoLinearPowersReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_02Rule002LinearPowerTimesLinearTimesLinearInLogOfTwoLinearPowersReduction.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       have K := PowerDerivativeLaws.complexWithHeads E
       obtain rfl := List.mem_singleton.1 he

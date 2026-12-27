@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.StatedRule044
 public import OSR.Toolkit.Nonconstant
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutBody
 
 @[expose] public section
@@ -100,8 +102,8 @@ theorem rubi03_05Rule044FunctionTimesLogOfGammaOfFunctionExpansionNonconstantFun
 
 /-- RUBI 3.5 #31 over ℂ, off the branch cuts of `ln(Γ(v))` and `LogGamma[v]`. -/
 theorem rubi03_05Rule044FunctionTimesLogOfGammaOfFunctionExpansionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule044FunctionTimesLogOfGammaOfFunctionExpansionNonconstantFunction.heads
-    rubi03_05Rule044FunctionTimesLogOfGammaOfFunctionExpansionNonconstantFunction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_restricted_integrand (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule044FunctionTimesLogOfGammaOfFunctionExpansionNonconstantFunction.heads, Heads.gamma,
+    rubi03_05Rule044FunctionTimesLogOfGammaOfFunctionExpansionNonconstantFunction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_restricted_integrand (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule044FunctionTimesLogOfGammaOfFunctionExpansionNonconstantFunction.heads, Heads.gamma,
     Heads.logGamma, Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => branchCutsAreThin_of_hasNonzeroDerivativeNear (x := "x") fun env hc t ht e he => ?_)
     fun E hE => show ReductionHoldsForAllExponents (complexAwayFromLogCut E) (powerAwayFromLogCut E) "x" rubi03_05Rule044FunctionTimesLogOfGammaOfFunctionExpansionNonconstantFunction.conditions

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_04.StatedRules001To024
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Chapter04.Section04_05_01_04.ProofsRules015To020WithPowersOfCotAndLinearInCsc
 import OSR.Toolkit.RealPowerValues
@@ -78,7 +80,7 @@ theorem rubi04_05_01_04Rule017CotPowerTimesPowerOfLinearInCscRewritingWithoutSel
   rw [e _ hS.self_of_nhds, Section04.rpow_two_mul_intCast (Real.cot _), show 2 * (k : ℝ) * 2⁻¹ = k by ring]
   exact mul_comm _ _
 
-theorem rubi04_05_01_04Rule017CotPowerTimesPowerOfLinearInCscRewritingWithoutSelectionTests_holds_complex : rubi04_05_01_04Rule017CotPowerTimesPowerOfLinearInCscRewritingWithoutSelectionTests.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_04Rule017CotPowerTimesPowerOfLinearInCscRewritingWithoutSelectionTests_holds_complex : rubi04_05_01_04Rule017CotPowerTimesPowerOfLinearInCscRewritingWithoutSelectionTests.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_04Rule017CotPowerTimesPowerOfLinearInCscRewritingWithoutSelectionTests_holds_of_laws InterpretationLaws.complex
 
 /-- #18: keep the conditions used by the formula. -/
@@ -150,7 +152,7 @@ theorem rubi04_05_01_04Rule018PowerOfLinearInCscOverCotSquaredRewritingWithoutSe
     show (-2 : ℝ) = ((-2 : ℤ) : ℝ) by norm_num, Real.rpow_intCast, Real.cot_eq_cos_div_sin]
   field_simp
 
-theorem rubi04_05_01_04Rule018PowerOfLinearInCscOverCotSquaredRewritingWithoutSelectionTests_holds_complex : rubi04_05_01_04Rule018PowerOfLinearInCscOverCotSquaredRewritingWithoutSelectionTests.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_04Rule018PowerOfLinearInCscOverCotSquaredRewritingWithoutSelectionTests_holds_complex : rubi04_05_01_04Rule018PowerOfLinearInCscOverCotSquaredRewritingWithoutSelectionTests.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_04Rule018PowerOfLinearInCscOverCotSquaredRewritingWithoutSelectionTests_holds_of_laws InterpretationLaws.complex
 
 /-- #20: keep the conditions used by the formula. -/
@@ -191,7 +193,7 @@ theorem rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewritingWithoutSel
 theorem rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewritingWithoutSelectionTests_holds_real : rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewritingWithoutSelectionTests.HoldsForAllExponents .real :=
   rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewritingWithoutSelectionTests_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewritingWithoutSelectionTests_holds_complex : rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewritingWithoutSelectionTests.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewritingWithoutSelectionTests_holds_complex : rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewritingWithoutSelectionTests.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewritingWithoutSelectionTests_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

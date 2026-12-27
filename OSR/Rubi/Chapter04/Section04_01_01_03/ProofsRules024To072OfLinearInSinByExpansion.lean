@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules001To028
 public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules068To069OfCosPowerAndSinPowerAndLinearInSinByExpansion
 public import OSR.Toolkit.Sine
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Chapter04.Section04_01.Lemmas
 import OSR.Toolkit.IntegerLiterals
@@ -168,9 +170,11 @@ theorem rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate_hold
 theorem rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate_holds_real : rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate.HoldsForAllExponents .real :=
   rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_trig_derivatives Toolkit.real_trig_quotients Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate_holds_complex : rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate_holds_off_all_cuts : rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
     Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate_holds_complex : rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -180,15 +184,15 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansion_holds_complex : rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansion.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate) rfl []
+theorem OSR.Rubi.rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansion_holds_complex : rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate) rfl []
     (by simp [rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansion, rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate]) (by simp)
-    rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate_holds_complex
+    rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansion_holds_real : rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansion.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate) rfl []
+theorem OSR.Rubi.rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansion_holds_real : rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansion.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate) rfl []
     (by simp [rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansion, rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate]) (by simp)
-    rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate_holds_real
+    rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansion_holds_real_integer_exponents : rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansion.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_01_01_03Rule024TanPowerOverLinearInSinExpansionNondegenerate) rfl []

@@ -1,9 +1,12 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_06.StatedRules001To021
 public import OSR.Toolkit.ProductsOfRoots
 import OSR.FractionalPower.ComplexArccosh
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.InverseSecantSubstitution
 import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.WeightedArccosh
@@ -78,7 +81,7 @@ theorem rubi07_02_06Rule017PowerOfArccoshOfXPowerOverXSubstitution_holds_real : 
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_06Rule017PowerOfArccoshOfXPowerOverXSubstitution.heads], fun E _ => rubi07_02_06Rule017PowerOfArccoshOfXPowerOverXSubstitution_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)
     ⟨ArccoshValueLaws.real.cosh_arccosh, ArccoshValueLaws.real.sinh_arccosh⟩ (.realWithHeads E) (.realWithHeads E) nonzeroDerivativeMapsAreOpen_real⟩
 
-theorem rubi07_02_06Rule017PowerOfArccoshOfXPowerOverXSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule017PowerOfArccoshOfXPowerOverXSubstitution.heads rubi07_02_06Rule017PowerOfArccoshOfXPowerOverXSubstitution .complex :=
+theorem rubi07_02_06Rule017PowerOfArccoshOfXPowerOverXSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule017PowerOfArccoshOfXPowerOverXSubstitution.heads rubi07_02_06Rule017PowerOfArccoshOfXPowerOverXSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_06Rule017PowerOfArccoshOfXPowerOverXSubstitution.heads], fun E _ => rubi07_02_06Rule017PowerOfArccoshOfXPowerOverXSubstitution_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)
     ⟨ArccoshValueLaws.complex.cosh_arccosh, ArccoshValueLaws.complex.sinh_arccosh⟩ (.complexWithHeads E) (.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex⟩
 
@@ -124,7 +127,7 @@ theorem rubi07_02_06Rule020ExpOfPowerOfArccoshOfLinearSubstitution_holds_real : 
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_06Rule020ExpOfPowerOfArccoshOfLinearSubstitution.heads], fun E _ => rubi07_02_06Rule020ExpOfPowerOfArccoshOfLinearSubstitution_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)
     ⟨ArccoshValueLaws.real.cosh_arccosh, ArccoshValueLaws.real.sinh_arccosh⟩ (.realWithHeads E) (.realWithHeads E) nonzeroDerivativeMapsAreOpen_real⟩
 
-theorem rubi07_02_06Rule020ExpOfPowerOfArccoshOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule020ExpOfPowerOfArccoshOfLinearSubstitution.heads rubi07_02_06Rule020ExpOfPowerOfArccoshOfLinearSubstitution .complex :=
+theorem rubi07_02_06Rule020ExpOfPowerOfArccoshOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule020ExpOfPowerOfArccoshOfLinearSubstitution.heads rubi07_02_06Rule020ExpOfPowerOfArccoshOfLinearSubstitution .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["f"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_06Rule020ExpOfPowerOfArccoshOfLinearSubstitution.heads], fun E _ => rubi07_02_06Rule020ExpOfPowerOfArccoshOfLinearSubstitution_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)
     ⟨ArccoshValueLaws.complex.cosh_arccosh, ArccoshValueLaws.complex.sinh_arccosh⟩ (.complexWithHeads E) (.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex⟩
 
@@ -173,7 +176,7 @@ theorem rubi07_02_06Rule021XPowerTimesExpOfPowerOfArccoshOfLinearSubstitution_ho
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_06Rule021XPowerTimesExpOfPowerOfArccoshOfLinearSubstitution.heads], fun E _ => rubi07_02_06Rule021XPowerTimesExpOfPowerOfArccoshOfLinearSubstitution_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)
     ⟨ArccoshValueLaws.real.cosh_arccosh, ArccoshValueLaws.real.sinh_arccosh⟩ (.realWithHeads E) (.realWithHeads E) nonzeroDerivativeMapsAreOpen_real⟩
 
-theorem rubi07_02_06Rule021XPowerTimesExpOfPowerOfArccoshOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule021XPowerTimesExpOfPowerOfArccoshOfLinearSubstitution.heads rubi07_02_06Rule021XPowerTimesExpOfPowerOfArccoshOfLinearSubstitution .complex :=
+theorem rubi07_02_06Rule021XPowerTimesExpOfPowerOfArccoshOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule021XPowerTimesExpOfPowerOfArccoshOfLinearSubstitution.heads rubi07_02_06Rule021XPowerTimesExpOfPowerOfArccoshOfLinearSubstitution .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["f"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_06Rule021XPowerTimesExpOfPowerOfArccoshOfLinearSubstitution.heads], fun E _ => rubi07_02_06Rule021XPowerTimesExpOfPowerOfArccoshOfLinearSubstitution_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)
     ⟨ArccoshValueLaws.complex.cosh_arccosh, ArccoshValueLaws.complex.sinh_arccosh⟩ (.complexWithHeads E) (.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex⟩
 
@@ -241,7 +244,7 @@ theorem rubi07_02_06Rule019PowerOfArccoshOfSqrtQuadraticBinomialOverSqrtQuadrati
       change Real.arcosh √1 = 0
       simp)⟩
 
-theorem rubi07_02_06Rule019PowerOfArccoshOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule019PowerOfArccoshOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution.heads rubi07_02_06Rule019PowerOfArccoshOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution .complex :=
+theorem rubi07_02_06Rule019PowerOfArccoshOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule019PowerOfArccoshOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution.heads rubi07_02_06Rule019PowerOfArccoshOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_06Rule019PowerOfArccoshOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution.heads], fun E _ => rubi07_02_06Rule019PowerOfArccoshOfSqrtQuadraticBinomialOverSqrtQuadraticBinomialSubstitution_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)
     (ArccoshDerivativeLaws.complex_with_heads E) nonzeroDerivativeMapsAreOpen_complex (by
       change ComplexFunctions.arccosh ((1 : ℂ) ^ (2⁻¹ : ℂ)) = 0

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_11.StatedRules002To010
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.PolynomialCoefficients
 import OSR.Toolkit.PolynomialReduction
 import OSR.Toolkit.ShiftedPowerProducts
@@ -20,7 +22,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi01_01_02_11Rule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_11Rule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated.heads rubi01_01_02_11Rule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_11Rule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated.heads, Heads.isPolynomial], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi01_01_02_11Rule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_11Rule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated.heads rubi01_01_02_11Rule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated .complex :=
+theorem rubi01_01_02_11Rule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_11Rule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated.heads rubi01_01_02_11Rule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_11Rule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated.heads, Heads.isPolynomial], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 
@@ -87,7 +89,7 @@ theorem rubi01_01_02_11Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerCl
       (hE Heads.polynomialDegree (by simp [rubi01_01_02_11Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerClosedForm.heads]) _ rfl)⟩
 
 theorem rubi01_01_02_11Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerClosedForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_11Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerClosedForm.heads rubi01_01_02_11Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerClosedForm .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_11Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerClosedForm.heads rubi01_01_02_11Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [rubi01_01_02_11Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerClosedForm.heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => antiderivative_of_quadratic_coefficients (OSR.Toolkit.PolynomialLawsNearPoint.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_01_02_11Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerClosedForm.heads]) _ rfl)

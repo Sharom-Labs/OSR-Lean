@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.ProofsRules005To026OfExpOfArctanhByRewriting
 public import OSR.Rubi.Chapter07.Section07_03_06.ProofsRules008To031OfExpOfArctanhAndQuadraticBinomialPowerByRewriting
 public import OSR.Rubi.Chapter07.Section07_03_06.ProofsRules030To047ByRewriting
@@ -12,6 +13,7 @@ public import OSR.Rubi.Chapter07.Section07_03_06.ProofsReciprocalPowers
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules007To088WithFunctionFactor
 public import OSR.Toolkit.ArbitraryFactor
 public import OSR.Toolkit.WithoutHeads
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -26,54 +28,54 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi07_03_06Rule007FunctionTimesLinearPowerTimesExpOfArctanhRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule007FunctionTimesLinearPowerTimesExpOfArctanhRewritingFunctionFactor.heads
-    rubi07_03_06Rule007FunctionTimesLinearPowerTimesExpOfArctanhRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule007FunctionTimesLinearPowerTimesExpOfArctanhRewriting_holds_real)
+    rubi07_03_06Rule007FunctionTimesLinearPowerTimesExpOfArctanhRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule007FunctionTimesLinearPowerTimesExpOfArctanhRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi07_03_06Rule007FunctionTimesLinearPowerTimesExpOfArctanhRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule007FunctionTimesLinearPowerTimesExpOfArctanhRewritingFunctionFactor.heads
-    rubi07_03_06Rule007FunctionTimesLinearPowerTimesExpOfArctanhRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule007FunctionTimesLinearPowerTimesExpOfArctanhRewriting_holds_complex)
+    rubi07_03_06Rule007FunctionTimesLinearPowerTimesExpOfArctanhRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule007FunctionTimesLinearPowerTimesExpOfArctanhRewriting_holds_off_all_cuts)
 
 theorem rubi07_03_06Rule008FunctionTimesLinearPowerTimesExpOfArctanhRewritingAnyCoefficientsFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi07_03_06Rule008FunctionTimesLinearPowerTimesExpOfArctanhRewritingAnyCoefficientsFunctionFactor.heads rubi07_03_06Rule008FunctionTimesLinearPowerTimesExpOfArctanhRewritingAnyCoefficientsFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule008FunctionTimesLinearPowerTimesExpOfArctanhRewritingAnyCoefficients_holds_real)
+    rubi07_03_06Rule008FunctionTimesLinearPowerTimesExpOfArctanhRewritingAnyCoefficientsFunctionFactor.heads rubi07_03_06Rule008FunctionTimesLinearPowerTimesExpOfArctanhRewritingAnyCoefficientsFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule008FunctionTimesLinearPowerTimesExpOfArctanhRewritingAnyCoefficients_holds_real.off_all_cuts_real)
 
 theorem rubi07_03_06Rule008FunctionTimesLinearPowerTimesExpOfArctanhRewritingAnyCoefficientsFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
     rubi07_03_06Rule008FunctionTimesLinearPowerTimesExpOfArctanhRewritingAnyCoefficientsFunctionFactor.heads rubi07_03_06Rule008FunctionTimesLinearPowerTimesExpOfArctanhRewritingAnyCoefficientsFunctionFactor
-    .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule008FunctionTimesLinearPowerTimesExpOfArctanhRewritingAnyCoefficients_holds_complex)
+    .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule008FunctionTimesLinearPowerTimesExpOfArctanhRewritingAnyCoefficients_holds_off_all_cuts)
 
 theorem rubi07_03_06Rule011FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule011FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor.heads
-    rubi07_03_06Rule011FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule011FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_real)
+    rubi07_03_06Rule011FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule011FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi07_03_06Rule011FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule011FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor.heads
-    rubi07_03_06Rule011FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule011FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_complex)
+    rubi07_03_06Rule011FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule011FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_off_all_cuts)
 
 theorem rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingFunctionFactor.heads
-    rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewriting_holds_real)
+    rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCutsFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCutsFunctionFactor.heads rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCutsFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts_holds_complex
+    rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCutsFunctionFactor.heads rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCutsFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingAwayFromBranchCuts_holds_off_all_cuts
 
 theorem rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor.heads
-    rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_real)
+    rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor.heads
-    rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_complex)
+    rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_off_all_cuts)
 
 /-- Multiplying by an arbitrary function does not change the disjoint real domains of the two inverse hyperbolic tangents. -/
 theorem rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor_no_common_real_domain :
@@ -97,16 +99,16 @@ theorem rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsF
   nlinarith [sq_nonneg z, sq_nonneg z⁻¹]
 
 theorem rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor.heads rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts_holds_complex
+    rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor.heads rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts_holds_off_all_cuts
 
 theorem rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewritingFunctionFactor.heads
-    rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {} rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting_holds_real
+    rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {} rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting_holds_real.off_all_cuts_real
 
 theorem rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewritingFunctionFactor.heads
-    rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting_holds_complex
+    rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting_holds_off_all_cuts
 
 /-- Multiplying by an arbitrary function does not change the disjoint real domains of the two inverse hyperbolic tangents. -/
 theorem rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor_no_common_real_domain :
@@ -131,37 +133,37 @@ theorem rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFac
   nlinarith [sq_nonneg z, sq_nonneg z⁻¹]
 
 theorem rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor.heads
-    rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting_holds_complex
+    rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting_holds_off_all_cuts
 
 theorem rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor.heads
-    rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_real)
+    rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor.heads
-    rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_complex)
+    rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_off_all_cuts)
 
 theorem rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor.heads
-    rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_real)
+    rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor.heads
-    rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_complex)
+    rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewriting_holds_off_all_cuts)
 
 theorem rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewritingFunctionFactor.heads
-    rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewriting_holds_real)
+    rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewritingFunctionFactor.heads
-    rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewriting_holds_complex)
+    rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewriting_holds_off_all_cuts)
 
 end OSR.Rubi

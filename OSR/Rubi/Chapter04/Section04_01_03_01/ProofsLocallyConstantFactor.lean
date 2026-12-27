@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.OffCutWeights
 
@@ -86,8 +88,8 @@ theorem rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting_branch_cuts_thin
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting.heads rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting.heads]) rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting.heads rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting.heads]) rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting]))
 
 theorem rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -165,8 +167,8 @@ theorem rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfL
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting.heads rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting.heads]) rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting.heads rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting.heads]) rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting]))
 
 end OSR.Rubi

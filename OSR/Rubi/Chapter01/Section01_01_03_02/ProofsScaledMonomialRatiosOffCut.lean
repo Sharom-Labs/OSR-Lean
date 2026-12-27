@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersion4_16Rules074To075
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LocallyConstantFactor
 import OSR.Toolkit.LogarithmicDerivative
@@ -70,7 +72,7 @@ def rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingMonomialRatioAwayFrom
 
 def rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.heads : List HeadSemantics := []
 
-theorem rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts_holds_complex : rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.heads .complex := by
+theorem rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts_holds_complex : rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   exact scaled_ratio_off_cut E (B := [binomial("a", "b", (.var "p"))]) (by decide) (by decide)
 
@@ -84,7 +86,7 @@ def rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingMonomialRatioAway
 
 def rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.heads : List HeadSemantics := []
 
-theorem rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts_holds_complex : rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.heads .complex := by
+theorem rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts_holds_complex : rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   exact scaled_ratio_off_cut E (B := [binomial("a1", "b1", (.var "p")),
     binomial("a2", "b2", (.var "p"))]) (by decide) (by decide)
@@ -99,7 +101,7 @@ def rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingMonomialRatioAwayFrom
 
 def rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.heads : List HeadSemantics := []
 
-theorem rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts_holds_complex : rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.heads .complex := by
+theorem rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts_holds_complex : rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   exact scaled_ratio_off_cut E (B := [binomial("a", "b", (.var "p"))]) (by decide) (by decide)
 
@@ -113,7 +115,7 @@ def rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingMonomialRatioAway
 
 def rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.heads : List HeadSemantics := []
 
-theorem rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts_holds_complex : rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.heads .complex := by
+theorem rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts_holds_complex : rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   exact scaled_ratio_off_cut E (B := [binomial("a1", "b1", (.var "p")),
     binomial("a2", "b2", (.var "p"))]) (by decide) (by decide)
@@ -128,7 +130,7 @@ def rubi01_01_03_02Rule102XPowerOverBinomialRewritingMonomialRatioAwayFromBranch
 
 def rubi01_01_03_02Rule102XPowerOverBinomialRewritingMonomialRatioAwayFromBranchCuts.heads : List HeadSemantics := []
 
-theorem rubi01_01_03_02Rule102XPowerOverBinomialRewritingMonomialRatioAwayFromBranchCuts_holds_complex : rubi01_01_03_02Rule102XPowerOverBinomialRewritingMonomialRatioAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule102XPowerOverBinomialRewritingMonomialRatioAwayFromBranchCuts.heads .complex := by
+theorem rubi01_01_03_02Rule102XPowerOverBinomialRewritingMonomialRatioAwayFromBranchCuts_holds_complex : rubi01_01_03_02Rule102XPowerOverBinomialRewritingMonomialRatioAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule102XPowerOverBinomialRewritingMonomialRatioAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule102XPowerOverBinomialRewritingMonomialRatioAwayFromBranchCuts.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   exact scaled_ratio_off_cut E (B := [binomial("a", "b", (.int (-1)))]) (by decide) (by decide)
 
@@ -142,7 +144,7 @@ def rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingMonomialRa
 
 def rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.heads : List HeadSemantics := []
 
-theorem rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts_holds_complex : rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.heads .complex := by
+theorem rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts_holds_complex : rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingMonomialRatioAwayFromBranchCuts.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   exact scaled_ratio_off_cut E (B := [binomial("a", "b", (.var "p"))]) (by decide) (by decide)
 
@@ -156,7 +158,7 @@ def rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingMonomi
 
 def rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.heads : List HeadSemantics := []
 
-theorem rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts_holds_complex : rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.heads .complex := by
+theorem rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts_holds_complex : rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingMonomialRatioAwayFromBranchCuts.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   exact scaled_ratio_off_cut E (B := [binomial("a1", "b1", (.var "p")),
     binomial("a2", "b2", (.var "p"))]) (by decide) (by decide)

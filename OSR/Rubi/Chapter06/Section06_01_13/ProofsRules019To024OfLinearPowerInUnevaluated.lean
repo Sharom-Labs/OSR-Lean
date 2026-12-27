@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter06.Section06_01_13.StatedRules001To024
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.SubstitutionRule
 
@@ -32,7 +34,7 @@ theorem rubi06_01_13Rule019LinearPowerTimesSinhOfQuadraticUnevaluated_holds_of_l
 theorem rubi06_01_13Rule019LinearPowerTimesSinhOfQuadraticUnevaluated_holds_real : rubi06_01_13Rule019LinearPowerTimesSinhOfQuadraticUnevaluated.HoldsForAllExponents .real :=
   rubi06_01_13Rule019LinearPowerTimesSinhOfQuadraticUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi06_01_13Rule019LinearPowerTimesSinhOfQuadraticUnevaluated_holds_complex : rubi06_01_13Rule019LinearPowerTimesSinhOfQuadraticUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi06_01_13Rule019LinearPowerTimesSinhOfQuadraticUnevaluated_holds_complex : rubi06_01_13Rule019LinearPowerTimesSinhOfQuadraticUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_13Rule019LinearPowerTimesSinhOfQuadraticUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -50,7 +52,7 @@ theorem rubi06_01_13Rule020LinearPowerTimesCoshOfQuadraticUnevaluated_holds_of_l
 theorem rubi06_01_13Rule020LinearPowerTimesCoshOfQuadraticUnevaluated_holds_real : rubi06_01_13Rule020LinearPowerTimesCoshOfQuadraticUnevaluated.HoldsForAllExponents .real :=
   rubi06_01_13Rule020LinearPowerTimesCoshOfQuadraticUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi06_01_13Rule020LinearPowerTimesCoshOfQuadraticUnevaluated_holds_complex : rubi06_01_13Rule020LinearPowerTimesCoshOfQuadraticUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi06_01_13Rule020LinearPowerTimesCoshOfQuadraticUnevaluated_holds_complex : rubi06_01_13Rule020LinearPowerTimesCoshOfQuadraticUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_13Rule020LinearPowerTimesCoshOfQuadraticUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -62,13 +64,13 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi06_01_13Rule023LinearPowerTimesPowerOfSinhOfQuadraticUnevaluated_holds_real : rubi06_01_13Rule023LinearPowerTimesPowerOfSinhOfQuadraticUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi06_01_13Rule023LinearPowerTimesPowerOfSinhOfQuadraticUnevaluated_holds_complex : rubi06_01_13Rule023LinearPowerTimesPowerOfSinhOfQuadraticUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi06_01_13Rule023LinearPowerTimesPowerOfSinhOfQuadraticUnevaluated_holds_complex : rubi06_01_13Rule023LinearPowerTimesPowerOfSinhOfQuadraticUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 theorem rubi06_01_13Rule024LinearPowerTimesPowerOfCoshOfQuadraticUnevaluated_holds_real : rubi06_01_13Rule024LinearPowerTimesPowerOfCoshOfQuadraticUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi06_01_13Rule024LinearPowerTimesPowerOfCoshOfQuadraticUnevaluated_holds_complex : rubi06_01_13Rule024LinearPowerTimesPowerOfCoshOfQuadraticUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi06_01_13Rule024LinearPowerTimesPowerOfCoshOfQuadraticUnevaluated_holds_complex : rubi06_01_13Rule024LinearPowerTimesPowerOfCoshOfQuadraticUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 end

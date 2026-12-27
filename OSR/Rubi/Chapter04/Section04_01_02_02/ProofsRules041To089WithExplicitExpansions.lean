@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules041To089WithExplicitExpansions
 public import OSR.Toolkit.BinomialExpansion
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -14,27 +16,27 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi04_01_02_02Rule041CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule041CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected.heads
-    rubi04_01_02_02Rule041CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+    rubi04_01_02_02Rule041CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomial_expansion {}
 
 theorem rubi04_01_02_02Rule041CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule041CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected.heads
-    rubi04_01_02_02Rule041CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+    rubi04_01_02_02Rule041CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomial_expansion {}
 
 theorem rubi04_01_02_02Rule052CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule052CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected.heads
-    rubi04_01_02_02Rule052CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+    rubi04_01_02_02Rule052CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomial_expansion {}
 
 theorem rubi04_01_02_02Rule052CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule052CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected.heads
-    rubi04_01_02_02Rule052CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+    rubi04_01_02_02Rule052CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomial_expansion {}
 
 theorem rubi04_01_02_02Rule089CosPowerTimesTwoPowersOfLinearInSinRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule089CosPowerTimesTwoPowersOfLinearInSinRewritingCorrected.heads
-    rubi04_01_02_02Rule089CosPowerTimesTwoPowersOfLinearInSinRewritingCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+    rubi04_01_02_02Rule089CosPowerTimesTwoPowersOfLinearInSinRewritingCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomial_expansion {}
 
 theorem rubi04_01_02_02Rule089CosPowerTimesTwoPowersOfLinearInSinRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule089CosPowerTimesTwoPowersOfLinearInSinRewritingCorrected.heads
-    rubi04_01_02_02Rule089CosPowerTimesTwoPowersOfLinearInSinRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+    rubi04_01_02_02Rule089CosPowerTimesTwoPowersOfLinearInSinRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomial_expansion {}
 
 end OSR.Rubi

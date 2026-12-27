@@ -10,7 +10,7 @@ public import OSR.Toolkit.WithoutHeads
 
 `CalculusRule.withConstantsOffCut` adds to a rule, for each constant with a cut in the integrand or in a condition that no
 condition keeps off its cut, the weakest condition that does (`OSR.FractionalPower.PrincipalValues.ConstantsKeptByConditions`).  Then the older
-theorem of the rule proves it with principal values: `holdsWithPrincipalValuesWithHeads_withConstantsOffCut`.
+theorem of the rule proves it with principal values: `holdsForAllExponentsWithHeads_withConstantsOffCut`.
 -/
 
 namespace OSR.FractionalPower
@@ -54,19 +54,19 @@ def _root_.OSR.Calculus.CalculusRule.withConstantsOffCut (r : CalculusRule) : Ca
   { r with conditions := r.conditions ++ r.missingCutConditions }
 
 /-- **The rule with the missing conditions holds with principal values**, by its older theorem; `(by decide)` proves `hr`. -/
-theorem holdsWithPrincipalValuesWithHeads_withConstantsOffCut {r s : CalculusRule} {hs : List HeadSemantics}
+theorem holdsForAllExponentsWithHeads_withConstantsOffCut {r s : CalculusRule} {hs : List HeadSemantics}
     (he : s = { r.withConstantsOffCut with id := s.id }) (hr : s.keepsConstants = true) (hn : ∀ h ∈ hs, h.sym ≠ offCutComplexSymbol)
-    (h : r.HoldsForAllExponentsWithHeads hs .complex) : s.HoldsWithPrincipalValuesWithHeads (offCutComplex :: hs) .complex := by
-  refine holdsWithPrincipalValuesWithHeads_of_further_conditions r.conditions ?_ hn hr ?_
+    (h : r.HoldsOffAllCutsWithHeads hs .complex) : s.HoldsForAllExponentsWithHeads (offCutComplex :: hs) .complex := by
+  refine holdsForAllExponentsWithHeads_of_further_conditions r.conditions ?_ hn hr ?_
   · rw [he]
     refine List.all_eq_true.2 fun c hc => List.any_eq_true.2 ⟨c, List.mem_append_left _ hc, by simp⟩
   · rw [he]
     exact h
 
 /-- The same for a reduction without heads. -/
-theorem holdsWithPrincipalValuesWithHeads_withConstantsOffCut_of_no_heads {r s : CalculusRule}
+theorem holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads {r s : CalculusRule}
     (he : s = { r.withConstantsOffCut with id := s.id }) (hr : s.keepsConstants = true)
-    (hh : isReductionWithoutHeads r = true) (h : r.HoldsForAllExponents .complex) : s.HoldsWithPrincipalValuesWithHeads [offCutComplex] .complex :=
-  holdsWithPrincipalValuesWithHeads_withConstantsOffCut he hr (by simp) (holdsForAllExponentsWithHeads_complex_of_holds_f hh h)
+    (hh : isReductionWithoutHeads r = true) (h : r.HoldsOffAllCuts .complex) : s.HoldsForAllExponentsWithHeads [offCutComplex] .complex :=
+  holdsForAllExponentsWithHeads_withConstantsOffCut he hr (by simp) (holdsOffAllCutsWithHeads_complex_of_holds_f hh h)
 
 end OSR.FractionalPower

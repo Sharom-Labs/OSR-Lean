@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_02.StatedRules001To022
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.ScaledBase
 
@@ -67,7 +69,7 @@ theorem rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorr
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected.heads], fun E _ => rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected_holds_of_laws (InterpretationLaws.realWithHeads E)
     fun _ _ _ hd h => powDefined_of_eq_pos_mul_real h hd rfl⟩
 
-theorem rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected_holds_complex : rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected.HoldsForAllExponentsWithHeads rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected.heads .complex :=
+theorem rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected_holds_complex : rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected.HoldsForAllExponentsWithHeads rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected.heads], fun E _ => rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrected_holds_of_laws (InterpretationLaws.complexWithHeads E)
     fun _ _ _ => pow_defined_of_scaled_complex⟩
 
@@ -122,7 +124,7 @@ theorem rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorr
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected.heads], fun E _ => rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected_holds_of_laws (InterpretationLaws.realWithHeads E)
     fun _ _ _ hd h => powDefined_of_eq_pos_mul_real h hd rfl⟩
 
-theorem rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected_holds_complex : rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected.HoldsForAllExponentsWithHeads rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected.heads .complex :=
+theorem rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected_holds_complex : rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected.HoldsForAllExponentsWithHeads rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected.heads], fun E _ => rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrected_holds_of_laws (InterpretationLaws.complexWithHeads E)
     fun _ _ _ => pow_defined_of_scaled_complex⟩
 

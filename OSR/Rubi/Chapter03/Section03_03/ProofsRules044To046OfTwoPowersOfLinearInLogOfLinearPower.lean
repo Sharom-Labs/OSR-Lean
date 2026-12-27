@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules042To057OfTwoFactorsOfLinearInLogOfLinear
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
@@ -37,7 +39,7 @@ theorem rubi03_03Rule046TwoPowersOfLinearInLogOfLinearPowerUnevaluated_holds_of_
 theorem rubi03_03Rule046TwoPowersOfLinearInLogOfLinearPowerUnevaluated_holds_real : rubi03_03Rule046TwoPowersOfLinearInLogOfLinearPowerUnevaluated.HoldsForAllExponents .real :=
   rubi03_03Rule046TwoPowersOfLinearInLogOfLinearPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi03_03Rule046TwoPowersOfLinearInLogOfLinearPowerUnevaluated_holds_complex : rubi03_03Rule046TwoPowersOfLinearInLogOfLinearPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi03_03Rule046TwoPowersOfLinearInLogOfLinearPowerUnevaluated_holds_complex : rubi03_03Rule046TwoPowersOfLinearInLogOfLinearPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi03_03Rule046TwoPowersOfLinearInLogOfLinearPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -78,8 +80,8 @@ theorem rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReduction_holds_real
     rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReduction.heads rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReduction.heads])
+theorem rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReduction.heads rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
 
@@ -118,8 +120,8 @@ theorem rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReductionListCopy_ho
 
 /-- Off the branch cuts, over ℂ. -/
 theorem rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReductionListCopy_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReductionListCopy.heads rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReductionListCopy .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReductionListCopy.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReductionListCopy.heads rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReductionListCopy .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReductionListCopy.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReductionListCopy_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
 
@@ -185,8 +187,8 @@ theorem rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearP
     rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReduction.heads rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReduction.heads])
+theorem rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReduction.heads rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
 
@@ -255,8 +257,8 @@ theorem rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearP
 
 /-- Off the branch cuts, over ℂ. -/
 theorem rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReductionListCopy_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReductionListCopy.heads rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReductionListCopy .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReductionListCopy.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReductionListCopy.heads rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReductionListCopy .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReductionListCopy.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReductionListCopy_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
 

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_01_05.StatedRules007To008
 public import OSR.Toolkit.Phase
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 
@@ -39,7 +41,7 @@ theorem rubi04_01_05Rule007PowerOfLinearInCosAndSinRewriting_holds_real : Calcul
     rubi04_01_05Rule007PowerOfLinearInCosAndSinRewriting_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PhaseAngleLaws.real hE) (ScaledPower.real E)
       two_ne_zero⟩
 
-theorem rubi04_01_05Rule007PowerOfLinearInCosAndSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule007PowerOfLinearInCosAndSinRewriting.heads rubi04_01_05Rule007PowerOfLinearInCosAndSinRewriting .complex :=
+theorem rubi04_01_05Rule007PowerOfLinearInCosAndSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule007PowerOfLinearInCosAndSinRewriting.heads rubi04_01_05Rule007PowerOfLinearInCosAndSinRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨atan2_allHeadsHaveMeaning_complex, fun E hE =>
     rubi04_01_05Rule007PowerOfLinearInCosAndSinRewriting_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PhaseAngleLaws.complex hE) (ScaledPower.complex E)
       two_ne_zero⟩

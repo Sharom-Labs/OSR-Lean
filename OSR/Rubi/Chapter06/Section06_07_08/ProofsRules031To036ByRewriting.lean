@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules011To048ByRewriting
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules031To036WithPowersOfCothOrTanhOfLinearInLogByRewriting
 import OSR.Toolkit.BranchCutShapes
@@ -141,7 +143,7 @@ theorem rubi06_07_08Rule031PowerOfTanhOfLinearInLogRewriting_branch_cuts_thin_co
     rw [← Section06_07_08.exp_mul_pow_eq_exp_sq fc hv]
     simp [evalWithPowers]
 
-theorem rubi06_07_08Rule031PowerOfTanhOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule031PowerOfTanhOfLinearInLogRewriting.heads rubi06_07_08Rule031PowerOfTanhOfLinearInLogRewriting .complex := by
+theorem rubi06_07_08Rule031PowerOfTanhOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule031PowerOfTanhOfLinearInLogRewriting.heads rubi06_07_08Rule031PowerOfTanhOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule031PowerOfTanhOfLinearInLogRewriting.heads], fun E _ => ⟨rubi06_07_08Rule031PowerOfTanhOfLinearInLogRewriting_branch_cuts_thin_complex E, ?_⟩⟩
   refine Section06_07_08.reductionHoldsForAllExponents_of_eq_integrand_off_cuts fun env v h1 h2 => ?_
   have fc := TrigAndExpLaws.complexWithHeads E
@@ -177,7 +179,7 @@ theorem rubi06_07_08Rule032PowerOfCothOfLinearInLogRewriting_branch_cuts_thin_co
     rw [← Section06_07_08.exp_mul_pow_eq_exp_sq fc hv]
     simp [evalWithPowers]
 
-theorem rubi06_07_08Rule032PowerOfCothOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule032PowerOfCothOfLinearInLogRewriting.heads rubi06_07_08Rule032PowerOfCothOfLinearInLogRewriting .complex := by
+theorem rubi06_07_08Rule032PowerOfCothOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule032PowerOfCothOfLinearInLogRewriting.heads rubi06_07_08Rule032PowerOfCothOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule032PowerOfCothOfLinearInLogRewriting.heads], fun E _ => ⟨rubi06_07_08Rule032PowerOfCothOfLinearInLogRewriting_branch_cuts_thin_complex E, ?_⟩⟩
   refine Section06_07_08.reductionHoldsForAllExponents_of_eq_integrand_off_cuts fun env v h1 h2 => ?_
   have fc := TrigAndExpLaws.complexWithHeads E
@@ -213,7 +215,7 @@ theorem rubi06_07_08Rule035XPowerTimesPowerOfTanhOfLinearInLogRewriting_branch_c
     rw [← Section06_07_08.exp_mul_pow_eq_exp_sq fc hv]
     simp [evalWithPowers]
 
-theorem rubi06_07_08Rule035XPowerTimesPowerOfTanhOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule035XPowerTimesPowerOfTanhOfLinearInLogRewriting.heads rubi06_07_08Rule035XPowerTimesPowerOfTanhOfLinearInLogRewriting .complex := by
+theorem rubi06_07_08Rule035XPowerTimesPowerOfTanhOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule035XPowerTimesPowerOfTanhOfLinearInLogRewriting.heads rubi06_07_08Rule035XPowerTimesPowerOfTanhOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule035XPowerTimesPowerOfTanhOfLinearInLogRewriting.heads], fun E _ => ⟨rubi06_07_08Rule035XPowerTimesPowerOfTanhOfLinearInLogRewriting_branch_cuts_thin_complex E, ?_⟩⟩
   refine Section06_07_08.reductionHoldsForAllExponents_of_eq_integrand_off_cuts fun env v h1 h2 => ?_
   have fc := TrigAndExpLaws.complexWithHeads E
@@ -249,7 +251,7 @@ theorem rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewriting_branch_c
     rw [← Section06_07_08.exp_mul_pow_eq_exp_sq fc hv]
     simp [evalWithPowers]
 
-theorem rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewriting.heads rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewriting .complex := by
+theorem rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewriting.heads rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewriting.heads], fun E _ => ⟨rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewriting_branch_cuts_thin_complex E, ?_⟩⟩
   refine Section06_07_08.reductionHoldsForAllExponents_of_eq_integrand_off_cuts fun env v h1 h2 => ?_
   have fc := TrigAndExpLaws.complexWithHeads E

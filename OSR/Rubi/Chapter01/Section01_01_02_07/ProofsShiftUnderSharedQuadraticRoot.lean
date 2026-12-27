@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules001To016WithPowersOfLinearAndQuadraticBinomial
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules017To037WithPowersOfLinearAndQuadraticBinomial
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -63,7 +65,7 @@ example :
     Expr.closed, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_02_07Rule007LinearSquaredTimesQuadraticBinomialPowerReductionWithShiftConditions_holds_complex :
-    rubi01_01_02_07Rule007LinearSquaredTimesQuadraticBinomialPowerReductionWithShiftConditions.HoldsForAllExponents .complex :=
+    rubi01_01_02_07Rule007LinearSquaredTimesQuadraticBinomialPowerReductionWithShiftConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_07Rule007LinearSquaredTimesQuadraticBinomialPowerReductionWithShiftConditions_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -137,7 +139,7 @@ example :
     Expr.closed, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_02_07Rule016LinearPowerTimesQuadraticBinomialPowerReductionWithShiftConditions_holds_complex :
-    rubi01_01_02_07Rule016LinearPowerTimesQuadraticBinomialPowerReductionWithShiftConditions.HoldsForAllExponents .complex :=
+    rubi01_01_02_07Rule016LinearPowerTimesQuadraticBinomialPowerReductionWithShiftConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_07Rule016LinearPowerTimesQuadraticBinomialPowerReductionWithShiftConditions_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -210,7 +212,7 @@ example :
     Expr.closed, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_02_07Rule017LinearPowerTimesQuadraticBinomialPowerReductionWithShiftConditions_holds_complex :
-    rubi01_01_02_07Rule017LinearPowerTimesQuadraticBinomialPowerReductionWithShiftConditions.HoldsForAllExponents .complex :=
+    rubi01_01_02_07Rule017LinearPowerTimesQuadraticBinomialPowerReductionWithShiftConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_07Rule017LinearPowerTimesQuadraticBinomialPowerReductionWithShiftConditions_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -289,7 +291,7 @@ example :
     Expr.closed, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_02_07Rule019LinearPowerTimesQuadraticBinomialPowerReductionWithShiftConditions_holds_complex :
-    rubi01_01_02_07Rule019LinearPowerTimesQuadraticBinomialPowerReductionWithShiftConditions.HoldsForAllExponents .complex :=
+    rubi01_01_02_07Rule019LinearPowerTimesQuadraticBinomialPowerReductionWithShiftConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_07Rule019LinearPowerTimesQuadraticBinomialPowerReductionWithShiftConditions_holds_of_laws InterpretationLaws.complex
 
 example :

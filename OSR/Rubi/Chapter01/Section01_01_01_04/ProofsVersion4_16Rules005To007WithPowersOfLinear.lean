@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules038To050AndVersion4_16Rules001To007WithPowersOfLinear
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_01_01_04.ProofsRules005To008WithPowersOfLinear
 import OSR.Toolkit.IntegerLiterals
@@ -156,7 +158,7 @@ theorem rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluated
 theorem rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluated_holds_real : rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluated_holds_complex : rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluated_holds_complex : rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -185,15 +187,15 @@ theorem OSR.Rubi.rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinears
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinearsReduction_holds_complex : rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinearsReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_01_04Rule006TwoLinearPowersTimesTwoLinearsReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinearsReduction_holds_complex : rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinearsReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_01_04Rule006TwoLinearPowersTimesTwoLinearsReductionNondegenerate) rfl []
     (by simp [rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinearsReduction, rubi01_01_01_04Rule006TwoLinearPowersTimesTwoLinearsReductionNondegenerate, rubi01_01_01_04Rule006TwoLinearPowersTimesTwoLinearsReduction]) (by simp)
-    rubi01_01_01_04Rule006TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_complex
+    rubi01_01_01_04Rule006TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinearsReduction_holds_real : rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinearsReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_01_04Rule006TwoLinearPowersTimesTwoLinearsReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinearsReduction_holds_real : rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinearsReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_01_04Rule006TwoLinearPowersTimesTwoLinearsReductionNondegenerate) rfl []
     (by simp [rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinearsReduction, rubi01_01_01_04Rule006TwoLinearPowersTimesTwoLinearsReductionNondegenerate, rubi01_01_01_04Rule006TwoLinearPowersTimesTwoLinearsReduction]) (by simp)
-    rubi01_01_01_04Rule006TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_real
+    rubi01_01_01_04Rule006TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinearsReduction_holds_real_integer_exponents : rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinearsReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_01_04Version4_16Rule006TwoLinearPowersTimesTwoLinearsReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "d") (.int 2))) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 3))) (.int 0))]
@@ -275,7 +277,7 @@ theorem rubi01_01_01_04Version4_16Rule005TwoLinearPowersTimesTwoLinearsReduction
 theorem rubi01_01_01_04Version4_16Rule005TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_real : rubi01_01_01_04Version4_16Rule005TwoLinearPowersTimesTwoLinearsReductionNondegenerate.HoldsForAllExponents .real :=
     rubi01_01_01_04Version4_16Rule005TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_01_04Version4_16Rule005TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_complex : rubi01_01_01_04Version4_16Rule005TwoLinearPowersTimesTwoLinearsReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_04Version4_16Rule005TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_complex : rubi01_01_01_04Version4_16Rule005TwoLinearPowersTimesTwoLinearsReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi01_01_01_04Version4_16Rule005TwoLinearPowersTimesTwoLinearsReductionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end

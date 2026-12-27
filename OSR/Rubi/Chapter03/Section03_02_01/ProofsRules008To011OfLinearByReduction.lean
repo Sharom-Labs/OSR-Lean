@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_01.StatedRules001To025
 public import OSR.Rubi.Chapter03.Section03_02_01.StatedRules008To013
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.LawsWithHeads
@@ -19,8 +21,8 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- RUBI 3.2.1 #7, off the branch cuts. -/
-theorem rubi03_02_01Rule008LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction_holds_complex : rubi03_02_01Rule008LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_02_01Rule008LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule008LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.heads])
+theorem rubi03_02_01Rule008LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction_holds_complex : rubi03_02_01Rule008LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_02_01Rule008LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule008LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.heads])
     (fun E _ => branchCutsAreThin_cons_of_varying (by decide) fun env hcs t hF => by
       have K := PowerDerivativeLaws.complexWithHeads E
       simp [rubi03_02_01Rule008LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one] at hcs hF
@@ -85,8 +87,8 @@ theorem rubi03_02_01Rule008LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinea
     field_simp⟩
 
 /-- RUBI 3.2.1 #8, off the branch cuts. -/
-theorem rubi03_02_01Rule009LinearInLogOfTwoLinearPowersOverLinearReduction_holds_complex : rubi03_02_01Rule009LinearInLogOfTwoLinearPowersOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_02_01Rule009LinearInLogOfTwoLinearPowersOverLinearReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule009LinearInLogOfTwoLinearPowersOverLinearReduction.heads])
+theorem rubi03_02_01Rule009LinearInLogOfTwoLinearPowersOverLinearReduction_holds_complex : rubi03_02_01Rule009LinearInLogOfTwoLinearPowersOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_02_01Rule009LinearInLogOfTwoLinearPowersOverLinearReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule009LinearInLogOfTwoLinearPowersOverLinearReduction.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       have K := PowerDerivativeLaws.complexWithHeads E
       simp [rubi03_02_01Rule009LinearInLogOfTwoLinearPowersOverLinearReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one] at hcs hF
@@ -159,8 +161,8 @@ theorem rubi03_02_01Rule009LinearInLogOfTwoLinearPowersOverLinearReductionRealFo
     field_simp⟩
 
 /-- RUBI 3.2.1 #9, off the branch cuts. -/
-theorem rubi03_02_01Rule010LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction_holds_complex : rubi03_02_01Rule010LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_02_01Rule010LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule010LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.heads])
+theorem rubi03_02_01Rule010LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction_holds_complex : rubi03_02_01Rule010LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_02_01Rule010LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule010LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.heads])
     (fun E _ => branchCutsAreThin_cons_of_varying (by decide) fun env hcs t hF => by
       have K := PowerDerivativeLaws.complexWithHeads E
       simp [rubi03_02_01Rule010LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one] at hcs hF
@@ -223,8 +225,8 @@ theorem rubi03_02_01Rule010LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinea
     field_simp⟩
 
 /-- RUBI 3.2.1 #10, off the branch cuts. -/
-theorem rubi03_02_01Rule011LinearInLogOfTwoLinearPowersOverLinearReduction_holds_complex : rubi03_02_01Rule011LinearInLogOfTwoLinearPowersOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_02_01Rule011LinearInLogOfTwoLinearPowersOverLinearReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule011LinearInLogOfTwoLinearPowersOverLinearReduction.heads])
+theorem rubi03_02_01Rule011LinearInLogOfTwoLinearPowersOverLinearReduction_holds_complex : rubi03_02_01Rule011LinearInLogOfTwoLinearPowersOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_02_01Rule011LinearInLogOfTwoLinearPowersOverLinearReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule011LinearInLogOfTwoLinearPowersOverLinearReduction.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       have K := PowerDerivativeLaws.complexWithHeads E
       simp [rubi03_02_01Rule011LinearInLogOfTwoLinearPowersOverLinearReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one] at hcs hF

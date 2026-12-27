@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_02.StatedRules001To011
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.WeakerConditions
 
@@ -279,10 +281,10 @@ theorem OSR.Rubi.rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitution_holds_comp
     (by simp [rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitution, rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate]) (by simp)
     rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitution_holds_real : rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitution.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate) rfl []
+theorem OSR.Rubi.rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitution_holds_real : rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitution.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate) rfl []
     (by simp [rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitution, rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate]) (by simp)
-    rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate_holds_real
+    rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitution_holds_real_integer_exponents : rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitution.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate) rfl []

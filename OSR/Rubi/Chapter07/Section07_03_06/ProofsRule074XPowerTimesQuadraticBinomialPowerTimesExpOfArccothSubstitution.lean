@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules067To088WithExpOfArccoth
 public import OSR.Toolkit.InverseTangentSubstitution
 public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.PowerIdentities
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ConjugatePowers
 import OSR.Toolkit.ReciprocalPowers
 import OSR.Toolkit.SubstitutionDomain
@@ -107,7 +109,7 @@ theorem rubi07_03_06Rule074XPowerTimesQuadraticBinomialPowerTimesExpOfArccothSub
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule074XPowerTimesQuadraticBinomialPowerTimesExpOfArccothSubstitution.heads], fun E _ => rubi07_03_06Rule074XPowerTimesQuadraticBinomialPowerTimesExpOfArccothSubstitution_holds_of_laws (InverseFunctionLawsNearPoint.realWithHeads E) (PowerIdentities.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
     (CoshOfArctanhLaws.realWithHeads E)⟩
 
-theorem rubi07_03_06Rule074XPowerTimesQuadraticBinomialPowerTimesExpOfArccothSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule074XPowerTimesQuadraticBinomialPowerTimesExpOfArccothSubstitution.heads rubi07_03_06Rule074XPowerTimesQuadraticBinomialPowerTimesExpOfArccothSubstitution .complex :=
+theorem rubi07_03_06Rule074XPowerTimesQuadraticBinomialPowerTimesExpOfArccothSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule074XPowerTimesQuadraticBinomialPowerTimesExpOfArccothSubstitution.heads rubi07_03_06Rule074XPowerTimesQuadraticBinomialPowerTimesExpOfArccothSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule074XPowerTimesQuadraticBinomialPowerTimesExpOfArccothSubstitution.heads], fun E _ => rubi07_03_06Rule074XPowerTimesQuadraticBinomialPowerTimesExpOfArccothSubstitution_holds_of_laws (InverseFunctionLawsNearPoint.complexWithHeads E) (PowerIdentities.complexWithHeads E)
     (TrigAndExpLaws.complexWithHeads E) (CoshOfArctanhLaws.complexWithHeads E)⟩
 

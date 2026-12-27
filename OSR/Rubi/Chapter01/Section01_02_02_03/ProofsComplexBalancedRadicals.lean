@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules028To063OfQuadraticBinomialTimesOrOverSqrtQuartic
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules077To087OfOneOverProductOfQuadraticBinomialAndSqrtQuartic
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedUnreleasedRules092To099AndVersion4_16Rules007To042OfPowersOfQuadraticBinomialAndQuartic
@@ -10,6 +11,7 @@ import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules067To072OfQuadraticBinom
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules073To080WithPowersOfQuadraticBinomial -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules110To114AndUnreleasedRule092AndVersion4_16Rules007To042 -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsUnreleasedRules093To095OfProductOfQuadraticBinomialAndSqrtQuarticBinomialByExpansion -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BalancedRootFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -24,7 +26,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 /-- Instance: `a = 1`, `c = -1`, `b = 1`, `d = 1`, `e = 2`, at `x = 1/2`. -/
 theorem rubi01_02_02_03Rule032QuadraticBinomialOverSqrtQuarticTrinomialRewriting_holds_complex :
-    rubi01_02_02_03Rule032QuadraticBinomialOverSqrtQuarticTrinomialRewriting.HoldsForAllExponents .complex := by
+    rubi01_02_02_03Rule032QuadraticBinomialOverSqrtQuarticTrinomialRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   let I := FieldInterpretation.complex
   let L := InterpretationLaws.complex
   let N := InterpretationLawsNearPoint.complex
@@ -57,7 +59,7 @@ theorem rubi01_02_02_03Rule032QuadraticBinomialOverSqrtQuarticTrinomialRewriting
 
 /-- Instance: `a = 1`, `c = -1`, `d = 1`, `e = 2`, at `x = 1/2`. -/
 theorem rubi01_02_02_03Rule033QuadraticBinomialOverSqrtQuarticBinomialRewriting_holds_complex :
-    rubi01_02_02_03Rule033QuadraticBinomialOverSqrtQuarticBinomialRewriting.HoldsForAllExponents .complex := by
+    rubi01_02_02_03Rule033QuadraticBinomialOverSqrtQuarticBinomialRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   let I := FieldInterpretation.complex
   let L := InterpretationLaws.complex
   let N := InterpretationLawsNearPoint.complex
@@ -95,7 +97,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 /-- Instance: `a = 1`, `c = -1`, `b = 1`, `d = 1`, `e = 2`, at `x = 1/2`. -/
 theorem rubi01_02_02_03Rule079OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewriting_holds_complex :
-    rubi01_02_02_03Rule079OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewriting.HoldsForAllExponents .complex := by
+    rubi01_02_02_03Rule079OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   let I := FieldInterpretation.complex
   let L := InterpretationLaws.complex
   let N := InterpretationLawsNearPoint.complex
@@ -130,7 +132,7 @@ theorem rubi01_02_02_03Rule079OneOverProductOfQuadraticBinomialAndSqrtQuarticTri
 
 /-- Instance: `a = 1`, `c = -1`, `d = 1`, `e = 2`, at `x = 1/2`. -/
 theorem rubi01_02_02_03Rule080OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting_holds_complex :
-    rubi01_02_02_03Rule080OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting.HoldsForAllExponents .complex := by
+    rubi01_02_02_03Rule080OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   let I := FieldInterpretation.complex
   let L := InterpretationLaws.complex
   let N := InterpretationLawsNearPoint.complex
@@ -170,7 +172,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 /-- Instance: `a = 1`, `c = -1`, `b = 1`, `d = 1`, `e = 2`, at `x = 1/2`. -/
 theorem rubi01_02_02_03UnreleasedRule092OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewriting_holds_complex :
-    rubi01_02_02_03UnreleasedRule092OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewriting.HoldsForAllExponents .complex := by
+    rubi01_02_02_03UnreleasedRule092OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   let I := FieldInterpretation.complex
   let L := InterpretationLaws.complex
   let N := InterpretationLawsNearPoint.complex
@@ -207,7 +209,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 /-- Instance: `a = 1`, `c = -1`, `d = 1`, `e = 2`, at `x = 1/2`. -/
 theorem rubi01_02_02_03UnreleasedRule093OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting_holds_complex :
-    rubi01_02_02_03UnreleasedRule093OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting.HoldsForAllExponents .complex := by
+    rubi01_02_02_03UnreleasedRule093OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   let I := FieldInterpretation.complex
   let L := InterpretationLaws.complex
   let N := InterpretationLawsNearPoint.complex

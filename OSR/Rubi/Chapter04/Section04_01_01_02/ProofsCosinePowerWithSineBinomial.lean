@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_02.ProofsRules007To009OfCosPowerAndPowerOfLinearInSin
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -99,7 +101,7 @@ theorem rubi04_01_01_02Rule010CosPowerTimesPowerOfLinearInSinReductionWithWritte
   rubi04_01_01_02Rule010CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_01_02Rule010CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_02Rule010CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_02Rule010CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_02Rule010CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 /-- Shift the power by integers without requiring its original order to be integral or half integral. -/
@@ -163,7 +165,7 @@ theorem rubi04_01_01_02Rule017CosPowerOverLinearInSinReductionWithWrittenDivisor
   rubi04_01_01_02Rule017CosPowerOverLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_01_02Rule017CosPowerOverLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_02Rule017CosPowerOverLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_02Rule017CosPowerOverLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_02Rule017CosPowerOverLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 /-- Shift the power by integers without requiring its original order to be integral or half integral. -/
@@ -240,7 +242,7 @@ theorem rubi04_01_01_02Rule024CosPowerTimesPowerOfLinearInSinReductionWithWritte
   rubi04_01_01_02Rule024CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_01_02Rule024CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_02Rule024CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_02Rule024CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_02Rule024CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 /-- Shift the power by integers without requiring its original order to be integral or half integral. -/
@@ -319,7 +321,7 @@ theorem rubi04_01_01_02Rule027CosPowerTimesPowerOfLinearInSinReductionWithWritte
   rubi04_01_01_02Rule027CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_01_02Rule027CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_02Rule027CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_02Rule027CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_02Rule027CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 /-- Only the square relation and the written divisors are needed. -/
@@ -386,7 +388,7 @@ theorem rubi04_01_01_02Rule009CosPowerTimesPowerOfLinearInSinReductionWithWritte
   rubi04_01_01_02Rule009CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_01_02Rule009CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_02Rule009CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_02Rule009CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_02Rule009CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

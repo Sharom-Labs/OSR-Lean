@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralNormalizedFactors
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantSlope
@@ -25,7 +27,7 @@ def rubi01_03_01Rule003CubicPowerRewritingIntegralAffineOrder : CalculusRule :=
 noncomputable def rubi01_03_01Rule003CubicPowerRewritingIntegralAffineOrder.heads : List HeadSemantics := rubi01_03_01Rule003CubicPowerRewriting.heads
 
 theorem rubi01_03_01Rule003CubicPowerRewritingIntegralAffineOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule003CubicPowerRewritingIntegralAffineOrder.heads rubi01_03_01Rule003CubicPowerRewritingIntegralAffineOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule003CubicPowerRewritingIntegralAffineOrder.heads rubi01_03_01Rule003CubicPowerRewritingIntegralAffineOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_03_01Rule003CubicPowerRewritingIntegralAffineOrder.heads, rubi01_03_01Rule003CubicPowerRewriting.heads], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
@@ -82,7 +84,7 @@ def rubi01_03_01Rule013LinearPowerTimesCubicPowerRewritingIntegralAffineOrder : 
 noncomputable def rubi01_03_01Rule013LinearPowerTimesCubicPowerRewritingIntegralAffineOrder.heads : List HeadSemantics := rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting.heads
 
 theorem rubi01_03_01Rule013LinearPowerTimesCubicPowerRewritingIntegralAffineOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule013LinearPowerTimesCubicPowerRewritingIntegralAffineOrder.heads rubi01_03_01Rule013LinearPowerTimesCubicPowerRewritingIntegralAffineOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule013LinearPowerTimesCubicPowerRewritingIntegralAffineOrder.heads rubi01_03_01Rule013LinearPowerTimesCubicPowerRewritingIntegralAffineOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_03_01Rule013LinearPowerTimesCubicPowerRewritingIntegralAffineOrder.heads, rubi01_03_01Rule013LinearPowerTimesCubicPowerRewriting.heads], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.ReciprocalCutInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsLocallyConstantFactorRules052To055WithPowersOfBinomialByRewriting
 import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsLocallyConstantFactorRules056To058WithPowersOfBinomialByRewriting
 import OSR.Toolkit.IntegralPowerOrdersAtXCut
@@ -28,8 +30,8 @@ noncomputable def rubi01_02_03_03Rule055BinomialPowerTimesTrinomialPowerRewritin
 
 theorem rubi01_02_03_03Rule055BinomialPowerTimesTrinomialPowerRewritingIntegralProductOrder_holds_complex :
     rubi01_02_03_03Rule055BinomialPowerTimesTrinomialPowerRewritingIntegralProductOrder.HoldsForAllExponentsWithHeads
-      rubi01_02_03_03Rule055BinomialPowerTimesTrinomialPowerRewritingIntegralProductOrder.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_02_03_03Rule055BinomialPowerTimesTrinomialPowerRewriting_holds_complex
+      rubi01_02_03_03Rule055BinomialPowerTimesTrinomialPowerRewritingIntegralProductOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_02_03_03Rule055BinomialPowerTimesTrinomialPowerRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine reduction_holds_removing_x_cut_of_analytic_power_expressions (by decide)
@@ -66,8 +68,8 @@ noncomputable def rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewrit
 
 theorem rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewritingIntegralProductOrder_holds_complex :
     rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewritingIntegralProductOrder.HoldsForAllExponentsWithHeads
-      rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewritingIntegralProductOrder.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting_holds_complex
+      rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewritingIntegralProductOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine reduction_holds_removing_x_cut_of_analytic_power_expressions (by decide)
@@ -110,8 +112,8 @@ noncomputable def rubi01_02_03_03Rule056TwoBinomialPowersRewritingIntegralProduc
 
 theorem rubi01_02_03_03Rule056TwoBinomialPowersRewritingIntegralProductOrder_holds_complex :
     rubi01_02_03_03Rule056TwoBinomialPowersRewritingIntegralProductOrder.HoldsForAllExponentsWithHeads
-      rubi01_02_03_03Rule056TwoBinomialPowersRewritingIntegralProductOrder.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_02_03_03Rule056TwoBinomialPowersRewriting_holds_complex
+      rubi01_02_03_03Rule056TwoBinomialPowersRewritingIntegralProductOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_02_03_03Rule056TwoBinomialPowersRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine reduction_holds_removing_x_cut_of_analytic_power_expressions (by decide)

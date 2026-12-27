@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralRescaledBaseInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralProportionalPowers
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.LocallyConstantSlope
@@ -56,7 +58,7 @@ theorem rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewritingIntegra
       (P.pow (((a + (b * x)) + (c * (x) ^ 2))) (p)) * h5
 
 theorem rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewritingIntegralAffineOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewritingIntegralAffineOrder.heads rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewritingIntegralAffineOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewritingIntegralAffineOrder.heads rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewritingIntegralAffineOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewritingIntegralAffineOrder.heads, rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewriting.heads], fun E _ => ?_⟩
   exact rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewritingIntegralAffineOrder_holds_of_laws (InterpretationLaws.complexWithHeads E)
 

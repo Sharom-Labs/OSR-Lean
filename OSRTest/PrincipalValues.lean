@@ -71,7 +71,7 @@ open OSR.Rubi in
 /-- **False with the wider reading**: the condition `b ≠ 0 or (-a)^(1/4) is defined` says that `-a - b x²` is not
 constantly on the cut.  With `a = 1`, `b = 0` it is, no point is left, and the cut is not thin. -/
 theorem not_holds_with_principal_values :
-    ¬rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.HoldsWithPrincipalValuesWithHeads
+    ¬rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.HoldsForAllExponentsWithHeads
       rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.heads .complex := fun h => by
   have hE : HeadInterpretation.Admits (Toolkit.functionsEqualOne ℂ) HeadSemantics.complex
       rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.heads := fun _ h => by cases h

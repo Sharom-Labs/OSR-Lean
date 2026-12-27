@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.OffCutComplex
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.VariesQuadratic
 
@@ -127,8 +129,8 @@ theorem rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct
         · exact hk.elim id fun h => (h.2.elim one_half_ne_int).elim
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers.heads rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers.heads]) rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers_branch_cuts_thin_complex
+theorem rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers_holds_complex : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers.heads rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers.heads]) rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers_branch_cuts_thin_complex
       (.inl rfl)
     fun E => rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
       (by simp [rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers]))
@@ -152,7 +154,7 @@ def rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.wit
 
 noncomputable def rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.withDefinedPowers.heads : List HeadSemantics := []
 
-theorem rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.withDefinedPowers_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.withDefinedPowers_holds_complex : CalculusRule.HoldsOffAllCutsWithHeads
     rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.withDefinedPowers.heads rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.withDefinedPowers .complex :=
   rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers_holds_complex
 
@@ -208,8 +210,8 @@ def rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct : C
 noncomputable def rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
 
 theorem rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct_holds_complex :
-    rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_of_constants_off_cut (cs := rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers.conditions) (by decide) (by simp [rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers.heads])
+    rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.heads .complex := .of_off_all_cuts (by decide) <|
+  OSR.FractionalPower.holdsOffAllCutsWithHeads_of_constants_off_cut (cs := rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers.conditions) (by decide) (by simp [rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers.heads])
     rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers_holds_complex
 
 /-- Rule025 uses the same opposite-product chart as Rule024. -/
@@ -221,8 +223,8 @@ def rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct : C
 noncomputable def rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
 
 theorem rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct_holds_complex :
-    rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_of_constants_off_cut (cs := rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.withDefinedPowers.conditions) (by decide) (by simp [rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.withDefinedPowers.heads])
+    rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.heads .complex := .of_off_all_cuts (by decide) <|
+  OSR.FractionalPower.holdsOffAllCutsWithHeads_of_constants_off_cut (cs := rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.withDefinedPowers.conditions) (by decide) (by simp [rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.withDefinedPowers.heads])
     rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.withDefinedPowers_holds_complex
 
 end OSR.Rubi

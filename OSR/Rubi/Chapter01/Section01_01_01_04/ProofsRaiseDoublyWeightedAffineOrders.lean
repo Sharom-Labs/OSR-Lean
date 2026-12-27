@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules001To016WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules038To050AndVersion4_16Rules001To007WithPowersOfLinear
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -88,7 +90,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_04Rule003TwoLinearPowersTimesTwoLinearsReductionWithDenominatorConditions_holds_complex :
-    rubi01_01_01_04Rule003TwoLinearPowersTimesTwoLinearsReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_01_04Rule003TwoLinearPowersTimesTwoLinearsReductionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Rule003TwoLinearPowersTimesTwoLinearsReductionWithDenominatorConditions_holds_of_laws .complex
 
 example :
@@ -116,7 +118,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_04Version4_16Rule003TwoLinearPowersTimesTwoLinearsReductionWithDenominatorConditions_holds_complex :
-    rubi01_01_01_04Version4_16Rule003TwoLinearPowersTimesTwoLinearsReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_01_04Version4_16Rule003TwoLinearPowersTimesTwoLinearsReductionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Rule003TwoLinearPowersTimesTwoLinearsReductionWithDenominatorConditions_holds_of_laws .complex
 
 example :

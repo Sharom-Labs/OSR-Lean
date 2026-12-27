@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_05.StatedRules001To018
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
@@ -12,6 +13,7 @@ import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRule012ThreeBinomialPowersExp
 import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRules001To004WithPowersOfBinomial -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRules010To011WithPowersOfBinomialByExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRules014To018OfThreeBinomialPowers -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -63,7 +65,7 @@ theorem rubi01_01_03_05Rule017ThreeBinomialPowersRewriting_holds_of_laws [CharZe
 
 theorem rubi01_01_03_05Rule017ThreeBinomialPowersRewriting_holds_real : rubi01_01_03_05Rule017ThreeBinomialPowersRewriting.HoldsForAllExponents .real := rubi01_01_03_05Rule017ThreeBinomialPowersRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_03_05Rule017ThreeBinomialPowersRewriting_holds_complex : rubi01_01_03_05Rule017ThreeBinomialPowersRewriting.HoldsForAllExponents .complex := rubi01_01_03_05Rule017ThreeBinomialPowersRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_03_05Rule017ThreeBinomialPowersRewriting_holds_complex : rubi01_01_03_05Rule017ThreeBinomialPowersRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_03_05Rule017ThreeBinomialPowersRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_01_03_05Rule018ThreeBinomialPowersRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_03_05Rule018ThreeBinomialPowersRewriting.conditions rubi01_01_03_05Rule018ThreeBinomialPowersRewriting.body rubi01_01_03_05Rule018ThreeBinomialPowersRewriting.result rubi01_01_03_05Rule018ThreeBinomialPowersRewriting.integrals := by
@@ -133,6 +135,6 @@ theorem rubi01_01_03_05Rule018ThreeBinomialPowersRewriting_holds_of_laws [CharZe
 
 theorem rubi01_01_03_05Rule018ThreeBinomialPowersRewriting_holds_real : rubi01_01_03_05Rule018ThreeBinomialPowersRewriting.HoldsForAllExponents .real := rubi01_01_03_05Rule018ThreeBinomialPowersRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_03_05Rule018ThreeBinomialPowersRewriting_holds_complex : rubi01_01_03_05Rule018ThreeBinomialPowersRewriting.HoldsForAllExponents .complex := rubi01_01_03_05Rule018ThreeBinomialPowersRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_03_05Rule018ThreeBinomialPowersRewriting_holds_complex : rubi01_01_03_05Rule018ThreeBinomialPowersRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_03_05Rule018ThreeBinomialPowersRewriting_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

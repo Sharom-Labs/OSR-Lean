@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRules002To048
 public import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationSums
 
 @[expose] public noncomputable section
@@ -69,7 +71,7 @@ theorem rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomi
       Heads.polynomialRemainder, Heads.identicallyEqual],
       fun E hE => rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision_holds_of_laws (PolynomialLawsNearPoint.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision.heads rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision .complex :=
+theorem rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision.heads rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision.heads, Heads.isPolynomial, Heads.polynomialQuotient,
       Heads.polynomialRemainder, Heads.identicallyEqual],
       fun E hE => rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_01_03_07Rule004PolynomialTimesBinomialPowerRewritingExactPolynomialDivision.heads]) _ rfl)⟩

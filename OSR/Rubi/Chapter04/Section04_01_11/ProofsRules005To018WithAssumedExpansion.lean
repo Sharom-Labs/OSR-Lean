@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_11.StatedRules005To018WithAssumedExpansion
 public import OSR.Toolkit.AssumedExpansions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,35 +18,35 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi04_01_11Rule005BinomialPowerTimesSinRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule005BinomialPowerTimesSinRewritingAssumedExpansion.heads
-    rubi04_01_11Rule005BinomialPowerTimesSinRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi04_01_11Rule005BinomialPowerTimesSinRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi04_01_11Rule005BinomialPowerTimesSinRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule005BinomialPowerTimesSinRewritingAssumedExpansion.heads
-    rubi04_01_11Rule005BinomialPowerTimesSinRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi04_01_11Rule005BinomialPowerTimesSinRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi04_01_11Rule006BinomialPowerTimesCosRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule006BinomialPowerTimesCosRewritingAssumedExpansion.heads
-    rubi04_01_11Rule006BinomialPowerTimesCosRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi04_01_11Rule006BinomialPowerTimesCosRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi04_01_11Rule006BinomialPowerTimesCosRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule006BinomialPowerTimesCosRewritingAssumedExpansion.heads
-    rubi04_01_11Rule006BinomialPowerTimesCosRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi04_01_11Rule006BinomialPowerTimesCosRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi04_01_11Rule017XPowerTimesBinomialPowerTimesSinRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule017XPowerTimesBinomialPowerTimesSinRewritingAssumedExpansion.heads
-    rubi04_01_11Rule017XPowerTimesBinomialPowerTimesSinRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi04_01_11Rule017XPowerTimesBinomialPowerTimesSinRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi04_01_11Rule017XPowerTimesBinomialPowerTimesSinRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule017XPowerTimesBinomialPowerTimesSinRewritingAssumedExpansion.heads
-    rubi04_01_11Rule017XPowerTimesBinomialPowerTimesSinRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi04_01_11Rule017XPowerTimesBinomialPowerTimesSinRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi04_01_11Rule018XPowerTimesBinomialPowerTimesCosRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule018XPowerTimesBinomialPowerTimesCosRewritingAssumedExpansion.heads
-    rubi04_01_11Rule018XPowerTimesBinomialPowerTimesCosRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi04_01_11Rule018XPowerTimesBinomialPowerTimesCosRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi04_01_11Rule018XPowerTimesBinomialPowerTimesCosRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule018XPowerTimesBinomialPowerTimesCosRewritingAssumedExpansion.heads
-    rubi04_01_11Rule018XPowerTimesBinomialPowerTimesCosRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi04_01_11Rule018XPowerTimesBinomialPowerTimesCosRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 end OSR.Rubi

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_05.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralSquareInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.LocallyConstantSquares
@@ -25,7 +27,7 @@ def rubi01_02_02_05Version4_16Rule004PolynomialInXSquaredTimesQuarticTrinomialPo
 noncomputable def rubi01_02_02_05Version4_16Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerRewritingIntegralSquareOrder.heads : List HeadSemantics := rubi01_02_02_05Version4_16Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerRewriting.heads
 
 theorem rubi01_02_02_05Version4_16Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerRewritingIntegralSquareOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Version4_16Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerRewritingIntegralSquareOrder.heads rubi01_02_02_05Version4_16Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerRewritingIntegralSquareOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Version4_16Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerRewritingIntegralSquareOrder.heads rubi01_02_02_05Version4_16Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerRewritingIntegralSquareOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_05Version4_16Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerRewritingIntegralSquareOrder.heads, rubi01_02_02_05Version4_16Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerRewriting.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_

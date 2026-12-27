@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_03_04.StatedRules012To016
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_03_04.ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm -- shake: keep (proof discovery)
@@ -81,8 +82,8 @@ theorem rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAway
     exact ⟨⟨⟨hd1, hb2⟩, hd1⟩, ⟨⟨.inl two_mem_slitPlane, .inl hm⟩, .inl hu⟩, mul_ne_zero k0 hv⟩
 
 /-- Instance: `a = -1`, `b = d = 1`, `c = e = 2`, at `x = 1 + i`. -/
-theorem rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm]) (by simp [AllHeadsHaveMeaning, rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm]) (by simp [AllHeadsHaveMeaning, rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -124,6 +125,17 @@ theorem rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAway
   refine ((D1.fun_add D2).congr_deriv sum).congr_of_eventuallyEq (.of_forall fun v => ?_)
   dsimp only
   rw [neg_neg, one_mul]
+
+open OSR.Calculus in
+/-- `rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.withConstantsOffCut with id := "integration.rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut" }
+
+/-- The heads of `rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut`. -/
+noncomputable def rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads
+
+theorem rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads]) rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts
 
 /-- `√9 = 3` over ℂ. -/
 private theorem complex_sqrt_nine_eq : ComplexFunctions.sqrt (9 : ℂ) = 3 := by
@@ -194,7 +206,7 @@ theorem rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm_not
     norm_num at h
 
 /-- The printed rule fails over ℂ at the same point as over ℝ: the argument of the printed `arctanh` is on its branch cut. -/
-theorem rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm_not_holds_complex : ¬rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm.HoldsForAllExponents .complex := by
+theorem rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm_not_holds_off_all_cuts : ¬rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm.HoldsOffAllCuts .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
     (P := PowerExtension.complexWithHeads .none) (fun s => if s = "a" then -1 else if s = "c" then 2 else if s = "e" then 2 else 1) 1 (fun c hc => (rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate_instance_complex .none).1 c (List.mem_append_left _ hc)) (rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate_instance_complex .none).2 fun h => ?_

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_06.StatedRules001To020
 public import OSR.Toolkit.BasePowers
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.WeightedIntegral
 
 @[expose] public section
@@ -48,7 +50,7 @@ theorem rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadrati
   rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionIntegerOrPositiveCase_holds_of_laws InterpretationLaws.real PowerDefinedOfPositiveScaleLaw.real
 
 theorem rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionIntegerOrPositiveCase_holds_complex : rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionIntegerOrPositiveCase.HoldsForAllExponents .complex
-    :=
+    := .of_off_all_cuts (by decide) <|
   rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionIntegerOrPositiveCase_holds_of_laws InterpretationLaws.complex PowerDefinedOfPositiveScaleLaw.complex
 
 end OSR.Rubi

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules044To049AndVersion4_16Rules030To031
 public import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules044To049AndVersion4_16Rule031InClosedForm
 import OSR.Toolkit.BinomialClosedFormsOffCut
@@ -132,18 +134,20 @@ theorem rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_thin (
 
 
 /-- Instance: `a = 0`, `b = c = d = 1`, `m = 1/2`, `n = -1`, at `x = 1`. -/
-theorem rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_holds_real : rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts.heads .real :=
-  holdsForAllExponentsWithHeads_real_off_cut_of_point rfl rfl (by simp [rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts]) hypergeometric2F1_allHeadsHaveMeaning_real rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_leaves_a_point
+theorem rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_holds_real : rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts.heads .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_off_cut_of_point rfl rfl (by simp [rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts]) hypergeometric2F1_allHeadsHaveMeaning_real rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_leaves_a_point
     fun E hE env hcs t hF ho => rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_at_point (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
       (Hypergeometric2F1DerivativeLaws.real (by simp [rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts.heads]) hE) env hcs t hF
       (ho.mono fun _ h e he => sub_lt_self 1 (h e he).2)
 
 /-- Instance: `a = 0`, `b = c = d = 1`, `m = 1/2`, `n = -1`, at `x = 1`. -/
-theorem rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts.heads .complex :=
-  holdsForAllExponentsWithHeads_complex_off_cut_of_point rfl rfl (by simp [rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts]) hypergeometric2F1_allHeadsHaveMeaning_complex rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_thin
+theorem rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_holds_off_all_cuts : rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts.HoldsOffAllCutsWithHeads rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts.heads .complex :=
+  holdsOffAllCutsWithHeads_complex_off_cut_of_point rfl rfl (by simp [rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts]) hypergeometric2F1_allHeadsHaveMeaning_complex rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_thin
     fun E hE env hcs t hF ho => rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_at_point (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
       (Hypergeometric2F1DerivativeLaws.complex (by simp [rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts.heads]) hE) env hcs t hF
       (ho.mono fun _ h e he => by rw [sub_sub_cancel]; exact (h e he).2)
+
+theorem rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_holds_off_all_cuts
 
 /-- The printed result holds for every integer `n` wherever `1 + d (a + b x)/(b c - a d)` is off the cut of the hypergeometric function, `(-∞, 0]`. -/
 def rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormAwayFromBranchCuts : CalculusRule := { rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedForm with
@@ -164,8 +168,8 @@ theorem rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormAwayFromBranch
   rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_holds_real
 
 /-- Instance: `a = 0`, `b = c = d = 1`, `m = 1/2`, `n = -1`, at `x = 1`. -/
-theorem rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormAwayFromBranchCuts.heads .complex :=
-  rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_holds_complex
+theorem rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_02Rule049TwoLinearPowersClosedFormAwayFromBranchCuts_holds_off_all_cuts
 
 /-- The printed result also holds for a negative integer `n` if `m` is not an integer and `d/(b c - a d) ≥ 0`: the argument `-d (a + b x)/(b c - a d)`
 stays below 1. -/
@@ -217,11 +221,13 @@ theorem rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne_holds_re
       linarith [mul_pos h4 (h3.resolve_right fun h => h.2.elim h2)]⟩
 
 /-- Instance: `a = 0`, `b = c = d = 1`, `m = 1/2`, `n = -1`, at `x = 1`. -/
-theorem rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne_holds_complex : rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne.heads .complex :=
+theorem rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne_holds_off_all_cuts : rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne.HoldsOffAllCutsWithHeads rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne.heads .complex :=
   ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (Hypergeometric2F1DerivativeLaws.complex (by simp [rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne.heads]) hE) (by simp) fun r w q h1 h2 h3 =>
       one_sub_neg_mul_mem_slitPlane (by simpa [FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, and_comm] using h1)
         (h3.resolve_right fun h => h.2.elim h2)⟩
+
+theorem rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne_holds_complex : rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne.heads .complex := .of_off_all_cuts (by decide) rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne_holds_off_all_cuts
 
 /-- The printed result also holds for a negative integer `n` if `m` is not an integer and `d/(b c - a d) ≥ 0`: the argument `-d (a + b x)/(b c - a d)`
 stays below 1. -/
@@ -243,7 +249,7 @@ theorem rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormArgumentBelowO
   rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne_holds_real
 
 /-- Instance: `a = 0`, `b = c = d = 1`, `m = 1/2`, `n = -1`, at `x = 1`. -/
-theorem rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormArgumentBelowOne_holds_complex : rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormArgumentBelowOne.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormArgumentBelowOne.heads .complex :=
-  rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne_holds_complex
+theorem rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormArgumentBelowOne_holds_complex : rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormArgumentBelowOne.HoldsForAllExponentsWithHeads rubi01_01_01_02Version4_16Rule031TwoLinearPowersClosedFormArgumentBelowOne.heads .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_02Rule049TwoLinearPowersClosedFormArgumentBelowOne_holds_off_all_cuts
 
 end OSR.Rubi

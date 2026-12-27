@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules001To028
 public import OSR.Toolkit.RuleApplicability
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.NonzeroLinears
@@ -193,7 +195,7 @@ theorem rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansionNondegenerate_hold
       simp [rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansionNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_two] at h
       tauto
 
-theorem rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansionNondegenerate_holds_complex : rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansionNondegenerate_holds_complex : rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
     Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one _ fun env h => by
@@ -209,7 +211,7 @@ theorem rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansion_holds_real : rubi
       simp [rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansion, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_two] at h
       tauto
 
-theorem rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansion_holds_complex : rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansion_holds_complex : rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
     Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one _ fun env h => by

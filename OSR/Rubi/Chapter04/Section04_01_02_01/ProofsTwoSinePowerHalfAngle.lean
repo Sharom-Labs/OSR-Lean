@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules048To061OfTwoPowersOfLinearInSin
 public import OSR.Toolkit.RationalHalfAngle
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
@@ -47,7 +49,7 @@ private theorem sine_power_half_angle_holds {𝕜 : Type} [RCLike 𝕜] [CharZer
 
 /-- Instance: `a=b=d=f=1, e=π/4, x=0, m=n=1/2`. -/
 theorem rubi04_01_02_01Rule052PowerOfLinearInSinTimesSinPowerSubstitutionHalfAngleForm_holds_complex :
-    rubi04_01_02_01Rule052PowerOfLinearInSinTimesSinPowerSubstitutionHalfAngleForm.HoldsForAllExponents .complex :=
+    rubi04_01_02_01Rule052PowerOfLinearInSinTimesSinPowerSubstitutionHalfAngleForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   sine_power_half_angle_holds InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
 
 end OSR.Rubi

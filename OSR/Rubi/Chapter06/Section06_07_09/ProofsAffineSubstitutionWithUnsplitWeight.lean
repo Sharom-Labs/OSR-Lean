@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules051To096WithHyperbolicFunctionsOfOtherArguments
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealRule
 
 @[expose] public section
@@ -59,7 +61,7 @@ theorem rubi06_07_09Rule082LinearPowerTimesPowerOfSinhOfBinomialInLinearSubstitu
   (affine_hyperbolic_substitutions PowerDerivativeLaws.real).1
 
 theorem rubi06_07_09Rule082LinearPowerTimesPowerOfSinhOfBinomialInLinearSubstitutionWithUnsplitWeight_holds_complex :
-    rubi06_07_09Rule082LinearPowerTimesPowerOfSinhOfBinomialInLinearSubstitutionWithUnsplitWeight.HoldsForAllExponents .complex :=
+    rubi06_07_09Rule082LinearPowerTimesPowerOfSinhOfBinomialInLinearSubstitutionWithUnsplitWeight.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   (affine_hyperbolic_substitutions PowerDerivativeLaws.complex).1
 
 theorem rubi06_07_09Rule083LinearPowerTimesPowerOfCoshOfBinomialInLinearSubstitutionWithUnsplitWeight_holds_real :
@@ -67,7 +69,7 @@ theorem rubi06_07_09Rule083LinearPowerTimesPowerOfCoshOfBinomialInLinearSubstitu
   (affine_hyperbolic_substitutions PowerDerivativeLaws.real).2
 
 theorem rubi06_07_09Rule083LinearPowerTimesPowerOfCoshOfBinomialInLinearSubstitutionWithUnsplitWeight_holds_complex :
-    rubi06_07_09Rule083LinearPowerTimesPowerOfCoshOfBinomialInLinearSubstitutionWithUnsplitWeight.HoldsForAllExponents .complex :=
+    rubi06_07_09Rule083LinearPowerTimesPowerOfCoshOfBinomialInLinearSubstitutionWithUnsplitWeight.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   (affine_hyperbolic_substitutions PowerDerivativeLaws.complex).2
 
 end OSR.Rubi

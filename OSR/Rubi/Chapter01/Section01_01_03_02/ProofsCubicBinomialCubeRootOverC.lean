@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
 import OSR.FractionalPower.WithExt
@@ -71,8 +72,8 @@ theorem rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBra
     three_mem_slitPlane, sq, sr, ac, ad, ln, ld, one_mul, true_or, true_and, and_true, or_self]
     simp only [hk, r0, w0, hu, not_false_eq_true, true_and, and_self]
 
-theorem rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -125,7 +126,7 @@ theorem rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBra
 
 /-- The printed rule fails over ℂ at `a = 1`, `b = -1` and `x = 0`: the integrand is defined there, and the printed `b^(1/3)` is `(-1)^(1/3)`, on
 the branch cut. -/
-theorem rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedForm_not_holds_complex : ¬rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedForm.HoldsForAllExponents .complex := by
+theorem rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedForm_not_holds_off_all_cuts : ¬rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedForm.HoldsOffAllCuts .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).ln u = Complex.log u := fun _ => rfl
   have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).lnDefined u ↔ u ≠ 0 := fun _ => .rfl

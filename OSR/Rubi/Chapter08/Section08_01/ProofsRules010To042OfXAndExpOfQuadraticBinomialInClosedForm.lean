@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter08.Section08_01.StatedRules010To042
 public import OSR.Toolkit.HypergeometricIntegrals
 public import OSR.Toolkit.SquareRootCalc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ErrorFunctions
@@ -211,7 +213,7 @@ theorem rubi08_01Rule010ErfOverXClosedForm_holds_real : CalculusRule.HoldsForAll
   ⟨Section08_01.allHeadsHaveMeaning_real.1, fun E hE => rubi08_01Rule010ErfOverXClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (SquareRootLaws.real E)
     (Section08_01.root_defined_pi_real E) (.erf_real hE) (.real (.tail _ (.head _)) hE)⟩
 
-theorem rubi08_01Rule010ErfOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule010ErfOverXClosedForm.heads rubi08_01Rule010ErfOverXClosedForm .complex :=
+theorem rubi08_01Rule010ErfOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule010ErfOverXClosedForm.heads rubi08_01Rule010ErfOverXClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_01.allHeadsHaveMeaning_complex.1, fun E hE => rubi08_01Rule010ErfOverXClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SquareRootLaws.complex E)
     (Section08_01.root_defined_pi_complex E) (.erf_complex hE) (.complex (.tail _ (.head _)) hE)⟩
 
@@ -219,7 +221,7 @@ theorem rubi08_01Rule012ErfiOverXClosedForm_holds_real : CalculusRule.HoldsForAl
   ⟨Section08_01.allHeadsHaveMeaning_real.2, fun E hE => rubi08_01Rule012ErfiOverXClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (SquareRootLaws.real E)
     (Section08_01.root_defined_pi_real E) (.erfi_real hE) (.real (.tail _ (.head _)) hE)⟩
 
-theorem rubi08_01Rule012ErfiOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule012ErfiOverXClosedForm.heads rubi08_01Rule012ErfiOverXClosedForm .complex :=
+theorem rubi08_01Rule012ErfiOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule012ErfiOverXClosedForm.heads rubi08_01Rule012ErfiOverXClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_01.allHeadsHaveMeaning_complex.2, fun E hE => rubi08_01Rule012ErfiOverXClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SquareRootLaws.complex E)
     (Section08_01.root_defined_pi_complex E) (.erfi_complex hE) (.complex (.tail _ (.head _)) hE)⟩
 
@@ -228,7 +230,7 @@ theorem rubi08_01Rule028ExpOfQuadraticBinomialTimesErfClosedForm_holds_real : Ca
     (Section08_01.root_defined_pi_real E) (.erf_real hE) (.real (.tail _ (.head _)) hE) Real.hasDerivAt_exp
     Real.exp_add Real.exp_zero⟩
 
-theorem rubi08_01Rule028ExpOfQuadraticBinomialTimesErfClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule028ExpOfQuadraticBinomialTimesErfClosedForm.heads rubi08_01Rule028ExpOfQuadraticBinomialTimesErfClosedForm .complex :=
+theorem rubi08_01Rule028ExpOfQuadraticBinomialTimesErfClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule028ExpOfQuadraticBinomialTimesErfClosedForm.heads rubi08_01Rule028ExpOfQuadraticBinomialTimesErfClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_01.allHeadsHaveMeaning_complex.1, fun E hE => rubi08_01Rule028ExpOfQuadraticBinomialTimesErfClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SquareRootLaws.complex E)
     (Section08_01.root_defined_pi_complex E) (.erf_complex hE) (.complex (.tail _ (.head _)) hE) Complex.hasDerivAt_exp
     Complex.exp_add Complex.exp_zero⟩
@@ -238,7 +240,7 @@ theorem rubi08_01Rule030ExpOfQuadraticBinomialTimesErfiClosedForm_holds_real : C
     (Section08_01.root_defined_pi_real E) (.erfi_real hE) (.real (.tail _ (.head _)) hE) Real.hasDerivAt_exp
     Real.exp_add Real.exp_zero⟩
 
-theorem rubi08_01Rule030ExpOfQuadraticBinomialTimesErfiClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule030ExpOfQuadraticBinomialTimesErfiClosedForm.heads rubi08_01Rule030ExpOfQuadraticBinomialTimesErfiClosedForm .complex :=
+theorem rubi08_01Rule030ExpOfQuadraticBinomialTimesErfiClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule030ExpOfQuadraticBinomialTimesErfiClosedForm.heads rubi08_01Rule030ExpOfQuadraticBinomialTimesErfiClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_01.allHeadsHaveMeaning_complex.2, fun E hE => rubi08_01Rule030ExpOfQuadraticBinomialTimesErfiClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SquareRootLaws.complex E)
     (Section08_01.root_defined_pi_complex E) (.erfi_complex hE) (.complex (.tail _ (.head _)) hE) Complex.hasDerivAt_exp
     Complex.exp_add Complex.exp_zero⟩
@@ -248,7 +250,7 @@ theorem rubi08_01Rule040ExpOfQuadraticBinomialTimesErfOverXClosedForm_holds_real
     (Section08_01.root_defined_pi_real E) (.erf_real hE) (.real (.tail _ (.head _)) hE) Real.hasDerivAt_exp
     Real.exp_add Real.exp_zero⟩
 
-theorem rubi08_01Rule040ExpOfQuadraticBinomialTimesErfOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule040ExpOfQuadraticBinomialTimesErfOverXClosedForm.heads rubi08_01Rule040ExpOfQuadraticBinomialTimesErfOverXClosedForm .complex :=
+theorem rubi08_01Rule040ExpOfQuadraticBinomialTimesErfOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule040ExpOfQuadraticBinomialTimesErfOverXClosedForm.heads rubi08_01Rule040ExpOfQuadraticBinomialTimesErfOverXClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_01.allHeadsHaveMeaning_complex.1, fun E hE => rubi08_01Rule040ExpOfQuadraticBinomialTimesErfOverXClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SquareRootLaws.complex E)
     (Section08_01.root_defined_pi_complex E) (.erf_complex hE) (.complex (.tail _ (.head _)) hE) Complex.hasDerivAt_exp
     Complex.exp_add Complex.exp_zero⟩
@@ -258,7 +260,7 @@ theorem rubi08_01Rule042ExpOfQuadraticBinomialTimesErfiOverXClosedForm_holds_rea
     (Section08_01.root_defined_pi_real E) (.erfi_real hE) (.real (.tail _ (.head _)) hE) Real.hasDerivAt_exp
     Real.exp_add Real.exp_zero⟩
 
-theorem rubi08_01Rule042ExpOfQuadraticBinomialTimesErfiOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule042ExpOfQuadraticBinomialTimesErfiOverXClosedForm.heads rubi08_01Rule042ExpOfQuadraticBinomialTimesErfiOverXClosedForm .complex :=
+theorem rubi08_01Rule042ExpOfQuadraticBinomialTimesErfiOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule042ExpOfQuadraticBinomialTimesErfiOverXClosedForm.heads rubi08_01Rule042ExpOfQuadraticBinomialTimesErfiOverXClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_01.allHeadsHaveMeaning_complex.2, fun E hE => rubi08_01Rule042ExpOfQuadraticBinomialTimesErfiOverXClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SquareRootLaws.complex E)
     (Section08_01.root_defined_pi_complex E) (.erfi_complex hE) (.complex (.tail _ (.head _)) hE) Complex.hasDerivAt_exp
     Complex.exp_add Complex.exp_zero⟩

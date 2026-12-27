@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralSquareInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.LocallyConstantSquares
@@ -25,7 +27,7 @@ def rubi01_02_01_02Version4_16Rule019LinearPowerTimesQuadraticPowerRewritingInte
 noncomputable def rubi01_02_01_02Version4_16Rule019LinearPowerTimesQuadraticPowerRewritingIntegralSquareOrder.heads : List HeadSemantics := rubi01_02_01_02Version4_16Rule019LinearPowerTimesQuadraticPowerRewriting.heads
 
 theorem rubi01_02_01_02Version4_16Rule019LinearPowerTimesQuadraticPowerRewritingIntegralSquareOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule019LinearPowerTimesQuadraticPowerRewritingIntegralSquareOrder.heads rubi01_02_01_02Version4_16Rule019LinearPowerTimesQuadraticPowerRewritingIntegralSquareOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule019LinearPowerTimesQuadraticPowerRewritingIntegralSquareOrder.heads rubi01_02_01_02Version4_16Rule019LinearPowerTimesQuadraticPowerRewritingIntegralSquareOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule019LinearPowerTimesQuadraticPowerRewritingIntegralSquareOrder.heads, rubi01_02_01_02Version4_16Rule019LinearPowerTimesQuadraticPowerRewriting.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_
@@ -59,7 +61,7 @@ def rubi01_02_01_02Rule005LinearPowerTimesQuadraticPowerRewritingIntegralSquareO
 noncomputable def rubi01_02_01_02Rule005LinearPowerTimesQuadraticPowerRewritingIntegralSquareOrder.heads : List HeadSemantics := rubi01_02_01_02Rule005LinearPowerTimesQuadraticPowerRewriting.heads
 
 theorem rubi01_02_01_02Rule005LinearPowerTimesQuadraticPowerRewritingIntegralSquareOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule005LinearPowerTimesQuadraticPowerRewritingIntegralSquareOrder.heads rubi01_02_01_02Rule005LinearPowerTimesQuadraticPowerRewritingIntegralSquareOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule005LinearPowerTimesQuadraticPowerRewritingIntegralSquareOrder.heads rubi01_02_01_02Rule005LinearPowerTimesQuadraticPowerRewritingIntegralSquareOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule005LinearPowerTimesQuadraticPowerRewritingIntegralSquareOrder.heads, rubi01_02_01_02Rule005LinearPowerTimesQuadraticPowerRewriting.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_

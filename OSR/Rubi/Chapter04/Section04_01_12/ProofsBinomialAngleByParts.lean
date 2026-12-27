@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules077To096
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerPowerShift
 import OSR.Toolkit.ReductionFormula
 
@@ -82,7 +84,7 @@ theorem rubi04_01_12Rule095XPowerTimesPowerOfSinOfBinomialTimesCosOfBinomialRedu
   rubi04_01_12Rule095XPowerTimesPowerOfSinOfBinomialTimesCosOfBinomialReduction_holds_of_laws InterpretationLaws.real PowerAlgebraLaws.real
 
 /-- Instance: `b = m = n = p = x = 1` and `a = π/4 − 1`; both trigonometric bases are nonzero. -/
-theorem rubi04_01_12Rule095XPowerTimesPowerOfSinOfBinomialTimesCosOfBinomialReduction_holds_complex : rubi04_01_12Rule095XPowerTimesPowerOfSinOfBinomialTimesCosOfBinomialReduction.HoldsForAllExponents .complex :=
+theorem rubi04_01_12Rule095XPowerTimesPowerOfSinOfBinomialTimesCosOfBinomialReduction_holds_complex : rubi04_01_12Rule095XPowerTimesPowerOfSinOfBinomialTimesCosOfBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_12Rule095XPowerTimesPowerOfSinOfBinomialTimesCosOfBinomialReduction_holds_of_laws InterpretationLaws.complex PowerAlgebraLaws.complex
 
 /-- Instance: `b = m = n = p = x = 1` and `a = π/4 − 1`; both trigonometric bases are nonzero. -/
@@ -90,7 +92,7 @@ theorem rubi04_01_12Rule096XPowerTimesPowerOfCosOfBinomialTimesSinOfBinomialRedu
   rubi04_01_12Rule096XPowerTimesPowerOfCosOfBinomialTimesSinOfBinomialReduction_holds_of_laws InterpretationLaws.real PowerAlgebraLaws.real
 
 /-- Instance: `b = m = n = p = x = 1` and `a = π/4 − 1`; both trigonometric bases are nonzero. -/
-theorem rubi04_01_12Rule096XPowerTimesPowerOfCosOfBinomialTimesSinOfBinomialReduction_holds_complex : rubi04_01_12Rule096XPowerTimesPowerOfCosOfBinomialTimesSinOfBinomialReduction.HoldsForAllExponents .complex :=
+theorem rubi04_01_12Rule096XPowerTimesPowerOfCosOfBinomialTimesSinOfBinomialReduction_holds_complex : rubi04_01_12Rule096XPowerTimesPowerOfCosOfBinomialTimesSinOfBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_12Rule096XPowerTimesPowerOfCosOfBinomialTimesSinOfBinomialReduction_holds_of_laws InterpretationLaws.complex PowerAlgebraLaws.complex
 
 end OSR.Rubi

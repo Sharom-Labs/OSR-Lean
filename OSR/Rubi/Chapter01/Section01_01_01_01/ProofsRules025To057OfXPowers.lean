@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To037AndVersion4_16Rules001To005
 public import OSR.Toolkit.RealLinePowerLaws
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01.Lemmas
 import OSR.Rubi.Chapter01.Section01_01_01_01.Lemmas
@@ -40,7 +42,7 @@ theorem rubi01_01_01_01Rule026XPowerRewriting_not_holds_real : ¬rubi01_01_01_01
   exact hI.elim (by norm_num) (Section01.not_int_of_int_mul_eq_of_not_dvd (1) 2 (by norm_num) (by norm_num))
 
 /-- The same constants over `ℂ`, where the powers are principal. -/
-theorem rubi01_01_01_01Rule026XPowerRewriting_not_holds_complex : ¬rubi01_01_01_01Rule026XPowerRewriting.HoldsForAllExponents .complex := by
+theorem rubi01_01_01_01Rule026XPowerRewriting_not_holds_complex : ¬rubi01_01_01_01Rule026XPowerRewriting.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "p" then 1/4 else if s = "n" then 2 else 1
   have hcs : ∀ c ∈ rubi01_01_01_01Rule026XPowerRewriting.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex
@@ -130,7 +132,7 @@ theorem rubi01_01_01_01Rule025XPowerClosedForm_holds_of_laws (I : FieldInterpret
 theorem rubi01_01_01_01Rule025XPowerClosedForm_holds_real : rubi01_01_01_01Rule025XPowerClosedForm.HoldsForAllExponents .real :=
   rubi01_01_01_01Rule025XPowerClosedForm_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_01_01Rule025XPowerClosedForm_holds_complex : rubi01_01_01_01Rule025XPowerClosedForm.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_01Rule025XPowerClosedForm_holds_complex : rubi01_01_01_01Rule025XPowerClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_01Rule025XPowerClosedForm_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- Substitution `u = x ^ n` when `(m + 1) / n` is an integer. -/
@@ -179,7 +181,7 @@ theorem rubi01_01_01_01Rule027TwoXPowersSubstitution_holds_of_laws (I : FieldInt
 theorem rubi01_01_01_01Rule027TwoXPowersSubstitution_holds_real : rubi01_01_01_01Rule027TwoXPowersSubstitution.HoldsForAllExponents .real :=
   rubi01_01_01_01Rule027TwoXPowersSubstitution_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section01_01_01_01.PowerLaws.real
 
-theorem rubi01_01_01_01Rule027TwoXPowersSubstitution_holds_complex : rubi01_01_01_01Rule027TwoXPowersSubstitution.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_01Rule027TwoXPowersSubstitution_holds_complex : rubi01_01_01_01Rule027TwoXPowersSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_01Rule027TwoXPowersSubstitution_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section01_01_01_01.PowerLaws.complex
 
 /-- A power of `x` is absorbed by the power of `a x ^ n` when `m / n` is an integer. -/
@@ -215,7 +217,7 @@ theorem rubi01_01_01_01Rule028TwoXPowersRewriting_holds_of_laws (I : FieldInterp
 theorem rubi01_01_01_01Rule028TwoXPowersRewriting_holds_real : rubi01_01_01_01Rule028TwoXPowersRewriting.HoldsForAllExponents .real :=
   rubi01_01_01_01Rule028TwoXPowersRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section01_01_01_01.PowerLaws.real
 
-theorem rubi01_01_01_01Rule028TwoXPowersRewriting_holds_complex : rubi01_01_01_01Rule028TwoXPowersRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_01Rule028TwoXPowersRewriting_holds_complex : rubi01_01_01_01Rule028TwoXPowersRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_01Rule028TwoXPowersRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section01_01_01_01.PowerLaws.complex
 
 end

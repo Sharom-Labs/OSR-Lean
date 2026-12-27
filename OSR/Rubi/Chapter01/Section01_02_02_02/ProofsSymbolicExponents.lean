@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnreleasedRules024To027AndVersion4_16Rules001To015
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules027To044
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedSymbolicExponents
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
@@ -24,8 +26,8 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi01_02_02_02Rule044LinearPowerTimesPowerOfQuarticTrinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule044LinearPowerTimesPowerOfQuarticTrinomialInLinearSubstitution.heads rubi01_02_02_02Rule044LinearPowerTimesPowerOfQuarticTrinomialInLinearSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_02Rule044LinearPowerTimesPowerOfQuarticTrinomialInLinearSubstitution.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_02_02_02Rule044LinearPowerTimesPowerOfQuarticTrinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule044LinearPowerTimesPowerOfQuarticTrinomialInLinearSubstitution.heads rubi01_02_02_02Rule044LinearPowerTimesPowerOfQuarticTrinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_02Rule044LinearPowerTimesPowerOfQuarticTrinomialInLinearSubstitution.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     exact hasNonzeroDerivativeNear_of_varying_base _ hc (by decide) (.of_forall fun v => by simp [TermIsDefined])
@@ -98,7 +100,7 @@ theorem rubi01_02_02_02Rule006XPowerTimesQuarticPowerSubstitution_holds_real : r
   read_rule at hc
   exact InterpretationLaws.real.pow_eq_mul_sq_pow_of_odd hc h
 
-theorem rubi01_02_02_02Rule006XPowerTimesQuarticPowerSubstitution_holds_complex : rubi01_02_02_02Rule006XPowerTimesQuarticPowerSubstitution.HoldsForAllExponents .complex := by
+theorem rubi01_02_02_02Rule006XPowerTimesQuarticPowerSubstitution_holds_complex : rubi01_02_02_02Rule006XPowerTimesQuarticPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine rubi01_02_02_02Rule006XPowerTimesQuarticPowerSubstitution_holds_of_laws InterpretationLaws.complex (fun env hc v h => ?_)
   simp only [rubi01_02_02_02Rule006XPowerTimesQuarticPowerSubstitution] at hc
   read_rule at hc

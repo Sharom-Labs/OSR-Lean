@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules067To094WithAssumedExpansion
 public import OSR.Toolkit.AssumedExpansions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,27 +18,27 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi04_01_02_02Rule067CosPowerTimesSinPowerOverLinearInSinRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule067CosPowerTimesSinPowerOverLinearInSinRewritingAssumedExpansion.heads
-    rubi04_01_02_02Rule067CosPowerTimesSinPowerOverLinearInSinRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi04_01_02_02Rule067CosPowerTimesSinPowerOverLinearInSinRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi04_01_02_02Rule067CosPowerTimesSinPowerOverLinearInSinRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule067CosPowerTimesSinPowerOverLinearInSinRewritingAssumedExpansion.heads
-    rubi04_01_02_02Rule067CosPowerTimesSinPowerOverLinearInSinRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi04_01_02_02Rule067CosPowerTimesSinPowerOverLinearInSinRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi04_01_02_02Rule082CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule082CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingAssumedExpansion.heads
-    rubi04_01_02_02Rule082CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi04_01_02_02Rule082CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi04_01_02_02Rule082CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule082CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingAssumedExpansion.heads
-    rubi04_01_02_02Rule082CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi04_01_02_02Rule082CosPowerTimesSinPowerTimesPowerOfLinearInSinRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi04_01_02_02Rule094CosPowerTimesTwoPowersOfLinearInSinUnevaluatedAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule094CosPowerTimesTwoPowersOfLinearInSinUnevaluatedAssumedExpansion.heads
-    rubi04_01_02_02Rule094CosPowerTimesTwoPowersOfLinearInSinUnevaluatedAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi04_01_02_02Rule094CosPowerTimesTwoPowersOfLinearInSinUnevaluatedAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi04_01_02_02Rule094CosPowerTimesTwoPowersOfLinearInSinUnevaluatedAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule094CosPowerTimesTwoPowersOfLinearInSinUnevaluatedAssumedExpansion.heads
-    rubi04_01_02_02Rule094CosPowerTimesTwoPowersOfLinearInSinUnevaluatedAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi04_01_02_02Rule094CosPowerTimesTwoPowersOfLinearInSinUnevaluatedAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 end OSR.Rubi

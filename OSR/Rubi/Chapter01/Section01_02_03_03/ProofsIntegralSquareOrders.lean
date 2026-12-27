@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralSquareInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.LocallyConstantSquares
@@ -25,7 +27,7 @@ def rubi01_02_03_03Rule059TwoBinomialPowersTimesTrinomialPowerRewritingIntegralS
 noncomputable def rubi01_02_03_03Rule059TwoBinomialPowersTimesTrinomialPowerRewritingIntegralSquareOrder.heads : List HeadSemantics := rubi01_02_03_03Rule059TwoBinomialPowersTimesTrinomialPowerRewriting.heads
 
 theorem rubi01_02_03_03Rule059TwoBinomialPowersTimesTrinomialPowerRewritingIntegralSquareOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule059TwoBinomialPowersTimesTrinomialPowerRewritingIntegralSquareOrder.heads rubi01_02_03_03Rule059TwoBinomialPowersTimesTrinomialPowerRewritingIntegralSquareOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule059TwoBinomialPowersTimesTrinomialPowerRewritingIntegralSquareOrder.heads rubi01_02_03_03Rule059TwoBinomialPowersTimesTrinomialPowerRewritingIntegralSquareOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule059TwoBinomialPowersTimesTrinomialPowerRewritingIntegralSquareOrder.heads, rubi01_02_03_03Rule059TwoBinomialPowersTimesTrinomialPowerRewriting.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_

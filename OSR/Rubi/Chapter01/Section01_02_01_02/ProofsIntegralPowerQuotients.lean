@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedConstantFactor
 public import OSR.Toolkit.IntegralScaleInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsConstantFactor
 import OSR.Toolkit.IntegralPowerQuotient
 import OSR.Toolkit.LocallyConstantOffCut
@@ -26,8 +28,8 @@ noncomputable def rubi01_02_01_02Version4_16Rule090XPowerOverSqrtQuadraticRewrit
   rubi01_02_01_02Version4_16Rule090XPowerOverSqrtQuadraticRewriting.heads
 
 theorem rubi01_02_01_02Version4_16Rule090XPowerOverSqrtQuadraticRewritingIntegralScaleOrder_holds_complex :
-    rubi01_02_01_02Version4_16Rule090XPowerOverSqrtQuadraticRewritingIntegralScaleOrder.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule090XPowerOverSqrtQuadraticRewritingIntegralScaleOrder.heads .complex := by
-  obtain ⟨hs, -⟩ := rubi01_02_01_02Version4_16Rule090XPowerOverSqrtQuadraticRewriting_holds_complex
+    rubi01_02_01_02Version4_16Rule090XPowerOverSqrtQuadraticRewritingIntegralScaleOrder.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule090XPowerOverSqrtQuadraticRewritingIntegralScaleOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, -⟩ := rubi01_02_01_02Version4_16Rule090XPowerOverSqrtQuadraticRewriting_holds_off_all_cuts
   refine ⟨hs, fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_integral_power_quotient (.app2 .mul (.var "e") (.var "x"))

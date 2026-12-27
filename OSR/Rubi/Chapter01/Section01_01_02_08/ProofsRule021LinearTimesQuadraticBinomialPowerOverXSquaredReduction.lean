@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To022WithPowersOfLinear
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules039To061WithPowersOfLinear
 import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules062To085WithPowersOfLinearAndXAndQuadraticBinomial
 import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules087To106WithPowersOfLinearAndQuadraticBinomial
@@ -430,7 +432,7 @@ theorem rubi01_01_02_08Rule021LinearTimesQuadraticBinomialPowerOverXSquaredReduc
   rubi01_01_02_08Rule021LinearTimesQuadraticBinomialPowerOverXSquaredReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
     (by simp [FieldInterpretation.real])
 
-theorem rubi01_01_02_08Rule021LinearTimesQuadraticBinomialPowerOverXSquaredReduction_holds_complex : rubi01_01_02_08Rule021LinearTimesQuadraticBinomialPowerOverXSquaredReduction.HoldsForAllExponents .complex :=
+theorem rubi01_01_02_08Rule021LinearTimesQuadraticBinomialPowerOverXSquaredReduction_holds_complex : rubi01_01_02_08Rule021LinearTimesQuadraticBinomialPowerOverXSquaredReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule021LinearTimesQuadraticBinomialPowerOverXSquaredReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     (by simp [FieldInterpretation.complex])
 

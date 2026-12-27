@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_02.StatedRules001To025
 public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRule021SecPowerTimesTanPowerReduction -- shake: keep (proof discovery)
@@ -14,6 +15,7 @@ import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules013To016OfTanPowerByRewr
 import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules017To018OfSecPowerAndTanPower -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules019To020OfSecPowerAndTanPower -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules025To034ByReduction -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -50,6 +52,6 @@ theorem rubi04_01_00_02Rule012SinPowerTimesTanPowerRewriting_holds_of_laws {𝕜
   generalize I.cos (e + f * x) ^ N = Z at *
   field_simp
 
-theorem rubi04_01_00_02Rule012SinPowerTimesTanPowerRewriting_holds_complex : rubi04_01_00_02Rule012SinPowerTimesTanPowerRewriting.HoldsForAllExponents .complex := rubi04_01_00_02Rule012SinPowerTimesTanPowerRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi04_01_00_02Rule012SinPowerTimesTanPowerRewriting_holds_complex : rubi04_01_00_02Rule012SinPowerTimesTanPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_00_02Rule012SinPowerTimesTanPowerRewriting_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

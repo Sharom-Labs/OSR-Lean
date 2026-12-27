@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules019To136
 public import OSR.Toolkit.CutResultLaws
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.ReductionFormula
@@ -124,8 +126,8 @@ theorem rubi05_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanClo
     exact mul_ne_zero k0 (mul_ne_zero b0 (mul_ne_zero c0 (inv_ne_zero (Section05_03_04.quadratic_mul_factors_ne_zero he hv.1.2).1)))
 
 /-- Off the branch cuts of `arctan` and of the logarithm in the result. -/
-theorem rubi05_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanClosedForm.heads rubi05_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanClosedForm.heads]) (fun E _ => rubi05_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanClosedForm_branch_cuts_thin_complex E)
+theorem rubi05_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanClosedForm.heads rubi05_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanClosedForm.heads]) (fun E _ => rubi05_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanClosedForm_branch_cuts_thin_complex E)
     fun E _ env hc t hF => ?_
   simp only [rubi05_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanClosedForm, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢
@@ -168,8 +170,8 @@ theorem rubi05_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccotClo
     exact mul_ne_zero k0 (mul_ne_zero b0 (mul_ne_zero (neg_ne_zero.2 c0) (inv_ne_zero (Section05_03_04.quadratic_mul_factors_ne_zero he hv.1.2).1)))
 
 /-- Off the branch cuts of `arctan` and of the logarithm in the result. -/
-theorem rubi05_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccotClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccotClosedForm.heads rubi05_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccotClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccotClosedForm.heads]) (fun E _ => rubi05_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccotClosedForm_branch_cuts_thin_complex E)
+theorem rubi05_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccotClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccotClosedForm.heads rubi05_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccotClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccotClosedForm.heads]) (fun E _ => rubi05_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccotClosedForm_branch_cuts_thin_complex E)
     fun E _ env hc t hF => ?_
   simp only [rubi05_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccotClosedForm, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢

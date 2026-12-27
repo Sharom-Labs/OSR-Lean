@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Toolkit.InverseHyperbolicSamples
 public import OSR.Toolkit.InverseHyperbolicSine

@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_03.StatedRules001To022
 public import OSR.Rubi.Chapter05.Section05_03_03.StatedRules003To016
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ArctanByParts
 import OSR.Toolkit.ArctanLinear
@@ -40,7 +42,7 @@ def rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewriting.he
 theorem rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewriting.heads rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewriting.heads], fun E _ => rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewriting.heads rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewriting .complex :=
+theorem rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewriting.heads rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewriting.heads], fun E _ => rubi05_03_03Rule019LinearPowerTimesPowerOfLinearInArctanOfXPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting_holds_of_laws {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
@@ -57,7 +59,7 @@ def rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting.he
 theorem rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting.heads rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting.heads], fun E _ => rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting.heads rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting .complex :=
+theorem rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting.heads rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting.heads], fun E _ => rubi05_03_03Rule020LinearPowerTimesPowerOfLinearInArccotOfXPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 /-- The logarithm of `2/(1 + e x/d)`. -/
@@ -88,8 +90,8 @@ theorem Section05_03_03.hasDerivAt_ln_two_linear_fractional_arguments {c d e t :
     ((hasDerivAt_linear_ratio_arctan_log_argument h h0 hk').clog h2).congr_deriv (div_eq_inv_mul _ _), fun hc hd => arctan_linear_ln_derivative_sub_eq h hk' hc hd⟩
 
 /-- Off the branch cuts of the arctangent. -/
-theorem rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReduction.heads rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReduction.heads])
+theorem rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReduction.heads rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReduction.heads])
     (fun E _ => branchCutsAreThin_arctan_of_deriv fun env hc t _ => by
       simp only [rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReduction] at hc
       read_rule at hc ⊢
@@ -134,8 +136,8 @@ theorem rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReduction_holds_comple
       ring
 
 /-- Off the branch cuts of the arctangent and of the logarithm in the result. -/
-theorem rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReduction.heads rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReduction.heads])
+theorem rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReduction.heads rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReduction.heads])
     (fun E _ => branchCutsAreThin_cons_of_deriv (branchCutsAreThin_arctan_inv (by decide) (by decide)) fun env hc t hF => by
       simp only [rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReduction] at hc hF ⊢
       read_rule at hc hF ⊢
@@ -216,8 +218,8 @@ theorem rubi05_03_03Rule003LinearInArctanOverLinearReduction_branch_cuts_thin_co
     ring_nf
 
 /-- Off the branch cuts of the arctangent and of the logarithms in the result. -/
-theorem rubi05_03_03Rule003LinearInArctanOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule003LinearInArctanOverLinearReduction.heads rubi05_03_03Rule003LinearInArctanOverLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule003LinearInArctanOverLinearReduction.heads, Heads.imaginaryUnit])
+theorem rubi05_03_03Rule003LinearInArctanOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule003LinearInArctanOverLinearReduction.heads rubi05_03_03Rule003LinearInArctanOverLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule003LinearInArctanOverLinearReduction.heads, Heads.imaginaryUnit])
     rubi05_03_03Rule003LinearInArctanOverLinearReduction_branch_cuts_thin_complex fun E hE env hc t ht hcut => by
     obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_03Rule003LinearInArctanOverLinearReduction.heads) (by simp [rubi05_03_03Rule003LinearInArctanOverLinearReduction.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -301,8 +303,8 @@ theorem rubi05_03_03Rule004LinearInArccotOverLinearReduction_branch_cuts_thin_co
     ring_nf
 
 /-- Off the branch cuts of the arctangent and of the logarithms in the result. -/
-theorem rubi05_03_03Rule004LinearInArccotOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule004LinearInArccotOverLinearReduction.heads rubi05_03_03Rule004LinearInArccotOverLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule004LinearInArccotOverLinearReduction.heads, Heads.imaginaryUnit])
+theorem rubi05_03_03Rule004LinearInArccotOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule004LinearInArccotOverLinearReduction.heads rubi05_03_03Rule004LinearInArccotOverLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule004LinearInArccotOverLinearReduction.heads, Heads.imaginaryUnit])
     rubi05_03_03Rule004LinearInArccotOverLinearReduction_branch_cuts_thin_complex fun E hE env hc t ht hcut => by
     obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_03Rule004LinearInArccotOverLinearReduction.heads) (by simp [rubi05_03_03Rule004LinearInArccotOverLinearReduction.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi

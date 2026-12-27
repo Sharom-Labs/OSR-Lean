@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules087To106WithPowersOfLinearAndQuadraticBinomial
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -102,7 +104,7 @@ example :
   exact ⟨0, by norm_num⟩
 
 theorem rubi01_01_02_08Rule098XPowerTimesLinearPowerOverQuadraticBinomialRewritingWithoutOrderSelectors_holds_complex :
-    rubi01_01_02_08Rule098XPowerTimesLinearPowerOverQuadraticBinomialRewritingWithoutOrderSelectors.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule098XPowerTimesLinearPowerOverQuadraticBinomialRewritingWithoutOrderSelectors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule098XPowerTimesLinearPowerOverQuadraticBinomialRewritingWithoutOrderSelectors_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -177,7 +179,7 @@ example :
   exact ⟨0, by norm_num⟩
 
 theorem rubi01_01_02_08Rule102XPowerOverProductOfSqrtLinearAndQuadraticBinomialRewritingWithoutOrderSelectors_holds_complex :
-    rubi01_01_02_08Rule102XPowerOverProductOfSqrtLinearAndQuadraticBinomialRewritingWithoutOrderSelectors.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule102XPowerOverProductOfSqrtLinearAndQuadraticBinomialRewritingWithoutOrderSelectors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule102XPowerOverProductOfSqrtLinearAndQuadraticBinomialRewritingWithoutOrderSelectors_holds_of_laws InterpretationLaws.complex
 
 example :

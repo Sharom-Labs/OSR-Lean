@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules001To056AndVersion4_16Rules002To052
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules003To057AndUnreleasedRule066AndVersion4_16Rules007To011
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedQuotientByRoot
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LocallyConstantFactor
 public import OSR.Toolkit.PowerIdentities
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
@@ -55,7 +57,7 @@ theorem rubi01_01_03_01Rule033BinomialPowerSubstitution_holds_of_laws {𝕜 : Ty
 
 theorem rubi01_01_03_01Rule033BinomialPowerSubstitution_holds_real : rubi01_01_03_01Rule033BinomialPowerSubstitution.HoldsForAllExponents .real := rubi01_01_03_01Rule033BinomialPowerSubstitution_holds_of_laws InterpretationLaws.real .real .real NonintegerPowerImpliesAllPowers.real
 
-theorem rubi01_01_03_01Rule033BinomialPowerSubstitution_holds_complex : rubi01_01_03_01Rule033BinomialPowerSubstitution.HoldsForAllExponents .complex := rubi01_01_03_01Rule033BinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex NonintegerPowerImpliesAllPowers.complex
+theorem rubi01_01_03_01Rule033BinomialPowerSubstitution_holds_complex : rubi01_01_03_01Rule033BinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_03_01Rule033BinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex NonintegerPowerImpliesAllPowers.complex
 
 theorem rubi01_01_03_01Rule034BinomialPowerSubstitution_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (O : InterpretationLawsNearPoint I P)
     (J : PowerIdentities I P) (T : NonintegerPowerImpliesAllPowers P) :
@@ -88,10 +90,10 @@ theorem rubi01_01_03_01Rule034BinomialPowerSubstitution_holds_of_laws {𝕜 : Ty
 
 theorem rubi01_01_03_01Rule034BinomialPowerSubstitution_holds_real : rubi01_01_03_01Rule034BinomialPowerSubstitution.HoldsForAllExponents .real := rubi01_01_03_01Rule034BinomialPowerSubstitution_holds_of_laws InterpretationLaws.real .real .real NonintegerPowerImpliesAllPowers.real
 
-theorem rubi01_01_03_01Rule034BinomialPowerSubstitution_holds_complex : rubi01_01_03_01Rule034BinomialPowerSubstitution.HoldsForAllExponents .complex := rubi01_01_03_01Rule034BinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex NonintegerPowerImpliesAllPowers.complex
+theorem rubi01_01_03_01Rule034BinomialPowerSubstitution_holds_complex : rubi01_01_03_01Rule034BinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_03_01Rule034BinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex NonintegerPowerImpliesAllPowers.complex
 
-theorem rubi01_01_03_01Rule034BinomialPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule034BinomialPowerSubstitutionAwayFromBranchCuts.heads rubi01_01_03_01Rule034BinomialPowerSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule034BinomialPowerSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_03_01Rule034BinomialPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule034BinomialPowerSubstitutionAwayFromBranchCuts.heads rubi01_01_03_01Rule034BinomialPowerSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule034BinomialPowerSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_condition_near (.ne (.var "b") (.int 0)) (branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_)
       fun env hc hb v hF e he => ?_
     · obtain rfl := List.mem_singleton.1 he

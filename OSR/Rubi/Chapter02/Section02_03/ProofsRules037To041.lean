@@ -1,9 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter02.Section02_03.Lemmas
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
 import OSR.Rubi.Chapter02.Section02_03.StatedRules053To076WithPowersOfLinearInExp
@@ -304,8 +307,10 @@ theorem rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerat
 theorem rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate_holds_real : rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate.HoldsForAllExponents .real :=
   rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate_holds_complex : rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate_holds_off_all_cuts : rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate.HoldsOffAllCuts .complex :=
   rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate_holds_complex : rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["e", "f"] (by decide) rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate_holds_off_all_cuts
 
 omit [CharZero 𝕜] in
 /-- #35: raising the exponent of `g + h x` beside `F^(e + f (a + b x) / (c + d x))`. -/
@@ -347,7 +352,7 @@ theorem rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerat
 theorem rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerate_holds_real : rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerate.HoldsForAllExponents .real :=
   rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section02_03.real_hasDerivAt_exponential_of_pos
 
-theorem rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerate_holds_complex : rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerate_holds_complex : rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerate.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["e", "f"] (by decide) <|
   rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section02_03.complex_hasDerivAt_exponential_of_pos
 
 /-- #37: completing the square in `F^(a + b x + c x^2)`. -/
@@ -380,9 +385,11 @@ theorem rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate_holds_of_laws (I : 
 theorem rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate_holds_real : rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate.HoldsForAllExponents .real :=
   rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section02_03.real_powDefined_forall_or_exponent_eventually_constant Section02_03.real_exponential_base_laws
 
-theorem rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate_holds_complex : rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate_holds_off_all_cuts : rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate.HoldsOffAllCuts .complex :=
   rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section02_03.complex_powDefined_forall_or_exponent_eventually_constant
     Section02_03.complex_exponential_base_laws
+
+theorem rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate_holds_complex : rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b", "c"] (by decide) rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate_holds_off_all_cuts
 
 end
 
@@ -444,9 +451,12 @@ theorem rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate_hold
   :=
   rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate_holds_complex : rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate.HoldsForAllExponents
+theorem rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate_holds_off_all_cuts : rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate.HoldsOffAllCuts
   .complex :=
   rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate_holds_complex : rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate.HoldsForAllExponents
+  .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["e", "f"] (by decide) rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -454,28 +464,28 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewriting_holds_complex : rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewriting.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate) rfl []
+theorem OSR.Rubi.rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewriting_holds_complex : rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewriting.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["e", "f"] (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate) rfl []
     (by simp [rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewriting, rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate]) (by simp)
-    rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate_holds_complex
+    rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewriting_holds_real : rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewriting.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate) rfl []
+theorem OSR.Rubi.rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewriting_holds_real : rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewriting.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate) rfl []
     (by simp [rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewriting, rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate]) (by simp)
-    rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate_holds_real
+    rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate_holds_real.off_all_cuts_real
 
-theorem OSR.Rubi.rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansion_holds_complex : rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansion.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate) rfl []
+theorem OSR.Rubi.rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansion_holds_complex : rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansion.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["e", "f"] (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate) rfl []
     (by simp [rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansion, rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate]) (by simp)
-    rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate_holds_complex
+    rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansion_holds_real : rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansion.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate) rfl []
+theorem OSR.Rubi.rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansion_holds_real : rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansion.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate) rfl []
     (by simp [rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansion, rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate]) (by simp)
-    rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate_holds_real
+    rubi02_03Rule038ExpOfLinearInLinearOverLinearExpansionNondegenerate_holds_real.off_all_cuts_real
 
-theorem OSR.Rubi.rubi02_03Rule041ExpOfQuadraticRewriting_holds_complex : rubi02_03Rule041ExpOfQuadraticRewriting.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate) rfl [(.ne (.app2 .mul (.int 4) (.var "c")) (.int 0))]
+theorem OSR.Rubi.rubi02_03Rule041ExpOfQuadraticRewriting_holds_complex : rubi02_03Rule041ExpOfQuadraticRewriting.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b", "c"] (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate) rfl [(.ne (.app2 .mul (.int 4) (.var "c")) (.int 0))]
     (by simp [rubi02_03Rule041ExpOfQuadraticRewriting, rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.var "c") (.int 0)) (by simp [rubi02_03Rule041ExpOfQuadraticRewriting])
@@ -487,10 +497,10 @@ theorem OSR.Rubi.rubi02_03Rule041ExpOfQuadraticRewriting_holds_complex : rubi02_
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate_holds_complex
+    rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi02_03Rule041ExpOfQuadraticRewriting_holds_real : rubi02_03Rule041ExpOfQuadraticRewriting.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate) rfl [(.ne (.app2 .mul (.int 4) (.var "c")) (.int 0))]
+theorem OSR.Rubi.rubi02_03Rule041ExpOfQuadraticRewriting_holds_real : rubi02_03Rule041ExpOfQuadraticRewriting.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate) rfl [(.ne (.app2 .mul (.int 4) (.var "c")) (.int 0))]
     (by simp [rubi02_03Rule041ExpOfQuadraticRewriting, rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.var "c") (.int 0)) (by simp [rubi02_03Rule041ExpOfQuadraticRewriting])
@@ -501,4 +511,4 @@ theorem OSR.Rubi.rubi02_03Rule041ExpOfQuadraticRewriting_holds_real : rubi02_03R
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate_holds_real
+    rubi02_03Rule041ExpOfQuadraticRewritingNondegenerate_holds_real.off_all_cuts_real

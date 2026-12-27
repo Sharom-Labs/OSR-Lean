@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedRules001To010AndVersion4_16Rules001To008
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter01.Section01_02_03_01.ProofsRules001To010AndVersion4_16Rules001To008 -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -68,7 +70,7 @@ theorem rubi01_02_03_01Rule001TrinomialPowerRewriting_holds_of_laws [CharZero ù
 
 theorem rubi01_02_03_01Rule001TrinomialPowerRewriting_holds_real : rubi01_02_03_01Rule001TrinomialPowerRewriting.HoldsForAllExponents .real := rubi01_02_03_01Rule001TrinomialPowerRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_03_01Rule001TrinomialPowerRewriting_holds_complex : rubi01_02_03_01Rule001TrinomialPowerRewriting.HoldsForAllExponents .complex := rubi01_02_03_01Rule001TrinomialPowerRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_03_01Rule001TrinomialPowerRewriting_holds_complex : rubi01_02_03_01Rule001TrinomialPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_03_01Rule001TrinomialPowerRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_02_03_01Version4_16Rule001TrinomialPowerRewriting_holds_of_laws [CharZero ùïú] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_01Version4_16Rule001TrinomialPowerRewriting.conditions rubi01_02_03_01Version4_16Rule001TrinomialPowerRewriting.body rubi01_02_03_01Version4_16Rule001TrinomialPowerRewriting.result
@@ -123,6 +125,6 @@ theorem rubi01_02_03_01Version4_16Rule001TrinomialPowerRewriting_holds_of_laws [
 
 theorem rubi01_02_03_01Version4_16Rule001TrinomialPowerRewriting_holds_real : rubi01_02_03_01Version4_16Rule001TrinomialPowerRewriting.HoldsForAllExponents .real := rubi01_02_03_01Version4_16Rule001TrinomialPowerRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_03_01Version4_16Rule001TrinomialPowerRewriting_holds_complex : rubi01_02_03_01Version4_16Rule001TrinomialPowerRewriting.HoldsForAllExponents .complex := rubi01_02_03_01Version4_16Rule001TrinomialPowerRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_03_01Version4_16Rule001TrinomialPowerRewriting_holds_complex : rubi01_02_03_01Version4_16Rule001TrinomialPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_03_01Version4_16Rule001TrinomialPowerRewriting_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

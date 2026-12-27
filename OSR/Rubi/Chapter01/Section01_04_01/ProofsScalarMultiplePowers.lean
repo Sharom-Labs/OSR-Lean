@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Heads.Comparison
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules022To061
 import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Int
@@ -100,7 +101,7 @@ private theorem positive_complex_ratio {a b : ℂ} (h : FieldInterpretation.comp
 
 /-- The combined power has a constant coefficient for a positive real scalar ratio. -/
 theorem rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingPositiveRatio_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingPositiveRatio.heads variant .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingPositiveRatio.heads variant .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingPositiveRatio.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reduction_holds_of_constant_quotient (n := "I1") (C := .pow scalarRatio (.var "n")) (by decide) ?_ ?_
   · intro env hc x hx
@@ -150,8 +151,8 @@ private theorem imag_ne_int {z : ℂ} (h : z.im ≠ 0) : ¬ ∃ k : ℤ, z = k :
 /-- At `a = 1`, `b = -1`, `m = i`, `n = 1/2`, let `u = 1`, `k = 0` and let
 `v` jump from `i` at zero to `-i` elsewhere. Both bases stay off the cut, but the
 coefficient in the printed rule jumps from `-i` to `i`. -/
-theorem rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting_not_holds_complex :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting_not_holds_off_all_cuts :
+    ¬ CalculusRule.HoldsOffAllCutsWithHeads
       rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting.heads printed .complex := by
   rintro ⟨_, h⟩
   let env (s : String) : ℂ := if s = "b" then -1 else if s = "m" then Complex.I else
@@ -261,8 +262,8 @@ local macro "read_quotient_guard" loc:(Lean.Parser.Tactic.location)? : tactic =>
 
 /-- The quotient has only countably many possible phase values. Differentiability
 thus forces it to be locally constant, with no restriction on the scalar ratio. -/
-theorem rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads quotientHeads quotientVariant .complex := by
+theorem rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads quotientHeads quotientVariant .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads, Heads.differentiable], fun E hE => ?_⟩
   have dd := differentiableHeadHasItsMeaning_complex (l := quotientHeads) (by simp [rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads]) hE
   have L := InterpretationLaws.complexWithHeads E
@@ -323,6 +324,17 @@ theorem rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiable
     dsimp only [C, I, P] at H
     read_scalar at H
     exact H
+
+open OSR.Calculus in
+/-- `rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.withConstantsOffCut with id := "integration.rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut" }
+
+/-- The heads of `rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut`. -/
+noncomputable def rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: quotientHeads
+
+theorem rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads] <;> decide) rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables_holds_off_all_cuts
 
 /-- A negative scalar ratio is allowed: take `a = 1`, `b = -1`, `m = i`, `n = 1/2`
 and the constant functions `u = 1`, `v = i` and `k = 0`. -/

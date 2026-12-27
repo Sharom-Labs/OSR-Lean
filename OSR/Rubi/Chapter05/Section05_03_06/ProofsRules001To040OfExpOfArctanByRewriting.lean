@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules001To018OfExpOfArctanAndPowersOfQuadraticBinomial
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules019To040OfExpOfArctanTimesXPowersOrOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.ConjugatePowers
@@ -24,8 +26,8 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 set_option linter.unusedSimpArgs false
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule001ExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule001ExpOfArctanRewriting.heads rubi05_03_06Rule001ExpOfArctanRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule001ExpOfArctanRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule001ExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule001ExpOfArctanRewriting.heads rubi05_03_06Rule001ExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule001ExpOfArctanRewriting.heads, Heads.imaginaryUnit])
     (fun _ _ => branchCutsAreThin_arctan (c := "a") (by decide) (by decide)) fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule001ExpOfArctanRewriting.heads) (by simp [rubi05_03_06Rule001ExpOfArctanRewriting.heads]) hE
@@ -50,8 +52,8 @@ theorem rubi05_03_06Rule001ExpOfArctanRewriting_holds_complex : CalculusRule.Hol
   · linear_combination -e1
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule002XPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule002XPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule002XPowerTimesExpOfArctanRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule002XPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule002XPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule002XPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule002XPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule002XPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
     (fun _ _ => branchCutsAreThin_arctan (c := "a") (by decide) (by decide)) fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule002XPowerTimesExpOfArctanRewriting.heads) (by simp [rubi05_03_06Rule002XPowerTimesExpOfArctanRewriting.heads]) hE
@@ -76,8 +78,8 @@ theorem rubi05_03_06Rule002XPowerTimesExpOfArctanRewriting_holds_complex : Calcu
   · linear_combination -(powerAwayFromLogCut E).pow t (env "m") * e1
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule003ExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule003ExpOfArctanRewriting.heads rubi05_03_06Rule003ExpOfArctanRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule003ExpOfArctanRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule003ExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule003ExpOfArctanRewriting.heads rubi05_03_06Rule003ExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule003ExpOfArctanRewriting.heads, Heads.imaginaryUnit])
     (fun _ _ => branchCutsAreThin_arctan (c := "a") (by decide) (by decide)) fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule003ExpOfArctanRewriting.heads) (by simp [rubi05_03_06Rule003ExpOfArctanRewriting.heads]) hE
@@ -100,8 +102,8 @@ theorem rubi05_03_06Rule003ExpOfArctanRewriting_holds_complex : CalculusRule.Hol
   · ring
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule004XPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule004XPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule004XPowerTimesExpOfArctanRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule004XPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule004XPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule004XPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule004XPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule004XPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
     (fun _ _ => branchCutsAreThin_arctan (c := "a") (by decide) (by decide)) fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule004XPowerTimesExpOfArctanRewriting.heads) (by simp [rubi05_03_06Rule004XPowerTimesExpOfArctanRewriting.heads]) hE
@@ -124,8 +126,8 @@ theorem rubi05_03_06Rule004XPowerTimesExpOfArctanRewriting_holds_complex : Calcu
   · ring
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule005FunctionTimesLinearPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule005FunctionTimesLinearPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule005FunctionTimesLinearPowerTimesExpOfArctanRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule005FunctionTimesLinearPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule005FunctionTimesLinearPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule005FunctionTimesLinearPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule005FunctionTimesLinearPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule005FunctionTimesLinearPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
     (fun _ _ => branchCutsAreThin_arctan (c := "a") (by decide) (by decide)) fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule005FunctionTimesLinearPowerTimesExpOfArctanRewriting.heads) (by simp [rubi05_03_06Rule005FunctionTimesLinearPowerTimesExpOfArctanRewriting.heads]) hE
@@ -152,8 +154,8 @@ theorem rubi05_03_06Rule005FunctionTimesLinearPowerTimesExpOfArctanRewriting_hol
   · rw [e2]; ring
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule006FunctionTimesLinearPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule006FunctionTimesLinearPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule006FunctionTimesLinearPowerTimesExpOfArctanRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule006FunctionTimesLinearPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule006FunctionTimesLinearPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule006FunctionTimesLinearPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule006FunctionTimesLinearPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule006FunctionTimesLinearPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
     (fun _ _ => branchCutsAreThin_arctan (c := "a") (by decide) (by decide)) fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule006FunctionTimesLinearPowerTimesExpOfArctanRewriting.heads) (by simp [rubi05_03_06Rule006FunctionTimesLinearPowerTimesExpOfArctanRewriting.heads]) hE
@@ -176,8 +178,8 @@ theorem rubi05_03_06Rule006FunctionTimesLinearPowerTimesExpOfArctanRewriting_hol
   · ring
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule014QuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule014QuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule014QuadraticBinomialPowerTimesExpOfArctanRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule014QuadraticBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule014QuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule014QuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule014QuadraticBinomialPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule014QuadraticBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
     (fun _ _ => branchCutsAreThin_arctan (c := "a") (by decide) (by decide)) fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule014QuadraticBinomialPowerTimesExpOfArctanRewriting.heads) (by simp [rubi05_03_06Rule014QuadraticBinomialPowerTimesExpOfArctanRewriting.heads]) hE
@@ -206,8 +208,8 @@ theorem rubi05_03_06Rule014QuadraticBinomialPowerTimesExpOfArctanRewriting_holds
   · rw [e2]; linear_combination -(powerAwayFromLogCut E).pow (env "c") (env "p") * e1
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule015QuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule015QuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule015QuadraticBinomialPowerTimesExpOfArctanRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule015QuadraticBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule015QuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule015QuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule015QuadraticBinomialPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule015QuadraticBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
     (fun _ _ => branchCutsAreThin_arctan (c := "a") (by decide) (by decide)) fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule015QuadraticBinomialPowerTimesExpOfArctanRewriting.heads) (by simp [rubi05_03_06Rule015QuadraticBinomialPowerTimesExpOfArctanRewriting.heads]) hE
@@ -236,8 +238,8 @@ theorem rubi05_03_06Rule015QuadraticBinomialPowerTimesExpOfArctanRewriting_holds
   · rw [e2]; linear_combination -(powerAwayFromLogCut E).pow (env "c") (env "p") * e1
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule024XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule024XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule024XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule024XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule024XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule024XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule024XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule024XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
     (fun _ _ => branchCutsAreThin_arctan (c := "a") (by decide) (by decide)) fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule024XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads) (by simp [rubi05_03_06Rule024XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads]) hE
@@ -266,8 +268,8 @@ theorem rubi05_03_06Rule024XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewr
   · rw [e2]; linear_combination -(powerAwayFromLogCut E).pow (env "c") (env "p") * (powerAwayFromLogCut E).pow t (env "m") * e1
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule025XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule025XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule025XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule025XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule025XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule025XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule025XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule025XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
     (fun _ _ => branchCutsAreThin_arctan (c := "a") (by decide) (by decide)) fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule025XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads) (by simp [rubi05_03_06Rule025XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads]) hE
@@ -296,8 +298,8 @@ theorem rubi05_03_06Rule025XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewr
   · rw [e2]; linear_combination -(powerAwayFromLogCut E).pow (env "c") (env "p") * (powerAwayFromLogCut E).pow t (env "m") * e1
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule029FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule029FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule029FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule029FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule029FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule029FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule029FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule029FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
     (fun _ _ => branchCutsAreThin_arctan (c := "a") (by decide) (by decide)) fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule029FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads) (by simp [rubi05_03_06Rule029FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads]) hE
@@ -326,8 +328,8 @@ theorem rubi05_03_06Rule029FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRe
   · rw [e2]; linear_combination -(powerAwayFromLogCut E).pow (env "c") (env "p") * (complexAwayFromLogCut E).ext.fn "u" [t] * e1
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule037ExpOfArctanOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule037ExpOfArctanOfLinearRewriting.heads rubi05_03_06Rule037ExpOfArctanOfLinearRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule037ExpOfArctanOfLinearRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule037ExpOfArctanOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule037ExpOfArctanOfLinearRewriting.heads rubi05_03_06Rule037ExpOfArctanOfLinearRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule037ExpOfArctanOfLinearRewriting.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_of_parameter_ne_zero_or_mem_slitPlane "c" (branchCutsAreThin_of_moves (by decide)) fun env h0 _ v hv e he => by
       obtain rfl := List.mem_singleton.1 he
       refine ⟨definedWithPowers_one_add_sq ((definedWithPowers_of_containsSubterm _ (by decide)).1 hv), ?_⟩
@@ -356,8 +358,8 @@ theorem rubi05_03_06Rule037ExpOfArctanOfLinearRewriting_holds_complex : Calculus
   · ring
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule039LinearPowerTimesExpOfArctanOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule039LinearPowerTimesExpOfArctanOfLinearRewriting.heads rubi05_03_06Rule039LinearPowerTimesExpOfArctanOfLinearRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule039LinearPowerTimesExpOfArctanOfLinearRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule039LinearPowerTimesExpOfArctanOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule039LinearPowerTimesExpOfArctanOfLinearRewriting.heads rubi05_03_06Rule039LinearPowerTimesExpOfArctanOfLinearRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule039LinearPowerTimesExpOfArctanOfLinearRewriting.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_of_parameter_ne_zero_or_mem_slitPlane "c" (branchCutsAreThin_of_moves (by decide)) fun env h0 _ v hv e he => by
       obtain rfl := List.mem_singleton.1 he
       refine ⟨definedWithPowers_one_add_sq ((definedWithPowers_of_containsSubterm _ (by decide)).1 hv), ?_⟩
@@ -386,8 +388,8 @@ theorem rubi05_03_06Rule039LinearPowerTimesExpOfArctanOfLinearRewriting_holds_co
   · ring
 
 /-- Off the branch cut of `arctan`, over ℂ. -/
-theorem rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewriting.heads rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewriting.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewriting.heads rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewriting.heads, Heads.imaginaryUnit])
     (fun _ _ => branchCutsAreThin_of_moves (by decide)) fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewriting.heads) (by simp [rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewriting.heads]) hE
@@ -426,7 +428,7 @@ theorem rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRe
   · rw [e2]; linear_combination -(powerAwayFromLogCut E).pow (env "c" * (1 + env "a" ^ 2)⁻¹) (env "p") * (complexAwayFromLogCut E).ext.fn "u" [t] * e1
 
 /-- For an integer `i n/2`, wherever the arctangent in the integrand has a value. -/
-theorem rubi05_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanRewriting .complex := by
+theorem rubi05_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).one_integral_reduction_holds fun env hc t hF => ?_
   have ht := hF.self_of_nhds
@@ -452,7 +454,7 @@ theorem rubi05_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanRewriting_h
   · ring
 
 /-- For an integer `i n/2`, wherever the arctangent in the integrand has a value. -/
-theorem rubi05_03_06Rule016QuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule016QuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule016QuadraticBinomialPowerTimesExpOfArctanRewriting .complex := by
+theorem rubi05_03_06Rule016QuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule016QuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule016QuadraticBinomialPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule016QuadraticBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).one_integral_reduction_holds fun env hc t hF => ?_
   have ht := hF.self_of_nhds
@@ -504,7 +506,7 @@ theorem rubi05_03_06Rule016QuadraticBinomialPowerTimesExpOfArctanRewriting_holds
     field_simp
 
 /-- For an integer `i n/2`, wherever the arctangent in the integrand has a value. -/
-theorem rubi05_03_06Rule017QuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule017QuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule017QuadraticBinomialPowerTimesExpOfArctanRewriting .complex := by
+theorem rubi05_03_06Rule017QuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule017QuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule017QuadraticBinomialPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule017QuadraticBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).one_integral_reduction_holds fun env hc t hF => ?_
   have ht := hF.self_of_nhds
@@ -556,7 +558,7 @@ theorem rubi05_03_06Rule017QuadraticBinomialPowerTimesExpOfArctanRewriting_holds
     field_simp
 
 /-- For an integer `i n/2`, wherever the arctangent in the integrand has a value. -/
-theorem rubi05_03_06Rule026XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule026XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule026XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting .complex := by
+theorem rubi05_03_06Rule026XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule026XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule026XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule026XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).one_integral_reduction_holds fun env hc t hF => ?_
   have ht := hF.self_of_nhds
@@ -608,7 +610,7 @@ theorem rubi05_03_06Rule026XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewr
     field_simp
 
 /-- For an integer `i n/2`, wherever the arctangent in the integrand has a value. -/
-theorem rubi05_03_06Rule027XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule027XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule027XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting .complex := by
+theorem rubi05_03_06Rule027XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule027XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule027XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_06Rule027XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).one_integral_reduction_holds fun env hc t hF => ?_
   have ht := hF.self_of_nhds

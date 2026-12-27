@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_03.StatedRules005To008
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PolyLogShifted
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanhParts
 import OSR.Toolkit.BranchCutPolyLog
 import OSR.Toolkit.BranchCutShapes
@@ -148,8 +150,8 @@ theorem rubi07_03_03Rule006SquareOfLinearInArccothOverLinearClosedForm_branch_cu
     exact hv.2
 
 /-- Off the branch cuts of the two logarithms. -/
-theorem rubi07_03_03Rule006SquareOfLinearInArccothOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule006SquareOfLinearInArccothOverLinearClosedForm.heads rubi07_03_03Rule006SquareOfLinearInArccothOverLinearClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) polyLog_allHeadsHaveMeaning_complex (fun E _ => rubi07_03_03Rule006SquareOfLinearInArccothOverLinearClosedForm_branch_cuts_thin_complex E) fun E hE env hc t hF =>
+theorem rubi07_03_03Rule006SquareOfLinearInArccothOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule006SquareOfLinearInArccothOverLinearClosedForm.heads rubi07_03_03Rule006SquareOfLinearInArccothOverLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) polyLog_allHeadsHaveMeaning_complex (fun E _ => rubi07_03_03Rule006SquareOfLinearInArccothOverLinearClosedForm_branch_cuts_thin_complex E) fun E hE env hc t hF =>
     rubi07_03_03Rule006SquareOfLinearInArccothOverLinearClosedForm_result_hasDerivAt_integrand (InterpretationLaws.complex_away_from_log_cut E) (inverseFunctionDerivativeLaws_complexAwayFromLogCut E) (((PolyLogDerivativeLaws.complex_away_from_log_cut hE).logarithmAndPolyLogDerivativeLaws (S := (· ∈ Complex.slitPlane)) (.inr (by simp))
       fun z hz => ⟨Complex.slitPlane_ne_zero hz, Complex.hasDerivAt_log hz⟩)) (PolyLogDerivativeLaws.complex_away_from_log_cut hE).head (PolyLogDerivativeLaws.complex_away_from_log_cut hE).dom
       (fun _ hz => hz) hc (hF.mono fun v hv => ⟨hv.1, by
@@ -264,8 +266,8 @@ theorem rubi07_03_03Rule008CubeOfLinearInArccothOverLinearClosedForm_branch_cuts
     exact hv.2
 
 /-- Off the branch cuts of the two logarithms. -/
-theorem rubi07_03_03Rule008CubeOfLinearInArccothOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule008CubeOfLinearInArccothOverLinearClosedForm.heads rubi07_03_03Rule008CubeOfLinearInArccothOverLinearClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) polyLog_allHeadsHaveMeaning_complex (fun E _ => rubi07_03_03Rule008CubeOfLinearInArccothOverLinearClosedForm_branch_cuts_thin_complex E) fun E hE env hc t hF =>
+theorem rubi07_03_03Rule008CubeOfLinearInArccothOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule008CubeOfLinearInArccothOverLinearClosedForm.heads rubi07_03_03Rule008CubeOfLinearInArccothOverLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) polyLog_allHeadsHaveMeaning_complex (fun E _ => rubi07_03_03Rule008CubeOfLinearInArccothOverLinearClosedForm_branch_cuts_thin_complex E) fun E hE env hc t hF =>
     rubi07_03_03Rule008CubeOfLinearInArccothOverLinearClosedForm_result_hasDerivAt_integrand (InterpretationLaws.complex_away_from_log_cut E) (inverseFunctionDerivativeLaws_complexAwayFromLogCut E) (((PolyLogDerivativeLaws.complex_away_from_log_cut hE).logarithmAndPolyLogDerivativeLaws (S := (· ∈ Complex.slitPlane)) (.inr (by simp))
       fun z hz => ⟨Complex.slitPlane_ne_zero hz, Complex.hasDerivAt_log hz⟩)) (PolyLogDerivativeLaws.complex_away_from_log_cut hE).head (PolyLogDerivativeLaws.complex_away_from_log_cut hE).dom
       (fun _ hz => hz) hc (hF.mono fun v hv => ⟨hv.1, by

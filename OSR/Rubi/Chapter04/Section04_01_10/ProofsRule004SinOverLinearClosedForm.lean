@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules004To007
 public import OSR.Toolkit.IntegralFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_04.Lemmas
 import OSR.Rubi.Stated.Common
@@ -45,7 +47,7 @@ theorem rubi04_01_10Rule004SinOverLinearClosedForm_holds_real : CalculusRule.Hol
   ⟨Section08_04.sinIntegral_allHeadsHaveMeaning_real, fun E hE => rubi04_01_10Rule004SinOverLinearClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E)
     (Section08_04.sinIntegral_derivativeLaws_real hE) fun _ => trivial⟩
 
-theorem rubi04_01_10Rule004SinOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule004SinOverLinearClosedForm.heads rubi04_01_10Rule004SinOverLinearClosedForm .complex :=
+theorem rubi04_01_10Rule004SinOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule004SinOverLinearClosedForm.heads rubi04_01_10Rule004SinOverLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_04.sinIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi04_01_10Rule004SinOverLinearClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Section08_04.sinIntegral_derivativeLaws_complex hE) fun _ => trivial⟩
 

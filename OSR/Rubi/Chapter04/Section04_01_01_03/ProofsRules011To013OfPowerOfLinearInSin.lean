@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules001To028
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.TrigReduction
@@ -96,7 +98,7 @@ theorem rubi04_01_01_03Rule012PowerOfLinearInSinOverTanFourthPowerExpansion_hold
 theorem rubi04_01_01_03Rule012PowerOfLinearInSinOverTanFourthPowerExpansion_holds_real : rubi04_01_01_03Rule012PowerOfLinearInSinOverTanFourthPowerExpansion.HoldsForAllExponents .real :=
   rubi04_01_01_03Rule012PowerOfLinearInSinOverTanFourthPowerExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_trig_derivatives Toolkit.real_trig_quotients Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_01_01_03Rule012PowerOfLinearInSinOverTanFourthPowerExpansion_holds_complex : rubi04_01_01_03Rule012PowerOfLinearInSinOverTanFourthPowerExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_01_01_03Rule012PowerOfLinearInSinOverTanFourthPowerExpansion_holds_complex : rubi04_01_01_03Rule012PowerOfLinearInSinOverTanFourthPowerExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_03Rule012PowerOfLinearInSinOverTanFourthPowerExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
     Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
@@ -133,7 +135,7 @@ theorem rubi04_01_01_03Rule011PowerOfLinearInSinOverTanSquaredReduction_not_hold
 
 /-- The same constants over `ℂ`. -/
 theorem rubi04_01_01_03Rule011PowerOfLinearInSinOverTanSquaredReduction_not_holds_complex :
-    ¬rubi04_01_01_03Rule011PowerOfLinearInSinOverTanSquaredReduction.HoldsForAllExponents .complex := by
+    ¬rubi04_01_01_03Rule011PowerOfLinearInSinOverTanSquaredReduction.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "f" then 0 else if s = "m" then 2⁻¹ else 1
   have hs1 : 0 < Real.sin 1 := Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three])
@@ -254,7 +256,7 @@ theorem rubi04_01_01_03Rule011PowerOfLinearInSinOverTanSquaredReductionNondegene
 theorem rubi04_01_01_03Rule011PowerOfLinearInSinOverTanSquaredReductionNondegenerate_holds_real : rubi04_01_01_03Rule011PowerOfLinearInSinOverTanSquaredReductionNondegenerate.HoldsForAllExponents .real :=
     rubi04_01_01_03Rule011PowerOfLinearInSinOverTanSquaredReductionNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_01_01_03Rule011PowerOfLinearInSinOverTanSquaredReductionNondegenerate_holds_complex : rubi04_01_01_03Rule011PowerOfLinearInSinOverTanSquaredReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_01_03Rule011PowerOfLinearInSinOverTanSquaredReductionNondegenerate_holds_complex : rubi04_01_01_03Rule011PowerOfLinearInSinOverTanSquaredReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_01_01_03Rule011PowerOfLinearInSinOverTanSquaredReductionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end
@@ -318,7 +320,7 @@ theorem rubi04_01_01_03Rule013PowerOfLinearInSinOverTanFourthPowerExpansion_hold
 theorem rubi04_01_01_03Rule013PowerOfLinearInSinOverTanFourthPowerExpansion_holds_real : rubi04_01_01_03Rule013PowerOfLinearInSinOverTanFourthPowerExpansion.HoldsForAllExponents .real :=
   rubi04_01_01_03Rule013PowerOfLinearInSinOverTanFourthPowerExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_trig_derivatives Toolkit.real_trig_quotients
 
-theorem rubi04_01_01_03Rule013PowerOfLinearInSinOverTanFourthPowerExpansion_holds_complex : rubi04_01_01_03Rule013PowerOfLinearInSinOverTanFourthPowerExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_01_01_03Rule013PowerOfLinearInSinOverTanFourthPowerExpansion_holds_complex : rubi04_01_01_03Rule013PowerOfLinearInSinOverTanFourthPowerExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_03Rule013PowerOfLinearInSinOverTanFourthPowerExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients
 
 end

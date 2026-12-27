@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To022WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules039To061WithPowersOfLinear
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsIntegerOrderTransferBetweenFactors
 
 @[expose] public section
@@ -75,7 +77,7 @@ example :
   exact ⟨1, by norm_num⟩
 
 theorem rubi01_01_02_08Rule001XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithFactorConditions_holds_complex :
-    rubi01_01_02_08Rule001XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithFactorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule001XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithFactorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule001XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithFactorConditions_holds_of_laws InterpretationLawsNearPoint.complex
 
 example :
@@ -123,7 +125,7 @@ example :
   exact ⟨1, by norm_num⟩
 
 theorem rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder_holds_complex :
-    rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder_holds_of_laws InterpretationLaws.complex
 
 example :

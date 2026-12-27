@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_03.StatedRule009
 public import OSR.Toolkit.RealNestedAffinePower
 public import OSR.Toolkit.RealReciprocalTrigFactors
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealPowerValues
 
 /-! # A real power reduction that preserves the source domain. -/
@@ -21,7 +23,7 @@ def rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAbsoluteBase :
     (some (false, nestedAffineTrigWeight .csc))
 
 theorem rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAbsoluteBase_holds_real :
-    rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAbsoluteBase.HoldsForAllExponents .real :=
+    rubi04_05_01_03Rule009SecPowerTimesPowerOfLinearInCscRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   realPowerFactorRule_holds _ _ _ _ rfl rfl rfl (by decide)
     (scaled_secant_factor_replacement "g" "p" (by decide) (by decide))
 

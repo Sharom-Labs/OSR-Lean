@@ -129,8 +129,8 @@ theorem bareNestedRealPowerReduction_holds (r : CalculusRule) (w : Expr) (b p m 
       ContinuousAt (fun v => exprValue .real .real (Function.update env "x" v) w) t)
     (hClean : containsNoIntegral ["I1"] (.app2 .div (nestedRealPower w (.var b) (.var p) (.var m))
       (flattenedRealPower w (.var p) (.var m))) = true) :
-    (bareNestedRealPowerReduction r w b p m).HoldsForAllExponents .real := by
-  simp only [CalculusRule.HoldsForAllExponents, bareNestedRealPowerReduction, hs,hx,hF]
+    (bareNestedRealPowerReduction r w b p m).HoldsOffAllCuts .real := by
+  simp only [CalculusRule.HoldsOffAllCuts, bareNestedRealPowerReduction, hs,hx,hF]
   refine InterpretationLaws.real.reduction_holds_of_factor_values ⟨by decide,hClean⟩ ?_
   intro env _ t ht
   have he := InterpretationLaws.real.evalWithPowers_eq_exprValue_and_defined_iff
@@ -172,8 +172,8 @@ theorem trailingNestedRealPowerReduction_holds (r : CalculusRule) (w : Expr) (b 
       ContinuousAt (fun v => exprValue .real .real (Function.update env "x" v) w) t)
     (hClean : containsNoIntegral ["I1"] (.app2 .div (nestedRealPower w (.var b) (.var p) (.var m))
       (flattenedRealPower w (.var p) (.var m))) = true) :
-    (trailingNestedRealPowerReduction r w b p m q).HoldsForAllExponents .real := by
-  simp only [CalculusRule.HoldsForAllExponents, trailingNestedRealPowerReduction, hs,hx,hF]
+    (trailingNestedRealPowerReduction r w b p m q).HoldsOffAllCuts .real := by
+  simp only [CalculusRule.HoldsOffAllCuts, trailingNestedRealPowerReduction, hs,hx,hF]
   refine InterpretationLaws.real.reduction_holds_of_factor_values ⟨by decide,hClean⟩ ?_
   intro env _ t ht
   have he := InterpretationLaws.real.evalWithPowers_eq_exprValue_and_defined_iff

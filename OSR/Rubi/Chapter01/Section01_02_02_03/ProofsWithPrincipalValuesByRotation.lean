@@ -25,125 +25,125 @@ import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules073To080WithPowersOfQuad
 # Rules of section 1.2.2.3 with principal values, by rotating the parameters
 
 Each theorem follows from the old theorem of the rule for rotated parameters
-(`holdsWithPrincipalValuesWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
+(`holdsForAllExponentsWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
 -/
 
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-theorem rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex :
+    rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     []
-    rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_complex :
+    rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     []
-    rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule037QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03Rule045QuadraticBinomialOverSqrtQuarticTrinomialClosedFormNondegenerate_holds_with_principal_values :
-    rubi01_02_02_03Rule045QuadraticBinomialOverSqrtQuarticTrinomialClosedFormNondegenerate.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule045QuadraticBinomialOverSqrtQuarticTrinomialClosedFormNondegenerate.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_03Rule045QuadraticBinomialOverSqrtQuarticTrinomialClosedFormNondegenerate_holds_complex :
+    rubi01_02_02_03Rule045QuadraticBinomialOverSqrtQuarticTrinomialClosedFormNondegenerate.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule045QuadraticBinomialOverSqrtQuarticTrinomialClosedFormNondegenerate.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     []
-    rubi01_02_02_03Rule045QuadraticBinomialOverSqrtQuarticTrinomialClosedFormNondegenerate_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule045QuadraticBinomialOverSqrtQuarticTrinomialClosedFormNondegenerate_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex :
+    rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     []
-    rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_complex :
+    rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     []
-    rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03Rule052QuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_02_03Rule052QuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule052QuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_03Rule052QuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_complex :
+    rubi01_02_02_03Rule052QuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule052QuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("a", [([], 2)]), ("b", [([], 2)]), ("c", [([], 2)])]
-    rubi01_02_02_03Rule052QuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule052QuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03Rule064SqrtQuarticTrinomialOverQuadraticBinomialExpansionAnyCoefficients_holds_with_principal_values :
-    rubi01_02_02_03Rule064SqrtQuarticTrinomialOverQuadraticBinomialExpansionAnyCoefficients.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated []
+theorem rubi01_02_02_03Rule064SqrtQuarticTrinomialOverQuadraticBinomialExpansionAnyCoefficients_holds_complex :
+    rubi01_02_02_03Rule064SqrtQuarticTrinomialOverQuadraticBinomialExpansionAnyCoefficients.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated []
     [("a", [([], 2)]), ("b", [([], 2)]), ("c", [([], 2)])]
-    rubi01_02_02_03Rule064SqrtQuarticTrinomialOverQuadraticBinomialExpansionAnyCoefficients_holds_complex (by decide)
+    rubi01_02_02_03Rule064SqrtQuarticTrinomialOverQuadraticBinomialExpansionAnyCoefficients_holds_off_all_cuts (by decide)
 
-theorem rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansion_holds_with_principal_values :
-    rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansion.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated []
+theorem rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansion_holds_complex :
+    rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansion.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated []
     [("a", [([], -6)]), ("b", [([], -2)]), ("c", [([], 2)]), ("d", [([], -4)]), ("x", [([], -2)])]
-    rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansion_holds_complex (by decide)
+    rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansion_holds_off_all_cuts (by decide)
 
-theorem rubi01_02_02_03Rule067SqrtQuarticBinomialOverQuadraticBinomialExpansion_holds_with_principal_values :
-    rubi01_02_02_03Rule067SqrtQuarticBinomialOverQuadraticBinomialExpansion.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_rotated []
+theorem rubi01_02_02_03Rule067SqrtQuarticBinomialOverQuadraticBinomialExpansion_holds_complex :
+    rubi01_02_02_03Rule067SqrtQuarticBinomialOverQuadraticBinomialExpansion.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated []
     [("a", [([], -8)]), ("d", [([], -4)]), ("x", [([], -2)])]
-    rubi01_02_02_03Rule067SqrtQuarticBinomialOverQuadraticBinomialExpansion_holds_complex (by decide)
+    rubi01_02_02_03Rule067SqrtQuarticBinomialOverQuadraticBinomialExpansion_holds_off_all_cuts (by decide)
 
-theorem rubi01_02_02_03Rule072QuarticTrinomialPowerOverQuadraticBinomialExpansion_holds_with_principal_values :
-    rubi01_02_02_03Rule072QuarticTrinomialPowerOverQuadraticBinomialExpansion.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule072QuarticTrinomialPowerOverQuadraticBinomialExpansion.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["p"]
+theorem rubi01_02_02_03Rule072QuarticTrinomialPowerOverQuadraticBinomialExpansion_holds_complex :
+    rubi01_02_02_03Rule072QuarticTrinomialPowerOverQuadraticBinomialExpansion.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule072QuarticTrinomialPowerOverQuadraticBinomialExpansion.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["p"]
     [("a", [([], 2)]), ("b", [([], 2)]), ("c", [([], 2)]), ("d", [([], 2)]), ("e", [([], 2)])]
-    rubi01_02_02_03Rule072QuarticTrinomialPowerOverQuadraticBinomialExpansion_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule072QuarticTrinomialPowerOverQuadraticBinomialExpansion_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03Rule073QuarticTrinomialPowerOverQuadraticBinomialExpansion_holds_with_principal_values :
-    rubi01_02_02_03Rule073QuarticTrinomialPowerOverQuadraticBinomialExpansion.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule073QuarticTrinomialPowerOverQuadraticBinomialExpansion.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["p"]
+theorem rubi01_02_02_03Rule073QuarticTrinomialPowerOverQuadraticBinomialExpansion_holds_complex :
+    rubi01_02_02_03Rule073QuarticTrinomialPowerOverQuadraticBinomialExpansion.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule073QuarticTrinomialPowerOverQuadraticBinomialExpansion.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["p"]
     [("a", [([], -8)]), ("b", [([], -4)]), ("d", [([], 2)]), ("e", [([], 6)]), ("x", [([], -2)])]
-    rubi01_02_02_03Rule073QuarticTrinomialPowerOverQuadraticBinomialExpansion_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule073QuarticTrinomialPowerOverQuadraticBinomialExpansion_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03Rule074QuarticBinomialPowerOverQuadraticBinomialExpansion_holds_with_principal_values :
-    rubi01_02_02_03Rule074QuarticBinomialPowerOverQuadraticBinomialExpansion.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule074QuarticBinomialPowerOverQuadraticBinomialExpansion.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["p"]
+theorem rubi01_02_02_03Rule074QuarticBinomialPowerOverQuadraticBinomialExpansion_holds_complex :
+    rubi01_02_02_03Rule074QuarticBinomialPowerOverQuadraticBinomialExpansion.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule074QuarticBinomialPowerOverQuadraticBinomialExpansion.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["p"]
     [("a", [([], -8)]), ("d", [([], 2)]), ("e", [([], 6)]), ("x", [([], -2)])]
-    rubi01_02_02_03Rule074QuarticBinomialPowerOverQuadraticBinomialExpansion_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule074QuarticBinomialPowerOverQuadraticBinomialExpansion_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_with_principal_values :
-    rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_complex :
+    rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("c", [([], 16)]), ("d", [([], -8)]), ("x", [([], -4)])]
-    rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03Rule087OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_02_03Rule087OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule087OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_03Rule087OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_complex :
+    rubi01_02_02_03Rule087OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule087OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("a", [([], 2)]), ("b", [([], 2)]), ("c", [([], 2)])]
-    rubi01_02_02_03Rule087OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule087OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03Rule090QuarticTrinomialPowerOverQuadraticBinomialExpansion_holds_with_principal_values :
-    rubi01_02_02_03Rule090QuarticTrinomialPowerOverQuadraticBinomialExpansion.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule090QuarticTrinomialPowerOverQuadraticBinomialExpansion.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["p"]
+theorem rubi01_02_02_03Rule090QuarticTrinomialPowerOverQuadraticBinomialExpansion_holds_complex :
+    rubi01_02_02_03Rule090QuarticTrinomialPowerOverQuadraticBinomialExpansion.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule090QuarticTrinomialPowerOverQuadraticBinomialExpansion.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["p"]
     [("a", [([], -8)]), ("b", [([], -4)]), ("d", [([], 2)]), ("e", [([], 6)]), ("x", [([], -2)])]
-    rubi01_02_02_03Rule090QuarticTrinomialPowerOverQuadraticBinomialExpansion_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule090QuarticTrinomialPowerOverQuadraticBinomialExpansion_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03Rule091QuarticBinomialPowerOverQuadraticBinomialExpansion_holds_with_principal_values :
-    rubi01_02_02_03Rule091QuarticBinomialPowerOverQuadraticBinomialExpansion.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule091QuarticBinomialPowerOverQuadraticBinomialExpansion.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["p"]
+theorem rubi01_02_02_03Rule091QuarticBinomialPowerOverQuadraticBinomialExpansion_holds_complex :
+    rubi01_02_02_03Rule091QuarticBinomialPowerOverQuadraticBinomialExpansion.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule091QuarticBinomialPowerOverQuadraticBinomialExpansion.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["p"]
     [("a", [([], -8)]), ("d", [([], 2)]), ("e", [([], 6)]), ("x", [([], -2)])]
-    rubi01_02_02_03Rule091QuarticBinomialPowerOverQuadraticBinomialExpansion_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule091QuarticBinomialPowerOverQuadraticBinomialExpansion_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormAwayFromBranchCuts_holds_complex :
+    rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     []
-    rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03Rule101SqrtQuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_02_03Rule101SqrtQuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule101SqrtQuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_03Rule101SqrtQuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_complex :
+    rubi01_02_02_03Rule101SqrtQuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule101SqrtQuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("a", [([], 2)]), ("b", [([], 2)]), ("c", [([], 2)])]
-    rubi01_02_02_03Rule101SqrtQuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03Rule101SqrtQuadraticBinomialOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_complex :
+    rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("a", [([], 2)]), ("b", [([], 2)]), ("c", [([], 2)])]
-    rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
 end OSR.Rubi

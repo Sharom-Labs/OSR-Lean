@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_03.StatedRules003To021
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.LogarithmParts

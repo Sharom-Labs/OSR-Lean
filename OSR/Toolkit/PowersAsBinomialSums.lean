@@ -16,7 +16,7 @@ with numerals as exponents.
   factor `(u + w)^p` for which the conditions `cs` say that `p` is a natural number;
 * `binomialSum_read`: `osr1#binomial_sum[u, w, p]` is defined and has the value `(u + w)^p`;
 * `IsBinomialSumRewriting r`: the rule `r` has the form above;
-* `holdsForAllExponentsWithHeads_real_of_binomialSum`, `holdsForAllExponentsWithHeads_complex_of_binomialSum`: `r` holds.
+* `holdsOffAllCutsWithHeads_real_of_binomialSum`, `holdsOffAllCutsWithHeads_complex_of_binomialSum`: `r` holds.
 -/
 
 namespace OSR
@@ -127,15 +127,15 @@ theorem holdsAwayFromExcludedPointsWithPowers_of_binomialSum (L : PolynomialLaws
   exact h
 
 /-- **A rule that writes powers of sums as `osr1#binomial_sum` holds over ℝ.** -/
-theorem holdsForAllExponentsWithHeads_real_of_binomialSum (hr : IsBinomialSumRewriting r) :
-    r.HoldsForAllExponentsWithHeads [Heads.binomialSum] .real := by
+theorem holdsOffAllCutsWithHeads_real_of_binomialSum (hr : IsBinomialSumRewriting r) :
+    r.HoldsOffAllCutsWithHeads [Heads.binomialSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.binomialSum], fun E hE => ?_⟩
   rw [hr.offCutReal]
   exact holdsAwayFromExcludedPointsWithPowers_of_binomialSum (PolynomialLawsNearPoint.realWithHeads E) (hE Heads.binomialSum (by simp) _ rfl) hr
 
 /-- **A rule that writes powers of sums as `osr1#binomial_sum` holds over ℂ.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_binomialSum (hr : IsBinomialSumRewriting r) :
-    r.HoldsForAllExponentsWithHeads [Heads.binomialSum] .complex := by
+theorem holdsOffAllCutsWithHeads_complex_of_binomialSum (hr : IsBinomialSumRewriting r) :
+    r.HoldsOffAllCutsWithHeads [Heads.binomialSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.binomialSum], fun E hE => ?_⟩
   rw [hr.offCutComplex]
   exact holdsAwayFromExcludedPointsWithPowers_of_binomialSum (PolynomialLawsNearPoint.complexWithHeads E)

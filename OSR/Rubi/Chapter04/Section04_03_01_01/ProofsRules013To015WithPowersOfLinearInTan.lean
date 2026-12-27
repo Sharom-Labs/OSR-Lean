@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_01.StatedRules001To015
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.SymbolicDerivative.RealLaws
@@ -228,8 +230,10 @@ theorem rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate_holds_of_
 theorem rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate_holds_real : rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate.HoldsForAllExponents .real :=
   rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.hasDerivAt_real_fieldInterpretation_tan_linear
 
-theorem rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate_holds_complex : rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate_holds_off_all_cuts : rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.hasDerivAt_complex_fieldInterpretation_tan_linear
+
+theorem rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate_holds_complex : rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -276,7 +280,7 @@ theorem rubi04_03_01_01Rule015PowerOfLinearInTanSubstitution_holds_of_laws {𝕜
 theorem rubi04_03_01_01Rule015PowerOfLinearInTanSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_03_01_01Rule015PowerOfLinearInTanSubstitution .real :=
   rubi04_03_01_01Rule015PowerOfLinearInTanSubstitution_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_03_01_01Rule015PowerOfLinearInTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_01_01Rule015PowerOfLinearInTanSubstitution .complex :=
+theorem rubi04_03_01_01Rule015PowerOfLinearInTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_01_01Rule015PowerOfLinearInTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_01_01Rule015PowerOfLinearInTanSubstitution_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end
@@ -285,8 +289,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_03_01_01Rule013PowerOfLinearInTanReduction_holds_complex : rubi04_03_01_01Rule013PowerOfLinearInTanReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2)))) (.int 0))]
+theorem OSR.Rubi.rubi04_03_01_01Rule013PowerOfLinearInTanReduction_holds_complex : rubi04_03_01_01Rule013PowerOfLinearInTanReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2)))) (.int 0))]
     (by simp [rubi04_03_01_01Rule013PowerOfLinearInTanReduction, rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0)) (by simp [rubi04_03_01_01Rule013PowerOfLinearInTanReduction])
@@ -302,10 +306,10 @@ theorem OSR.Rubi.rubi04_03_01_01Rule013PowerOfLinearInTanReduction_holds_complex
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate_holds_complex
+    rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_03_01_01Rule013PowerOfLinearInTanReduction_holds_real : rubi04_03_01_01Rule013PowerOfLinearInTanReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2)))) (.int 0))]
+theorem OSR.Rubi.rubi04_03_01_01Rule013PowerOfLinearInTanReduction_holds_real : rubi04_03_01_01Rule013PowerOfLinearInTanReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2)))) (.int 0))]
     (by simp [rubi04_03_01_01Rule013PowerOfLinearInTanReduction, rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0)) (by simp [rubi04_03_01_01Rule013PowerOfLinearInTanReduction])
@@ -320,7 +324,7 @@ theorem OSR.Rubi.rubi04_03_01_01Rule013PowerOfLinearInTanReduction_holds_real : 
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate_holds_real
+    rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_03_01_01Rule013PowerOfLinearInTanReduction_holds_real_integer_exponents : rubi04_03_01_01Rule013PowerOfLinearInTanReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_03_01_01Rule013PowerOfLinearInTanReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2)))) (.int 0))]

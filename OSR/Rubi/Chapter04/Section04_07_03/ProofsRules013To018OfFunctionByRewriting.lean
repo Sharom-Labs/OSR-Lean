@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_03.StatedRules001To024
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.TrigReduction
@@ -57,7 +59,7 @@ theorem rubi04_07_03Rule015FunctionTimesSecPowerTimesQuadraticInCosRewriting_hol
 theorem rubi04_07_03Rule015FunctionTimesSecPowerTimesQuadraticInCosRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule015FunctionTimesSecPowerTimesQuadraticInCosRewriting.heads rubi04_07_03Rule015FunctionTimesSecPowerTimesQuadraticInCosRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_03Rule015FunctionTimesSecPowerTimesQuadraticInCosRewriting.heads], fun E _ => rubi04_07_03Rule015FunctionTimesSecPowerTimesQuadraticInCosRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_07_03Rule015FunctionTimesSecPowerTimesQuadraticInCosRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule015FunctionTimesSecPowerTimesQuadraticInCosRewriting.heads rubi04_07_03Rule015FunctionTimesSecPowerTimesQuadraticInCosRewriting .complex :=
+theorem rubi04_07_03Rule015FunctionTimesSecPowerTimesQuadraticInCosRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule015FunctionTimesSecPowerTimesQuadraticInCosRewriting.heads rubi04_07_03Rule015FunctionTimesSecPowerTimesQuadraticInCosRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_03Rule015FunctionTimesSecPowerTimesQuadraticInCosRewriting.heads], fun E _ => rubi04_07_03Rule015FunctionTimesSecPowerTimesQuadraticInCosRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -99,7 +101,7 @@ theorem rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting_hol
 theorem rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting.heads rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting.heads], fun E _ => rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting.heads rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting .complex :=
+theorem rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting.heads rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting.heads], fun E _ => rubi04_07_03Rule016FunctionTimesCscPowerTimesQuadraticInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -140,7 +142,7 @@ theorem rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewri
 theorem rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewriting.heads rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewriting.heads], fun E _ => rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewriting.heads rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewriting .complex :=
+theorem rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewriting.heads rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewriting.heads], fun E _ => rubi04_07_03Rule017FunctionTimesSecPowerTimesQuadraticBinomialInCosRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -180,7 +182,7 @@ theorem rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewri
 theorem rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewriting.heads rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewriting.heads], fun E _ => rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewriting.heads rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewriting .complex :=
+theorem rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewriting.heads rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewriting.heads], fun E _ => rubi04_07_03Rule018FunctionTimesCscPowerTimesQuadraticBinomialInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end
@@ -222,7 +224,7 @@ theorem rubi04_07_03Rule013FunctionTimesLinearInCosRewriting_holds_real : Calcul
     fun _ hc => env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl)),
     ((rubi04_07_03Rule013FunctionTimesLinearInCosRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)).holds_away_from_excluded_expression _)⟩⟩
 
-theorem rubi04_07_03Rule013FunctionTimesLinearInCosRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule013FunctionTimesLinearInCosRewriting.heads rubi04_07_03Rule013FunctionTimesLinearInCosRewriting .complex :=
+theorem rubi04_07_03Rule013FunctionTimesLinearInCosRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule013FunctionTimesLinearInCosRewriting.heads rubi04_07_03Rule013FunctionTimesLinearInCosRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by
       simp [AllHeadsHaveMeaning, rubi04_07_03Rule013FunctionTimesLinearInCosRewriting.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_cos (TrigAndExpLaws.complexWithHeads E)
         (by decide) (by decide)
@@ -262,7 +264,7 @@ theorem rubi04_07_03Rule014FunctionTimesLinearInSinRewriting_holds_real : Calcul
     fun _ hc => env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl)),
     ((rubi04_07_03Rule014FunctionTimesLinearInSinRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)).holds_away_from_excluded_expression _)⟩⟩
 
-theorem rubi04_07_03Rule014FunctionTimesLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule014FunctionTimesLinearInSinRewriting.heads rubi04_07_03Rule014FunctionTimesLinearInSinRewriting .complex :=
+theorem rubi04_07_03Rule014FunctionTimesLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_03Rule014FunctionTimesLinearInSinRewriting.heads rubi04_07_03Rule014FunctionTimesLinearInSinRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by
       simp [AllHeadsHaveMeaning, rubi04_07_03Rule014FunctionTimesLinearInSinRewriting.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_sin (TrigAndExpLaws.complexWithHeads E)
         (by decide) (by decide)

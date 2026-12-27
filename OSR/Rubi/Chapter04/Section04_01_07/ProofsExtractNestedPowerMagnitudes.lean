@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedRules007To074
 public import OSR.Toolkit.NestedTrigMagnitudeReduction
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -42,7 +44,7 @@ example :
     DefinedArgumentsWithPowers, evalArgumentsWithPowers]
 
 theorem rubi04_01_07Rule040ExtractNestedPowerMagnitude_holds_complex :
-    rubi04_01_07Rule040ExtractNestedPowerMagnitude.HoldsForAllExponentsWithHeads rubi04_01_07Rule040ExtractNestedPowerMagnitude.heads .complex := by
+    rubi04_01_07Rule040ExtractNestedPowerMagnitude.HoldsForAllExponentsWithHeads rubi04_01_07Rule040ExtractNestedPowerMagnitude.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule040ExtractNestedPowerMagnitude.heads], fun E _ => ?_⟩
   exact weighted_nested_trig_magnitude_holds (InterpretationLaws.complexWithHeads E)
     (MagnitudePowerTransfer.complex_with_heads E) (.fn "u" (.args [v "x"])) (nestedTrigMagnitudeBase .sin)

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantRatios
 
 @[expose] public section
@@ -81,8 +83,8 @@ theorem rubi07_03_04Rule028PowerOfLinearInArccothOverSqrtQuadraticBinomialRewrit
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rubi07_03_04Rule028PowerOfLinearInArccothOverSqrtQuadraticBinomialRewritingCopyFrom07_03_01_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi07_03_04Rule028PowerOfLinearInArccothOverSqrtQuadraticBinomialRewritingCopyFrom07_03_01.heads rubi07_03_04Rule028PowerOfLinearInArccothOverSqrtQuadraticBinomialRewritingCopyFrom07_03_01 .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule028PowerOfLinearInArccothOverSqrtQuadraticBinomialRewritingCopyFrom07_03_01.heads])
+    rubi07_03_04Rule028PowerOfLinearInArccothOverSqrtQuadraticBinomialRewritingCopyFrom07_03_01.heads rubi07_03_04Rule028PowerOfLinearInArccothOverSqrtQuadraticBinomialRewritingCopyFrom07_03_01 .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule028PowerOfLinearInArccothOverSqrtQuadraticBinomialRewritingCopyFrom07_03_01.heads])
       rubi07_03_04Rule028PowerOfLinearInArccothOverSqrtQuadraticBinomialRewritingCopyFrom07_03_01_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi07_03_04Rule028PowerOfLinearInArccothOverSqrtQuadraticBinomialRewritingCopyFrom07_03_01_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi07_03_04Rule028PowerOfLinearInArccothOverSqrtQuadraticBinomialRewritingCopyFrom07_03_01]))
@@ -151,8 +153,8 @@ theorem rubi07_03_04Rule096PowerOfLinearInArccothOverProductOfXAndSqrtQuadraticB
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rubi07_03_04Rule096PowerOfLinearInArccothOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom07_03_01_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi07_03_04Rule096PowerOfLinearInArccothOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom07_03_01.heads rubi07_03_04Rule096PowerOfLinearInArccothOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom07_03_01 .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule096PowerOfLinearInArccothOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom07_03_01.heads])
+    rubi07_03_04Rule096PowerOfLinearInArccothOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom07_03_01.heads rubi07_03_04Rule096PowerOfLinearInArccothOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom07_03_01 .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule096PowerOfLinearInArccothOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom07_03_01.heads])
       rubi07_03_04Rule096PowerOfLinearInArccothOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom07_03_01_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi07_03_04Rule096PowerOfLinearInArccothOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom07_03_01_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi07_03_04Rule096PowerOfLinearInArccothOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom07_03_01]))
@@ -229,8 +231,8 @@ theorem rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewr
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting.heads rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting.heads]) rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting.heads rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting.heads]) rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting]))
 
 theorem rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -305,8 +307,8 @@ theorem rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting.heads rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting.heads]) rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting.heads rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting.heads]) rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting]))
 
 end OSR.Rubi

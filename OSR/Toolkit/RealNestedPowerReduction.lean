@@ -61,8 +61,8 @@ theorem nestedRealPowerReduction_holds_ordered (leading : Bool) (r : CalculusRul
       ContinuousAt (fun v => exprValue FieldInterpretation.real PowerExtension.real (Function.update env "x" v) w) t)
     (hClean : containsNoIntegral ["I1"] (.app2 .div (nestedRealPower w (.var b) (.var p) (.var m))
       (flattenedRealPower w (.var p) (.var m))) = true) :
-    (nestedRealPowerReduction r w b p m q l leading).HoldsForAllExponents .real := by
-  simp only [CalculusRule.HoldsForAllExponents, nestedRealPowerReduction, hs, hx, hF]
+    (nestedRealPowerReduction r w b p m q l leading).HoldsOffAllCuts .real := by
+  simp only [CalculusRule.HoldsOffAllCuts, nestedRealPowerReduction, hs, hx, hF]
   refine InterpretationLaws.real.reduction_holds_of_factor_values ⟨by decide, hClean⟩ ?_
   intro env _ t ht
   have he := InterpretationLaws.real.evalWithPowers_eq_exprValue_and_defined_iff
@@ -111,7 +111,7 @@ theorem nestedRealPowerReduction_holds (r : CalculusRule) (w : Expr) (b p m : St
       ContinuousAt (fun v => exprValue FieldInterpretation.real PowerExtension.real (Function.update env "x" v) w) t)
     (hClean : containsNoIntegral ["I1"] (.app2 .div (nestedRealPower w (.var b) (.var p) (.var m))
       (flattenedRealPower w (.var p) (.var m))) = true) :
-    (nestedRealPowerReduction r w b p m q l).HoldsForAllExponents .real :=
+    (nestedRealPowerReduction r w b p m q l).HoldsOffAllCuts .real :=
   nestedRealPowerReduction_holds_ordered false r w b p m q l bx px mx hs hx hF hC hClean
 
 /-- A trigonometric base with the affine phase in these rules. -/

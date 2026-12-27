@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules003To011WithFunctionFactor
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsAbsoluteValues
 import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsLocallyConstantFactor
 import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting
@@ -24,61 +26,61 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingFunctionFactor.heads
-    rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewriting_holds_real)
+    rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingFunctionFactor.heads
-    rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewriting_holds_complex)
+    rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewriting_holds_off_all_cuts)
 
 theorem rubi01_02_02_01Rule004FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule004FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor.heads
-    rubi01_02_02_01Rule004FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi01_02_02_01Rule004FunctionTimesBinomialPowerTimesTrinomialPowerRewriting_holds_real)
+    rubi01_02_02_01Rule004FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi01_02_02_01Rule004FunctionTimesBinomialPowerTimesTrinomialPowerRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi01_02_02_01Rule004FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule004FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor.heads
-    rubi01_02_02_01Rule004FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi01_02_02_01Rule004FunctionTimesBinomialPowerTimesTrinomialPowerRewriting_holds_complex)
+    rubi01_02_02_01Rule004FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi01_02_02_01Rule004FunctionTimesBinomialPowerTimesTrinomialPowerRewriting_holds_off_all_cuts)
 
 theorem rubi01_02_02_01Rule006FunctionTimesBinomialPowerTimesTrinomialPowerRewritingCorrectedFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi01_02_02_01Rule006FunctionTimesBinomialPowerTimesTrinomialPowerRewritingCorrectedFunctionFactor.heads rubi01_02_02_01Rule006FunctionTimesBinomialPowerTimesTrinomialPowerRewritingCorrectedFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi01_02_02_01Rule006FunctionTimesBinomialPowerTimesTrinomialPowerRewritingCorrected_holds_real)
+    rubi01_02_02_01Rule006FunctionTimesBinomialPowerTimesTrinomialPowerRewritingCorrectedFunctionFactor.heads rubi01_02_02_01Rule006FunctionTimesBinomialPowerTimesTrinomialPowerRewritingCorrectedFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi01_02_02_01Rule006FunctionTimesBinomialPowerTimesTrinomialPowerRewritingCorrected_holds_real.off_all_cuts_real)
 
 theorem rubi01_02_02_01Rule006FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule006FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor.heads
-    rubi01_02_02_01Rule006FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi01_02_02_01Rule006FunctionTimesBinomialPowerTimesTrinomialPowerRewriting_holds_complex
+    rubi01_02_02_01Rule006FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi01_02_02_01Rule006FunctionTimesBinomialPowerTimesTrinomialPowerRewriting_holds_off_all_cuts
 
 theorem rubi01_02_02_01Rule009FunctionTimesTwoBinomialPowersRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule009FunctionTimesTwoBinomialPowersRewritingFunctionFactor.heads
-    rubi01_02_02_01Rule009FunctionTimesTwoBinomialPowersRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {} rubi01_02_02_01Rule009FunctionTimesTwoBinomialPowersRewriting_holds_real
+    rubi01_02_02_01Rule009FunctionTimesTwoBinomialPowersRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {} rubi01_02_02_01Rule009FunctionTimesTwoBinomialPowersRewriting_holds_real.off_all_cuts_real
 
 theorem rubi01_02_02_01Rule009FunctionTimesTwoBinomialPowersRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule009FunctionTimesTwoBinomialPowersRewritingFunctionFactor.heads
-    rubi01_02_02_01Rule009FunctionTimesTwoBinomialPowersRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi01_02_02_01Rule009FunctionTimesTwoBinomialPowersRewriting_holds_complex
+    rubi01_02_02_01Rule009FunctionTimesTwoBinomialPowersRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi01_02_02_01Rule009FunctionTimesTwoBinomialPowersRewriting_holds_off_all_cuts
 
 theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor.heads
-    rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting_holds_real)
+    rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerateFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
     rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerateFunctionFactor.heads
-    rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerateFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerate_holds_complex)
+    rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerateFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerate_holds_off_all_cuts)
 
 theorem rubi01_02_02_01Rule011FunctionTimesTwoBinomialPowersRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule011FunctionTimesTwoBinomialPowersRewritingFunctionFactor.heads
-    rubi01_02_02_01Rule011FunctionTimesTwoBinomialPowersRewritingFunctionFactor .real :=
-  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi01_02_02_01Rule011FunctionTimesTwoBinomialPowersRewriting_holds_real)
+    rubi01_02_02_01Rule011FunctionTimesTwoBinomialPowersRewritingFunctionFactor .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_real_of_holds_f (by decide) rubi01_02_02_01Rule011FunctionTimesTwoBinomialPowersRewriting_holds_real.off_all_cuts_real)
 
 theorem rubi01_02_02_01Rule011FunctionTimesTwoBinomialPowersRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule011FunctionTimesTwoBinomialPowersRewritingFunctionFactor.heads
-    rubi01_02_02_01Rule011FunctionTimesTwoBinomialPowersRewritingFunctionFactor .complex :=
-  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
-      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi01_02_02_01Rule011FunctionTimesTwoBinomialPowersRewriting_holds_complex)
+    rubi01_02_02_01Rule011FunctionTimesTwoBinomialPowersRewritingFunctionFactor .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) rubi01_02_02_01Rule011FunctionTimesTwoBinomialPowersRewriting_holds_off_all_cuts)
 
 end OSR.Rubi

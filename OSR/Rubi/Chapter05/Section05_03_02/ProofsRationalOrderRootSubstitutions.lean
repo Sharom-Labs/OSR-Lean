@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_02.StatedRules017To018
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LinearCombination
@@ -46,7 +48,7 @@ example :
     Complex.mem_slitPlane_iff, Real.one_rpow, Complex.one_cpow, Heads.ratValue?_cast]
   exact ⟨0, by norm_num⟩
 
-theorem rubi05_03_02Rule017XPowerTimesPowerOfLinearInArctanOfXPowerSubstitutionEveryRationalOrder_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule017XPowerTimesPowerOfLinearInArctanOfXPowerSubstitutionEveryRationalOrder.heads rubi05_03_02Rule017XPowerTimesPowerOfLinearInArctanOfXPowerSubstitutionEveryRationalOrder .complex :=
+theorem rubi05_03_02Rule017XPowerTimesPowerOfLinearInArctanOfXPowerSubstitutionEveryRationalOrder_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule017XPowerTimesPowerOfLinearInArctanOfXPowerSubstitutionEveryRationalOrder.heads rubi05_03_02Rule017XPowerTimesPowerOfLinearInArctanOfXPowerSubstitutionEveryRationalOrder .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_02Rule017XPowerTimesPowerOfLinearInArctanOfXPowerSubstitutionEveryRationalOrder.heads, Heads.denominator], fun E hE => rubi05_03_02Rule017XPowerTimesPowerOfLinearInArctanOfXPowerSubstitutionEveryRationalOrder_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi05_03_02Rule017XPowerTimesPowerOfLinearInArctanOfXPowerSubstitutionEveryRationalOrder.heads]) _ rfl)⟩
@@ -93,7 +95,7 @@ example :
     Complex.mem_slitPlane_iff, Real.one_rpow, Complex.one_cpow, Heads.ratValue?_cast]
   exact ⟨0, by norm_num⟩
 
-theorem rubi05_03_02Rule018XPowerTimesPowerOfLinearInArccotOfXPowerSubstitutionEveryRationalOrder_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule018XPowerTimesPowerOfLinearInArccotOfXPowerSubstitutionEveryRationalOrder.heads rubi05_03_02Rule018XPowerTimesPowerOfLinearInArccotOfXPowerSubstitutionEveryRationalOrder .complex :=
+theorem rubi05_03_02Rule018XPowerTimesPowerOfLinearInArccotOfXPowerSubstitutionEveryRationalOrder_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule018XPowerTimesPowerOfLinearInArccotOfXPowerSubstitutionEveryRationalOrder.heads rubi05_03_02Rule018XPowerTimesPowerOfLinearInArccotOfXPowerSubstitutionEveryRationalOrder .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_02Rule018XPowerTimesPowerOfLinearInArccotOfXPowerSubstitutionEveryRationalOrder.heads, Heads.denominator], fun E hE => rubi05_03_02Rule018XPowerTimesPowerOfLinearInArccotOfXPowerSubstitutionEveryRationalOrder_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi05_03_02Rule018XPowerTimesPowerOfLinearInArccotOfXPowerSubstitutionEveryRationalOrder.heads]) _ rfl)⟩

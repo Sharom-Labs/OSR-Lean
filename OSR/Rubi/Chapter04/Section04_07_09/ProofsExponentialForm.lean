@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules003To104
 public import OSR.Toolkit.ImaginaryVariable
 public import OSR.Toolkit.ReductionScale
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialForm
 
 @[expose] public section
@@ -65,7 +67,7 @@ theorem rubi04_07_09Rule043SinTimesTanRewriting_holds_of_laws [CharZero 𝕜] (L
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_07_09Rule043SinTimesTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule043SinTimesTanRewriting.heads rubi04_07_09Rule043SinTimesTanRewriting .complex :=
+theorem rubi04_07_09Rule043SinTimesTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule043SinTimesTanRewriting.heads rubi04_07_09Rule043SinTimesTanRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule043SinTimesTanRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule043SinTimesTanRewriting.heads]) rubi04_07_09Rule043SinTimesTanRewriting (by decide)
       (by decide) (rubi04_07_09Rule043SinTimesTanRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
@@ -114,7 +116,7 @@ theorem rubi04_07_09Rule044CosTimesCotRewriting_holds_of_laws [CharZero 𝕜] (L
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_07_09Rule044CosTimesCotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule044CosTimesCotRewriting.heads rubi04_07_09Rule044CosTimesCotRewriting .complex :=
+theorem rubi04_07_09Rule044CosTimesCotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule044CosTimesCotRewriting.heads rubi04_07_09Rule044CosTimesCotRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule044CosTimesCotRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule044CosTimesCotRewriting.heads]) rubi04_07_09Rule044CosTimesCotRewriting (by decide)
       (by decide) (rubi04_07_09Rule044CosTimesCotRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
@@ -163,7 +165,7 @@ theorem rubi04_07_09Rule045SinTimesCotRewriting_holds_of_laws [CharZero 𝕜] (L
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_07_09Rule045SinTimesCotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule045SinTimesCotRewriting.heads rubi04_07_09Rule045SinTimesCotRewriting .complex :=
+theorem rubi04_07_09Rule045SinTimesCotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule045SinTimesCotRewriting.heads rubi04_07_09Rule045SinTimesCotRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule045SinTimesCotRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule045SinTimesCotRewriting.heads]) rubi04_07_09Rule045SinTimesCotRewriting (by decide)
       (by decide) (rubi04_07_09Rule045SinTimesCotRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
@@ -212,7 +214,7 @@ theorem rubi04_07_09Rule046CosTimesTanRewriting_holds_of_laws [CharZero 𝕜] (L
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_07_09Rule046CosTimesTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule046CosTimesTanRewriting.heads rubi04_07_09Rule046CosTimesTanRewriting .complex :=
+theorem rubi04_07_09Rule046CosTimesTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule046CosTimesTanRewriting.heads rubi04_07_09Rule046CosTimesTanRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule046CosTimesTanRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule046CosTimesTanRewriting.heads]) rubi04_07_09Rule046CosTimesTanRewriting (by decide)
       (by decide) (rubi04_07_09Rule046CosTimesTanRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
@@ -262,7 +264,7 @@ theorem rubi04_07_09Rule003LinearPowerTimesCosOverLinearInSinReduction_holds_of_
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_07_09Rule003LinearPowerTimesCosOverLinearInSinReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule003LinearPowerTimesCosOverLinearInSinReduction.heads rubi04_07_09Rule003LinearPowerTimesCosOverLinearInSinReduction .complex :=
+theorem rubi04_07_09Rule003LinearPowerTimesCosOverLinearInSinReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule003LinearPowerTimesCosOverLinearInSinReduction.heads rubi04_07_09Rule003LinearPowerTimesCosOverLinearInSinReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule003LinearPowerTimesCosOverLinearInSinReduction.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule003LinearPowerTimesCosOverLinearInSinReduction.heads]) rubi04_07_09Rule003LinearPowerTimesCosOverLinearInSinReduction (by decide)
       (by decide) (rubi04_07_09Rule003LinearPowerTimesCosOverLinearInSinReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complexWithHeads E))⟩
@@ -312,7 +314,7 @@ theorem rubi04_07_09Rule004LinearPowerTimesSinOverLinearInCosReduction_holds_of_
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_07_09Rule004LinearPowerTimesSinOverLinearInCosReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule004LinearPowerTimesSinOverLinearInCosReduction.heads rubi04_07_09Rule004LinearPowerTimesSinOverLinearInCosReduction .complex :=
+theorem rubi04_07_09Rule004LinearPowerTimesSinOverLinearInCosReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule004LinearPowerTimesSinOverLinearInCosReduction.heads rubi04_07_09Rule004LinearPowerTimesSinOverLinearInCosReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule004LinearPowerTimesSinOverLinearInCosReduction.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule004LinearPowerTimesSinOverLinearInCosReduction.heads]) rubi04_07_09Rule004LinearPowerTimesSinOverLinearInCosReduction (by decide)
       (by decide) (rubi04_07_09Rule004LinearPowerTimesSinOverLinearInCosReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complexWithHeads E))⟩
@@ -371,7 +373,7 @@ theorem rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReduction_holds_of_
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReduction.heads rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReduction .complex :=
+theorem rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReduction.heads rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReduction.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReduction.heads]) rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReduction (by decide)
       (by decide) (rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complexWithHeads E))⟩
@@ -425,7 +427,7 @@ theorem rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReduction_holds_of_
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReduction.heads rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReduction .complex :=
+theorem rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReduction.heads rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReduction.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReduction.heads]) rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReduction (by decide)
       (by decide) (rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complexWithHeads E))⟩
@@ -486,7 +488,7 @@ theorem rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReduction_holds_of_
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReduction.heads rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReduction .complex :=
+theorem rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReduction.heads rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReduction.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReduction.heads]) rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReduction (by decide)
       (by decide) (rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complexWithHeads E) (PositiveScaleLaws.complexWithHeads E) (by simp [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]))⟩
@@ -547,7 +549,7 @@ theorem rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReduction_holds_of_
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReduction.heads rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReduction .complex :=
+theorem rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReduction.heads rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReduction.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReduction.heads]) rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReduction (by decide)
       (by decide) (rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complexWithHeads E) (PositiveScaleLaws.complexWithHeads E) (by simp [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]))⟩
@@ -597,7 +599,7 @@ theorem rubi04_07_09Rule039TwoSinPowersRewriting_holds_of_laws [CharZero 𝕜] (
   have n3 := zpow_ne_zero k (two_ne_zero (α := 𝕜))
   field_simp
 
-theorem rubi04_07_09Rule039TwoSinPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule039TwoSinPowersRewriting.heads rubi04_07_09Rule039TwoSinPowersRewriting .complex :=
+theorem rubi04_07_09Rule039TwoSinPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule039TwoSinPowersRewriting.heads rubi04_07_09Rule039TwoSinPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule039TwoSinPowersRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule039TwoSinPowersRewriting.heads]) rubi04_07_09Rule039TwoSinPowersRewriting (by decide)
       (by decide) (rubi04_07_09Rule039TwoSinPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (PositiveScaleLaws.complexWithHeads E) (by simp [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]))⟩
@@ -649,7 +651,7 @@ theorem rubi04_07_09Rule040TwoCosPowersRewriting_holds_of_laws [CharZero 𝕜] (
   have n3 := zpow_ne_zero k (two_ne_zero (α := 𝕜))
   field_simp
 
-theorem rubi04_07_09Rule040TwoCosPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule040TwoCosPowersRewriting.heads rubi04_07_09Rule040TwoCosPowersRewriting .complex :=
+theorem rubi04_07_09Rule040TwoCosPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule040TwoCosPowersRewriting.heads rubi04_07_09Rule040TwoCosPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule040TwoCosPowersRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule040TwoCosPowersRewriting.heads]) rubi04_07_09Rule040TwoCosPowersRewriting (by decide)
       (by decide) (rubi04_07_09Rule040TwoCosPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (PositiveScaleLaws.complexWithHeads E) (by simp [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]))⟩
@@ -700,7 +702,7 @@ theorem rubi04_07_09Rule041SinPowerTimesCosPowerRewriting_holds_of_laws [CharZer
   have n3 := zpow_ne_zero k (two_ne_zero (α := 𝕜))
   field_simp
 
-theorem rubi04_07_09Rule041SinPowerTimesCosPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule041SinPowerTimesCosPowerRewriting.heads rubi04_07_09Rule041SinPowerTimesCosPowerRewriting .complex :=
+theorem rubi04_07_09Rule041SinPowerTimesCosPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule041SinPowerTimesCosPowerRewriting.heads rubi04_07_09Rule041SinPowerTimesCosPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule041SinPowerTimesCosPowerRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule041SinPowerTimesCosPowerRewriting.heads]) rubi04_07_09Rule041SinPowerTimesCosPowerRewriting (by decide)
       (by decide) (rubi04_07_09Rule041SinPowerTimesCosPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (PositiveScaleLaws.complexWithHeads E) (by simp [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]))⟩
@@ -751,7 +753,7 @@ theorem rubi04_07_09Rule042CosPowerTimesSinPowerRewriting_holds_of_laws [CharZer
   have n3 := zpow_ne_zero k (two_ne_zero (α := 𝕜))
   field_simp
 
-theorem rubi04_07_09Rule042CosPowerTimesSinPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule042CosPowerTimesSinPowerRewriting.heads rubi04_07_09Rule042CosPowerTimesSinPowerRewriting .complex :=
+theorem rubi04_07_09Rule042CosPowerTimesSinPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_09Rule042CosPowerTimesSinPowerRewriting.heads rubi04_07_09Rule042CosPowerTimesSinPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_09Rule042CosPowerTimesSinPowerRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule042CosPowerTimesSinPowerRewriting.heads]) rubi04_07_09Rule042CosPowerTimesSinPowerRewriting (by decide)
       (by decide) (rubi04_07_09Rule042CosPowerTimesSinPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (PositiveScaleLaws.complexWithHeads E) (by simp [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]))⟩

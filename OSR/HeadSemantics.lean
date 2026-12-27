@@ -11,7 +11,7 @@ The core gives no meaning to the open constructors of core v2: a head
 (`Expr.head`, `Expr.bind`, `Cond.pred`) and a function metavariable
 (`Expr.fn`) are read through the open part `FieldInterpretation.ext`.  A head's meaning is
 given by its own module under `OSR/Heads/` as a `HeadSemantics`; a rule that uses
-heads is stated with `CalculusRule.HoldsForIntegerExponentsWithHeads hs r d` (or `CalculusRule.HoldsForAllExponentsWithHeads` in the
+heads is stated with `CalculusRule.HoldsForIntegerExponentsWithHeads hs r d` (or `CalculusRule.HoldsOffAllCutsWithHeads` in the
 extension `fractional_powers/1`):
 
 * the heads `hs` are **supported** in the domain: each has a meaning there,
@@ -22,9 +22,9 @@ extension `fractional_powers/1`):
   a rule about `F_[x]` holds for every function `F`.
 
 Some `E` always admits supported heads (`exists_admits_of_allHeadsHaveMeaning`), so the universal
-statement is never vacuously true.  The exporter refuses `Holds`/`HoldsForAllExponents`
+statement is never vacuously true.  The exporter refuses `Holds`/`HoldsOffAllCuts`
 proofs (and their negations) for a rule that uses a core v2 constructor: such
-a rule must be stated with `HoldsForIntegerExponentsWithHeads`/`HoldsForAllExponentsWithHeads`, whose head list it checks
+a rule must be stated with `HoldsForIntegerExponentsWithHeads`/`HoldsOffAllCutsWithHeads`, whose head list it checks
 against the rule's head symbols.
 -/
 
@@ -301,7 +301,7 @@ def CalculusRule.HoldsOffBranchCutsWithPowers {𝕜 : Type} [NontriviallyNormedF
   | e :: es => Enough r.x r.conditions r.body (e :: es) ∧ (r.awayFromBranchCuts (e :: es)).HoldsAwayFromExcludedPointsWithPowers I P
 
 /-- **The core v2 statement in `fractional_powers/1`.** -/
-def CalculusRule.HoldsForAllExponentsWithHeads (hs : List HeadSemantics) (r : CalculusRule) : Domain → Prop
+def CalculusRule.HoldsOffAllCutsWithHeads (hs : List HeadSemantics) (r : CalculusRule) : Domain → Prop
   | .real => AllHeadsHaveMeaning HeadSemantics.real hs ∧
       ∀ E : HeadInterpretation ℝ, E.Admits HeadSemantics.real hs →
         r.HoldsOffBranchCutsWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)

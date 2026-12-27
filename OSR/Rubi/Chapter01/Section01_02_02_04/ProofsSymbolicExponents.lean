@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules003To022OfXPowerTimesPowersOfQuadraticBinomialAndQuartic
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules105To109AndUnreleasedRules090To091AndVersion4_16Rules007To043OfXPowerTimesPowersOfQuadraticBinomialAndQuartic
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedSymbolicExponents
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.SymbolicExponents
@@ -47,7 +49,7 @@ theorem rubi01_02_02_04Version4_16Rule007XPowerTimesQuadraticBinomialPowerTimesQ
   read_rule at hc
   exact InterpretationLaws.real.pow_eq_mul_sq_pow_of_odd hc h
 
-theorem rubi01_02_02_04Version4_16Rule007XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerSubstitution_holds_complex : rubi01_02_02_04Version4_16Rule007XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerSubstitution.HoldsForAllExponents .complex := by
+theorem rubi01_02_02_04Version4_16Rule007XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerSubstitution_holds_complex : rubi01_02_02_04Version4_16Rule007XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine rubi01_02_02_04Version4_16Rule007XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex (fun env hc v h => ?_)
   simp only [rubi01_02_02_04Version4_16Rule007XPowerTimesQuadraticBinomialPowerTimesQuarticTrinomialPowerSubstitution] at hc
   read_rule at hc
@@ -95,7 +97,7 @@ theorem rubi01_02_02_04Rule003TwoXPowersTimesQuarticTrinomialPowerSubstitution_h
   · exact InterpretationLaws.real.pow_eq_mul_sq_pow_of_odd hc.1 h
   · exact InterpretationLaws.real.scaled_pow_add_of_integer_exponent hc.1 h
 
-theorem rubi01_02_02_04Rule003TwoXPowersTimesQuarticTrinomialPowerSubstitution_holds_complex : rubi01_02_02_04Rule003TwoXPowersTimesQuarticTrinomialPowerSubstitution.HoldsForAllExponents .complex := by
+theorem rubi01_02_02_04Rule003TwoXPowersTimesQuarticTrinomialPowerSubstitution_holds_complex : rubi01_02_02_04Rule003TwoXPowersTimesQuarticTrinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine rubi01_02_02_04Rule003TwoXPowersTimesQuarticTrinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex (fun env hc v h => ?_) fun env hc v v0 q h => ?_
   all_goals simp only [rubi01_02_02_04Rule003TwoXPowersTimesQuarticTrinomialPowerSubstitution] at hc
   all_goals read_rule at hc
@@ -145,7 +147,7 @@ theorem rubi01_02_02_04Rule004TwoXPowersTimesQuarticBinomialPowerSubstitution_ho
   · exact InterpretationLaws.real.pow_eq_mul_sq_pow_of_odd hc.1 h
   · exact InterpretationLaws.real.scaled_pow_add_of_integer_exponent hc.1 h
 
-theorem rubi01_02_02_04Rule004TwoXPowersTimesQuarticBinomialPowerSubstitution_holds_complex : rubi01_02_02_04Rule004TwoXPowersTimesQuarticBinomialPowerSubstitution.HoldsForAllExponents .complex := by
+theorem rubi01_02_02_04Rule004TwoXPowersTimesQuarticBinomialPowerSubstitution_holds_complex : rubi01_02_02_04Rule004TwoXPowersTimesQuarticBinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine rubi01_02_02_04Rule004TwoXPowersTimesQuarticBinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex (fun env hc v h => ?_) fun env hc v v0 q h => ?_
   all_goals simp only [rubi01_02_02_04Rule004TwoXPowersTimesQuarticBinomialPowerSubstitution] at hc
   all_goals read_rule at hc

@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRules001To065
 public import OSR.Toolkit.BinomialConditions
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.BinomialPowerRecurrences
 import OSR.Toolkit.NonzeroLinears
@@ -176,9 +178,12 @@ theorem rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNond
   :=
   rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate_holds_complex : rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate.HoldsForAllExponents
+theorem rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate_holds_off_all_cuts : rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate.HoldsOffAllCuts
   .complex :=
   rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate_holds_complex : rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate.HoldsForAllExponents
+  .complex := .of_off_all_cuts (by decide) rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -227,8 +232,10 @@ theorem rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionN
 theorem rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate_holds_real : rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate_holds_complex : rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate_holds_off_all_cuts : rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate_holds_complex : rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -253,8 +260,8 @@ theorem OSR.Rubi.rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubs
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitution_holds_complex : rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitution.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate) rfl [(.or (.ne (.var "b") (.int 0)) (.eq (.var "m") (.int 1)))]
+theorem OSR.Rubi.rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitution_holds_complex : rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate) rfl [(.or (.ne (.var "b") (.int 0)) (.eq (.var "m") (.int 1)))]
     (by simp [rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitution, rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate]) (by
       intro env h
       have h0 := h (.int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))) (by simp [rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitution])
@@ -268,10 +275,10 @@ theorem OSR.Rubi.rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubs
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate_holds_complex
+    rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitution_holds_real : rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitution.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate) rfl [(.or (.ne (.var "b") (.int 0)) (.eq (.var "m") (.int 1)))]
+theorem OSR.Rubi.rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitution_holds_real : rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitution.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate) rfl [(.or (.ne (.var "b") (.int 0)) (.eq (.var "m") (.int 1)))]
     (by simp [rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitution, rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate]) (by
       intro env h
       have h0 := h (.int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))) (by simp [rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitution])
@@ -284,7 +291,7 @@ theorem OSR.Rubi.rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubs
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate_holds_real
+    rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitution_holds_real_integer_exponents : rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitution.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate) rfl [(.or (.ne (.var "b") (.int 0)) (.eq (.var "m") (.int 1)))]
@@ -302,12 +309,12 @@ theorem OSR.Rubi.rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubs
         | grind)
     rubi01_01_02_04Rule011TwoXPowersTimesQuadraticBinomialPowerSubstitutionNondegenerate_holds_real_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReduction_holds_complex : rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReduction_holds_complex : rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate) rfl []
     (by simp [rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReduction, rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate]) (by simp)
-    rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate_holds_complex
+    rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReduction_holds_real : rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReduction_holds_real : rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate) rfl []
     (by simp [rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReduction, rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate]) (by simp)
-    rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate_holds_real
+    rubi01_01_02_04Rule009XPowerTimesTwoQuadraticBinomialPowersReductionNondegenerate_holds_real.off_all_cuts_real

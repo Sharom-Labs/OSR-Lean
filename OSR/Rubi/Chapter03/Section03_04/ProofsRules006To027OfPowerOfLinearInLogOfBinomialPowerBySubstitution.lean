@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_04.StatedRules006To027
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 
@@ -34,7 +36,7 @@ theorem rubi03_04Rule006PowerOfLinearInLogOfBinomialPowerSubstitution_holds_real
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi03_04Rule006PowerOfLinearInLogOfBinomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi03_04Rule006PowerOfLinearInLogOfBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_04Rule006PowerOfLinearInLogOfBinomialPowerSubstitution.heads rubi03_04Rule006PowerOfLinearInLogOfBinomialPowerSubstitution .complex :=
+theorem rubi03_04Rule006PowerOfLinearInLogOfBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_04Rule006PowerOfLinearInLogOfBinomialPowerSubstitution.heads rubi03_04Rule006PowerOfLinearInLogOfBinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi03_04Rule006PowerOfLinearInLogOfBinomialPowerSubstitution.heads, Heads.denominator], fun E hE => rubi03_04Rule006PowerOfLinearInLogOfBinomialPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi03_04Rule006PowerOfLinearInLogOfBinomialPowerSubstitution.heads]) _ rfl)⟩
@@ -54,7 +56,7 @@ theorem rubi03_04Rule013XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi03_04Rule013XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi03_04Rule013XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_04Rule013XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution.heads rubi03_04Rule013XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution .complex :=
+theorem rubi03_04Rule013XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_04Rule013XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution.heads rubi03_04Rule013XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi03_04Rule013XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution.heads, Heads.denominator], fun E hE => rubi03_04Rule013XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi03_04Rule013XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution.heads]) _ rfl)⟩
@@ -75,7 +77,7 @@ theorem rubi03_04Rule027BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubst
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi03_04Rule027BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi03_04Rule027BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_04Rule027BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution.heads rubi03_04Rule027BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution .complex :=
+theorem rubi03_04Rule027BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_04Rule027BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution.heads rubi03_04Rule027BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi03_04Rule027BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution.heads, Heads.denominator], fun E hE => rubi03_04Rule027BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi03_04Rule027BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution.heads]) _ rfl)⟩
@@ -125,7 +127,7 @@ theorem rubi03_04Rule026BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewri
 theorem rubi03_04Rule026BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_04Rule026BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting.heads rubi03_04Rule026BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi03_04Rule026BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting.heads], fun E _ => rubi03_04Rule026BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi03_04Rule026BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_04Rule026BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting.heads rubi03_04Rule026BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting .complex :=
+theorem rubi03_04Rule026BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_04Rule026BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting.heads rubi03_04Rule026BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi03_04Rule026BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting.heads], fun E _ => rubi03_04Rule026BinomialPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end

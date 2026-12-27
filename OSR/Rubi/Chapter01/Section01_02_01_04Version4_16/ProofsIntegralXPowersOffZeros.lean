@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.PowerIdentities
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.ProofsLocallyConstantFactor
 import OSR.Toolkit.IntegralXOrder
 import OSR.Toolkit.ReductionWithSimpleZeros
@@ -63,8 +65,8 @@ theorem rubi01_02_01_04Version4_16Rule107XPowerTimesLinearPowerTimesQuadraticBin
   field_simp
 
 theorem rubi01_02_01_04Version4_16Rule107XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_04Version4_16Rule107XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralXPower.heads rubi01_02_01_04Version4_16Rule107XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralXPower .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_simple_zeros ⟨rfl, rfl, rfl, rfl⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_04Version4_16Rule107XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralXPower.heads rubi01_02_01_04Version4_16Rule107XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_simple_zeros ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_01_04Version4_16Rule107XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralXPower.heads, rubi01_02_01_04Version4_16Rule107XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.heads])
     (fun E env hc => rubi01_02_01_04Version4_16Rule107XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting_excluded_points_are_simple_zeros (InterpretationLaws.complexWithHeads E) env hc.2)
     fun E => rubi01_02_01_04Version4_16Rule107XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralXPower_holds_of_laws (InterpretationLaws.complexWithHeads E) (PowerIdentities.complexWithHeads E)

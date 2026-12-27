@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_05.StatedRules013To016
 public import OSR.Toolkit.ReciprocalCutInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.ZeroOrderArctangent
 
@@ -30,7 +32,7 @@ def rubi05_03_05Rule013ArctanOfLinearOverBinomialExpansionConstantArgument : Cal
 noncomputable def rubi05_03_05Rule013ArctanOfLinearOverBinomialExpansionConstantArgument.heads : List HeadSemantics := []
 
 theorem rubi05_03_05Rule013ArctanOfLinearOverBinomialExpansionConstantArgument_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_05Rule013ArctanOfLinearOverBinomialExpansionConstantArgument.heads rubi05_03_05Rule013ArctanOfLinearOverBinomialExpansionConstantArgument .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_05Rule013ArctanOfLinearOverBinomialExpansionConstantArgument.heads rubi05_03_05Rule013ArctanOfLinearOverBinomialExpansionConstantArgument .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_05Rule013ArctanOfLinearOverBinomialExpansionConstantArgument.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi05_03_05Rule013ArctanOfLinearOverBinomialExpansionConstantArgument, rubi05_03_05Rule013ArctanOfLinearOverBinomialExpansion] at hc hF ⊢
@@ -70,7 +72,7 @@ def rubi05_03_05Rule014ArccotOfLinearOverBinomialExpansionConstantArgument : Cal
 noncomputable def rubi05_03_05Rule014ArccotOfLinearOverBinomialExpansionConstantArgument.heads : List HeadSemantics := []
 
 theorem rubi05_03_05Rule014ArccotOfLinearOverBinomialExpansionConstantArgument_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_05Rule014ArccotOfLinearOverBinomialExpansionConstantArgument.heads rubi05_03_05Rule014ArccotOfLinearOverBinomialExpansionConstantArgument .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_05Rule014ArccotOfLinearOverBinomialExpansionConstantArgument.heads rubi05_03_05Rule014ArccotOfLinearOverBinomialExpansionConstantArgument .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_05Rule014ArccotOfLinearOverBinomialExpansionConstantArgument.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi05_03_05Rule014ArccotOfLinearOverBinomialExpansionConstantArgument, rubi05_03_05Rule014ArccotOfLinearOverBinomialExpansion] at hc hF ⊢

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_07.StatedRules010To022WithExplicitExpansions
 public import OSR.Toolkit.PowersAsBinomialSums
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -14,27 +16,27 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi04_03_07Rule010SinPowerTimesPowerOfBinomialInTanUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_07Rule010SinPowerTimesPowerOfBinomialInTanUnevaluatedCorrected.heads
-    rubi04_03_07Rule010SinPowerTimesPowerOfBinomialInTanUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+    rubi04_03_07Rule010SinPowerTimesPowerOfBinomialInTanUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomialSum {}
 
 theorem rubi04_03_07Rule010SinPowerTimesPowerOfBinomialInTanUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_07Rule010SinPowerTimesPowerOfBinomialInTanUnevaluatedCorrected.heads
-    rubi04_03_07Rule010SinPowerTimesPowerOfBinomialInTanUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+    rubi04_03_07Rule010SinPowerTimesPowerOfBinomialInTanUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomialSum {}
 
 theorem rubi04_03_07Rule015TanPowerTimesPowerOfBinomialInTanUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_07Rule015TanPowerTimesPowerOfBinomialInTanUnevaluatedCorrected.heads
-    rubi04_03_07Rule015TanPowerTimesPowerOfBinomialInTanUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+    rubi04_03_07Rule015TanPowerTimesPowerOfBinomialInTanUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomialSum {}
 
 theorem rubi04_03_07Rule015TanPowerTimesPowerOfBinomialInTanUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_07Rule015TanPowerTimesPowerOfBinomialInTanUnevaluatedCorrected.heads
-    rubi04_03_07Rule015TanPowerTimesPowerOfBinomialInTanUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+    rubi04_03_07Rule015TanPowerTimesPowerOfBinomialInTanUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomialSum {}
 
 theorem rubi04_03_07Rule022SecPowerTimesPowerOfBinomialInTanUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_07Rule022SecPowerTimesPowerOfBinomialInTanUnevaluatedCorrected.heads
-    rubi04_03_07Rule022SecPowerTimesPowerOfBinomialInTanUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+    rubi04_03_07Rule022SecPowerTimesPowerOfBinomialInTanUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomialSum {}
 
 theorem rubi04_03_07Rule022SecPowerTimesPowerOfBinomialInTanUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_07Rule022SecPowerTimesPowerOfBinomialInTanUnevaluatedCorrected.heads
-    rubi04_03_07Rule022SecPowerTimesPowerOfBinomialInTanUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+    rubi04_03_07Rule022SecPowerTimesPowerOfBinomialInTanUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomialSum {}
 
 end OSR.Rubi

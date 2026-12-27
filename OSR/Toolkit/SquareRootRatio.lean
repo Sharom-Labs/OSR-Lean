@@ -148,15 +148,15 @@ theorem hasNonzeroDerivativeNear_const_div_even_quadratic {t a b : ℂ} (ha : a 
   have v0 : v ≠ 0 := by simpa using v0
   exact ⟨(hD.fun_inv hv).const_mul a, mul_ne_zero ha (div_ne_zero (neg_ne_zero.2 (mul_ne_zero hb (mul_ne_zero two_ne_zero v0))) (pow_ne_zero 2 hv))⟩
 
-/-- `holdsForAllExponentsWithHeads_substitution_off_branch_cuts` for a rule whose heads have a meaning. -/
+/-- `holdsOffAllCutsWithHeads_substitution_off_branch_cuts` for a rule whose heads have a meaning. -/
 
-theorem holdsForAllExponentsWithHeads_substitution_off_branch_cuts_of_admits {hs : List HeadSemantics} {r : CalculusRule} {e : Expr} {es : List Expr}
+theorem holdsOffAllCutsWithHeads_substitution_off_branch_cuts_of_admits {hs : List HeadSemantics} {r : CalculusRule} {e : Expr} {es : List Expr}
     (hr : r.shape = .antiderivSubst ∧ r.x = "x" ∧ r.offCutComplex = e :: es ∧ r.excluded = [])
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" r.conditions r.body (e :: es))
     (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → SubstitutionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
       r.conditions (undefinedOnBranchCutsOf r.body (e :: es)) r.result r.integrals r.substs) :
-    CalculusRule.HoldsForAllExponentsWithHeads hs r .complex := by
+    CalculusRule.HoldsOffAllCutsWithHeads hs r .complex := by
   obtain ⟨h1, h2, h3, h4⟩ := hr
   refine ⟨hsup, fun E hE => ?_⟩
   rw [h3]

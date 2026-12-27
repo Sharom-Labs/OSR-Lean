@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To013WithPowersOfLinearInLogOfLinear
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules004To053
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules030To059AndUnreleasedRule061
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules042To057OfTwoFactorsOfLinearInLogOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutDirect
 import OSR.Toolkit.BranchCutResult
@@ -24,8 +26,8 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- RUBI 3.3 #4, off the branch cuts. -/
-theorem rubi03_03Rule004LinearInLogOfLinearOverXReduction_holds_complex : rubi03_03Rule004LinearInLogOfLinearOverXReduction.HoldsForAllExponentsWithHeads rubi03_03Rule004LinearInLogOfLinearOverXReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_recurrence ⟨rfl, rfl, by simp [rubi03_03Rule004LinearInLogOfLinearOverXReduction]⟩ (by simp [AllHeadsHaveMeaning, rubi03_03Rule004LinearInLogOfLinearOverXReduction.heads])
+theorem rubi03_03Rule004LinearInLogOfLinearOverXReduction_holds_complex : rubi03_03Rule004LinearInLogOfLinearOverXReduction.HoldsForAllExponentsWithHeads rubi03_03Rule004LinearInLogOfLinearOverXReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_recurrence ⟨rfl, rfl, by simp [rubi03_03Rule004LinearInLogOfLinearOverXReduction]⟩ (by simp [AllHeadsHaveMeaning, rubi03_03Rule004LinearInLogOfLinearOverXReduction.heads])
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E _ env hcs t hF => by
     have K := PowerDerivativeLaws.complexWithHeads E
     have K' := (InterpretationLaws.complex_away_from_log_cut E).pow
@@ -75,8 +77,8 @@ theorem rubi03_03Rule004LinearInLogOfLinearOverXReductionRealForm_holds_real : r
     ring⟩
 
 /-- RUBI 3.3 #6, off the branch cuts. -/
-theorem rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopy_holds_complex : rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopy.HoldsForAllExponentsWithHeads rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopy.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopy.heads])
+theorem rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopy_holds_complex : rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopy.HoldsForAllExponentsWithHeads rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopy.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopy.heads])
     (fun E _ => branchCutsAreThin_cons_of_varying (by decide) fun env hcs t hF => by
       simp [rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopy, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, -eventually_and] at hcs hF
       have hk : env "e" * env "f" + -(env "d" * env "g") ≠ 0 := hcs.1
@@ -110,8 +112,8 @@ theorem rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyRealF
       (log_deriv_scaled (ne_zero_of_or K h.2)) (hS.congr_deriv (by ring)) hΦ⟩
 
 /-- Rubi 4.17.3.0, 3.3 #6, off the branch cuts. -/
-theorem rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReduction_holds_complex : rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReduction.heads])
+theorem rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReduction_holds_complex : rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReduction.heads])
     (fun E _ => branchCutsAreThin_cons_of_varying (by decide) fun env hcs t hF => by
       simp [rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, -eventually_and] at hcs hF
       have hk : env "e" * env "f" + -(env "d" * env "g") ≠ 0 := hcs.1
@@ -145,8 +147,8 @@ theorem rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionRealForm_hold
       (log_deriv_scaled (ne_zero_of_or K h.2)) (hS.congr_deriv (by ring)) hΦ⟩
 
 /-- RUBI 3.3 #8, off the branch cuts. -/
-theorem rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopy_holds_complex : rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopy.HoldsForAllExponentsWithHeads rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopy.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopy.heads])
+theorem rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopy_holds_complex : rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopy.HoldsForAllExponentsWithHeads rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopy.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopy.heads])
     (fun E _ => branchCutsAreThin_cons_of_varying (by decide) fun env hcs t hF => by
       simp [rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopy, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, -eventually_and] at hcs hF
       have hk : env "e" * env "f" + -(env "d" * env "g") ≠ 0 := hcs.1
@@ -192,8 +194,8 @@ theorem rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCo
         ring)) (hΦ.congr_deriv (mul_assoc _ _ _))⟩
 
 /-- Rubi 4.17.3.0, 3.3 #8, off the branch cuts. -/
-theorem rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReduction_holds_complex : rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReduction.heads])
+theorem rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReduction_holds_complex : rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReduction.heads])
     (fun E _ => branchCutsAreThin_cons_of_varying (by decide) fun env hcs t hF => by
       simp [rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, -eventually_and] at hcs hF
       have hk : env "e" * env "f" + -(env "d" * env "g") ≠ 0 := hcs.1
@@ -239,8 +241,8 @@ theorem rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionRealFo
         ring)) (hΦ.congr_deriv (mul_assoc _ _ _))⟩
 
 /-- RUBI 3.3 #38, off the branch cuts. -/
-theorem rubi03_03Rule048TwoFactorsOfLinearInLogOfLinearPowerOverXReduction_holds_complex : rubi03_03Rule048TwoFactorsOfLinearInLogOfLinearPowerOverXReduction.HoldsForAllExponentsWithHeads rubi03_03Rule048TwoFactorsOfLinearInLogOfLinearPowerOverXReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule048TwoFactorsOfLinearInLogOfLinearPowerOverXReduction.heads])
+theorem rubi03_03Rule048TwoFactorsOfLinearInLogOfLinearPowerOverXReduction_holds_complex : rubi03_03Rule048TwoFactorsOfLinearInLogOfLinearPowerOverXReduction.HoldsForAllExponentsWithHeads rubi03_03Rule048TwoFactorsOfLinearInLogOfLinearPowerOverXReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule048TwoFactorsOfLinearInLogOfLinearPowerOverXReduction.heads])
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E _ env hcs t hF hD => by
     have K := (InterpretationLaws.complex_away_from_log_cut E).pow
     have L := LogDerivativeLaws.complex_away_from_log_cut E
@@ -270,8 +272,8 @@ theorem rubi03_03Rule048TwoFactorsOfLinearInLogOfLinearPowerOverXReductionRealFo
     ring⟩
 
 /-- RUBI 3.3 #40, off the branch cuts. -/
-theorem rubi03_03Rule050TwoFactorsOfLinearInLogOfLinearPowerOverXReduction_holds_complex : rubi03_03Rule050TwoFactorsOfLinearInLogOfLinearPowerOverXReduction.HoldsForAllExponentsWithHeads rubi03_03Rule050TwoFactorsOfLinearInLogOfLinearPowerOverXReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule050TwoFactorsOfLinearInLogOfLinearPowerOverXReduction.heads])
+theorem rubi03_03Rule050TwoFactorsOfLinearInLogOfLinearPowerOverXReduction_holds_complex : rubi03_03Rule050TwoFactorsOfLinearInLogOfLinearPowerOverXReduction.HoldsForAllExponentsWithHeads rubi03_03Rule050TwoFactorsOfLinearInLogOfLinearPowerOverXReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule050TwoFactorsOfLinearInLogOfLinearPowerOverXReduction.heads])
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E _ env hcs t hF hD => by
     have K := (InterpretationLaws.complex_away_from_log_cut E).pow
     have L := LogDerivativeLaws.complex_away_from_log_cut E
@@ -317,8 +319,8 @@ theorem rubi03_03Rule050TwoFactorsOfLinearInLogOfLinearPowerOverXReductionRealFo
       b * n * (f + g * (FieldInterpretation.real.withHeadInterpretation E).ln (h' * (PowerExtension.realWithHeads E).pow (i + j * t) m))) * hw⟩
 
 /-- RUBI 3.3 #43, off the branch cuts. -/
-theorem rubi03_03Rule053TwoFactorsOfLogOfLinearPowerOverXExpansion_holds_complex : rubi03_03Rule053TwoFactorsOfLogOfLinearPowerOverXExpansion.HoldsForAllExponentsWithHeads rubi03_03Rule053TwoFactorsOfLogOfLinearPowerOverXExpansion.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_recurrence ⟨rfl, rfl, by simp [rubi03_03Rule053TwoFactorsOfLogOfLinearPowerOverXExpansion]⟩ (by simp [AllHeadsHaveMeaning, rubi03_03Rule053TwoFactorsOfLogOfLinearPowerOverXExpansion.heads])
+theorem rubi03_03Rule053TwoFactorsOfLogOfLinearPowerOverXExpansion_holds_complex : rubi03_03Rule053TwoFactorsOfLogOfLinearPowerOverXExpansion.HoldsForAllExponentsWithHeads rubi03_03Rule053TwoFactorsOfLogOfLinearPowerOverXExpansion.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_recurrence ⟨rfl, rfl, by simp [rubi03_03Rule053TwoFactorsOfLogOfLinearPowerOverXExpansion]⟩ (by simp [AllHeadsHaveMeaning, rubi03_03Rule053TwoFactorsOfLogOfLinearPowerOverXExpansion.heads])
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E _ env hcs t hF => by
     have K := PowerDerivativeLaws.complexWithHeads E
     have K' := (InterpretationLaws.complex_away_from_log_cut E).pow

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_04.ProofsRules028To040
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.PowerWeight
 
 @[expose] public section
@@ -30,7 +32,7 @@ theorem rubi03_04Rule039PowerOfLinearInLogOfPowerOfBinomialInLinearSubstitutionN
         tauto, (env "g"), by simpa using (hasStrictDerivAt_id v).const_mul (env "g"), h0, ?_⟩
   field_simp
 
-theorem rubi03_04Rule039PowerOfLinearInLogOfPowerOfBinomialInLinearSubstitutionNondegenerate_holds_complex : rubi03_04Rule039PowerOfLinearInLogOfPowerOfBinomialInLinearSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi03_04Rule039PowerOfLinearInLogOfPowerOfBinomialInLinearSubstitutionNondegenerate_holds_complex : rubi03_04Rule039PowerOfLinearInLogOfPowerOfBinomialInLinearSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi03_04Rule039PowerOfLinearInLogOfPowerOfBinomialInLinearSubstitutionNondegenerate_holds_of_laws_subst InterpretationLaws.complex
 
 end OSR.Rubi

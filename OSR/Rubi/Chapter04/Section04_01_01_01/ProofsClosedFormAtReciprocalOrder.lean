@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules012To021
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -78,7 +80,7 @@ theorem rubi04_01_01_01Rule021PowerOfLinearInSinClosedFormAtReciprocalOrder_hold
   reciprocal_sine_holds (PowerDerivativeLaws.real) Real.hasDerivAt_sin Real.hasDerivAt_cos Real.sin_sq_add_cos_sq
 
 theorem rubi04_01_01_01Rule021PowerOfLinearInSinClosedFormAtReciprocalOrder_holds_complex :
-    rubi04_01_01_01Rule021PowerOfLinearInSinClosedFormAtReciprocalOrder.HoldsForAllExponents .complex :=
+    rubi04_01_01_01Rule021PowerOfLinearInSinClosedFormAtReciprocalOrder.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reciprocal_sine_holds (PowerDerivativeLaws.complex) Complex.hasDerivAt_sin Complex.hasDerivAt_cos Complex.sin_sq_add_cos_sq
 
 example :

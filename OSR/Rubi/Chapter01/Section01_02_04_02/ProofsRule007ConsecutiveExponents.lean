@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_04_02.StatedRules001To021
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_04_02.ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction -- shake: keep (proof discovery)
 
 /-!
@@ -74,7 +76,7 @@ theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionConsecutiveExp
 theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionConsecutiveExponentsNondegenerate_holds_real : rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionConsecutiveExponentsNondegenerate.HoldsForAllExponents .real := rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionConsecutiveExponentsNondegenerate_holds_of_laws InterpretationLaws.real
 
 /-- Instance: `a = b = c = 1`, `n = 2`, `q = 1`, `r = 3`, `m = p = 1/2`, at `x = 1`. -/
-theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionConsecutiveExponentsNondegenerate_holds_complex : rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionConsecutiveExponentsNondegenerate.HoldsForAllExponents .complex := rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionConsecutiveExponentsNondegenerate_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionConsecutiveExponentsNondegenerate_holds_complex : rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionConsecutiveExponentsNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionConsecutiveExponentsNondegenerate_holds_of_laws InterpretationLaws.complex
 
 /-- One half is not an integer. -/
 private theorem not_int_half_real (n : ℤ) : (2⁻¹ : ℝ) ≠ n := fun h => by
@@ -116,7 +118,7 @@ theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction_not_holds_rea
 
 /-- The printed rule fails over ℂ with `a = -12`, `b = c = m = n = 1`, `q = -1`, `r = 3`, `p = 1/2`, at `x = 2`: the integrand is `2 √4`, and the
 residual integrand is `√(-6)`. -/
-theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction_not_holds_complex : ¬rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.HoldsForAllExponents .complex := by
+theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction_not_holds_complex : ¬rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "a" then -12 else if s = "q" then -1 else if s = "r" then 3 else if s = "p" then 1 / 2 else 1
   have hcs : ∀ c ∈ rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c := by

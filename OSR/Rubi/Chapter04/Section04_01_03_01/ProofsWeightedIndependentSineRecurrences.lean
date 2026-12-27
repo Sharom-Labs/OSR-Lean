@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule023SquareOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReduction
 public import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRules024To025OfTwoPowersOfLinearInSinAndLinearInSinByReduction
 public import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRules033To034WithPowersOfLinearInSin
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section
@@ -62,7 +64,7 @@ theorem rubi04_01_03_01Rule023SquareOfLinearInSinTimesPowerOfLinearInSinTimesLin
     ⟨TrigAndExpLaws.real.sin, TrigAndExpLaws.real.cos, TrigAndExpLaws.real.sq⟩
 
 theorem rubi04_01_03_01Rule023SquareOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReductionListCopyWithWrittenDivisors_holds_complex :
-    rubi04_01_03_01Rule023SquareOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReductionListCopyWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_03_01Rule023SquareOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReductionListCopyWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_03_01Rule023SquareOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReductionListCopyWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     ⟨TrigAndExpLaws.complex.sin, TrigAndExpLaws.complex.cos, TrigAndExpLaws.complex.sq⟩
 
@@ -121,7 +123,7 @@ theorem rubi04_01_03_01Rule024TwoPowersOfLinearInSinTimesLinearInSinReductionWit
     ⟨TrigAndExpLaws.real.sin, TrigAndExpLaws.real.cos, TrigAndExpLaws.real.sq⟩
 
 theorem rubi04_01_03_01Rule024TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_03_01Rule024TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_03_01Rule024TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_03_01Rule024TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     ⟨TrigAndExpLaws.complex.sin, TrigAndExpLaws.complex.cos, TrigAndExpLaws.complex.sq⟩
 
@@ -179,7 +181,7 @@ theorem rubi04_01_03_01Rule034TwoPowersOfLinearInSinTimesLinearInSinReductionWit
     ⟨TrigAndExpLaws.real.sin, TrigAndExpLaws.real.cos, TrigAndExpLaws.real.sq⟩
 
 theorem rubi04_01_03_01Rule034TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_03_01Rule034TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_03_01Rule034TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_03_01Rule034TwoPowersOfLinearInSinTimesLinearInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     ⟨TrigAndExpLaws.complex.sin, TrigAndExpLaws.complex.cos, TrigAndExpLaws.complex.sq⟩
 

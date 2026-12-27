@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules014To025
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_04.Lemmas
 import OSR.Rubi.Stated.Common
@@ -97,7 +99,7 @@ private theorem rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClose
       (Ci ((a + b * θ v) * (c * (b⁻¹ * 2⁻¹))) + Si ((a + b * θ v) * (c * (b⁻¹ * 2⁻¹))))) * hc
 
 theorem rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCut_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.heads
-    rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCut .complex := by
+    rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCut .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.heads, rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedForm.heads, Heads.sinIntegral,
       Heads.cosIntegral],
     fun E hE => ⟨?_, ⟨excludedPointsAreIsolated_var, ?_⟩⟩⟩
@@ -229,7 +231,7 @@ private theorem rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinom
         (b⁻¹ * 2⁻¹))))) * h7
 
 theorem rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCut_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.heads
-    rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCut .complex := by
+    rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCut .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.heads, rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedForm.heads, Heads.sinIntegral,
       Heads.cosIntegral],
     fun E hE => ⟨?_, ⟨excludedPointsAreIsolated_var, ?_⟩⟩⟩

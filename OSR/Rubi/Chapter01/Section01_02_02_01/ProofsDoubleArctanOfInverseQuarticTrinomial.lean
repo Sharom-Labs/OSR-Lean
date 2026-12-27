@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules014To041
 public import OSR.Toolkit.RuleApplicability
 import OSR.FractionalPower.WithExt
@@ -113,11 +114,11 @@ private theorem trinomial_quartic_cuts_thin (E : HeadInterpretation ℂ) :
       simpa only [div_eq_mul_inv, mul_inv, mul_comm (env "a")⁻¹] using double_arctan_quartic_radicand hc.2.2.1 hb hcoef hz
 
 /-- On the remaining complex domain the arctangent chain and both principal roots are valid. -/
-theorem rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads
       rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads
       rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
     ellipticF_allHeadsHaveMeaning_complex (fun E _ => trinomial_quartic_cuts_thin E) fun E hE env hc t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have R := EllipticRadicandLaws.complex E
@@ -184,9 +185,9 @@ private theorem trinomial_34_conditions_imply_41 (E : HeadInterpretation ℂ) (e
   exact ⟨fun h0 => by have := h.1.2.2; rw [h0] at this; exact (lt_irrefl _ this),
     h.2.1, h.2.2.2⟩
 
-theorem rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts .complex := by
-  have h := rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex
+theorem rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts .complex := by
+  have h := rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts
   refine ⟨h.1, fun E hE => ?_⟩
   have h := h.2 E hE
   exact ⟨fun env hc => h.1 env (trinomial_34_conditions_imply_41 E env hc),
@@ -227,7 +228,7 @@ private theorem trinomial_arctan_sample_refutes (r : CalculusRule)
     (hc : ∀ E : HeadInterpretation ℂ, ∀ c ∈ r.conditions,
       ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
         (PowerExtension.complexWithHeads E) trinomialArctanSample c) :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedForm.heads r .complex := by
+    ¬ CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedForm.heads r .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let t : ℂ := 2 * Complex.I
@@ -259,8 +260,8 @@ private theorem trinomial_arctan_sample_refutes (r : CalculusRule)
 
 /-- At `a = c = 1`, `b = -3`, and `x = 2i`, the integrand radicand is `29`,
 but the arctangent radicand is `-3`, on its cut. -/
-theorem rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedForm_not_holds_complex :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedForm .complex := by
+theorem rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedForm_not_holds_off_all_cuts :
+    ¬ CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedForm .complex := by
   refine trinomial_arctan_sample_refutes _ ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ fun E => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   norm_num [rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedForm, trinomialArctanSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
@@ -268,8 +269,8 @@ theorem rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedForm_not_holds_co
 
 /-- At `a = c = 1`, `b = -3`, and `x = 2i`, the integrand radicand is `29`,
 but the arctangent radicand is `-3`, on its cut. -/
-theorem rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedForm_not_holds_complex :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedForm .complex := by
+theorem rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedForm_not_holds_off_all_cuts :
+    ¬ CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedForm .complex := by
   refine trinomial_arctan_sample_refutes _ ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ fun E => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   norm_num [rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedForm, trinomialArctanSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,

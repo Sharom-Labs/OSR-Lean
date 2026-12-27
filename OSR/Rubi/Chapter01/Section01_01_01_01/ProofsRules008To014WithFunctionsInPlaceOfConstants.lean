@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules008To014WithFunctionsInPlaceOfConstants
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ProportionalFactors
 
 @[expose] public section
@@ -63,7 +65,7 @@ theorem rubi01_01_01_01Rule014FunctionTimesPowerOfProductOfFunctionAndTwoBinomia
     fun E _ => rubi01_01_01_01Rule014FunctionTimesPowerOfProductOfFunctionAndTwoBinomialPowersRewritingFunctionVariables_holds_of_laws (.realWithHeads E)⟩
 
 theorem rubi01_01_01_01Rule014FunctionTimesPowerOfProductOfFunctionAndTwoBinomialPowersRewritingFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule014FunctionTimesPowerOfProductOfFunctionAndTwoBinomialPowersRewritingFunctionVariables.heads
-    rubi01_01_01_01Rule014FunctionTimesPowerOfProductOfFunctionAndTwoBinomialPowersRewritingFunctionVariables .complex :=
+    rubi01_01_01_01Rule014FunctionTimesPowerOfProductOfFunctionAndTwoBinomialPowersRewritingFunctionVariables .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule014FunctionTimesPowerOfProductOfFunctionAndTwoBinomialPowersRewritingFunctionVariables.heads],
     fun E _ => rubi01_01_01_01Rule014FunctionTimesPowerOfProductOfFunctionAndTwoBinomialPowersRewritingFunctionVariables_holds_of_laws (.complexWithHeads E)⟩
 
@@ -92,7 +94,7 @@ theorem rubi01_01_01_01Rule008FunctionTimesPolynomialPowerUnevaluatedFunctionVar
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule008FunctionTimesPolynomialPowerUnevaluatedFunctionVariables.heads], fun _ _ => rubi01_01_01_01Rule008FunctionTimesPolynomialPowerUnevaluatedFunctionVariables_of_eq⟩
 
 theorem rubi01_01_01_01Rule008FunctionTimesPolynomialPowerUnevaluatedFunctionVariables_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule008FunctionTimesPolynomialPowerUnevaluatedFunctionVariables.heads rubi01_01_01_01Rule008FunctionTimesPolynomialPowerUnevaluatedFunctionVariables .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule008FunctionTimesPolynomialPowerUnevaluatedFunctionVariables.heads rubi01_01_01_01Rule008FunctionTimesPolynomialPowerUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule008FunctionTimesPolynomialPowerUnevaluatedFunctionVariables.heads], fun _ _ => rubi01_01_01_01Rule008FunctionTimesPolynomialPowerUnevaluatedFunctionVariables_of_eq⟩
 
 end OSR.Rubi

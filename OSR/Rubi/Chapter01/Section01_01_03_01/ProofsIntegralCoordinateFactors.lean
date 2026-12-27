@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCoordinateInstances
 public import OSR.Toolkit.IntegralCutPointInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralCoordinateCut
 import OSR.Toolkit.LocallyConstantMonomials
 
@@ -86,7 +88,7 @@ private theorem rubi01_01_03_01Version4_16Rule001XPowerRewritingIntegralXPower_h
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem rubi01_01_03_01Version4_16Rule001XPowerRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule001XPowerRewritingIntegralXPower.heads rubi01_01_03_01Version4_16Rule001XPowerRewritingIntegralXPower .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Version4_16Rule001XPowerRewritingIntegralXPower.heads rubi01_01_03_01Version4_16Rule001XPowerRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_01Version4_16Rule001XPowerRewritingIntegralXPower.heads, rubi01_01_03_01Version4_16Rule001XPowerRewriting.heads], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

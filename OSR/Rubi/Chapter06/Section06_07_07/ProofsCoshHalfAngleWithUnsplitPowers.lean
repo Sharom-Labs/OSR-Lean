@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.LinearCombination
 
 @[expose] public section
@@ -46,7 +48,7 @@ private theorem rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewritingWithUnspl
 theorem rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle_holds_real : rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle.HoldsForAllExponents .real :=
   rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle_holds_of_laws .real
 
-theorem rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle_holds_complex : rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle.HoldsForAllExponents .complex :=
+theorem rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle_holds_complex : rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
   rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle_holds_of_laws .complex
 
 /-- Keep the half-angle square and its coefficient inside the original power. -/
@@ -82,7 +84,7 @@ private theorem rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewritingWithUnspl
 theorem rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle_holds_real : rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle.HoldsForAllExponents .real :=
   rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle_holds_of_laws .real
 
-theorem rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle_holds_complex : rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle.HoldsForAllExponents .complex :=
+theorem rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle_holds_complex : rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
   rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle_holds_of_laws .complex
 
 end OSR.Rubi

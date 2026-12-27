@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_05.StatedConstantFactor
 public import OSR.Toolkit.LocallyConstantScale
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public section
@@ -52,8 +54,8 @@ theorem rubi05_01_05Rule039LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLin
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi05_01_05Rule039LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule039LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting.heads rubi05_01_05Rule039LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2))))
+theorem rubi05_01_05Rule039LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule039LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting.heads rubi05_01_05Rule039LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2))))
       (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2))))
       (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))
         (.pow (.var "x") (.int 2))))
@@ -100,8 +102,8 @@ theorem rubi05_01_05Rule040LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLin
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi05_01_05Rule040LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule040LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting.heads rubi05_01_05Rule040LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2))))
+theorem rubi05_01_05Rule040LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule040LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting.heads rubi05_01_05Rule040LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2))))
       (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2))))
       (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))
         (.pow (.var "x") (.int 2))))
@@ -148,8 +150,8 @@ theorem rubi05_01_05Rule043LogOfLinearPowerTimesQuadraticBinomialPowerTimesPower
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi05_01_05Rule043LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule043LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting.heads rubi05_01_05Rule043LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2))))
+theorem rubi05_01_05Rule043LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule043LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting.heads rubi05_01_05Rule043LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2))))
       (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2))))
       (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))
         (.pow (.var "x") (.int 2))))
@@ -196,8 +198,8 @@ theorem rubi05_01_05Rule044LogOfLinearPowerTimesQuadraticBinomialPowerTimesPower
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi05_01_05Rule044LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule044LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting.heads rubi05_01_05Rule044LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2))))
+theorem rubi05_01_05Rule044LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_05Rule044LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting.heads rubi05_01_05Rule044LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2))))
       (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2))))
       (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2)))
         (.pow (.var "x") (.int 2))))

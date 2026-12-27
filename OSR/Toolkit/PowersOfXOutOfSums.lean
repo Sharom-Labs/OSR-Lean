@@ -572,7 +572,7 @@ section Statements
 variable {hs : List HeadSemantics} {r : CalculusRule}
 
 /-- A real rule for `x > 0` from the reduction at each point `t > 0`. -/
-theorem holdsForAllExponentsWithHeads_real_of_reductionAt_pos (hsh : r.shape = .antiderivRec) (hex : r.excluded = []) (hcut : r.offCutReal = [.var r.x])
+theorem holdsOffAllCutsWithHeads_real_of_reductionAt_pos (hsh : r.shape = .antiderivRec) (hex : r.excluded = []) (hcut : r.offCutReal = [.var r.x])
     (hsup : AllHeadsHaveMeaning HeadSemantics.real hs)
     (hleave : ∀ E : HeadInterpretation ℝ, ∀ env : String → ℝ,
       (∀ c ∈ r.conditions, ConditionHoldsWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env c) →
@@ -584,7 +584,7 @@ theorem holdsForAllExponentsWithHeads_real_of_reductionAt_pos (hsh : r.shape = .
       ∀ t : ℝ, 0 < t → (∀ᶠ v in 𝓝 t, DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
         (Function.update env r.x v) r.body) →
       ReductionAt (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env r.x r.body r.result r.integrals t) :
-    r.HoldsForAllExponentsWithHeads hs .real := by
+    r.HoldsOffAllCutsWithHeads hs .real := by
   have hvar : ∀ (E : HeadInterpretation ℝ) (env : String → ℝ) (v : ℝ), (∀ e ∈ [Expr.var r.x],
       DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) (Function.update env r.x v) e ∧
         0 < evalWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) (Function.update env r.x v) e) ↔ 0 < v := by
@@ -604,14 +604,14 @@ theorem holdsForAllExponentsWithHeads_real_of_reductionAt_pos (hsh : r.shape = .
   exact h1
 
 /-- A complex rule off the negative real axis from the reduction at each point off it. -/
-theorem holdsForAllExponentsWithHeads_complex_of_reductionAt_slitPlane (hsh : r.shape = .antiderivRec) (hex : r.excluded = [])
+theorem holdsOffAllCutsWithHeads_complex_of_reductionAt_slitPlane (hsh : r.shape = .antiderivRec) (hex : r.excluded = [])
     (hcut : r.offCutComplex = [.var r.x]) (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (h : ∀ E : HeadInterpretation ℂ, ∀ env : String → ℂ,
       (∀ c ∈ r.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c) →
       ∀ t : ℂ, t ∈ Complex.slitPlane → (∀ᶠ v in 𝓝 t, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
         (PowerExtension.complexWithHeads E) (Function.update env r.x v) r.body) →
       ReductionAt (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env r.x r.body r.result r.integrals t) :
-    r.HoldsForAllExponentsWithHeads hs .complex := by
+    r.HoldsOffAllCutsWithHeads hs .complex := by
   refine ⟨hsup, fun E _ => ?_⟩
   rw [hcut]
   refine ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env _ t _ e he => ?_, ?_⟩
@@ -627,14 +627,14 @@ theorem holdsForAllExponentsWithHeads_complex_of_reductionAt_slitPlane (hsh : r.
   exact h1
 
 /-- A complex rule off the negative real axis is refuted at a point off it. -/
-theorem not_holdsForAllExponentsWithHeads_complex_of_not_reductionAt (hsh : r.shape = .antiderivRec) (hex : r.excluded = [])
+theorem not_holdsOffAllCutsWithHeads_complex_of_not_reductionAt (hsh : r.shape = .antiderivRec) (hex : r.excluded = [])
     (hcut : r.offCutComplex = [.var r.x]) (env : String → ℂ) {t : ℂ} (ht : t ∈ Complex.slitPlane)
     (h : ∀ E : HeadInterpretation ℂ, (∀ c ∈ r.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
         (PowerExtension.complexWithHeads E) env c) ∧
       (∀ᶠ v in 𝓝 t, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
         (Function.update env r.x v) r.body) ∧
       ¬ReductionAt (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env r.x r.body r.result r.integrals t) :
-    ¬r.HoldsForAllExponentsWithHeads hs .complex := by
+    ¬r.HoldsOffAllCutsWithHeads hs .complex := by
   intro hr
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ hr.1
   obtain ⟨h1, h2, h3⟩ := h E
@@ -659,12 +659,12 @@ def functionsEqualOne (𝕜 : Type) [Zero 𝕜] [One 𝕜] : HeadInterpretation 
   fnDefined _ _ := True
 
 /-- A complex rule without heads and without cuts is refuted at one point, for one choice of its functions. -/
-theorem not_holdsForAllExponentsWithHeads_nil_complex_of_not_reductionAt (E : HeadInterpretation ℂ) (hsh : r.shape = .antiderivRec) (hex : r.excluded = [])
+theorem not_holdsOffAllCutsWithHeads_nil_complex_of_not_reductionAt (E : HeadInterpretation ℂ) (hsh : r.shape = .antiderivRec) (hex : r.excluded = [])
     (hcut : r.offCutComplex = []) (env : String → ℂ) {t : ℂ}
     (h1 : ∀ c ∈ r.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c)
     (h2 : ∀ᶠ v in 𝓝 t, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env r.x v) r.body)
     (h3 : ¬ReductionAt (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env r.x r.body r.result r.integrals t) :
-    ¬r.HoldsForAllExponentsWithHeads [] .complex := by
+    ¬r.HoldsOffAllCutsWithHeads [] .complex := by
   intro hr
   have h4 := hr.2 E (by simp [HeadInterpretation.Admits])
   rw [hcut] at h4
@@ -672,12 +672,12 @@ theorem not_holdsForAllExponentsWithHeads_nil_complex_of_not_reductionAt (E : He
   exact h3 (h4 env h1 t h2)
 
 /-- The same over ℝ. -/
-theorem not_holdsForAllExponentsWithHeads_nil_real_of_not_reductionAt (E : HeadInterpretation ℝ) (hsh : r.shape = .antiderivRec) (hex : r.excluded = [])
+theorem not_holdsOffAllCutsWithHeads_nil_real_of_not_reductionAt (E : HeadInterpretation ℝ) (hsh : r.shape = .antiderivRec) (hex : r.excluded = [])
     (hcut : r.offCutReal = []) (env : String → ℝ) {t : ℝ}
     (h1 : ∀ c ∈ r.conditions, ConditionHoldsWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env c)
     (h2 : ∀ᶠ v in 𝓝 t, DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) (Function.update env r.x v) r.body)
     (h3 : ¬ReductionAt (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env r.x r.body r.result r.integrals t) :
-    ¬r.HoldsForAllExponentsWithHeads [] .real := by
+    ¬r.HoldsOffAllCutsWithHeads [] .real := by
   intro hr
   have h4 := hr.2 E (by simp [HeadInterpretation.Admits])
   rw [hcut] at h4

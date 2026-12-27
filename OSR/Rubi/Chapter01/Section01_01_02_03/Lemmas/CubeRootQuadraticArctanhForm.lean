@@ -95,11 +95,11 @@ theorem cube_root_quadratic_arctanh_form_cuts_are_thin (E : HeadInterpretation �
 
 theorem cube_root_quadratic_arctanh_form_holds_away_from_branch_cuts {r : CalculusRule} (hs : r.shape = .antideriv) (hx : r.x = "x") (hb : r.body = cubeRootQuadraticIntegrand)
     (hr : r.result = cubeRootQuadraticArctanhForm) (hc : r.conditions = cubeRootQuadraticConditions)
-    (he : r.excluded = []) (ho : r.offCutComplex = cubeRootQuadraticCuts) : r.HoldsForAllExponentsWithHeads [] .complex := by
+    (he : r.excluded = []) (ho : r.offCutComplex = cubeRootQuadraticCuts) : r.HoldsOffAllCutsWithHeads [] .complex := by
   cases r
   dsimp only at hs hx hb hr hc he ho
   subst hs hx hb hr hc he ho
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [cubeRootQuadraticCuts]) (by simp [AllHeadsHaveMeaning])
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [cubeRootQuadraticCuts]) (by simp [AllHeadsHaveMeaning])
     cube_root_quadratic_arctanh_form_cuts_are_thin fun E env hc t hF hC => ?_
   simp only [cubeRootQuadraticConditions, cubeRootQuadraticIntegrand, cubeRootQuadraticArctanhForm, cubeRootQuadraticCuts, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -135,7 +135,7 @@ theorem cube_root_quadratic_arctanh_form_holds_away_from_branch_cuts {r : Calcul
 divides by `x`. -/
 theorem cube_root_quadratic_arctanh_form_not_holds_real {r : CalculusRule} (hs : r.shape = .antideriv) (hx : r.x = "x") (hb : r.body = cubeRootQuadraticIntegrand)
     (hr : r.result = cubeRootQuadraticArctanhForm)
-    (hc : r.conditions = cubeRootQuadraticConditions.dropLast) : ¬r.HoldsForAllExponents .real := by
+    (hc : r.conditions = cubeRootQuadraticConditions.dropLast) : ¬r.HoldsOffAllCuts .real := by
   cases r
   dsimp only at hs hx hb hr hc
   subst hs hx hb hr hc
@@ -156,7 +156,7 @@ theorem cube_root_quadratic_arctanh_form_not_holds_real {r : CalculusRule} (hs :
 divides by `x`. -/
 theorem cube_root_quadratic_arctanh_form_not_holds_complex {r : CalculusRule} (hs : r.shape = .antideriv) (hx : r.x = "x") (hb : r.body = cubeRootQuadraticIntegrand)
     (hr : r.result = cubeRootQuadraticArctanhForm)
-    (hc : r.conditions = cubeRootQuadraticConditions.dropLast) : ¬r.HoldsForAllExponents .complex := by
+    (hc : r.conditions = cubeRootQuadraticConditions.dropLast) : ¬r.HoldsOffAllCuts .complex := by
   cases r
   dsimp only at hs hx hb hr hc
   subst hs hx hb hr hc

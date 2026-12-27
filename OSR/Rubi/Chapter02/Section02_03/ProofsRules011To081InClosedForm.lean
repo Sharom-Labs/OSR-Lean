@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules010To081
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules022To106AndUnreleasedRule107AndVersion4_16Rules004To030
 public import OSR.Rubi.Chapter08.Section08_06.Lemmas
@@ -77,7 +78,7 @@ theorem rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormNondegenerate_ho
       (ErfHeadHasItsMeaning.real (by simp [rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormNondegenerate.heads, rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedForm.heads]) hE)⟩
 
 /-- RUBI 2.3 #10 with the added condition, over ℂ. -/
-theorem rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormNondegenerate.heads
+theorem rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormNondegenerate_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormNondegenerate.heads
     rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormNondegenerate .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormNondegenerate.heads, rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedForm.heads, Heads.erf],
     fun E hE => rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
@@ -162,7 +163,7 @@ theorem rubi02_03Rule024LinearPowerTimesExpOfBinomialInLinearClosedFormNondegene
       (Section08_06.IncompleteGammaPowerLaws.real E) mem_realIncompleteGammaDomain_of_pos_int⟩
 
 /-- RUBI 2.3 #93 with the added condition, over ℂ. -/
-theorem rubi02_03Rule024LinearPowerTimesExpOfBinomialInLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule024LinearPowerTimesExpOfBinomialInLinearClosedFormNondegenerate.heads
+theorem rubi02_03Rule024LinearPowerTimesExpOfBinomialInLinearClosedFormNondegenerate_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule024LinearPowerTimesExpOfBinomialInLinearClosedFormNondegenerate.heads
     rubi02_03Rule024LinearPowerTimesExpOfBinomialInLinearClosedFormNondegenerate .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule024LinearPowerTimesExpOfBinomialInLinearClosedFormNondegenerate.heads, rubi02_03Rule024LinearPowerTimesExpOfBinomialInLinearClosedForm.heads, Heads.incompleteGamma],
     fun E hE => rubi02_03Rule024LinearPowerTimesExpOfBinomialInLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
@@ -252,7 +253,7 @@ theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormNondeg
       (ErfHeadHasItsMeaning.real (by simp [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormNondegenerate.heads, rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedForm.heads]) hE)⟩
 
 /-- RUBI 2.3 #66 with the added condition, over ℂ. -/
-theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormNondegenerate.heads
+theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormNondegenerate_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormNondegenerate.heads
     rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormNondegenerate .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormNondegenerate.heads, rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedForm.heads, Heads.erf],
     fun E hE => rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)

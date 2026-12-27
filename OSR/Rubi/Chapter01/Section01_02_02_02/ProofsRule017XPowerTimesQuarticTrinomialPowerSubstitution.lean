@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRule017AndVersion4_16Rule006
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 
@@ -34,7 +36,7 @@ theorem rubi01_02_02_02Rule017XPowerTimesQuarticTrinomialPowerSubstitution_holds
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_02_02_02Rule017XPowerTimesQuarticTrinomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_02_02_02Rule017XPowerTimesQuarticTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule017XPowerTimesQuarticTrinomialPowerSubstitution.heads rubi01_02_02_02Rule017XPowerTimesQuarticTrinomialPowerSubstitution .complex :=
+theorem rubi01_02_02_02Rule017XPowerTimesQuarticTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule017XPowerTimesQuarticTrinomialPowerSubstitution.heads rubi01_02_02_02Rule017XPowerTimesQuarticTrinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_02Rule017XPowerTimesQuarticTrinomialPowerSubstitution.heads, Heads.denominator], fun E hE => rubi01_02_02_02Rule017XPowerTimesQuarticTrinomialPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_02_02_02Rule017XPowerTimesQuarticTrinomialPowerSubstitution.heads]) _ rfl)⟩

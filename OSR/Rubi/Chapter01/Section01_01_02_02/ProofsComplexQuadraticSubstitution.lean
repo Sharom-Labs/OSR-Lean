@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules002To037
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocallyConstantSubstitution
 
@@ -201,8 +203,8 @@ private theorem quadratic_substitution (E : HeadInterpretation ℂ) :
 
 theorem rubi01_01_02_02Rule028XPowerTimesQuadraticBinomialPowerSubstitutionPrincipalBranch_holds_complex :
     rubi01_01_02_02Rule028XPowerTimesQuadraticBinomialPowerSubstitutionPrincipalBranch.HoldsForAllExponentsWithHeads
-      rubi01_01_02_02Rule028XPowerTimesQuadraticBinomialPowerSubstitutionPrincipalBranch.heads .complex := by
-  exact holdsForAllExponentsWithHeads_substitution_off_cuts_without_excluded
+      rubi01_01_02_02Rule028XPowerTimesQuadraticBinomialPowerSubstitutionPrincipalBranch.heads .complex := .of_off_all_cuts (by decide) <| by
+  exact holdsOffAllCutsWithHeads_substitution_off_cuts_without_excluded
     ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning,
       rubi01_01_02_02Rule028XPowerTimesQuadraticBinomialPowerSubstitutionPrincipalBranch.heads])
     quadratic_thin quadratic_substitution

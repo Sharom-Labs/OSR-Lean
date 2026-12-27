@@ -89,8 +89,8 @@ theorem rootTimesExponential_holds_of_laws {I : FieldInterpretation ℂ} {P : Po
   field_simp
 
 /-- It holds with principal values, so for `c = -4` too. -/
-theorem rootTimesExponential_holds : rootTimesExponential.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_turned (by decide) fun _ h0 h1 =>
+theorem rootTimesExponential_holds : rootTimesExponential.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun _ h0 h1 =>
     rootTimesExponential_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
 
 /-- `d/dx (2 i (-4)^x / ln(-4)) = 2 i (-4)^x`, with `ln(-4) = ln 4 + i π`. -/

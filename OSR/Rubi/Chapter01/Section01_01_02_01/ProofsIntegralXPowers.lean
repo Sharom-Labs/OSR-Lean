@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_01.StatedLocallyConstantFactor
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerNewPowers
 import OSR.Toolkit.LocallyConstantMonomials
 
@@ -60,7 +62,7 @@ private theorem integral_x_powers_holds {𝕜 : Type} [RCLike 𝕜] {I : FieldIn
 
 /-- The integer powers need no cut, including at negative real `x`. -/
 theorem rubi01_01_02_01Rule001XPowerRewritingIntegralXPowers_holds_complex : rubi01_01_02_01Rule001XPowerRewritingIntegralXPowers.HoldsForAllExponentsWithHeads
-      rubi01_01_02_01Rule001XPowerRewritingIntegralXPowers.heads .complex := by
+      rubi01_01_02_01Rule001XPowerRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule001XPowerRewritingIntegralXPowers.heads, rubi01_01_02_01Rule001XPowerRewriting.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   have hB : RestrictedIntegrandHasValueAndPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) rubi01_01_02_01Rule001XPowerRewritingIntegralXPowers.conditions

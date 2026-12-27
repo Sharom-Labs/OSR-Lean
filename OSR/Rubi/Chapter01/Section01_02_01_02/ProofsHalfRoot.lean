@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedHalfRoot
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules078To088AndUnreleasedRules129To137AndVersion4_16Rules001To002WithRootsOfQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules084To128WithRootsOfQuadraticAndGeneralForms
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.EllipticPiFactor
 import OSR.Toolkit.EulerShiftCovers
 import OSR.Toolkit.HalfRoot
@@ -50,7 +52,7 @@ theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution_holds_real : C
   have x0 := h.2.2
   field_simp
 
-theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution.heads rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution .complex := by
+theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution.heads rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).substitution_holds_with_locally_constant_factor (fun _ => True) (by decide) (fun ρ h => ⟨((InterpretationLaws.complexWithHeads E).evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩)
     (fun ρ => ((InterpretationLaws.complexWithHeads E).evalWithPowers_eq_exprValue_and_defined_iff _ _).1) fun env hc t hF => ?_
@@ -149,8 +151,8 @@ theorem rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitution_holds_rea
     field_simp
     linear_combination -hUV
 
-theorem rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts.heads rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts.heads rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.complexWithHeads E
     refine branchCutsAreThin_of_varying_or_slitPlane_bases fun env hc t hF e he => ?_
     simp only [List.mem_cons, List.not_mem_nil, or_false] at he
@@ -313,8 +315,8 @@ theorem rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutio
     field_simp
     linear_combination -hUV
 
-theorem rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts.heads rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts.heads rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.complexWithHeads E
     refine branchCutsAreThin_of_varying_or_slitPlane_bases fun env hc t hF e he => ?_
     simp only [List.mem_cons, List.not_mem_nil, or_false] at he
@@ -479,8 +481,8 @@ theorem rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSub
     field_simp
     linear_combination -c * hUV + σ * gX * s3
 
-theorem rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts.heads rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts.heads rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.complexWithHeads E
     refine branchCutsAreThin_of_varying_or_slitPlane_bases fun env hc t hF e he => ?_
     simp only [List.mem_cons, List.not_mem_nil, or_false] at he
@@ -571,8 +573,8 @@ theorem rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSub
     field_simp
     linear_combination -c * hUV + σ * gX * s3
 
-theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionPositiveArgument_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionPositiveArgument.heads rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionPositiveArgument .real := by
-  refine holdsForAllExponentsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionPositiveArgument.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionPositiveArgument_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionPositiveArgument.heads rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionPositiveArgument .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionPositiveArgument.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.realWithHeads E
     intro env hc _
     have hc := L.allConditionsHold_of_conditions hc
@@ -612,8 +614,8 @@ theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionPositiveArgumen
   have x0 := h.1.2.2
   field_simp
 
-theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts.heads rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts.heads rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_or_slitPlane_bases fun env hc t hF e he => ?_
     simp only [List.mem_singleton] at he
     subst he

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules011To047AndVersion4_16Rules006To075WithExplicitExpansions
 public import OSR.Toolkit.BinomialExpansion
 public import OSR.Toolkit.PolynomialExpansion
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -15,75 +17,75 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi01_02_01_02Version4_16Rule074LinearPowerOverQuadraticUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule074LinearPowerOverQuadraticUnevaluatedCorrected.heads
-    rubi01_02_01_02Version4_16Rule074LinearPowerOverQuadraticUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_polynomial_division {} (by decide)
+    rubi01_02_01_02Version4_16Rule074LinearPowerOverQuadraticUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_polynomial_division {} (by decide)
 
 theorem rubi01_02_01_02Version4_16Rule074LinearPowerOverQuadraticUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule074LinearPowerOverQuadraticUnevaluatedCorrected.heads
-    rubi01_02_01_02Version4_16Rule074LinearPowerOverQuadraticUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_polynomial_division {} (by decide)
+    rubi01_02_01_02Version4_16Rule074LinearPowerOverQuadraticUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_polynomial_division {} (by decide)
 
 theorem rubi01_02_01_02Version4_16Rule075LinearPowerOverQuadraticBinomialUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule075LinearPowerOverQuadraticBinomialUnevaluatedCorrected.heads
-    rubi01_02_01_02Version4_16Rule075LinearPowerOverQuadraticBinomialUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_polynomial_division {} (by decide)
+    rubi01_02_01_02Version4_16Rule075LinearPowerOverQuadraticBinomialUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_polynomial_division {} (by decide)
 
 theorem rubi01_02_01_02Version4_16Rule075LinearPowerOverQuadraticBinomialUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule075LinearPowerOverQuadraticBinomialUnevaluatedCorrected.heads
-    rubi01_02_01_02Version4_16Rule075LinearPowerOverQuadraticBinomialUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_polynomial_division {} (by decide)
+    rubi01_02_01_02Version4_16Rule075LinearPowerOverQuadraticBinomialUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_polynomial_division {} (by decide)
 
 theorem rubi01_02_01_02Rule011LinearPowerTimesQuadraticPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule011LinearPowerTimesQuadraticPowerUnevaluatedCorrected.heads
-    rubi01_02_01_02Rule011LinearPowerTimesQuadraticPowerUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_coefficient_expansion {} (by decide)
+    rubi01_02_01_02Rule011LinearPowerTimesQuadraticPowerUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_02_01_02Rule011LinearPowerTimesQuadraticPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule011LinearPowerTimesQuadraticPowerUnevaluatedCorrected.heads
-    rubi01_02_01_02Rule011LinearPowerTimesQuadraticPowerUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_coefficient_expansion {} (by decide)
+    rubi01_02_01_02Rule011LinearPowerTimesQuadraticPowerUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_02_01_02Rule044LinearPowerTimesQuadraticPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule044LinearPowerTimesQuadraticPowerUnevaluatedCorrected.heads
-    rubi01_02_01_02Rule044LinearPowerTimesQuadraticPowerUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_coefficient_expansion {} (by decide)
+    rubi01_02_01_02Rule044LinearPowerTimesQuadraticPowerUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_02_01_02Rule044LinearPowerTimesQuadraticPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule044LinearPowerTimesQuadraticPowerUnevaluatedCorrected.heads
-    rubi01_02_01_02Rule044LinearPowerTimesQuadraticPowerUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_coefficient_expansion {} (by decide)
+    rubi01_02_01_02Rule044LinearPowerTimesQuadraticPowerUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_02_01_02Version4_16Rule056LinearPowerTimesQuadraticPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule056LinearPowerTimesQuadraticPowerUnevaluatedCorrected.heads
-    rubi01_02_01_02Version4_16Rule056LinearPowerTimesQuadraticPowerUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_coefficient_expansion {} (by decide)
+    rubi01_02_01_02Version4_16Rule056LinearPowerTimesQuadraticPowerUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_02_01_02Version4_16Rule056LinearPowerTimesQuadraticPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule056LinearPowerTimesQuadraticPowerUnevaluatedCorrected.heads
-    rubi01_02_01_02Version4_16Rule056LinearPowerTimesQuadraticPowerUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_coefficient_expansion {} (by decide)
+    rubi01_02_01_02Version4_16Rule056LinearPowerTimesQuadraticPowerUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_02_01_02Version4_16Rule070LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule070LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected.heads
-    rubi01_02_01_02Version4_16Rule070LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+    rubi01_02_01_02Version4_16Rule070LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomial_expansion {}
 
 theorem rubi01_02_01_02Version4_16Rule070LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule070LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected.heads
-    rubi01_02_01_02Version4_16Rule070LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+    rubi01_02_01_02Version4_16Rule070LinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomial_expansion {}
 
 theorem rubi01_02_01_02Rule047LinearPowerOverQuadraticUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule047LinearPowerOverQuadraticUnevaluatedCorrected.heads
-    rubi01_02_01_02Rule047LinearPowerOverQuadraticUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_polynomial_division {} (by decide)
+    rubi01_02_01_02Rule047LinearPowerOverQuadraticUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_polynomial_division {} (by decide)
 
 theorem rubi01_02_01_02Rule047LinearPowerOverQuadraticUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule047LinearPowerOverQuadraticUnevaluatedCorrected.heads
-    rubi01_02_01_02Rule047LinearPowerOverQuadraticUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_polynomial_division {} (by decide)
+    rubi01_02_01_02Rule047LinearPowerOverQuadraticUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_polynomial_division {} (by decide)
 
 theorem rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedCorrected.heads
-    rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_coefficient_expansion {} (by decide)
+    rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedCorrected.heads
-    rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_coefficient_expansion {} (by decide)
+    rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedCorrected.heads
-    rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_coefficient_expansion {} (by decide)
+    rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_coefficient_expansion {} (by decide)
 
 theorem rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedCorrected.heads
-    rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_coefficient_expansion {} (by decide)
+    rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_coefficient_expansion {} (by decide)
 
 end OSR.Rubi

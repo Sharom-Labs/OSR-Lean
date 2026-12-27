@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRule095
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
@@ -59,8 +61,8 @@ theorem rubi02_03Rule095LogOfBinomialInExpReductionAnyCoefficients_holds_real : 
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule095LogOfBinomialInExpReductionAnyCoefficients.heads], fun E _ =>
     rubi02_03Rule095LogOfBinomialInExpReductionAnyCoefficients_holds_of_laws (InterpretationLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E) (ExponentialBaseLaws.real E)⟩
 
-theorem rubi02_03Rule095LogOfBinomialInExpReductionAnyCoefficients_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule095LogOfBinomialInExpReductionAnyCoefficients.heads rubi02_03Rule095LogOfBinomialInExpReductionAnyCoefficients .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi02_03Rule095LogOfBinomialInExpReductionAnyCoefficients.heads])
+theorem rubi02_03Rule095LogOfBinomialInExpReductionAnyCoefficients_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule095LogOfBinomialInExpReductionAnyCoefficients.heads rubi02_03Rule095LogOfBinomialInExpReductionAnyCoefficients .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["e"] (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi02_03Rule095LogOfBinomialInExpReductionAnyCoefficients.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi02_03Rule095LogOfBinomialInExpReductionAnyCoefficients_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) (ExponentialBaseLaws.complex_away_from_log_cut E)
 

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To021WithPowersOfBinomial
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -70,7 +72,7 @@ theorem rubi01_02_03_03Rule008BinomialTimesPowerOfXPowerSumClosedForm_holds_of_l
 
 theorem rubi01_02_03_03Rule008BinomialTimesPowerOfXPowerSumClosedForm_holds_real : rubi01_02_03_03Rule008BinomialTimesPowerOfXPowerSumClosedForm.HoldsForAllExponents .real := (rubi01_02_03_03Rule008BinomialTimesPowerOfXPowerSumClosedForm_holds_of_laws InterpretationLaws.real).antiderivative_holds_of_no_integrals
 
-theorem rubi01_02_03_03Rule008BinomialTimesPowerOfXPowerSumClosedForm_holds_complex : rubi01_02_03_03Rule008BinomialTimesPowerOfXPowerSumClosedForm.HoldsForAllExponents .complex := (rubi01_02_03_03Rule008BinomialTimesPowerOfXPowerSumClosedForm_holds_of_laws InterpretationLaws.complex).antiderivative_holds_of_no_integrals
+theorem rubi01_02_03_03Rule008BinomialTimesPowerOfXPowerSumClosedForm_holds_complex : rubi01_02_03_03Rule008BinomialTimesPowerOfXPowerSumClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| (rubi01_02_03_03Rule008BinomialTimesPowerOfXPowerSumClosedForm_holds_of_laws InterpretationLaws.complex).antiderivative_holds_of_no_integrals
 
 end
 

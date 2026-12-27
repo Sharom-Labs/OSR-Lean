@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_05.StatedRules001To007AndUnreleasedRules006To008AndVersion4_16Rules004To005
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.PolynomialReduction
@@ -78,7 +80,7 @@ theorem rubi01_01_01_05Rule006PolynomialTimesTwoLinearPowersReduction_holds_real
       (hE Heads.polynomialQuotient (by simp [rubi01_01_01_05Rule006PolynomialTimesTwoLinearPowersReduction.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_01_01_05Rule006PolynomialTimesTwoLinearPowersReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_05Rule006PolynomialTimesTwoLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule006PolynomialTimesTwoLinearPowersReduction.heads rubi01_01_01_05Rule006PolynomialTimesTwoLinearPowersReduction .complex :=
+theorem rubi01_01_01_05Rule006PolynomialTimesTwoLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule006PolynomialTimesTwoLinearPowersReduction.heads rubi01_01_01_05Rule006PolynomialTimesTwoLinearPowersReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05Rule006PolynomialTimesTwoLinearPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_01_05Rule006PolynomialTimesTwoLinearPowersReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -143,7 +145,7 @@ theorem rubi01_01_01_05UnreleasedRule006PolynomialTimesTwoLinearPowersReduction_
       (hE Heads.polynomialQuotient (by simp [rubi01_01_01_05UnreleasedRule006PolynomialTimesTwoLinearPowersReduction.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_01_01_05UnreleasedRule006PolynomialTimesTwoLinearPowersReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_05UnreleasedRule006PolynomialTimesTwoLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05UnreleasedRule006PolynomialTimesTwoLinearPowersReduction.heads rubi01_01_01_05UnreleasedRule006PolynomialTimesTwoLinearPowersReduction .complex :=
+theorem rubi01_01_01_05UnreleasedRule006PolynomialTimesTwoLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05UnreleasedRule006PolynomialTimesTwoLinearPowersReduction.heads rubi01_01_01_05UnreleasedRule006PolynomialTimesTwoLinearPowersReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05UnreleasedRule006PolynomialTimesTwoLinearPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_01_05UnreleasedRule006PolynomialTimesTwoLinearPowersReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -222,7 +224,7 @@ theorem rubi01_01_01_05Rule007PolynomialTimesTwoLinearPowersReduction_holds_real
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_01_05Rule007PolynomialTimesTwoLinearPowersReduction.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_01_01_05Rule007PolynomialTimesTwoLinearPowersReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_05Rule007PolynomialTimesTwoLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule007PolynomialTimesTwoLinearPowersReduction.heads rubi01_01_01_05Rule007PolynomialTimesTwoLinearPowersReduction .complex :=
+theorem rubi01_01_01_05Rule007PolynomialTimesTwoLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule007PolynomialTimesTwoLinearPowersReduction.heads rubi01_01_01_05Rule007PolynomialTimesTwoLinearPowersReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05Rule007PolynomialTimesTwoLinearPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_01_05Rule007PolynomialTimesTwoLinearPowersReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -287,7 +289,7 @@ theorem rubi01_01_01_05UnreleasedRule007PolynomialTimesTwoLinearPowersReduction_
       (hE Heads.polynomialQuotient (by simp [rubi01_01_01_05UnreleasedRule007PolynomialTimesTwoLinearPowersReduction.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_01_01_05UnreleasedRule007PolynomialTimesTwoLinearPowersReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_05UnreleasedRule007PolynomialTimesTwoLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05UnreleasedRule007PolynomialTimesTwoLinearPowersReduction.heads rubi01_01_01_05UnreleasedRule007PolynomialTimesTwoLinearPowersReduction .complex :=
+theorem rubi01_01_01_05UnreleasedRule007PolynomialTimesTwoLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05UnreleasedRule007PolynomialTimesTwoLinearPowersReduction.heads rubi01_01_01_05UnreleasedRule007PolynomialTimesTwoLinearPowersReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05UnreleasedRule007PolynomialTimesTwoLinearPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_01_05UnreleasedRule007PolynomialTimesTwoLinearPowersReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -366,7 +368,7 @@ theorem rubi01_01_01_05UnreleasedRule008PolynomialTimesTwoLinearPowersReduction_
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_01_05UnreleasedRule008PolynomialTimesTwoLinearPowersReduction.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_01_01_05UnreleasedRule008PolynomialTimesTwoLinearPowersReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_05UnreleasedRule008PolynomialTimesTwoLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05UnreleasedRule008PolynomialTimesTwoLinearPowersReduction.heads rubi01_01_01_05UnreleasedRule008PolynomialTimesTwoLinearPowersReduction .complex :=
+theorem rubi01_01_01_05UnreleasedRule008PolynomialTimesTwoLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05UnreleasedRule008PolynomialTimesTwoLinearPowersReduction.heads rubi01_01_01_05UnreleasedRule008PolynomialTimesTwoLinearPowersReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05UnreleasedRule008PolynomialTimesTwoLinearPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_01_05UnreleasedRule008PolynomialTimesTwoLinearPowersReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)

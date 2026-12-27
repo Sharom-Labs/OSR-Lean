@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_03.Lemmas
 public import OSR.Rubi.Chapter08.Section08_03.StatedRules001To027
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
@@ -166,7 +168,7 @@ theorem rubi08_03Rule006XPowerTimesExpIntegralEClosedFormWithOrderDomainConditio
 
 /-- RUBI 8.3 #6 with compatible order domains, over ℂ. -/
 theorem rubi08_03Rule006XPowerTimesExpIntegralEClosedFormWithOrderDomainConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_03Rule006XPowerTimesExpIntegralEClosedFormWithOrderDomainConditions.heads
-    rubi08_03Rule006XPowerTimesExpIntegralEClosedFormWithOrderDomainConditions .complex :=
+    rubi08_03Rule006XPowerTimesExpIntegralEClosedFormWithOrderDomainConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_03Rule006XPowerTimesExpIntegralEClosedFormWithOrderDomainConditions.heads, rubi08_03Rule006XPowerTimesExpIntegralEClosedForm.heads, Heads.expIntegralE],
     fun E hE => rubi08_03Rule006XPowerTimesExpIntegralEClosedFormWithOrderDomainConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (Section08_03.ExponentialIntegralEDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_03Rule006XPowerTimesExpIntegralEClosedFormWithOrderDomainConditions.heads, rubi08_03Rule006XPowerTimesExpIntegralEClosedForm.heads])))

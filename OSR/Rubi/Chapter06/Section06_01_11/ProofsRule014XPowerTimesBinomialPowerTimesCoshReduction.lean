@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_11.StatedRules001To022
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.SymbolicDerivative.RealLaws
@@ -232,9 +234,11 @@ theorem rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNon
   rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
     Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate_holds_complex : rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate_holds_off_all_cuts : rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate.HoldsOffAllCuts .complex :=
   rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate_holds_complex : rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate_holds_off_all_cuts
 
 end
 
@@ -242,8 +246,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopy_holds_complex : rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopy.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopy_holds_complex : rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
     (by simp [rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopy, rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "p")) (by simp [rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopy])
@@ -260,10 +264,10 @@ theorem OSR.Rubi.rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionLi
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate_holds_complex
+    rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopy_holds_real : rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopy.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopy_holds_real : rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopy.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
     (by simp [rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopy, rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "p")) (by simp [rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopy])
@@ -279,7 +283,7 @@ theorem OSR.Rubi.rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionLi
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate_holds_real
+    rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopy_holds_real_integer_exponents : rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopy.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int 0))]

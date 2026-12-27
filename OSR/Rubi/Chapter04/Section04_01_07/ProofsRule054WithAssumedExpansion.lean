@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedRule054WithAssumedExpansion
 public import OSR.Toolkit.AssumedExpansions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,11 +18,11 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluatedAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluatedAssumedExpansion.heads
-    rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluatedAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluatedAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluatedAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluatedAssumedExpansion.heads
-    rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluatedAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluatedAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 end OSR.Rubi

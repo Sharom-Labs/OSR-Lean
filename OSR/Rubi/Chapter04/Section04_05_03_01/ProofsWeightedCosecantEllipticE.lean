@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRule009
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.EllipticPiFactor
@@ -55,9 +57,9 @@ private theorem weighted_csc_elliptic_branch_cuts_thin_complex (E : HeadInterpre
 `a = 3, b = -1, e = π/6, f = A = B = 1, x = 0` gives radicands `1/2` and `3/4`. -/
 theorem rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts_holds_complex :
     rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads
-      rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts.heads .complex := by
+      rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   let R := rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative
     (r := R) rfl rfl (by simp [R, rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts])
     ellipticE_allHeadsHaveMeaning_complex (fun E _ => weighted_csc_elliptic_branch_cuts_thin_complex E) fun E hE env hc t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E

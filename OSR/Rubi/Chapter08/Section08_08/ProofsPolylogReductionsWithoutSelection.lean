@@ -1,8 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_08.StatedRules002To026
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.PowerBase
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 
@@ -39,7 +42,7 @@ theorem rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansionWithoutSele
   ⟨polyLog_allHeadsHaveMeaning_real, fun E hE => rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansionWithoutSelection_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PolyLogDerivativeLaws.real hE)⟩
 
 theorem rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansionWithoutSelection_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansionWithoutSelection.heads rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansionWithoutSelection .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansionWithoutSelection.heads rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansionWithoutSelection .complex := .of_off_all_cuts (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => rubi08_08Rule019LinearInLogOfLinearTimesPolylogOverXExpansionWithoutSelection_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PolyLogDerivativeLaws.complex hE)⟩
 
 /-- The printed identity without its rule-selection tests. -/
@@ -78,7 +81,7 @@ theorem rubi08_08Rule026LinearPowerTimesPolylogOfExpPowerReductionWithDenominato
     (PowerAlgebraLaws.real_with_heads E) (BaseLogarithm.realWithHeads E)⟩
 
 theorem rubi08_08Rule026LinearPowerTimesPolylogOfExpPowerReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule026LinearPowerTimesPolylogOfExpPowerReductionWithDenominatorConditions.heads rubi08_08Rule026LinearPowerTimesPolylogOfExpPowerReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule026LinearPowerTimesPolylogOfExpPowerReductionWithDenominatorConditions.heads rubi08_08Rule026LinearPowerTimesPolylogOfExpPowerReductionWithDenominatorConditions .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨polyLog_allHeadsHaveMeaning_complex, fun E hE => rubi08_08Rule026LinearPowerTimesPolylogOfExpPowerReductionWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PolyLogDerivativeLaws.complex hE)
     (PowerAlgebraLaws.complex_with_heads E) (BaseLogarithm.complexWithHeads E)⟩
 

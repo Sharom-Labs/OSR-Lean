@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_05.StatedRules001To040
 import Mathlib.Tactic.TypeStar
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.QuadraticBinomialReductionCopies
@@ -219,8 +221,10 @@ theorem rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate
 theorem rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real : rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_complex : rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_off_all_cuts : rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_complex : rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_off_all_cuts
 
 omit [CharZero 𝕜] in
 /-- 1.1.2.5 #32: raising one of the first two exponents. -/
@@ -249,7 +253,7 @@ theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate
 theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real : rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_complex : rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_complex : rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -258,15 +262,15 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansion_holds_complex : rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansion.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansion_holds_complex : rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate) rfl []
     (by simp [rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansion, rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate]) (by simp)
-    rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_complex
+    rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansion_holds_real : rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansion.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansion_holds_real : rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansion.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate) rfl []
     (by simp [rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansion, rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate]) (by simp)
-    rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real
+    rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansion_holds_real_integer_exponents : rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansion.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate) rfl []

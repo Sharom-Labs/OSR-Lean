@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersion4_16Rules074To075
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantOffCut
 import OSR.Toolkit.LogarithmicDerivative
 
@@ -85,7 +87,7 @@ private theorem normalized_quotient_holds (E : HeadInterpretation ℂ) :
   field_simp
 
 theorem rubi01_01_03_02Rule105XPowerTimesBinomialPowerRewritingNormalizedQuotient_holds_complex :
-    (rule).HoldsForAllExponentsWithHeads rubi01_01_03_02Rule105XPowerTimesBinomialPowerRewritingNormalizedQuotient.heads .complex := by
+    (rule).HoldsForAllExponentsWithHeads rubi01_01_03_02Rule105XPowerTimesBinomialPowerRewritingNormalizedQuotient.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule105XPowerTimesBinomialPowerRewritingNormalizedQuotient.heads],
     fun E _ => ⟨?_, normalized_quotient_holds E⟩⟩
   refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hc t hF e he => ?_

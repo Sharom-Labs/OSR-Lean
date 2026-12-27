@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.BinomialSum
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To013WithPowersOfLinearInLogOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.PowersAsBinomialSums
 
 @[expose] public section
@@ -23,11 +25,11 @@ def rubi03_03Rule011LinearPowerOverLinearInLogOfLinearPowerUnevaluatedWithBinomi
 noncomputable def rubi03_03Rule011LinearPowerOverLinearInLogOfLinearPowerUnevaluatedWithBinomialNumerator.heads : List HeadSemantics := [Heads.binomialSum]
 
 theorem rubi03_03Rule011LinearPowerOverLinearInLogOfLinearPowerUnevaluatedWithBinomialNumerator_holds_real :
-    rubi03_03Rule011LinearPowerOverLinearInLogOfLinearPowerUnevaluatedWithBinomialNumerator.HoldsForAllExponentsWithHeads rubi03_03Rule011LinearPowerOverLinearInLogOfLinearPowerUnevaluatedWithBinomialNumerator.heads .real :=
-  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+    rubi03_03Rule011LinearPowerOverLinearInLogOfLinearPowerUnevaluatedWithBinomialNumerator.HoldsForAllExponentsWithHeads rubi03_03Rule011LinearPowerOverLinearInLogOfLinearPowerUnevaluatedWithBinomialNumerator.heads .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomialSum {}
 
 theorem rubi03_03Rule011LinearPowerOverLinearInLogOfLinearPowerUnevaluatedWithBinomialNumerator_holds_complex :
-    rubi03_03Rule011LinearPowerOverLinearInLogOfLinearPowerUnevaluatedWithBinomialNumerator.HoldsForAllExponentsWithHeads rubi03_03Rule011LinearPowerOverLinearInLogOfLinearPowerUnevaluatedWithBinomialNumerator.heads .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+    rubi03_03Rule011LinearPowerOverLinearInLogOfLinearPowerUnevaluatedWithBinomialNumerator.HoldsForAllExponentsWithHeads rubi03_03Rule011LinearPowerOverLinearInLogOfLinearPowerUnevaluatedWithBinomialNumerator.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomialSum {}
 
 end OSR.Rubi

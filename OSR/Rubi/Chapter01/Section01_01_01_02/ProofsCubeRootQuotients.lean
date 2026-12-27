@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
 import OSR.FractionalPower.WithExt
@@ -315,8 +316,8 @@ private theorem rubi01_01_01_02Rule040OneOverProductOfCubeRootOfLinearAndLinearT
       exact dA
 
 /-- Instance: `a = c = d = 1`, `b = -1`, at `x = 0`. -/
-theorem rubi01_01_01_02Rule040OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_02Rule040OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule040OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_02Rule040OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads])
+theorem rubi01_01_01_02Rule040OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_holds_off_all_cuts : rubi01_01_01_02Rule040OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.HoldsOffAllCutsWithHeads rubi01_01_01_02Rule040OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_02Rule040OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads])
     (fun E _ => rubi01_01_01_02Rule040OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_thin E) fun E _ env hc t hF hC => ?_
   simp only [rubi01_01_01_02Rule040OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts, rubi01_01_01_02Rule040OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc,
     forall_eq_or_imp, forall_eq] at hc hF hC ⊢
@@ -406,9 +407,9 @@ def rubi01_01_01_02UnreleasedRule039OneOverProductOfCubeRootOfLinearAndLinearToT
 def rubi01_01_01_02UnreleasedRule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = c = d = 1`, `b = -1`, at `x = 0`. -/
-theorem rubi01_01_01_02UnreleasedRule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_02UnreleasedRule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02UnreleasedRule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads .complex := by
+theorem rubi01_01_01_02UnreleasedRule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_holds_off_all_cuts : rubi01_01_01_02UnreleasedRule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.HoldsOffAllCutsWithHeads rubi01_01_01_02UnreleasedRule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads .complex := by
   refine ⟨by simp [rubi01_01_01_02UnreleasedRule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads, AllHeadsHaveMeaning], fun E e => ?_⟩
-  have h := rubi01_01_01_02Rule040OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_holds_complex.2 E e
+  have h := rubi01_01_01_02Rule040OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_holds_off_all_cuts.2 E e
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
   have hc (env : String → ℂ) (h : ∀ c ∈ rubi01_01_01_02UnreleasedRule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.conditions, ConditionHoldsWithPowers I P env c) :

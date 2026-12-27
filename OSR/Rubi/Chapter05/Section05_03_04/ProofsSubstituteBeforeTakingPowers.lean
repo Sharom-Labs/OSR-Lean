@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules105To120WithPowersOfXAndQuadraticBinomial
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctangentCoordinate
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.BranchCutSubstitution
@@ -72,8 +74,8 @@ theorem rubi05_03_04Rule107SubstituteBeforeTakingPowers_holds_real : CalculusRul
     rubi05_03_04Rule107SubstituteBeforeTakingPowers_holds_of_laws (.realWithHeads E) (.realWithHeads E) nonzeroDerivativeMapsAreOpen_real⟩
 
 theorem rubi05_03_04Rule107SubstituteBeforeTakingPowers_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi05_03_04Rule107SubstituteBeforeTakingPowers.heads rubi05_03_04Rule107SubstituteBeforeTakingPowers .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide)
+    rubi05_03_04Rule107SubstituteBeforeTakingPowers.heads rubi05_03_04Rule107SubstituteBeforeTakingPowers .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide)
     (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule107SubstituteBeforeTakingPowers.heads])
     (fun _ _ => branchCutsAreThin_arctan (by decide) (by decide)) fun E _ =>
       rubi05_03_04Rule107SubstituteBeforeTakingPowers_holds_of_laws (.complex_away_from_log_cut E) (.complex_away_from_log_cut E)
@@ -126,8 +128,8 @@ theorem rubi05_03_04Rule109SubstituteBeforeTakingPowers_holds_real : CalculusRul
     rubi05_03_04Rule109SubstituteBeforeTakingPowers_holds_of_laws (.realWithHeads E) (.realWithHeads E) nonzeroDerivativeMapsAreOpen_real⟩
 
 theorem rubi05_03_04Rule109SubstituteBeforeTakingPowers_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi05_03_04Rule109SubstituteBeforeTakingPowers.heads rubi05_03_04Rule109SubstituteBeforeTakingPowers .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide)
+    rubi05_03_04Rule109SubstituteBeforeTakingPowers.heads rubi05_03_04Rule109SubstituteBeforeTakingPowers .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide)
     (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule109SubstituteBeforeTakingPowers.heads])
     (fun _ _ => branchCutsAreThin_arctan_inv (by decide) (by decide)) fun E _ =>
       rubi05_03_04Rule109SubstituteBeforeTakingPowers_holds_of_laws (.complex_away_from_log_cut E) (.complex_away_from_log_cut E)
@@ -180,8 +182,8 @@ theorem rubi05_03_04Rule110SubstituteBeforeTakingPowers_holds_real : CalculusRul
     rubi05_03_04Rule110SubstituteBeforeTakingPowers_holds_of_laws (.realWithHeads E) (.realWithHeads E) nonzeroDerivativeMapsAreOpen_real⟩
 
 theorem rubi05_03_04Rule110SubstituteBeforeTakingPowers_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi05_03_04Rule110SubstituteBeforeTakingPowers.heads rubi05_03_04Rule110SubstituteBeforeTakingPowers .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide)
+    rubi05_03_04Rule110SubstituteBeforeTakingPowers.heads rubi05_03_04Rule110SubstituteBeforeTakingPowers .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide)
     (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule110SubstituteBeforeTakingPowers.heads])
     (fun _ _ => branchCutsAreThin_arctan_inv (by decide) (by decide)) fun E _ =>
       rubi05_03_04Rule110SubstituteBeforeTakingPowers_holds_of_laws (.complex_away_from_log_cut E) (.complex_away_from_log_cut E)

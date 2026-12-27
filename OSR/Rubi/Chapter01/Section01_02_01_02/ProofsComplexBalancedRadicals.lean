@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules044To076WithPowersOfLinearAndQuadratic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.SubstitutionDomain
 
@@ -23,7 +25,7 @@ def rubi01_02_01_02Rule076LinearPowerOverSqrtQuadraticRewritingNondegenerate : C
 
 /-- Instance: `b = d = e = 1`, `c = -1`, `m = 1/2`, at `x = 1/2`. -/
 theorem rubi01_02_01_02Rule076LinearPowerOverSqrtQuadraticRewritingNondegenerate_holds_complex :
-    rubi01_02_01_02Rule076LinearPowerOverSqrtQuadraticRewritingNondegenerate.HoldsForAllExponents .complex := by
+    rubi01_02_01_02Rule076LinearPowerOverSqrtQuadraticRewritingNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   let I := FieldInterpretation.complex
   let L := InterpretationLaws.complex
   let N := InterpretationLawsNearPoint.complex

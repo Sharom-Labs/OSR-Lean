@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_11.StatedRules001To012WithExplicitExpansions
 public import OSR.Toolkit.PowersAsBinomialSums
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -14,35 +16,35 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi04_01_11Rule001BinomialPowerTimesSinRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule001BinomialPowerTimesSinRewritingCorrected.heads
-    rubi04_01_11Rule001BinomialPowerTimesSinRewritingCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+    rubi04_01_11Rule001BinomialPowerTimesSinRewritingCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomialSum {}
 
 theorem rubi04_01_11Rule001BinomialPowerTimesSinRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule001BinomialPowerTimesSinRewritingCorrected.heads
-    rubi04_01_11Rule001BinomialPowerTimesSinRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+    rubi04_01_11Rule001BinomialPowerTimesSinRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomialSum {}
 
 theorem rubi04_01_11Rule002BinomialPowerTimesCosRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule002BinomialPowerTimesCosRewritingCorrected.heads
-    rubi04_01_11Rule002BinomialPowerTimesCosRewritingCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+    rubi04_01_11Rule002BinomialPowerTimesCosRewritingCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomialSum {}
 
 theorem rubi04_01_11Rule002BinomialPowerTimesCosRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule002BinomialPowerTimesCosRewritingCorrected.heads
-    rubi04_01_11Rule002BinomialPowerTimesCosRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+    rubi04_01_11Rule002BinomialPowerTimesCosRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomialSum {}
 
 theorem rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewritingCorrected.heads
-    rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewritingCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+    rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewritingCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomialSum {}
 
 theorem rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewritingCorrected.heads
-    rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+    rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomialSum {}
 
 theorem rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewritingCorrected.heads
-    rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewritingCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+    rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewritingCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomialSum {}
 
 theorem rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewritingCorrected.heads
-    rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewritingCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+    rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomialSum {}
 
 end OSR.Rubi

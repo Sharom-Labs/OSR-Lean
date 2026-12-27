@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules004To018
 public import OSR.Toolkit.Phase
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 
@@ -54,7 +56,7 @@ theorem rubi04_01_06Rule007SqrtOfLinearInCosAndSinRewriting_holds_of_laws (K : P
 theorem rubi04_01_06Rule007SqrtOfLinearInCosAndSinRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule007SqrtOfLinearInCosAndSinRewriting.heads rubi04_01_06Rule007SqrtOfLinearInCosAndSinRewriting .real :=
   ⟨atan2_allHeadsHaveMeaning_real, fun E hE => rubi04_01_06Rule007SqrtOfLinearInCosAndSinRewriting_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PhaseAngleLaws.real hE)⟩
 
-theorem rubi04_01_06Rule007SqrtOfLinearInCosAndSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule007SqrtOfLinearInCosAndSinRewriting.heads rubi04_01_06Rule007SqrtOfLinearInCosAndSinRewriting .complex :=
+theorem rubi04_01_06Rule007SqrtOfLinearInCosAndSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule007SqrtOfLinearInCosAndSinRewriting.heads rubi04_01_06Rule007SqrtOfLinearInCosAndSinRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨atan2_allHeadsHaveMeaning_complex, fun E hE =>
     rubi04_01_06Rule007SqrtOfLinearInCosAndSinRewriting_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PhaseAngleLaws.complex hE)⟩
 
@@ -70,7 +72,7 @@ theorem rubi04_01_06Rule017OneOverSqrtOfLinearInCosAndSinRewriting_holds_of_laws
 theorem rubi04_01_06Rule017OneOverSqrtOfLinearInCosAndSinRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule017OneOverSqrtOfLinearInCosAndSinRewriting.heads rubi04_01_06Rule017OneOverSqrtOfLinearInCosAndSinRewriting .real :=
   ⟨atan2_allHeadsHaveMeaning_real, fun E hE => rubi04_01_06Rule017OneOverSqrtOfLinearInCosAndSinRewriting_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PhaseAngleLaws.real hE)⟩
 
-theorem rubi04_01_06Rule017OneOverSqrtOfLinearInCosAndSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule017OneOverSqrtOfLinearInCosAndSinRewriting.heads rubi04_01_06Rule017OneOverSqrtOfLinearInCosAndSinRewriting .complex :=
+theorem rubi04_01_06Rule017OneOverSqrtOfLinearInCosAndSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule017OneOverSqrtOfLinearInCosAndSinRewriting.heads rubi04_01_06Rule017OneOverSqrtOfLinearInCosAndSinRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨atan2_allHeadsHaveMeaning_complex, fun E hE =>
     rubi04_01_06Rule017OneOverSqrtOfLinearInCosAndSinRewriting_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PhaseAngleLaws.complex hE)⟩
 

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules007To080AndUnreleasedRules071To073AndVersion4_16Rules007To068
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.SubstitutionDomain
@@ -110,7 +112,7 @@ theorem rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution_holds_of_law
 theorem rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution.heads rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution.heads, Heads.denominator], fun E hE => rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E) (hE Heads.denominator (by simp [rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution.heads rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution .complex :=
+theorem rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution.heads rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution.heads, Heads.denominator], fun E hE => rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (hE Heads.denominator (by simp [rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitution.heads]) _ rfl)⟩
 
 theorem rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -121,7 +123,7 @@ theorem rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution_ho
 theorem rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution.heads rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution.heads, Heads.denominator], fun E hE => rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E) (hE Heads.denominator (by simp [rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution.heads rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution .complex :=
+theorem rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution.heads rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution.heads, Heads.denominator], fun E hE => rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (hE Heads.denominator (by simp [rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitution.heads]) _ rfl)⟩
 
 end OSR.Rubi

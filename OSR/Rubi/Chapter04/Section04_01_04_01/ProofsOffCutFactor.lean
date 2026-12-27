@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_04_01.StatedOffCutFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantTrigonometric
 
 @[expose] public section
@@ -70,8 +72,8 @@ theorem rubi04_01_04_01Rule016SinPowerTimesQuadraticInSinRewritingAwayFromBranch
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_01_04_01Rule016SinPowerTimesQuadraticInSinRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_04_01Rule016SinPowerTimesQuadraticInSinRewritingAwayFromBranchCuts.heads rubi04_01_04_01Rule016SinPowerTimesQuadraticInSinRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_04_01Rule016SinPowerTimesQuadraticInSinRewritingAwayFromBranchCuts.heads]) rubi04_01_04_01Rule016SinPowerTimesQuadraticInSinRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_04_01Rule016SinPowerTimesQuadraticInSinRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_04_01Rule016SinPowerTimesQuadraticInSinRewritingAwayFromBranchCuts.heads rubi04_01_04_01Rule016SinPowerTimesQuadraticInSinRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_04_01Rule016SinPowerTimesQuadraticInSinRewritingAwayFromBranchCuts.heads]) rubi04_01_04_01Rule016SinPowerTimesQuadraticInSinRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_04_01Rule016SinPowerTimesQuadraticInSinRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_04_01Rule016SinPowerTimesQuadraticInSinRewritingAwayFromBranchCuts]))
 
 theorem rubi04_01_04_01Rule017CosPowerTimesQuadraticInCosRewritingAwayFromBranchCuts_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -131,8 +133,8 @@ theorem rubi04_01_04_01Rule017CosPowerTimesQuadraticInCosRewritingAwayFromBranch
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_01_04_01Rule017CosPowerTimesQuadraticInCosRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_04_01Rule017CosPowerTimesQuadraticInCosRewritingAwayFromBranchCuts.heads rubi04_01_04_01Rule017CosPowerTimesQuadraticInCosRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_04_01Rule017CosPowerTimesQuadraticInCosRewritingAwayFromBranchCuts.heads]) rubi04_01_04_01Rule017CosPowerTimesQuadraticInCosRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_04_01Rule017CosPowerTimesQuadraticInCosRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_04_01Rule017CosPowerTimesQuadraticInCosRewritingAwayFromBranchCuts.heads rubi04_01_04_01Rule017CosPowerTimesQuadraticInCosRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_04_01Rule017CosPowerTimesQuadraticInCosRewritingAwayFromBranchCuts.heads]) rubi04_01_04_01Rule017CosPowerTimesQuadraticInCosRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_04_01Rule017CosPowerTimesQuadraticInCosRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_04_01Rule017CosPowerTimesQuadraticInCosRewritingAwayFromBranchCuts]))
 
 theorem rubi04_01_04_01Rule018SinPowerTimesQuadraticBinomialInSinRewritingAwayFromBranchCuts_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -192,8 +194,8 @@ theorem rubi04_01_04_01Rule018SinPowerTimesQuadraticBinomialInSinRewritingAwayFr
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_01_04_01Rule018SinPowerTimesQuadraticBinomialInSinRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_04_01Rule018SinPowerTimesQuadraticBinomialInSinRewritingAwayFromBranchCuts.heads rubi04_01_04_01Rule018SinPowerTimesQuadraticBinomialInSinRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_04_01Rule018SinPowerTimesQuadraticBinomialInSinRewritingAwayFromBranchCuts.heads]) rubi04_01_04_01Rule018SinPowerTimesQuadraticBinomialInSinRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_04_01Rule018SinPowerTimesQuadraticBinomialInSinRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_04_01Rule018SinPowerTimesQuadraticBinomialInSinRewritingAwayFromBranchCuts.heads rubi04_01_04_01Rule018SinPowerTimesQuadraticBinomialInSinRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_04_01Rule018SinPowerTimesQuadraticBinomialInSinRewritingAwayFromBranchCuts.heads]) rubi04_01_04_01Rule018SinPowerTimesQuadraticBinomialInSinRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_04_01Rule018SinPowerTimesQuadraticBinomialInSinRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_04_01Rule018SinPowerTimesQuadraticBinomialInSinRewritingAwayFromBranchCuts]))
 
 theorem rubi04_01_04_01Rule019CosPowerTimesQuadraticBinomialInCosRewritingAwayFromBranchCuts_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -253,8 +255,8 @@ theorem rubi04_01_04_01Rule019CosPowerTimesQuadraticBinomialInCosRewritingAwayFr
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_01_04_01Rule019CosPowerTimesQuadraticBinomialInCosRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_04_01Rule019CosPowerTimesQuadraticBinomialInCosRewritingAwayFromBranchCuts.heads rubi04_01_04_01Rule019CosPowerTimesQuadraticBinomialInCosRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_04_01Rule019CosPowerTimesQuadraticBinomialInCosRewritingAwayFromBranchCuts.heads]) rubi04_01_04_01Rule019CosPowerTimesQuadraticBinomialInCosRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_04_01Rule019CosPowerTimesQuadraticBinomialInCosRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_04_01Rule019CosPowerTimesQuadraticBinomialInCosRewritingAwayFromBranchCuts.heads rubi04_01_04_01Rule019CosPowerTimesQuadraticBinomialInCosRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_04_01Rule019CosPowerTimesQuadraticBinomialInCosRewritingAwayFromBranchCuts.heads]) rubi04_01_04_01Rule019CosPowerTimesQuadraticBinomialInCosRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_04_01Rule019CosPowerTimesQuadraticBinomialInCosRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_04_01Rule019CosPowerTimesQuadraticBinomialInCosRewritingAwayFromBranchCuts]))
 
 end OSR.Rubi

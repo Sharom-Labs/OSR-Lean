@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_03.StatedRule004
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutResult
 
@@ -13,8 +15,8 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- RUBI 3.3 #4 for all `c, d ≠ 0`, off the branch cuts. -/
-theorem rubi03_03Rule004LinearInLogOfLinearOverXReductionCorrected_holds_complex : rubi03_03Rule004LinearInLogOfLinearOverXReductionCorrected.HoldsForAllExponentsWithHeads rubi03_03Rule004LinearInLogOfLinearOverXReductionCorrected.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule004LinearInLogOfLinearOverXReductionCorrected.heads])
+theorem rubi03_03Rule004LinearInLogOfLinearOverXReductionCorrected_holds_complex : rubi03_03Rule004LinearInLogOfLinearOverXReductionCorrected.HoldsForAllExponentsWithHeads rubi03_03Rule004LinearInLogOfLinearOverXReductionCorrected.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule004LinearInLogOfLinearOverXReductionCorrected.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear (x := "x") fun env hcs t hF e he => by
       have K := PowerDerivativeLaws.complexWithHeads E
       simp [rubi03_03Rule004LinearInLogOfLinearOverXReductionCorrected, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one, -eventually_and, -mul_eq_zero] at hcs hF he

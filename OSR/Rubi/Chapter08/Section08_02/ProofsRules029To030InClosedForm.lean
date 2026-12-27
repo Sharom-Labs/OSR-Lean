@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter08.Section08_02.StatedRules029To030
 public import OSR.Toolkit.HypergeometricIntegrals
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 
@@ -160,7 +162,7 @@ theorem Section08_02.allHeadsHaveMeaning_complex : AllHeadsHaveMeaning HeadSeman
   simp [AllHeadsHaveMeaning, rubi08_02Rule029CosOfXSquaredTimesFresnelSClosedForm.heads, Heads.imaginaryUnit, Heads.fresnelS, Heads.fresnelC,
     Heads.hypergeometricPFQ]
 
-theorem rubi08_02Rule029CosOfXSquaredTimesFresnelSClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule029CosOfXSquaredTimesFresnelSClosedForm.heads rubi08_02Rule029CosOfXSquaredTimesFresnelSClosedForm .complex := by
+theorem rubi08_02Rule029CosOfXSquaredTimesFresnelSClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule029CosOfXSquaredTimesFresnelSClosedForm.heads rubi08_02Rule029CosOfXSquaredTimesFresnelSClosedForm .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨Section08_02.allHeadsHaveMeaning_complex, fun E hE => ?_⟩
   have hi := hE Heads.imaginaryUnit (.head _) _ rfl
   have hS := hE Heads.fresnelS (.tail _ (.head _)) _ rfl
@@ -170,7 +172,7 @@ theorem rubi08_02Rule029CosOfXSquaredTimesFresnelSClosedForm_holds_complex : Cal
     ((hi []).2.2 rfl) (fun z => (hC [z]).1) (fun z => (hC [z]).2.2 trivial) (fun z => (hS [z]).1)
     (fun z => (hS [z]).2.2 trivial) rfl rfl
 
-theorem rubi08_02Rule030SinOfXSquaredTimesFresnelCClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule030SinOfXSquaredTimesFresnelCClosedForm.heads rubi08_02Rule030SinOfXSquaredTimesFresnelCClosedForm .complex := by
+theorem rubi08_02Rule030SinOfXSquaredTimesFresnelCClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule030SinOfXSquaredTimesFresnelCClosedForm.heads rubi08_02Rule030SinOfXSquaredTimesFresnelCClosedForm .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨Section08_02.allHeadsHaveMeaning_complex, fun E hE => ?_⟩
   have hi := hE Heads.imaginaryUnit (.head _) _ rfl
   have hS := hE Heads.fresnelS (.tail _ (.head _)) _ rfl

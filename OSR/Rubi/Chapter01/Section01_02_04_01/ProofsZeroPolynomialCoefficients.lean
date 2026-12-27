@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_04_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.ZeroPolynomialCoefficients
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.ComplexSquareRoots
 
@@ -26,7 +28,7 @@ def rubi01_02_04_01Rule003SqrtOfXPowerSumRewritingZeroCoefficients : CalculusRul
 noncomputable def rubi01_02_04_01Rule003SqrtOfXPowerSumRewritingZeroCoefficients.heads : List HeadSemantics := []
 
 theorem rubi01_02_04_01Rule003SqrtOfXPowerSumRewritingZeroCoefficients_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_04_01Rule003SqrtOfXPowerSumRewritingZeroCoefficients.heads rubi01_02_04_01Rule003SqrtOfXPowerSumRewritingZeroCoefficients .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_04_01Rule003SqrtOfXPowerSumRewritingZeroCoefficients.heads rubi01_02_04_01Rule003SqrtOfXPowerSumRewritingZeroCoefficients .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_04_01Rule003SqrtOfXPowerSumRewritingZeroCoefficients.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_02_04_01Rule003SqrtOfXPowerSumRewritingZeroCoefficients, rubi01_02_04_01Rule003SqrtOfXPowerSumRewriting] at hc hF ⊢
@@ -60,7 +62,7 @@ def rubi01_02_04_01Rule005OneOverSqrtOfXPowerSumRewritingZeroCoefficients : Calc
 noncomputable def rubi01_02_04_01Rule005OneOverSqrtOfXPowerSumRewritingZeroCoefficients.heads : List HeadSemantics := []
 
 theorem rubi01_02_04_01Rule005OneOverSqrtOfXPowerSumRewritingZeroCoefficients_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_04_01Rule005OneOverSqrtOfXPowerSumRewritingZeroCoefficients.heads rubi01_02_04_01Rule005OneOverSqrtOfXPowerSumRewritingZeroCoefficients .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_04_01Rule005OneOverSqrtOfXPowerSumRewritingZeroCoefficients.heads rubi01_02_04_01Rule005OneOverSqrtOfXPowerSumRewritingZeroCoefficients .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_04_01Rule005OneOverSqrtOfXPowerSumRewritingZeroCoefficients.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_02_04_01Rule005OneOverSqrtOfXPowerSumRewritingZeroCoefficients, rubi01_02_04_01Rule005OneOverSqrtOfXPowerSumRewriting] at hc hF ⊢
@@ -98,7 +100,7 @@ def rubi01_02_04_01Rule008PowerOfXPowerSumRewritingZeroCoefficients : CalculusRu
 noncomputable def rubi01_02_04_01Rule008PowerOfXPowerSumRewritingZeroCoefficients.heads : List HeadSemantics := []
 
 theorem rubi01_02_04_01Rule008PowerOfXPowerSumRewritingZeroCoefficients_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_04_01Rule008PowerOfXPowerSumRewritingZeroCoefficients.heads rubi01_02_04_01Rule008PowerOfXPowerSumRewritingZeroCoefficients .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_04_01Rule008PowerOfXPowerSumRewritingZeroCoefficients.heads rubi01_02_04_01Rule008PowerOfXPowerSumRewritingZeroCoefficients .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_04_01Rule008PowerOfXPowerSumRewritingZeroCoefficients.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_02_04_01Rule008PowerOfXPowerSumRewritingZeroCoefficients, rubi01_02_04_01Rule008PowerOfXPowerSumRewriting] at hc hF ⊢

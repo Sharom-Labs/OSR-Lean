@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules020To040AndUnreleasedRules041To043
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReductionDerivative
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.ReductionFormula
@@ -23,7 +25,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluated.heads rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluated.heads rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluated .complex :=
+theorem rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluated.heads rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 end

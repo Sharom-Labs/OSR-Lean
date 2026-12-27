@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSquares
 import OSR.Toolkit.VariableExcludedPoints
 import OSR.Toolkit.VariesQuadratic
@@ -118,8 +120,8 @@ theorem rubi01_02_02_03Rule108SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewri
       simp_all)
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_02_03Rule108SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule108SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting.heads rubi01_02_02_03Rule108SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule108SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting.heads]) rubi01_02_02_03Rule108SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting_branch_cuts_thin_complex (.inr rfl)
+theorem rubi01_02_02_03Rule108SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule108SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting.heads rubi01_02_02_03Rule108SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule108SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting.heads]) rubi01_02_02_03Rule108SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting_branch_cuts_thin_complex (.inr rfl)
     fun E => rubi01_02_02_03Rule108SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_02_03Rule108SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting]))
 
@@ -213,8 +215,8 @@ theorem rubi01_02_02_03Rule109SqrtQuarticBinomialOverSqrtQuadraticBinomialRewrit
       simp_all)
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_02_03Rule109SqrtQuarticBinomialOverSqrtQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule109SqrtQuarticBinomialOverSqrtQuadraticBinomialRewriting.heads rubi01_02_02_03Rule109SqrtQuarticBinomialOverSqrtQuadraticBinomialRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule109SqrtQuarticBinomialOverSqrtQuadraticBinomialRewriting.heads]) rubi01_02_02_03Rule109SqrtQuarticBinomialOverSqrtQuadraticBinomialRewriting_branch_cuts_thin_complex (.inr rfl)
+theorem rubi01_02_02_03Rule109SqrtQuarticBinomialOverSqrtQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule109SqrtQuarticBinomialOverSqrtQuadraticBinomialRewriting.heads rubi01_02_02_03Rule109SqrtQuarticBinomialOverSqrtQuadraticBinomialRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule109SqrtQuarticBinomialOverSqrtQuadraticBinomialRewriting.heads]) rubi01_02_02_03Rule109SqrtQuarticBinomialOverSqrtQuadraticBinomialRewriting_branch_cuts_thin_complex (.inr rfl)
     fun E => rubi01_02_02_03Rule109SqrtQuarticBinomialOverSqrtQuadraticBinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_02_03Rule109SqrtQuarticBinomialOverSqrtQuadraticBinomialRewriting]))
 
@@ -282,8 +284,8 @@ theorem rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewri
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting.heads rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting.heads]) rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting.heads rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting.heads]) rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewriting]))
 
 end OSR.Rubi

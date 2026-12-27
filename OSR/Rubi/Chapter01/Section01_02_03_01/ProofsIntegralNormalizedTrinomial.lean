@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
 import OSR.Toolkit.ComplexSquareRoots
@@ -30,8 +31,8 @@ def rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder : Calcu
 noncomputable def rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder.heads : List HeadSemantics := rubi01_02_03_01Rule008TrinomialPowerRewriting.heads
 
 set_option maxHeartbeats 800000 in
-theorem rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder.heads rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder .complex := by
+theorem rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder.heads rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder .complex := by
   refine ⟨by simp [rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder.heads, rubi01_02_03_01Rule008TrinomialPowerRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
@@ -110,6 +111,17 @@ theorem rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder_hol
     generalize (1 + 2 * c * P.pow x n * (b + -1 * s)⁻¹) ^ j = y4 at *
     generalize a ^ j = y5 at *
     field_simp
+
+open OSR.Calculus in
+/-- `rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrderWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder.withConstantsOffCut with id := "integration.rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrderWithConstantsOffCut" }
+
+/-- The heads of `rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrderWithConstantsOffCut`. -/
+noncomputable def rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrderWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder.heads
+
+theorem rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrderWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrderWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrderWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder.heads, rubi01_02_03_01Rule008TrinomialPowerRewriting.heads]) rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder_holds_off_all_cuts
 
 def integralFactoredQuadraticSample (s : String) : ℂ := if s = "b" then -5 else if s = "c" then 6 else if s = "n2" then 2 else 1
 

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules091To116WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.LiteralSubstitution
 
@@ -42,7 +44,7 @@ theorem rubi01_01_02_09Rule115TwoLinearPowersTimesQuadraticBinomialPowerUnevalua
 theorem rubi01_01_02_09Rule115TwoLinearPowersTimesQuadraticBinomialPowerUnevaluated_holds_real : rubi01_01_02_09Rule115TwoLinearPowersTimesQuadraticBinomialPowerUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_02_09Rule115TwoLinearPowersTimesQuadraticBinomialPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_02_09Rule115TwoLinearPowersTimesQuadraticBinomialPowerUnevaluated_holds_complex : rubi01_01_02_09Rule115TwoLinearPowersTimesQuadraticBinomialPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_02_09Rule115TwoLinearPowersTimesQuadraticBinomialPowerUnevaluated_holds_complex : rubi01_01_02_09Rule115TwoLinearPowersTimesQuadraticBinomialPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_09Rule115TwoLinearPowersTimesQuadraticBinomialPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -62,7 +64,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi01_01_02_09Rule116TwoLinearPowersTimesPowerOfQuadraticBinomialInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_02_09Rule116TwoLinearPowersTimesPowerOfQuadraticBinomialInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi01_01_02_09Rule116TwoLinearPowersTimesPowerOfQuadraticBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_02_09Rule116TwoLinearPowersTimesPowerOfQuadraticBinomialInLinearSubstitution .complex :=
+theorem rubi01_01_02_09Rule116TwoLinearPowersTimesPowerOfQuadraticBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_02_09Rule116TwoLinearPowersTimesPowerOfQuadraticBinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end

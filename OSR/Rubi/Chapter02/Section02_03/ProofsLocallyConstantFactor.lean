@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedConstantFactor
 public import OSR.Rubi.Chapter02.Section02_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.ReductionExponent
 
 @[expose] public section
@@ -45,7 +47,7 @@ theorem rubi02_03Rule054ExpPowerTimesPowerOfBinomialInExpRewriting_holds_of_laws
 theorem rubi02_03Rule054ExpPowerTimesPowerOfBinomialInExpRewriting_holds_real : rubi02_03Rule054ExpPowerTimesPowerOfBinomialInExpRewriting.HoldsForAllExponents .real :=
   rubi02_03Rule054ExpPowerTimesPowerOfBinomialInExpRewriting_holds_of_laws (InterpretationLaws.real) (ExponentialBaseLaws.real .none)
 
-theorem rubi02_03Rule054ExpPowerTimesPowerOfBinomialInExpRewriting_holds_complex : rubi02_03Rule054ExpPowerTimesPowerOfBinomialInExpRewriting.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule054ExpPowerTimesPowerOfBinomialInExpRewriting_holds_complex : rubi02_03Rule054ExpPowerTimesPowerOfBinomialInExpRewriting.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F", "G"] ["e", "h"] (by decide) <|
   rubi02_03Rule054ExpPowerTimesPowerOfBinomialInExpRewriting_holds_of_laws (InterpretationLaws.complex) (ExponentialBaseLaws.complex .none)
 
 theorem rubi02_03Rule103FunctionTimesExpPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -182,12 +184,14 @@ theorem rubi02_03Rule103FunctionTimesExpPowerRewriting_branch_cuts_thin_complex 
     linear_combination v * hn'
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi02_03Rule103FunctionTimesExpPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule103FunctionTimesExpPowerRewriting.heads rubi02_03Rule103FunctionTimesExpPowerRewriting .complex := by
+theorem rubi02_03Rule103FunctionTimesExpPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule103FunctionTimesExpPowerRewriting.heads rubi02_03Rule103FunctionTimesExpPowerRewriting .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule103FunctionTimesExpPowerRewriting.heads], fun E hE => ⟨rubi02_03Rule103FunctionTimesExpPowerRewriting_branch_cuts_thin_complex E hE, ?_⟩⟩
   refine rubi02_03Rule103FunctionTimesExpPowerRewriting_holds_of_laws (F' := undefinedOnBranchCutsOf rubi02_03Rule103FunctionTimesExpPowerRewriting.body
     rubi02_03Rule103FunctionTimesExpPowerRewriting.offCutComplex) (InterpretationLaws.complexWithHeads E) (.complex E) ?_
   refine restrictedIntegrandHasValueAndPowers_complex E _ _ rubi02_03Rule103FunctionTimesExpPowerRewriting.offCutComplex [] _ ?_
   simp [rubi02_03Rule103FunctionTimesExpPowerRewriting]
+
+theorem rubi02_03Rule103FunctionTimesExpPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule103FunctionTimesExpPowerRewriting.heads rubi02_03Rule103FunctionTimesExpPowerRewriting .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["v0", "v1", "w0", "w1"] (by decide) rubi02_03Rule103FunctionTimesExpPowerRewriting_holds_off_all_cuts
 
 theorem rubi02_03Rule104FunctionTimesExpPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
     (B : ExponentialBaseLaws I P) {F' : Expr}
@@ -326,11 +330,13 @@ theorem rubi02_03Rule104FunctionTimesExpPowerRewriting_branch_cuts_thin_complex 
     linear_combination v * hn'
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi02_03Rule104FunctionTimesExpPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule104FunctionTimesExpPowerRewriting.heads rubi02_03Rule104FunctionTimesExpPowerRewriting .complex := by
+theorem rubi02_03Rule104FunctionTimesExpPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule104FunctionTimesExpPowerRewriting.heads rubi02_03Rule104FunctionTimesExpPowerRewriting .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule104FunctionTimesExpPowerRewriting.heads], fun E hE => ⟨rubi02_03Rule104FunctionTimesExpPowerRewriting_branch_cuts_thin_complex E hE, ?_⟩⟩
   refine rubi02_03Rule104FunctionTimesExpPowerRewriting_holds_of_laws (F' := undefinedOnBranchCutsOf rubi02_03Rule104FunctionTimesExpPowerRewriting.body
     rubi02_03Rule104FunctionTimesExpPowerRewriting.offCutComplex) (InterpretationLaws.complexWithHeads E) (.complex E) ?_
   refine restrictedIntegrandHasValueAndPowers_complex E _ _ rubi02_03Rule104FunctionTimesExpPowerRewriting.offCutComplex [] _ ?_
   simp [rubi02_03Rule104FunctionTimesExpPowerRewriting]
+
+theorem rubi02_03Rule104FunctionTimesExpPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule104FunctionTimesExpPowerRewriting.heads rubi02_03Rule104FunctionTimesExpPowerRewriting .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F", "G"] ["v0", "v1", "w0", "w1"] (by decide) rubi02_03Rule104FunctionTimesExpPowerRewriting_holds_off_all_cuts
 
 end OSR.Rubi

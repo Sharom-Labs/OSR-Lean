@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules005To041AndVersion4_16Rule006
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowerOfPower
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.EulerShiftCovers
@@ -93,8 +95,8 @@ def rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionSmallE
 /-- The heads `rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionSmallExponents` uses, with their registered meanings. -/
 def rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionSmallExponents.heads : List HeadSemantics := []
 
-theorem rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable_holds_real : rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable.heads .real := by
-  refine holdsForAllExponentsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable.heads]) (fun E env hc ⟨t, ht⟩ => ?_) fun E => ?_
+theorem rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable_holds_real : rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable.heads .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable.heads]) (fun E env hc ⟨t, ht⟩ => ?_) fun E => ?_
   · have L := InterpretationLaws.realWithHeads E
     have hc := L.allConditionsHold_of_conditions hc
     have h := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 ht.self_of_nhds
@@ -128,7 +130,7 @@ theorem rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionSm
   read_rule at hc
   exact isPowerOfPowerAt_real_of_small_exponent n0 (hc.1.elim le_of_lt fun h => h.ge) (hc.2.elim le_of_lt fun h => h.ge) hn hs
 
-theorem rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionSmallExponents_holds_complex : rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionSmallExponents.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionSmallExponents.heads .complex := by
+theorem rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionSmallExponents_holds_complex : rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionSmallExponents.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionSmallExponents.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionSmallExponents.heads], fun E _ => ⟨?_, ?_⟩⟩
   · refine branchCutsAreThin_of_defined_near_and_varying fun env hc t hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -147,7 +149,7 @@ def rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionSquare
   if v = "n" then 2 else if v = "n2" then 4 else if v = "m" then 0 else if v = "b" then 0 else if v = "c" then 0 else 1
 
 /-- Over ℂ at `n = 2`, `n2 = 4`, `m = 0`, `b = 0`, `c = 0`, all other parameters 1 and `x = i`: the integrand has a value, but `y = x^n` is `-1`, and the new integrand contains `(-1)^(-1/2)`, which has none. -/
-theorem rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable_not_holds_complex : ¬rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable.heads .complex := fun h => by
+theorem rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable_not_holds_complex : ¬rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| fun h => by
   have L := InterpretationLaws.complexWithHeads (functionsEqualOne ℂ)
   refine not_substitutionHoldsForAllExponents_of_new_integrand_undefined (x := "x") rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionSquareSample Complex.I (fun k hk => ?_) ?_ (fun h => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)
   · simp only [rubi01_02_03_02Version4_16Rule006XPowerTimesTrinomialPowerSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk

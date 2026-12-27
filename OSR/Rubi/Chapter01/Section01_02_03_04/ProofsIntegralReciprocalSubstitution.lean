@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules003To114AndVersion4_16Rules079To080
 public import OSR.Toolkit.IntegralCutPointInstances
 public import OSR.Toolkit.IntegralScaledPolynomialInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralReciprocalOrders
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.SubstitutionDomain
@@ -25,7 +27,7 @@ def rubi01_02_03_04Rule080XPowerTimesTwoBinomialPowersSubstitutionIntegralXOrder
 noncomputable def rubi01_02_03_04Rule080XPowerTimesTwoBinomialPowersSubstitutionIntegralXOrders.heads : List HeadSemantics := rubi01_02_03_04Rule080XPowerTimesTwoBinomialPowersSubstitution.heads
 
 theorem rubi01_02_03_04Rule080XPowerTimesTwoBinomialPowersSubstitutionIntegralXOrders_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule080XPowerTimesTwoBinomialPowersSubstitutionIntegralXOrders.heads rubi01_02_03_04Rule080XPowerTimesTwoBinomialPowersSubstitutionIntegralXOrders .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule080XPowerTimesTwoBinomialPowersSubstitutionIntegralXOrders.heads rubi01_02_03_04Rule080XPowerTimesTwoBinomialPowersSubstitutionIntegralXOrders .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule080XPowerTimesTwoBinomialPowersSubstitutionIntegralXOrders.heads, rubi01_02_03_04Rule080XPowerTimesTwoBinomialPowersSubstitution.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide)
@@ -70,7 +72,7 @@ def rubi01_02_03_04Rule079XPowerTimesBinomialPowerTimesTrinomialPowerSubstitutio
 noncomputable def rubi01_02_03_04Rule079XPowerTimesBinomialPowerTimesTrinomialPowerSubstitutionIntegralXOrders.heads : List HeadSemantics := rubi01_02_03_04Rule079XPowerTimesBinomialPowerTimesTrinomialPowerSubstitution.heads
 
 theorem rubi01_02_03_04Rule079XPowerTimesBinomialPowerTimesTrinomialPowerSubstitutionIntegralXOrders_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule079XPowerTimesBinomialPowerTimesTrinomialPowerSubstitutionIntegralXOrders.heads rubi01_02_03_04Rule079XPowerTimesBinomialPowerTimesTrinomialPowerSubstitutionIntegralXOrders .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule079XPowerTimesBinomialPowerTimesTrinomialPowerSubstitutionIntegralXOrders.heads rubi01_02_03_04Rule079XPowerTimesBinomialPowerTimesTrinomialPowerSubstitutionIntegralXOrders .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule079XPowerTimesBinomialPowerTimesTrinomialPowerSubstitutionIntegralXOrders.heads, rubi01_02_03_04Rule079XPowerTimesBinomialPowerTimesTrinomialPowerSubstitution.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide)

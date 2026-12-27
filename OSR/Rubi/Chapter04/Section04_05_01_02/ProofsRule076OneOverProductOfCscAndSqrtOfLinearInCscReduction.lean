@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 public import OSR.Toolkit.CosecantReduction
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.SymbolicDerivative.RealLaws
@@ -143,7 +145,7 @@ theorem rubi04_05_01_02Rule076OneOverProductOfCscAndSqrtOfLinearInCscReductionLi
 theorem rubi04_05_01_02Rule076OneOverProductOfCscAndSqrtOfLinearInCscReductionListCopy_holds_real : rubi04_05_01_02Rule076OneOverProductOfCscAndSqrtOfLinearInCscReductionListCopy.HoldsForAllExponents .real :=
     rubi04_05_01_02Rule076OneOverProductOfCscAndSqrtOfLinearInCscReductionListCopy_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi04_05_01_02Rule076OneOverProductOfCscAndSqrtOfLinearInCscReductionListCopy_holds_complex : rubi04_05_01_02Rule076OneOverProductOfCscAndSqrtOfLinearInCscReductionListCopy.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_02Rule076OneOverProductOfCscAndSqrtOfLinearInCscReductionListCopy_holds_complex : rubi04_05_01_02Rule076OneOverProductOfCscAndSqrtOfLinearInCscReductionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_05_01_02Rule076OneOverProductOfCscAndSqrtOfLinearInCscReductionListCopy_holds_of_laws InterpretationLaws.complex .complex
 
 end

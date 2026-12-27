@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_05.StatedRule019
 public import OSR.Toolkit.LinearCombination
 
@@ -69,7 +70,7 @@ theorem rubi01_02_03_05Rule019PolynomialOverTrinomialExpansionAnyCoefficients_ho
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_05Rule019PolynomialOverTrinomialExpansionAnyCoefficients.heads, Heads.isPolynomial],
     fun E _ => rubi01_02_03_05Rule019PolynomialOverTrinomialExpansionAnyCoefficients_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_03_05Rule019PolynomialOverTrinomialExpansionAnyCoefficients_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule019PolynomialOverTrinomialExpansionAnyCoefficients.heads rubi01_02_03_05Rule019PolynomialOverTrinomialExpansionAnyCoefficients .complex :=
+theorem rubi01_02_03_05Rule019PolynomialOverTrinomialExpansionAnyCoefficients_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_05Rule019PolynomialOverTrinomialExpansionAnyCoefficients.heads rubi01_02_03_05Rule019PolynomialOverTrinomialExpansionAnyCoefficients .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_05Rule019PolynomialOverTrinomialExpansionAnyCoefficients.heads, Heads.isPolynomial],
     fun E _ => rubi01_02_03_05Rule019PolynomialOverTrinomialExpansionAnyCoefficients_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

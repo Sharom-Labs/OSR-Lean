@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To076
 public import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.PowerSplit
@@ -61,8 +62,19 @@ theorem rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWith
 theorem rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale_holds_real : rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale.HoldsForAllExponents .real :=
   rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale_holds_of_laws InterpretationLaws.real PositiveScaleLaws.real inv_pos_real
 
-theorem rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale_holds_complex : rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale.HoldsForAllExponents .complex :=
+theorem rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale_holds_off_all_cuts : rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale.HoldsOffAllCuts .complex :=
   rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale_holds_of_laws InterpretationLaws.complex PositiveScaleLaws.complex inv_pos_complex
+
+open OSR.Calculus in
+/-- `rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScaleWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale.withConstantsOffCut with id := "integration.rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScaleWithConstantsOffCut" }
+
+/-- The heads of `rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScaleWithConstantsOffCut`. -/
+noncomputable def rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScaleWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
+
+theorem rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScaleWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScaleWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScaleWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale_holds_off_all_cuts
 
 /-- Join a power with a power of its scaled base, permitting arbitrary orders for a positive scale. -/
 def rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale : CalculusRule := { rubi01_04_01Rule034TwoFunctionPowersRewriting with
@@ -93,7 +105,18 @@ theorem rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale_holds_of_laws
 theorem rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale_holds_real : rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale.HoldsForAllExponents .real :=
   rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale_holds_of_laws InterpretationLaws.real PositiveScaleLaws.real
 
-theorem rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale_holds_complex : rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale.HoldsForAllExponents .complex :=
+theorem rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale_holds_off_all_cuts : rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale.HoldsOffAllCuts .complex :=
   rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale_holds_of_laws InterpretationLaws.complex PositiveScaleLaws.complex
+
+open OSR.Calculus in
+/-- `rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScaleWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale.withConstantsOffCut with id := "integration.rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScaleWithConstantsOffCut" }
+
+/-- The heads of `rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScaleWithConstantsOffCut`. -/
+noncomputable def rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScaleWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
+
+theorem rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScaleWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScaleWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScaleWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale_holds_off_all_cuts
 
 end OSR.Rubi

@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnreleasedRules024To027AndVersion4_16Rules001To015
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
@@ -81,7 +83,7 @@ theorem rubi01_02_02_02Rule007XPowerTimesQuarticPowerReduction_holds_of_laws (I 
 theorem rubi01_02_02_02Rule007XPowerTimesQuarticPowerReduction_holds_real : rubi01_02_02_02Rule007XPowerTimesQuarticPowerReduction.HoldsForAllExponents .real :=
   rubi01_02_02_02Rule007XPowerTimesQuarticPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real StrictOrderLaws.real
 
-theorem rubi01_02_02_02Rule007XPowerTimesQuarticPowerReduction_holds_complex : rubi01_02_02_02Rule007XPowerTimesQuarticPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi01_02_02_02Rule007XPowerTimesQuarticPowerReduction_holds_complex : rubi01_02_02_02Rule007XPowerTimesQuarticPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_02_02Rule007XPowerTimesQuarticPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex StrictOrderLaws.complex
 
 end
@@ -169,8 +171,10 @@ theorem rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate_hold
 theorem rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate_holds_real : rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real StrictOrderLaws.real
 
-theorem rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate_holds_complex : rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate_holds_off_all_cuts : rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex StrictOrderLaws.complex
+
+theorem rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate_holds_complex : rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -178,12 +182,12 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi01_02_02_02Rule005XPowerTimesQuarticPowerReduction_holds_complex : rubi01_02_02_02Rule005XPowerTimesQuarticPowerReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_02_02_02Rule005XPowerTimesQuarticPowerReduction_holds_complex : rubi01_02_02_02Rule005XPowerTimesQuarticPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate) rfl []
     (by simp [rubi01_02_02_02Rule005XPowerTimesQuarticPowerReduction, rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate]) (by simp)
-    rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate_holds_complex
+    rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_02_02Rule005XPowerTimesQuarticPowerReduction_holds_real : rubi01_02_02_02Rule005XPowerTimesQuarticPowerReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_02_02_02Rule005XPowerTimesQuarticPowerReduction_holds_real : rubi01_02_02_02Rule005XPowerTimesQuarticPowerReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate) rfl []
     (by simp [rubi01_02_02_02Rule005XPowerTimesQuarticPowerReduction, rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate]) (by simp)
-    rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate_holds_real
+    rubi01_02_02_02Rule005XPowerTimesQuarticPowerReductionNondegenerate_holds_real.off_all_cuts_real

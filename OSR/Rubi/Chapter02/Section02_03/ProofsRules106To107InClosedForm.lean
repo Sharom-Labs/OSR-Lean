@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules002To107AndUnreleasedRule094AndVersion4_16Rules002To003
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules022To106AndUnreleasedRule107AndVersion4_16Rules004To030
 public import OSR.Toolkit.ExponentialBase
@@ -103,10 +103,21 @@ theorem rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctio
     rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (ExponentialBaseLaws.real E)
       (derivativeHeadHasItsMeaning_real (by simp [rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm.heads]) hE)⟩
 
-theorem rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm_holds_complex : rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm.HoldsForAllExponentsWithHeads rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm.heads .complex :=
+theorem rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm_holds_off_all_cuts : rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm.HoldsOffAllCutsWithHeads rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm.heads .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm.heads, Heads.derivative], fun E hE =>
     rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E)
       (derivativeHeadHasItsMeaning_complex (by simp [rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm.heads]) hE)⟩
+
+open OSR.Calculus in
+/-- `rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedFormWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm.withConstantsOffCut with id := "integration.rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedFormWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedFormWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedFormWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm.heads
+
+theorem rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedFormWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedFormWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedFormWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm.heads] <;> decide) rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm_holds_off_all_cuts
 
 theorem rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm_holds_real : rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.HoldsForAllExponentsWithHeads rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads, Heads.derivative, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree,
@@ -117,7 +128,7 @@ theorem rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosed
       (hE Heads.polynomialDegree (by simp [rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads]) _ rfl)
       (hE Heads.identicallyEqual (by simp [rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads]) _ rfl)⟩
 
-theorem rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm_holds_complex : rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.HoldsForAllExponentsWithHeads rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads .complex :=
+theorem rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm_holds_off_all_cuts : rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.HoldsOffAllCutsWithHeads rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads, Heads.derivative, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree,
       Heads.identicallyEqual], fun E hE =>
     rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E)
@@ -125,5 +136,16 @@ theorem rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosed
       (hE Heads.polynomialCoefficient (by simp [rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads]) _ rfl)
       (hE Heads.identicallyEqual (by simp [rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads]) _ rfl)⟩
+
+open OSR.Calculus in
+/-- `rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedFormWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.withConstantsOffCut with id := "integration.rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedFormWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedFormWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedFormWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads
+
+theorem rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedFormWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedFormWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedFormWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads] <;> decide) rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm_holds_off_all_cuts
 
 end OSR.Rubi

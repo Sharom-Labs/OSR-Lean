@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules038To050AndVersion4_16Rules001To007WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedVersion4_16Rules025To042WithPowersOfLinear
 public import OSR.Toolkit.PowersOfFunctionsOutOfSums
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.PowersOfXOutOfSums
@@ -66,7 +68,7 @@ theorem rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonInt
 
 theorem rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent_holds_real : rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent.HoldsForAllExponents .real := rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent_holds_of_laws InterpretationLaws.real RootOfNonIntegerPower.real
 
-theorem rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent_holds_complex : rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent.HoldsForAllExponents .complex := rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent_holds_of_laws InterpretationLaws.complex RootOfNonIntegerPower.complex
+theorem rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent_holds_complex : rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent_holds_of_laws InterpretationLaws.complex RootOfNonIntegerPower.complex
 
 /-- For every exponent `n`, off the cut of the power of `c + d * x`. For a constant base, `d = 0`, the exponent is not an integer: with a negative constant, no point is off the cut. -/
 def rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts : CalculusRule := { rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewriting with
@@ -78,8 +80,8 @@ def rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBr
 /-- The heads `rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts` uses, with their registered meanings. -/
 def rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
-theorem rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts_holds_complex : rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_rewriting_of_conditions ⟨rfl, rfl, List.cons_ne_nil _ _⟩ ⟨rfl, rfl, by decide⟩
+theorem rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts_holds_complex : rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_rewriting_of_conditions ⟨rfl, rfl, List.cons_ne_nil _ _⟩ ⟨rfl, rfl, by decide⟩
     (by simp [AllHeadsHaveMeaning, rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.heads]) (fun E _ => ?_) fun E _ env _ x hF hx => ?_
   · refine branchCutsAreThin_of_parameter_ne_zero_or_mem_slitPlane "d" (branchCutsAreThin_of_moves (by decide)) fun env h0 hc v hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -97,13 +99,13 @@ theorem rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFr
 def rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCutsSample : String → ℝ := fun s => if s = "n" ∨ s = "d" ∨ s = "a" ∨ s = "e" ∨ s = "g" then 1 else if s = "c" then -2 else 0
 
 /-- Over ℝ, at `n = d = a = e = g = 1`, `c = -2`, the others `0`, and `x = 1`: the integrand is `-1`, and the new one, with the root of `c + d * x = -1`, has no value. -/
-theorem rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts_not_holds_real : ¬rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.heads .real := by
+theorem rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts_not_holds_real : ¬rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.heads .real := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts_real <| by
   have hP : (PowerExtension.realWithHeads (functionsEqualOne ℝ)).pow = fun u p => u ^ p := rfl
   have hD : ∀ u p : ℝ, (PowerExtension.realWithHeads (functionsEqualOne ℝ)).powDefined u p ↔ 0 < u ∨ (u ≠ 0 ∧ ∃ k : ℤ, p = k) := fun _ _ => Iff.rfl
   have L := InterpretationLaws.realWithHeads (functionsEqualOne ℝ)
   have r1 := (InterpretationLaws.real.root_of_pos 1 one_pos).1
   have r2 := (L.root_sq_eq_and_root_ne_zero ⟨r1, one_ne_zero⟩).2.2.2
-  refine not_holdsForAllExponentsWithHeads_nil_real_of_not_reductionAt (functionsEqualOne ℝ) rfl rfl rfl rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCutsSample (t := 1) ?_ ?_ fun h => ?_
+  refine not_holdsOffAllCutsWithHeads_nil_real_of_not_reductionAt (functionsEqualOne ℝ) rfl rfl rfl rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCutsSample (t := 1) ?_ ?_ fun h => ?_
   · simp [rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts, rubi01_01_01_04Rule041TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCutsSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
   · filter_upwards [lt_mem_nhds (show (0 : ℝ) < 1 by norm_num), gt_mem_nhds (show (1 : ℝ) < 2 by norm_num)] with v hv hv'
     have h2 : -2 + v ≠ 0 := by linarith
@@ -156,7 +158,7 @@ theorem rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewr
 
 theorem rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent_holds_real : rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent.HoldsForAllExponents .real := rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent_holds_of_laws InterpretationLaws.real RootOfNonIntegerPower.real
 
-theorem rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent_holds_complex : rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent.HoldsForAllExponents .complex := rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent_holds_of_laws InterpretationLaws.complex RootOfNonIntegerPower.complex
+theorem rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent_holds_complex : rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingNonIntegerExponent_holds_of_laws InterpretationLaws.complex RootOfNonIntegerPower.complex
 
 /-- For every exponent `n`, off the cut of the power of `c + d * x`. For a constant base, `d = 0`, the exponent is not an integer: with a negative constant, no point is off the cut. -/
 def rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts : CalculusRule := { rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewriting with
@@ -168,8 +170,8 @@ def rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritin
 /-- The heads `rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts` uses, with their registered meanings. -/
 def rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
-theorem rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts_holds_complex : rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_rewriting_of_conditions ⟨rfl, rfl, List.cons_ne_nil _ _⟩ ⟨rfl, rfl, by decide⟩
+theorem rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts_holds_complex : rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_rewriting_of_conditions ⟨rfl, rfl, List.cons_ne_nil _ _⟩ ⟨rfl, rfl, by decide⟩
     (by simp [AllHeadsHaveMeaning, rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.heads]) (fun E _ => ?_) fun E _ env _ x hF hx => ?_
   · refine branchCutsAreThin_of_parameter_ne_zero_or_mem_slitPlane "d" (branchCutsAreThin_of_moves (by decide)) fun env h0 hc v hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -187,13 +189,13 @@ theorem rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewr
 def rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCutsSample : String → ℝ := fun s => if s = "n" ∨ s = "d" ∨ s = "a" ∨ s = "e" ∨ s = "g" then 1 else if s = "c" then -2 else 0
 
 /-- Over ℝ, at `n = d = a = e = g = 1`, `c = -2`, the others `0`, and `x = 1`: the integrand is `-1`, and the new one, with the root of `c + d * x = -1`, has no value. -/
-theorem rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts_not_holds_real : ¬rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.heads .real := by
+theorem rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts_not_holds_real : ¬rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts.heads .real := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts_real <| by
   have hP : (PowerExtension.realWithHeads (functionsEqualOne ℝ)).pow = fun u p => u ^ p := rfl
   have hD : ∀ u p : ℝ, (PowerExtension.realWithHeads (functionsEqualOne ℝ)).powDefined u p ↔ 0 < u ∨ (u ≠ 0 ∧ ∃ k : ℤ, p = k) := fun _ _ => Iff.rfl
   have L := InterpretationLaws.realWithHeads (functionsEqualOne ℝ)
   have r1 := (InterpretationLaws.real.root_of_pos 1 one_pos).1
   have r2 := (L.root_sq_eq_and_root_ne_zero ⟨r1, one_ne_zero⟩).2.2.2
-  refine not_holdsForAllExponentsWithHeads_nil_real_of_not_reductionAt (functionsEqualOne ℝ) rfl rfl rfl rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCutsSample (t := 1) ?_ ?_ fun h => ?_
+  refine not_holdsOffAllCutsWithHeads_nil_real_of_not_reductionAt (functionsEqualOne ℝ) rfl rfl rfl rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCutsSample (t := 1) ?_ ?_ fun h => ?_
   · simp [rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCuts, rubi01_01_01_04Version4_16Rule039TwoLinearPowersOverTwoSqrtsOfLinearRewritingAwayFromBranchCutsSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
   · filter_upwards [lt_mem_nhds (show (0 : ℝ) < 1 by norm_num), gt_mem_nhds (show (1 : ℝ) < 2 by norm_num)] with v hv hv'
     have h2 : -2 + v ≠ 0 := by linarith

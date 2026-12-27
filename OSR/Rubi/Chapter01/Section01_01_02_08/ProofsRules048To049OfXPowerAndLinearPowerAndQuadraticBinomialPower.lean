@@ -5,6 +5,7 @@ public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules039To061WithPower
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Refutations
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules062To085WithPowersOfLinearAndXAndQuadraticBinomial
 import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules087To106WithPowersOfLinearAndQuadraticBinomial
 import OSR.Toolkit.ReductionFormula
@@ -54,38 +55,6 @@ theorem rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
 
 /-- The same constants over `ℂ`. -/
 theorem rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting_not_holds_complex : ¬rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.HoldsForAllExponents .complex := by
-  intro h
-  let env : String → ℂ := fun s => if s = "a" then 0 else if s = "c" then 0 else
-    if s = "n" then -1 else if s = "p" then 3 / 2 else 1
-  have hcs : ∀ c ∈ rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.conditions,
-      ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c := by
-    simp [rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, env, PowerExtension.complex, FieldInterpretation.complex]
-    refine ⟨⟨2, (intValue?_eq_some_iff _ _).2 (by norm_num), by norm_num⟩,
-      ⟨1, (intValue?_eq_some_iff _ _).2 (by norm_num)⟩, ⟨-1, (intValue?_eq_some_iff _ _).2 (by norm_num)⟩,
-      ⟨1, (intValue?_eq_some_iff _ _).2 ?_⟩, ?_⟩ <;>
-      norm_num [Complex.cpow_neg_one]
-  have hF : ∀ᶠ v in 𝓝 (1 : ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex (Function.update env "x" v)
-      rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.body := by
-    simp [rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting, DefinedWithPowers, evalWithPowers, env, PowerExtension.complex, FieldInterpretation.complex,
-      Function.update]
-    have h0 : ∀ᶠ x in 𝓝 (1 : ℂ), x ∈ Complex.slitPlane :=
-      Complex.isOpen_slitPlane.mem_nhds (by simp)
-    have h1 : ∀ᶠ x in 𝓝 (1 : ℂ), x ^ 2 ∈ Complex.slitPlane :=
-      (continuous_pow 2).continuousAt.eventually (Complex.isOpen_slitPlane.mem_nhds (by simp))
-    exact ⟨⟨h0.mono fun x h => Or.inl h, h0.mono fun x h => Or.inl h⟩,
-      h0.mono fun x h => Or.inr (Or.inl h), h1.mono fun x h => Or.inl h⟩
-  obtain ⟨Φ, hΦ⟩ : ∃ Φ : String → ℂ → ℂ, ∀ i ∈ rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.integrals,
-      HasDerivAt (Φ i.1)
-        (evalWithPowers FieldInterpretation.complex PowerExtension.complex (Function.update env "x" 1) i.2) 1 := by
-    refine ⟨fun _ v => evalWithPowers FieldInterpretation.complex PowerExtension.complex (Function.update env "x" 1)
-      ((rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.integrals.map Prod.snd).headD (.int 0)) * v, fun i hi => ?_⟩
-    obtain rfl := List.mem_singleton.1 hi
-    exact ((hasDerivAt_id' _).const_mul _).congr_deriv (mul_one _)
-  have hG := ((h env hcs 1 hF).2 Φ hΦ).1.self_of_nhds
-  simp [rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, env, PowerExtension.complex, FieldInterpretation.complex,
-    Function.update] at hG
-
-theorem rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting_not_holds_with_principal_values : ¬rubi01_01_02_08Rule048XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.HoldsWithPrincipalValues .complex := by
   intro h
   let env : String → ℂ := fun s => if s = "a" then 0 else if s = "c" then 0 else
     if s = "n" then -1 else if s = "p" then 3 / 2 else 1
@@ -287,7 +256,7 @@ theorem rubi01_01_02_08Rule049XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
 
 theorem rubi01_01_02_08Rule049XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_real : rubi01_01_02_08Rule049XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.HoldsForAllExponents .real := rubi01_01_02_08Rule049XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_02_08Rule049XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : rubi01_01_02_08Rule049XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.HoldsForAllExponents .complex := rubi01_01_02_08Rule049XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_02_08Rule049XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : rubi01_01_02_08Rule049XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_02_08Rule049XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws InterpretationLaws.complex
 
 end
 

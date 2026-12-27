@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCoordinateInstances
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_04_01.ProofsLocallyConstantFactor
 import OSR.Toolkit.AnalyticReductionsWithRetainedCuts
 import OSR.Toolkit.LocallyConstantMonomials
@@ -30,8 +32,8 @@ noncomputable def rubi01_04_01Rule050FunctionTimesBinomialPowerRewritingFlattene
 
 set_option maxHeartbeats 800000 in
 theorem rubi01_04_01Rule050FunctionTimesBinomialPowerRewritingFlattenedBinomialAcrossCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule050FunctionTimesBinomialPowerRewritingFlattenedBinomialAcrossCut.heads rubi01_04_01Rule050FunctionTimesBinomialPowerRewritingFlattenedBinomialAcrossCut .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting_holds_complex
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule050FunctionTimesBinomialPowerRewritingFlattenedBinomialAcrossCut.heads rubi01_04_01Rule050FunctionTimesBinomialPowerRewritingFlattenedBinomialAcrossCut .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_04_01Rule050FunctionTimesBinomialPowerRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   have hh := reduction_holds_retaining_cuts_of_defined (E := E) (ds := rubi01_04_01Rule050FunctionTimesBinomialPowerRewritingFlattenedBinomialAcrossCut.conditions)
@@ -65,8 +67,8 @@ noncomputable def rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewrit
 
 set_option maxHeartbeats 800000 in
 theorem rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewritingFlattenedBinomialAcrossCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewritingFlattenedBinomialAcrossCut.heads rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewritingFlattenedBinomialAcrossCut .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting_holds_complex
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewritingFlattenedBinomialAcrossCut.heads rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewritingFlattenedBinomialAcrossCut .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   have hh := reduction_holds_retaining_cuts_of_defined (E := E) (ds := rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewritingFlattenedBinomialAcrossCut.conditions)
@@ -104,8 +106,8 @@ noncomputable def rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewritingFlat
 
 set_option maxHeartbeats 800000 in
 theorem rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewritingFlattenedBinomialAcrossCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewritingFlattenedBinomialAcrossCut.heads rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewritingFlattenedBinomialAcrossCut .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting_holds_complex
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewritingFlattenedBinomialAcrossCut.heads rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewritingFlattenedBinomialAcrossCut .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   have hh := reduction_holds_retaining_cuts_of_defined (E := E) (ds := rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewritingFlattenedBinomialAcrossCut.conditions)

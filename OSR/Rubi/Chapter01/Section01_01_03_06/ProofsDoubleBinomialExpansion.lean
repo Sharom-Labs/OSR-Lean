@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedRules001To039
 public import OSR.Toolkit.PowersAsBinomialSums
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -24,11 +26,11 @@ def rubi01_01_03_06Rule004XPowerTimesThreeBinomialPowersUnevaluatedWithDoubleBin
 noncomputable def rubi01_01_03_06Rule004XPowerTimesThreeBinomialPowersUnevaluatedWithDoubleBinomialExpansion.heads : List HeadSemantics := [Heads.binomialSum]
 
 theorem rubi01_01_03_06Rule004XPowerTimesThreeBinomialPowersUnevaluatedWithDoubleBinomialExpansion_holds_real :
-    rubi01_01_03_06Rule004XPowerTimesThreeBinomialPowersUnevaluatedWithDoubleBinomialExpansion.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule004XPowerTimesThreeBinomialPowersUnevaluatedWithDoubleBinomialExpansion.heads .real :=
-  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+    rubi01_01_03_06Rule004XPowerTimesThreeBinomialPowersUnevaluatedWithDoubleBinomialExpansion.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule004XPowerTimesThreeBinomialPowersUnevaluatedWithDoubleBinomialExpansion.heads .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomialSum {}
 
 theorem rubi01_01_03_06Rule004XPowerTimesThreeBinomialPowersUnevaluatedWithDoubleBinomialExpansion_holds_complex :
-    rubi01_01_03_06Rule004XPowerTimesThreeBinomialPowersUnevaluatedWithDoubleBinomialExpansion.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule004XPowerTimesThreeBinomialPowersUnevaluatedWithDoubleBinomialExpansion.heads .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+    rubi01_01_03_06Rule004XPowerTimesThreeBinomialPowersUnevaluatedWithDoubleBinomialExpansion.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule004XPowerTimesThreeBinomialPowersUnevaluatedWithDoubleBinomialExpansion.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomialSum {}
 
 end OSR.Rubi

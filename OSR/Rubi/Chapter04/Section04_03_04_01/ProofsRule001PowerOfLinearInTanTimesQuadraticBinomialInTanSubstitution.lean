@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_03_04_01.StatedRules001To015
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.Tangent
@@ -253,8 +255,10 @@ theorem rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubst
 theorem rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate_holds_real : rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate.HoldsForAllExponents .real :=
   rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.hasDerivAt_real_fieldInterpretation_tan_linear
 
-theorem rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate_holds_complex : rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate_holds_off_all_cuts : rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.hasDerivAt_complex_fieldInterpretation_tan_linear
+
+theorem rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate_holds_complex : rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -278,8 +282,8 @@ theorem OSR.Rubi.rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialI
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitution_holds_complex : rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitution.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "f")) (.int 0))]
+theorem OSR.Rubi.rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitution_holds_complex : rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "f")) (.int 0))]
     (by simp [rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitution, rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.var "b") (.int 0)) (by simp [rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitution])
@@ -292,10 +296,10 @@ theorem OSR.Rubi.rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialI
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate_holds_complex
+    rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitution_holds_real : rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitution.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "f")) (.int 0))]
+theorem OSR.Rubi.rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitution_holds_real : rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitution.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "f")) (.int 0))]
     (by simp [rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitution, rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.var "b") (.int 0)) (by simp [rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitution])
@@ -307,7 +311,7 @@ theorem OSR.Rubi.rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialI
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate_holds_real
+    rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitution_holds_real_integer_exponents : rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitution.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_03_04_01Rule001PowerOfLinearInTanTimesQuadraticBinomialInTanSubstitutionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "f")) (.int 0))]

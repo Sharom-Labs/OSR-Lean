@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03.Lemmas
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.IntegerLiterals

@@ -11,7 +11,7 @@ Lemmas for the variants of rules such as `u(x) (a F(y)^p + b F(y)^q)^n` and `(c 
 * `pos_of_noninteger_power`: over ℝ a power with an exponent that is not an integer has a value only for a positive base;
 * `RootOfNonIntegerPower`: over ℝ and ℂ such a base has a square root;
 * `functionsOfArgument`: the functions of `x` in a rule, chosen for a counterexample;
-* `holdsForAllExponentsWithHeads_awayFromBranchCuts_rewriting_of_conditions`: a rule that rewrites the integrand, from the equality of the two integrands
+* `holdsOffAllCutsWithHeads_awayFromBranchCuts_rewriting_of_conditions`: a rule that rewrites the integrand, from the equality of the two integrands
   off the cuts and under the conditions of the rule.
 -/
 
@@ -49,7 +49,7 @@ theorem RootOfNonIntegerPower.complex : RootOfNonIntegerPower FieldInterpretatio
   root_defined_of_mem_slitPlane (h.resolve_right fun h1 => hp h1.2)
 
 /-- A rule that rewrites the integrand, where the two integrands are equal under the conditions and off the cuts. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_rewriting_of_conditions {hs : List HeadSemantics} {r : CalculusRule} {n : String} {H : Expr}
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_rewriting_of_conditions {hs : List HeadSemantics} {r : CalculusRule} {n : String} {H : Expr}
     (hr : r.shape = .antiderivRec ∧ r.excluded = [] ∧ r.offCutComplex ≠ []) (hi : r.integrals = [(n, H)] ∧ r.result = .var n ∧ n ≠ r.x)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
@@ -62,8 +62,8 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_rewriting_of_conditions
       TermIsDefined (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env r.x t) H ∧
         exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env r.x t) H =
           exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env r.x t) r.body) :
-    r.HoldsForAllExponentsWithHeads hs .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point hr hsup hthin fun E hE env hc t hF hcut => by
+    r.HoldsOffAllCutsWithHeads hs .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point hr hsup hthin fun E hE env hc t hF hcut => by
     obtain ⟨h1, h2⟩ := h E hE env hc t hF hcut
     rw [hi.1, hi.2.1]
     refine ⟨fun _ => 0, fun _ => 1, 0, fun v z => ?_, hasDerivAt_const _ _, fun i hi => ?_, fun z => trivial, ?_⟩

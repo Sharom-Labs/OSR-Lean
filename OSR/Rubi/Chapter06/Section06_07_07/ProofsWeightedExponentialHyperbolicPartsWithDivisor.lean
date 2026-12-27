@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.LinearCombination
 
 @[expose] public section
@@ -67,7 +69,7 @@ theorem rubi06_07_07Rule039XPowerTimesExpTimesSinhReductionWithPartsDivisor_hold
     rubi06_07_07Rule039XPowerTimesExpTimesSinhReductionWithPartsDivisor_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_07_07Rule039XPowerTimesExpTimesSinhReductionWithPartsDivisor_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule039XPowerTimesExpTimesSinhReductionWithPartsDivisor.heads rubi06_07_07Rule039XPowerTimesExpTimesSinhReductionWithPartsDivisor .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule039XPowerTimesExpTimesSinhReductionWithPartsDivisor.heads rubi06_07_07Rule039XPowerTimesExpTimesSinhReductionWithPartsDivisor .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule039XPowerTimesExpTimesSinhReductionWithPartsDivisor.heads], fun E _ =>
     rubi06_07_07Rule039XPowerTimesExpTimesSinhReductionWithPartsDivisor_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -112,7 +114,7 @@ theorem rubi06_07_07Rule040XPowerTimesExpTimesCoshReductionWithPartsDivisor_hold
     rubi06_07_07Rule040XPowerTimesExpTimesCoshReductionWithPartsDivisor_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_07_07Rule040XPowerTimesExpTimesCoshReductionWithPartsDivisor_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule040XPowerTimesExpTimesCoshReductionWithPartsDivisor.heads rubi06_07_07Rule040XPowerTimesExpTimesCoshReductionWithPartsDivisor .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule040XPowerTimesExpTimesCoshReductionWithPartsDivisor.heads rubi06_07_07Rule040XPowerTimesExpTimesCoshReductionWithPartsDivisor .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule040XPowerTimesExpTimesCoshReductionWithPartsDivisor.heads], fun E _ =>
     rubi06_07_07Rule040XPowerTimesExpTimesCoshReductionWithPartsDivisor_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

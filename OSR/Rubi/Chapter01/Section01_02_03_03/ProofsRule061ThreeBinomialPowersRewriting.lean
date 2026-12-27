@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules039To067AndVersion4_16Rules011To012WithPowersOfBinomialAndTrinomial
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.TrinomialToolkit
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
@@ -323,8 +325,10 @@ theorem rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate_holds_of
 theorem rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate_holds_real : rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate.HoldsForAllExponents .real :=
   rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real real_defined_and_pow_add_mul_int
 
-theorem rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate_holds_complex : rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate_holds_off_all_cuts : rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex complex_defined_and_pow_add_mul_int
+
+theorem rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate_holds_complex : rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate_holds_off_all_cuts
 
 end
 
@@ -337,15 +341,15 @@ theorem OSR.Rubi.rubi01_02_03_03Rule061ThreeBinomialPowersRewriting_holds_comple
     (by simp [rubi01_02_03_03Rule061ThreeBinomialPowersRewriting, rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate]) (by simp)
     rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_02_03_03Rule061ThreeBinomialPowersRewriting_holds_complex : rubi01_02_03_03Rule061ThreeBinomialPowersRewriting.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_02_03_03Rule061ThreeBinomialPowersRewriting_holds_complex : rubi01_02_03_03Rule061ThreeBinomialPowersRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate) rfl []
     (by simp [rubi01_02_03_03Rule061ThreeBinomialPowersRewriting, rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate]) (by simp)
-    rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate_holds_complex
+    rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_03_03Rule061ThreeBinomialPowersRewriting_holds_real : rubi01_02_03_03Rule061ThreeBinomialPowersRewriting.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_02_03_03Rule061ThreeBinomialPowersRewriting_holds_real : rubi01_02_03_03Rule061ThreeBinomialPowersRewriting.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate) rfl []
     (by simp [rubi01_02_03_03Rule061ThreeBinomialPowersRewriting, rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate]) (by simp)
-    rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate_holds_real
+    rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_02_03_03Rule061ThreeBinomialPowersRewriting_holds_real_integer_exponents : rubi01_02_03_03Rule061ThreeBinomialPowersRewriting.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_02_03_03Rule061ThreeBinomialPowersRewritingNondegenerate) rfl []

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_08.StatedRules002To026
 public import OSR.Toolkit.PolyLog
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_08.Lemmas
 import OSR.Toolkit.BranchCutPoints
@@ -86,7 +88,7 @@ theorem rubi08_08Rule012PolylogOfLinearOverLinearReduction_holds_real : Calculus
       (Section08_08.hasDerivAt_ln_at_one_sub_real E)⟩
 
 /-- RUBI 8.8 #11, over ℂ. -/
-theorem rubi08_08Rule012PolylogOfLinearOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule012PolylogOfLinearOverLinearReduction.heads rubi08_08Rule012PolylogOfLinearOverLinearReduction .complex :=
+theorem rubi08_08Rule012PolylogOfLinearOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule012PolylogOfLinearOverLinearReduction.heads rubi08_08Rule012PolylogOfLinearOverLinearReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_08Rule012PolylogOfLinearOverLinearReduction.heads, Heads.polyLog],
     fun E hE => rubi08_08Rule012PolylogOfLinearOverLinearReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_08Rule012PolylogOfLinearOverLinearReduction.heads])))
@@ -140,7 +142,7 @@ theorem rubi08_08Rule014LinearPowerTimesPolylogOfLinearReduction_holds_real : Ca
       (Section08_08.hasDerivAt_ln_at_one_sub_real E)⟩
 
 /-- RUBI 8.8 #13, over ℂ. -/
-theorem rubi08_08Rule014LinearPowerTimesPolylogOfLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule014LinearPowerTimesPolylogOfLinearReduction.heads rubi08_08Rule014LinearPowerTimesPolylogOfLinearReduction .complex :=
+theorem rubi08_08Rule014LinearPowerTimesPolylogOfLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule014LinearPowerTimesPolylogOfLinearReduction.heads rubi08_08Rule014LinearPowerTimesPolylogOfLinearReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_08Rule014LinearPowerTimesPolylogOfLinearReduction.heads, Heads.polyLog],
     fun E hE => rubi08_08Rule014LinearPowerTimesPolylogOfLinearReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_08Rule014LinearPowerTimesPolylogOfLinearReduction.heads])))
@@ -201,7 +203,7 @@ theorem rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionNondegenerate_ho
 
 /-- RUBI 8.8 #14 with the added condition, over ℂ. -/
 theorem rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionNondegenerate.heads
-    rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionNondegenerate .complex :=
+    rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionNondegenerate.heads, rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReduction.heads, Heads.polyLog],
     fun E hE => rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
       (PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionNondegenerate.heads, rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReduction.heads])))⟩
@@ -265,8 +267,8 @@ theorem rubi08_08Rule017LinearInLogOfLinearPowerTimesPolylogOfLinearReduction_ho
       (Section08_08.hasDerivAt_ln_at_one_sub_real E)⟩
 
 /-- RUBI 8.8 #15, over ℂ off the branch cut of `ln(f (d + e x)^n)`. -/
-theorem rubi08_08Rule017LinearInLogOfLinearPowerTimesPolylogOfLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule017LinearInLogOfLinearPowerTimesPolylogOfLinearReduction.heads rubi08_08Rule017LinearInLogOfLinearPowerTimesPolylogOfLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero (by decide) (by simp [AllHeadsHaveMeaning, rubi08_08Rule017LinearInLogOfLinearPowerTimesPolylogOfLinearReduction.heads, Heads.polyLog])
+theorem rubi08_08Rule017LinearInLogOfLinearPowerTimesPolylogOfLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule017LinearInLogOfLinearPowerTimesPolylogOfLinearReduction.heads rubi08_08Rule017LinearInLogOfLinearPowerTimesPolylogOfLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero (by decide) (by simp [AllHeadsHaveMeaning, rubi08_08Rule017LinearInLogOfLinearPowerTimesPolylogOfLinearReduction.heads, Heads.polyLog])
     (fun E _ => branchCutsAreThin_mul_linear_pow (by decide) (by decide) (by decide) (by decide)
       (by simp [rubi08_08Rule017LinearInLogOfLinearPowerTimesPolylogOfLinearReduction]) (by simp [rubi08_08Rule017LinearInLogOfLinearPowerTimesPolylogOfLinearReduction]) (by simp [rubi08_08Rule017LinearInLogOfLinearPowerTimesPolylogOfLinearReduction]) (by decide) (by decide))
     fun E hE => rubi08_08Rule017LinearInLogOfLinearPowerTimesPolylogOfLinearReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (LogDerivativeLaws.complex_away_from_log_cut E)
@@ -341,8 +343,8 @@ theorem rubi08_08Rule020XPowerTimesLinearInLogOfLinearPowerTimesPolylogOfLinearR
       (Section08_08.hasDerivAt_ln_at_one_sub_real E)⟩
 
 /-- RUBI 8.8 #18, over ℂ off the branch cut of `ln(f (d + e x)^n)`. -/
-theorem rubi08_08Rule020XPowerTimesLinearInLogOfLinearPowerTimesPolylogOfLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule020XPowerTimesLinearInLogOfLinearPowerTimesPolylogOfLinearReduction.heads rubi08_08Rule020XPowerTimesLinearInLogOfLinearPowerTimesPolylogOfLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero (by decide) (by simp [AllHeadsHaveMeaning, rubi08_08Rule020XPowerTimesLinearInLogOfLinearPowerTimesPolylogOfLinearReduction.heads, Heads.polyLog])
+theorem rubi08_08Rule020XPowerTimesLinearInLogOfLinearPowerTimesPolylogOfLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule020XPowerTimesLinearInLogOfLinearPowerTimesPolylogOfLinearReduction.heads rubi08_08Rule020XPowerTimesLinearInLogOfLinearPowerTimesPolylogOfLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero (by decide) (by simp [AllHeadsHaveMeaning, rubi08_08Rule020XPowerTimesLinearInLogOfLinearPowerTimesPolylogOfLinearReduction.heads, Heads.polyLog])
     (fun E _ => branchCutsAreThin_mul_linear_pow (by decide) (by decide) (by decide) (by decide)
       (by simp [rubi08_08Rule020XPowerTimesLinearInLogOfLinearPowerTimesPolylogOfLinearReduction]) (by simp [rubi08_08Rule020XPowerTimesLinearInLogOfLinearPowerTimesPolylogOfLinearReduction]) (by simp [rubi08_08Rule020XPowerTimesLinearInLogOfLinearPowerTimesPolylogOfLinearReduction]) (by decide) (by decide))
     fun E hE => rubi08_08Rule020XPowerTimesLinearInLogOfLinearPowerTimesPolylogOfLinearReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (LogDerivativeLaws.complex_away_from_log_cut E)

@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter08.Section08_06.Lemmas
 public import OSR.Rubi.Chapter08.Section08_06.StatedRules001To025
 public import OSR.Rubi.Chapter08.Section08_06.StatedRules012To019
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.IntegralFunctionsAffine
@@ -202,19 +204,19 @@ theorem rubi08_06Rule017LinearPowerTimesPolygammaReduction_holds_real : Calculus
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule017LinearPowerTimesPolygammaReduction.heads, Heads.polyGamma], fun E hE =>
     rubi08_06Rule017LinearPowerTimesPolygammaReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (.real (by simp [rubi08_06Rule017LinearPowerTimesPolygammaReduction.heads]) hE) (fun _ => add_one_ne_zero_of_lt_neg_one_real)⟩
 
-theorem rubi08_06Rule001IncompleteGammaClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule001IncompleteGammaClosedForm.heads rubi08_06Rule001IncompleteGammaClosedForm .complex :=
+theorem rubi08_06Rule001IncompleteGammaClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule001IncompleteGammaClosedForm.heads rubi08_06Rule001IncompleteGammaClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_06.incompleteGamma_allHeadsHaveMeaning_complex, fun E hE => rubi08_06Rule001IncompleteGammaClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_06.IncompleteGammaDerivativeLaws.complex hE)
     Section08_06.incompleteGamma_deriv_complex⟩
 
-theorem rubi08_06Rule012LogGammaClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule012LogGammaClosedForm.heads rubi08_06Rule012LogGammaClosedForm .complex :=
+theorem rubi08_06Rule012LogGammaClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule012LogGammaClosedForm.heads rubi08_06Rule012LogGammaClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule012LogGammaClosedForm.heads, Heads.logGamma, Heads.polyGamma], fun E hE =>
     rubi08_06Rule012LogGammaClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (.complex (by simp [rubi08_06Rule012LogGammaClosedForm.heads]) hE) (.complex (by simp [rubi08_06Rule012LogGammaClosedForm.heads]) hE)⟩
 
-theorem rubi08_06Rule013LinearPowerTimesLogGammaReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule013LinearPowerTimesLogGammaReduction.heads rubi08_06Rule013LinearPowerTimesLogGammaReduction .complex :=
+theorem rubi08_06Rule013LinearPowerTimesLogGammaReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule013LinearPowerTimesLogGammaReduction.heads rubi08_06Rule013LinearPowerTimesLogGammaReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule013LinearPowerTimesLogGammaReduction.heads, Heads.logGamma, Heads.polyGamma], fun E hE =>
     rubi08_06Rule013LinearPowerTimesLogGammaReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (.complex (by simp [rubi08_06Rule013LinearPowerTimesLogGammaReduction.heads]) hE) (.complex (by simp [rubi08_06Rule013LinearPowerTimesLogGammaReduction.heads]) hE)⟩
 
-theorem rubi08_06Rule017LinearPowerTimesPolygammaReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule017LinearPowerTimesPolygammaReduction.heads rubi08_06Rule017LinearPowerTimesPolygammaReduction .complex :=
+theorem rubi08_06Rule017LinearPowerTimesPolygammaReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_06Rule017LinearPowerTimesPolygammaReduction.heads rubi08_06Rule017LinearPowerTimesPolygammaReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_06Rule017LinearPowerTimesPolygammaReduction.heads, Heads.polyGamma], fun E hE =>
     rubi08_06Rule017LinearPowerTimesPolygammaReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (.complex (by simp [rubi08_06Rule017LinearPowerTimesPolygammaReduction.heads]) hE) (fun _ => add_one_ne_zero_of_lt_neg_one_complex)⟩
 

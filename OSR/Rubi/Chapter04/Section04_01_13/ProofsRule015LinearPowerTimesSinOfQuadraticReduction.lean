@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_13.StatedRules001To028
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
@@ -192,9 +194,11 @@ theorem rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondeg
 theorem rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate_holds_real : rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate.HoldsForAllExponents .real :=
   rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate_holds_complex : rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate_holds_off_all_cuts : rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate_holds_complex : rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate_holds_off_all_cuts
 
 end
 
@@ -219,8 +223,8 @@ theorem OSR.Rubi.rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListC
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopy_holds_complex : rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopy.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int 0)), (.ne (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "m") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopy_holds_complex : rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int 0)), (.ne (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "m") (.int 1))) (.int 0))]
     (by simp [rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopy, rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e"))) (.int 0)) (by simp [rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopy])
@@ -234,10 +238,10 @@ theorem OSR.Rubi.rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListC
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate_holds_complex
+    rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopy_holds_real : rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopy.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int 0)), (.ne (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "m") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopy_holds_real : rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopy.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int 0)), (.ne (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "m") (.int 1))) (.int 0))]
     (by simp [rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopy, rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e"))) (.int 0)) (by simp [rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopy])
@@ -250,7 +254,7 @@ theorem OSR.Rubi.rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListC
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate_holds_real
+    rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopy_holds_real_integer_exponents : rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopy.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int 0)), (.ne (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "m") (.int 1))) (.int 0))]

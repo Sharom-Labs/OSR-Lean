@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
 public import OSR.Toolkit.PowerIdentities
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReciprocalPowers
 import OSR.Toolkit.SubstitutionDomain
 
@@ -48,7 +50,7 @@ def rubi01_01_03_03Rule003TwoBinomialPowersSubstitutionDefinedInput.heads : List
 theorem rubi01_01_03_03Rule003TwoBinomialPowersSubstitutionDefinedInput_holds_real : rubi01_01_03_03Rule003TwoBinomialPowersSubstitutionDefinedInput.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule003TwoBinomialPowersSubstitutionDefinedInput.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule003TwoBinomialPowersSubstitutionDefinedInput.heads], fun E _ => rubi01_01_03_03Rule003TwoBinomialPowersSubstitutionDefinedInput_holds_of_laws (InterpretationLaws.realWithHeads E) (PowerIdentities.realWithHeads E)⟩
 
-theorem rubi01_01_03_03Rule003TwoBinomialPowersSubstitutionDefinedInput_holds_complex : rubi01_01_03_03Rule003TwoBinomialPowersSubstitutionDefinedInput.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule003TwoBinomialPowersSubstitutionDefinedInput.heads .complex :=
+theorem rubi01_01_03_03Rule003TwoBinomialPowersSubstitutionDefinedInput_holds_complex : rubi01_01_03_03Rule003TwoBinomialPowersSubstitutionDefinedInput.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule003TwoBinomialPowersSubstitutionDefinedInput.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule003TwoBinomialPowersSubstitutionDefinedInput.heads], fun E _ => rubi01_01_03_03Rule003TwoBinomialPowersSubstitutionDefinedInput_holds_of_laws (InterpretationLaws.complexWithHeads E) (PowerIdentities.complexWithHeads E)⟩
 
 end OSR.Rubi

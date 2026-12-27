@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedPolynomialAbsoluteValues
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocallyConstantPowers

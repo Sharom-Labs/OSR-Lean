@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedMonomialRoot
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules002To112AndUnreleasedRules107To108
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.MonomialTower
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantFactor
@@ -108,7 +110,7 @@ theorem rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitutionLargeExponents
   exact ⟨hc.2.2.1, fun v _ h => by simpa using NonintegerPowerImpliesAllPowers.real (env "q")⁻¹ h hc.2.1, hc.1,
     fun v _ h => .inl (Real.rpow_pos_of_pos (h.resolve_right fun h => hc.2.1 h.2) _)⟩
 
-theorem rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitutionLargeExponents_holds_complex : rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitutionLargeExponents.HoldsForAllExponents .complex := by
+theorem rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitutionLargeExponents_holds_complex : rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitutionLargeExponents.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex fun env hc => ?_
   simp only [rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitutionLargeExponents] at hc
   read_rule at hc
@@ -219,7 +221,7 @@ theorem rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitution_holds_real : 
     · exact InterpretationLaws.real.pow.int_defined _ _ y0
     · exact .inl (mul_pos d0 (Real.rpow_pos_of_pos w0 _))
 
-theorem rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitutionSmallExponents_holds_complex : rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitutionSmallExponents.HoldsForAllExponents .complex := by
+theorem rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitutionSmallExponents_holds_complex : rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitutionSmallExponents.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex fun env hc => ?_
   simp only [rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitutionSmallExponents] at hc
   read_rule at hc
@@ -313,7 +315,7 @@ theorem rubi01_01_03_02Rule110XPowerTimesBinomialPowerSubstitution_holds_real : 
   have v0 := pos_of_pow_pos_of_not_even_exponent hq h1 ((mul_pos_iff_of_pos_left c0).1 u0)
   exact ⟨.realWithHeads E (.real c0 v0 q), fun k _ => .realWithHeads E (.real v0 _)⟩
 
-theorem rubi01_01_03_02Rule110XPowerTimesBinomialPowerSubstitutionSmallExponents_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule110XPowerTimesBinomialPowerSubstitutionSmallExponents.heads rubi01_01_03_02Rule110XPowerTimesBinomialPowerSubstitutionSmallExponents .complex := by
+theorem rubi01_01_03_02Rule110XPowerTimesBinomialPowerSubstitutionSmallExponents_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule110XPowerTimesBinomialPowerSubstitutionSmallExponents.heads rubi01_01_03_02Rule110XPowerTimesBinomialPowerSubstitutionSmallExponents .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule110XPowerTimesBinomialPowerSubstitutionSmallExponents.heads, Heads.denominator], fun E hE =>
     rubi01_01_03_02Rule110XPowerTimesBinomialPowerSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (hE Heads.denominator (by simp [rubi01_01_03_02Rule110XPowerTimesBinomialPowerSubstitutionSmallExponents.heads]) _ rfl) fun env hc => ?_⟩
   simp only [rubi01_01_03_02Rule110XPowerTimesBinomialPowerSubstitutionSmallExponents] at hc

@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules002To056
 public import OSR.Toolkit.QuadraticBinomialRuleCopies
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_02.Lemmas
 import OSR.Toolkit.BinomialConditions
 import OSR.Toolkit.BinomialPowerRecurrences
@@ -142,7 +144,7 @@ theorem rubi01_01_02_03Rule017TwoQuadraticBinomialPowersReduction_holds_real : r
   rubi01_01_02_03Rule017TwoQuadraticBinomialPowersReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
 theorem rubi01_01_02_03Rule017TwoQuadraticBinomialPowersReduction_holds_complex : rubi01_01_02_03Rule017TwoQuadraticBinomialPowersReduction.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_03Rule017TwoQuadraticBinomialPowersReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -156,8 +158,8 @@ variable [CharZero 𝕜]
 
 /-- 1.1.2.3 #16: at `a = d = 0`, `b = c = 1`, `p = -3/2`, `q = -1` and `x = 1` the integrand is a
 power of `1`, but the result divides by `a c`. -/
-theorem rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm_not_holds_real : ¬rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm.HoldsForAllExponents .real := by
-  show ¬rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormCopy.HoldsForAllExponents .real
+theorem rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm_not_holds_real : ¬rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm.HoldsForAllExponents .real := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts_real <| by
+  show ¬rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormCopy.HoldsOffAllCuts .real
   intro h
   let env : String → ℝ := fun s => if s = "a" ∨ s = "d" then 0 else if s = "p" then -3 / 2 else if
     s = "q" then -1 else 1
@@ -180,8 +182,8 @@ theorem rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm_not_holds_rea
   exact Section01_01_02.neg_one_not_nonneg_integer hG
 
 /-- The same constants over `ℂ`. -/
-theorem rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm.HoldsForAllExponents .complex := by
-  show ¬rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormCopy.HoldsForAllExponents .complex
+theorem rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
+  show ¬rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormCopy.HoldsOffAllCuts .complex
   intro h
   let env : String → ℂ := fun s => if s = "a" ∨ s = "d" then 0 else if s = "p" then -3 / 2 else if
     s = "q" then -1 else 1
@@ -205,8 +207,8 @@ theorem rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm_not_holds_com
   exact Section01_01_02.neg_one_not_nonneg_integer hG
 
 /-- 1.1.2.3 #18: the same constants. -/
-theorem rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedForm_not_holds_real : ¬rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedForm.HoldsForAllExponents .real := by
-  show ¬rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedFormCopy.HoldsForAllExponents .real
+theorem rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedForm_not_holds_real : ¬rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedForm.HoldsForAllExponents .real := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts_real <| by
+  show ¬rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedFormCopy.HoldsOffAllCuts .real
   intro h
   let env : String → ℝ := fun s => if s = "a" ∨ s = "d" then 0 else if s = "p" then -3 / 2 else 1
   have hcs : ∀ c ∈ rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedFormCopy.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real env c := by
@@ -228,8 +230,8 @@ theorem rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosed
   exact Section01_01_02.neg_one_not_nonneg_integer hG
 
 /-- The same constants over `ℂ`. -/
-theorem rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedForm.HoldsForAllExponents .complex := by
-  show ¬rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedFormCopy.HoldsForAllExponents .complex
+theorem rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedForm.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
+  show ¬rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedFormCopy.HoldsOffAllCuts .complex
   intro h
   let env : String → ℂ := fun s => if s = "a" ∨ s = "d" then 0 else if s = "p" then -3 / 2 else 1
   have hcs : ∀ c ∈ rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedFormCopy.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c :=

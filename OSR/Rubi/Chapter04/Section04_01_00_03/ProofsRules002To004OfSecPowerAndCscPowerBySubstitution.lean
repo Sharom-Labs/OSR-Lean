@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_03.StatedRules001To014
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Lemma
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
@@ -181,7 +183,7 @@ theorem rubi04_01_00_03Rule003CscPowerTimesSecPowerSubstitution_holds_of_laws {ð
 theorem rubi04_01_00_03Rule003CscPowerTimesSecPowerSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_01_00_03Rule003CscPowerTimesSecPowerSubstitution .real :=
   rubi04_01_00_03Rule003CscPowerTimesSecPowerSubstitution_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_01_00_03Rule003CscPowerTimesSecPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_00_03Rule003CscPowerTimesSecPowerSubstitution .complex :=
+theorem rubi04_01_00_03Rule003CscPowerTimesSecPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_00_03Rule003CscPowerTimesSecPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_00_03Rule003CscPowerTimesSecPowerSubstitution_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 theorem rubi04_01_00_03Rule004SecPowerTimesCscPowerSubstitution_holds_of_laws {ð•œ : Type} [RCLike ð•œ] {I : FieldInterpretation ð•œ} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
@@ -244,7 +246,7 @@ theorem rubi04_01_00_03Rule004SecPowerTimesCscPowerSubstitution_holds_of_laws {ð
 theorem rubi04_01_00_03Rule004SecPowerTimesCscPowerSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_01_00_03Rule004SecPowerTimesCscPowerSubstitution .real :=
   rubi04_01_00_03Rule004SecPowerTimesCscPowerSubstitution_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_01_00_03Rule004SecPowerTimesCscPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_00_03Rule004SecPowerTimesCscPowerSubstitution .complex :=
+theorem rubi04_01_00_03Rule004SecPowerTimesCscPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_01_00_03Rule004SecPowerTimesCscPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_00_03Rule004SecPowerTimesCscPowerSubstitution_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end

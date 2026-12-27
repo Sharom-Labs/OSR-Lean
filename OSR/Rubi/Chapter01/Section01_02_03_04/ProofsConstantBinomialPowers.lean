@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedLocallyConstantFactor
 public import OSR.Toolkit.ConstantBinomialPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NestedMonomialPrimitive
 
 @[expose] public noncomputable section
@@ -52,7 +54,7 @@ theorem rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewritingConstantBinom
   refine ⟨hF.mono (fun _ hv => ⟨hv, Or.inl hm⟩), hasDerivAt_monomial_primitive
     (right_ne_zero_of_mul (K.ne_zero _ _ ht.1.1)) hm (hW.congr_deriv (by ring))⟩
 
-theorem rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair_holds_complex : rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair.HoldsForAllExponents .complex := by
+theorem rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair_holds_off_all_cuts : rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair.HoldsOffAllCuts .complex := by
   change AntiderivativeHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _
   intro env hc t hF
   have K := PowerDerivativeLaws.complex
@@ -68,6 +70,8 @@ theorem rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewritingConstantBinom
   rw [mul_zero, add_zero, mul_zero, add_zero] at hW
   refine ⟨hF.mono (fun _ hv => ⟨hv, Or.inl hm⟩), hasDerivAt_monomial_primitive
     (right_ne_zero_of_mul (K.ne_zero _ _ ht.1.1)) hm (hW.congr_deriv (by ring))⟩
+
+theorem rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair_holds_complex : rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair_holds_off_all_cuts
 
 def constantBinomialPairSample (k : String) : ℝ :=
   if k = "n" ∨ k = "n2" then 0 else 1
@@ -86,8 +90,8 @@ def rubi01_02_03_04Version4_16Rule085XPowerTimesTwoBinomialPowersRewritingConsta
 theorem rubi01_02_03_04Version4_16Rule085XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair_holds_real : rubi01_02_03_04Version4_16Rule085XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair.HoldsForAllExponents .real :=
   rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair_holds_real
 
-theorem rubi01_02_03_04Version4_16Rule085XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair_holds_complex : rubi01_02_03_04Version4_16Rule085XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair.HoldsForAllExponents .complex :=
-  rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair_holds_complex
+theorem rubi01_02_03_04Version4_16Rule085XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair_holds_complex : rubi01_02_03_04Version4_16Rule085XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  rubi01_02_03_04Rule095XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair_holds_off_all_cuts
 
 theorem rubi01_02_03_04Version4_16Rule085XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair_instance :
     let r := rubi01_02_03_04Version4_16Rule085XPowerTimesTwoBinomialPowersRewritingConstantBinomialPair

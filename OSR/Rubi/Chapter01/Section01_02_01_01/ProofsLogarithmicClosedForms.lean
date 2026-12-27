@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRule012AndUnreleasedRule015AndVersion4_16Rules004To008
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LogAbs
@@ -24,7 +26,7 @@ def rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCut
 def rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts.heads : List HeadSemantics := rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm.heads
 
 /-- Instance: `b = c = k(b,c) = 1`, at `x = 1`. -/
-theorem rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts.heads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts .complex := by
+theorem rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts.heads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts.heads, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm.heads], fun E _ => ?_⟩
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers, CalculusRule.HoldsAwayFromExcludedPointsWithPowers,
     CalculusRule.HoldsForIntegrandWithPowers, CalculusRule.awayFromBranchCuts, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm]

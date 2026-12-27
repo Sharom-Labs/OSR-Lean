@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.ReductionExponent
 
 @[expose] public section
@@ -91,7 +93,7 @@ theorem rubi06_07_07Rule007ExpTimesSinhPowerReductionNondegenerate_holds_of_laws
 theorem rubi06_07_07Rule007ExpTimesSinhPowerReductionNondegenerate_holds_real : rubi06_07_07Rule007ExpTimesSinhPowerReductionNondegenerate.HoldsForAllExponents .real :=
     rubi06_07_07Rule007ExpTimesSinhPowerReductionNondegenerate_holds_of_laws InterpretationLaws.real .real (.real .none)
 
-theorem rubi06_07_07Rule007ExpTimesSinhPowerReductionNondegenerate_holds_complex : rubi06_07_07Rule007ExpTimesSinhPowerReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi06_07_07Rule007ExpTimesSinhPowerReductionNondegenerate_holds_complex : rubi06_07_07Rule007ExpTimesSinhPowerReductionNondegenerate.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
     rubi06_07_07Rule007ExpTimesSinhPowerReductionNondegenerate_holds_of_laws InterpretationLaws.complex .complex (.complex .none)
 
 end OSR.Rubi

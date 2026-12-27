@@ -1,12 +1,14 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
 public import OSR.SymbolicDerivative.Laws
 public import OSR.Toolkit.BinomialRuleCopies
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_01.Lemmas
 import OSR.SymbolicDerivative.ComplexLaws
@@ -81,8 +83,10 @@ theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate_
 theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate_holds_real : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate_holds_of_laws FieldInterpretation.real FractionalPower.PowerExtension.real FractionalPower.PowerDerivativeLaws.real
 
-theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate_holds_complex : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate_holds_off_all_cuts : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate_holds_of_laws FieldInterpretation.complex FractionalPower.PowerExtension.complex FractionalPower.PowerDerivativeLaws.complex
+
+theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate_holds_complex : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -506,12 +510,12 @@ theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExpone
   rw [← hzs, ← hzA]
   ring
 
-theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExponent_holds_real : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExponent.HoldsForAllExponents .real := by
-  show rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExponentCopy.HoldsForAllExponents .real
+theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExponent_holds_real : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExponent.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
+  show rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExponentCopy.HoldsOffAllCuts .real
   exact rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExponentCopy_lowered_exponent_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExponent_holds_complex : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExponent.HoldsForAllExponents .complex := by
-  show rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExponentCopy.HoldsForAllExponents .complex
+theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExponent_holds_complex : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExponent.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
+  show rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExponentCopy.HoldsOffAllCuts .complex
   exact rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionLoweringExponentCopy_lowered_exponent_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -542,7 +546,7 @@ theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentCa
 theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentCase_holds_real : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentCase.HoldsForAllExponents .real :=
   rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentCase_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentCase_holds_complex : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentCase.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentCase_holds_complex : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentCase.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentCase_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -576,7 +580,7 @@ theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionSplitNumerator
 theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionSplitNumerator_holds_real : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionSplitNumerator.HoldsForAllExponents .real :=
   rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionSplitNumerator_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_pow_add_mul_intCast
 
-theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionSplitNumerator_holds_complex : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionSplitNumerator.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionSplitNumerator_holds_complex : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionSplitNumerator.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionSplitNumerator_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_pow_add_mul_intCast
 
 /-- #83 at `p = 0`, `m = -1`: the logarithm of `x^2`, which is defined on both half-lines. -/
@@ -603,7 +607,7 @@ theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentLo
 /-- Over `ℂ` the antiderivative jumps where `x^2` crosses the cut of the logarithm, for example at
 `x = i`. -/
 theorem rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentLogCase_not_holds_complex :
-    ¬rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentLogCase.HoldsForAllExponents .complex := by
+    ¬rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentLogCase.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "m" then -1 else if s = "p" ∨ s = "n" then 0 else 1
   have hcs : ∀ c ∈ rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentLogCase.conditions,
@@ -639,7 +643,7 @@ theorem rubi01_01_03_02Rule113XPowerTimesPowerOfBinomialInLinearSubstitution_hol
 theorem rubi01_01_03_02Rule113XPowerTimesPowerOfBinomialInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_03_02Rule113XPowerTimesPowerOfBinomialInLinearSubstitution .real :=
   rubi01_01_03_02Rule113XPowerTimesPowerOfBinomialInLinearSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi01_01_03_02Rule113XPowerTimesPowerOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_03_02Rule113XPowerTimesPowerOfBinomialInLinearSubstitution .complex :=
+theorem rubi01_01_03_02Rule113XPowerTimesPowerOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_03_02Rule113XPowerTimesPowerOfBinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_02Rule113XPowerTimesPowerOfBinomialInLinearSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 end
@@ -653,15 +657,15 @@ theorem OSR.Rubi.rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitution_hold
     (by simp [rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitution, rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate]) (by simp)
     rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitution_holds_complex : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitution.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitution_holds_complex : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate) rfl []
     (by simp [rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitution, rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate]) (by simp)
-    rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate_holds_complex
+    rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitution_holds_real : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitution.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitution_holds_real : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitution.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate) rfl []
     (by simp [rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitution, rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate]) (by simp)
-    rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate_holds_real
+    rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitution_holds_real_integer_exponents : rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitution.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionNondegenerate) rfl []

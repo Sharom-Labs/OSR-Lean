@@ -198,7 +198,7 @@ theorem InterpretationLaws.turned (E : HeadInterpretation ℂ) {δ : ℝ} (h0 : 
   · exact fun _ => trivial
   · exact fun _ => trivial
 
-/-- `InterpretationLaws.turned` for the angles that `holdsWithPrincipalValuesWithHeads_of_turned` asks for. -/
+/-- `InterpretationLaws.turned` for the angles that `holdsForAllExponentsWithHeads_of_turned` asks for. -/
 theorem InterpretationLaws.turned_of_pos (E : HeadInterpretation ℂ) {δ : ℝ} (h0 : 0 < δ) (h1 : δ < 1) :
     InterpretationLaws (FieldInterpretation.turned E δ) (PowerExtension.turned E δ) :=
   InterpretationLaws.turned E (by linarith [Real.pi_pos]) (by linarith [Real.pi_gt_three])

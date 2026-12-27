@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedConstantFactor
 public import OSR.Toolkit.IntegralScaleInstances
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Rubi.Chapter02.Section02_03.ProofsConstantFactor
 import OSR.Toolkit.IntegralPowerQuotient
 
@@ -25,8 +27,8 @@ noncomputable def rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting
   rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting.heads
 
 theorem rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewritingIntegralScaleOrder_holds_complex :
-    rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewritingIntegralScaleOrder.HoldsForAllExponentsWithHeads rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewritingIntegralScaleOrder.heads .complex := by
-  obtain ⟨hs, -⟩ := rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting_holds_complex
+    rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewritingIntegralScaleOrder.HoldsForAllExponentsWithHeads rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewritingIntegralScaleOrder.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b"] (by decide) <| by
+  obtain ⟨hs, -⟩ := rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting_holds_off_all_cuts
   refine ⟨hs, fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_integral_power_quotient (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))

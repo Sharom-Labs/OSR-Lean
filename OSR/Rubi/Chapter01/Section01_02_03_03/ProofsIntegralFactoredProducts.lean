@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralFactoredProductInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralFactoredProducts
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantSlope
@@ -25,7 +27,7 @@ def rubi01_02_03_03Rule063ThreeBinomialPowersRewritingIntegralFactoredProduct : 
 noncomputable def rubi01_02_03_03Rule063ThreeBinomialPowersRewritingIntegralFactoredProduct.heads : List HeadSemantics := rubi01_02_03_03Rule063ThreeBinomialPowersRewriting.heads
 
 theorem rubi01_02_03_03Rule063ThreeBinomialPowersRewritingIntegralFactoredProduct_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule063ThreeBinomialPowersRewritingIntegralFactoredProduct.heads rubi01_02_03_03Rule063ThreeBinomialPowersRewritingIntegralFactoredProduct .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule063ThreeBinomialPowersRewritingIntegralFactoredProduct.heads rubi01_02_03_03Rule063ThreeBinomialPowersRewritingIntegralFactoredProduct .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule063ThreeBinomialPowersRewritingIntegralFactoredProduct.heads, rubi01_02_03_03Rule063ThreeBinomialPowersRewriting.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_
@@ -78,7 +80,7 @@ def rubi01_02_03_03Rule062TwoBinomialPowersTimesTrinomialPowerRewritingIntegralF
 noncomputable def rubi01_02_03_03Rule062TwoBinomialPowersTimesTrinomialPowerRewritingIntegralFactoredProduct.heads : List HeadSemantics := rubi01_02_03_03Rule062TwoBinomialPowersTimesTrinomialPowerRewriting.heads
 
 theorem rubi01_02_03_03Rule062TwoBinomialPowersTimesTrinomialPowerRewritingIntegralFactoredProduct_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule062TwoBinomialPowersTimesTrinomialPowerRewritingIntegralFactoredProduct.heads rubi01_02_03_03Rule062TwoBinomialPowersTimesTrinomialPowerRewritingIntegralFactoredProduct .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule062TwoBinomialPowersTimesTrinomialPowerRewritingIntegralFactoredProduct.heads rubi01_02_03_03Rule062TwoBinomialPowersTimesTrinomialPowerRewritingIntegralFactoredProduct .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule062TwoBinomialPowersTimesTrinomialPowerRewritingIntegralFactoredProduct.heads, rubi01_02_03_03Rule062TwoBinomialPowersTimesTrinomialPowerRewriting.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_
@@ -131,7 +133,7 @@ def rubi01_02_03_03Version4_16Rule013BinomialPowerTimesTrinomialPowerRewritingIn
 noncomputable def rubi01_02_03_03Version4_16Rule013BinomialPowerTimesTrinomialPowerRewritingIntegralFactoredProduct.heads : List HeadSemantics := rubi01_02_03_03Version4_16Rule013BinomialPowerTimesTrinomialPowerRewriting.heads
 
 theorem rubi01_02_03_03Version4_16Rule013BinomialPowerTimesTrinomialPowerRewritingIntegralFactoredProduct_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Version4_16Rule013BinomialPowerTimesTrinomialPowerRewritingIntegralFactoredProduct.heads rubi01_02_03_03Version4_16Rule013BinomialPowerTimesTrinomialPowerRewritingIntegralFactoredProduct .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Version4_16Rule013BinomialPowerTimesTrinomialPowerRewritingIntegralFactoredProduct.heads rubi01_02_03_03Version4_16Rule013BinomialPowerTimesTrinomialPowerRewritingIntegralFactoredProduct .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Version4_16Rule013BinomialPowerTimesTrinomialPowerRewritingIntegralFactoredProduct.heads, rubi01_02_03_03Version4_16Rule013BinomialPowerTimesTrinomialPowerRewriting.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_
@@ -183,7 +185,7 @@ def rubi01_02_03_03Version4_16Rule014TwoBinomialPowersRewritingIntegralFactoredP
 noncomputable def rubi01_02_03_03Version4_16Rule014TwoBinomialPowersRewritingIntegralFactoredProduct.heads : List HeadSemantics := rubi01_02_03_03Version4_16Rule014TwoBinomialPowersRewriting.heads
 
 theorem rubi01_02_03_03Version4_16Rule014TwoBinomialPowersRewritingIntegralFactoredProduct_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Version4_16Rule014TwoBinomialPowersRewritingIntegralFactoredProduct.heads rubi01_02_03_03Version4_16Rule014TwoBinomialPowersRewritingIntegralFactoredProduct .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Version4_16Rule014TwoBinomialPowersRewritingIntegralFactoredProduct.heads rubi01_02_03_03Version4_16Rule014TwoBinomialPowersRewritingIntegralFactoredProduct .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Version4_16Rule014TwoBinomialPowersRewritingIntegralFactoredProduct.heads, rubi01_02_03_03Version4_16Rule014TwoBinomialPowersRewriting.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_

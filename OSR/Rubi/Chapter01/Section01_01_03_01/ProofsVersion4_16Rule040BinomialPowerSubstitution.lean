@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules001To056AndVersion4_16Rules002To052
 public import OSR.Toolkit.ReciprocalSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -27,7 +29,7 @@ theorem rubi01_01_03_01Version4_16Rule040BinomialPowerSubstitution_holds_of_laws
 theorem rubi01_01_03_01Version4_16Rule040BinomialPowerSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_03_01Version4_16Rule040BinomialPowerSubstitution .real :=
   rubi01_01_03_01Version4_16Rule040BinomialPowerSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real PowersOfReciprocalsLaw.real
 
-theorem rubi01_01_03_01Version4_16Rule040BinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_03_01Version4_16Rule040BinomialPowerSubstitution .complex :=
+theorem rubi01_01_03_01Version4_16Rule040BinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_03_01Version4_16Rule040BinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_01Version4_16Rule040BinomialPowerSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex PowersOfReciprocalsLaw.complex
 
 end

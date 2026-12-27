@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedEulerShift
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_04_03.ProofsEulerShift
 import OSR.Toolkit.EulerShiftCovers
 import OSR.Toolkit.InverseTangentSubstitution
@@ -15,8 +17,8 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-theorem rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution.heads rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution .real := by
-  refine holdsForAllExponentsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution.heads rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.realWithHeads E
     intro env hc ⟨t, hF⟩
     have hc := L.allConditionsHold_of_conditions hc
@@ -47,8 +49,8 @@ theorem rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionVa
       read_rule at hc hF
       exact ⟨⟨hc.1, hc.2.1⟩, hF.mono fun v h => h.2⟩
 
-theorem rubi01_04_03Rule017PowerOfBinomialInSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule017PowerOfBinomialInSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution.heads rubi01_04_03Rule017PowerOfBinomialInSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution .real := by
-  refine holdsForAllExponentsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule017PowerOfBinomialInSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_04_03Rule017PowerOfBinomialInSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule017PowerOfBinomialInSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution.heads rubi01_04_03Rule017PowerOfBinomialInSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule017PowerOfBinomialInSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.realWithHeads E
     intro env hc ⟨t, hF⟩
     have hc := L.allConditionsHold_of_conditions hc
@@ -81,8 +83,8 @@ theorem rubi01_04_03Rule017PowerOfBinomialInSumOfXAndSqrtQuadraticBinomialSubsti
       read_rule at hc hF
       exact ⟨hc, hF.mono fun v h => h.2⟩
 
-theorem rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution.heads rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution .real := by
-  refine holdsForAllExponentsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution.heads rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.realWithHeads E
     intro env hc ⟨t, hF⟩
     have hc := L.allConditionsHold_of_conditions hc
@@ -123,8 +125,8 @@ theorem rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubst
       read_rule at hc hF
       exact ⟨hc, hF.mono fun v h => h.2⟩
 
-theorem rubi01_04_03Rule022QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule022QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution.heads rubi01_04_03Rule022QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution .real := by
-  refine holdsForAllExponentsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule022QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_04_03Rule022QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule022QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution.heads rubi01_04_03Rule022QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_03Rule022QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.realWithHeads E
     intro env hc ⟨t, hF⟩
     have hc := L.allConditionsHold_of_conditions hc

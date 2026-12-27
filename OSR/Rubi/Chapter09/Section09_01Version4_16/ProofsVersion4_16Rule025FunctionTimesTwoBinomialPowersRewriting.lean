@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_01Version4_16.StatedVersion4_16Rules009To027
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -166,7 +168,7 @@ theorem rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewritingCorrec
   ⟨by simp [AllHeadsHaveMeaning, rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewritingCorrected.heads], fun E _ => rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewritingCorrected_holds_of_laws (.realWithHeads E) Section09_01Version4_16.powersOfConjugateRootsLaw_real fun _ _ hu hv =>
     mul_pos hu (inv_pos.2 (mul_pos hv hv))⟩
 
-theorem rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewritingCorrected.heads rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewritingCorrected .complex :=
+theorem rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewritingCorrected.heads rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewritingCorrected .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewritingCorrected.heads], fun E _ => rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewritingCorrected_holds_of_laws (.complexWithHeads E) Section09_01Version4_16.powersOfConjugateRootsLaw_complex fun u v hu hv => by
     obtain ⟨r, r0, rfl⟩ : ∃ r : ℝ, 0 < r ∧ u = r := ⟨u.re, hu.2.2, Complex.ext rfl hu.2.1⟩
     obtain ⟨q, q0, rfl⟩ : ∃ r : ℝ, 0 < r ∧ v = r := ⟨v.re, hv.2.2, Complex.ext rfl hv.2.1⟩

@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules001To037
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.ReductionScale
 
@@ -120,7 +122,7 @@ theorem rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionDeno
     ⟨excludedPointsAreIsolated_x _ _, rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionDenominatorConditions_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩⟩
 
 theorem rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionDenominatorConditions.heads rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionDenominatorConditions.heads rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionDenominatorConditions.heads, rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReduction.heads], fun E _ =>
     ⟨excludedPointsAreIsolated_x _ _, rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionDenominatorConditions_holds_of_laws (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩⟩
 
@@ -130,7 +132,7 @@ theorem rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReduction_hol
     ⟨excludedPointsAreIsolated_x _ _, rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩⟩
 
 theorem rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReduction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReduction.heads rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReduction .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReduction.heads rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReduction.heads], fun E _ =>
     ⟨excludedPointsAreIsolated_x _ _, rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩⟩
 
@@ -220,7 +222,7 @@ theorem rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionList
     ⟨excludedPointsAreIsolated_x _ _, rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionListCopy_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩⟩
 
 theorem rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionListCopy_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionListCopy.heads rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionListCopy .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionListCopy.heads rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionListCopy .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionListCopy.heads], fun E _ =>
     ⟨excludedPointsAreIsolated_x _ _,
         rubi05_01_06Rule012PowerOfLinearInArcsinOfQuadraticBinomialReductionListCopy_holds_of_laws (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩⟩

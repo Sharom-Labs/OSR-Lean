@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_03_12.StatedRules003To004
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter06.Section06_03_12.ProofsRules003To004OfLinearByReduction

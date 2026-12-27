@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules058To068
 public import OSR.Toolkit.Hypergeometric2F1Calc
 import OSR.FractionalPower.WithExt
@@ -67,7 +68,7 @@ theorem rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormNondegenerate_holds_
   ⟨hypergeometric2F1_allHeadsHaveMeaning_real, fun E hE => rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
     (Hypergeometric2F1DerivativeLaws.real (by simp [rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormNondegenerate.heads, rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedForm.heads]) hE)⟩
 
-theorem rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormNondegenerate.heads rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormNondegenerate .complex :=
+theorem rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormNondegenerate_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormNondegenerate.heads rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormNondegenerate .complex :=
   ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (Hypergeometric2F1DerivativeLaws.complex (by simp [rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormNondegenerate.heads, rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedForm.heads]) hE)⟩
 

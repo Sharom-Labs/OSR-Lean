@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_05_01_04.StatedRules001To024
 import Mathlib.Tactic.TypeStar
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.SubstitutionValues
 
@@ -120,7 +122,7 @@ theorem rubi04_05_01_04Rule009CotPowerTimesPowerOfLinearInCscSubstitution_holds_
 
 /-- Instance: `a=b=d=1, c=π/4, m=2, n=1/2, x=0`. -/
 theorem rubi04_05_01_04Rule009CotPowerTimesPowerOfLinearInCscSubstitution_holds_complex :
-    rubi04_05_01_04Rule009CotPowerTimesPowerOfLinearInCscSubstitution.HoldsForAllExponents .complex :=
+    rubi04_05_01_04Rule009CotPowerTimesPowerOfLinearInCscSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   cot_half_power_substitution_holds InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex root_defined_of_pow_defined_of_not_int_complex
 
 end OSR.Rubi

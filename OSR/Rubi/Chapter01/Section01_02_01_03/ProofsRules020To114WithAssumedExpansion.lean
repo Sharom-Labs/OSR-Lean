@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules020To114WithAssumedExpansion
 public import OSR.Toolkit.AssumedExpansions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,43 +18,43 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi01_02_01_03Rule020TwoLinearPowersOverQuadraticUnevaluatedAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule020TwoLinearPowersOverQuadraticUnevaluatedAssumedExpansion.heads
-    rubi01_02_01_03Rule020TwoLinearPowersOverQuadraticUnevaluatedAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi01_02_01_03Rule020TwoLinearPowersOverQuadraticUnevaluatedAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi01_02_01_03Rule020TwoLinearPowersOverQuadraticUnevaluatedAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule020TwoLinearPowersOverQuadraticUnevaluatedAssumedExpansion.heads
-    rubi01_02_01_03Rule020TwoLinearPowersOverQuadraticUnevaluatedAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi01_02_01_03Rule020TwoLinearPowersOverQuadraticUnevaluatedAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi01_02_01_03Rule025TwoLinearPowersOverQuadraticRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule025TwoLinearPowersOverQuadraticRewritingAssumedExpansion.heads
-    rubi01_02_01_03Rule025TwoLinearPowersOverQuadraticRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi01_02_01_03Rule025TwoLinearPowersOverQuadraticRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi01_02_01_03Rule025TwoLinearPowersOverQuadraticRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule025TwoLinearPowersOverQuadraticRewritingAssumedExpansion.heads
-    rubi01_02_01_03Rule025TwoLinearPowersOverQuadraticRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi01_02_01_03Rule025TwoLinearPowersOverQuadraticRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi01_02_01_03Rule081TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule081TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion.heads
-    rubi01_02_01_03Rule081TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi01_02_01_03Rule081TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi01_02_01_03Rule081TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule081TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion.heads
-    rubi01_02_01_03Rule081TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi01_02_01_03Rule081TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi01_02_01_03Rule083TwoLinearPowersTimesQuadraticPowerRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule083TwoLinearPowersTimesQuadraticPowerRewritingAssumedExpansion.heads
-    rubi01_02_01_03Rule083TwoLinearPowersTimesQuadraticPowerRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi01_02_01_03Rule083TwoLinearPowersTimesQuadraticPowerRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi01_02_01_03Rule083TwoLinearPowersTimesQuadraticPowerRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule083TwoLinearPowersTimesQuadraticPowerRewritingAssumedExpansion.heads
-    rubi01_02_01_03Rule083TwoLinearPowersTimesQuadraticPowerRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi01_02_01_03Rule083TwoLinearPowersTimesQuadraticPowerRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi01_02_01_03Rule114TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule114TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion.heads
-    rubi01_02_01_03Rule114TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi01_02_01_03Rule114TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi01_02_01_03Rule114TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule114TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion.heads
-    rubi01_02_01_03Rule114TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi01_02_01_03Rule114TwoLinearPowersTimesQuadraticPowerUnevaluatedAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 end OSR.Rubi

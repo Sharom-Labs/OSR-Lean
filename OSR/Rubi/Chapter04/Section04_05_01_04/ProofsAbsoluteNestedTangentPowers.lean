@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_04.StatedRules001To024
 public import OSR.Toolkit.RealNestedPowerReduction
 public import OSR.Toolkit.RealTrigProductPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealPowerValues
 
 /-! # Flatten nested tangent and cotangent powers without the positive-base guard. -/
@@ -101,7 +103,7 @@ def rubi04_05_01_04Rule023TanPowerTimesPowerOfLinearInSecRewritingAbsoluteBase :
     (tangentWithReciprocalBase .tan) "e" "p" "m" (tangentWithReciprocalWeight .sec) none
 
 theorem rubi04_05_01_04Rule023TanPowerTimesPowerOfLinearInSecRewritingAbsoluteBase_holds_real :
-    rubi04_05_01_04Rule023TanPowerTimesPowerOfLinearInSecRewritingAbsoluteBase.HoldsForAllExponents .real :=
+    rubi04_05_01_04Rule023TanPowerTimesPowerOfLinearInSecRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   nestedRealPowerReduction_holds _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl
     (tangentWithReciprocalBase_cont .tan (.inl rfl)) (by decide)
 
@@ -122,7 +124,7 @@ def rubi04_05_01_04Rule024CotPowerTimesPowerOfLinearInCscRewritingAbsoluteBase :
     (tangentWithReciprocalBase .cot) "e" "p" "m" (tangentWithReciprocalWeight .csc) none
 
 theorem rubi04_05_01_04Rule024CotPowerTimesPowerOfLinearInCscRewritingAbsoluteBase_holds_real :
-    rubi04_05_01_04Rule024CotPowerTimesPowerOfLinearInCscRewritingAbsoluteBase.HoldsForAllExponents .real :=
+    rubi04_05_01_04Rule024CotPowerTimesPowerOfLinearInCscRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   nestedRealPowerReduction_holds _ _ _ _ _ _ _ (by decide) (by decide) (by decide) rfl rfl rfl
     (tangentWithReciprocalBase_cont .cot (.inr rfl)) (by decide)
 

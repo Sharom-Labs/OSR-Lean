@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter06.Section06_01_13.StatedRules001To024
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombination
 
 @[expose] public section
@@ -49,7 +51,7 @@ theorem rubi06_01_13Rule009LinearTimesSinhOfQuadraticReductionWithQuadraticDivis
     rubi06_01_13Rule009LinearTimesSinhOfQuadraticReductionWithQuadraticDivisor_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_01_13Rule009LinearTimesSinhOfQuadraticReductionWithQuadraticDivisor_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_13Rule009LinearTimesSinhOfQuadraticReductionWithQuadraticDivisor.heads rubi06_01_13Rule009LinearTimesSinhOfQuadraticReductionWithQuadraticDivisor .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_13Rule009LinearTimesSinhOfQuadraticReductionWithQuadraticDivisor.heads rubi06_01_13Rule009LinearTimesSinhOfQuadraticReductionWithQuadraticDivisor .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_13Rule009LinearTimesSinhOfQuadraticReductionWithQuadraticDivisor.heads], fun E _ =>
     rubi06_01_13Rule009LinearTimesSinhOfQuadraticReductionWithQuadraticDivisor_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -80,7 +82,7 @@ theorem rubi06_01_13Rule010LinearTimesCoshOfQuadraticReductionWithQuadraticDivis
     rubi06_01_13Rule010LinearTimesCoshOfQuadraticReductionWithQuadraticDivisor_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_01_13Rule010LinearTimesCoshOfQuadraticReductionWithQuadraticDivisor_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_13Rule010LinearTimesCoshOfQuadraticReductionWithQuadraticDivisor.heads rubi06_01_13Rule010LinearTimesCoshOfQuadraticReductionWithQuadraticDivisor .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_13Rule010LinearTimesCoshOfQuadraticReductionWithQuadraticDivisor.heads rubi06_01_13Rule010LinearTimesCoshOfQuadraticReductionWithQuadraticDivisor .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_01_13Rule010LinearTimesCoshOfQuadraticReductionWithQuadraticDivisor.heads], fun E _ =>
     rubi06_01_13Rule010LinearTimesCoshOfQuadraticReductionWithQuadraticDivisor_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

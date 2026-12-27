@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To012WithPowersOfLinearInArccothOrArctanh
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules019To136
 public import OSR.Toolkit.CutResultLaws
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanLogarithm
 import OSR.Toolkit.ArctanhParts
 import OSR.Toolkit.CutResultSeveral
@@ -22,8 +24,8 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- Off the branch cuts of the logarithms in the result. -/
-theorem rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReductionCopyFrom07_03_01_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReductionCopyFrom07_03_01.heads rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReductionCopyFrom07_03_01 .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReductionCopyFrom07_03_01.heads])
+theorem rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReductionCopyFrom07_03_01_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReductionCopyFrom07_03_01.heads rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReductionCopyFrom07_03_01 .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReductionCopyFrom07_03_01.heads])
     (fun E _ => branchCutsAreThin_of_deriv fun env hc t ht => by
       simp only [rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReductionCopyFrom07_03_01] at hc ht
       read_rule at hc ht ⊢
@@ -105,8 +107,8 @@ theorem rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReductio
     ring⟩
 
 /-- Off the branch cuts of the logarithms in the result. -/
-theorem rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReduction.heads rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReduction.heads])
+theorem rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReduction.heads rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReduction.heads])
     (fun E _ => branchCutsAreThin_of_deriv fun env hc t ht => by
       simp only [rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReduction] at hc ht
       read_rule at hc ht ⊢
@@ -188,8 +190,8 @@ theorem rubi07_03_04Rule003PowerOfLinearInArctanhOverProductOfXAndLinearReductio
     ring⟩
 
 /-- Off the branch cuts of the logarithms in the result. -/
-theorem rubi07_03_04Rule004PowerOfLinearInArccothOverProductOfXAndLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule004PowerOfLinearInArccothOverProductOfXAndLinearReduction.heads rubi07_03_04Rule004PowerOfLinearInArccothOverProductOfXAndLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule004PowerOfLinearInArccothOverProductOfXAndLinearReduction.heads])
+theorem rubi07_03_04Rule004PowerOfLinearInArccothOverProductOfXAndLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule004PowerOfLinearInArccothOverProductOfXAndLinearReduction.heads rubi07_03_04Rule004PowerOfLinearInArccothOverProductOfXAndLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule004PowerOfLinearInArccothOverProductOfXAndLinearReduction.heads])
     (fun E _ => branchCutsAreThin_of_deriv fun env hc t ht => by
       simp only [rubi07_03_04Rule004PowerOfLinearInArccothOverProductOfXAndLinearReduction] at hc ht
       read_rule at hc ht ⊢
@@ -295,8 +297,8 @@ theorem Section07_03_04.ne_zero_of_quadratic_mul_ne_zero {c d e t y : 𝕜} (he 
   ⟨fun h0 => left_ne_zero_of_mul h (by rw [he, h0]; ring), right_ne_zero_of_mul h⟩
 
 /-- Off the branch cut of the logarithm in the result. -/
-theorem rubi07_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanhClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanhClosedForm.heads rubi07_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanhClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanhClosedForm.heads]) (fun E _ => branchCutsAreThin_of_deriv fun env hc t ht => by
+theorem rubi07_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanhClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanhClosedForm.heads rubi07_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanhClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanhClosedForm.heads]) (fun E _ => branchCutsAreThin_of_deriv fun env hc t ht => by
     have ic := InverseFunctionDerivativeLaws.complex_with_heads E
     simp only [rubi07_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanhClosedForm] at hc ht ⊢
     read_rule at hc ht ⊢
@@ -348,8 +350,8 @@ theorem rubi07_03_04Rule019OneOverProductOfQuadraticBinomialAndLinearInArctanhCl
     tauto⟩
 
 /-- Off the branch cut of the logarithm in the result. -/
-theorem rubi07_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccothClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccothClosedForm.heads rubi07_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccothClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccothClosedForm.heads]) (fun E _ => branchCutsAreThin_of_deriv fun env hc t ht => by
+theorem rubi07_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccothClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccothClosedForm.heads rubi07_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccothClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi07_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccothClosedForm.heads]) (fun E _ => branchCutsAreThin_of_deriv fun env hc t ht => by
     have ic := InverseFunctionDerivativeLaws.complex_with_heads E
     simp only [rubi07_03_04Rule020OneOverProductOfQuadraticBinomialAndLinearInArccothClosedForm] at hc ht ⊢
     read_rule at hc ht ⊢

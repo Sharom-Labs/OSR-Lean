@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_05.StatedRules009To024AndVersion4_16Rule010
 public import OSR.Toolkit.LinearCombinationPolynomials
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PolynomialDerivative
 import OSR.Toolkit.PolynomialEvenDivision
@@ -114,7 +116,7 @@ theorem rubi01_02_03_05Rule015PolynomialInXPowerTimesTrinomialPowerReduction_hol
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_03_05Rule015PolynomialInXPowerTimesTrinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_02_03_05Rule015PolynomialInXPowerTimesTrinomialPowerReduction.heads]) _ rfl)⟩⟩
 
-theorem rubi01_02_03_05Rule015PolynomialInXPowerTimesTrinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule015PolynomialInXPowerTimesTrinomialPowerReduction.heads rubi01_02_03_05Rule015PolynomialInXPowerTimesTrinomialPowerReduction .complex :=
+theorem rubi01_02_03_05Rule015PolynomialInXPowerTimesTrinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule015PolynomialInXPowerTimesTrinomialPowerReduction.heads rubi01_02_03_05Rule015PolynomialInXPowerTimesTrinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_05Rule015PolynomialInXPowerTimesTrinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => ⟨excludedPointsAreIsolated_x _ _, rubi01_02_03_05Rule015PolynomialInXPowerTimesTrinomialPowerReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)

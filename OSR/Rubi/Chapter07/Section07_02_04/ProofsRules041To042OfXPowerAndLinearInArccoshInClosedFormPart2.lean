@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_04.StatedRules041To042
 public import OSR.Toolkit.Hypergeometric3F2Calc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.ReductionScale
@@ -106,7 +108,7 @@ theorem rubi07_02_04Rule041XPowerTimesLinearInArccoshOverSqrtQuadraticBinomialCl
   refine (h.congr_of_eventuallyEq (.of_forall fun v => by ring)).congr_deriv ?_
   rw [mul_right_comm (I.root _ 2), mul_inv_cancel₀ s0, one_mul]
 
-theorem rubi07_02_04Rule041XPowerTimesLinearInArccoshOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_04Rule041XPowerTimesLinearInArccoshOverSqrtQuadraticBinomialClosedForm.heads rubi07_02_04Rule041XPowerTimesLinearInArccoshOverSqrtQuadraticBinomialClosedForm .complex :=
+theorem rubi07_02_04Rule041XPowerTimesLinearInArccoshOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_04Rule041XPowerTimesLinearInArccoshOverSqrtQuadraticBinomialClosedForm.heads rubi07_02_04Rule041XPowerTimesLinearInArccoshOverSqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_04Rule041XPowerTimesLinearInArccoshOverSqrtQuadraticBinomialClosedForm.heads, Heads.hypergeometricPFQ, Heads.hypergeometric2F1], fun E hE =>
     ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t _ e he => by
       obtain rfl := List.mem_singleton.1 he
@@ -230,7 +232,7 @@ theorem rubi07_02_04Rule042XPowerTimesLinearInArccoshOverTwoSqrtsOfLinearClosedF
   refine (h.congr_of_eventuallyEq (.of_forall fun v => by ring)).congr_deriv ?_
   rw [mul_right_comm (I.root _ 2), mul_inv_cancel₀ s0, one_mul]
 
-theorem rubi07_02_04Rule042XPowerTimesLinearInArccoshOverTwoSqrtsOfLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_04Rule042XPowerTimesLinearInArccoshOverTwoSqrtsOfLinearClosedForm.heads rubi07_02_04Rule042XPowerTimesLinearInArccoshOverTwoSqrtsOfLinearClosedForm .complex :=
+theorem rubi07_02_04Rule042XPowerTimesLinearInArccoshOverTwoSqrtsOfLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_04Rule042XPowerTimesLinearInArccoshOverTwoSqrtsOfLinearClosedForm.heads rubi07_02_04Rule042XPowerTimesLinearInArccoshOverTwoSqrtsOfLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_04Rule042XPowerTimesLinearInArccoshOverTwoSqrtsOfLinearClosedForm.heads, Heads.hypergeometricPFQ, Heads.hypergeometric2F1], fun E hE =>
     ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t _ e he => by
       obtain rfl := List.mem_singleton.1 he

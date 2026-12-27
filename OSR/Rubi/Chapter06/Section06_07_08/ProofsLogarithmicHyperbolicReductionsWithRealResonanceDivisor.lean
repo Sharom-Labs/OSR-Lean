@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_08.StatedRules001To054
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.LawsWithHeads

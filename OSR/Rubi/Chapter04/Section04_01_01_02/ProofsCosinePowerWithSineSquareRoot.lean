@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -87,7 +89,7 @@ theorem rubi04_01_01_02Rule020CosPowerOverSqrtOfLinearInSinReductionWithWrittenD
   rubi04_01_01_02Rule020CosPowerOverSqrtOfLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_01_02Rule020CosPowerOverSqrtOfLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_02Rule020CosPowerOverSqrtOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_02Rule020CosPowerOverSqrtOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_02Rule020CosPowerOverSqrtOfLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 /-- Shift the power by integers without requiring its original order to be integral or half integral. -/
@@ -177,7 +179,7 @@ theorem rubi04_01_01_02Rule021CosPowerOverSqrtOfLinearInSinReductionWithWrittenD
   rubi04_01_01_02Rule021CosPowerOverSqrtOfLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_01_02Rule021CosPowerOverSqrtOfLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_02Rule021CosPowerOverSqrtOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_02Rule021CosPowerOverSqrtOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_02Rule021CosPowerOverSqrtOfLinearInSinReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_01.StatedOffCutFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantTrigonometric
 
 @[expose] public section
@@ -87,8 +89,8 @@ theorem rubi04_07_01Rule001FunctionTimesTanPowerTimesSinPowerRewritingAwayFromBr
         try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi04_07_01Rule001FunctionTimesTanPowerTimesSinPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule001FunctionTimesTanPowerTimesSinPowerRewritingAwayFromBranchCuts.heads rubi04_07_01Rule001FunctionTimesTanPowerTimesSinPowerRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_01Rule001FunctionTimesTanPowerTimesSinPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_01Rule001FunctionTimesTanPowerTimesSinPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_07_01Rule001FunctionTimesTanPowerTimesSinPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule001FunctionTimesTanPowerTimesSinPowerRewritingAwayFromBranchCuts.heads rubi04_07_01Rule001FunctionTimesTanPowerTimesSinPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_01Rule001FunctionTimesTanPowerTimesSinPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_01Rule001FunctionTimesTanPowerTimesSinPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_07_01Rule001FunctionTimesTanPowerTimesSinPowerRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_01Rule001FunctionTimesTanPowerTimesSinPowerRewritingAwayFromBranchCuts]))
 
 theorem rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingAwayFromBranchCuts_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -165,8 +167,8 @@ theorem rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingAwayFromBr
         try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingAwayFromBranchCuts.heads rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingAwayFromBranchCuts.heads rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingAwayFromBranchCuts]))
 
 theorem rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingAwayFromBranchCuts_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -243,8 +245,8 @@ theorem rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingAwayFromBr
         try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingAwayFromBranchCuts.heads rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingAwayFromBranchCuts.heads rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingAwayFromBranchCuts]))
 
 theorem rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingAwayFromBranchCuts_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -321,8 +323,8 @@ theorem rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingAwayFromBr
         try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingAwayFromBranchCuts.heads rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingAwayFromBranchCuts.heads rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingAwayFromBranchCuts]))
 
 theorem rubi04_07_01Rule005FunctionTimesSecPowerTimesCosPowerRewritingAwayFromBranchCuts_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -386,8 +388,8 @@ theorem rubi04_07_01Rule005FunctionTimesSecPowerTimesCosPowerRewritingAwayFromBr
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_07_01Rule005FunctionTimesSecPowerTimesCosPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule005FunctionTimesSecPowerTimesCosPowerRewritingAwayFromBranchCuts.heads rubi04_07_01Rule005FunctionTimesSecPowerTimesCosPowerRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_01Rule005FunctionTimesSecPowerTimesCosPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_01Rule005FunctionTimesSecPowerTimesCosPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_07_01Rule005FunctionTimesSecPowerTimesCosPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule005FunctionTimesSecPowerTimesCosPowerRewritingAwayFromBranchCuts.heads rubi04_07_01Rule005FunctionTimesSecPowerTimesCosPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_01Rule005FunctionTimesSecPowerTimesCosPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_01Rule005FunctionTimesSecPowerTimesCosPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_07_01Rule005FunctionTimesSecPowerTimesCosPowerRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_01Rule005FunctionTimesSecPowerTimesCosPowerRewritingAwayFromBranchCuts]))
 
 theorem rubi04_07_01Rule009FunctionTimesSecPowerRewritingAwayFromBranchCuts_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -445,8 +447,8 @@ theorem rubi04_07_01Rule009FunctionTimesSecPowerRewritingAwayFromBranchCuts_bran
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_07_01Rule009FunctionTimesSecPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule009FunctionTimesSecPowerRewritingAwayFromBranchCuts.heads rubi04_07_01Rule009FunctionTimesSecPowerRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_01Rule009FunctionTimesSecPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_01Rule009FunctionTimesSecPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_07_01Rule009FunctionTimesSecPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule009FunctionTimesSecPowerRewritingAwayFromBranchCuts.heads rubi04_07_01Rule009FunctionTimesSecPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_01Rule009FunctionTimesSecPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_01Rule009FunctionTimesSecPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_07_01Rule009FunctionTimesSecPowerRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_01Rule009FunctionTimesSecPowerRewritingAwayFromBranchCuts]))
 
 theorem rubi04_07_01Rule010FunctionTimesCscPowerRewritingAwayFromBranchCuts_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -504,8 +506,8 @@ theorem rubi04_07_01Rule010FunctionTimesCscPowerRewritingAwayFromBranchCuts_bran
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_07_01Rule010FunctionTimesCscPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule010FunctionTimesCscPowerRewritingAwayFromBranchCuts.heads rubi04_07_01Rule010FunctionTimesCscPowerRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_01Rule010FunctionTimesCscPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_01Rule010FunctionTimesCscPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_07_01Rule010FunctionTimesCscPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule010FunctionTimesCscPowerRewritingAwayFromBranchCuts.heads rubi04_07_01Rule010FunctionTimesCscPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_01Rule010FunctionTimesCscPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_01Rule010FunctionTimesCscPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_07_01Rule010FunctionTimesCscPowerRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_01Rule010FunctionTimesCscPowerRewritingAwayFromBranchCuts]))
 
 end OSR.Rubi

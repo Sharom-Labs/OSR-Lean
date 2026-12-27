@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCoordinateInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsLocallyConstantFactor
 import OSR.Toolkit.IntegralCoordinateCut
 import OSR.Toolkit.IntegralCutPointInstances
@@ -127,8 +129,8 @@ private theorem rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingIntegr
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingIntegralXPower.heads rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingIntegralXPower .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingIntegralXPower.heads rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingIntegralXPower.heads, rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting.heads]) (fun E => ?_) (.inl rfl) fun E => ?_
   · exact branchCutsAreThin_of_subset (by simp [rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingIntegralXPower, rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting])
       (fun env h c hc => h c (by simp [rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingIntegralXPower]; tauto))

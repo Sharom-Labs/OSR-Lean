@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules029To031WithSqrtOfSumWithSqrtQuadraticBinomial
 public import OSR.Toolkit.RuleApplicability
 import Mathlib.Tactic.Linter.Style
 import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.FractionalPower.LiteralPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.NestedQuadraticRootsReal
@@ -86,7 +88,7 @@ private theorem nested_regularized_expr (v : String → ℝ) (x : ℝ) (hb : v "
     nestedRootRegularized, hv, nestedS, hF.1, hb] at *
   simp_all [hT.le, hK.ne']
 
-private theorem nested_holds_real (cancel : Bool) : (nestedRealVariant rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03 cancel).HoldsForAllExponents .real := by
+private theorem nested_holds_real (cancel : Bool) : (nestedRealVariant rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03 cancel).HoldsOffAllCuts .real := by
   show AntiderivativeHoldsForAllExponents .real PowerExtension.real "x" (rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03.conditions ++ [nestedRealGuard cancel])
     rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03.body (if cancel then nestedRegularizedExpr else nestedOrdinaryExpr)
   intro v hc t hF
@@ -127,7 +129,7 @@ private theorem nested_original_conditions (v : String → ℝ) :
     sub_eq_zero, ← sub_eq_add_neg, mul_assoc, and_assoc]
   exact fun _ ha hb hc hd => ⟨ha, hb, hc, hd⟩
 
-private theorem nested_real_variant_original (cancel : Bool) : (nestedRealVariant rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedForm cancel).HoldsForAllExponents .real := by
+private theorem nested_real_variant_original (cancel : Bool) : (nestedRealVariant rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedForm cancel).HoldsOffAllCuts .real := by
   show AntiderivativeHoldsForAllExponents .real PowerExtension.real "x"
     (rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedForm.conditions ++ [nestedRealGuard cancel]) rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03.body
       (if cancel then nestedRegularizedExpr else nestedOrdinaryExpr)
@@ -174,7 +176,7 @@ private theorem nested_applies_real (useCopy cancel : Bool) :
       (e := rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03.body) rfl).2.1.mp (nested_sample_body cancel x)
 
 private theorem nested_refute_real (useCopy : Bool) :
-    ¬ (if useCopy then rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03 else rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedForm).HoldsForAllExponents .real := by
+    ¬ (if useCopy then rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03 else rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedForm).HoldsOffAllCuts .real := by
   let v := nestedRealSample true
   have bad : ¬ DefinedWithPowers .real PowerExtension.real (Function.update v "x" 0) rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03.result := by
     intro h
@@ -190,13 +192,13 @@ private theorem nested_refute_real (useCopy : Bool) :
 
 /-- At `a=-1`, `b=c=d=1`, `x=0`, the source is defined on a neighborhood but the result divides by zero. -/
 theorem rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedForm_not_holds_real :
-    ¬ rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedForm.HoldsForAllExponents .real := nested_refute_real false
+    ¬ rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedForm.HoldsForAllExponents .real := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts_real <| nested_refute_real false
 
 def rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormRealAtCenter : CalculusRule :=
   nestedRealVariant rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedForm true
 
 theorem rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormRealAtCenter_holds_real :
-    rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormRealAtCenter.HoldsForAllExponents .real := nested_real_variant_original true
+    rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormRealAtCenter.HoldsForAllExponents .real := .of_off_all_cuts_real <| nested_real_variant_original true
 
 theorem rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormRealAtCenter_applies_real :
     RealRuleAppliesAt rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormRealAtCenter (nestedRealSample true) 0 := nested_applies_real false true
@@ -205,14 +207,14 @@ def rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormRealNonvanis
   nestedRealVariant rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedForm false
 
 theorem rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormRealNonvanishingRoot_holds_real :
-    rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormRealNonvanishingRoot.HoldsForAllExponents .real := nested_real_variant_original false
+    rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormRealNonvanishingRoot.HoldsForAllExponents .real := .of_off_all_cuts_real <| nested_real_variant_original false
 
 theorem rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormRealNonvanishingRoot_applies_real :
     RealRuleAppliesAt rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormRealNonvanishingRoot (nestedRealSample false) 0 := nested_applies_real false false
 
 /-- At `a=-1`, `b=c=d=1`, `x=0`, the source is defined on a neighborhood but the result divides by zero. -/
 theorem rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03_not_holds_real :
-    ¬ rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03.HoldsForAllExponents .real := nested_refute_real true
+    ¬ rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03.HoldsForAllExponents .real := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts_real <| nested_refute_real true
 
 def rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03RealAtCenter : CalculusRule :=
   nestedRealVariant rubi01_04_03Rule029SqrtOfLinearInSqrtQuadraticBinomialClosedFormCopyFrom01_03_03 true

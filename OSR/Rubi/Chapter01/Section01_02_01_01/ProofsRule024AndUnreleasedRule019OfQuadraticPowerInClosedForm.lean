@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRule024AndUnreleasedRule019
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts
@@ -48,8 +49,8 @@ private theorem negative_disc_sample_body (E : HeadInterpretation ℂ) :
 
 /-- At `a = b = c = 1`, `p = 1/5` and `x = 0` the integrand is defined, but
 its printed discriminant root has argument `-3`, on the root cut. -/
-theorem rubi01_02_01_01Rule024QuadraticPowerClosedForm_not_holds_complex :
-    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule024QuadraticPowerClosedForm.heads rubi01_02_01_01Rule024QuadraticPowerClosedForm .complex := by
+theorem rubi01_02_01_01Rule024QuadraticPowerClosedForm_not_holds_off_all_cuts :
+    ¬CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_01Rule024QuadraticPowerClosedForm.heads rubi01_02_01_01Rule024QuadraticPowerClosedForm .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have hc : ∀ c ∈ rubi01_02_01_01Rule024QuadraticPowerClosedForm.conditions, ConditionHoldsWithPowers
@@ -75,8 +76,8 @@ def rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts.heads : Lis
 
 /-- At `a = b = c = 1`, `p = 1/5` and `x = 0` the integrand is defined, but
 its printed discriminant root has argument `-3`, on the root cut. -/
-theorem rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm_not_holds_complex :
-    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm.heads rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm .complex := by
+theorem rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm_not_holds_off_all_cuts :
+    ¬CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm.heads rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have hc : ∀ c ∈ rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm.conditions, ConditionHoldsWithPowers
@@ -123,7 +124,7 @@ private theorem quadratic_chart (cs : List Condition)
     (hc : .ne (.var "c") (.int 0) ∈ cs)
     (hp : .nint (.app2 .mul (.int 4) (.var "p")) ∈ cs)
     (hk : .ne quadraticHypergeometricRoot (.int 0) ∈ cs) :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule024QuadraticPowerClosedForm.heads
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_01Rule024QuadraticPowerClosedForm.heads
       { rubi01_02_01_01Rule024QuadraticPowerClosedForm with
         conditions := cs,
         offCutComplex := [quadraticHypergeometricCut] } .complex := by
@@ -200,13 +201,13 @@ private theorem quadratic_chart (cs : List Condition)
       simp only [div_eq_mul_inv, mul_inv, neg_mul, inv_neg]
       ring
 
-theorem rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts.heads rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts .complex :=
+theorem rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts.heads rubi01_02_01_01Rule024QuadraticPowerClosedFormAwayFromBranchCuts .complex :=
   quadratic_chart _ (List.mem_of_getElem? (i := 3) rfl)
     (List.mem_of_getElem? (i := 0) rfl) (List.mem_of_getElem? (i := 5) rfl)
 
-theorem rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCuts.heads rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCuts .complex :=
+theorem rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCuts.heads rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCuts .complex :=
   quadratic_chart _ (List.mem_of_getElem? (i := 3) rfl)
     (List.mem_of_getElem? (i := 1) rfl) (List.mem_of_getElem? (i := 5) rfl)
 

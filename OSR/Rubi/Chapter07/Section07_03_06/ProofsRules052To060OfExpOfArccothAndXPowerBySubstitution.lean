@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules048To065OfExpOfArccothTimesPowersOfLinearOrBinomial
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LocallyConstantPowers
 import OSR.Toolkit.LogAbs
@@ -44,7 +46,7 @@ private theorem Section07_03_06.one_add_div_eq_one_add_or_sub_inv {F : Type} [Fi
     field_simp
 
 /-- Off the branch cut of the powers of `x`, over ℂ. -/
-theorem rubi07_03_06Rule052XPowerTimesExpOfArccothSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule052XPowerTimesExpOfArccothSubstitution.heads rubi07_03_06Rule052XPowerTimesExpOfArccothSubstitution .complex := by
+theorem rubi07_03_06Rule052XPowerTimesExpOfArccothSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule052XPowerTimesExpOfArccothSubstitution.heads rubi07_03_06Rule052XPowerTimesExpOfArccothSubstitution .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule052XPowerTimesExpOfArccothSubstitution.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   have F := InverseFunctionLawsNearPoint.complexWithHeads E
   have J := PowerIdentities.complexWithHeads E
@@ -83,7 +85,7 @@ theorem rubi07_03_06Rule052XPowerTimesExpOfArccothSubstitution_holds_complex : C
   · simp [-mul_inv_rev, -inv_pow, -abs_inv, abs_defined_real, t0, *]
 
 /-- Off the branch cut of the powers of `x`, over ℂ. -/
-theorem rubi07_03_06Rule053XPowerTimesExpOfArccothSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule053XPowerTimesExpOfArccothSubstitution.heads rubi07_03_06Rule053XPowerTimesExpOfArccothSubstitution .complex := by
+theorem rubi07_03_06Rule053XPowerTimesExpOfArccothSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule053XPowerTimesExpOfArccothSubstitution.heads rubi07_03_06Rule053XPowerTimesExpOfArccothSubstitution .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule053XPowerTimesExpOfArccothSubstitution.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   have F := InverseFunctionLawsNearPoint.complexWithHeads E
   have J := PowerIdentities.complexWithHeads E
@@ -119,7 +121,7 @@ theorem rubi07_03_06Rule053XPowerTimesExpOfArccothSubstitution_holds_complex : C
   · simp [-mul_inv_rev, -inv_pow, -abs_inv, abs_defined_real, t0, *]
 
 /-- Off the branch cut of the powers of `x`, over ℂ. -/
-theorem rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitution.heads rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitution .complex := by
+theorem rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitution.heads rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitution .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitution.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   have F := InverseFunctionLawsNearPoint.complexWithHeads E
   have J := PowerIdentities.complexWithHeads E
@@ -168,7 +170,7 @@ theorem rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitution_holds_comple
   · simp [-mul_inv_rev, -inv_pow, -abs_inv, abs_defined_real, t0, *]
 
 /-- Off the branch cut of the powers of `x`, over ℂ. -/
-theorem rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitution.heads rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitution .complex := by
+theorem rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitution.heads rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitution .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitution.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   have F := InverseFunctionLawsNearPoint.complexWithHeads E
   have J := PowerIdentities.complexWithHeads E
@@ -212,7 +214,7 @@ theorem rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitution_h
   · simp [-mul_inv_rev, -inv_pow, -abs_inv, abs_defined_real, t0, *]
 
 /-- Off the branch cut of the powers of `x`, over ℂ. -/
-theorem rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitution.heads rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitution .complex := by
+theorem rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitution.heads rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitution .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitution.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩
   have F := InverseFunctionLawsNearPoint.complexWithHeads E
   have J := PowerIdentities.complexWithHeads E

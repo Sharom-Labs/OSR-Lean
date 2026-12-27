@@ -1,8 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter09.Section09_01.StatedRules002To005
 public import OSR.Toolkit.ExponentialBase
-public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReadsDerivative
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.ReductionDerivative
@@ -45,7 +45,7 @@ theorem rubi09_01Rule004SinTimesDerivativeReduction_holds_real : CalculusRule.Ho
     fun E hE => rubi09_01Rule004SinTimesDerivativeReduction_holds_of_laws (.realWithHeads E)
       (derivativeHeadHasItsMeaning_real (by simp [rubi09_01Rule004SinTimesDerivativeReduction.heads]) hE)⟩
 
-theorem rubi09_01Rule004SinTimesDerivativeReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_01Rule004SinTimesDerivativeReduction.heads rubi09_01Rule004SinTimesDerivativeReduction .complex :=
+theorem rubi09_01Rule004SinTimesDerivativeReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_01Rule004SinTimesDerivativeReduction.heads rubi09_01Rule004SinTimesDerivativeReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_01Rule004SinTimesDerivativeReduction.heads, Heads.derivative],
     fun E hE => rubi09_01Rule004SinTimesDerivativeReduction_holds_of_laws (.complexWithHeads E)
       (derivativeHeadHasItsMeaning_complex (by simp [rubi09_01Rule004SinTimesDerivativeReduction.heads]) hE)⟩
@@ -75,7 +75,7 @@ theorem rubi09_01Rule005CosTimesDerivativeReduction_holds_real : CalculusRule.Ho
     fun E hE => rubi09_01Rule005CosTimesDerivativeReduction_holds_of_laws (.realWithHeads E)
       (derivativeHeadHasItsMeaning_real (by simp [rubi09_01Rule005CosTimesDerivativeReduction.heads]) hE)⟩
 
-theorem rubi09_01Rule005CosTimesDerivativeReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_01Rule005CosTimesDerivativeReduction.heads rubi09_01Rule005CosTimesDerivativeReduction .complex :=
+theorem rubi09_01Rule005CosTimesDerivativeReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_01Rule005CosTimesDerivativeReduction.heads rubi09_01Rule005CosTimesDerivativeReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_01Rule005CosTimesDerivativeReduction.heads, Heads.derivative],
     fun E hE => rubi09_01Rule005CosTimesDerivativeReduction_holds_of_laws (.complexWithHeads E)
       (derivativeHeadHasItsMeaning_complex (by simp [rubi09_01Rule005CosTimesDerivativeReduction.heads]) hE)⟩
@@ -115,10 +115,21 @@ theorem rubi09_01Rule002ExpPowerTimesDerivativeReduction_holds_real : CalculusRu
     fun E hE => rubi09_01Rule002ExpPowerTimesDerivativeReduction_holds_of_laws (.realWithHeads E) (.real E)
       (derivativeHeadHasItsMeaning_real (by simp [rubi09_01Rule002ExpPowerTimesDerivativeReduction.heads]) hE)⟩
 
-theorem rubi09_01Rule002ExpPowerTimesDerivativeReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_01Rule002ExpPowerTimesDerivativeReduction.heads rubi09_01Rule002ExpPowerTimesDerivativeReduction .complex :=
+theorem rubi09_01Rule002ExpPowerTimesDerivativeReduction_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi09_01Rule002ExpPowerTimesDerivativeReduction.heads rubi09_01Rule002ExpPowerTimesDerivativeReduction .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_01Rule002ExpPowerTimesDerivativeReduction.heads, Heads.derivative],
     fun E hE => rubi09_01Rule002ExpPowerTimesDerivativeReduction_holds_of_laws (.complexWithHeads E) (.complex E)
       (derivativeHeadHasItsMeaning_complex (by simp [rubi09_01Rule002ExpPowerTimesDerivativeReduction.heads]) hE)⟩
+
+open OSR.Calculus in
+/-- `rubi09_01Rule002ExpPowerTimesDerivativeReduction`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi09_01Rule002ExpPowerTimesDerivativeReductionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi09_01Rule002ExpPowerTimesDerivativeReduction.withConstantsOffCut with id := "integration.rubi09_01Rule002ExpPowerTimesDerivativeReductionWithConstantsOffCut" }
+
+/-- The heads of `rubi09_01Rule002ExpPowerTimesDerivativeReductionWithConstantsOffCut`. -/
+noncomputable def rubi09_01Rule002ExpPowerTimesDerivativeReductionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi09_01Rule002ExpPowerTimesDerivativeReduction.heads
+
+theorem rubi09_01Rule002ExpPowerTimesDerivativeReductionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi09_01Rule002ExpPowerTimesDerivativeReductionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi09_01Rule002ExpPowerTimesDerivativeReductionWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi09_01Rule002ExpPowerTimesDerivativeReduction.heads] <;> decide) rubi09_01Rule002ExpPowerTimesDerivativeReduction_holds_off_all_cuts
 
 end
 

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules002To081AndVersion4_16Rule071
 public import OSR.Toolkit.ScaledXCutInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRules003To081AndVersion4_16Rule071OfXPowerAndTwoBinomialPowersByRewriting
 
 @[expose] public section
@@ -22,8 +24,8 @@ def rubi01_01_03_04Rule081XPowerTimesTwoBinomialPowersRewritingIntegralXPowers :
 noncomputable def rubi01_01_03_04Rule081XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_01_03_04Rule081XPowerTimesTwoBinomialPowersRewriting.heads
 
 theorem rubi01_01_03_04Rule081XPowerTimesTwoBinomialPowersRewritingIntegralXPowers_holds_complex :
-    rubi01_01_03_04Rule081XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule081XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_03_04Rule081XPowerTimesTwoBinomialPowersRewriting_holds_complex
+    rubi01_01_03_04Rule081XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule081XPowerTimesTwoBinomialPowersRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_03_04Rule081XPowerTimesTwoBinomialPowersRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut_of_integral_m_with_tail E "e" "k" (by decide) (by decide) [_, _] [_, _] (by
     simp only [List.mem_cons, List.not_mem_nil, or_false]; rintro d (rfl | rfl) <;> analytic_power_expression)

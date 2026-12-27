@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules093To118WithPowersOfLinear
 public import OSR.Toolkit.MagnitudeHalfShift
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -103,7 +105,7 @@ example :
   exact ⟨1, by norm_num⟩
 
 theorem rubi01_02_01_03Rule024HalfShiftWithMagnitude_holds_complex :
-    rubi01_02_01_03Rule024HalfShiftWithMagnitude.HoldsForAllExponents .complex :=
+    rubi01_02_01_03Rule024HalfShiftWithMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   MagnitudeHalfShift.rewrite_holds InterpretationLaws.complex OSR.Toolkit.MagnitudeHalfShift.half_shift_complex false
 
 example :
@@ -139,7 +141,7 @@ example :
   exact ⟨1, by norm_num⟩
 
 theorem rubi01_02_01_03Rule112HalfShiftWithMagnitude_holds_complex :
-    rubi01_02_01_03Rule112HalfShiftWithMagnitude.HoldsForAllExponents .complex :=
+    rubi01_02_01_03Rule112HalfShiftWithMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   MagnitudeHalfShift.rewrite_holds InterpretationLaws.complex OSR.Toolkit.MagnitudeHalfShift.half_shift_complex true
 
 example :

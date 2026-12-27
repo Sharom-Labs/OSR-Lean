@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.Comparison
 public import OSR.Heads.Nonconstant
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules001To067
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.LogarithmicDerivative
@@ -77,8 +79,8 @@ def rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingNonconstantF
 noncomputable def rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingNonconstantFunction.heads : List HeadSemantics := [OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
 theorem rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingNonconstantFunction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingNonconstantFunction.heads rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingNonconstantFunction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingNonconstantFunction])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingNonconstantFunction.heads rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingNonconstantFunction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingNonconstantFunction])
     (by simp [AllHeadsHaveMeaning, rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingNonconstantFunction.heads, Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     fun E hE env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E
@@ -168,8 +170,8 @@ def rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingNonconstantFun
 noncomputable def rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingNonconstantFunction.heads : List HeadSemantics := [OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
 theorem rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingNonconstantFunction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingNonconstantFunction.heads rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingNonconstantFunction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingNonconstantFunction])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingNonconstantFunction.heads rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingNonconstantFunction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingNonconstantFunction])
     (by simp [AllHeadsHaveMeaning, rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingNonconstantFunction.heads, Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     fun E hE env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E
@@ -253,8 +255,8 @@ def rubi09_03Rule042FunctionTimesFunctionPowerRewritingNonconstantFunction : Cal
 noncomputable def rubi09_03Rule042FunctionTimesFunctionPowerRewritingNonconstantFunction.heads : List HeadSemantics := [OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
 theorem rubi09_03Rule042FunctionTimesFunctionPowerRewritingNonconstantFunction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule042FunctionTimesFunctionPowerRewritingNonconstantFunction.heads rubi09_03Rule042FunctionTimesFunctionPowerRewritingNonconstantFunction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi09_03Rule042FunctionTimesFunctionPowerRewritingNonconstantFunction])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule042FunctionTimesFunctionPowerRewritingNonconstantFunction.heads rubi09_03Rule042FunctionTimesFunctionPowerRewritingNonconstantFunction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi09_03Rule042FunctionTimesFunctionPowerRewritingNonconstantFunction])
     (by simp [AllHeadsHaveMeaning, rubi09_03Rule042FunctionTimesFunctionPowerRewritingNonconstantFunction.heads, Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     fun E hE env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E

@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules009To068
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules037To045
 public import OSR.Toolkit.FactorSlope
 import Mathlib.Analysis.Calculus.Deriv.Abs
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.LogarithmicDerivative
@@ -175,8 +177,8 @@ def rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingNonconstantFu
 noncomputable def rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingNonconstantFunction.heads : List HeadSemantics := []
 
 theorem rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingNonconstantFunction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingNonconstantFunction.heads rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingNonconstantFunction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingNonconstantFunction])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingNonconstantFunction.heads rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingNonconstantFunction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingNonconstantFunction])
     (by simp [AllHeadsHaveMeaning, rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingNonconstantFunction.heads])
     fun E hE env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E
@@ -268,8 +270,8 @@ def rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingNo
 noncomputable def rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingNonconstantFunction.heads : List HeadSemantics := []
 
 theorem rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingNonconstantFunction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingNonconstantFunction.heads rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingNonconstantFunction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingNonconstantFunction])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingNonconstantFunction.heads rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingNonconstantFunction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingNonconstantFunction])
     (by simp [AllHeadsHaveMeaning, rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingNonconstantFunction.heads])
     fun E hE env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E
@@ -388,8 +390,8 @@ theorem rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAbsoluteValueForm
       (_ * (PowerExtension.realWithHeads E).pow |t| (env "m" * env "p")) = _
     field_simp⟩
 
-theorem rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts.heads rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts])
+theorem rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts.heads rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts])
     (by simp [AllHeadsHaveMeaning, rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts.heads]) fun E hE env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E
   replace hF := hF.self_of_nhds
@@ -404,6 +406,8 @@ theorem rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCut
   refine ⟨dX, ⟨⟨⟨dm, hp⟩, dn, hq⟩, dX, X0⟩, Section09_03.hasDerivAt_opposite_binomial_powers_zero L (X := fun v => v) h1 h2 h3 h4
     ((HasLogarithmicDerivativeAt.of_deriv (hasDerivAt_id' t) (L.pow.ne_zero _ _ dm)).congr_logarithmic_derivative (one_mul _)) dX dm dn hp hq, ?_⟩
   field_simp
+
+theorem rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts.heads rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) rubi09_03Rule065FunctionTimesTwoBinomialPowersRewritingAwayFromBranchCuts_holds_off_all_cuts
 
 end
 

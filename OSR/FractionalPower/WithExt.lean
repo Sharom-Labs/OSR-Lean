@@ -8,7 +8,7 @@ public import OSR.HeadSemantics
 /-!
 # The power toolkit for rules with heads
 
-`CalculusRule.HoldsForAllExponentsWithHeads` reads a rule in `FieldInterpretation.real.withExt E` and `FieldInterpretation.complex.withExt E`.  The
+`CalculusRule.HoldsOffAllCutsWithHeads` reads a rule in `FieldInterpretation.real.withExt E` and `FieldInterpretation.complex.withExt E`.  The
 powers there are those of `FieldInterpretation.real` and `FieldInterpretation.complex`, so the properties in `PowerDerivativeLaws`
 carry over, and a proof written from `PowerDerivativeLaws` also serves rules that use heads.
 -/

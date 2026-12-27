@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_02.StatedRules001To034AndVersion4_16Rules022To026
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -77,7 +79,7 @@ theorem rubi04_03_01_02Rule005SecPowerTimesPowerOfLinearInTanReduction_holds_of_
   subst eD1
   ring
 
-theorem rubi04_03_01_02Rule005SecPowerTimesPowerOfLinearInTanReduction_holds_complex : rubi04_03_01_02Rule005SecPowerTimesPowerOfLinearInTanReduction.HoldsForAllExponents .complex := rubi04_03_01_02Rule005SecPowerTimesPowerOfLinearInTanReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi04_03_01_02Rule005SecPowerTimesPowerOfLinearInTanReduction_holds_complex : rubi04_03_01_02Rule005SecPowerTimesPowerOfLinearInTanReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_03_01_02Rule005SecPowerTimesPowerOfLinearInTanReduction_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_03_01_02Rule006SecPowerTimesPowerOfLinearInTanReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) :
     ReductionHoldsForAllExponents I P "x" rubi04_03_01_02Rule006SecPowerTimesPowerOfLinearInTanReduction.conditions rubi04_03_01_02Rule006SecPowerTimesPowerOfLinearInTanReduction.body rubi04_03_01_02Rule006SecPowerTimesPowerOfLinearInTanReduction.result rubi04_03_01_02Rule006SecPowerTimesPowerOfLinearInTanReduction.integrals := by
@@ -143,7 +145,7 @@ theorem rubi04_03_01_02Rule006SecPowerTimesPowerOfLinearInTanReduction_holds_of_
   subst eD1
   ring
 
-theorem rubi04_03_01_02Rule006SecPowerTimesPowerOfLinearInTanReduction_holds_complex : rubi04_03_01_02Rule006SecPowerTimesPowerOfLinearInTanReduction.HoldsForAllExponents .complex := rubi04_03_01_02Rule006SecPowerTimesPowerOfLinearInTanReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_03_01_02Rule006SecPowerTimesPowerOfLinearInTanReduction_holds_complex : rubi04_03_01_02Rule006SecPowerTimesPowerOfLinearInTanReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_03_01_02Rule006SecPowerTimesPowerOfLinearInTanReduction_holds_of_laws InterpretationLaws.complex .complex
 
 theorem rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedForm_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedForm.conditions rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedForm.body rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedForm.result rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedForm.integrals := by
@@ -188,7 +190,7 @@ theorem rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedForm_holds_of
   subst eD1
   ring
 
-theorem rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedForm_holds_complex : rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedForm.HoldsForAllExponents .complex := (rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedForm_holds_of_laws
+theorem rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedForm_holds_complex : rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| (rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedForm_holds_of_laws
     InterpretationLaws.complex).antiderivative_holds_of_no_integrals
 
 theorem rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedForm_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -241,7 +243,7 @@ theorem rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedForm_holds_of
   subst eD1
   ring
 
-theorem rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedForm_holds_complex : rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedForm.HoldsForAllExponents .complex := (rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedForm_holds_of_laws
+theorem rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedForm_holds_complex : rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| (rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedForm_holds_of_laws
     InterpretationLaws.complex).antiderivative_holds_of_no_integrals
 
 end

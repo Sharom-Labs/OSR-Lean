@@ -7,9 +7,9 @@ public import OSR.HeadSemantics
 /-!
 # The statement of a rule with principal values for roots of constants
 
-`CalculusRule.HoldsForAllExponents` and `CalculusRule.HoldsForAllExponentsWithHeads` say nothing over ℂ where a
-radicand is a negative real, not even for a constant radicand.  `CalculusRule.HoldsWithPrincipalValues` and
-`CalculusRule.HoldsWithPrincipalValuesWithHeads` give the root of a constant its principal value at every number,
+`CalculusRule.HoldsOffAllCuts` and `CalculusRule.HoldsOffAllCutsWithHeads` say nothing over ℂ where a
+radicand is a negative real, not even for a constant radicand.  `CalculusRule.HoldsForAllExponents` and
+`CalculusRule.HoldsForAllExponentsWithHeads` give the root of a constant its principal value at every number,
 as Mathlib and OpenMath do: `√(-4) = 2 i`.  Only a radicand that varies with the bound variable stays off its cut.
 
 `hasValueOffCuts_iff` (`PrincipalValues/VaryingPowers.lean`) says which points are left out, and
@@ -203,19 +203,19 @@ def _root_.OSR.Calculus.CalculusRule.HoldsOnDomainOffBranchCuts {𝕜 : Type} [N
 /-- **The statement of a rule over ℂ, with the principal value of every root of a constant.**  A constant
 radicand may be any number, and a radicand that varies stays off its cut (`HasValueOffCuts`).  Over ℝ nothing
 changes: `√(-4)` has no value. -/
-def _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads (hs : List HeadSemantics) (r : CalculusRule) : Domain → Prop
+def _root_.OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads (hs : List HeadSemantics) (r : CalculusRule) : Domain → Prop
   | .complex => AllHeadsHaveMeaning HeadSemantics.complex hs ∧
       ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs →
         r.HoldsOnDomainOffBranchCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
           (HasValueOffCuts _ (PowerExtension.complexWithHeads E) .complex r.varyingVariables)
           (ConditionHoldsWithPrincipalValues _ (PowerExtension.complexWithHeads E) .complex) r.offCutComplex
-  | d => r.HoldsForAllExponentsWithHeads hs d
+  | d => r.HoldsOffAllCutsWithHeads hs d
 
-/-- `CalculusRule.HoldsWithPrincipalValuesWithHeads` for a rule without heads. -/
-def _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues (r : CalculusRule) : Domain → Prop
+/-- `CalculusRule.HoldsForAllExponentsWithHeads` for a rule without heads. -/
+def _root_.OSR.Calculus.CalculusRule.HoldsForAllExponents (r : CalculusRule) : Domain → Prop
   | .complex => r.HoldsOnDomain FieldInterpretation.complex PowerExtension.complex
       (HasValueOffCuts FieldInterpretation.complex PowerExtension.complex .complex r.varyingVariables)
       (ConditionHoldsWithPrincipalValues FieldInterpretation.complex PowerExtension.complex .complex) r.body
-  | d => r.HoldsForAllExponents d
+  | d => r.HoldsOffAllCuts d
 
 end OSR.FractionalPower

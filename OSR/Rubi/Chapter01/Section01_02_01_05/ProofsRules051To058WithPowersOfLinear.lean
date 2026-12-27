@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules042To058WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.CubeRootConstants
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.LinearFactorsOfQuadratic
@@ -41,7 +43,7 @@ theorem rubi01_02_01_05Rule055TwoQuadraticPowersTimesLinearUnevaluated_holds_of_
 theorem rubi01_02_01_05Rule055TwoQuadraticPowersTimesLinearUnevaluated_holds_real : rubi01_02_01_05Rule055TwoQuadraticPowersTimesLinearUnevaluated.HoldsForAllExponents .real :=
   rubi01_02_01_05Rule055TwoQuadraticPowersTimesLinearUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_01_05Rule055TwoQuadraticPowersTimesLinearUnevaluated_holds_complex : rubi01_02_01_05Rule055TwoQuadraticPowersTimesLinearUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_05Rule055TwoQuadraticPowersTimesLinearUnevaluated_holds_complex : rubi01_02_01_05Rule055TwoQuadraticPowersTimesLinearUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_05Rule055TwoQuadraticPowersTimesLinearUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 omit [CharZero 𝕜] in
@@ -60,7 +62,7 @@ theorem rubi01_02_01_05Rule056QuadraticBinomialPowerTimesQuadraticPowerTimesLine
 theorem rubi01_02_01_05Rule056QuadraticBinomialPowerTimesQuadraticPowerTimesLinearUnevaluated_holds_real : rubi01_02_01_05Rule056QuadraticBinomialPowerTimesQuadraticPowerTimesLinearUnevaluated.HoldsForAllExponents .real :=
   rubi01_02_01_05Rule056QuadraticBinomialPowerTimesQuadraticPowerTimesLinearUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_01_05Rule056QuadraticBinomialPowerTimesQuadraticPowerTimesLinearUnevaluated_holds_complex : rubi01_02_01_05Rule056QuadraticBinomialPowerTimesQuadraticPowerTimesLinearUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_05Rule056QuadraticBinomialPowerTimesQuadraticPowerTimesLinearUnevaluated_holds_complex : rubi01_02_01_05Rule056QuadraticBinomialPowerTimesQuadraticPowerTimesLinearUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_05Rule056QuadraticBinomialPowerTimesQuadraticPowerTimesLinearUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -74,13 +76,13 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi01_02_01_05Rule057LinearPowerTimesTwoPowersOfQuadraticInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_02_01_05Rule057LinearPowerTimesTwoPowersOfQuadraticInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi01_02_01_05Rule057LinearPowerTimesTwoPowersOfQuadraticInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_01_05Rule057LinearPowerTimesTwoPowersOfQuadraticInLinearSubstitution .complex :=
+theorem rubi01_02_01_05Rule057LinearPowerTimesTwoPowersOfQuadraticInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_01_05Rule057LinearPowerTimesTwoPowersOfQuadraticInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 theorem rubi01_02_01_05Rule058LinearPowerTimesPowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_02_01_05Rule058LinearPowerTimesPowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi01_02_01_05Rule058LinearPowerTimesPowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_01_05Rule058LinearPowerTimesPowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearSubstitution .complex :=
+theorem rubi01_02_01_05Rule058LinearPowerTimesPowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_01_05Rule058LinearPowerTimesPowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
@@ -102,8 +104,8 @@ def rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCu
 def rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = b = d = e = g = h = 1`, `c = f = -1`, near `x = 1/4`. -/
-theorem rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts.heads rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+theorem rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts.heads rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor
     ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts])
     (by simp [AllHeadsHaveMeaning, rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -174,8 +176,8 @@ def rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomi
 def rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = b = d = g = h = 1`, `c = f = -1`, near `x = 1/4`. -/
-theorem rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+theorem rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor
     ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts])
     (by simp [AllHeadsHaveMeaning, rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -254,8 +256,8 @@ def rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewr
 def rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = 2/9`, `b = c = e = f = h = 1`, `d = 1/3`, `g = 0`, near `x = I`. -/
-theorem rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewritingAwayFromBranchCuts.heads rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+theorem rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewritingAwayFromBranchCuts.heads rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor
     ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewritingAwayFromBranchCuts])
     (by simp [AllHeadsHaveMeaning, rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E

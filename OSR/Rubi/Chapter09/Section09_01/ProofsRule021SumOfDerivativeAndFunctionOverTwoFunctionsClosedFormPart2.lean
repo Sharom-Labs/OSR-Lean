@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.Nonconstant
 public import OSR.Rubi.Chapter09.Section09_01.StatedRules009To021
 public import OSR.Toolkit.EllipticPiComplex
@@ -8,6 +9,7 @@ public import OSR.Toolkit.LogAbs
 public import OSR.Toolkit.Nonconstant
 public import OSR.Toolkit.SubstitutionDomain
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LogAbs
@@ -64,8 +66,8 @@ def rubi09_01Rule021SumOfDerivativeAndFunctionOverTwoFunctionsClosedFormNonconst
 noncomputable def rubi09_01Rule021SumOfDerivativeAndFunctionOverTwoFunctionsClosedFormNonconstantFunction.heads : List HeadSemantics := [OSR.Heads.derivative, OSR.Heads.nonconstant]
 
 theorem rubi09_01Rule021SumOfDerivativeAndFunctionOverTwoFunctionsClosedFormNonconstantFunction_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_01Rule021SumOfDerivativeAndFunctionOverTwoFunctionsClosedFormNonconstantFunction.heads rubi09_01Rule021SumOfDerivativeAndFunctionOverTwoFunctionsClosedFormNonconstantFunction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_01Rule021SumOfDerivativeAndFunctionOverTwoFunctionsClosedFormNonconstantFunction, rubi09_01Rule021SumOfDerivativeAndFunctionOverTwoFunctionsClosedForm])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_01Rule021SumOfDerivativeAndFunctionOverTwoFunctionsClosedFormNonconstantFunction.heads rubi09_01Rule021SumOfDerivativeAndFunctionOverTwoFunctionsClosedFormNonconstantFunction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi09_01Rule021SumOfDerivativeAndFunctionOverTwoFunctionsClosedFormNonconstantFunction, rubi09_01Rule021SumOfDerivativeAndFunctionOverTwoFunctionsClosedForm])
     (by simp [AllHeadsHaveMeaning, rubi09_01Rule021SumOfDerivativeAndFunctionOverTwoFunctionsClosedFormNonconstantFunction.heads, Heads.derivative, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => ?_) fun E hE env hcs t hF hC => ?_
   · have L := InterpretationLaws.complexWithHeads E

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_01.StatedRules002To033
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.LiteralSubstitution
 
@@ -58,7 +60,7 @@ theorem rubi01_01_02_01Rule005QuadraticBinomialPowerReductionDenominatorOnly_hol
   rubi01_01_02_01Rule005QuadraticBinomialPowerReductionDenominatorOnly_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
 theorem rubi01_01_02_01Rule005QuadraticBinomialPowerReductionDenominatorOnly_holds_complex :
-    rubi01_01_02_01Rule005QuadraticBinomialPowerReductionDenominatorOnly.HoldsForAllExponents .complex :=
+    rubi01_01_02_01Rule005QuadraticBinomialPowerReductionDenominatorOnly.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_01Rule005QuadraticBinomialPowerReductionDenominatorOnly_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- The recurrence uses only the denominator shown in its condition. -/
@@ -84,13 +86,13 @@ theorem rubi01_01_02_01Rule009QuadraticBinomialPowerReductionDenominatorOnly_hol
   rubi01_01_02_01Rule009QuadraticBinomialPowerReductionDenominatorOnly_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
 theorem rubi01_01_02_01Rule009QuadraticBinomialPowerReductionDenominatorOnly_holds_complex :
-    rubi01_01_02_01Rule009QuadraticBinomialPowerReductionDenominatorOnly.HoldsForAllExponents .complex :=
+    rubi01_01_02_01Rule009QuadraticBinomialPowerReductionDenominatorOnly.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_01Rule009QuadraticBinomialPowerReductionDenominatorOnly_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 theorem rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitutionDenominatorOnly_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitutionDenominatorOnly .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "v0" "v1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
-theorem rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitutionDenominatorOnly_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitutionDenominatorOnly .complex :=
+theorem rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitutionDenominatorOnly_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitutionDenominatorOnly .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "v0" "v1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 private def denominatorSampleEnv {𝕜 : Type} [Field 𝕜] (p : 𝕜) : String → 𝕜

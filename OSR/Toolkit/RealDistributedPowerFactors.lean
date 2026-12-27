@@ -52,8 +52,8 @@ theorem distributedPowerRule_holds (r : CalculusRule) (U V M N W : Expr)
     (hs : r.shape = .antiderivRec) (hx : r.x = "x") (hb : r.body = separatedPowerProduct U W V)
     (hClean : containsNoIntegral ["I1"] (.app2 .div (.app2 .mul U V) (.app2 .mul M N)) = true)
     (h : RealPowerFactorReplacement (.app2 .mul U V) (.app2 .mul M N)) :
-    (distributedPowerRule r U V M N W).HoldsForAllExponents .real := by
-  simp only [CalculusRule.HoldsForAllExponents,distributedPowerRule, hs,hx,hb]
+    (distributedPowerRule r U V M N W).HoldsOffAllCuts .real := by
+  simp only [CalculusRule.HoldsOffAllCuts,distributedPowerRule, hs,hx,hb]
   refine InterpretationLaws.real.reduction_holds_of_factor_values ⟨by decide,hClean⟩ ?_
   intro env _ t ht
   have he := InterpretationLaws.real.evalWithPowers_eq_exprValue_and_defined_iff

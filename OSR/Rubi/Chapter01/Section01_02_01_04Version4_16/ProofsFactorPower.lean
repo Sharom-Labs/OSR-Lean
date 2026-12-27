@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedFactorPower
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.AbsoluteFactors

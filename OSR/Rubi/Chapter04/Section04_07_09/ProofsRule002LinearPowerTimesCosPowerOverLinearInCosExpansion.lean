@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules001To018OfLinearPowerByExpansion
 public import OSR.Toolkit.LinearCombination
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
@@ -181,7 +183,7 @@ theorem rubi04_07_09Rule002LinearPowerTimesCosPowerOverLinearInCosExpansionListC
 theorem rubi04_07_09Rule002LinearPowerTimesCosPowerOverLinearInCosExpansionListCopy_holds_real : rubi04_07_09Rule002LinearPowerTimesCosPowerOverLinearInCosExpansionListCopy.HoldsForAllExponents .real :=
     rubi04_07_09Rule002LinearPowerTimesCosPowerOverLinearInCosExpansionListCopy_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_07_09Rule002LinearPowerTimesCosPowerOverLinearInCosExpansionListCopy_holds_complex : rubi04_07_09Rule002LinearPowerTimesCosPowerOverLinearInCosExpansionListCopy.HoldsForAllExponents .complex :=
+theorem rubi04_07_09Rule002LinearPowerTimesCosPowerOverLinearInCosExpansionListCopy_holds_complex : rubi04_07_09Rule002LinearPowerTimesCosPowerOverLinearInCosExpansionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_07_09Rule002LinearPowerTimesCosPowerOverLinearInCosExpansionListCopy_holds_of_laws InterpretationLaws.complex
 
 end

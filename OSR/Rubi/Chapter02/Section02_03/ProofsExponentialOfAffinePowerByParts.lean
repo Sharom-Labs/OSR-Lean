@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
 public import OSR.Toolkit.ExponentialBase
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.PolynomialDerivatives
@@ -54,7 +56,7 @@ theorem rubi02_03Rule012ExpOfBinomialInLinearReductionWithDenominatorConditions_
       (ExponentialBaseLaws.real E) (TrigAndExpLaws.realWithHeads E)⟩
 
 theorem rubi02_03Rule012ExpOfBinomialInLinearReductionWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule012ExpOfBinomialInLinearReductionWithDenominatorConditions.heads rubi02_03Rule012ExpOfBinomialInLinearReductionWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule012ExpOfBinomialInLinearReductionWithDenominatorConditions.heads rubi02_03Rule012ExpOfBinomialInLinearReductionWithDenominatorConditions .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule012ExpOfBinomialInLinearReductionWithDenominatorConditions.heads], fun E _ =>
     rubi02_03Rule012ExpOfBinomialInLinearReductionWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (ExponentialBaseLaws.complex E) (TrigAndExpLaws.complexWithHeads E)⟩
@@ -96,7 +98,7 @@ theorem rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyWithDenominatorCon
       (ExponentialBaseLaws.real E) (TrigAndExpLaws.realWithHeads E)⟩
 
 theorem rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyWithDenominatorConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyWithDenominatorConditions.heads rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyWithDenominatorConditions .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyWithDenominatorConditions.heads rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyWithDenominatorConditions .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyWithDenominatorConditions.heads], fun E _ =>
     rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (ExponentialBaseLaws.complex E) (TrigAndExpLaws.complexWithHeads E)⟩

@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedOffCutConjugateRadicands
 public import OSR.Toolkit.BasePowers
 public import OSR.Toolkit.EllipticArc
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.LocallyConstantPairs
 import OSR.Toolkit.LocallyConstantSubstitution
@@ -114,8 +116,8 @@ theorem rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFro
   · exact ⟨hd.mono fun v hv => by slope_values [rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts]; tauto, ((hv.const_mul b0).const_add (env "a")).congr fun v => by slope_values [rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts]⟩
   · exact ⟨hd.mono fun v hv => by slope_values [rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts]; tauto, ((hv.const_mul (neg_ne_zero.2 b0)).const_add (env "a")).congr fun v => by slope_values [rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts]; ring⟩
 
-theorem rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts.heads rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts.heads]) rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
+theorem rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts.heads rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts.heads]) rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
     fun E => rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) PowerDefinedOfPositiveScaleLaw.complex (PositivityLaws.complex E) nonzeroDerivativeMapsAreOpen_complex (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_05_01_02Rule039PowerOfLinearInCscTimesCscPowerSubstitutionAwayFromBranchCuts]))
 
 theorem rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected_holds_of_laws {F' : Expr} {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (U : PowerDefinedOfPositiveScaleLaw I P) (S : PositivityLaws I) (hM : NonzeroDerivativeMapsAreOpen 𝕜)
@@ -216,8 +218,8 @@ theorem rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrect
   · exact ⟨hd.mono fun v hv => by slope_values [rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected]; tauto, ((hv.const_mul b0).const_add (env "a")).congr fun v => by slope_values [rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected]⟩
   · exact ⟨hd.mono fun v hv => by slope_values [rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected]; tauto, ((hv.const_mul (neg_ne_zero.2 b0)).const_add (env "a")).congr fun v => by slope_values [rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected]; ring⟩
 
-theorem rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected.heads rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected .complex :=
-  holdsForAllExponentsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected.heads]) rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected_branch_cuts_thin_complex
+theorem rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected.heads rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected.heads]) rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected_branch_cuts_thin_complex
     fun E => rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected_holds_of_laws (InterpretationLaws.complexWithHeads E) PowerDefinedOfPositiveScaleLaw.complex (PositivityLaws.complex E) nonzeroDerivativeMapsAreOpen_complex (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected]))
 
 end OSR.Rubi

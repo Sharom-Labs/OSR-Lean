@@ -14,7 +14,7 @@ noncomputable section
 /-! # Rules whose result has a logarithm that the integrand does not have
 
 Over ℂ the points on the cut of that logarithm are left out, and the proof may use that every listed
-expression is off its cut (`holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point`, `holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point`).  Over ℝ the logarithm is
+expression is off its cut (`holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point`, `holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point`).  Over ℝ the logarithm is
 `ln|v|`.  `IsLogarithmOn` is what a proof for both needs. -/
 
 namespace OSR.Toolkit
@@ -113,7 +113,7 @@ theorem InterpretationLaws.recurrence_one_at {I : FieldInterpretation 𝕜} {P :
 variable {hs : List HeadSemantics} {r : CalculusRule}
 
 /-- A rule without an integral in its result, off the cuts of the result. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (hr : (decide (r.shape = .antideriv) && satisfiesOffCutRequirements r) = true)
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (hr : (decide (r.shape = .antideriv) && satisfiesOffCutRequirements r) = true)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.offCutComplex)
@@ -125,8 +125,8 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_poi
         exprValue (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env r.x t) r.body = A' ∧
         ∀ᶠ v in 𝓝 t, TermIsDefined (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env r.x v) r.result ∧
           exprValue (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env r.x v) r.result = A v) :
-    r.HoldsForAllExponentsWithHeads hs .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result hr hsup hthin fun E hE env hc t hF hcut => by
+    r.HoldsOffAllCutsWithHeads hs .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result hr hsup hthin fun E hE env hc t hF hcut => by
     have L := InterpretationLaws.complex_away_from_log_cut E
     obtain ⟨A, A', hA, e, hG⟩ := h E hE env (L.allConditionsHold_of_conditions hc) t (by
       filter_upwards [hF, hcut] with v h1 h2
@@ -134,7 +134,7 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_poi
     exact L.hasDerivAt_evalWithPowers_of_hasDerivAt hA e hG
 
 /-- A rule with one integral in its result, off the cuts of the result. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point {n : String} {H : Expr}
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point {n : String} {H : Expr}
     (hr : (decide (r.shape = .antiderivRec) && satisfiesOffCutRequirements r) = true) (hi : r.integrals = [(n, H)])
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
@@ -152,8 +152,8 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point
           (Function.update (fun k => if k = n then z else env k) r.x t) r.result) ∧
         A' + φ t * exprValue (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env r.x t) H =
           exprValue (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env r.x t) r.body) :
-    r.HoldsForAllExponentsWithHeads hs .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence hr hsup hthin fun E hE env hc t hF hcut => by
+    r.HoldsOffAllCutsWithHeads hs .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence hr hsup hthin fun E hE env hc t hF hcut => by
     have L := InterpretationLaws.complex_away_from_log_cut E
     rw [hi]
     refine L.recurrence_one_at ?_

@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_01.StatedRules052To069
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.AffineSubstitution
 import OSR.Toolkit.LawsWithHeads
@@ -25,7 +27,7 @@ theorem rubi08_01Rule068FunctionOfLinearInLogOfLinearPowerSubstitution_holds_rea
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule068FunctionOfLinearInLogOfLinearPowerSubstitution.heads], fun E _ =>
     substitutionHoldsForAllExponents_linear (PowerDerivativeLaws.realWithHeads E) "d" "e" rfl rfl (List.mem_of_getElem? (i := 4) rfl)⟩
 
-theorem rubi08_01Rule068FunctionOfLinearInLogOfLinearPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule068FunctionOfLinearInLogOfLinearPowerSubstitution.heads rubi08_01Rule068FunctionOfLinearInLogOfLinearPowerSubstitution .complex :=
+theorem rubi08_01Rule068FunctionOfLinearInLogOfLinearPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule068FunctionOfLinearInLogOfLinearPowerSubstitution.heads rubi08_01Rule068FunctionOfLinearInLogOfLinearPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule068FunctionOfLinearInLogOfLinearPowerSubstitution.heads], fun E _ =>
     substitutionHoldsForAllExponents_linear (PowerDerivativeLaws.complexWithHeads E) "d" "e" rfl rfl (List.mem_of_getElem? (i := 4) rfl)⟩
 
@@ -60,7 +62,7 @@ theorem rubi08_01Rule069LinearPowerTimesFunctionOfLinearInLogOfLinearPowerSubsti
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule069LinearPowerTimesFunctionOfLinearInLogOfLinearPowerSubstitution.heads], fun E _ =>
     rubi08_01Rule069LinearPowerTimesFunctionOfLinearInLogOfLinearPowerSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Toolkit.PowerAlgebraLaws.real_with_heads E)⟩
 
-theorem rubi08_01Rule069LinearPowerTimesFunctionOfLinearInLogOfLinearPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule069LinearPowerTimesFunctionOfLinearInLogOfLinearPowerSubstitution.heads rubi08_01Rule069LinearPowerTimesFunctionOfLinearInLogOfLinearPowerSubstitution .complex :=
+theorem rubi08_01Rule069LinearPowerTimesFunctionOfLinearInLogOfLinearPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule069LinearPowerTimesFunctionOfLinearInLogOfLinearPowerSubstitution.heads rubi08_01Rule069LinearPowerTimesFunctionOfLinearInLogOfLinearPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule069LinearPowerTimesFunctionOfLinearInLogOfLinearPowerSubstitution.heads], fun E _ =>
     rubi08_01Rule069LinearPowerTimesFunctionOfLinearInLogOfLinearPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Toolkit.PowerAlgebraLaws.complex_with_heads E)⟩
 

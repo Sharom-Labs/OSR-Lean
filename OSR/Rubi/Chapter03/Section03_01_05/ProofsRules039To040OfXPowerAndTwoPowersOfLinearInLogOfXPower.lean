@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_05.StatedRules001To051
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.MonomialDerivatives
@@ -212,7 +214,7 @@ theorem rubi03_01_05Rule040XPowerTimesTwoPowersOfLinearInLogOfXPowerUnevaluated_
 theorem rubi03_01_05Rule040XPowerTimesTwoPowersOfLinearInLogOfXPowerUnevaluated_holds_real : rubi03_01_05Rule040XPowerTimesTwoPowersOfLinearInLogOfXPowerUnevaluated.HoldsForAllExponents .real :=
   rubi03_01_05Rule040XPowerTimesTwoPowersOfLinearInLogOfXPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi03_01_05Rule040XPowerTimesTwoPowersOfLinearInLogOfXPowerUnevaluated_holds_complex : rubi03_01_05Rule040XPowerTimesTwoPowersOfLinearInLogOfXPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi03_01_05Rule040XPowerTimesTwoPowersOfLinearInLogOfXPowerUnevaluated_holds_complex : rubi03_01_05Rule040XPowerTimesTwoPowersOfLinearInLogOfXPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi03_01_05Rule040XPowerTimesTwoPowersOfLinearInLogOfXPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end

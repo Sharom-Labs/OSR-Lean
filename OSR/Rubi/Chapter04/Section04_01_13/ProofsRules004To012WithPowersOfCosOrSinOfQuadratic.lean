@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_01_13.Lemmas.Provenance
 public import OSR.Rubi.Chapter04.Section04_01_13.StatedRules001To028
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.IntegerLiterals -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.Toolkit.SubstitutionRule
@@ -228,25 +230,25 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi04_01_13Rule007PowerOfSinOfQuadraticUnevaluated_holds_real : rubi04_01_13Rule007PowerOfSinOfQuadraticUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi04_01_13Rule007PowerOfSinOfQuadraticUnevaluated_holds_complex : rubi04_01_13Rule007PowerOfSinOfQuadraticUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_01_13Rule007PowerOfSinOfQuadraticUnevaluated_holds_complex : rubi04_01_13Rule007PowerOfSinOfQuadraticUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 theorem rubi04_01_13Rule008PowerOfCosOfQuadraticUnevaluated_holds_real : rubi04_01_13Rule008PowerOfCosOfQuadraticUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi04_01_13Rule008PowerOfCosOfQuadraticUnevaluated_holds_complex : rubi04_01_13Rule008PowerOfCosOfQuadraticUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_01_13Rule008PowerOfCosOfQuadraticUnevaluated_holds_complex : rubi04_01_13Rule008PowerOfCosOfQuadraticUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 theorem rubi04_01_13Rule009PowerOfSinOfQuadraticUnevaluated_holds_real : rubi04_01_13Rule009PowerOfSinOfQuadraticUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi04_01_13Rule009PowerOfSinOfQuadraticUnevaluated_holds_complex : rubi04_01_13Rule009PowerOfSinOfQuadraticUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_01_13Rule009PowerOfSinOfQuadraticUnevaluated_holds_complex : rubi04_01_13Rule009PowerOfSinOfQuadraticUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 theorem rubi04_01_13Rule010PowerOfCosOfQuadraticUnevaluated_holds_real : rubi04_01_13Rule010PowerOfCosOfQuadraticUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi04_01_13Rule010PowerOfCosOfQuadraticUnevaluated_holds_complex : rubi04_01_13Rule010PowerOfCosOfQuadraticUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_01_13Rule010PowerOfCosOfQuadraticUnevaluated_holds_complex : rubi04_01_13Rule010PowerOfCosOfQuadraticUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 end

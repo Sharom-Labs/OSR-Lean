@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_01.StatedRules002To029
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section
@@ -107,7 +109,7 @@ theorem rubi04_01_00_01Rule021SinPowerTimesSecPowerReductionNondegenerateWithWri
   rubi04_01_00_01Rule021SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_01_00_01Rule021SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_complex : rubi04_01_00_01Rule021SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_00_01Rule021SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 /-- Keep the written divisors; the shifted powers use bases already defined by the source. -/
@@ -191,7 +193,7 @@ theorem rubi04_01_00_01Rule022SinPowerTimesSecPowerReductionNondegenerateWithWri
   rubi04_01_00_01Rule022SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_01_00_01Rule022SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_complex : rubi04_01_00_01Rule022SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_00_01Rule022SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 /-- Keep the written divisors; the shifted powers use bases already defined by the source. -/
@@ -282,7 +284,7 @@ theorem rubi04_01_00_01Rule023SinPowerTimesSecPowerReductionNondegenerateWithWri
   rubi04_01_00_01Rule023SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_01_00_01Rule023SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_complex : rubi04_01_00_01Rule023SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_00_01Rule023SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 /-- Keep the written divisors; the shifted powers use bases already defined by the source. -/
@@ -366,7 +368,7 @@ theorem rubi04_01_00_01Rule024SinPowerTimesSecPowerReductionNondegenerateWithWri
   rubi04_01_00_01Rule024SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_01_00_01Rule024SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_complex : rubi04_01_00_01Rule024SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_00_01Rule024SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 /-- Keep the written divisors; the shifted powers use bases already defined by the source. -/
@@ -453,7 +455,7 @@ theorem rubi04_01_00_01Rule025SinPowerTimesSecPowerReductionNondegenerateWithWri
   rubi04_01_00_01Rule025SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_01_00_01Rule025SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_complex : rubi04_01_00_01Rule025SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_00_01Rule025SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 /-- Keep the written divisors; the shifted powers use bases already defined by the source. -/
@@ -538,7 +540,7 @@ theorem rubi04_01_00_01Rule026SinPowerTimesSecPowerReductionNondegenerateWithWri
   rubi04_01_00_01Rule026SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_01_00_01Rule026SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_complex : rubi04_01_00_01Rule026SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_00_01Rule026SinPowerTimesSecPowerReductionNondegenerateWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end OSR.Rubi

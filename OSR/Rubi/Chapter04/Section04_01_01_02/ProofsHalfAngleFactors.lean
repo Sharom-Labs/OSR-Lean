@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedHalfAngleFactors
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.TrigonometricRadicands
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantOffCut
 import OSR.Toolkit.LocallyConstantPairs
 import OSR.Toolkit.LocallyConstantTrigonometric
@@ -68,8 +70,8 @@ theorem rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranc
   exact ⟨.of_forall fun v => by slope_values [rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranchCuts],
     ((hasNonzeroDerivativeNear_cosine (E := E) (t := t) (a := env "e") (show env "f" ≠ 0 by tauto)).const_add 1).congr fun v => by slope_values [rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranchCuts]⟩
 
-theorem rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranchCuts.heads rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranchCuts.heads]) rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranchCuts.heads rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranchCuts.heads]) rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (TrigLawsNearPoint.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionAwayFromBranchCuts]))
 
 theorem rubi04_01_01_02Rule011SqrtOfLinearInSinOverSqrtCosExpansionNonzeroRadicand_excluded_points_isolated (E : HeadInterpretation ℝ) :
@@ -157,8 +159,8 @@ theorem rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranc
   exact ⟨.of_forall fun v => by slope_values [rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranchCuts],
     ((hasNonzeroDerivativeNear_cosine (E := E) (t := t) (a := env "e") (show env "f" ≠ 0 by tauto)).const_add 1).congr fun v => by slope_values [rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranchCuts]⟩
 
-theorem rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranchCuts.heads rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranchCuts.heads]) rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranchCuts.heads rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranchCuts.heads]) rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (TrigLawsNearPoint.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionAwayFromBranchCuts]))
 
 theorem rubi04_01_01_02Rule018SqrtCosOverSqrtOfLinearInSinExpansionNonzeroRadicand_excluded_points_isolated (E : HeadInterpretation ℝ) :

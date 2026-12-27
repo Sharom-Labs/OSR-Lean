@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules019To040OfExpOfArctanTimesXPowersOrOfLinear
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ErrorIntegrals
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain
@@ -25,7 +27,7 @@ noncomputable def rubi05_03_06Rule033FunctionTimesBinomialPowerTimesExpOfArctanR
 
 set_option linter.unusedSimpArgs false in
 theorem rubi05_03_06Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralOrder.heads rubi05_03_06Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralOrder.heads rubi05_03_06Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi05_03_06Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralOrder.heads, rubi05_03_06Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads, AllHeadsHaveMeaning, Heads.imaginaryUnit], fun E hE => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralOrder.heads) (by simp [rubi05_03_06Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralOrder.heads, rubi05_03_06Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads]) hE
   replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi

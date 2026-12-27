@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRule058AndVersion4_16Rules084To085WithAssumedExpansion
 public import OSR.Toolkit.AssumedExpansions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,27 +18,27 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi01_02_01_02Rule058LinearPowerOverQuadraticRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule058LinearPowerOverQuadraticRewritingAssumedExpansion.heads
-    rubi01_02_01_02Rule058LinearPowerOverQuadraticRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi01_02_01_02Rule058LinearPowerOverQuadraticRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi01_02_01_02Rule058LinearPowerOverQuadraticRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule058LinearPowerOverQuadraticRewritingAssumedExpansion.heads
-    rubi01_02_01_02Rule058LinearPowerOverQuadraticRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi01_02_01_02Rule058LinearPowerOverQuadraticRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi01_02_01_02Version4_16Rule084LinearPowerOverQuadraticRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule084LinearPowerOverQuadraticRewritingAssumedExpansion.heads
-    rubi01_02_01_02Version4_16Rule084LinearPowerOverQuadraticRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi01_02_01_02Version4_16Rule084LinearPowerOverQuadraticRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi01_02_01_02Version4_16Rule084LinearPowerOverQuadraticRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule084LinearPowerOverQuadraticRewritingAssumedExpansion.heads
-    rubi01_02_01_02Version4_16Rule084LinearPowerOverQuadraticRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi01_02_01_02Version4_16Rule084LinearPowerOverQuadraticRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi01_02_01_02Version4_16Rule085LinearPowerOverQuadraticBinomialRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule085LinearPowerOverQuadraticBinomialRewritingAssumedExpansion.heads
-    rubi01_02_01_02Version4_16Rule085LinearPowerOverQuadraticBinomialRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi01_02_01_02Version4_16Rule085LinearPowerOverQuadraticBinomialRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi01_02_01_02Version4_16Rule085LinearPowerOverQuadraticBinomialRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule085LinearPowerOverQuadraticBinomialRewritingAssumedExpansion.heads
-    rubi01_02_01_02Version4_16Rule085LinearPowerOverQuadraticBinomialRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi01_02_01_02Version4_16Rule085LinearPowerOverQuadraticBinomialRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 end OSR.Rubi

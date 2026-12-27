@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Rubi.Chapter02.Section02_03.Lemmas
 import OSR.Toolkit.Exponential
 import OSR.Toolkit.PolynomialDerivatives
@@ -327,49 +329,49 @@ theorem rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReduction_holds_of_la
 theorem rubi02_03Rule012ExpOfBinomialInLinearReduction_holds_real : rubi02_03Rule012ExpOfBinomialInLinearReduction.HoldsForAllExponents .real :=
   rubi02_03Rule012ExpOfBinomialInLinearReduction_holds_of_laws PowerDerivativeLaws.real Section02_03.VaryingExponentImpliesExponentialBase.real (fun y => lt_irrefl y)
 
-theorem rubi02_03Rule012ExpOfBinomialInLinearReduction_holds_complex : rubi02_03Rule012ExpOfBinomialInLinearReduction.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule012ExpOfBinomialInLinearReduction_holds_complex : rubi02_03Rule012ExpOfBinomialInLinearReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   rubi02_03Rule012ExpOfBinomialInLinearReduction_holds_of_laws PowerDerivativeLaws.complex Section02_03.VaryingExponentImpliesExponentialBase.complex (fun y h => lt_irrefl _ h.2.2)
 
 theorem rubi02_03Rule012ExpOfBinomialInLinearReductionListCopy_holds_real : rubi02_03Rule012ExpOfBinomialInLinearReductionListCopy.HoldsForAllExponents .real :=
   rubi02_03Rule012ExpOfBinomialInLinearReductionListCopy_holds_of_laws PowerDerivativeLaws.real Section02_03.VaryingExponentImpliesExponentialBase.real (fun y => lt_irrefl y)
 
-theorem rubi02_03Rule012ExpOfBinomialInLinearReductionListCopy_holds_complex : rubi02_03Rule012ExpOfBinomialInLinearReductionListCopy.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule012ExpOfBinomialInLinearReductionListCopy_holds_complex : rubi02_03Rule012ExpOfBinomialInLinearReductionListCopy.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   rubi02_03Rule012ExpOfBinomialInLinearReductionListCopy_holds_of_laws PowerDerivativeLaws.complex Section02_03.VaryingExponentImpliesExponentialBase.complex (fun y h => lt_irrefl _ h.2.2)
 
 theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReduction_holds_real : rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReduction.HoldsForAllExponents .real :=
   rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReduction_holds_of_laws PowerDerivativeLaws.real Section02_03.VaryingExponentImpliesExponentialBase.real (fun y => lt_irrefl y)
 
-theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReduction_holds_complex : rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReduction.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReduction_holds_off_all_cuts : rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReduction.HoldsOffAllCuts .complex :=
   rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReduction_holds_of_laws PowerDerivativeLaws.complex Section02_03.VaryingExponentImpliesExponentialBase.complex (fun y h => lt_irrefl _ h.2.2)
 
 theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopy_holds_real : rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopy.HoldsForAllExponents .real :=
   rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopy_holds_of_laws PowerDerivativeLaws.real Section02_03.VaryingExponentImpliesExponentialBase.real (fun y => lt_irrefl y)
 
-theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopy_holds_complex : rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopy.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopy_holds_off_all_cuts : rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopy.HoldsOffAllCuts .complex :=
   rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopy_holds_of_laws PowerDerivativeLaws.complex Section02_03.VaryingExponentImpliesExponentialBase.complex (fun y h => lt_irrefl _ h.2.2)
 
 theorem rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReduction_holds_real : rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponents .real :=
   rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReduction_holds_of_laws PowerDerivativeLaws.real Section02_03.VaryingExponentImpliesExponentialBase.real (fun y => lt_irrefl y) (fun h => absurd h (by change ¬(2 : ℝ) < 0; norm_num))
 
-theorem rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReduction_holds_complex : rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReduction_holds_complex : rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReduction_holds_of_laws PowerDerivativeLaws.complex Section02_03.VaryingExponentImpliesExponentialBase.complex (fun y h => lt_irrefl _ h.2.2) (fun h => absurd h.2.2 (by norm_num))
 
 theorem rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopy_holds_real : rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopy.HoldsForAllExponents .real :=
   rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopy_holds_of_laws PowerDerivativeLaws.real Section02_03.VaryingExponentImpliesExponentialBase.real (fun y => lt_irrefl y) (fun h => absurd h (by change ¬(2 : ℝ) < 0; norm_num))
 
-theorem rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopy_holds_complex : rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopy.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopy_holds_complex : rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopy.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopy_holds_of_laws PowerDerivativeLaws.complex Section02_03.VaryingExponentImpliesExponentialBase.complex (fun y h => lt_irrefl _ h.2.2) (fun h => absurd h.2.2 (by norm_num))
 
 theorem rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReduction_holds_real : rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponents .real :=
   rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReduction_holds_of_laws PowerDerivativeLaws.real Section02_03.VaryingExponentImpliesExponentialBase.real (fun y => lt_irrefl y)
 
-theorem rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReduction_holds_complex : rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReduction_holds_complex : rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReduction_holds_of_laws PowerDerivativeLaws.complex Section02_03.VaryingExponentImpliesExponentialBase.complex (fun y h => lt_irrefl _ h.2.2)
 
 theorem rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReduction_holds_real : rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReduction.HoldsForAllExponents .real :=
   rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReduction_holds_of_laws PowerDerivativeLaws.real Section02_03.VaryingExponentImpliesExponentialBase.real (fun y => lt_irrefl y)
 
-theorem rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReduction_holds_complex : rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReduction.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReduction_holds_complex : rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["e", "f"] (by decide) <|
   rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReduction_holds_of_laws PowerDerivativeLaws.complex Section02_03.VaryingExponentImpliesExponentialBase.complex (fun y h => lt_irrefl _ h.2.2)
 
 end

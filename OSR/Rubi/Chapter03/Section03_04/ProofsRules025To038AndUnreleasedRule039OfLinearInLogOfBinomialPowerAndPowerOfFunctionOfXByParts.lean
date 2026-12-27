@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_04.StatedRules006To027
 public import OSR.Rubi.Chapter03.Section03_04.StatedRules001To038AndUnreleasedRule039
 public import OSR.Toolkit.LinearCombination

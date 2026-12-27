@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralScaledReciprocalBinomial
 import OSR.Toolkit.LocallyConstantSlope
 
@@ -22,7 +24,7 @@ def rubi01_02_03_03Rule052TwoBinomialPowersRewritingIntegralNormalizedReciprocal
 noncomputable def rubi01_02_03_03Rule052TwoBinomialPowersRewritingIntegralNormalizedReciprocalOrder.heads : List HeadSemantics := rubi01_02_03_03Rule052TwoBinomialPowersRewriting.heads
 
 theorem rubi01_02_03_03Rule052TwoBinomialPowersRewritingIntegralNormalizedReciprocalOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule052TwoBinomialPowersRewritingIntegralNormalizedReciprocalOrder.heads rubi01_02_03_03Rule052TwoBinomialPowersRewritingIntegralNormalizedReciprocalOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule052TwoBinomialPowersRewritingIntegralNormalizedReciprocalOrder.heads rubi01_02_03_03Rule052TwoBinomialPowersRewritingIntegralNormalizedReciprocalOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_02_03_03Rule052TwoBinomialPowersRewritingIntegralNormalizedReciprocalOrder.heads, rubi01_02_03_03Rule052TwoBinomialPowersRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.reduction_holds_of_factor_derivative_zero (by decide) fun env hc t hN => ?_

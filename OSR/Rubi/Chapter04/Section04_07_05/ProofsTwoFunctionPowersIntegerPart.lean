@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules001To085
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.Trigonometric
@@ -56,7 +58,7 @@ private theorem integerPart_value (E : HeadInterpretation ℂ) {u v w m n p : �
 theorem rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingIntegerPart_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads
       rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingIntegerPart.heads
-      rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingIntegerPart .complex := by
+      rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingIntegerPart .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingIntegerPart.heads], fun E _ env hc t hF => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

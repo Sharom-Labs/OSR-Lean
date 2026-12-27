@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules001To036
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PolynomialDerivatives
@@ -209,8 +211,8 @@ variable [CharZero 𝕜]
 /-- #10: at `b = c = -1`, `d = 0`, `n = 1/2` the integrand is `sqrt (sin 1)`, but the integral
   contains the
 square root of the negative number `sin (-1)`. -/
-theorem rubi04_01_01_01Rule010SinPowerRewriting_not_holds_real : ¬rubi04_01_01_01Rule010SinPowerRewriting.HoldsForAllExponents .real := by
-  show ¬rubi04_01_01_01Rule010SinPowerRewritingCopy.HoldsForAllExponents .real
+theorem rubi04_01_01_01Rule010SinPowerRewriting_not_holds_real : ¬rubi04_01_01_01Rule010SinPowerRewriting.HoldsForAllExponents .real := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts_real <| by
+  show ¬rubi04_01_01_01Rule010SinPowerRewritingCopy.HoldsOffAllCuts .real
   intro h
   let env : String → ℝ := fun s => if s = "b" ∨ s = "c" then -1 else if s = "n" then 2⁻¹ else 0
   have hs1 : 0 < Real.sin 1 := Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three])
@@ -231,8 +233,8 @@ theorem rubi04_01_01_01Rule010SinPowerRewriting_not_holds_real : ¬rubi04_01_01_
   · exact Toolkit.real_half_ne_intCast k hk
 
 /-- The same constants over `ℂ`. -/
-theorem rubi04_01_01_01Rule010SinPowerRewriting_not_holds_complex : ¬rubi04_01_01_01Rule010SinPowerRewriting.HoldsForAllExponents .complex := by
-  show ¬rubi04_01_01_01Rule010SinPowerRewritingCopy.HoldsForAllExponents .complex
+theorem rubi04_01_01_01Rule010SinPowerRewriting_not_holds_complex : ¬rubi04_01_01_01Rule010SinPowerRewriting.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
+  show ¬rubi04_01_01_01Rule010SinPowerRewritingCopy.HoldsOffAllCuts .complex
   intro h
   let env : String → ℂ := fun s => if s = "b" ∨ s = "c" then -1 else if s = "n" then 2⁻¹ else 0
   have hs1 : 0 < Real.sin 1 := Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three])

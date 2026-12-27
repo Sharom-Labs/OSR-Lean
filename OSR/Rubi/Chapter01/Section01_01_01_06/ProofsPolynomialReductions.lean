@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_06.StatedRules001To007
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.PolynomialReduction
@@ -86,7 +88,7 @@ theorem rubi01_01_01_06Rule005PolynomialTimesThreeLinearPowersReduction_holds_re
       (hE Heads.polynomialQuotient (by simp [rubi01_01_01_06Rule005PolynomialTimesThreeLinearPowersReduction.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_01_01_06Rule005PolynomialTimesThreeLinearPowersReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_06Rule005PolynomialTimesThreeLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_06Rule005PolynomialTimesThreeLinearPowersReduction.heads rubi01_01_01_06Rule005PolynomialTimesThreeLinearPowersReduction .complex :=
+theorem rubi01_01_01_06Rule005PolynomialTimesThreeLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_06Rule005PolynomialTimesThreeLinearPowersReduction.heads rubi01_01_01_06Rule005PolynomialTimesThreeLinearPowersReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_06Rule005PolynomialTimesThreeLinearPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_01_06Rule005PolynomialTimesThreeLinearPowersReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -159,7 +161,7 @@ theorem rubi01_01_01_06Rule006PolynomialTimesThreeLinearPowersReduction_holds_re
       (hE Heads.polynomialQuotient (by simp [rubi01_01_01_06Rule006PolynomialTimesThreeLinearPowersReduction.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_01_01_06Rule006PolynomialTimesThreeLinearPowersReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_06Rule006PolynomialTimesThreeLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_06Rule006PolynomialTimesThreeLinearPowersReduction.heads rubi01_01_01_06Rule006PolynomialTimesThreeLinearPowersReduction .complex :=
+theorem rubi01_01_01_06Rule006PolynomialTimesThreeLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_06Rule006PolynomialTimesThreeLinearPowersReduction.heads rubi01_01_01_06Rule006PolynomialTimesThreeLinearPowersReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_06Rule006PolynomialTimesThreeLinearPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_01_06Rule006PolynomialTimesThreeLinearPowersReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -248,7 +250,7 @@ theorem rubi01_01_01_06Rule007PolynomialTimesThreeLinearPowersReduction_holds_re
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_01_06Rule007PolynomialTimesThreeLinearPowersReduction.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_01_01_06Rule007PolynomialTimesThreeLinearPowersReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_06Rule007PolynomialTimesThreeLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_06Rule007PolynomialTimesThreeLinearPowersReduction.heads rubi01_01_01_06Rule007PolynomialTimesThreeLinearPowersReduction .complex :=
+theorem rubi01_01_01_06Rule007PolynomialTimesThreeLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_06Rule007PolynomialTimesThreeLinearPowersReduction.heads rubi01_01_01_06Rule007PolynomialTimesThreeLinearPowersReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_06Rule007PolynomialTimesThreeLinearPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_01_06Rule007PolynomialTimesThreeLinearPowersReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)

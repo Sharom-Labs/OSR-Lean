@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules001To016WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedVersion4_16Rules008To024WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombination
 
 @[expose] public section
@@ -106,7 +108,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_04Rule012ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_complex :
-    rubi01_01_01_04Rule012ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_01_04Rule012ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Rule012ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 example :
@@ -134,7 +136,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_04Version4_16Rule012ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_complex :
-    rubi01_01_01_04Version4_16Rule012ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_01_04Version4_16Rule012ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Rule012ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 example :
@@ -162,7 +164,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_04Version4_16Rule013ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_complex :
-    rubi01_01_01_04Version4_16Rule013ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_01_04Version4_16Rule013ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Rule012ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 example :

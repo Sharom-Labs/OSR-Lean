@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules027To058WithPowersOfLinear
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -58,7 +60,7 @@ private theorem rubi01_02_01_02Version4_16Rule048TransferPowerOnSharedRootMagnit
 theorem rubi01_02_01_02Version4_16Rule048TransferPowerOnSharedRootMagnitude_holds_real : rubi01_02_01_02Version4_16Rule048TransferPowerOnSharedRootMagnitude.HoldsForAllExponents .real :=
   rubi01_02_01_02Version4_16Rule048TransferPowerOnSharedRootMagnitude_holds_of_laws InterpretationLaws.real MagnitudePowerTransfer.real
 
-theorem rubi01_02_01_02Version4_16Rule048TransferPowerOnSharedRootMagnitude_holds_complex : rubi01_02_01_02Version4_16Rule048TransferPowerOnSharedRootMagnitude.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_02Version4_16Rule048TransferPowerOnSharedRootMagnitude_holds_complex : rubi01_02_01_02Version4_16Rule048TransferPowerOnSharedRootMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_02Version4_16Rule048TransferPowerOnSharedRootMagnitude_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 /-- Both original bases are positive at x = 2 even though a is negative and p is not an integer. -/

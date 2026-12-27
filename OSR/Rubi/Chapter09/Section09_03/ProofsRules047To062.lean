@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules001To067
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LiteralSubstitution
@@ -24,7 +26,7 @@ theorem rubi09_03Rule052FunctionOfLinearSubstitution_holds_real : CalculusRule.H
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule052FunctionOfLinearSubstitution.heads], fun E _ =>
     substitutionHoldsForAllExponents_linear (PowerDerivativeLaws.realWithHeads E) "a" "b" rfl rfl (List.mem_of_getElem? (i := 0) rfl)⟩
 
-theorem rubi09_03Rule052FunctionOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule052FunctionOfLinearSubstitution.heads rubi09_03Rule052FunctionOfLinearSubstitution .complex :=
+theorem rubi09_03Rule052FunctionOfLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule052FunctionOfLinearSubstitution.heads rubi09_03Rule052FunctionOfLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule052FunctionOfLinearSubstitution.heads], fun E _ =>
     substitutionHoldsForAllExponents_linear (PowerDerivativeLaws.complexWithHeads E) "a" "b" rfl rfl (List.mem_of_getElem? (i := 0) rfl)⟩
 
@@ -48,7 +50,7 @@ theorem rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitution_holds_real : Cal
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitution.heads], fun E _ =>
     rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Toolkit.PowerAlgebraLaws.real_with_heads E)⟩
 
-theorem rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitution.heads rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitution .complex :=
+theorem rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitution.heads rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitution.heads], fun E _ =>
     rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Toolkit.PowerAlgebraLaws.complex_with_heads E)⟩
 
@@ -73,7 +75,7 @@ theorem rubi09_03Rule055XPowerTimesFunctionSubstitution_holds_real : CalculusRul
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi09_03Rule055XPowerTimesFunctionSubstitution.heads]) _ rfl)⟩
 
-theorem rubi09_03Rule055XPowerTimesFunctionSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule055XPowerTimesFunctionSubstitution.heads rubi09_03Rule055XPowerTimesFunctionSubstitution .complex :=
+theorem rubi09_03Rule055XPowerTimesFunctionSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule055XPowerTimesFunctionSubstitution.heads rubi09_03Rule055XPowerTimesFunctionSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule055XPowerTimesFunctionSubstitution.heads, Heads.denominator], fun E hE => rubi09_03Rule055XPowerTimesFunctionSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi09_03Rule055XPowerTimesFunctionSubstitution.heads]) _ rfl)⟩
@@ -106,7 +108,7 @@ theorem rubi09_03Rule047FunctionOverBinomialUnevaluated_holds_of_laws [CharZero 
 theorem rubi09_03Rule047FunctionOverBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule047FunctionOverBinomialUnevaluated.heads rubi09_03Rule047FunctionOverBinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule047FunctionOverBinomialUnevaluated.heads], fun E _ => rubi09_03Rule047FunctionOverBinomialUnevaluated_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi09_03Rule047FunctionOverBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule047FunctionOverBinomialUnevaluated.heads rubi09_03Rule047FunctionOverBinomialUnevaluated .complex :=
+theorem rubi09_03Rule047FunctionOverBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule047FunctionOverBinomialUnevaluated.heads rubi09_03Rule047FunctionOverBinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule047FunctionOverBinomialUnevaluated.heads], fun E _ => rubi09_03Rule047FunctionOverBinomialUnevaluated_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi09_03Rule050FunctionOverTrinomialRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -125,7 +127,7 @@ theorem rubi09_03Rule050FunctionOverTrinomialRewriting_holds_of_laws [CharZero �
 theorem rubi09_03Rule050FunctionOverTrinomialRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule050FunctionOverTrinomialRewriting.heads rubi09_03Rule050FunctionOverTrinomialRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule050FunctionOverTrinomialRewriting.heads], fun E _ => rubi09_03Rule050FunctionOverTrinomialRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi09_03Rule050FunctionOverTrinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule050FunctionOverTrinomialRewriting.heads rubi09_03Rule050FunctionOverTrinomialRewriting .complex :=
+theorem rubi09_03Rule050FunctionOverTrinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule050FunctionOverTrinomialRewriting.heads rubi09_03Rule050FunctionOverTrinomialRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule050FunctionOverTrinomialRewriting.heads], fun E _ => rubi09_03Rule050FunctionOverTrinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -144,7 +146,7 @@ theorem rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated_ho
 theorem rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated.heads rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated.heads, Heads.isPolynomial], fun E _ => rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated.heads rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated .complex :=
+theorem rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated.heads rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated.heads, Heads.isPolynomial], fun E _ => rubi09_03Rule062PolynomialInFunctionOverBinomialInFunctionUnevaluated_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end

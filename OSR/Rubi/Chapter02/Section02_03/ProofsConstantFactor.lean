@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedConstantFactor
 public import OSR.Toolkit.LocallyConstantScale
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public section
@@ -47,8 +49,8 @@ theorem rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting_holds_rea
       (equalValuesAwayFromCut_monomial _ _ _ _ _)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting.heads rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting .complex :=
-  holdsForAllExponentsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))
+theorem rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting.heads rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting .complex :=
+  holdsOffAllCutsWithHeads_off_cut_of_powerOfProductSplits (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))
       (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))
       (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
       (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))
@@ -56,6 +58,8 @@ theorem rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting_holds_com
       (.var "m")
     (by decide) (by simp [AllHeadsHaveMeaning, rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting.heads]) (fun E => rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting_integrand_splits (InterpretationLaws.complexWithHeads E))
     fun E => rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E) (equalValuesAwayFromCut_complex E _ _)
+
+theorem rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting.heads rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b"] (by decide) rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewriting_holds_off_all_cuts
 
 theorem rubi02_03Rule059ExpTimesPowerOfLinearInExpRewriting_integrand_splits {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
     PowerOfProductSplits I P rubi02_03Rule059ExpTimesPowerOfLinearInExpRewriting.conditions

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules048To064
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
@@ -18,7 +20,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi09_03Rule064FunctionUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule064FunctionUnevaluated.heads rubi09_03Rule064FunctionUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule064FunctionUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi09_03Rule064FunctionUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule064FunctionUnevaluated.heads rubi09_03Rule064FunctionUnevaluated .complex :=
+theorem rubi09_03Rule064FunctionUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule064FunctionUnevaluated.heads rubi09_03Rule064FunctionUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule064FunctionUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 end
@@ -92,7 +94,7 @@ theorem rubi09_03Rule048FunctionTimesTrinomialPowerRewriting_holds_of_laws [Char
 theorem rubi09_03Rule048FunctionTimesTrinomialPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule048FunctionTimesTrinomialPowerRewriting.heads rubi09_03Rule048FunctionTimesTrinomialPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule048FunctionTimesTrinomialPowerRewriting.heads], fun E _ => rubi09_03Rule048FunctionTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi09_03Rule048FunctionTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule048FunctionTimesTrinomialPowerRewriting.heads rubi09_03Rule048FunctionTimesTrinomialPowerRewriting .complex :=
+theorem rubi09_03Rule048FunctionTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule048FunctionTimesTrinomialPowerRewriting.heads rubi09_03Rule048FunctionTimesTrinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule048FunctionTimesTrinomialPowerRewriting.heads], fun E _ => rubi09_03Rule048FunctionTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end

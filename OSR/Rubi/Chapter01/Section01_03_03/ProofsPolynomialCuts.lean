@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_03.StatedRules006To020
 public import OSR.Rubi.Chapter01.Section01_03_03.StatedPolynomialAbsoluteValues
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocallyConstantPowers
 import OSR.Toolkit.LogAbs
@@ -20,8 +22,8 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Heads OSR.Rubi.Stated.Common Polynomial Filter Topology
 
-theorem rubi01_03_03Rule020PowerOfProductOfXPowerAndPolynomialTimesFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule020PowerOfProductOfXPowerAndPolynomialTimesFunctionRewriting.heads rubi01_03_03Rule020PowerOfProductOfXPowerAndPolynomialTimesFunctionRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_03_03Rule020PowerOfProductOfXPowerAndPolynomialTimesFunctionRewriting])
+theorem rubi01_03_03Rule020PowerOfProductOfXPowerAndPolynomialTimesFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule020PowerOfProductOfXPowerAndPolynomialTimesFunctionRewriting.heads rubi01_03_03Rule020PowerOfProductOfXPowerAndPolynomialTimesFunctionRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_03_03Rule020PowerOfProductOfXPowerAndPolynomialTimesFunctionRewriting])
     (by simp [AllHeadsHaveMeaning, rubi01_03_03Rule020PowerOfProductOfXPowerAndPolynomialTimesFunctionRewriting.heads, isPolynomial, polynomialDegree]) fun E hE env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E
   have hX := hE polynomialDegree (by simp [rubi01_03_03Rule020PowerOfProductOfXPowerAndPolynomialTimesFunctionRewriting.heads]) _ rfl

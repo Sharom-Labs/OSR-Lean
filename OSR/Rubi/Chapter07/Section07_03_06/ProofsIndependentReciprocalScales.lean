@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules048To065OfExpOfArccothTimesPowersOfLinearOrBinomial
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ConjugatePowers
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantPowers
@@ -66,7 +68,7 @@ def rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScale 
 
 def rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScale.heads : List HeadSemantics := []
 
-theorem rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScale.heads rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScale .complex := by
+theorem rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScale.heads rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScale .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScale.heads], fun E _ => ⟨independent_reciprocal_cuts E _ (fun env x hx => by
     simp only [rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScale, rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitution] at hx
     read_rule at hx
@@ -124,7 +126,7 @@ def rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndepe
 
 def rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScale.heads : List HeadSemantics := []
 
-theorem rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScale.heads rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScale .complex := by
+theorem rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScale.heads rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScale .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScale.heads], fun E _ => ⟨independent_reciprocal_cuts E _ (fun env x hx => by
     simp only [rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScale, rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitution] at hx
     read_rule at hx

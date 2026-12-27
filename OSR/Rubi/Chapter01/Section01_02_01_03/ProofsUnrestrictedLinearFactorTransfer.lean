@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules043To060WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsRules054To066OfLinearAndQuadraticPowerByReduction
 
 /-! # Transfer a linear numerator factor without order tests. -/
@@ -74,7 +76,7 @@ theorem rubi01_02_01_03Rule054LinearPowerTimesLinearTimesQuadraticPowerReduction
   linear_factor_transfer_holds PowerDerivativeLaws.real
 
 theorem rubi01_02_01_03Rule054LinearPowerTimesLinearTimesQuadraticPowerReductionUnrestrictedTransfer_holds_complex :
-    rubi01_02_01_03Rule054LinearPowerTimesLinearTimesQuadraticPowerReductionUnrestrictedTransfer.HoldsForAllExponents .complex :=
+    rubi01_02_01_03Rule054LinearPowerTimesLinearTimesQuadraticPowerReductionUnrestrictedTransfer.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   linear_factor_transfer_holds PowerDerivativeLaws.complex
 
 theorem rubi01_02_01_03Rule054LinearPowerTimesLinearTimesQuadraticPowerReductionUnrestrictedTransfer_instance :
@@ -88,7 +90,7 @@ theorem rubi01_02_01_03Rule055LinearPowerTimesLinearTimesQuadraticPowerReduction
   linear_factor_transfer_holds PowerDerivativeLaws.real
 
 theorem rubi01_02_01_03Rule055LinearPowerTimesLinearTimesQuadraticPowerReductionUnrestrictedTransfer_holds_complex :
-    rubi01_02_01_03Rule055LinearPowerTimesLinearTimesQuadraticPowerReductionUnrestrictedTransfer.HoldsForAllExponents .complex :=
+    rubi01_02_01_03Rule055LinearPowerTimesLinearTimesQuadraticPowerReductionUnrestrictedTransfer.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   linear_factor_transfer_holds PowerDerivativeLaws.complex
 
 theorem rubi01_02_01_03Rule055LinearPowerTimesLinearTimesQuadraticPowerReductionUnrestrictedTransfer_instance :

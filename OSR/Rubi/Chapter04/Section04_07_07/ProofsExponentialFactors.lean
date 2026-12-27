@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedExponentialFactors
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.AddedTerm
 import OSR.Toolkit.EllipticPiFactor
@@ -38,7 +40,7 @@ theorem rubi04_07_07Rule009ExpTimesSinPowerRewritingAwayFromBranchCuts_branch_cu
     ring_nf
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_07_07Rule009ExpTimesSinPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule009ExpTimesSinPowerRewritingAwayFromBranchCuts.heads rubi04_07_07Rule009ExpTimesSinPowerRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_07Rule009ExpTimesSinPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule009ExpTimesSinPowerRewritingAwayFromBranchCuts.heads rubi04_07_07Rule009ExpTimesSinPowerRewritingAwayFromBranchCuts .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule009ExpTimesSinPowerRewritingAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_07_07Rule009ExpTimesSinPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex E hE, ?_⟩⟩
   have hι : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).1
   have hιd : (FieldInterpretation.complex.withHeadInterpretation E).ext.headDefined ⟨"nums1", "i"⟩ [] := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).2
@@ -115,7 +117,7 @@ theorem rubi04_07_07Rule010ExpTimesCosPowerRewritingAwayFromBranchCuts_branch_cu
     ring_nf
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_07_07Rule010ExpTimesCosPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule010ExpTimesCosPowerRewritingAwayFromBranchCuts.heads rubi04_07_07Rule010ExpTimesCosPowerRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_07Rule010ExpTimesCosPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule010ExpTimesCosPowerRewritingAwayFromBranchCuts.heads rubi04_07_07Rule010ExpTimesCosPowerRewritingAwayFromBranchCuts .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule010ExpTimesCosPowerRewritingAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_07_07Rule010ExpTimesCosPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex E hE, ?_⟩⟩
   have hι : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).1
   have hιd : (FieldInterpretation.complex.withHeadInterpretation E).ext.headDefined ⟨"nums1", "i"⟩ [] := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).2
@@ -192,7 +194,7 @@ theorem rubi04_07_07Rule025ExpTimesSecPowerRewritingAwayFromBranchCuts_branch_cu
     ring_nf
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_07_07Rule025ExpTimesSecPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule025ExpTimesSecPowerRewritingAwayFromBranchCuts.heads rubi04_07_07Rule025ExpTimesSecPowerRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_07Rule025ExpTimesSecPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule025ExpTimesSecPowerRewritingAwayFromBranchCuts.heads rubi04_07_07Rule025ExpTimesSecPowerRewritingAwayFromBranchCuts .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule025ExpTimesSecPowerRewritingAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_07_07Rule025ExpTimesSecPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex E hE, ?_⟩⟩
   have hι : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).1
   have hιd : (FieldInterpretation.complex.withHeadInterpretation E).ext.headDefined ⟨"nums1", "i"⟩ [] := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).2
@@ -271,7 +273,7 @@ theorem rubi04_07_07Rule026ExpTimesCscPowerRewritingAwayFromBranchCuts_branch_cu
     ring_nf
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_07_07Rule026ExpTimesCscPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule026ExpTimesCscPowerRewritingAwayFromBranchCuts.heads rubi04_07_07Rule026ExpTimesCscPowerRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_07Rule026ExpTimesCscPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule026ExpTimesCscPowerRewritingAwayFromBranchCuts.heads rubi04_07_07Rule026ExpTimesCscPowerRewritingAwayFromBranchCuts .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule026ExpTimesCscPowerRewritingAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_07_07Rule026ExpTimesCscPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex E hE, ?_⟩⟩
   have hι : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).1
   have hιd : (FieldInterpretation.complex.withHeadInterpretation E).ext.headDefined ⟨"nums1", "i"⟩ [] := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).2

@@ -45,7 +45,7 @@ theorem exists_hasDerivAt_add_mul_pow_ne_zero_at_zero {𝕜 : Type} [RCLike 𝕜
   exact mul_ne_zero hb (mul_ne_zero hn (L.pow_ne h1))
 
 /-- **A rule with the branch cuts `es` and the zeros of `ps` left out.** -/
-theorem holdsForAllExponentsWithHeads_reduction_off_cuts_and_zeros {hs : List HeadSemantics} {r : CalculusRule} {e p : Expr} {es ps : List Expr}
+theorem holdsOffAllCutsWithHeads_reduction_off_cuts_and_zeros {hs : List HeadSemantics} {r : CalculusRule} {e p : Expr} {es ps : List Expr}
     (hr : r.shape = .antiderivRec ∧ r.x = "x" ∧ r.offCutComplex = e :: es ∧ r.excluded = p :: ps)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
@@ -54,7 +54,7 @@ theorem holdsForAllExponentsWithHeads_reduction_off_cuts_and_zeros {hs : List He
       r.conditions r.body (p :: ps))
     (h : ∀ E : HeadInterpretation ℂ, ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
       r.conditions (undefinedAtZerosOf (undefinedOnBranchCutsOf r.body (e :: es)) (p :: ps)) r.result r.integrals) :
-    CalculusRule.HoldsForAllExponentsWithHeads hs r .complex := by
+    CalculusRule.HoldsOffAllCutsWithHeads hs r .complex := by
   obtain ⟨h1, h2, h3, h4⟩ := hr
   refine ⟨hsup, fun E _ => ?_⟩
   rw [h3]

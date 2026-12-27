@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_08.StatedRules001To054
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.OffCutWeights
 import OSR.Toolkit.ReductionFormula
@@ -59,8 +61,8 @@ theorem rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm_holds_
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm.heads], fun E _ =>
     ReductionHoldsForAllExponents.antiderivativeHolds_of_reduction_without_integrals (rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm_holds_of_laws (InterpretationLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E)) fun _ h => h⟩
 
-theorem rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm.heads rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm.heads])
+theorem rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm.heads rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm.heads])
     (fun _ _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm]) (by simp [rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm]) (by decide) (by decide))
     fun E _ => ReductionHoldsForAllExponents.antiderivativeHolds_of_reduction_without_integrals (rubi06_07_08Rule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)) fun _ h => h
 
@@ -104,8 +106,8 @@ theorem rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm_holds_
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm.heads], fun E _ =>
     ReductionHoldsForAllExponents.antiderivativeHolds_of_reduction_without_integrals (rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm_holds_of_laws (InterpretationLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E)) fun _ h => h⟩
 
-theorem rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm.heads rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm.heads])
+theorem rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm.heads rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm.heads])
     (fun _ _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm]) (by simp [rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm]) (by decide) (by decide))
     fun E _ => ReductionHoldsForAllExponents.antiderivativeHolds_of_reduction_without_integrals (rubi06_07_08Rule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)) fun _ h => h
 

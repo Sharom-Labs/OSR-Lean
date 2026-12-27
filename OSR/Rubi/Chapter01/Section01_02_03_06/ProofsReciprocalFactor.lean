@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_06.StatedRules001To022AndUnreleasedRule022AndVersion4_16Rules011To019
 public import OSR.Rubi.Chapter01.Section01_02_03_06.StatedReciprocalFactor
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocalSubstitution
@@ -20,8 +22,8 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-theorem rubi01_02_03_06Rule017XPowerTimesPolynomialTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_06Rule017XPowerTimesPolynomialTimesTrinomialPowerSubstitution.heads rubi01_02_03_06Rule017XPowerTimesPolynomialTimesTrinomialPowerSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts_of_admits ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_06Rule017XPowerTimesPolynomialTimesTrinomialPowerSubstitution.heads, Heads.isPolynomial, Heads.polynomialDegree]) (fun E => ?_) fun E hE => ?_
+theorem rubi01_02_03_06Rule017XPowerTimesPolynomialTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_06Rule017XPowerTimesPolynomialTimesTrinomialPowerSubstitution.heads rubi01_02_03_06Rule017XPowerTimesPolynomialTimesTrinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts_of_admits ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_06Rule017XPowerTimesPolynomialTimesTrinomialPowerSubstitution.heads, Heads.isPolynomial, Heads.polynomialDegree]) (fun E => ?_) fun E hE => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     exact hasNonzeroDerivativeNear_of_varying_base _ hc (by decide) (.of_forall fun v => by simp [TermIsDefined])

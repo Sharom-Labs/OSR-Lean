@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRule039
 public import OSR.Toolkit.ReciprocalAffineRule
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.QuarticRootFactors
 
@@ -63,8 +65,8 @@ private theorem reciprocal_binomial_sample_chart (E : HeadInterpretation ℂ) :
 
 /-- All coefficients are `1`, with powers `-3` and `1/2` at `x = 0`.
 The original result takes the square root of `-1`. -/
-theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm_not_holds_complex :
-    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm.heads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm .complex := by
+theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm_not_holds_off_all_cuts :
+    ¬CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm.heads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm .complex := by
   intro h
   obtain ⟨E,hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have hc : ∀ c ∈ rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm.conditions, ConditionHoldsWithPowers
@@ -86,7 +88,7 @@ def rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormRecipr
 def rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineComplexForm.heads : List HeadSemantics := rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm.heads
 
 theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineComplexForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineComplexForm.heads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineComplexForm .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineComplexForm.heads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineComplexForm .complex := .of_off_all_cuts (by decide) <| by
   exact reciprocalBinomialNames.holds_complex rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm rfl rfl rfl rfl
     (by simp [reciprocalBinomialNames])
     (by simp [reciprocalBinomialNames, ReciprocalAffineNames.e, rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm])
@@ -118,7 +120,7 @@ def rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormRecipr
 def rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineTerminatingComplexForm.heads : List HeadSemantics := rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm.heads
 
 theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineTerminatingComplexForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineTerminatingComplexForm.heads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineTerminatingComplexForm .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineTerminatingComplexForm.heads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineTerminatingComplexForm .complex := .of_off_all_cuts (by decide) <| by
   exact reciprocalBinomialNames.holds_complex rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm rfl rfl rfl rfl
     (by simp [reciprocalBinomialNames])
     (by simp [reciprocalBinomialNames, ReciprocalAffineNames.e, rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm])

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralRescaledBaseInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralProportionalPowers
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.LocallyConstantSlope
@@ -55,7 +57,7 @@ theorem rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewritingIntegralAffin
   · rw [g0']; linear_combination (u) * (P.pow ((c + (d * x))) (n)) * h5
 
 theorem rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewritingIntegralAffineOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewritingIntegralAffineOrder.heads rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewritingIntegralAffineOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewritingIntegralAffineOrder.heads rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewritingIntegralAffineOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewritingIntegralAffineOrder.heads, rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewriting.heads], fun E _ => ?_⟩
   exact rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewritingIntegralAffineOrder_holds_of_laws (InterpretationLaws.complexWithHeads E)
 

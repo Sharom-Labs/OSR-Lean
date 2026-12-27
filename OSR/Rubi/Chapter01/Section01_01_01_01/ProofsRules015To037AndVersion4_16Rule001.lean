@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To037AndVersion4_16Rules001To005
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AddedTerm
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.BranchCutShapes
@@ -225,8 +227,8 @@ theorem rubi01_01_01_01Rule026XPowerRewritingAwayFromBranchCuts_holds_of_laws [C
   field_simp
   ring
 
-theorem rubi01_01_01_01Rule026XPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule026XPowerRewritingAwayFromBranchCuts.heads rubi01_01_01_01Rule026XPowerRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule026XPowerRewritingAwayFromBranchCuts.heads])
+theorem rubi01_01_01_01Rule026XPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule026XPowerRewritingAwayFromBranchCuts.heads rubi01_01_01_01Rule026XPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule026XPowerRewritingAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ env hc t hF he => by
       have h1 := ReductionHoldsForAllExponents.hasDerivAt_of_added_zero_term (rubi01_01_01_01Rule026XPowerRewritingAwayFromBranchCuts_holds_of_laws (.complex_away_from_log_cut E)) hc hF (he.mono fun v hv => by
@@ -285,13 +287,15 @@ theorem rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts
   field_simp
   ring
 
-theorem rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts.heads rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts.heads])
+theorem rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts.heads rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ env hc t hF he => by
       have h1 := ReductionHoldsForAllExponents.hasDerivAt_of_added_zero_term (rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts_holds_of_laws (.complex_away_from_log_cut E)) hc hF (he.mono fun v hv => by
         exact ⟨by simp [DefinedWithPowers], by simp [DefinedWithPowers], .inr (.inl (hv _ (by simp [rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts])))⟩)
       exact h1
+
+theorem rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts.heads rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) rubi01_01_01_01Rule037FunctionTimesTwoXPowersRewritingAwayFromBranchCuts_holds_off_all_cuts
 
 end
 
@@ -327,8 +331,8 @@ theorem rubi01_01_01_01Rule015OneOverXClosedFormAwayFromBranchCuts_holds_of_laws
   refine ⟨⟨H2, fun _ => FunctionHasDerivativeAt.ln lc H2 rfl⟩, ?_⟩
   ring
 
-theorem rubi01_01_01_01Rule015OneOverXClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule015OneOverXClosedFormAwayFromBranchCuts.heads rubi01_01_01_01Rule015OneOverXClosedFormAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule015OneOverXClosedFormAwayFromBranchCuts.heads])
+theorem rubi01_01_01_01Rule015OneOverXClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule015OneOverXClosedFormAwayFromBranchCuts.heads rubi01_01_01_01Rule015OneOverXClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule015OneOverXClosedFormAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ env hc t hF he => by
       have h1 := ReductionHoldsForAllExponents.hasDerivAt_of_added_zero_term (rubi01_01_01_01Rule015OneOverXClosedFormAwayFromBranchCuts_holds_of_laws (.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)) hc hF (he.mono fun v hv => by
@@ -352,8 +356,8 @@ def rubi01_01_01_01Version4_16Rule001OneOverXClosedFormAwayFromBranchCuts : Calc
 def rubi01_01_01_01Version4_16Rule001OneOverXClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
 
 theorem rubi01_01_01_01Version4_16Rule001OneOverXClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Version4_16Rule001OneOverXClosedFormAwayFromBranchCuts.heads rubi01_01_01_01Version4_16Rule001OneOverXClosedFormAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_01Version4_16Rule001OneOverXClosedFormAwayFromBranchCuts.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Version4_16Rule001OneOverXClosedFormAwayFromBranchCuts.heads rubi01_01_01_01Version4_16Rule001OneOverXClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_01Version4_16Rule001OneOverXClosedFormAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide)) fun E _ env hc t hF he => by
       have h1 : ∀ᶠ v in 𝓝 t, v ∈ Complex.slitPlane := he.mono fun v hv => by
         simpa [evalWithPowers, rubi01_01_01_01Version4_16Rule001OneOverXClosedFormAwayFromBranchCuts, rubi01_01_01_01Version4_16Rule001OneOverXClosedForm] using hv (.var "x") (by simp [rubi01_01_01_01Version4_16Rule001OneOverXClosedFormAwayFromBranchCuts])

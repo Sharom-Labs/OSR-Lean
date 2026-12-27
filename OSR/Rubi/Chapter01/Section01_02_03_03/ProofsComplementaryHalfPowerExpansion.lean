@@ -1,7 +1,7 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To021WithPowersOfBinomial
-public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.HalfPowerPositiveRange
 import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.RealPowers
@@ -85,13 +85,24 @@ theorem rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut_on_sl
   subst e1 e2
   linear_combination (-2 * X ^ 2) * hs1
 
-theorem rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut.heads
+theorem rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut.heads
       rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut.heads])
     (fun E => branchCutsAreThin_x E _ _) (.inl rfl) fun E => ?_
   exact rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
+
+open OSR.Calculus in
+/-- `rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCutWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut.withConstantsOffCut with id := "integration.rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCutWithConstantsOffCut" }
+
+/-- The heads of `rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCutWithConstantsOffCut`. -/
+noncomputable def rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCutWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut.heads
+
+theorem rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCutWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCutWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCutWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut.heads]) rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut_holds_off_all_cuts
 
 /-- RUBI 1.2.3.3 #61: the real expansion on the positive half-line. -/
 def rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument : CalculusRule :=
@@ -111,8 +122,8 @@ def rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument : Calcul
 noncomputable def rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument.heads : List HeadSemantics := []
 
 theorem rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument.heads rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument .real := by
-  refine holdsForAllExponentsWithHeads_reduction_on_pos_x ⟨rfl, rfl, rfl, rfl⟩ (fun E => ?_) fun E => ?_
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument.heads rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_reduction_on_pos_x ⟨rfl, rfl, rfl, rfl⟩ (fun E => ?_) fun E => ?_
   · refine branchCutsLeaveAPoint_x_of_trinomial E _ _ fun env hc ⟨t, hF⟩ => ?_
     have hn := hc (.eq (.var "n2") (.app2 .mul (.int 2) (.var "n"))) (by simp [rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument, rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut])
     read_rule at hn

@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_08.StatedRules001To054
 public import OSR.Toolkit.BranchCuts
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LocallyConstantBases
@@ -191,7 +193,7 @@ theorem rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewriting_branch_cuts_thin_co
     simp [evalWithPowers, K.pow_neg_one]
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewriting.heads rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewriting .complex := by
+theorem rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewriting.heads rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewriting.heads], fun E _ => ⟨rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewriting_branch_cuts_thin_complex E, ?_⟩⟩
   refine rubi06_07_08Rule011PowerOfSinhOfLinearInLogRewriting_holds_of_laws (.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (.complexWithHeads E) fun env v h => ?_
   obtain ⟨h1, h2⟩ := (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h
@@ -280,7 +282,7 @@ theorem rubi06_07_08Rule012PowerOfCoshOfLinearInLogRewriting_branch_cuts_thin_co
     simp [evalWithPowers, K.pow_neg_one]
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi06_07_08Rule012PowerOfCoshOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule012PowerOfCoshOfLinearInLogRewriting.heads rubi06_07_08Rule012PowerOfCoshOfLinearInLogRewriting .complex := by
+theorem rubi06_07_08Rule012PowerOfCoshOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule012PowerOfCoshOfLinearInLogRewriting.heads rubi06_07_08Rule012PowerOfCoshOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule012PowerOfCoshOfLinearInLogRewriting.heads], fun E _ => ⟨rubi06_07_08Rule012PowerOfCoshOfLinearInLogRewriting_branch_cuts_thin_complex E, ?_⟩⟩
   refine rubi06_07_08Rule012PowerOfCoshOfLinearInLogRewriting_holds_of_laws (.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (.complexWithHeads E) fun env v h => ?_
   obtain ⟨h1, h2⟩ := (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h
@@ -370,7 +372,7 @@ theorem rubi06_07_08Rule023XPowerTimesPowerOfSinhOfLinearInLogRewriting_branch_c
     simp [evalWithPowers, K.pow_neg_one]
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi06_07_08Rule023XPowerTimesPowerOfSinhOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule023XPowerTimesPowerOfSinhOfLinearInLogRewriting.heads rubi06_07_08Rule023XPowerTimesPowerOfSinhOfLinearInLogRewriting .complex := by
+theorem rubi06_07_08Rule023XPowerTimesPowerOfSinhOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule023XPowerTimesPowerOfSinhOfLinearInLogRewriting.heads rubi06_07_08Rule023XPowerTimesPowerOfSinhOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule023XPowerTimesPowerOfSinhOfLinearInLogRewriting.heads], fun E _ => ⟨rubi06_07_08Rule023XPowerTimesPowerOfSinhOfLinearInLogRewriting_branch_cuts_thin_complex E, ?_⟩⟩
   refine rubi06_07_08Rule023XPowerTimesPowerOfSinhOfLinearInLogRewriting_holds_of_laws (.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (.complexWithHeads E) fun env v h => ?_
   obtain ⟨h1, h2⟩ := (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h
@@ -459,7 +461,7 @@ theorem rubi06_07_08Rule024XPowerTimesPowerOfCoshOfLinearInLogRewriting_branch_c
     simp [evalWithPowers, K.pow_neg_one]
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi06_07_08Rule024XPowerTimesPowerOfCoshOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule024XPowerTimesPowerOfCoshOfLinearInLogRewriting.heads rubi06_07_08Rule024XPowerTimesPowerOfCoshOfLinearInLogRewriting .complex := by
+theorem rubi06_07_08Rule024XPowerTimesPowerOfCoshOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule024XPowerTimesPowerOfCoshOfLinearInLogRewriting.heads rubi06_07_08Rule024XPowerTimesPowerOfCoshOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule024XPowerTimesPowerOfCoshOfLinearInLogRewriting.heads], fun E _ => ⟨rubi06_07_08Rule024XPowerTimesPowerOfCoshOfLinearInLogRewriting_branch_cuts_thin_complex E, ?_⟩⟩
   refine rubi06_07_08Rule024XPowerTimesPowerOfCoshOfLinearInLogRewriting_holds_of_laws (.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (.complexWithHeads E) fun env v h => ?_
   obtain ⟨h1, h2⟩ := (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h
@@ -562,7 +564,7 @@ theorem rubi06_07_08Rule041PowerOfSechOfLinearInLogRewriting_branch_cuts_thin_co
     simp [evalWithPowers]
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi06_07_08Rule041PowerOfSechOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule041PowerOfSechOfLinearInLogRewriting.heads rubi06_07_08Rule041PowerOfSechOfLinearInLogRewriting .complex := by
+theorem rubi06_07_08Rule041PowerOfSechOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule041PowerOfSechOfLinearInLogRewriting.heads rubi06_07_08Rule041PowerOfSechOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule041PowerOfSechOfLinearInLogRewriting.heads], fun E _ => ⟨rubi06_07_08Rule041PowerOfSechOfLinearInLogRewriting_branch_cuts_thin_complex E, ?_⟩⟩
   refine rubi06_07_08Rule041PowerOfSechOfLinearInLogRewriting_holds_of_laws (.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (.complexWithHeads E) fun env v h => ?_
   obtain ⟨h1, h2⟩ := (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h
@@ -666,7 +668,7 @@ theorem rubi06_07_08Rule042PowerOfCschOfLinearInLogRewriting_branch_cuts_thin_co
     simp [evalWithPowers]
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi06_07_08Rule042PowerOfCschOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule042PowerOfCschOfLinearInLogRewriting.heads rubi06_07_08Rule042PowerOfCschOfLinearInLogRewriting .complex := by
+theorem rubi06_07_08Rule042PowerOfCschOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule042PowerOfCschOfLinearInLogRewriting.heads rubi06_07_08Rule042PowerOfCschOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule042PowerOfCschOfLinearInLogRewriting.heads], fun E _ => ⟨rubi06_07_08Rule042PowerOfCschOfLinearInLogRewriting_branch_cuts_thin_complex E, ?_⟩⟩
   refine rubi06_07_08Rule042PowerOfCschOfLinearInLogRewriting_holds_of_laws (.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (.complexWithHeads E) fun env v h => ?_
   obtain ⟨h1, h2⟩ := (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h
@@ -769,7 +771,7 @@ theorem rubi06_07_08Rule047XPowerTimesPowerOfSechOfLinearInLogRewriting_branch_c
     simp [evalWithPowers]
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi06_07_08Rule047XPowerTimesPowerOfSechOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule047XPowerTimesPowerOfSechOfLinearInLogRewriting.heads rubi06_07_08Rule047XPowerTimesPowerOfSechOfLinearInLogRewriting .complex := by
+theorem rubi06_07_08Rule047XPowerTimesPowerOfSechOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule047XPowerTimesPowerOfSechOfLinearInLogRewriting.heads rubi06_07_08Rule047XPowerTimesPowerOfSechOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule047XPowerTimesPowerOfSechOfLinearInLogRewriting.heads], fun E _ => ⟨rubi06_07_08Rule047XPowerTimesPowerOfSechOfLinearInLogRewriting_branch_cuts_thin_complex E, ?_⟩⟩
   refine rubi06_07_08Rule047XPowerTimesPowerOfSechOfLinearInLogRewriting_holds_of_laws (.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (.complexWithHeads E) fun env v h => ?_
   obtain ⟨h1, h2⟩ := (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h
@@ -873,7 +875,7 @@ theorem rubi06_07_08Rule048XPowerTimesPowerOfCschOfLinearInLogRewriting_branch_c
     simp [evalWithPowers]
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi06_07_08Rule048XPowerTimesPowerOfCschOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule048XPowerTimesPowerOfCschOfLinearInLogRewriting.heads rubi06_07_08Rule048XPowerTimesPowerOfCschOfLinearInLogRewriting .complex := by
+theorem rubi06_07_08Rule048XPowerTimesPowerOfCschOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule048XPowerTimesPowerOfCschOfLinearInLogRewriting.heads rubi06_07_08Rule048XPowerTimesPowerOfCschOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule048XPowerTimesPowerOfCschOfLinearInLogRewriting.heads], fun E _ => ⟨rubi06_07_08Rule048XPowerTimesPowerOfCschOfLinearInLogRewriting_branch_cuts_thin_complex E, ?_⟩⟩
   refine rubi06_07_08Rule048XPowerTimesPowerOfCschOfLinearInLogRewriting_holds_of_laws (.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (.complexWithHeads E) fun env v h => ?_
   obtain ⟨h1, h2⟩ := (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h

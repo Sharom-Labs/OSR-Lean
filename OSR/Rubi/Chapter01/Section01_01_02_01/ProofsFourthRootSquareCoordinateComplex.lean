@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_01.ProofsFourthRootSquareCoordinate
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.SquareRootRatio
@@ -26,8 +28,8 @@ def rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySqua
 
 noncomputable def rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut.heads : List HeadSemantics := []
 
-theorem rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut.heads rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut.heads rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     simp only [rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut, rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinate, rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitution, fourthRootSquareCoordinate] at hc hF ⊢
@@ -87,8 +89,8 @@ def rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySq
 
 noncomputable def rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut.heads : List HeadSemantics := []
 
-theorem rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut.heads rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut.heads rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     simp only [rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut, rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinate, rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitution, fourthRootSquareCoordinate] at hc hF ⊢

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralProportionalPowerInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralProportionalPowers
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.LocallyConstantSlope
@@ -25,7 +27,7 @@ def rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingIntegralPro
 noncomputable def rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingIntegralProportionalPower.heads : List HeadSemantics := rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting.heads
 
 theorem rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingIntegralProportionalPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingIntegralProportionalPower.heads rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingIntegralProportionalPower .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingIntegralProportionalPower.heads rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingIntegralProportionalPower .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingIntegralProportionalPower.heads, rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_

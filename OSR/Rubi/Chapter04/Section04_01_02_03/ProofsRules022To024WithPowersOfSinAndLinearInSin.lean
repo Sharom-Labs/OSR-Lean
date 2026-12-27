@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_03.StatedRules001To036
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealRule
 import OSR.Toolkit.RealTrigRule
 import OSR.Toolkit.SubstitutionRule
@@ -220,7 +222,7 @@ theorem rubi04_01_02_03Rule023SinPowerTimesTwoPowersOfLinearInSinRewriting_holds
 
 theorem rubi04_01_02_03Rule023SinPowerTimesTwoPowersOfLinearInSinRewriting_holds_real : rubi04_01_02_03Rule023SinPowerTimesTwoPowersOfLinearInSinRewriting.HoldsForAllExponents .real := rubi04_01_02_03Rule023SinPowerTimesTwoPowersOfLinearInSinRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_01_02_03Rule023SinPowerTimesTwoPowersOfLinearInSinRewriting_holds_complex : rubi04_01_02_03Rule023SinPowerTimesTwoPowersOfLinearInSinRewriting.HoldsForAllExponents .complex := rubi04_01_02_03Rule023SinPowerTimesTwoPowersOfLinearInSinRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi04_01_02_03Rule023SinPowerTimesTwoPowersOfLinearInSinRewriting_holds_complex : rubi04_01_02_03Rule023SinPowerTimesTwoPowersOfLinearInSinRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_02_03Rule023SinPowerTimesTwoPowersOfLinearInSinRewriting_holds_of_laws InterpretationLaws.complex
 
 end
 
@@ -280,7 +282,7 @@ theorem rubi04_01_02_03Rule022TwoSqrtsOfLinearInSinOverSinExpansion_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_02_03Rule022TwoSqrtsOfLinearInSinOverSinExpansion.heads], fun E _ => ⟨rubi04_01_02_03Rule022TwoSqrtsOfLinearInSinOverSinExpansion_excluded_points_isolated (TrigAndExpLaws.realWithHeads E),
     (rubi04_01_02_03Rule022TwoSqrtsOfLinearInSinOverSinExpansion_holds_of_laws (InterpretationLaws.realWithHeads E)).holds_away_from_excluded_expression _⟩⟩
 
-theorem rubi04_01_02_03Rule022TwoSqrtsOfLinearInSinOverSinExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_03Rule022TwoSqrtsOfLinearInSinOverSinExpansion.heads rubi04_01_02_03Rule022TwoSqrtsOfLinearInSinOverSinExpansion .complex :=
+theorem rubi04_01_02_03Rule022TwoSqrtsOfLinearInSinOverSinExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_03Rule022TwoSqrtsOfLinearInSinOverSinExpansion.heads rubi04_01_02_03Rule022TwoSqrtsOfLinearInSinOverSinExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_02_03Rule022TwoSqrtsOfLinearInSinOverSinExpansion.heads], fun E _ => ⟨rubi04_01_02_03Rule022TwoSqrtsOfLinearInSinOverSinExpansion_excluded_points_isolated (TrigAndExpLaws.complexWithHeads E),
     (rubi04_01_02_03Rule022TwoSqrtsOfLinearInSinOverSinExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E)).holds_away_from_excluded_expression _⟩⟩
 

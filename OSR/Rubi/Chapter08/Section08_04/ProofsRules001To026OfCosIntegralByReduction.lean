@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_04.StatedRules001To031
 public import OSR.Toolkit.IntegralFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_04.Lemmas
 import OSR.Rubi.Stated.Common
@@ -46,7 +48,7 @@ theorem rubi08_04Rule001SinIntegralClosedForm_holds_real : CalculusRule.HoldsFor
   ⟨Section08_04.sinIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_04Rule001SinIntegralClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_04.sinIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sin Real.hasDerivAt_cos⟩
 
-theorem rubi08_04Rule001SinIntegralClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule001SinIntegralClosedForm.heads rubi08_04Rule001SinIntegralClosedForm .complex :=
+theorem rubi08_04Rule001SinIntegralClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule001SinIntegralClosedForm.heads rubi08_04Rule001SinIntegralClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_04.sinIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_04Rule001SinIntegralClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_04.sinIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sin Complex.hasDerivAt_cos⟩
 
@@ -72,7 +74,7 @@ theorem rubi08_04Rule002CosIntegralClosedForm_holds_real : CalculusRule.HoldsFor
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_04Rule002CosIntegralClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_04.cosIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sin Real.hasDerivAt_cos (fun _ h => ne_of_gt h)⟩
 
-theorem rubi08_04Rule002CosIntegralClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule002CosIntegralClosedForm.heads rubi08_04Rule002CosIntegralClosedForm .complex :=
+theorem rubi08_04Rule002CosIntegralClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule002CosIntegralClosedForm.heads rubi08_04Rule002CosIntegralClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_04Rule002CosIntegralClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_04.cosIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sin Complex.hasDerivAt_cos (fun _ h => Complex.slitPlane_ne_zero h)⟩
 
@@ -107,7 +109,7 @@ theorem rubi08_04Rule006LinearPowerTimesCosIntegralReduction_holds_real : Calcul
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_04Rule006LinearPowerTimesCosIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_04.cosIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sin Real.hasDerivAt_cos (fun _ h => ne_of_gt h)⟩
 
-theorem rubi08_04Rule006LinearPowerTimesCosIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule006LinearPowerTimesCosIntegralReduction.heads rubi08_04Rule006LinearPowerTimesCosIntegralReduction .complex :=
+theorem rubi08_04Rule006LinearPowerTimesCosIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule006LinearPowerTimesCosIntegralReduction.heads rubi08_04Rule006LinearPowerTimesCosIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_04Rule006LinearPowerTimesCosIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_04.cosIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sin Complex.hasDerivAt_cos (fun _ h => Complex.slitPlane_ne_zero h)⟩
 
@@ -133,7 +135,7 @@ theorem rubi08_04Rule007SinIntegralSquaredReduction_holds_real : CalculusRule.Ho
   ⟨Section08_04.sinIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_04Rule007SinIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_04.sinIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sin Real.hasDerivAt_cos⟩
 
-theorem rubi08_04Rule007SinIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule007SinIntegralSquaredReduction.heads rubi08_04Rule007SinIntegralSquaredReduction .complex :=
+theorem rubi08_04Rule007SinIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule007SinIntegralSquaredReduction.heads rubi08_04Rule007SinIntegralSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_04.sinIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_04Rule007SinIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_04.sinIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sin Complex.hasDerivAt_cos⟩
 
@@ -160,7 +162,7 @@ theorem rubi08_04Rule008CosIntegralSquaredReduction_holds_real : CalculusRule.Ho
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_04Rule008CosIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_04.cosIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sin Real.hasDerivAt_cos (fun _ h => ne_of_gt h)⟩
 
-theorem rubi08_04Rule008CosIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule008CosIntegralSquaredReduction.heads rubi08_04Rule008CosIntegralSquaredReduction .complex :=
+theorem rubi08_04Rule008CosIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule008CosIntegralSquaredReduction.heads rubi08_04Rule008CosIntegralSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_04Rule008CosIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_04.cosIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sin Complex.hasDerivAt_cos (fun _ h => Complex.slitPlane_ne_zero h)⟩
 
@@ -196,7 +198,7 @@ theorem rubi08_04Rule011LinearPowerTimesSinIntegralSquaredReduction_holds_real :
   ⟨Section08_04.sinIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_04Rule011LinearPowerTimesSinIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_04.sinIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sin Real.hasDerivAt_cos (fun _ => add_one_ne_zero_of_pos_real)⟩
 
-theorem rubi08_04Rule011LinearPowerTimesSinIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule011LinearPowerTimesSinIntegralSquaredReduction.heads rubi08_04Rule011LinearPowerTimesSinIntegralSquaredReduction .complex :=
+theorem rubi08_04Rule011LinearPowerTimesSinIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule011LinearPowerTimesSinIntegralSquaredReduction.heads rubi08_04Rule011LinearPowerTimesSinIntegralSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_04.sinIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_04Rule011LinearPowerTimesSinIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_04.sinIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sin Complex.hasDerivAt_cos (fun _ => add_one_ne_zero_of_pos_complex)⟩
 
@@ -233,7 +235,7 @@ theorem rubi08_04Rule012LinearPowerTimesCosIntegralSquaredReduction_holds_real :
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_04Rule012LinearPowerTimesCosIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_04.cosIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sin Real.hasDerivAt_cos (fun _ h => ne_of_gt h) (fun _ => add_one_ne_zero_of_pos_real)⟩
 
-theorem rubi08_04Rule012LinearPowerTimesCosIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule012LinearPowerTimesCosIntegralSquaredReduction.heads rubi08_04Rule012LinearPowerTimesCosIntegralSquaredReduction .complex :=
+theorem rubi08_04Rule012LinearPowerTimesCosIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule012LinearPowerTimesCosIntegralSquaredReduction.heads rubi08_04Rule012LinearPowerTimesCosIntegralSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_04Rule012LinearPowerTimesCosIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_04.cosIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sin Complex.hasDerivAt_cos (fun _ h => Complex.slitPlane_ne_zero h) (fun _ => add_one_ne_zero_of_pos_complex)⟩
 
@@ -263,7 +265,7 @@ theorem rubi08_04Rule016CosTimesCosIntegralReduction_holds_real : CalculusRule.H
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_04Rule016CosTimesCosIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_04.cosIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sin Real.hasDerivAt_cos (fun _ h => ne_of_gt h)⟩
 
-theorem rubi08_04Rule016CosTimesCosIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule016CosTimesCosIntegralReduction.heads rubi08_04Rule016CosTimesCosIntegralReduction .complex :=
+theorem rubi08_04Rule016CosTimesCosIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule016CosTimesCosIntegralReduction.heads rubi08_04Rule016CosTimesCosIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_04Rule016CosTimesCosIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_04.cosIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sin Complex.hasDerivAt_cos (fun _ h => Complex.slitPlane_ne_zero h)⟩
 
@@ -293,7 +295,7 @@ theorem rubi08_04Rule022SinTimesCosIntegralReduction_holds_real : CalculusRule.H
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_04Rule022SinTimesCosIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_04.cosIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sin Real.hasDerivAt_cos (fun _ h => ne_of_gt h)⟩
 
-theorem rubi08_04Rule022SinTimesCosIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule022SinTimesCosIntegralReduction.heads rubi08_04Rule022SinTimesCosIntegralReduction .complex :=
+theorem rubi08_04Rule022SinTimesCosIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule022SinTimesCosIntegralReduction.heads rubi08_04Rule022SinTimesCosIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_04Rule022SinTimesCosIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_04.cosIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sin Complex.hasDerivAt_cos (fun _ h => Complex.slitPlane_ne_zero h)⟩
 
@@ -331,7 +333,7 @@ theorem rubi08_04Rule018LinearPowerTimesCosTimesCosIntegralReduction_holds_real 
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_04Rule018LinearPowerTimesCosTimesCosIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_04.cosIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sin Real.hasDerivAt_cos (fun _ h => ne_of_gt h)⟩
 
-theorem rubi08_04Rule018LinearPowerTimesCosTimesCosIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule018LinearPowerTimesCosTimesCosIntegralReduction.heads rubi08_04Rule018LinearPowerTimesCosTimesCosIntegralReduction .complex :=
+theorem rubi08_04Rule018LinearPowerTimesCosTimesCosIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule018LinearPowerTimesCosTimesCosIntegralReduction.heads rubi08_04Rule018LinearPowerTimesCosTimesCosIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_04Rule018LinearPowerTimesCosTimesCosIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_04.cosIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sin Complex.hasDerivAt_cos (fun _ h => Complex.slitPlane_ne_zero h)⟩
 
@@ -369,7 +371,7 @@ theorem rubi08_04Rule024LinearPowerTimesSinTimesCosIntegralReduction_holds_real 
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_04Rule024LinearPowerTimesSinTimesCosIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_04.cosIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sin Real.hasDerivAt_cos (fun _ h => ne_of_gt h)⟩
 
-theorem rubi08_04Rule024LinearPowerTimesSinTimesCosIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule024LinearPowerTimesSinTimesCosIntegralReduction.heads rubi08_04Rule024LinearPowerTimesSinTimesCosIntegralReduction .complex :=
+theorem rubi08_04Rule024LinearPowerTimesSinTimesCosIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule024LinearPowerTimesSinTimesCosIntegralReduction.heads rubi08_04Rule024LinearPowerTimesSinTimesCosIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_04Rule024LinearPowerTimesSinTimesCosIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_04.cosIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sin Complex.hasDerivAt_cos (fun _ h => Complex.slitPlane_ne_zero h)⟩
 
@@ -410,7 +412,7 @@ theorem rubi08_04Rule020LinearPowerTimesCosTimesCosIntegralReduction_holds_real 
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_04Rule020LinearPowerTimesCosTimesCosIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_04.cosIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sin Real.hasDerivAt_cos (fun _ h => ne_of_gt h) (fun _ => add_one_ne_zero_of_lt_neg_one_real)⟩
 
-theorem rubi08_04Rule020LinearPowerTimesCosTimesCosIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule020LinearPowerTimesCosTimesCosIntegralReduction.heads rubi08_04Rule020LinearPowerTimesCosTimesCosIntegralReduction .complex :=
+theorem rubi08_04Rule020LinearPowerTimesCosTimesCosIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule020LinearPowerTimesCosTimesCosIntegralReduction.heads rubi08_04Rule020LinearPowerTimesCosTimesCosIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_04Rule020LinearPowerTimesCosTimesCosIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_04.cosIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sin Complex.hasDerivAt_cos (fun _ h => Complex.slitPlane_ne_zero h) (fun _ => add_one_ne_zero_of_lt_neg_one_complex)⟩
 
@@ -451,7 +453,7 @@ theorem rubi08_04Rule026LinearPowerTimesSinTimesCosIntegralReduction_holds_real 
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_04Rule026LinearPowerTimesSinTimesCosIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_04.cosIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sin Real.hasDerivAt_cos (fun _ h => ne_of_gt h) (fun _ => add_one_ne_zero_of_lt_neg_one_real)⟩
 
-theorem rubi08_04Rule026LinearPowerTimesSinTimesCosIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule026LinearPowerTimesSinTimesCosIntegralReduction.heads rubi08_04Rule026LinearPowerTimesSinTimesCosIntegralReduction .complex :=
+theorem rubi08_04Rule026LinearPowerTimesSinTimesCosIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_04Rule026LinearPowerTimesSinTimesCosIntegralReduction.heads rubi08_04Rule026LinearPowerTimesSinTimesCosIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_04.cosIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_04Rule026LinearPowerTimesSinTimesCosIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_04.cosIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sin Complex.hasDerivAt_cos (fun _ h => Complex.slitPlane_ne_zero h) (fun _ => add_one_ne_zero_of_lt_neg_one_complex)⟩
 

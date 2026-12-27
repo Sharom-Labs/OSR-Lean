@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051
 public import OSR.Toolkit.EllipticSexticComplex
 public import OSR.Toolkit.RuleApplicability
 import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.Elliptic
 import OSR.Toolkit.EllipticPiComplex
@@ -28,8 +30,8 @@ def rubi01_01_03_01Rule028OneOverSqrtBinomialClosedFormComplexArccos.heads : Lis
 /-- Both the inverse cosine and the elliptic kernel are on their principal branches. -/
 theorem rubi01_01_03_01Rule028OneOverSqrtBinomialClosedFormComplexArccos_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule028OneOverSqrtBinomialClosedFormComplexArccos.heads
-      rubi01_01_03_01Rule028OneOverSqrtBinomialClosedFormComplexArccos .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
+      rubi01_01_03_01Rule028OneOverSqrtBinomialClosedFormComplexArccos .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
     ellipticF_allHeadsHaveMeaning_complex (fun E _ => complex_sextic_cuts_thin E _) fun E hE env hc t hF hC => ?_
   obtain ⟨ha, hb, hd, hkb⟩ := complex_sextic_conditions E hc
   have H := EllipticFHeadHasItsMeaning.complex hE

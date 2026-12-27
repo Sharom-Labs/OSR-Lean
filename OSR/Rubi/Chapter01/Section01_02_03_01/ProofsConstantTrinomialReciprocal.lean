@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedRule007
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.Toolkit
 
 @[expose] public noncomputable section
@@ -65,7 +67,7 @@ theorem rubi01_02_03_01Rule007OneOverTrinomialExpansionConstantTrinomial_holds_r
   constant_trinomial_reciprocal PowerDerivativeLaws.real
 
 theorem rubi01_02_03_01Rule007OneOverTrinomialExpansionConstantTrinomial_holds_complex :
-    rubi01_02_03_01Rule007OneOverTrinomialExpansionConstantTrinomial.HoldsForAllExponents .complex :=
+    rubi01_02_03_01Rule007OneOverTrinomialExpansionConstantTrinomial.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   constant_trinomial_reciprocal PowerDerivativeLaws.complex
 
 def constantTrinomialSample (k : String) : ℂ := if k = "n" ∨ k = "n2" then 0 else 1

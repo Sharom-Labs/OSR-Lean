@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules031To033
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationPowerFactor
 
 @[expose] public section
@@ -38,7 +40,7 @@ theorem rubi01_04_01Rule031PowerOfXPowerSumTimesFunctionRewriting_holds_real : C
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule031PowerOfXPowerSumTimesFunctionRewriting.heads], fun E _ =>
     rubi01_04_01Rule031PowerOfXPowerSumTimesFunctionRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_04_01Rule031PowerOfXPowerSumTimesFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule031PowerOfXPowerSumTimesFunctionRewriting.heads rubi01_04_01Rule031PowerOfXPowerSumTimesFunctionRewriting .complex :=
+theorem rubi01_04_01Rule031PowerOfXPowerSumTimesFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule031PowerOfXPowerSumTimesFunctionRewriting.heads rubi01_04_01Rule031PowerOfXPowerSumTimesFunctionRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule031PowerOfXPowerSumTimesFunctionRewriting.heads], fun E _ =>
     rubi01_04_01Rule031PowerOfXPowerSumTimesFunctionRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -67,7 +69,7 @@ theorem rubi01_04_01Rule032PowerOfXPowerSumTimesFunctionRewriting_holds_real : C
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule032PowerOfXPowerSumTimesFunctionRewriting.heads], fun E _ =>
     rubi01_04_01Rule032PowerOfXPowerSumTimesFunctionRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_04_01Rule032PowerOfXPowerSumTimesFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule032PowerOfXPowerSumTimesFunctionRewriting.heads rubi01_04_01Rule032PowerOfXPowerSumTimesFunctionRewriting .complex :=
+theorem rubi01_04_01Rule032PowerOfXPowerSumTimesFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule032PowerOfXPowerSumTimesFunctionRewriting.heads rubi01_04_01Rule032PowerOfXPowerSumTimesFunctionRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule032PowerOfXPowerSumTimesFunctionRewriting.heads], fun E _ =>
     rubi01_04_01Rule032PowerOfXPowerSumTimesFunctionRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -98,7 +100,7 @@ theorem rubi01_04_01Rule033PowerOfXPowerSumTimesFunctionRewriting_holds_real : C
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule033PowerOfXPowerSumTimesFunctionRewriting.heads], fun E _ =>
     rubi01_04_01Rule033PowerOfXPowerSumTimesFunctionRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_04_01Rule033PowerOfXPowerSumTimesFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule033PowerOfXPowerSumTimesFunctionRewriting.heads rubi01_04_01Rule033PowerOfXPowerSumTimesFunctionRewriting .complex :=
+theorem rubi01_04_01Rule033PowerOfXPowerSumTimesFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule033PowerOfXPowerSumTimesFunctionRewriting.heads rubi01_04_01Rule033PowerOfXPowerSumTimesFunctionRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule033PowerOfXPowerSumTimesFunctionRewriting.heads], fun E _ =>
     rubi01_04_01Rule033PowerOfXPowerSumTimesFunctionRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

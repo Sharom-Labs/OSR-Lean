@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules018To033OfTwoPowersOfSinOrCos
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_07_04.Lemmas
 import OSR.Rubi.Chapter04.Section04_07_04.Lemmas.DoubleAnglePowers
 import OSR.Toolkit.AbsoluteFactors
@@ -225,8 +227,8 @@ theorem rubi04_07_04Rule030CosPowerTimesSinPowerRewritingAwayFromBranchCuts_bran
   · exact ⟨.of_forall fun v => by simp [DefinedWithPowers, evalWithPowers], (hasNonzeroDerivativeNear_sine (E := E) (t := t) (a := env "a") (b := env "b") b0).congr fun v => by
       slope_values [evalWithPowers]⟩
 
-theorem rubi04_07_04Rule030CosPowerTimesSinPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule030CosPowerTimesSinPowerRewritingAwayFromBranchCuts.heads rubi04_07_04Rule030CosPowerTimesSinPowerRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_04Rule030CosPowerTimesSinPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_04Rule030CosPowerTimesSinPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_07_04Rule030CosPowerTimesSinPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule030CosPowerTimesSinPowerRewritingAwayFromBranchCuts.heads rubi04_07_04Rule030CosPowerTimesSinPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_04Rule030CosPowerTimesSinPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_04Rule030CosPowerTimesSinPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_07_04Rule030CosPowerTimesSinPowerRewritingAwayFromBranchCuts_holds_of_laws E (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_04Rule030CosPowerTimesSinPowerRewritingAwayFromBranchCuts]))
 
 /-- RUBI 4.7.4 #29, off the branch cuts of the new bases -/
@@ -280,8 +282,8 @@ theorem rubi04_07_04Rule031TwoSinPowersRewritingAwayFromBranchCuts_branch_cuts_t
   · exact ⟨.of_forall fun v => by simp [DefinedWithPowers, evalWithPowers], ((hasNonzeroDerivativeNear_sine (E := E) (t := t) (a := env "a") (b := env "b") b0).const_mul (c := env "f") (by tauto)).congr fun v => by
       slope_values [evalWithPowers]⟩
 
-theorem rubi04_07_04Rule031TwoSinPowersRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule031TwoSinPowersRewritingAwayFromBranchCuts.heads rubi04_07_04Rule031TwoSinPowersRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_04Rule031TwoSinPowersRewritingAwayFromBranchCuts.heads]) rubi04_07_04Rule031TwoSinPowersRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_07_04Rule031TwoSinPowersRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_04Rule031TwoSinPowersRewritingAwayFromBranchCuts.heads rubi04_07_04Rule031TwoSinPowersRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_04Rule031TwoSinPowersRewritingAwayFromBranchCuts.heads]) rubi04_07_04Rule031TwoSinPowersRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_07_04Rule031TwoSinPowersRewritingAwayFromBranchCuts_holds_of_laws E (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_04Rule031TwoSinPowersRewritingAwayFromBranchCuts]))
 
 end OSR.Rubi

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_04_04.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 
 @[expose] public section
@@ -162,8 +164,8 @@ theorem rubi01_02_04_04Rule017XPowerTimesBinomialTimesPowerOfXPowerSumRewriting_
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_04_04Rule017XPowerTimesBinomialTimesPowerOfXPowerSumRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_04_04Rule017XPowerTimesBinomialTimesPowerOfXPowerSumRewriting.heads rubi01_02_04_04Rule017XPowerTimesBinomialTimesPowerOfXPowerSumRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_04_04Rule017XPowerTimesBinomialTimesPowerOfXPowerSumRewriting.heads]) rubi01_02_04_04Rule017XPowerTimesBinomialTimesPowerOfXPowerSumRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_04_04Rule017XPowerTimesBinomialTimesPowerOfXPowerSumRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_04_04Rule017XPowerTimesBinomialTimesPowerOfXPowerSumRewriting.heads rubi01_02_04_04Rule017XPowerTimesBinomialTimesPowerOfXPowerSumRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_04_04Rule017XPowerTimesBinomialTimesPowerOfXPowerSumRewriting.heads]) rubi01_02_04_04Rule017XPowerTimesBinomialTimesPowerOfXPowerSumRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_04_04Rule017XPowerTimesBinomialTimesPowerOfXPowerSumRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_04_04Rule017XPowerTimesBinomialTimesPowerOfXPowerSumRewriting]))
 
 end OSR.Rubi

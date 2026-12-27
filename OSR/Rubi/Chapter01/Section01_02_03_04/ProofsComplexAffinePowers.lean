@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules015To099
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.SubstitutionDomain
@@ -22,8 +24,8 @@ def rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutio
 def rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts.heads : List HeadSemantics := rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution.heads
 
 /-- Instance: all parameters `1` except `n2 = 2`, at `x = 1`. -/
-theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts.heads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts.heads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts.heads, rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution.heads, AllHeadsHaveMeaning]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -72,7 +74,7 @@ def rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutio
 def rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent.heads : List HeadSemantics := rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution.heads
 
 /-- Instance: `v0 = v1 = -1`, `d = n2 = 2`, all other coefficients and exponents `1`, at `x = 0`. -/
-theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent.heads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent .complex := by
+theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent.heads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent.heads, rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers, CalculusRule.HoldsAwayFromExcludedPointsWithPowers,
     CalculusRule.HoldsForIntegrandWithPowers, rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent, rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution]

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.EulerShiftCovers
 import OSR.Toolkit.InverseTangentSubstitution
@@ -50,8 +52,8 @@ def rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionSmallExponents : 
 /-- The heads `rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionSmallExponents` uses, with their registered meanings. -/
 def rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionSmallExponents.heads : List HeadSemantics := []
 
-theorem rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase_holds_real : rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase.heads .real := by
-  refine holdsForAllExponentsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase.heads]) (fun E env hc ⟨t, ht⟩ => ?_) fun E => ?_
+theorem rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase_holds_real : rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase.heads .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase.heads]) (fun E env hc ⟨t, ht⟩ => ?_) fun E => ?_
   · have L := InterpretationLaws.realWithHeads E
     have hc := L.allConditionsHold_of_conditions hc
     simp only [rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase, rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitution] at hc ht ⊢
@@ -109,7 +111,7 @@ theorem rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionSmallExponent
   have hR := isQuotientByRootAt_real_of_small_exponent (E := E) (m := 0) n0 hc.2.1 hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2 h1 (.inr ⟨L.pow.ne_zero _ _ h1, 0, by simp⟩) h2 rfl
   exact ⟨hR.root, hR.pow_n⟩
 
-theorem rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionSmallExponents_holds_complex : rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionSmallExponents.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionSmallExponents.heads .complex := by
+theorem rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionSmallExponents_holds_complex : rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionSmallExponents.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionSmallExponents.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionSmallExponents.heads], fun E _ => ⟨?_, ?_⟩⟩
   · refine branchCutsAreThin_of_defined_near_and_varying fun env hc t hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -134,7 +136,7 @@ def rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionNegativeQuotientS
   if v = "b" then -1 else if v = "d" then 0 else if v = "n" then (2 : ℂ)⁻¹ else if v = "p" then -2 else 1
 
 /-- Over ℂ at `a = c = 1`, `b = -1`, `d = 0`, `n = 1/2`, `p = -2`, `x = i/2`: the integrand has a value, but `y = -1`, and `y^(1/2)` has none. -/
-theorem rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase_not_holds_complex : ¬rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase.heads .complex := fun h => by
+theorem rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase_not_holds_complex : ¬rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| fun h => by
   refine not_substitution_over_binomial_of_negative_quotient rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionNegativeQuotientSample ⟨rfl, rfl, rfl⟩ (fun k hk => ?_) (fun v h1 h2 => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)
   · simp only [rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionPositiveBase, List.mem_cons, List.not_mem_nil, or_false] at hk
     rcases hk with rfl | rfl | rfl <;> simp [rubi01_01_03_03Rule006BinomialPowerOverBinomialSubstitutionNegativeQuotientSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]

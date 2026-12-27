@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_05_07.StatedRules005To031
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -31,7 +33,7 @@ theorem rubi04_05_07Rule031SecPowerTimesPowerOfBinomialInSecUnevaluated_holds_of
 theorem rubi04_05_07Rule031SecPowerTimesPowerOfBinomialInSecUnevaluated_holds_real : rubi04_05_07Rule031SecPowerTimesPowerOfBinomialInSecUnevaluated.HoldsForAllExponents .real :=
   rubi04_05_07Rule031SecPowerTimesPowerOfBinomialInSecUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_05_07Rule031SecPowerTimesPowerOfBinomialInSecUnevaluated_holds_complex : rubi04_05_07Rule031SecPowerTimesPowerOfBinomialInSecUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_05_07Rule031SecPowerTimesPowerOfBinomialInSecUnevaluated_holds_complex : rubi04_05_07Rule031SecPowerTimesPowerOfBinomialInSecUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_07Rule031SecPowerTimesPowerOfBinomialInSecUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end

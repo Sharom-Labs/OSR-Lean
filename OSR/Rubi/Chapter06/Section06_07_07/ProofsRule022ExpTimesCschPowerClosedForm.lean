@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules021To022
 public import OSR.Toolkit.Hypergeometric2F1Calc
 import OSR.FractionalPower.WithExt
@@ -83,8 +84,8 @@ theorem rubi06_07_07Rule022ExpTimesCschPowerClosedFormNondegenerate_holds_real :
       rw [mul_comm, Real.exp_mul, Real.rpow_intCast])⟩
 
 /-- RUBI 6.7.7 #20 for `n < 0` and `n/2 + b c Log[F]/(2 e)` that is not `0, -1, -2, …`, over ℂ. -/
-theorem rubi06_07_07Rule022ExpTimesCschPowerClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule022ExpTimesCschPowerClosedFormNondegenerate.heads rubi06_07_07Rule022ExpTimesCschPowerClosedFormNondegenerate .complex :=
+theorem rubi06_07_07Rule022ExpTimesCschPowerClosedFormNondegenerate_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi06_07_07Rule022ExpTimesCschPowerClosedFormNondegenerate.heads rubi06_07_07Rule022ExpTimesCschPowerClosedFormNondegenerate .complex :=
   ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => rubi06_07_07Rule022ExpTimesCschPowerClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (PowerAlgebraLaws.complex_with_heads E) (Hypergeometric2F1DerivativeLaws.complex (by simp [rubi06_07_07Rule022ExpTimesCschPowerClosedFormNondegenerate.heads,
         rubi06_07_07Rule022ExpTimesCschPowerClosedForm.heads]) hE)

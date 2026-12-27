@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedRules033To059
 import Lean.Meta.Tactic.Simp.BuiltinSimprocs.String
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.NestedQuarticRootSplit
@@ -87,7 +89,7 @@ private theorem nested_quartic_guards (E : HeadInterpretation ℂ) (ρ : String 
 /-- The two inverse quadratic roots use the same domain as the source; their
 weighted sum is its radical factor. -/
 theorem rubi01_04_03Rule033TwoPolynomialPowersTimesSqrtOfSumOfXPowerAndSqrtQuarticBinomialExpansion_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule033TwoPolynomialPowersTimesSqrtOfSumOfXPowerAndSqrtQuarticBinomialExpansion.heads printed .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule033TwoPolynomialPowersTimesSqrtOfSumOfXPowerAndSqrtQuarticBinomialExpansion.heads printed .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_03Rule033TwoPolynomialPowersTimesSqrtOfSumOfXPowerAndSqrtQuarticBinomialExpansion.heads,
     imaginaryUnit], ?_⟩
   intro E hE

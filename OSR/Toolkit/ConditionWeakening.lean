@@ -71,23 +71,23 @@ private theorem holdsAwayFromExcludedPoints_of_implied_conditions
   · exact holdsForIntegrand_of_implied_conditions h proof
   · exact ⟨h.transport proof.1, holdsForIntegrand_of_implied_conditions h proof.2⟩
 
-theorem CalculusRule.HoldsForAllExponents.real_of_implied_conditions
+theorem CalculusRule.HoldsOffAllCuts.real_of_implied_conditions
     (h : ConditionsImply FieldInterpretation.real PowerExtension.real r.conditions cs)
-    (proof : ({r with conditions := cs}).HoldsForAllExponents .real) : r.HoldsForAllExponents .real := by
-  simp only [CalculusRule.HoldsForAllExponents] at proof ⊢
+    (proof : ({r with conditions := cs}).HoldsOffAllCuts .real) : r.HoldsOffAllCuts .real := by
+  simp only [CalculusRule.HoldsOffAllCuts] at proof ⊢
   split <;> simp_all only [] <;> exact h.transport proof
 
-theorem CalculusRule.HoldsForAllExponents.complex_of_implied_conditions
+theorem CalculusRule.HoldsOffAllCuts.complex_of_implied_conditions
     (h : ConditionsImply FieldInterpretation.complex PowerExtension.complex r.conditions cs)
-    (proof : ({r with conditions := cs}).HoldsForAllExponents .complex) : r.HoldsForAllExponents .complex := by
-  simp only [CalculusRule.HoldsForAllExponents] at proof ⊢
+    (proof : ({r with conditions := cs}).HoldsOffAllCuts .complex) : r.HoldsOffAllCuts .complex := by
+  simp only [CalculusRule.HoldsOffAllCuts] at proof ⊢
   split <;> simp_all only [] <;> exact h.transport proof
 
-theorem CalculusRule.HoldsForAllExponentsWithHeads.real_of_implied_conditions {hs : List HeadSemantics}
+theorem CalculusRule.HoldsOffAllCutsWithHeads.real_of_implied_conditions {hs : List HeadSemantics}
     (h : ∀ E : HeadInterpretation ℝ, E.Admits HeadSemantics.real hs →
       ConditionsImply _ (PowerExtension.realWithHeads E) r.conditions cs)
-    (proof : CalculusRule.HoldsForAllExponentsWithHeads hs ({r with conditions := cs}) .real) :
-    CalculusRule.HoldsForAllExponentsWithHeads hs r .real := by
+    (proof : CalculusRule.HoldsOffAllCutsWithHeads hs ({r with conditions := cs}) .real) :
+    CalculusRule.HoldsOffAllCutsWithHeads hs r .real := by
   refine ⟨proof.1, fun E he => ?_⟩
   have w := proof.2 E he
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers] at w ⊢
@@ -96,11 +96,11 @@ theorem CalculusRule.HoldsForAllExponentsWithHeads.real_of_implied_conditions {h
   · exact ⟨(h E he).transport w.1, holdsAwayFromExcludedPoints_of_implied_conditions
       (r := r.awayFromBranchCuts _) (h E he) w.2⟩
 
-theorem CalculusRule.HoldsForAllExponentsWithHeads.complex_of_implied_conditions {hs : List HeadSemantics}
+theorem CalculusRule.HoldsOffAllCutsWithHeads.complex_of_implied_conditions {hs : List HeadSemantics}
     (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs →
       ConditionsImply _ (PowerExtension.complexWithHeads E) r.conditions cs)
-    (proof : CalculusRule.HoldsForAllExponentsWithHeads hs ({r with conditions := cs}) .complex) :
-    CalculusRule.HoldsForAllExponentsWithHeads hs r .complex := by
+    (proof : CalculusRule.HoldsOffAllCutsWithHeads hs ({r with conditions := cs}) .complex) :
+    CalculusRule.HoldsOffAllCutsWithHeads hs r .complex := by
   refine ⟨proof.1, fun E he => ?_⟩
   have w := proof.2 E he
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers] at w ⊢

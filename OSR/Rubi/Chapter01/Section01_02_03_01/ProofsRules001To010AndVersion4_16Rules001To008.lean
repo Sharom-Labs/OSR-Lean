@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedRules001To010AndVersion4_16Rules001To008
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReciprocalSubstitution
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Toolkit.AffineSubstitution
@@ -311,8 +313,10 @@ theorem rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate_holds_of_laws
 theorem rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate_holds_real : rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_pow_add_mul_intCast
 
-theorem rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate_holds_complex : rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate_holds_off_all_cuts : rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_pow_add_mul_intCast
+
+theorem rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate_holds_complex : rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -334,7 +338,7 @@ theorem rubi01_02_03_01Rule003TrinomialPowerSubstitution_holds_of_laws {𝕜 : T
 theorem rubi01_02_03_01Rule003TrinomialPowerSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_02_03_01Rule003TrinomialPowerSubstitution .real :=
   rubi01_02_03_01Rule003TrinomialPowerSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real PowersOfReciprocalsLaw.real
 
-theorem rubi01_02_03_01Rule003TrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_03_01Rule003TrinomialPowerSubstitution .complex :=
+theorem rubi01_02_03_01Rule003TrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_03_01Rule003TrinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_03_01Rule003TrinomialPowerSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex PowersOfReciprocalsLaw.complex
 
 end
@@ -358,7 +362,7 @@ theorem rubi01_02_03_01Rule009PowerOfTrinomialInLinearSubstitution_holds_of_laws
 theorem rubi01_02_03_01Rule009PowerOfTrinomialInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_02_03_01Rule009PowerOfTrinomialInLinearSubstitution .real :=
   rubi01_02_03_01Rule009PowerOfTrinomialInLinearSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi01_02_03_01Rule009PowerOfTrinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_03_01Rule009PowerOfTrinomialInLinearSubstitution .complex :=
+theorem rubi01_02_03_01Rule009PowerOfTrinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_03_01Rule009PowerOfTrinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_03_01Rule009PowerOfTrinomialInLinearSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 end
@@ -399,8 +403,8 @@ theorem OSR.Rubi.rubi01_02_03_01Rule005TrinomialPowerReduction_holds_complex_int
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_02_03_01Rule005TrinomialPowerReduction_holds_complex : rubi01_02_03_01Rule005TrinomialPowerReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int 0))]
+theorem OSR.Rubi.rubi01_02_03_01Rule005TrinomialPowerReduction_holds_complex : rubi01_02_03_01Rule005TrinomialPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int 0))]
     (by simp [rubi01_02_03_01Rule005TrinomialPowerReduction, rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.var "n2") (.app2 .mul (.int 2) (.var "n"))) (by simp [rubi01_02_03_01Rule005TrinomialPowerReduction])
@@ -419,10 +423,10 @@ theorem OSR.Rubi.rubi01_02_03_01Rule005TrinomialPowerReduction_holds_complex : r
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate_holds_complex
+    rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_03_01Rule005TrinomialPowerReduction_holds_real : rubi01_02_03_01Rule005TrinomialPowerReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int 0))]
+theorem OSR.Rubi.rubi01_02_03_01Rule005TrinomialPowerReduction_holds_real : rubi01_02_03_01Rule005TrinomialPowerReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int 0))]
     (by simp [rubi01_02_03_01Rule005TrinomialPowerReduction, rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.var "n2") (.app2 .mul (.int 2) (.var "n"))) (by simp [rubi01_02_03_01Rule005TrinomialPowerReduction])
@@ -440,7 +444,7 @@ theorem OSR.Rubi.rubi01_02_03_01Rule005TrinomialPowerReduction_holds_real : rubi
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate_holds_real
+    rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_02_03_01Rule005TrinomialPowerReduction_holds_real_integer_exponents : rubi01_02_03_01Rule005TrinomialPowerReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int 0))]
@@ -486,7 +490,7 @@ theorem rubi01_02_03_01Rule004TrinomialPowerRewriting_holds_of_laws [CharZero �
 
 theorem rubi01_02_03_01Rule004TrinomialPowerRewriting_holds_real : rubi01_02_03_01Rule004TrinomialPowerRewriting.HoldsForAllExponents .real := rubi01_02_03_01Rule004TrinomialPowerRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_03_01Rule004TrinomialPowerRewriting_holds_complex : rubi01_02_03_01Rule004TrinomialPowerRewriting.HoldsForAllExponents .complex := rubi01_02_03_01Rule004TrinomialPowerRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_03_01Rule004TrinomialPowerRewriting_holds_complex : rubi01_02_03_01Rule004TrinomialPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_03_01Rule004TrinomialPowerRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_02_03_01Rule010PowerOfXPowerSumRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_01Rule010PowerOfXPowerSumRewriting.conditions rubi01_02_03_01Rule010PowerOfXPowerSumRewriting.body rubi01_02_03_01Rule010PowerOfXPowerSumRewriting.result rubi01_02_03_01Rule010PowerOfXPowerSumRewriting.integrals := by
@@ -548,7 +552,7 @@ theorem rubi01_02_03_01Rule010PowerOfXPowerSumRewriting_holds_of_laws [CharZero 
 
 theorem rubi01_02_03_01Rule010PowerOfXPowerSumRewriting_holds_real : rubi01_02_03_01Rule010PowerOfXPowerSumRewriting.HoldsForAllExponents .real := rubi01_02_03_01Rule010PowerOfXPowerSumRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_03_01Rule010PowerOfXPowerSumRewriting_holds_complex : rubi01_02_03_01Rule010PowerOfXPowerSumRewriting.HoldsForAllExponents .complex := rubi01_02_03_01Rule010PowerOfXPowerSumRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_03_01Rule010PowerOfXPowerSumRewriting_holds_complex : rubi01_02_03_01Rule010PowerOfXPowerSumRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_03_01Rule010PowerOfXPowerSumRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting.conditions rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting.body rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting.result rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting.integrals := by
@@ -610,7 +614,7 @@ theorem rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting_holds_of_laws
 
 theorem rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting_holds_real : rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting.HoldsForAllExponents .real := rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting_holds_complex : rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting.HoldsForAllExponents .complex := rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting_holds_complex : rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_03_01Version4_16Rule008PowerOfXPowerSumRewriting_holds_of_laws InterpretationLaws.complex
 
 /-- RUBI 1.2.3.1 #12, with b^2 - 4 a c ≥ 0. -/
 def rubi01_02_03_01Rule007OneOverTrinomialExpansionNondegenerate : CalculusRule where
@@ -686,7 +690,7 @@ theorem rubi01_02_03_01Rule007OneOverTrinomialExpansionNondegenerate_holds_of_la
 
 theorem rubi01_02_03_01Rule007OneOverTrinomialExpansionNondegenerate_holds_real : rubi01_02_03_01Rule007OneOverTrinomialExpansionNondegenerate.HoldsForAllExponents .real := rubi01_02_03_01Rule007OneOverTrinomialExpansionNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_02_03_01Rule007OneOverTrinomialExpansionNondegenerate_holds_complex : rubi01_02_03_01Rule007OneOverTrinomialExpansionNondegenerate.HoldsForAllExponents .complex := rubi01_02_03_01Rule007OneOverTrinomialExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_03_01Rule007OneOverTrinomialExpansionNondegenerate_holds_complex : rubi01_02_03_01Rule007OneOverTrinomialExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_03_01Rule007OneOverTrinomialExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end
 
@@ -743,7 +747,7 @@ theorem rubi01_02_03_01Rule006OneOverTrinomialExpansion_holds_of_laws [CharZero 
 theorem rubi01_02_03_01Rule006OneOverTrinomialExpansion_holds_real : rubi01_02_03_01Rule006OneOverTrinomialExpansion.HoldsForAllExponents .real := rubi01_02_03_01Rule006OneOverTrinomialExpansion_holds_of_laws InterpretationLaws.real
     root_defined_of_pow_defined_of_not_int_real
 
-theorem rubi01_02_03_01Rule006OneOverTrinomialExpansion_holds_complex : rubi01_02_03_01Rule006OneOverTrinomialExpansion.HoldsForAllExponents .complex := rubi01_02_03_01Rule006OneOverTrinomialExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi01_02_03_01Rule006OneOverTrinomialExpansion_holds_off_all_cuts : rubi01_02_03_01Rule006OneOverTrinomialExpansion.HoldsOffAllCuts .complex := rubi01_02_03_01Rule006OneOverTrinomialExpansion_holds_of_laws InterpretationLaws.complex
     root_defined_of_pow_defined_of_not_int_complex
 
 end

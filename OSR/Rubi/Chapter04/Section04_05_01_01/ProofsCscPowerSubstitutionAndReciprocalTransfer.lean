@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_05_01_01.StatedRules001To021
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsReciprocalTrigFullDomain
 import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules004To007WithPowersOfCsc
@@ -58,7 +60,7 @@ theorem rubi04_05_01_01Rule001CscPowerSubstitutionAtEvenOrders_holds_of_laws {ù
 theorem rubi04_05_01_01Rule001CscPowerSubstitutionAtEvenOrders_holds_real : CalculusRule.HoldsForAllExponents rubi04_05_01_01Rule001CscPowerSubstitutionAtEvenOrders .real :=
   rubi04_05_01_01Rule001CscPowerSubstitutionAtEvenOrders_holds_of_laws PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_05_01_01Rule001CscPowerSubstitutionAtEvenOrders_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_01_01Rule001CscPowerSubstitutionAtEvenOrders .complex :=
+theorem rubi04_05_01_01Rule001CscPowerSubstitutionAtEvenOrders_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_01_01Rule001CscPowerSubstitutionAtEvenOrders .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_01Rule001CscPowerSubstitutionAtEvenOrders_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 def rubi04_05_01_01Rule007CscPowerRewritingWithoutOrderTest : CalculusRule := { rubi04_05_01_01Rule007CscPowerRewriting with
@@ -107,7 +109,7 @@ theorem rubi04_05_01_01Rule007CscPowerRewritingWithoutOrderTest_holds_real : rub
 def rubi04_05_01_01Rule007CscPowerRewritingWithoutOrderTest.heads : List HeadSemantics := []
 
 theorem rubi04_05_01_01Rule007CscPowerRewritingWithoutOrderTest_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_01Rule007CscPowerRewritingWithoutOrderTest.heads rubi04_05_01_01Rule007CscPowerRewritingWithoutOrderTest .complex :=
-  rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain_holds_complex
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_01Rule007CscPowerRewritingWithoutOrderTest.heads rubi04_05_01_01Rule007CscPowerRewritingWithoutOrderTest .complex := .of_off_all_cuts (by decide) <|
+  rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain_holds_off_all_cuts
 
 end OSR.Rubi

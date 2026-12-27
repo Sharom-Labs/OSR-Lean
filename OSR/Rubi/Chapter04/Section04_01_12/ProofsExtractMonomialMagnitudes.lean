@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules005To076
 public import OSR.Toolkit.SeparatePowerMagnitude
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.MonomialMagnitudeReduction
 
 @[expose] public section
@@ -38,7 +40,7 @@ example :
     PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi04_01_12Rule031ExtractMonomialMagnitude_holds_complex :
-    rubi04_01_12Rule031ExtractMonomialMagnitude.HoldsForAllExponents .complex :=
+    rubi04_01_12Rule031ExtractMonomialMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   monomial_magnitude_reduction_holds InterpretationLaws.complex MagnitudePowerTransfer.complex (Section04_01_12.monomialMagnitudeTrigWeight .sin)
 
 example :
@@ -71,7 +73,7 @@ example :
     PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi04_01_12Rule032ExtractMonomialMagnitude_holds_complex :
-    rubi04_01_12Rule032ExtractMonomialMagnitude.HoldsForAllExponents .complex :=
+    rubi04_01_12Rule032ExtractMonomialMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   monomial_magnitude_reduction_holds InterpretationLaws.complex MagnitudePowerTransfer.complex (Section04_01_12.monomialMagnitudeTrigWeight .cos)
 
 example :
@@ -104,7 +106,7 @@ example :
     PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi04_01_12Rule067ExtractMonomialMagnitude_holds_complex :
-    rubi04_01_12Rule067ExtractMonomialMagnitude.HoldsForAllExponents .complex :=
+    rubi04_01_12Rule067ExtractMonomialMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   monomial_magnitude_reduction_holds InterpretationLaws.complex MagnitudePowerTransfer.complex (Section04_01_12.monomialMagnitudeTrigWeight .sin)
 
 example :
@@ -137,7 +139,7 @@ example :
     PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi04_01_12Rule068ExtractMonomialMagnitude_holds_complex :
-    rubi04_01_12Rule068ExtractMonomialMagnitude.HoldsForAllExponents .complex :=
+    rubi04_01_12Rule068ExtractMonomialMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   monomial_magnitude_reduction_holds InterpretationLaws.complex MagnitudePowerTransfer.complex (Section04_01_12.monomialMagnitudeTrigWeight .cos)
 
 example :
@@ -170,7 +172,7 @@ example :
     PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi04_01_12Rule071ExtractMonomialMagnitude_holds_complex :
-    rubi04_01_12Rule071ExtractMonomialMagnitude.HoldsForAllExponents .complex :=
+    rubi04_01_12Rule071ExtractMonomialMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   monomial_magnitude_reduction_holds InterpretationLaws.complex MagnitudePowerTransfer.complex (Section04_01_12.monomialMagnitudeTrigWeight .sin)
 
 example :
@@ -203,7 +205,7 @@ example :
     PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi04_01_12Rule072ExtractMonomialMagnitude_holds_complex :
-    rubi04_01_12Rule072ExtractMonomialMagnitude.HoldsForAllExponents .complex :=
+    rubi04_01_12Rule072ExtractMonomialMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   monomial_magnitude_reduction_holds InterpretationLaws.complex MagnitudePowerTransfer.complex (Section04_01_12.monomialMagnitudeTrigWeight .cos)
 
 example :

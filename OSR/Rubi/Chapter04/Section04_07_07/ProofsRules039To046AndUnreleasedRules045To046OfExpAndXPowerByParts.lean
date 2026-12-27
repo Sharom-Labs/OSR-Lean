@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules009To046AndUnreleasedRules045To046
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.SharedIntegrals
 
@@ -45,7 +47,7 @@ theorem rubi04_07_07Rule045ExpTimesSinPowerTimesCosPowerRewriting_holds_of_laws 
 theorem rubi04_07_07Rule045ExpTimesSinPowerTimesCosPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule045ExpTimesSinPowerTimesCosPowerRewriting.heads rubi04_07_07Rule045ExpTimesSinPowerTimesCosPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule045ExpTimesSinPowerTimesCosPowerRewriting.heads], fun E _ => rubi04_07_07Rule045ExpTimesSinPowerTimesCosPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_07_07Rule045ExpTimesSinPowerTimesCosPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule045ExpTimesSinPowerTimesCosPowerRewriting.heads rubi04_07_07Rule045ExpTimesSinPowerTimesCosPowerRewriting .complex :=
+theorem rubi04_07_07Rule045ExpTimesSinPowerTimesCosPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule045ExpTimesSinPowerTimesCosPowerRewriting.heads rubi04_07_07Rule045ExpTimesSinPowerTimesCosPowerRewriting .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule045ExpTimesSinPowerTimesCosPowerRewriting.heads], fun E _ => rubi04_07_07Rule045ExpTimesSinPowerTimesCosPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -79,7 +81,7 @@ theorem rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting_hol
 theorem rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting.heads rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting.heads], fun E _ => rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting.heads rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting .complex :=
+theorem rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting.heads rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting.heads], fun E _ => rubi04_07_07Rule046XPowerTimesExpTimesSinPowerTimesCosPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end
@@ -92,7 +94,7 @@ theorem rubi04_07_07Rule039XPowerTimesExpTimesSinPowerByParts_holds_real : Calcu
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.realWithHeads E) (fun env => env "f") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_f_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "f" (by decide) env Φ v).2⟩
 
-theorem rubi04_07_07Rule039XPowerTimesExpTimesSinPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule039XPowerTimesExpTimesSinPowerByParts.heads rubi04_07_07Rule039XPowerTimesExpTimesSinPowerByParts .complex :=
+theorem rubi04_07_07Rule039XPowerTimesExpTimesSinPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule039XPowerTimesExpTimesSinPowerByParts.heads rubi04_07_07Rule039XPowerTimesExpTimesSinPowerByParts .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule039XPowerTimesExpTimesSinPowerByParts.heads], fun E _ =>
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.complexWithHeads E) (fun env => env "f") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_f_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "f" (by decide) env Φ v).2⟩
@@ -102,7 +104,7 @@ theorem rubi04_07_07Rule040XPowerTimesExpTimesCosPowerByParts_holds_real : Calcu
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.realWithHeads E) (fun env => env "f") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_f_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "f" (by decide) env Φ v).2⟩
 
-theorem rubi04_07_07Rule040XPowerTimesExpTimesCosPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule040XPowerTimesExpTimesCosPowerByParts.heads rubi04_07_07Rule040XPowerTimesExpTimesCosPowerByParts .complex :=
+theorem rubi04_07_07Rule040XPowerTimesExpTimesCosPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule040XPowerTimesExpTimesCosPowerByParts.heads rubi04_07_07Rule040XPowerTimesExpTimesCosPowerByParts .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07Rule040XPowerTimesExpTimesCosPowerByParts.heads], fun E _ =>
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.complexWithHeads E) (fun env => env "f") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_f_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "f" (by decide) env Φ v).2⟩
@@ -112,7 +114,7 @@ theorem rubi04_07_07UnreleasedRule045XPowerTimesExpTimesSinPowerByParts_holds_re
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.realWithHeads E) (fun env => env "f") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_f_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "f" (by decide) env Φ v).1⟩
 
-theorem rubi04_07_07UnreleasedRule045XPowerTimesExpTimesSinPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07UnreleasedRule045XPowerTimesExpTimesSinPowerByParts.heads rubi04_07_07UnreleasedRule045XPowerTimesExpTimesSinPowerByParts .complex :=
+theorem rubi04_07_07UnreleasedRule045XPowerTimesExpTimesSinPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07UnreleasedRule045XPowerTimesExpTimesSinPowerByParts.heads rubi04_07_07UnreleasedRule045XPowerTimesExpTimesSinPowerByParts .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07UnreleasedRule045XPowerTimesExpTimesSinPowerByParts.heads], fun E _ =>
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.complexWithHeads E) (fun env => env "f") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_f_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "f" (by decide) env Φ v).1⟩
@@ -122,7 +124,7 @@ theorem rubi04_07_07UnreleasedRule046XPowerTimesExpTimesCosPowerByParts_holds_re
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.realWithHeads E) (fun env => env "f") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_f_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "f" (by decide) env Φ v).1⟩
 
-theorem rubi04_07_07UnreleasedRule046XPowerTimesExpTimesCosPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07UnreleasedRule046XPowerTimesExpTimesCosPowerByParts.heads rubi04_07_07UnreleasedRule046XPowerTimesExpTimesCosPowerByParts .complex :=
+theorem rubi04_07_07UnreleasedRule046XPowerTimesExpTimesCosPowerByParts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07UnreleasedRule046XPowerTimesExpTimesCosPowerByParts.heads rubi04_07_07UnreleasedRule046XPowerTimesExpTimesCosPowerByParts .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_07UnreleasedRule046XPowerTimesExpTimesCosPowerByParts.heads], fun E _ =>
     shared_integral_reduction_holds_by_parts (PowerDerivativeLaws.complexWithHeads E) (fun env => env "f") (by decide) (by decide)
       (by decide) hasDerivAt_evalWithPowers_f_mul_x fun env Φ v => (evalWithPowers_neg_mul_last_integral "f" (by decide) env Φ v).1⟩

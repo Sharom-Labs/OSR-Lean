@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules001To025AndVersion4_16Rules002To012
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004
 
 @[expose] public section
@@ -74,7 +76,7 @@ theorem rubi01_02_01_01Rule020OneOverSqrtQuadraticSubstitutionNondegenerate_hold
   rubi01_02_01_01Rule020OneOverSqrtQuadraticSubstitutionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section01_01_01_02.real_root_sq_and_hasDerivAt
     Section01_01_01_02.real_eventually_rootDefined_and_root_ne_zero
 
-theorem rubi01_02_01_01Rule020OneOverSqrtQuadraticSubstitutionNondegenerate_holds_complex : rubi01_02_01_01Rule020OneOverSqrtQuadraticSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_01Rule020OneOverSqrtQuadraticSubstitutionNondegenerate_holds_complex : rubi01_02_01_01Rule020OneOverSqrtQuadraticSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_01Rule020OneOverSqrtQuadraticSubstitutionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Section01_01_01_02.complex_root_sq_and_hasDerivAt Section01_01_01_02.complex_eventually_rootDefined_and_root_ne_zero
 

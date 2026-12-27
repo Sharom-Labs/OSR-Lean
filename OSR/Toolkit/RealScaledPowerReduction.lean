@@ -34,8 +34,8 @@ theorem scaledPowerReduction_holds (r : CalculusRule) (d m : String) (weight : E
     (hd : d ≠ "x") (hm : m ≠ "x") (hs : r.shape = .antiderivRec) (hx : r.x = "x")
     (hF : r.body = .app2 .mul (scaledPower d m) weight)
     (clean : containsNoIntegral ["I1"] (.app2 .div (scaledPower d m) (unscaledAbsolutePower m)) = true) :
-    (scaledPowerReduction r d m weight).HoldsForAllExponents .real := by
-  simp only [scaledPowerReduction, CalculusRule.HoldsForAllExponents, hs,hx,hF]
+    (scaledPowerReduction r d m weight).HoldsOffAllCuts .real := by
+  simp only [scaledPowerReduction, CalculusRule.HoldsOffAllCuts, hs,hx,hF]
   refine InterpretationLaws.real.reduction_holds_of_factor_values ⟨by decide, clean⟩ ?_
   intro env _ t ht
   have he := InterpretationLaws.real.evalWithPowers_eq_exprValue_and_defined_iff

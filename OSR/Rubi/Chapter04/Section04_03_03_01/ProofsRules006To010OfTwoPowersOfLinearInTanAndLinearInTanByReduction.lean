@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_03_01.StatedRules001To031
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -94,7 +96,7 @@ theorem rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReductionNon
   subst eD1 eD2 eD3
   ring
 
-theorem rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReductionNondegenerate_holds_complex : rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReductionNondegenerate_holds_complex : rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReductionNondegenerate_holds_of_laws InterpretationLaws.complex .complex
 
 theorem rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) :
@@ -162,7 +164,7 @@ theorem rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReduction_ho
   subst eD1 eD2
   ring
 
-theorem rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReduction_holds_complex : rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReduction.HoldsForAllExponents .complex := rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReduction_holds_complex : rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReduction_holds_of_laws InterpretationLaws.complex .complex
 
 theorem rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) :
     ReductionHoldsForAllExponents I P "x" rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReduction.conditions rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReduction.body rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReduction.result rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReduction.integrals := by
@@ -231,7 +233,7 @@ theorem rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReduction_ho
   subst eD1 eD2
   ring
 
-theorem rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReduction_holds_complex : rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReduction.HoldsForAllExponents .complex := rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReduction_holds_complex : rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReduction_holds_of_laws InterpretationLaws.complex .complex
 
 /-- `rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReduction` where the denominators of the result are not zero. -/
 def rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionNondegenerate : CalculusRule := {rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReduction with
@@ -290,7 +292,7 @@ theorem rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionNon
   subst eD1 eD2 eD3
   ring
 
-theorem rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionNondegenerate_holds_complex : rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionNondegenerate_holds_complex : rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end

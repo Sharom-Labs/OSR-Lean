@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To016WithPowersOfCscAndLinearInCsc
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.CosecantReduction
@@ -189,7 +191,7 @@ theorem rubi04_05_01_02Rule003CscSquaredOverLinearInCscExpansionListCopy_holds_o
 theorem rubi04_05_01_02Rule003CscSquaredOverLinearInCscExpansionListCopy_holds_real : rubi04_05_01_02Rule003CscSquaredOverLinearInCscExpansionListCopy.HoldsForAllExponents .real :=
     rubi04_05_01_02Rule003CscSquaredOverLinearInCscExpansionListCopy_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_05_01_02Rule003CscSquaredOverLinearInCscExpansionListCopy_holds_complex : rubi04_05_01_02Rule003CscSquaredOverLinearInCscExpansionListCopy.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_02Rule003CscSquaredOverLinearInCscExpansionListCopy_holds_complex : rubi04_05_01_02Rule003CscSquaredOverLinearInCscExpansionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_05_01_02Rule003CscSquaredOverLinearInCscExpansionListCopy_holds_of_laws InterpretationLaws.complex
 
 end
@@ -227,7 +229,7 @@ theorem rubi04_05_01_02Rule004CscCubedOverLinearInCscReductionListCopy_holds_of_
 theorem rubi04_05_01_02Rule004CscCubedOverLinearInCscReductionListCopy_holds_real : rubi04_05_01_02Rule004CscCubedOverLinearInCscReductionListCopy.HoldsForAllExponents .real :=
     rubi04_05_01_02Rule004CscCubedOverLinearInCscReductionListCopy_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_05_01_02Rule004CscCubedOverLinearInCscReductionListCopy_holds_complex : rubi04_05_01_02Rule004CscCubedOverLinearInCscReductionListCopy.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_02Rule004CscCubedOverLinearInCscReductionListCopy_holds_complex : rubi04_05_01_02Rule004CscCubedOverLinearInCscReductionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_05_01_02Rule004CscCubedOverLinearInCscReductionListCopy_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_05_01_02Rule006CscTimesSqrtOfLinearInCscClosedForm_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -278,7 +280,7 @@ theorem rubi04_05_01_02Rule006CscTimesSqrtOfLinearInCscClosedForm_holds_real : C
       env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))⟩,
     ((rubi04_05_01_02Rule006CscTimesSqrtOfLinearInCscClosedForm_holds_of_laws (InterpretationLaws.realWithHeads E)).holds_away_from_excluded_expression _).antiderivative_holds_of_no_integrals⟩⟩
 
-theorem rubi04_05_01_02Rule006CscTimesSqrtOfLinearInCscClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule006CscTimesSqrtOfLinearInCscClosedForm.heads rubi04_05_01_02Rule006CscTimesSqrtOfLinearInCscClosedForm .complex :=
+theorem rubi04_05_01_02Rule006CscTimesSqrtOfLinearInCscClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule006CscTimesSqrtOfLinearInCscClosedForm.heads rubi04_05_01_02Rule006CscTimesSqrtOfLinearInCscClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by
       simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule006CscTimesSqrtOfLinearInCscClosedForm.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_cosecant_sum
         (TrigAndExpLaws.complexWithHeads E) (by decide) (by decide) (by decide)

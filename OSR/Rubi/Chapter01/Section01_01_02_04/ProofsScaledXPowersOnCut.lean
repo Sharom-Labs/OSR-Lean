@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRule013
 public import OSR.Toolkit.ScaledXCutInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_02_04.ProofsRules013To067ByRewriting
 
 @[expose] public section
@@ -22,8 +24,8 @@ def rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewritingIntegral
 noncomputable def rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewriting.heads
 
 theorem rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewritingIntegralXPowers_holds_complex :
-    rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewriting_holds_complex
+    rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut_of_integral_m E "e" "k" (by decide) (by decide) [_, _] (by
     simp only [List.mem_cons, List.not_mem_nil, or_false]; rintro d (rfl | rfl) <;> analytic_power_expression)

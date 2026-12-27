@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRule012AndUnreleasedRule015AndVersion4_16Rules004To008
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationRoots
 
 @[expose] public section
@@ -35,7 +37,7 @@ theorem rubi01_02_01_01Version4_16Rule004QuadraticPowerUnevaluated_holds_of_laws
 theorem rubi01_02_01_01Version4_16Rule004QuadraticPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Version4_16Rule004QuadraticPowerUnevaluated.heads rubi01_02_01_01Version4_16Rule004QuadraticPowerUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Version4_16Rule004QuadraticPowerUnevaluated.heads], fun E _ => rubi01_02_01_01Version4_16Rule004QuadraticPowerUnevaluated_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_01_01Version4_16Rule004QuadraticPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Version4_16Rule004QuadraticPowerUnevaluated.heads rubi01_02_01_01Version4_16Rule004QuadraticPowerUnevaluated .complex :=
+theorem rubi01_02_01_01Version4_16Rule004QuadraticPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Version4_16Rule004QuadraticPowerUnevaluated.heads rubi01_02_01_01Version4_16Rule004QuadraticPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Version4_16Rule004QuadraticPowerUnevaluated.heads], fun E _ => rubi01_02_01_01Version4_16Rule004QuadraticPowerUnevaluated_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 /-- Rubi 4.17.3.0 1.2.1.1 #12, with b^2 - 4 a c ≥ 0. -/
@@ -131,7 +133,7 @@ theorem rubi01_02_01_01Rule012QuadraticPowerRewritingNondegenerate_holds_real : 
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule012QuadraticPowerRewritingNondegenerate.heads, rubi01_02_01_01Rule012QuadraticPowerRewriting.heads],
       fun E _ => rubi01_02_01_01Rule012QuadraticPowerRewritingNondegenerate_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_01_01Rule012QuadraticPowerRewritingNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule012QuadraticPowerRewritingNondegenerate.heads rubi01_02_01_01Rule012QuadraticPowerRewritingNondegenerate .complex :=
+theorem rubi01_02_01_01Rule012QuadraticPowerRewritingNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule012QuadraticPowerRewritingNondegenerate.heads rubi01_02_01_01Rule012QuadraticPowerRewritingNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule012QuadraticPowerRewritingNondegenerate.heads, rubi01_02_01_01Rule012QuadraticPowerRewriting.heads],
       fun E _ => rubi01_02_01_01Rule012QuadraticPowerRewritingNondegenerate_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -229,7 +231,7 @@ theorem rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingNondegenerate_hol
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingNondegenerate.heads, rubi01_02_01_01UnreleasedRule015QuadraticPowerRewriting.heads],
       fun E _ => rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingNondegenerate_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingNondegenerate.heads rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingNondegenerate .complex :=
+theorem rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingNondegenerate.heads rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingNondegenerate.heads, rubi01_02_01_01UnreleasedRule015QuadraticPowerRewriting.heads],
       fun E _ => rubi01_02_01_01UnreleasedRule015QuadraticPowerRewritingNondegenerate_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

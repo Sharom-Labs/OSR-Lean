@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules022To056
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules022To106AndUnreleasedRule107AndVersion4_16Rules004To030
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.LawsWithHeads
@@ -247,7 +249,7 @@ theorem Section02_03.root_pow_complex {u : ℂ} {k : ℝ} (p : ℂ) (hu : u ∈ 
       inv_mul_cancel_left₀ (by exact_mod_cast hk0)]
 
 theorem rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionNondegenerate_holds_complex :
-    rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionNondegenerate.HoldsForAllExponentsWithHeads rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionNondegenerate.heads .complex :=
+    rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionNondegenerate.HoldsForAllExponentsWithHeads rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionNondegenerate.heads .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionNondegenerate.heads, rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitution.heads, Heads.denominator], fun E hE =>
     rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E) (by
       simp only [rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitution, rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionNondegenerate, List.mem_cons, List.not_mem_nil]
@@ -275,8 +277,8 @@ theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitution_holds_real : rubi
     rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (ExponentialBaseLaws.real E) (fun _ h => h)
       fun _ _ s q L _ _ => ⟨Section02_03.exp_pow_real E L s, Section02_03.exp_pow_real E L q⟩⟩
 
-theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerate_holds_complex :
-    rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.HoldsForAllExponentsWithHeads rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.heads .complex :=
+theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerate_holds_off_all_cuts :
+    rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.HoldsOffAllCutsWithHeads rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.heads .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.heads], fun E _ =>
     rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E) (by
       simp only [rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitution, rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerate, List.mem_cons, List.not_mem_nil]
@@ -287,13 +289,24 @@ theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerate_hold
       rw [← hs] at hi hj
       exact ⟨Section02_03.exp_pow_int_complex E L hi, Section02_03.exp_pow_int_complex E L (hq.trans hj)⟩⟩
 
+open OSR.Calculus in
+/-- `rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.withConstantsOffCut with id := "integration.rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerateWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerateWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.heads
+
+theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerateWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.heads]) rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionNondegenerate_holds_off_all_cuts
+
 theorem rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitution_holds_real : rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitution.HoldsForAllExponentsWithHeads rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitution.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitution.heads], fun E _ =>
     rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (ExponentialBaseLaws.real E) (fun _ h => h)
       fun _ _ s q L _ _ => ⟨Section02_03.exp_pow_real E L s, Section02_03.exp_pow_real E L q⟩⟩
 
-theorem rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerate_holds_complex :
-    rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.HoldsForAllExponentsWithHeads rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.heads .complex :=
+theorem rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerate_holds_off_all_cuts :
+    rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.HoldsOffAllCutsWithHeads rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.heads .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.heads], fun E _ =>
     rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E) (by
       simp only [rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitution, rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerate, List.mem_cons, List.not_mem_nil]
@@ -303,5 +316,16 @@ theorem rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerate_hold
       obtain ⟨-, -, -, -, -, -, ⟨-, i, hi⟩, -, j, hj⟩ := hcs
       rw [← hs] at hi hj
       exact ⟨Section02_03.exp_pow_int_complex E L hi, Section02_03.exp_pow_int_complex E L (hq.trans hj)⟩⟩
+
+open OSR.Calculus in
+/-- `rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.withConstantsOffCut with id := "integration.rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerateWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerateWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.heads
+
+theorem rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerateWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerate.heads]) rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionNondegenerate_holds_off_all_cuts
 
 end OSR.Rubi

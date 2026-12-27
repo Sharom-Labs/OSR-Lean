@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersion4_16Rules074To075
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules019To022OfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules027To030OfXPowerByReduction -- shake: keep (proof discovery)
@@ -68,8 +70,8 @@ noncomputable def rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution
 
 /-- Instance: `m = n = p = 1/2`, `c = a1 = b1 = b2 = 1`, `a2 = -1`, at `x = 1 + i`. -/
 theorem rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitutionAwayFromBranchCutsCorrected_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitutionAwayFromBranchCutsCorrected.heads rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitutionAwayFromBranchCutsCorrected .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts_of_admits ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitutionAwayFromBranchCutsCorrected.heads, Heads.denominator]) ?_ ?_
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitutionAwayFromBranchCutsCorrected.heads rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitutionAwayFromBranchCutsCorrected .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts_of_admits ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitutionAwayFromBranchCutsCorrected.heads, Heads.denominator]) ?_ ?_
   · intro E
     refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -111,7 +113,7 @@ theorem rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitutionAwayFromBr
 /-- The printed rule fails over ℂ at `n = m = p = 1/2`, `c = -3 + 4 i`, `a1 = 1`, `a2 = -1`, and `b1 = b2 = 2 (1 - 2 i)/5`, at `x = -3 + 4 i`:
 there `x^n = 1 + 2 i` and the bases of the integrand are 3 and 1, but `(c x)^n/c^n = -(1 + 2 i)`, and the residual integrand has the bases
 -1 and -3, on the cut of the square root. -/
-theorem rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution_not_holds_complex : ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution.heads rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution .complex := by
+theorem rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution_not_holds_complex : ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution.heads rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have D := hE Heads.denominator (by simp [rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution.heads]) _ rfl

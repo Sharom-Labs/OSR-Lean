@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_05.StatedRules003To008AndUnreleasedRules008To010
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.EvenPolynomialPrimitives
 import OSR.Toolkit.LinearCombinationSums
 import OSR.Toolkit.PolynomialCoefficients
@@ -22,7 +24,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi01_02_02_05Rule006PolynomialInXSquaredOverQuarticTrinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Rule006PolynomialInXSquaredOverQuarticTrinomialUnevaluated.heads rubi01_02_02_05Rule006PolynomialInXSquaredOverQuarticTrinomialUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_05Rule006PolynomialInXSquaredOverQuarticTrinomialUnevaluated.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi01_02_02_05Rule006PolynomialInXSquaredOverQuarticTrinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Rule006PolynomialInXSquaredOverQuarticTrinomialUnevaluated.heads rubi01_02_02_05Rule006PolynomialInXSquaredOverQuarticTrinomialUnevaluated .complex :=
+theorem rubi01_02_02_05Rule006PolynomialInXSquaredOverQuarticTrinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Rule006PolynomialInXSquaredOverQuarticTrinomialUnevaluated.heads rubi01_02_02_05Rule006PolynomialInXSquaredOverQuarticTrinomialUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_05Rule006PolynomialInXSquaredOverQuarticTrinomialUnevaluated.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 end
@@ -80,7 +82,7 @@ theorem rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion_hold
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree,
       Heads.finiteSum], fun E hE => rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.finiteSum (by simp [rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion.heads rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion .complex :=
+theorem rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion.heads rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree,
       Heads.finiteSum], fun E hE => rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.finiteSum (by simp [rubi01_02_02_05Rule003PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl)⟩
 
@@ -127,7 +129,7 @@ theorem rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpa
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree,
       Heads.finiteSum], fun E hE => rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.finiteSum (by simp [rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion.heads rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion .complex :=
+theorem rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion.heads rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree,
       Heads.finiteSum], fun E hE => rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.finiteSum (by simp [rubi01_02_02_05UnreleasedRule010PolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl)⟩
 
@@ -185,7 +187,7 @@ theorem rubi01_02_02_05Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerClos
       (hE Heads.polynomialDegree (by simp [rubi01_02_02_05Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads]) _ rfl)⟩
 
 theorem rubi01_02_02_05Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads rubi01_02_02_05Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads rubi01_02_02_05Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [rubi01_02_02_05Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => antiderivative_of_even_quartic_coefficients (OSR.Toolkit.PolynomialLawsNearPoint.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_02_02_05Rule004PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads]) _ rfl)
@@ -254,7 +256,7 @@ theorem rubi01_02_02_05Rule005PolynomialInXSquaredTimesQuarticTrinomialPowerClos
       (hE Heads.polynomialDegree (by simp [rubi01_02_02_05Rule005PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads]) _ rfl)⟩
 
 theorem rubi01_02_02_05Rule005PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Rule005PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads rubi01_02_02_05Rule005PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_05Rule005PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads rubi01_02_02_05Rule005PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [rubi01_02_02_05Rule005PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => antiderivative_of_even_sextic_coefficients (OSR.Toolkit.PolynomialLawsNearPoint.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_02_02_05Rule005PolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads]) _ rfl)

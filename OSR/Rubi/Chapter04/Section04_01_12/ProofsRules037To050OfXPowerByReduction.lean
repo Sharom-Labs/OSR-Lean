@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules027To050OfXPowerTimesSinOrCosOfBinomial
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.SignCalc
@@ -15,6 +16,7 @@ import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule050XPowerTimesPowerOfCosOfBi
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules029To034OfXPowerBySubstitution -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules037To038OfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules043To044OfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -82,7 +84,7 @@ theorem rubi04_01_12Rule037XPowerTimesSinOfBinomialReduction_holds_of_laws [Char
 
 theorem rubi04_01_12Rule037XPowerTimesSinOfBinomialReduction_holds_real : rubi04_01_12Rule037XPowerTimesSinOfBinomialReduction.HoldsForAllExponents .real := rubi04_01_12Rule037XPowerTimesSinOfBinomialReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi04_01_12Rule037XPowerTimesSinOfBinomialReduction_holds_complex : rubi04_01_12Rule037XPowerTimesSinOfBinomialReduction.HoldsForAllExponents .complex := rubi04_01_12Rule037XPowerTimesSinOfBinomialReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_01_12Rule037XPowerTimesSinOfBinomialReduction_holds_complex : rubi04_01_12Rule037XPowerTimesSinOfBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_12Rule037XPowerTimesSinOfBinomialReduction_holds_of_laws InterpretationLaws.complex .complex
 
 theorem rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) :
     ReductionHoldsForAllExponents I P "x" rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction.conditions rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction.body rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction.result rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction.integrals := by
@@ -139,7 +141,7 @@ theorem rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction_holds_of_laws [Char
 
 theorem rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction_holds_real : rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction.HoldsForAllExponents .real := rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction_holds_complex : rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction.HoldsForAllExponents .complex := rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction_holds_complex : rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction_holds_of_laws InterpretationLaws.complex .complex
 
 theorem rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (S : SignSymmetryLaws I) :
     ReductionHoldsForAllExponents I P "x" rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction.conditions rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction.body rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction.result rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction.integrals := by
@@ -223,7 +225,7 @@ theorem rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction_holds_of_law
 
 theorem rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction_holds_real : rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction.HoldsForAllExponents .real := rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction_holds_of_laws InterpretationLaws.real (.real .none)
 
-theorem rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction_holds_complex : rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction.HoldsForAllExponents .complex := rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction_holds_complex : rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction_holds_of_laws InterpretationLaws.complex
     (.complex .none)
 
 theorem rubi04_01_12Rule050XPowerTimesPowerOfCosOfBinomialReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (S : SignSymmetryLaws I) :
@@ -308,7 +310,7 @@ theorem rubi04_01_12Rule050XPowerTimesPowerOfCosOfBinomialReduction_holds_of_law
 
 theorem rubi04_01_12Rule050XPowerTimesPowerOfCosOfBinomialReduction_holds_real : rubi04_01_12Rule050XPowerTimesPowerOfCosOfBinomialReduction.HoldsForAllExponents .real := rubi04_01_12Rule050XPowerTimesPowerOfCosOfBinomialReduction_holds_of_laws InterpretationLaws.real (.real .none)
 
-theorem rubi04_01_12Rule050XPowerTimesPowerOfCosOfBinomialReduction_holds_complex : rubi04_01_12Rule050XPowerTimesPowerOfCosOfBinomialReduction.HoldsForAllExponents .complex := rubi04_01_12Rule050XPowerTimesPowerOfCosOfBinomialReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi04_01_12Rule050XPowerTimesPowerOfCosOfBinomialReduction_holds_complex : rubi04_01_12Rule050XPowerTimesPowerOfCosOfBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_12Rule050XPowerTimesPowerOfCosOfBinomialReduction_holds_of_laws InterpretationLaws.complex
     (.complex .none)
 
 end OSR.Rubi

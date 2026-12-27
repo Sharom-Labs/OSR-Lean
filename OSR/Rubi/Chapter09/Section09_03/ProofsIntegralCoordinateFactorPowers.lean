@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCoordinateInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter09.Section09_03.ProofsLocallyConstantFactor
 import OSR.Toolkit.IntegralCoordinateCut
 import OSR.Toolkit.IntegralCutPointInstances
@@ -111,8 +113,8 @@ private theorem rubi09_03Rule043FunctionTimesBinomialPowerRewritingIntegralXPowe
     first | (field_simp; done) | (field_simp; ring1)
 
 theorem rubi09_03Rule043FunctionTimesBinomialPowerRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule043FunctionTimesBinomialPowerRewritingIntegralXPower.heads rubi09_03Rule043FunctionTimesBinomialPowerRewritingIntegralXPower .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule043FunctionTimesBinomialPowerRewritingIntegralXPower.heads rubi09_03Rule043FunctionTimesBinomialPowerRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi09_03Rule043FunctionTimesBinomialPowerRewritingIntegralXPower.heads, rubi09_03Rule043FunctionTimesBinomialPowerRewriting.heads]) (fun E => ?_) (.inl rfl) fun E => ?_
   · exact branchCutsAreThin_of_subset (by simp [rubi09_03Rule043FunctionTimesBinomialPowerRewritingIntegralXPower, rubi09_03Rule043FunctionTimesBinomialPowerRewriting])
       (fun env h c hc => h c (by simp [rubi09_03Rule043FunctionTimesBinomialPowerRewritingIntegralXPower]; tauto))

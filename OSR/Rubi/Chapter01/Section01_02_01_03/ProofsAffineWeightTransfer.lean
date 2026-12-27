@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules043To060WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsRules054To066OfLinearAndQuadraticPowerByReduction
 
 @[expose] public noncomputable section
@@ -25,7 +27,7 @@ theorem rubi01_02_01_03Rule057LinearPowerTimesLinearTimesQuadraticPowerReduction
     FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real _ (by simp [rubi01_02_01_03Rule057LinearPowerTimesLinearTimesQuadraticPowerReductionAnyOrder])
 
 theorem rubi01_02_01_03Rule057LinearPowerTimesLinearTimesQuadraticPowerReductionAnyOrder_holds_complex :
-    rubi01_02_01_03Rule057LinearPowerTimesLinearTimesQuadraticPowerReductionAnyOrder.HoldsForAllExponents .complex :=
+    rubi01_02_01_03Rule057LinearPowerTimesLinearTimesQuadraticPowerReductionAnyOrder.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_03Rule057LinearPowerTimesLinearTimesQuadraticPowerReductionWithoutDivision_holds_of_laws
     FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex _ (by simp [rubi01_02_01_03Rule057LinearPowerTimesLinearTimesQuadraticPowerReductionAnyOrder])
 
@@ -61,7 +63,7 @@ theorem rubi01_02_01_03Rule057LinearPowerTimesLinearTimesQuadraticPowerReduction
   constant_affine_basis
 
 theorem rubi01_02_01_03Rule057LinearPowerTimesLinearTimesQuadraticPowerReductionConstantBasis_holds_complex :
-    rubi01_02_01_03Rule057LinearPowerTimesLinearTimesQuadraticPowerReductionConstantBasis.HoldsForAllExponents .complex :=
+    rubi01_02_01_03Rule057LinearPowerTimesLinearTimesQuadraticPowerReductionConstantBasis.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   constant_affine_basis
 
 def affineWeightTransferSample (e : ℝ) (k : String) : ℝ :=

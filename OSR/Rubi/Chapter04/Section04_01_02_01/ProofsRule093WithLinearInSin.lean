@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Toolkit.Sine
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.LinearCombinationOfIntegrals
 import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To013OfTwoPowersOfLinearInSin
@@ -264,15 +266,15 @@ theorem rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegener
   rw [← hw, ← hz]
   ring
 
-theorem rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerate_holds_real : rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerate.HoldsForAllExponents .real := by
-  show rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerateCopy.HoldsForAllExponents .real
+theorem rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerate_holds_real : rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerate.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
+  show rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerateCopy.HoldsOffAllCuts .real
   exact rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerateCopy_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section04_01_02_01.real_sq_sub_sq_mul_sin_sq_ne_zero
 
 /-- #90 fails over `ℂ`: at `a = 2`, `b = d = f = 1`, `n = 0` and `sin (e + f x) = 2` the integrand
   is `1/4`,
 but the integrals divide by `a ^ 2 - b ^ 2 sin ^ 2 = 0`. -/
-theorem rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerate_not_holds_complex : ¬rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerate.HoldsForAllExponents .complex := by
-  show ¬rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerateCopy.HoldsForAllExponents .complex
+theorem rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerate_not_holds_complex : ¬rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerate.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
+  show ¬rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerateCopy.HoldsOffAllCuts .complex
   intro h
   obtain ⟨z, hz⟩ := Complex.sin_surjective 2
   let env : String → ℂ := fun s => if s = "a" then 2 else if s = "e" then z else

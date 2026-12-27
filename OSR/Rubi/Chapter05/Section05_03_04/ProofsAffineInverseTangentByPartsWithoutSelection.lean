@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules007To163AndUnreleasedRules148To161
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.Nonconstant
 import OSR.Toolkit.SharedIntegrals
@@ -57,8 +59,8 @@ theorem rubi05_03_04Rule007XPowerTimesLinearPowerTimesLinearInArctanByPartsWitho
     fun E _ => rubi05_03_04Rule007XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_03_04Rule007XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule007XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions.heads rubi05_03_04Rule007XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide)
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule007XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions.heads rubi05_03_04Rule007XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide)
     (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule007XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions.heads])
     (fun _ _ => branchCutsAreThin_arctan (by decide) (by decide))
     fun E _ => rubi05_03_04Rule007XPowerTimesLinearPowerTimesLinearInArctanByPartsWithoutSelectionConditions_holds_of_laws (.complex_away_from_log_cut E)
@@ -109,8 +111,8 @@ theorem rubi05_03_04Rule008XPowerTimesLinearPowerTimesLinearInArccotByPartsWitho
     fun E _ => rubi05_03_04Rule008XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_03_04Rule008XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule008XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions.heads rubi05_03_04Rule008XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide)
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule008XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions.heads rubi05_03_04Rule008XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide)
     (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule008XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions.heads])
     (fun _ _ => branchCutsAreThin_arctan_inv (by decide) (by decide))
     fun E _ => rubi05_03_04Rule008XPowerTimesLinearPowerTimesLinearInArccotByPartsWithoutSelectionConditions_holds_of_laws (.complex_away_from_log_cut E)
@@ -156,8 +158,8 @@ theorem rubi05_03_04Rule049QuadraticBinomialPowerTimesLinearInArctanByPartsWitho
     fun E _ => rubi05_03_04Rule049QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_03_04Rule049QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule049QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions.heads rubi05_03_04Rule049QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide)
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule049QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions.heads rubi05_03_04Rule049QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide)
     (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule049QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions.heads])
     (fun _ _ => branchCutsAreThin_arctan (by decide) (by decide))
     fun E _ => rubi05_03_04Rule049QuadraticBinomialPowerTimesLinearInArctanByPartsWithoutSelectionConditions_holds_of_laws (.complex_away_from_log_cut E)
@@ -208,8 +210,8 @@ theorem rubi05_03_04Rule050QuadraticBinomialPowerTimesLinearInArccotByPartsWitho
     fun E _ => rubi05_03_04Rule050QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions_holds_of_laws (.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi05_03_04Rule050QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule050QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions.heads rubi05_03_04Rule050QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide)
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule050QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions.heads rubi05_03_04Rule050QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide)
     (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule050QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions.heads])
     (fun _ _ => branchCutsAreThin_arctan_inv (by decide) (by decide))
     fun E _ => rubi05_03_04Rule050QuadraticBinomialPowerTimesLinearInArccotByPartsWithoutSelectionConditions_holds_of_laws (.complex_away_from_log_cut E)

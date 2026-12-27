@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules002To018
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules001To020
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.SquareRootCalc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReciprocalPowers
 import OSR.Toolkit.SubstitutionDomain
 
@@ -40,7 +42,7 @@ theorem rubi01_03_01Rule017LinearPowerTimesCubicPowerSubstitution_holds_of_laws 
 
 theorem rubi01_03_01Rule017LinearPowerTimesCubicPowerSubstitution_holds_real : rubi01_03_01Rule017LinearPowerTimesCubicPowerSubstitution.HoldsForAllExponents .real := rubi01_03_01Rule017LinearPowerTimesCubicPowerSubstitution_holds_of_laws InterpretationLaws.real (.real _) InterpretationLawsNearPoint.real
 
-theorem rubi01_03_01Rule017LinearPowerTimesCubicPowerSubstitution_holds_complex : rubi01_03_01Rule017LinearPowerTimesCubicPowerSubstitution.HoldsForAllExponents .complex := rubi01_03_01Rule017LinearPowerTimesCubicPowerSubstitution_holds_of_laws InterpretationLaws.complex (.complex _) InterpretationLawsNearPoint.complex
+theorem rubi01_03_01Rule017LinearPowerTimesCubicPowerSubstitution_holds_complex : rubi01_03_01Rule017LinearPowerTimesCubicPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_03_01Rule017LinearPowerTimesCubicPowerSubstitution_holds_of_laws InterpretationLaws.complex (.complex _) InterpretationLawsNearPoint.complex
 
 theorem rubi01_03_01Rule008PolynomialPowerSubstitution_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
     (hP : I.ext.GivesMeaning Heads.isPolynomial.sym Heads.isPolynomialMeaning) (hC : I.ext.GivesMeaning Heads.polynomialCoefficient.sym Heads.polynomialCoefficientMeaning)
@@ -78,7 +80,7 @@ theorem rubi01_03_01Rule008PolynomialPowerSubstitution_holds_real : CalculusRule
     rubi01_03_01Rule008PolynomialPowerSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_03_01Rule008PolynomialPowerSubstitution.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_03_01Rule008PolynomialPowerSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_03_01Rule008PolynomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_03_01Rule008PolynomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule008PolynomialPowerSubstitution.heads rubi01_03_01Rule008PolynomialPowerSubstitution .complex :=
+theorem rubi01_03_01Rule008PolynomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule008PolynomialPowerSubstitution.heads rubi01_03_01Rule008PolynomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_01Rule008PolynomialPowerSubstitution.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree], fun E hE =>
     rubi01_03_01Rule008PolynomialPowerSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_03_01Rule008PolynomialPowerSubstitution.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_03_01Rule008PolynomialPowerSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_03_01Rule008PolynomialPowerSubstitution.heads]) _ rfl)⟩
@@ -118,7 +120,7 @@ theorem rubi01_03_01Rule011PolynomialPowerSubstitution_holds_real : CalculusRule
     rubi01_03_01Rule011PolynomialPowerSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_03_01Rule011PolynomialPowerSubstitution.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_03_01Rule011PolynomialPowerSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_03_01Rule011PolynomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_03_01Rule011PolynomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule011PolynomialPowerSubstitution.heads rubi01_03_01Rule011PolynomialPowerSubstitution .complex :=
+theorem rubi01_03_01Rule011PolynomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule011PolynomialPowerSubstitution.heads rubi01_03_01Rule011PolynomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_01Rule011PolynomialPowerSubstitution.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree], fun E hE =>
     rubi01_03_01Rule011PolynomialPowerSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_03_01Rule011PolynomialPowerSubstitution.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_03_01Rule011PolynomialPowerSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_03_01Rule011PolynomialPowerSubstitution.heads]) _ rfl)⟩
@@ -159,7 +161,7 @@ theorem rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution_holds_rea
     rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution.heads rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution .complex :=
+theorem rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution.heads rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree], fun E hE =>
     rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_03_01Rule020LinearPowerTimesPolynomialPowerSubstitution.heads]) _ rfl)⟩

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedSquareRootRatio
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.SquareRootRatio
@@ -16,8 +18,8 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-theorem rubi01_01_02_03Rule032OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule032OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialSubstitutionAwayFromBranchCuts.heads rubi01_01_02_03Rule032OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule032OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_02_03Rule032OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule032OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialSubstitutionAwayFromBranchCuts.heads rubi01_01_02_03Rule032OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule032OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     simp only [rubi01_01_02_03Rule032OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialSubstitutionAwayFromBranchCuts] at hc hF ⊢
@@ -69,8 +71,8 @@ theorem rubi01_01_02_03Rule032OneOverProductOfFourthRootOfQuadraticBinomialAndQu
   field_simp
   norm_num
 
-theorem rubi01_01_02_03Rule034OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule034OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialSubstitutionAwayFromBranchCuts.heads rubi01_01_02_03Rule034OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule034OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_02_03Rule034OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule034OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialSubstitutionAwayFromBranchCuts.heads rubi01_01_02_03Rule034OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule034OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     simp only [rubi01_01_02_03Rule034OneOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialSubstitutionAwayFromBranchCuts] at hc hF ⊢

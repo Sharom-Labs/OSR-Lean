@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_01.StatedRules001To015
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.RealPowers

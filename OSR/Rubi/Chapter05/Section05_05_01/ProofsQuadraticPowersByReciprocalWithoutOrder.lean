@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_05_01.StatedRules001To036
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.InverseSecantSubstitution
 import OSR.Toolkit.ReciprocalQuadraticOrders
 import OSR.Toolkit.ReciprocalSubstitution
@@ -176,7 +178,7 @@ private theorem rubi05_05_01Rule030XPowerTimesQuadraticBinomialPowerTimesPowerOf
   | (rw [hQ, eM]; rw [← inv_pow, inv_inv]; field_simp; ring)
 
 theorem rubi05_05_01Rule030XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule030XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic.heads rubi05_05_01Rule030XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_01Rule030XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic.heads rubi05_05_01Rule030XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_01Rule030XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic.heads], fun E _ => rubi05_05_01Rule030XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccscSubstitutionUnsplitQuadratic_holds_of_laws E⟩
 
 /-- A positive constant term and a non-half-integral order are allowed. -/

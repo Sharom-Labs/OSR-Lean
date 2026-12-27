@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules032To097AndVersion4_16Rules028To030WithFunctionsInPlaceOfConstants
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain
 
@@ -29,7 +31,7 @@ def rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingWithSplitExponent
 
 theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingWithSplitExponentials_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingWithSplitExponentials.heads
-      rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingWithSplitExponentials .complex := by
+      rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingWithSplitExponentials .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a"] (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingWithSplitExponentials.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.one_integral_reduction_holds fun env _ t hF => ?_

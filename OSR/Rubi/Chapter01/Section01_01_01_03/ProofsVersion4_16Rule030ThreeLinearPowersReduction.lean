@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rule030ThreeLinearPowersReductionOverReals
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules030To069WithPowersOfLinear
@@ -7,6 +8,7 @@ public import OSR.SymbolicDerivative.Laws
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules022To029OfThreeLinearPowers
 import OSR.SymbolicDerivative.ComplexLaws
 import OSR.SymbolicDerivative.OneIntegral
@@ -55,7 +57,7 @@ theorem rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionNondegenerate
 theorem rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionNondegenerate_holds_real : rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionNondegenerate_holds_of_laws FieldInterpretation.real FractionalPower.PowerExtension.real FractionalPower.PowerDerivativeLaws.real
 
-theorem rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionNondegenerate_holds_of_laws FieldInterpretation.complex FractionalPower.PowerExtension.complex FractionalPower.PowerDerivativeLaws.complex
 
 end
@@ -527,7 +529,7 @@ theorem rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsForm_h
   rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsForm_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
     (by simp [FieldInterpretation.real])
 
-theorem rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsForm_holds_complex : rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsForm.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsForm_holds_complex : rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsForm_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     (by simp [FieldInterpretation.complex])
 

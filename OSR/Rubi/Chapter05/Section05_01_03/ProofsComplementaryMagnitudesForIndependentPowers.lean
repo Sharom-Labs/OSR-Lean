@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_03.StatedRules003To034
 public import OSR.Toolkit.IndependentMagnitudeProduct
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -65,7 +67,7 @@ example :
   norm_num [rubi05_01_03Rule031CombineIndependentMagnitudes, rubi05_01_03Rule031TwoLinearPowersTimesPowerOfLinearInArcsinRewriting, AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers,
     evalWithPowers, exprValue, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
-theorem rubi05_01_03Rule031CombineIndependentMagnitudes_holds_complex : rubi05_01_03Rule031CombineIndependentMagnitudes.HoldsForAllExponents .complex :=
+theorem rubi05_01_03Rule031CombineIndependentMagnitudes_holds_complex : rubi05_01_03Rule031CombineIndependentMagnitudes.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_01_03Rule031CombineIndependentMagnitudes_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :
@@ -119,7 +121,7 @@ example :
   norm_num [rubi05_01_03Rule032CombineIndependentMagnitudes, rubi05_01_03Rule032TwoLinearPowersTimesPowerOfLinearInArccosRewriting, AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers,
     evalWithPowers, exprValue, FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
-theorem rubi05_01_03Rule032CombineIndependentMagnitudes_holds_complex : rubi05_01_03Rule032CombineIndependentMagnitudes.HoldsForAllExponents .complex :=
+theorem rubi05_01_03Rule032CombineIndependentMagnitudes_holds_complex : rubi05_01_03Rule032CombineIndependentMagnitudes.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_01_03Rule032CombineIndependentMagnitudes_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules023To092
 public import OSR.Toolkit.BranchCutLogarithm
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ArctanPolyLog
@@ -85,8 +87,8 @@ theorem rubi05_03_04Rule024LinearInArccotOverSqrtQuadraticBinomialClosedForm_hol
       (a + b * (complexAwayFromLogCut E).arctan (t⁻¹ * c⁻¹)) * ((complexAwayFromLogCut E).root d 2)⁻¹ * V) * Complex.I_sq
 
 /-- RUBI 5.3.4 #18, over ℂ off the branch cut of the arctangent. -/
-theorem rubi05_03_04Rule024LinearInArccotOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule024LinearInArccotOverSqrtQuadraticBinomialClosedForm.heads rubi05_03_04Rule024LinearInArccotOverSqrtQuadraticBinomialClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule024LinearInArccotOverSqrtQuadraticBinomialClosedForm.heads, Heads.imaginaryUnit, Heads.polyLog])
+theorem rubi05_03_04Rule024LinearInArccotOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule024LinearInArccotOverSqrtQuadraticBinomialClosedForm.heads rubi05_03_04Rule024LinearInArccotOverSqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule024LinearInArccotOverSqrtQuadraticBinomialClosedForm.heads, Heads.imaginaryUnit, Heads.polyLog])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
       refine branchCutsAreThin_of_hasNonzeroDerivativeNear (x := "x") fun env hcs t hF e he => ?_
@@ -159,8 +161,8 @@ theorem rubi05_03_04Rule092LinearInArccotOverProductOfXAndSqrtQuadraticBinomialC
     (complexAwayFromLogCut E).fn .arctanh (sqrtRatio (complexAwayFromLogCut E) (Complex.I * c * t)) * Complex.I_sq
 
 /-- RUBI 5.3.4 #84, over ℂ off the branch cut of the arctangent. -/
-theorem rubi05_03_04Rule092LinearInArccotOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule092LinearInArccotOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads rubi05_03_04Rule092LinearInArccotOverProductOfXAndSqrtQuadraticBinomialClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule092LinearInArccotOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads, Heads.imaginaryUnit, Heads.polyLog])
+theorem rubi05_03_04Rule092LinearInArccotOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule092LinearInArccotOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads rubi05_03_04Rule092LinearInArccotOverProductOfXAndSqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule092LinearInArccotOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads, Heads.imaginaryUnit, Heads.polyLog])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
       refine branchCutsAreThin_of_hasNonzeroDerivativeNear (x := "x") fun env hcs t hF e he => ?_
@@ -238,8 +240,8 @@ theorem rubi05_03_04Rule091LinearInArctanOverProductOfXAndSqrtQuadraticBinomialC
     (complexAwayFromLogCut E).fn .arctanh (sqrtRatio (complexAwayFromLogCut E) (Complex.I * c * t))) * Complex.I_sq
 
 /-- RUBI 5.3.4 #83, over ℂ off the branch cut of the arctangent and off the segment where `PolyLog[2, y]` has no value. -/
-theorem rubi05_03_04Rule091LinearInArctanOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule091LinearInArctanOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads rubi05_03_04Rule091LinearInArctanOverProductOfXAndSqrtQuadraticBinomialClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule091LinearInArctanOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads, Heads.imaginaryUnit, Heads.polyLog])
+theorem rubi05_03_04Rule091LinearInArctanOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule091LinearInArctanOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads rubi05_03_04Rule091LinearInArctanOverProductOfXAndSqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule091LinearInArctanOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads, Heads.imaginaryUnit, Heads.polyLog])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
       have hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I ∧

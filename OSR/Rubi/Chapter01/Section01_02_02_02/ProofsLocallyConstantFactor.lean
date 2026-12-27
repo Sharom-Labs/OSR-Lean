@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRule017AndVersion4_16Rule006
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantSquares
@@ -39,7 +41,7 @@ theorem rubi01_02_02_02Version4_16Rule006XPowerTimesQuarticTrinomialPowerRewriti
 theorem rubi01_02_02_02Version4_16Rule006XPowerTimesQuarticTrinomialPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Version4_16Rule006XPowerTimesQuarticTrinomialPowerRewriting.heads rubi01_02_02_02Version4_16Rule006XPowerTimesQuarticTrinomialPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_02Version4_16Rule006XPowerTimesQuarticTrinomialPowerRewriting.heads], fun E _ => rubi01_02_02_02Version4_16Rule006XPowerTimesQuarticTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_02_02Version4_16Rule006XPowerTimesQuarticTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Version4_16Rule006XPowerTimesQuarticTrinomialPowerRewriting.heads rubi01_02_02_02Version4_16Rule006XPowerTimesQuarticTrinomialPowerRewriting .complex :=
+theorem rubi01_02_02_02Version4_16Rule006XPowerTimesQuarticTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Version4_16Rule006XPowerTimesQuarticTrinomialPowerRewriting.heads rubi01_02_02_02Version4_16Rule006XPowerTimesQuarticTrinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_02Version4_16Rule006XPowerTimesQuarticTrinomialPowerRewriting.heads], fun E _ => rubi01_02_02_02Version4_16Rule006XPowerTimesQuarticTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -94,8 +96,8 @@ theorem rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewriti
       ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewriting.heads rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewriting.heads]) rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewriting.heads rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewriting.heads]) rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewriting]))
 
 theorem rubi01_02_02_02Rule013XPowerTimesQuarticPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -194,8 +196,8 @@ theorem rubi01_02_02_02Rule013XPowerTimesQuarticPowerRewriting_branch_cuts_thin_
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_02_02Rule013XPowerTimesQuarticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule013XPowerTimesQuarticPowerRewriting.heads rubi01_02_02_02Rule013XPowerTimesQuarticPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_02Rule013XPowerTimesQuarticPowerRewriting.heads]) rubi01_02_02_02Rule013XPowerTimesQuarticPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_02_02Rule013XPowerTimesQuarticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule013XPowerTimesQuarticPowerRewriting.heads rubi01_02_02_02Rule013XPowerTimesQuarticPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_02Rule013XPowerTimesQuarticPowerRewriting.heads]) rubi01_02_02_02Rule013XPowerTimesQuarticPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_02_02Rule013XPowerTimesQuarticPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_02_02Rule013XPowerTimesQuarticPowerRewriting]))
 
 theorem rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -333,8 +335,8 @@ theorem rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting_branch_c
         ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting.heads rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting.heads]) rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting.heads rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting.heads]) rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting]))
 
 theorem rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -472,8 +474,8 @@ theorem rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriti
         ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting.heads rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting.heads]) rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting_branch_cuts_thin_complex
+theorem rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting.heads rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting.heads]) rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting_branch_cuts_thin_complex
       (.inl rfl)
     fun E => rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
       (by simp [rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting]))

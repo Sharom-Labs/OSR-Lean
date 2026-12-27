@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_03.StatedSexticPower
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_03_03.ProofsSexticRealZero
 import OSR.Toolkit.LinearCombinationPolynomials
@@ -145,7 +147,7 @@ private theorem sextic_zero_factor (E : HeadInterpretation ℂ) (ρ : String →
 
 /-- Factoring out `x³` preserves the source integrand without a new point exclusion. -/
 theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads zeroRule .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads zeroRule .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads, isPolynomial, polynomialCoefficient, polynomialDegree], ?_⟩
   intro E hE
   have hP := hE isPolynomial (by simp [rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads]) _ rfl
@@ -297,7 +299,7 @@ theorem sextic_sample_body (E : HeadInterpretation ℂ) (zero : Bool) :
 /-- At `P = Q = 1`, `p = -1`, and `Q6 = x³ + x⁶`, the source is defined near
 `x = 1`, but the printed constant uses a negative power of the zero constant coefficient. -/
 theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting_not_holds_complex :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting.heads original .complex := by
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting.heads original .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let S := sexticSampleHeads E true
@@ -350,7 +352,7 @@ theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting
 
 /-- The zero-constant factorization exposes `x³` also over ℝ, without splitting its power. -/
 theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads zeroRule .real :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads zeroRule .real := .of_off_all_cuts_real <|
   sextic_zero_holds_real_core
 
 theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant_applies_real :

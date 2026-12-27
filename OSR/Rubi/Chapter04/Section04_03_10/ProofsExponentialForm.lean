@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules001To024AndUnreleasedRule027
 public import OSR.Toolkit.ImaginaryVariable
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialForm
 
 @[expose] public section
@@ -69,7 +71,7 @@ theorem rubi04_03_10Rule001LinearPowerTimesTanReduction_holds_of_laws [CharZero 
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_03_10Rule001LinearPowerTimesTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule001LinearPowerTimesTanReduction.heads rubi04_03_10Rule001LinearPowerTimesTanReduction .complex :=
+theorem rubi04_03_10Rule001LinearPowerTimesTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule001LinearPowerTimesTanReduction.heads rubi04_03_10Rule001LinearPowerTimesTanReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule001LinearPowerTimesTanReduction.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_03_10Rule001LinearPowerTimesTanReduction.heads]) rubi04_03_10Rule001LinearPowerTimesTanReduction (by decide)
       (by decide) (rubi04_03_10Rule001LinearPowerTimesTanReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complexWithHeads E))⟩
@@ -118,7 +120,7 @@ theorem rubi04_03_10Rule002LinearPowerTimesTanReduction_holds_of_laws [CharZero 
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_03_10Rule002LinearPowerTimesTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule002LinearPowerTimesTanReduction.heads rubi04_03_10Rule002LinearPowerTimesTanReduction .complex :=
+theorem rubi04_03_10Rule002LinearPowerTimesTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule002LinearPowerTimesTanReduction.heads rubi04_03_10Rule002LinearPowerTimesTanReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule002LinearPowerTimesTanReduction.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_03_10Rule002LinearPowerTimesTanReduction.heads]) rubi04_03_10Rule002LinearPowerTimesTanReduction (by decide)
       (by decide) (rubi04_03_10Rule002LinearPowerTimesTanReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complexWithHeads E))⟩
@@ -170,7 +172,7 @@ theorem rubi04_03_10Rule003LinearPowerTimesTanReduction_holds_of_laws [CharZero 
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_03_10Rule003LinearPowerTimesTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule003LinearPowerTimesTanReduction.heads rubi04_03_10Rule003LinearPowerTimesTanReduction .complex :=
+theorem rubi04_03_10Rule003LinearPowerTimesTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule003LinearPowerTimesTanReduction.heads rubi04_03_10Rule003LinearPowerTimesTanReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule003LinearPowerTimesTanReduction.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_03_10Rule003LinearPowerTimesTanReduction.heads]) rubi04_03_10Rule003LinearPowerTimesTanReduction (by decide)
       (by decide) (rubi04_03_10Rule003LinearPowerTimesTanReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complexWithHeads E))⟩
@@ -219,7 +221,7 @@ theorem rubi04_03_10Rule004LinearPowerTimesTanReduction_holds_of_laws [CharZero 
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_03_10Rule004LinearPowerTimesTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule004LinearPowerTimesTanReduction.heads rubi04_03_10Rule004LinearPowerTimesTanReduction .complex :=
+theorem rubi04_03_10Rule004LinearPowerTimesTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule004LinearPowerTimesTanReduction.heads rubi04_03_10Rule004LinearPowerTimesTanReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule004LinearPowerTimesTanReduction.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_03_10Rule004LinearPowerTimesTanReduction.heads]) rubi04_03_10Rule004LinearPowerTimesTanReduction (by decide)
       (by decide) (rubi04_03_10Rule004LinearPowerTimesTanReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complexWithHeads E))⟩
@@ -277,7 +279,7 @@ theorem rubi04_03_10Rule017LinearPowerOverLinearInTanReduction_holds_of_laws [Ch
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_03_10Rule017LinearPowerOverLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule017LinearPowerOverLinearInTanReduction.heads rubi04_03_10Rule017LinearPowerOverLinearInTanReduction .complex :=
+theorem rubi04_03_10Rule017LinearPowerOverLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule017LinearPowerOverLinearInTanReduction.heads rubi04_03_10Rule017LinearPowerOverLinearInTanReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule017LinearPowerOverLinearInTanReduction.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_03_10Rule017LinearPowerOverLinearInTanReduction.heads]) rubi04_03_10Rule017LinearPowerOverLinearInTanReduction (by decide)
       (by decide) (rubi04_03_10Rule017LinearPowerOverLinearInTanReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complexWithHeads E))⟩
@@ -335,7 +337,7 @@ theorem rubi04_03_10Rule018LinearPowerOverLinearInTanReduction_holds_of_laws [Ch
     | linear_combination -ι * Y * key
     | grind
 
-theorem rubi04_03_10Rule018LinearPowerOverLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule018LinearPowerOverLinearInTanReduction.heads rubi04_03_10Rule018LinearPowerOverLinearInTanReduction .complex :=
+theorem rubi04_03_10Rule018LinearPowerOverLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule018LinearPowerOverLinearInTanReduction.heads rubi04_03_10Rule018LinearPowerOverLinearInTanReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule018LinearPowerOverLinearInTanReduction.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_03_10Rule018LinearPowerOverLinearInTanReduction.heads]) rubi04_03_10Rule018LinearPowerOverLinearInTanReduction (by decide)
       (by decide) (rubi04_03_10Rule018LinearPowerOverLinearInTanReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complexWithHeads E))⟩
@@ -388,7 +390,7 @@ theorem rubi04_03_10Rule020LinearPowerTimesPowerOfLinearInTanRewriting_holds_of_
   refine ⟨⟨hP, ⟨A2, eD ▸ D1⟩, hn⟩, ?_⟩
   rw [show -(k : 𝕜) = ((-k : ℤ) : 𝕜) by push_cast; ring, L.pow.pow_int, L.pow.pow_int, inv_zpow, zpow_neg, inv_inv]
 
-theorem rubi04_03_10Rule020LinearPowerTimesPowerOfLinearInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule020LinearPowerTimesPowerOfLinearInTanRewriting.heads rubi04_03_10Rule020LinearPowerTimesPowerOfLinearInTanRewriting .complex :=
+theorem rubi04_03_10Rule020LinearPowerTimesPowerOfLinearInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule020LinearPowerTimesPowerOfLinearInTanRewriting.heads rubi04_03_10Rule020LinearPowerTimesPowerOfLinearInTanRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule020LinearPowerTimesPowerOfLinearInTanRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_03_10Rule020LinearPowerTimesPowerOfLinearInTanRewriting.heads]) rubi04_03_10Rule020LinearPowerTimesPowerOfLinearInTanRewriting (by decide)
       (by decide) (rubi04_03_10Rule020LinearPowerTimesPowerOfLinearInTanRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantRatios
 
 @[expose] public section
@@ -92,8 +94,8 @@ theorem rubi03_01_03Rule017LinearInLogOfXPowerOverSqrtQuadraticBinomialRewriting
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi03_01_03Rule017LinearInLogOfXPowerOverSqrtQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_03Rule017LinearInLogOfXPowerOverSqrtQuadraticBinomialRewriting.heads rubi03_01_03Rule017LinearInLogOfXPowerOverSqrtQuadraticBinomialRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule017LinearInLogOfXPowerOverSqrtQuadraticBinomialRewriting.heads]) rubi03_01_03Rule017LinearInLogOfXPowerOverSqrtQuadraticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi03_01_03Rule017LinearInLogOfXPowerOverSqrtQuadraticBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_03Rule017LinearInLogOfXPowerOverSqrtQuadraticBinomialRewriting.heads rubi03_01_03Rule017LinearInLogOfXPowerOverSqrtQuadraticBinomialRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule017LinearInLogOfXPowerOverSqrtQuadraticBinomialRewriting.heads]) rubi03_01_03Rule017LinearInLogOfXPowerOverSqrtQuadraticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi03_01_03Rule017LinearInLogOfXPowerOverSqrtQuadraticBinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi03_01_03Rule017LinearInLogOfXPowerOverSqrtQuadraticBinomialRewriting]))
 
 end OSR.Rubi

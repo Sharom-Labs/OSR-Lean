@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsHalfPowerExpansionsOffCut
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.HalfPowerPositiveRange
 import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.RealPowers
@@ -30,8 +32,8 @@ def rubi01_02_03_03Rule017BinomialOverBinomialExpansionPositiveArgument : Calcul
 noncomputable def rubi01_02_03_03Rule017BinomialOverBinomialExpansionPositiveArgument.heads : List HeadSemantics := []
 
 theorem rubi01_02_03_03Rule017BinomialOverBinomialExpansionPositiveArgument_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule017BinomialOverBinomialExpansionPositiveArgument.heads rubi01_02_03_03Rule017BinomialOverBinomialExpansionPositiveArgument .real := by
-  refine holdsForAllExponentsWithHeads_reduction_on_pos_x ⟨rfl, rfl, rfl, rfl⟩ (fun E => ?_) fun E => ?_
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule017BinomialOverBinomialExpansionPositiveArgument.heads rubi01_02_03_03Rule017BinomialOverBinomialExpansionPositiveArgument .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_reduction_on_pos_x ⟨rfl, rfl, rfl, rfl⟩ (fun E => ?_) fun E => ?_
   · refine branchCutsLeaveAPoint_x_of_trinomial E _ _ fun env hc ⟨t, hF⟩ => ?_
     have hn := hc (.eq (.var "n2") (.app2 .mul (.int 2) (.var "n"))) (by simp [rubi01_02_03_03Rule017BinomialOverBinomialExpansionPositiveArgument, rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut])
     read_rule at hn
@@ -80,8 +82,8 @@ def rubi01_02_03_03Rule019BinomialOverBinomialExpansionPositiveArgument : Calcul
 noncomputable def rubi01_02_03_03Rule019BinomialOverBinomialExpansionPositiveArgument.heads : List HeadSemantics := []
 
 theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansionPositiveArgument_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule019BinomialOverBinomialExpansionPositiveArgument.heads rubi01_02_03_03Rule019BinomialOverBinomialExpansionPositiveArgument .real := by
-  refine holdsForAllExponentsWithHeads_reduction_on_pos_x ⟨rfl, rfl, rfl, rfl⟩ (fun E => ?_) fun E => ?_
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule019BinomialOverBinomialExpansionPositiveArgument.heads rubi01_02_03_03Rule019BinomialOverBinomialExpansionPositiveArgument .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_reduction_on_pos_x ⟨rfl, rfl, rfl, rfl⟩ (fun E => ?_) fun E => ?_
   · refine branchCutsLeaveAPoint_x_of_trinomial E _ _ fun env hc ⟨t, hF⟩ => ?_
     have hn := hc (.eq (.var "n2") (.app2 .mul (.int 2) (.var "n"))) (by simp [rubi01_02_03_03Rule019BinomialOverBinomialExpansionPositiveArgument, rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut])
     read_rule at hn
@@ -130,8 +132,8 @@ def rubi01_02_03_03Rule027BinomialOverTrinomialExpansionPositiveArgument : Calcu
 noncomputable def rubi01_02_03_03Rule027BinomialOverTrinomialExpansionPositiveArgument.heads : List HeadSemantics := []
 
 theorem rubi01_02_03_03Rule027BinomialOverTrinomialExpansionPositiveArgument_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule027BinomialOverTrinomialExpansionPositiveArgument.heads rubi01_02_03_03Rule027BinomialOverTrinomialExpansionPositiveArgument .real := by
-  refine holdsForAllExponentsWithHeads_reduction_on_pos_x ⟨rfl, rfl, rfl, rfl⟩ (fun E => ?_) fun E => ?_
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule027BinomialOverTrinomialExpansionPositiveArgument.heads rubi01_02_03_03Rule027BinomialOverTrinomialExpansionPositiveArgument .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_reduction_on_pos_x ⟨rfl, rfl, rfl, rfl⟩ (fun E => ?_) fun E => ?_
   · refine branchCutsLeaveAPoint_x_of_trinomial E _ _ fun env hc ⟨t, hF⟩ => ?_
     have hn := hc (.eq (.var "n2") (.app2 .mul (.int 2) (.var "n"))) (by simp [rubi01_02_03_03Rule027BinomialOverTrinomialExpansionPositiveArgument, rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut])
     read_rule at hn

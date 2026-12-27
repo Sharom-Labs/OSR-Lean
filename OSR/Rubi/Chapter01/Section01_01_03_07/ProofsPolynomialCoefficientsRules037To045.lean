@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRules002To048
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRules005To047
 public import OSR.Toolkit.LinearCombinationPolynomials
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PolynomialCoefficients
 import OSR.Toolkit.PolynomialConstantTerm
@@ -71,7 +73,7 @@ theorem rubi01_01_03_07Rule037PolynomialOverProductOfXAndSqrtBinomialExpansion_h
       (hE Heads.isPolynomial (by simp [rubi01_01_03_07Rule037PolynomialOverProductOfXAndSqrtBinomialExpansion.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_07Rule037PolynomialOverProductOfXAndSqrtBinomialExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_07Rule037PolynomialOverProductOfXAndSqrtBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule037PolynomialOverProductOfXAndSqrtBinomialExpansion.heads rubi01_01_03_07Rule037PolynomialOverProductOfXAndSqrtBinomialExpansion .complex :=
+theorem rubi01_01_03_07Rule037PolynomialOverProductOfXAndSqrtBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule037PolynomialOverProductOfXAndSqrtBinomialExpansion.heads rubi01_01_03_07Rule037PolynomialOverProductOfXAndSqrtBinomialExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_07Rule037PolynomialOverProductOfXAndSqrtBinomialExpansion.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_03_07Rule037PolynomialOverProductOfXAndSqrtBinomialExpansion_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -132,7 +134,7 @@ theorem rubi01_01_03_07Rule039PolynomialTimesBinomialPowerExpansion_holds_real :
       (hE Heads.isPolynomial (by simp [rubi01_01_03_07Rule039PolynomialTimesBinomialPowerExpansion.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_07Rule039PolynomialTimesBinomialPowerExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_07Rule039PolynomialTimesBinomialPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule039PolynomialTimesBinomialPowerExpansion.heads rubi01_01_03_07Rule039PolynomialTimesBinomialPowerExpansion .complex :=
+theorem rubi01_01_03_07Rule039PolynomialTimesBinomialPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule039PolynomialTimesBinomialPowerExpansion.heads rubi01_01_03_07Rule039PolynomialTimesBinomialPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_07Rule039PolynomialTimesBinomialPowerExpansion.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_03_07Rule039PolynomialTimesBinomialPowerExpansion_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -205,7 +207,7 @@ theorem rubi01_01_03_07Rule045PolynomialInXPowerTimesBinomialPowerReduction_hold
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_07Rule045PolynomialInXPowerTimesBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_01_03_07Rule045PolynomialInXPowerTimesBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_07Rule045PolynomialInXPowerTimesBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule045PolynomialInXPowerTimesBinomialPowerReduction.heads rubi01_01_03_07Rule045PolynomialInXPowerTimesBinomialPowerReduction .complex :=
+theorem rubi01_01_03_07Rule045PolynomialInXPowerTimesBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule045PolynomialInXPowerTimesBinomialPowerReduction.heads rubi01_01_03_07Rule045PolynomialInXPowerTimesBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_07Rule045PolynomialInXPowerTimesBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_03_07Rule045PolynomialInXPowerTimesBinomialPowerReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)

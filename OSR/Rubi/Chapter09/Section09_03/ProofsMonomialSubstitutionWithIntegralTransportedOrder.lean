@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules001To067
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.LawsWithHeads
@@ -35,7 +37,7 @@ theorem rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitutionWithIntegralTrans
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitutionWithIntegralTransportedOrder.heads], fun E _ =>
     rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitutionWithIntegralTransportedOrder_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Toolkit.PowerAlgebraLaws.real_with_heads E)⟩
 
-theorem rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitutionWithIntegralTransportedOrder_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitutionWithIntegralTransportedOrder.heads rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitutionWithIntegralTransportedOrder .complex :=
+theorem rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitutionWithIntegralTransportedOrder_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitutionWithIntegralTransportedOrder.heads rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitutionWithIntegralTransportedOrder .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitutionWithIntegralTransportedOrder.heads], fun E _ =>
     rubi09_03Rule054FunctionOfXPowerTimesXPowerSubstitutionWithIntegralTransportedOrder_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Toolkit.PowerAlgebraLaws.complex_with_heads E)⟩
 

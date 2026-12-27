@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01.Lemmas
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.ReductionFormula
 
@@ -186,7 +188,7 @@ theorem rubi01_01_03_03Rule022OneOverTwoBinomialsExpansion_holds_of_laws [CharZe
 
 theorem rubi01_01_03_03Rule022OneOverTwoBinomialsExpansion_holds_real : rubi01_01_03_03Rule022OneOverTwoBinomialsExpansion.HoldsForAllExponents .real := rubi01_01_03_03Rule022OneOverTwoBinomialsExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_03_03Rule022OneOverTwoBinomialsExpansion_holds_complex : rubi01_01_03_03Rule022OneOverTwoBinomialsExpansion.HoldsForAllExponents .complex := rubi01_01_03_03Rule022OneOverTwoBinomialsExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_03_03Rule022OneOverTwoBinomialsExpansion_holds_complex : rubi01_01_03_03Rule022OneOverTwoBinomialsExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_03_03Rule022OneOverTwoBinomialsExpansion_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_01_03_03Rule017BinomialOverBinomialReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_03_03Rule017BinomialOverBinomialReduction.conditions rubi01_01_03_03Rule017BinomialOverBinomialReduction.body
@@ -215,7 +217,7 @@ theorem rubi01_01_03_03Rule017BinomialOverBinomialReduction_holds_of_laws [CharZ
 
 theorem rubi01_01_03_03Rule017BinomialOverBinomialReduction_holds_real : rubi01_01_03_03Rule017BinomialOverBinomialReduction.HoldsForAllExponents .real := rubi01_01_03_03Rule017BinomialOverBinomialReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_03_03Rule017BinomialOverBinomialReduction_holds_complex : rubi01_01_03_03Rule017BinomialOverBinomialReduction.HoldsForAllExponents .complex := rubi01_01_03_03Rule017BinomialOverBinomialReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_03_03Rule017BinomialOverBinomialReduction_holds_complex : rubi01_01_03_03Rule017BinomialOverBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_03_03Rule017BinomialOverBinomialReduction_holds_of_laws InterpretationLaws.complex
 
 end
 end OSR.Rubi

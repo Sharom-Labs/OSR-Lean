@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules073To078AndVersion4_16Rules061To066
 public import OSR.Toolkit.AppellF1Calc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BinomialClosedFormsOffCut
 import OSR.Toolkit.LawsWithHeads
@@ -113,11 +115,13 @@ theorem rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale_ho
       have h4 : 0 < r := h1
       linarith [mul_pos h4 (h3.resolve_right fun h => h.2.elim h2)]⟩
 
-theorem rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale_holds_complex : rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale.heads .complex :=
+theorem rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale_holds_off_all_cuts : rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale.HoldsOffAllCutsWithHeads rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale.heads .complex :=
   ⟨appellF1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (AppellF1DerivativeLaws.complex (by simp [rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale.heads]) hE) (by simp) fun r w q h1 h2 h3 =>
       one_sub_neg_mul_mem_slitPlane (by simpa [FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, and_comm] using h1)
         (h3.resolve_right fun h => h.2.elim h2)⟩
+
+theorem rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale_holds_complex : rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale.heads .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale_holds_off_all_cuts
 
 def rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedFormSymmetricAppellScale : CalculusRule := { rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedForm with
   id := "integration.rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedFormSymmetricAppellScale"
@@ -141,8 +145,8 @@ theorem rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedFormSymmetricApp
   rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale_holds_real
 
 theorem rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedFormSymmetricAppellScale_holds_complex :
-    rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedFormSymmetricAppellScale.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedFormSymmetricAppellScale.heads .complex :=
-  rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale_holds_complex
+    rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedFormSymmetricAppellScale.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedFormSymmetricAppellScale.heads .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Rule076ThreeLinearPowersClosedFormSymmetricAppellScale_holds_off_all_cuts
 
 example :
     let env : String → ℝ := fun k => if k = "a" then 0 else if k = "m" ∨ k = "p" then 1 / 2 else 1

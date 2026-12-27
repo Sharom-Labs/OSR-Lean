@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_03.StatedSexticPower
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_03_03.ProofsSexticRealZero

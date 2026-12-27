@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_09.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralSquaredBase
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantSlope
@@ -29,7 +31,7 @@ noncomputable def rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting
 
 set_option maxHeartbeats 1000000 in
 theorem rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewritingIntegralSquareOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewritingIntegralSquareOrder.heads rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewritingIntegralSquareOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewritingIntegralSquareOrder.heads rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewritingIntegralSquareOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewritingIntegralSquareOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules009To032
 public import OSR.Toolkit.ImaginaryVariable
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialForm
 import OSR.Toolkit.ReductionFormula
 
@@ -56,7 +58,7 @@ theorem rubi04_01_10Rule031LinearPowerOverLinearInSinRewriting_holds_of_laws [Ch
   refine ⟨⟨hP, mul_ne_zero (mul_ne_zero two_ne_zero (inv_ne_zero X00)) hW⟩, ?_⟩
   field_simp
 
-theorem rubi04_01_10Rule031LinearPowerOverLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule031LinearPowerOverLinearInSinRewriting.heads rubi04_01_10Rule031LinearPowerOverLinearInSinRewriting .complex :=
+theorem rubi04_01_10Rule031LinearPowerOverLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule031LinearPowerOverLinearInSinRewriting.heads rubi04_01_10Rule031LinearPowerOverLinearInSinRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_10Rule031LinearPowerOverLinearInSinRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_01_10Rule031LinearPowerOverLinearInSinRewriting.heads]) rubi04_01_10Rule031LinearPowerOverLinearInSinRewriting (by decide)
       (by decide) (rubi04_01_10Rule031LinearPowerOverLinearInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
@@ -94,7 +96,7 @@ theorem rubi04_01_10Rule032LinearPowerOverLinearInSinRewriting_holds_of_laws [Ch
   refine ⟨⟨hP, mul_ne_zero (mul_ne_zero two_ne_zero X00) hW⟩, ?_⟩
   field_simp
 
-theorem rubi04_01_10Rule032LinearPowerOverLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule032LinearPowerOverLinearInSinRewriting.heads rubi04_01_10Rule032LinearPowerOverLinearInSinRewriting .complex :=
+theorem rubi04_01_10Rule032LinearPowerOverLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule032LinearPowerOverLinearInSinRewriting.heads rubi04_01_10Rule032LinearPowerOverLinearInSinRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_10Rule032LinearPowerOverLinearInSinRewriting.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_01_10Rule032LinearPowerOverLinearInSinRewriting.heads]) rubi04_01_10Rule032LinearPowerOverLinearInSinRewriting (by decide)
       (by decide) (rubi04_01_10Rule032LinearPowerOverLinearInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
@@ -126,7 +128,7 @@ theorem rubi04_01_10Rule012LinearPowerTimesSinExpansion_holds_of_laws [CharZero 
   simp only [zpow_neg, zpow_one, zpow_ofNat, Int.reduceNeg, pow_one]
   ring
 
-theorem rubi04_01_10Rule012LinearPowerTimesSinExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule012LinearPowerTimesSinExpansion.heads rubi04_01_10Rule012LinearPowerTimesSinExpansion .complex :=
+theorem rubi04_01_10Rule012LinearPowerTimesSinExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule012LinearPowerTimesSinExpansion.heads rubi04_01_10Rule012LinearPowerTimesSinExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_10Rule012LinearPowerTimesSinExpansion.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_01_10Rule012LinearPowerTimesSinExpansion.heads]) rubi04_01_10Rule012LinearPowerTimesSinExpansion (by decide)
       (by decide) (rubi04_01_10Rule012LinearPowerTimesSinExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩

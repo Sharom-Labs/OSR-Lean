@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_01.StatedSquareRootRatio
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.QuotientByRoot
@@ -17,8 +19,8 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-theorem rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionAwayFromBranchCuts.heads rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionAwayFromBranchCuts.heads rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     simp only [rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionAwayFromBranchCuts] at hc hF ⊢
@@ -68,8 +70,8 @@ theorem rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitution
   field_simp
   norm_num
 
-theorem rubi01_01_02_01Rule027OneOverCubeRootOfQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule027OneOverCubeRootOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads rubi01_01_02_01Rule027OneOverCubeRootOfQuadraticBinomialSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule027OneOverCubeRootOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_02_01Rule027OneOverCubeRootOfQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule027OneOverCubeRootOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads rubi01_01_02_01Rule027OneOverCubeRootOfQuadraticBinomialSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule027OneOverCubeRootOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · exact branchCutsAreThin_of_moves (by decide)
   refine (InterpretationLaws.complexWithHeads E).substitution_holds_with_locally_constant_factor _ (by decide) (fun ρ h => termIsDefined_and_mem_slitPlane_of_undefinedOnBranchCutsOf E _ _ ρ h) (fun ρ => ?_) fun env hc t hF => ?_
   · rw [evalWithPowers_undefinedOnBranchCutsOf, ((InterpretationLaws.complexWithHeads E).evalWithPowers_eq_exprValue_and_defined_iff _ _).1]
@@ -111,8 +113,8 @@ theorem rubi01_01_02_01Rule027OneOverCubeRootOfQuadraticBinomialSubstitutionAway
   generalize (FieldInterpretation.complex.withHeadInterpretation E).root (b * v ^ 2) 2 = R at r0 ⊢
   field_simp
 
-theorem rubi01_01_02_01Rule028OneOverQuadraticBinomialToTwoThirdsSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule028OneOverQuadraticBinomialToTwoThirdsSubstitutionAwayFromBranchCuts.heads rubi01_01_02_01Rule028OneOverQuadraticBinomialToTwoThirdsSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule028OneOverQuadraticBinomialToTwoThirdsSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_02_01Rule028OneOverQuadraticBinomialToTwoThirdsSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule028OneOverQuadraticBinomialToTwoThirdsSubstitutionAwayFromBranchCuts.heads rubi01_01_02_01Rule028OneOverQuadraticBinomialToTwoThirdsSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule028OneOverQuadraticBinomialToTwoThirdsSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · exact branchCutsAreThin_of_moves (by decide)
   refine (InterpretationLaws.complexWithHeads E).substitution_holds_with_locally_constant_factor _ (by decide) (fun ρ h => termIsDefined_and_mem_slitPlane_of_undefinedOnBranchCutsOf E _ _ ρ h) (fun ρ => ?_) fun env hc t hF => ?_
   · rw [evalWithPowers_undefinedOnBranchCutsOf, ((InterpretationLaws.complexWithHeads E).evalWithPowers_eq_exprValue_and_defined_iff _ _).1]
@@ -156,8 +158,8 @@ theorem rubi01_01_02_01Rule028OneOverQuadraticBinomialToTwoThirdsSubstitutionAwa
   generalize (FieldInterpretation.complex.withHeadInterpretation E).root (b * v ^ 2) 2 = R at r0 ⊢
   field_simp
 
-theorem rubi01_01_02_01Rule030OneOverFractionalPowerOfQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule030OneOverFractionalPowerOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads rubi01_01_02_01Rule030OneOverFractionalPowerOfQuadraticBinomialSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule030OneOverFractionalPowerOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_02_01Rule030OneOverFractionalPowerOfQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule030OneOverFractionalPowerOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads rubi01_01_02_01Rule030OneOverFractionalPowerOfQuadraticBinomialSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule030OneOverFractionalPowerOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_condition_near (.ne (.var "b") (.int 0)) (branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_) fun env hc hb v hF e he => ?_
     all_goals obtain rfl := List.mem_singleton.1 he
     all_goals simp only [rubi01_01_02_01Rule030OneOverFractionalPowerOfQuadraticBinomialSubstitutionAwayFromBranchCuts] at hc hF ⊢

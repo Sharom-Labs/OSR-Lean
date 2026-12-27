@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_03.StatedRules002To017
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.RealSumPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain
@@ -66,7 +68,7 @@ theorem rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting_h
   field_simp
   linear_combination X5 * X3 * X1 * h12
 
-theorem rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting.heads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting .complex :=
+theorem rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting.heads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting.heads], fun E _ => rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting_holds_of_laws (.complexWithHeads E) (.complexWithHeads E)⟩
 
 noncomputable def rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting.heads : List HeadSemantics := []
@@ -141,7 +143,7 @@ theorem rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting_h
 theorem rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting.heads rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting.heads], fun E _ => rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting.heads rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting .complex :=
+theorem rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting.heads rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting.heads], fun E _ => rubi07_01_03Rule017TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
 
 end

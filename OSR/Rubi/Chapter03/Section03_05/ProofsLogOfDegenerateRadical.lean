@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules003To045
 import OSR.FractionalPower.Functions
 import OSR.FractionalPower.WithExt

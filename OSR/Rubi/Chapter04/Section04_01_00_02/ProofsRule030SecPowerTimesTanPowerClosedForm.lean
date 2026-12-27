@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_02.StatedRule030
 public import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.LawsWithHeads
@@ -134,7 +136,7 @@ private theorem rubi04_01_00_02Rule030SecPowerTimesTanPowerClosedFormAwayFromBra
 
 /-- Instance: `a=b=f=1, e=π/4, x=0, m=n=1/2`. -/
 theorem rubi04_01_00_02Rule030SecPowerTimesTanPowerClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_02Rule030SecPowerTimesTanPowerClosedFormAwayFromBranchCuts.heads rubi04_01_00_02Rule030SecPowerTimesTanPowerClosedFormAwayFromBranchCuts .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_02Rule030SecPowerTimesTanPowerClosedFormAwayFromBranchCuts.heads rubi04_01_00_02Rule030SecPowerTimesTanPowerClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   let R := rubi04_01_00_02Rule030SecPowerTimesTanPowerClosedFormAwayFromBranchCuts
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE =>
     ⟨rubi04_01_00_02Rule030SecPowerTimesTanPowerClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩

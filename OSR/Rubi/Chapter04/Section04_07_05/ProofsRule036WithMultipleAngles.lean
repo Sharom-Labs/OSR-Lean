@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules012To083AndUnreleasedRule072
 public import OSR.Toolkit.PowersAsMultipleAngleSums
 public import OSR.Toolkit.TwoLinearFactors
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -94,7 +96,7 @@ theorem rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluatedWithMultipleA
 
 theorem rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluatedWithMultipleAngles_holds_complex :
     rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluatedWithMultipleAngles.HoldsForAllExponentsWithHeads
-      rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluatedWithMultipleAngles.heads .complex := by
+      rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluatedWithMultipleAngles.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_07_05Rule036ThreePowersOfFunctionOfLinearUnevaluatedWithMultipleAngles.heads,
     AllHeadsHaveMeaning, multipleAngleSum, multipleAngleProductSum, rewrites, rewritesSymbol], fun E hE => ?_⟩
   exact three_harmonic_sums_hold (PolynomialLawsNearPoint.complexWithHeads E) (reads_cosine_complex E)

@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedLocallyConstantFactor
 public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules001To016WithPowersOfCosAndLinearInSin
 public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules011To097
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.LocallyConstantSquares
 import OSR.Toolkit.LocallyConstantTrigonometric
@@ -48,7 +50,7 @@ theorem rubi04_01_02_02Rule010CosPowerOverTwoSqrtsOfLinearInSinRewriting_holds_o
 theorem rubi04_01_02_02Rule010CosPowerOverTwoSqrtsOfLinearInSinRewriting_holds_real : rubi04_01_02_02Rule010CosPowerOverTwoSqrtsOfLinearInSinRewriting.HoldsForAllExponents .real :=
   rubi04_01_02_02Rule010CosPowerOverTwoSqrtsOfLinearInSinRewriting_holds_of_laws (InterpretationLaws.real)
 
-theorem rubi04_01_02_02Rule010CosPowerOverTwoSqrtsOfLinearInSinRewriting_holds_complex : rubi04_01_02_02Rule010CosPowerOverTwoSqrtsOfLinearInSinRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_01_02_02Rule010CosPowerOverTwoSqrtsOfLinearInSinRewriting_holds_complex : rubi04_01_02_02Rule010CosPowerOverTwoSqrtsOfLinearInSinRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_02_02Rule010CosPowerOverTwoSqrtsOfLinearInSinRewriting_holds_of_laws (InterpretationLaws.complex)
 
 theorem rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
@@ -123,7 +125,7 @@ theorem rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting_holds
 theorem rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting.heads rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting.heads], fun E _ => rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting.heads rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting .complex :=
+theorem rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting.heads rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting.heads], fun E _ => rubi04_01_02_02Rule011CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
@@ -191,7 +193,7 @@ theorem rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting_holds
 theorem rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting.heads rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting.heads], fun E _ => rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting.heads rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting .complex :=
+theorem rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting.heads rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting.heads], fun E _ => rubi04_01_02_02Rule015CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi04_01_02_02Rule076SqrtCosOverProductOfSqrtSinAndLinearInSinRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -288,8 +290,8 @@ theorem rubi04_01_02_02Rule076SqrtCosOverProductOfSqrtSinAndLinearInSinRewriting
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rubi04_01_02_02Rule076SqrtCosOverProductOfSqrtSinAndLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule076SqrtCosOverProductOfSqrtSinAndLinearInSinRewriting.heads rubi04_01_02_02Rule076SqrtCosOverProductOfSqrtSinAndLinearInSinRewriting
-    .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_02_02Rule076SqrtCosOverProductOfSqrtSinAndLinearInSinRewriting.heads]) rubi04_01_02_02Rule076SqrtCosOverProductOfSqrtSinAndLinearInSinRewriting_branch_cuts_thin_complex
+    .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_02_02Rule076SqrtCosOverProductOfSqrtSinAndLinearInSinRewriting.heads]) rubi04_01_02_02Rule076SqrtCosOverProductOfSqrtSinAndLinearInSinRewriting_branch_cuts_thin_complex
       (.inl rfl)
     fun E => rubi04_01_02_02Rule076SqrtCosOverProductOfSqrtSinAndLinearInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
       (by simp [rubi04_01_02_02Rule076SqrtCosOverProductOfSqrtSinAndLinearInSinRewriting]))
@@ -388,8 +390,8 @@ theorem rubi04_01_02_02Rule078SqrtSinOverProductOfSqrtCosAndLinearInSinRewriting
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rubi04_01_02_02Rule078SqrtSinOverProductOfSqrtCosAndLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule078SqrtSinOverProductOfSqrtCosAndLinearInSinRewriting.heads rubi04_01_02_02Rule078SqrtSinOverProductOfSqrtCosAndLinearInSinRewriting
-    .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_02_02Rule078SqrtSinOverProductOfSqrtCosAndLinearInSinRewriting.heads]) rubi04_01_02_02Rule078SqrtSinOverProductOfSqrtCosAndLinearInSinRewriting_branch_cuts_thin_complex
+    .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_02_02Rule078SqrtSinOverProductOfSqrtCosAndLinearInSinRewriting.heads]) rubi04_01_02_02Rule078SqrtSinOverProductOfSqrtCosAndLinearInSinRewriting_branch_cuts_thin_complex
       (.inl rfl)
     fun E => rubi04_01_02_02Rule078SqrtSinOverProductOfSqrtCosAndLinearInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
       (by simp [rubi04_01_02_02Rule078SqrtSinOverProductOfSqrtCosAndLinearInSinRewriting]))
@@ -486,8 +488,8 @@ theorem rubi04_01_02_02Rule021CosPowerTimesTwoPowersOfLinearInSinRewriting_branc
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi04_01_02_02Rule021CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule021CosPowerTimesTwoPowersOfLinearInSinRewriting.heads rubi04_01_02_02Rule021CosPowerTimesTwoPowersOfLinearInSinRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_02_02Rule021CosPowerTimesTwoPowersOfLinearInSinRewriting.heads]) rubi04_01_02_02Rule021CosPowerTimesTwoPowersOfLinearInSinRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_02_02Rule021CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_02Rule021CosPowerTimesTwoPowersOfLinearInSinRewriting.heads rubi04_01_02_02Rule021CosPowerTimesTwoPowersOfLinearInSinRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_02_02Rule021CosPowerTimesTwoPowersOfLinearInSinRewriting.heads]) rubi04_01_02_02Rule021CosPowerTimesTwoPowersOfLinearInSinRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_02_02Rule021CosPowerTimesTwoPowersOfLinearInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_02_02Rule021CosPowerTimesTwoPowersOfLinearInSinRewriting]))
 
 end OSR.Rubi

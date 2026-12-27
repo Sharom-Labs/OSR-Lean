@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedAbsoluteValues
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.NestedAbsolutePowers

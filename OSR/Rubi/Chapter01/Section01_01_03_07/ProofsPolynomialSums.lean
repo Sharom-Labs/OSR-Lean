@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRules005To047
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRules010To053
 public import OSR.Toolkit.LinearCombinationPolynomials
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PolynomialDerivative
 import OSR.Toolkit.PolynomialDivisionValues
@@ -112,7 +114,7 @@ theorem rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReduction_holds_real :
       (hE Heads.polynomialDegree (by simp [rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.finiteSum (by simp [rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReduction.heads rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReduction .complex :=
+theorem rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReduction.heads rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree, Heads.finiteSum],
     fun E hE => rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReduction.heads]) _ rfl)
@@ -255,7 +257,7 @@ theorem rubi01_01_03_07Rule010PolynomialTimesBinomialPowerReduction_holds_real :
       (hE Heads.polynomialRemainder (by simp [rubi01_01_03_07Rule010PolynomialTimesBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.derivative (by simp [rubi01_01_03_07Rule010PolynomialTimesBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_07Rule010PolynomialTimesBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule010PolynomialTimesBinomialPowerReduction.heads rubi01_01_03_07Rule010PolynomialTimesBinomialPowerReduction .complex :=
+theorem rubi01_01_03_07Rule010PolynomialTimesBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule010PolynomialTimesBinomialPowerReduction.heads rubi01_01_03_07Rule010PolynomialTimesBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_07Rule010PolynomialTimesBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder, Heads.derivative],
     fun E hE => rubi01_01_03_07Rule010PolynomialTimesBinomialPowerReduction_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_01_03_07Rule010PolynomialTimesBinomialPowerReduction.heads]) _ rfl)
@@ -363,7 +365,7 @@ theorem rubi01_01_03_07Rule006PolynomialTimesBinomialPowerReduction_holds_real :
       (hE Heads.polynomialDegree (by simp [rubi01_01_03_07Rule006PolynomialTimesBinomialPowerReduction.heads]) _ rfl)
       (hE Heads.finiteSum (by simp [rubi01_01_03_07Rule006PolynomialTimesBinomialPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_07Rule006PolynomialTimesBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule006PolynomialTimesBinomialPowerReduction.heads rubi01_01_03_07Rule006PolynomialTimesBinomialPowerReduction .complex :=
+theorem rubi01_01_03_07Rule006PolynomialTimesBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule006PolynomialTimesBinomialPowerReduction.heads rubi01_01_03_07Rule006PolynomialTimesBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_07Rule006PolynomialTimesBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree, Heads.finiteSum],
     fun E hE => rubi01_01_03_07Rule006PolynomialTimesBinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_01_03_07Rule006PolynomialTimesBinomialPowerReduction.heads]) _ rfl)

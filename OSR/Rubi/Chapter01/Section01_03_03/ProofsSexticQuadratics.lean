@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_03.StatedSexticPower
 import Lean.Meta.Tactic.Simp.BuiltinSimprocs.String
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_03_03.ProofsSexticPower
 import OSR.Toolkit.LinearCombinationPolynomials
@@ -122,7 +124,7 @@ private theorem sextic_factor_power_identity (E : HeadInterpretation ℂ) {a u v
 
 /-- Over ℂ the original nonzero domain suffices for all three powered factors. -/
 theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingQuadraticFactors_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingQuadraticFactors.heads factorsRule .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingQuadraticFactors.heads factorsRule .complex := .of_off_all_cuts (by decide) <| by
   change AllHeadsHaveMeaning HeadSemantics.complex rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting.heads ∧ _
   let hs := rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting.heads
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting.heads,

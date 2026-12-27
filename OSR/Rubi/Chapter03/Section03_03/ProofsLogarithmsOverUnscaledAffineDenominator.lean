@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To013WithPowersOfLinearInLogOfLinear
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules004To053
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules014To039OfLinearInLogOfLinearTimesXPowersOrLog
@@ -199,8 +200,8 @@ private theorem affine_power_log_cuts_thin (E : HeadInterpretation ℂ) {F : Exp
     exact (((HasNonzeroDerivativeNear.var t).const_mul hg).const_add (env "f")).congr fun v => by
       simp [evalWithPowers, add_comm]
 
-theorem rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator_holds_complex : rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.HoldsForAllExponentsWithHeads rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.heads])
+theorem rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator_holds_off_all_cuts : rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.HoldsOffAllCutsWithHeads rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.heads .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.heads])
     (fun E _ => affine_power_log_cuts_thin E (by decide)) fun E _ env hcs t hF hD => by
     have K := (InterpretationLaws.complex_away_from_log_cut E).pow
     have L := LogDerivativeLaws.complex_away_from_log_cut E
@@ -214,12 +215,34 @@ theorem rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDen
     exact hasDerivAt_ln_mul_sub_remaining_integral (C := b * e * n) (w := (d + e * t)⁻¹) hcs.1 hy (L.ln _ h.2.1)
       ((((hasDerivAt_id' t).const_mul g).const_add f).congr_deriv (by field_simp)) (hS.congr_deriv (by ring)) hΦ
 
-theorem rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator_holds_complex :
-    rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator.HoldsForAllExponentsWithHeads rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator.heads .complex :=
-  rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator_holds_complex
+open OSR.Calculus in
+/-- `rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominatorWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.withConstantsOffCut with id := "integration.rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominatorWithConstantsOffCut" }
 
-theorem rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator_holds_complex : rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.HoldsForAllExponentsWithHeads rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.heads])
+/-- The heads of `rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominatorWithConstantsOffCut`. -/
+noncomputable def rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominatorWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.heads
+
+theorem rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominatorWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominatorWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominatorWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.heads]) rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator_holds_off_all_cuts
+
+theorem rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator_holds_off_all_cuts :
+    rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator.HoldsOffAllCutsWithHeads rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator.heads .complex :=
+  rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator_holds_off_all_cuts
+
+open OSR.Calculus in
+/-- `rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominatorWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator.withConstantsOffCut with id := "integration.rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominatorWithConstantsOffCut" }
+
+/-- The heads of `rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominatorWithConstantsOffCut`. -/
+noncomputable def rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominatorWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator.heads
+
+theorem rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominatorWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominatorWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominatorWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator.heads]) rubi03_03Rule006LinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator_holds_off_all_cuts
+
+theorem rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator_holds_off_all_cuts : rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.HoldsOffAllCutsWithHeads rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.heads .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.heads])
     (fun E _ => affine_power_log_cuts_thin E (by decide)) fun E _ env hcs t hF hD => by
     have K := (InterpretationLaws.complex_away_from_log_cut E).pow
     have L := LogDerivativeLaws.complex_away_from_log_cut E
@@ -239,9 +262,31 @@ theorem rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAf
         rw [← sub_eq_add_neg, K.pow_sub_one _ hU]
         ring)) (hΦ.congr_deriv (mul_assoc _ _ _))
 
-theorem rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator_holds_complex :
-    rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator.HoldsForAllExponentsWithHeads rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator.heads .complex :=
-  rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator_holds_complex
+open OSR.Calculus in
+/-- `rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominatorWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.withConstantsOffCut with id := "integration.rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominatorWithConstantsOffCut" }
+
+/-- The heads of `rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominatorWithConstantsOffCut`. -/
+noncomputable def rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominatorWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.heads
+
+theorem rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominatorWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominatorWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominatorWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator.heads]) rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator_holds_off_all_cuts
+
+theorem rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator_holds_off_all_cuts :
+    rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator.HoldsOffAllCutsWithHeads rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator.heads .complex :=
+  rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionWithAffineDenominator_holds_off_all_cuts
+
+open OSR.Calculus in
+/-- `rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominatorWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator.withConstantsOffCut with id := "integration.rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominatorWithConstantsOffCut" }
+
+/-- The heads of `rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominatorWithConstantsOffCut`. -/
+noncomputable def rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominatorWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator.heads
+
+theorem rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominatorWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominatorWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominatorWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator.heads]) rubi03_03Rule008PowerOfLinearInLogOfLinearPowerOverLinearReductionListCopyWithAffineDenominator_holds_off_all_cuts
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
@@ -316,15 +361,26 @@ def rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWit
 def rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads : List HeadSemantics := []
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads
     rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads])
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads])
     (fun E _ => affine_power_log_cut_thin E (by decide) (by simp [rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart]) (by simp [rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart]))
     fun E _ env hc => rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithOnlyPrimitiveDivisors_holds_of_laws
       (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
       env (fun c hm => hc c (by
         simp only [rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithOnlyPrimitiveDivisors, rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart, List.mem_cons, List.not_mem_nil, or_false] at hm ⊢
         tauto))
+
+open OSR.Calculus in
+/-- `rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.withConstantsOffCut with id := "integration.rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut" }
+
+/-- The heads of `rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut`. -/
+noncomputable def rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads
+
+theorem rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads]) rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart_holds_off_all_cuts
 
 /-- Retain the divisors of the primitive, not log-slope selectors. -/
 def rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithOnlyPrimitiveDivisors : CalculusRule := { rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopy with
@@ -524,15 +580,26 @@ def rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionList
 def rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads : List HeadSemantics := []
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads
     rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads])
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads])
     (fun E _ => affine_power_log_cut_thin E (by decide) (by simp [rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart]) (by simp [rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart]))
     fun E _ env hc => rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithOnlyPrimitiveDivisors_holds_of_laws
       (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
       env (fun c hm => hc c (by
         simp only [rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithOnlyPrimitiveDivisors, rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart, List.mem_cons, List.not_mem_nil, or_false] at hm ⊢
         tauto))
+
+open OSR.Calculus in
+/-- `rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.withConstantsOffCut with id := "integration.rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut" }
+
+/-- The heads of `rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut`. -/
+noncomputable def rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads
+
+theorem rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads]) rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart_holds_off_all_cuts
 
 abbrev monomialPowerLogArgument : Expr :=
   .app2 .mul (.var "f") (.pow (.var "x") (.var "m"))
@@ -583,9 +650,9 @@ def rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAf
 
 def rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart.heads : List HeadSemantics := []
 
-theorem rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads
     rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart.heads rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart.heads])
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart.heads])
     (fun E _ => branchCutsAreThin_cons
       (monomial_power_log_cut_thin E (by decide) (Or.inl (by simp [rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart])))
       (affine_power_log_cut_thin E (by decide) (by simp [rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart]) (by simp [rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart])))
@@ -595,6 +662,17 @@ theorem rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWi
         simp only [rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithOnlyPrimitiveDivisors, rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart, List.mem_cons, List.not_mem_nil, or_false] at hm ⊢
         tauto))
 
+open OSR.Calculus in
+/-- `rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChartWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart.withConstantsOffCut with id := "integration.rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChartWithConstantsOffCut" }
+
+/-- The heads of `rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChartWithConstantsOffCut`. -/
+noncomputable def rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChartWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart.heads
+
+theorem rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChartWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChartWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChartWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart.heads]) rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionWithAffineLogarithmChart_holds_off_all_cuts
+
 /-- Use the same primitive and list the logarithm cuts, including constant arguments. -/
 def rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart : CalculusRule := { rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithOnlyPrimitiveDivisors with
     id := "integration.rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart"
@@ -603,9 +681,9 @@ def rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReduction
 
 def rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads : List HeadSemantics := []
 
-theorem rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads
     rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads])
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads])
     (fun E _ => branchCutsAreThin_cons
       (monomial_power_log_cut_thin E (by decide) (Or.inr (by simp [rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart])))
       (affine_power_log_cut_thin E (by decide) (by simp [rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart]) (by simp [rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart])))
@@ -614,5 +692,16 @@ theorem rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReduc
       env (fun c hm => hc c (by
         simp only [rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithOnlyPrimitiveDivisors, rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart, List.mem_cons, List.not_mem_nil, or_false] at hm ⊢
         tauto))
+
+open OSR.Calculus in
+/-- `rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.withConstantsOffCut with id := "integration.rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut" }
+
+/-- The heads of `rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut`. -/
+noncomputable def rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads
+
+theorem rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChartWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart.heads]) rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithAffineLogarithmChart_holds_off_all_cuts
 
 end OSR.Rubi

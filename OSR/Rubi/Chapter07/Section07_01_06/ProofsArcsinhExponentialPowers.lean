@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_06.StatedRules019To021AndUnreleasedRule021
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter07.InverseHyperbolicExpPowers
 import OSR.Toolkit.ExponentialInverseHyperbolic
 import OSR.Toolkit.LinearCombinationFunctions
@@ -48,7 +50,7 @@ theorem rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewritingForEveryExponent_hol
     rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewritingForEveryExponent_holds_of_laws (InverseFunctionLawsNearPoint.realWithHeads E) (ExponentialOfInverseHyperbolicLaws.realWithHeads E)
       fun z n _ => real_exp_pow_unrestricted (Real.arsinh z) n⟩
 
-theorem rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewritingForEveryExponent_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewritingForEveryExponent.heads rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewritingForEveryExponent .complex :=
+theorem rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewritingForEveryExponent_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewritingForEveryExponent.heads rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewritingForEveryExponent .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewritingForEveryExponent.heads], fun E _ =>
     rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewritingForEveryExponent_holds_of_laws (InverseFunctionLawsNearPoint.complexWithHeads E) (ExponentialOfInverseHyperbolicLaws.complexWithHeads E)
       exp_arcsinh_pow_unrestricted_complex⟩
@@ -86,7 +88,7 @@ theorem rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewritingForEveryE
     rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewritingForEveryExponent_holds_of_laws (InverseFunctionLawsNearPoint.realWithHeads E) (ExponentialOfInverseHyperbolicLaws.realWithHeads E)
       fun z n _ => real_exp_pow_unrestricted (Real.arsinh z) n⟩
 
-theorem rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewritingForEveryExponent_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewritingForEveryExponent.heads rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewritingForEveryExponent .complex :=
+theorem rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewritingForEveryExponent_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewritingForEveryExponent.heads rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewritingForEveryExponent .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewritingForEveryExponent.heads], fun E _ =>
     rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewritingForEveryExponent_holds_of_laws (InverseFunctionLawsNearPoint.complexWithHeads E) (ExponentialOfInverseHyperbolicLaws.complexWithHeads E)
       exp_arcsinh_pow_unrestricted_complex⟩

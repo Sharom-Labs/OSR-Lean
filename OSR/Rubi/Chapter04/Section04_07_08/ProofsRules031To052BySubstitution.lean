@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_08.StatedRules001To052
 public import OSR.Toolkit.MiscellaneousTrigonometric
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_07_08.ProofsRules005To013OfSinOrCosOfLinearInLogOfXPower
@@ -850,8 +852,8 @@ theorem OSR.Rubi.rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReduction_holds
     (by simp [rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReduction, rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionNondegenerate]) (by simp)
     rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionNondegenerate_holds_real_integer_exponents
 
-theorem OSR.Rubi.rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReduction_holds_real : rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "n")) (.int 0))]
+theorem OSR.Rubi.rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReduction_holds_real : rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "n")) (.int 0))]
     (by simp [rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReduction, rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReductionNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (by simp [rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReduction])
@@ -864,7 +866,7 @@ theorem OSR.Rubi.rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLo
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReductionNondegenerate_holds_real
+    rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReduction_holds_real_integer_exponents : rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "n")) (.int 0))]
@@ -882,8 +884,8 @@ theorem OSR.Rubi.rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLo
         | grind)
     rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReductionNondegenerate_holds_real_integer_exponents
 
-theorem OSR.Rubi.rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReduction_holds_real : rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "n")) (.int 0))]
+theorem OSR.Rubi.rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReduction_holds_real : rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "n")) (.int 0))]
     (by simp [rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReduction, rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReductionNondegenerate]) (by
       intro env h
       have h0 := h (.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (by simp [rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReduction])
@@ -896,7 +898,7 @@ theorem OSR.Rubi.rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLo
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReductionNondegenerate_holds_real
+    rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReduction_holds_real_integer_exponents : rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "n")) (.int 0))]

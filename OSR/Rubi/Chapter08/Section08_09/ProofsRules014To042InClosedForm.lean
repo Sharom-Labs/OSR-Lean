@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter08.Section08_06.Lemmas
 public import OSR.Rubi.Chapter08.Section08_09.LemmasProductLogPositivityAndOpenMap
 public import OSR.Rubi.Chapter08.Section08_09.StatedRules001To043
@@ -257,12 +258,23 @@ theorem rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerC
           [rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads])))⟩
 
 /-- RUBI 8.9 #24, over ℂ. -/
-theorem rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm .complex :=
+theorem rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads, Heads.erfi, Heads.productLog],
     fun E hE => rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
         (TrigAndExpLaws.complexWithHeads E) (InverseAndHalfIntegerPowerLaws.complex E) (Section08_09.root_pi_mul_complex E) (SquareRootLaws.complex E) (SignSymmetryLaws.complex E)
       (ErfiHeadHasItsMeaning.complex (by simp [rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads]) hE) (Section08_09.ProductLogarithmDerivativeLaws.complex (hE.of_single_head (by simp
           [rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads])))⟩
+
+open OSR.Calculus in
+/-- `rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.withConstantsOffCut with id := "integration.rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut" }
+
+/-- The heads of `rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut`. -/
+noncomputable def rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads
+
+theorem rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut_holds_complex : OSR.Rubi.rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads] <;> decide) rubi08_09Rule024PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_off_all_cuts
 
 /-- RUBI 8.9 #25, in any interpretation with these laws. -/
 theorem rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P) (C : TrigAndExpLaws I) (R :
@@ -342,12 +354,23 @@ theorem rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerC
           [rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads])))⟩
 
 /-- RUBI 8.9 #25, over ℂ. -/
-theorem rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm .complex :=
+theorem rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads, Heads.erf, Heads.productLog],
     fun E hE => rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
         (TrigAndExpLaws.complexWithHeads E) (InverseAndHalfIntegerPowerLaws.complex E) (Section08_09.root_pi_mul_complex E) (SquareRootLaws.complex E) (SignSymmetryLaws.complex E)
       (ErfHeadHasItsMeaning.complex (by simp [rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads]) hE) (Section08_09.ProductLogarithmDerivativeLaws.complex (hE.of_single_head (by simp
           [rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads])))⟩
+
+open OSR.Calculus in
+/-- `rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.withConstantsOffCut with id := "integration.rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut" }
+
+/-- The heads of `rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut`. -/
+noncomputable def rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads
+
+theorem rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut_holds_complex : OSR.Rubi.rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads] <;> decide) rubi08_09Rule025PowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_off_all_cuts
 
 /-- RUBI 8.9 #32 with the added condition, in any interpretation with these laws. -/
 theorem rubi08_09Rule032XPowerOverLinearInProductLogClosedFormNondegenerate_holds_of_laws (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P) (C : TrigAndExpLaws I) (wc :
@@ -594,12 +617,23 @@ theorem rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductL
           [rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads])))⟩
 
 /-- RUBI 8.9 #38, over ℂ. -/
-theorem rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm .complex :=
+theorem rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads, Heads.erf, Heads.productLog],
     fun E hE => rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
         (TrigAndExpLaws.complexWithHeads E) (InverseAndHalfIntegerPowerLaws.complex E) (Section08_09.root_pi_mul_complex E) (SquareRootLaws.complex E) (SignSymmetryLaws.complex E)
       (ErfHeadHasItsMeaning.complex (by simp [rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads]) hE) (Section08_09.ProductLogarithmDerivativeLaws.complex (hE.of_single_head (by simp
           [rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads])))⟩
+
+open OSR.Calculus in
+/-- `rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.withConstantsOffCut with id := "integration.rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut" }
+
+/-- The heads of `rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut`. -/
+noncomputable def rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads
+
+theorem rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut_holds_complex : OSR.Rubi.rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads] <;> decide) rubi08_09Rule038XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_off_all_cuts
 
 /-- RUBI 8.9 #39, in any interpretation with these laws. -/
 theorem rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P) (C : TrigAndExpLaws I) (R :
@@ -679,12 +713,23 @@ theorem rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductL
           [rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads])))⟩
 
 /-- RUBI 8.9 #39, over ℂ. -/
-theorem rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm .complex :=
+theorem rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads, Heads.erfi, Heads.productLog],
     fun E hE => rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
         (TrigAndExpLaws.complexWithHeads E) (InverseAndHalfIntegerPowerLaws.complex E) (Section08_09.root_pi_mul_complex E) (SquareRootLaws.complex E) (SignSymmetryLaws.complex E)
       (ErfiHeadHasItsMeaning.complex (by simp [rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads]) hE) (Section08_09.ProductLogarithmDerivativeLaws.complex (hE.of_single_head (by simp
           [rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads])))⟩
+
+open OSR.Calculus in
+/-- `rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.withConstantsOffCut with id := "integration.rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut" }
+
+/-- The heads of `rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut`. -/
+noncomputable def rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads
+
+theorem rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut_holds_complex : OSR.Rubi.rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedFormWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm.heads] <;> decide) rubi08_09Rule039XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerClosedForm_holds_off_all_cuts
 
 /-- RUBI 8.9 #42 with the added condition, in any interpretation with these laws. -/
 theorem rubi08_09Rule042XPowerTimesProductLogPowerOverLinearInProductLogClosedFormNondegenerate_holds_of_laws (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P) (C : TrigAndExpLaws I) (wc :

@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules001To042
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 
 @[expose] public section
 noncomputable section
@@ -75,7 +77,7 @@ theorem rubi04_07_07Rule003ExpTimesSinPowerReductionWithWrittenDivisors_holds_of
 theorem rubi04_07_07Rule003ExpTimesSinPowerReductionWithWrittenDivisors_holds_real : rubi04_07_07Rule003ExpTimesSinPowerReductionWithWrittenDivisors.HoldsForAllExponents .real :=
   rubi04_07_07Rule003ExpTimesSinPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
 
-theorem rubi04_07_07Rule003ExpTimesSinPowerReductionWithWrittenDivisors_holds_complex : rubi04_07_07Rule003ExpTimesSinPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+theorem rubi04_07_07Rule003ExpTimesSinPowerReductionWithWrittenDivisors_holds_complex : rubi04_07_07Rule003ExpTimesSinPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
   rubi04_07_07Rule003ExpTimesSinPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex
 
@@ -140,7 +142,7 @@ theorem rubi04_07_07Rule004ExpTimesCosPowerReductionWithWrittenDivisors_holds_of
 theorem rubi04_07_07Rule004ExpTimesCosPowerReductionWithWrittenDivisors_holds_real : rubi04_07_07Rule004ExpTimesCosPowerReductionWithWrittenDivisors.HoldsForAllExponents .real :=
   rubi04_07_07Rule004ExpTimesCosPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
 
-theorem rubi04_07_07Rule004ExpTimesCosPowerReductionWithWrittenDivisors_holds_complex : rubi04_07_07Rule004ExpTimesCosPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+theorem rubi04_07_07Rule004ExpTimesCosPowerReductionWithWrittenDivisors_holds_complex : rubi04_07_07Rule004ExpTimesCosPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
   rubi04_07_07Rule004ExpTimesCosPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex
 

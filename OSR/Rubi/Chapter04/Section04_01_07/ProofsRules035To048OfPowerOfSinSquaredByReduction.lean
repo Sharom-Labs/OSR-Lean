@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedRules001To076
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -33,7 +35,7 @@ theorem rubi04_01_07Rule048PowerOfBinomialInSinUnevaluated_holds_of_laws (I : Fi
 theorem rubi04_01_07Rule048PowerOfBinomialInSinUnevaluated_holds_real : rubi04_01_07Rule048PowerOfBinomialInSinUnevaluated.HoldsForAllExponents .real :=
   rubi04_01_07Rule048PowerOfBinomialInSinUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_01_07Rule048PowerOfBinomialInSinUnevaluated_holds_complex : rubi04_01_07Rule048PowerOfBinomialInSinUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_01_07Rule048PowerOfBinomialInSinUnevaluated_holds_complex : rubi04_01_07Rule048PowerOfBinomialInSinUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_07Rule048PowerOfBinomialInSinUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -93,7 +95,7 @@ theorem rubi04_01_07Rule035PowerOfSinSquaredReduction_holds_of_laws [CharZero ð
 
 theorem rubi04_01_07Rule035PowerOfSinSquaredReduction_holds_real : rubi04_01_07Rule035PowerOfSinSquaredReduction.HoldsForAllExponents .real := rubi04_01_07Rule035PowerOfSinSquaredReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi04_01_07Rule035PowerOfSinSquaredReduction_holds_complex : rubi04_01_07Rule035PowerOfSinSquaredReduction.HoldsForAllExponents .complex := rubi04_01_07Rule035PowerOfSinSquaredReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_01_07Rule035PowerOfSinSquaredReduction_holds_complex : rubi04_01_07Rule035PowerOfSinSquaredReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_07Rule035PowerOfSinSquaredReduction_holds_of_laws InterpretationLaws.complex .complex
 
 theorem rubi04_01_07Rule036PowerOfSinSquaredReduction_holds_of_laws [CharZero ð•œ] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) :
     ReductionHoldsForAllExponents I P "x" rubi04_01_07Rule036PowerOfSinSquaredReduction.conditions rubi04_01_07Rule036PowerOfSinSquaredReduction.body rubi04_01_07Rule036PowerOfSinSquaredReduction.result rubi04_01_07Rule036PowerOfSinSquaredReduction.integrals := by
@@ -148,7 +150,7 @@ theorem rubi04_01_07Rule036PowerOfSinSquaredReduction_holds_of_laws [CharZero ð
 
 theorem rubi04_01_07Rule036PowerOfSinSquaredReduction_holds_real : rubi04_01_07Rule036PowerOfSinSquaredReduction.HoldsForAllExponents .real := rubi04_01_07Rule036PowerOfSinSquaredReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi04_01_07Rule036PowerOfSinSquaredReduction_holds_complex : rubi04_01_07Rule036PowerOfSinSquaredReduction.HoldsForAllExponents .complex := rubi04_01_07Rule036PowerOfSinSquaredReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_01_07Rule036PowerOfSinSquaredReduction_holds_complex : rubi04_01_07Rule036PowerOfSinSquaredReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_07Rule036PowerOfSinSquaredReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end
 

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules008To040
 public import OSR.Toolkit.ScaledXPowersAcrossCut
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_02_02.ProofsRules031To040OfXPowerAndQuadraticBinomialPowerByRewriting
 
 @[expose] public section
@@ -29,8 +31,8 @@ def rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingIntegralXPow
 noncomputable def rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting.heads
 
 theorem rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingIntegralXPowers_holds_complex :
-    rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting_holds_complex
+    rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut E [_] (by
     simp only [List.mem_singleton]; rintro d rfl; analytic_power_expression) (hold E hE).1 (hold E hE).2
@@ -44,8 +46,8 @@ def rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingIntegralXPow
 noncomputable def rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting.heads
 
 theorem rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingIntegralXPowers_holds_complex :
-    rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting_holds_complex
+    rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut E [_] (by
     simp only [List.mem_singleton]; rintro d rfl; analytic_power_expression) (hold E hE).1 (hold E hE).2
@@ -59,8 +61,8 @@ def rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingIntegralXPowers : 
 noncomputable def rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting.heads
 
 theorem rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingIntegralXPowers_holds_complex :
-    rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting_holds_complex
+    rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut E [_] (by
     simp only [List.mem_singleton]; rintro d rfl; analytic_power_expression) (hold E hE).1 (hold E hE).2

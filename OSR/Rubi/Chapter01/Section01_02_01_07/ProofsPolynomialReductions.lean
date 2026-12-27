@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_07.StatedRules001To032
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.PolynomialReduction
@@ -110,7 +112,7 @@ theorem rubi01_02_01_07Rule011LinearPowerTimesPolynomialTimesQuadraticPowerReduc
       (hE Heads.polynomialQuotient (by simp [rubi01_02_01_07Rule011LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_02_01_07Rule011LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_02_01_07Rule011LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule011LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads rubi01_02_01_07Rule011LinearPowerTimesPolynomialTimesQuadraticPowerReduction .complex :=
+theorem rubi01_02_01_07Rule011LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule011LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads rubi01_02_01_07Rule011LinearPowerTimesPolynomialTimesQuadraticPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule011LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_01_07Rule011LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -196,7 +198,7 @@ theorem rubi01_02_01_07Rule015LinearPowerTimesPolynomialTimesQuadraticPowerReduc
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_01_07Rule015LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_02_01_07Rule015LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_02_01_07Rule015LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule015LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads rubi01_02_01_07Rule015LinearPowerTimesPolynomialTimesQuadraticPowerReduction .complex :=
+theorem rubi01_02_01_07Rule015LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule015LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads rubi01_02_01_07Rule015LinearPowerTimesPolynomialTimesQuadraticPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule015LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_01_07Rule015LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -265,7 +267,7 @@ theorem rubi01_02_01_07Rule021LinearPowerTimesPolynomialTimesQuadraticPowerReduc
       (hE Heads.polynomialRemainder (by simp [rubi01_02_01_07Rule021LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_01_07Rule021LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_02_01_07Rule021LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule021LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads rubi01_02_01_07Rule021LinearPowerTimesPolynomialTimesQuadraticPowerReduction .complex :=
+theorem rubi01_02_01_07Rule021LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule021LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads rubi01_02_01_07Rule021LinearPowerTimesPolynomialTimesQuadraticPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule021LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_01_07Rule021LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -336,7 +338,7 @@ theorem rubi01_02_01_07Rule025LinearPowerTimesPolynomialTimesQuadraticPowerReduc
       (hE Heads.polynomialRemainder (by simp [rubi01_02_01_07Rule025LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_01_07Rule025LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_02_01_07Rule025LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule025LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads rubi01_02_01_07Rule025LinearPowerTimesPolynomialTimesQuadraticPowerReduction .complex :=
+theorem rubi01_02_01_07Rule025LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule025LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads rubi01_02_01_07Rule025LinearPowerTimesPolynomialTimesQuadraticPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule025LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_01_07Rule025LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -403,7 +405,7 @@ theorem rubi01_02_01_07Rule027LinearPowerTimesPolynomialTimesQuadraticPowerReduc
       (hE Heads.polynomialQuotient (by simp [rubi01_02_01_07Rule027LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rubi01_02_01_07Rule027LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_02_01_07Rule027LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule027LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads rubi01_02_01_07Rule027LinearPowerTimesPolynomialTimesQuadraticPowerReduction .complex :=
+theorem rubi01_02_01_07Rule027LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule027LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads rubi01_02_01_07Rule027LinearPowerTimesPolynomialTimesQuadraticPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule027LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_01_07Rule027LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -486,7 +488,7 @@ theorem rubi01_02_01_07Rule030LinearPowerTimesPolynomialTimesQuadraticPowerReduc
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_01_07Rule030LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_02_01_07Rule030LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_02_01_07Rule030LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule030LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads rubi01_02_01_07Rule030LinearPowerTimesPolynomialTimesQuadraticPowerReduction .complex :=
+theorem rubi01_02_01_07Rule030LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule030LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads rubi01_02_01_07Rule030LinearPowerTimesPolynomialTimesQuadraticPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule030LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_01_07Rule030LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)
@@ -557,7 +559,7 @@ theorem rubi01_02_01_07Rule032LinearPowerTimesPolynomialTimesQuadraticPowerExpan
       (hE Heads.polynomialCoefficient (by simp [rubi01_02_01_07Rule032LinearPowerTimesPolynomialTimesQuadraticPowerExpansion.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_02_01_07Rule032LinearPowerTimesPolynomialTimesQuadraticPowerExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_02_01_07Rule032LinearPowerTimesPolynomialTimesQuadraticPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule032LinearPowerTimesPolynomialTimesQuadraticPowerExpansion.heads rubi01_02_01_07Rule032LinearPowerTimesPolynomialTimesQuadraticPowerExpansion .complex :=
+theorem rubi01_02_01_07Rule032LinearPowerTimesPolynomialTimesQuadraticPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule032LinearPowerTimesPolynomialTimesQuadraticPowerExpansion.heads rubi01_02_01_07Rule032LinearPowerTimesPolynomialTimesQuadraticPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule032LinearPowerTimesPolynomialTimesQuadraticPowerExpansion.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_01_07Rule032LinearPowerTimesPolynomialTimesQuadraticPowerExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E)

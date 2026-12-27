@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_08.StatedRules001To054
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowerWeight
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules013To050BySubstitution
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LinearCombinationFunctions
@@ -40,8 +42,8 @@ theorem rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting_holds_of_laws (L : 
 theorem rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting.heads rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting.heads], fun E _ => rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (Section06_07_08.logarithmPower_realWithHeads E)⟩
 
-theorem rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting.heads rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting.heads])
+theorem rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting.heads rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting.heads])
     (fun _ _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting])
       (by simp [rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting]) (by decide) (by decide))
     fun E _ => rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewriting_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (Section06_07_08.logarithmPower_complexAwayFromLogCut E)
@@ -66,8 +68,8 @@ theorem rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting_holds_of_laws (L : 
 theorem rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting.heads rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting.heads], fun E _ => rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (Section06_07_08.logarithmPower_realWithHeads E)⟩
 
-theorem rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting.heads rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting.heads])
+theorem rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting.heads rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting.heads])
     (fun _ _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting])
       (by simp [rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting]) (by decide) (by decide))
     fun E _ => rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewriting_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (Section06_07_08.logarithmPower_complexAwayFromLogCut E)
@@ -121,8 +123,8 @@ theorem rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting_holds_of_laws (L : 
 theorem rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting.heads rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting.heads], fun E _ => rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (Section06_07_08.logarithmPower_realWithHeads E)⟩
 
-theorem rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting.heads rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting.heads])
+theorem rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting.heads rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (Section06_07_08.logarithmPower_complexAwayFromLogCut E)
 
@@ -172,8 +174,8 @@ theorem rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting_holds_of_laws (L : 
 theorem rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting.heads rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting.heads], fun E _ => rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (Section06_07_08.logarithmPower_realWithHeads E)⟩
 
-theorem rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting.heads rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting.heads])
+theorem rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting.heads rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (Section06_07_08.logarithmPower_complexAwayFromLogCut E)
 
@@ -239,8 +241,8 @@ theorem rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting_holds_of
 theorem rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting.heads rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting.heads], fun E _ => rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (Section06_07_08.logarithmPower_realWithHeads E)⟩
 
-theorem rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting.heads rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting.heads])
+theorem rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting.heads rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (Section06_07_08.logarithmPower_complexAwayFromLogCut E)
 
@@ -296,8 +298,8 @@ theorem rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting_holds_of
 theorem rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting.heads rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting.heads], fun E _ => rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (Section06_07_08.logarithmPower_realWithHeads E)⟩
 
-theorem rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting.heads rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting.heads])
+theorem rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting.heads rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (Section06_07_08.logarithmPower_complexAwayFromLogCut E)
 
@@ -347,8 +349,8 @@ theorem rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting_holds_of_laws (L : 
 theorem rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting.heads rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting.heads], fun E _ => rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (Section06_07_08.logarithmPower_realWithHeads E)⟩
 
-theorem rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting.heads rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting.heads])
+theorem rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting.heads rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi06_07_08Rule039PowerOfSechOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (Section06_07_08.logarithmPower_complexAwayFromLogCut E)
 
@@ -399,8 +401,8 @@ theorem rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting_holds_of_laws (L : 
 theorem rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting.heads rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting.heads], fun E _ => rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (Section06_07_08.logarithmPower_realWithHeads E)⟩
 
-theorem rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting.heads rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting.heads])
+theorem rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting.heads rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi06_07_08Rule040PowerOfCschOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (Section06_07_08.logarithmPower_complexAwayFromLogCut E)
 
@@ -450,8 +452,8 @@ theorem rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting_holds_of
 theorem rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting.heads rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting.heads], fun E _ => rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (Section06_07_08.logarithmPower_realWithHeads E)⟩
 
-theorem rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting.heads rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting.heads])
+theorem rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting.heads rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (Section06_07_08.logarithmPower_complexAwayFromLogCut E)
 
@@ -502,8 +504,8 @@ theorem rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting_holds_of
 theorem rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting.heads rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting.heads], fun E _ => rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.realWithHeads E) (Section06_07_08.logarithmPower_realWithHeads E)⟩
 
-theorem rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting.heads rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting.heads])
+theorem rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting.heads rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewriting_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (Section06_07_08.logarithmPower_complexAwayFromLogCut E)
 

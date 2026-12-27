@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedRules001To010AndVersion4_16Rules001To008
 public import OSR.Toolkit.PowerIdentities
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReciprocalPowers
 import OSR.Toolkit.SubstitutionDomain
 
@@ -51,7 +53,7 @@ def rubi01_02_03_01Rule003TrinomialPowerSubstitutionDefinedInput.heads : List He
 theorem rubi01_02_03_01Rule003TrinomialPowerSubstitutionDefinedInput_holds_real : rubi01_02_03_01Rule003TrinomialPowerSubstitutionDefinedInput.HoldsForAllExponentsWithHeads rubi01_02_03_01Rule003TrinomialPowerSubstitutionDefinedInput.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_01Rule003TrinomialPowerSubstitutionDefinedInput.heads], fun E _ => rubi01_02_03_01Rule003TrinomialPowerSubstitutionDefinedInput_holds_of_laws (InterpretationLaws.realWithHeads E) (PowerIdentities.realWithHeads E)⟩
 
-theorem rubi01_02_03_01Rule003TrinomialPowerSubstitutionDefinedInput_holds_complex : rubi01_02_03_01Rule003TrinomialPowerSubstitutionDefinedInput.HoldsForAllExponentsWithHeads rubi01_02_03_01Rule003TrinomialPowerSubstitutionDefinedInput.heads .complex :=
+theorem rubi01_02_03_01Rule003TrinomialPowerSubstitutionDefinedInput_holds_complex : rubi01_02_03_01Rule003TrinomialPowerSubstitutionDefinedInput.HoldsForAllExponentsWithHeads rubi01_02_03_01Rule003TrinomialPowerSubstitutionDefinedInput.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_01Rule003TrinomialPowerSubstitutionDefinedInput.heads], fun E _ => rubi01_02_03_01Rule003TrinomialPowerSubstitutionDefinedInput_holds_of_laws (InterpretationLaws.complexWithHeads E) (PowerIdentities.complexWithHeads E)⟩
 
 end OSR.Rubi

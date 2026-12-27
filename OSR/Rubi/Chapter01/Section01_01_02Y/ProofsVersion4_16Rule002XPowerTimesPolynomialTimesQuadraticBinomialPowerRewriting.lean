@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02Y.StatedVersion4_16Rule002
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationPolynomials
 
 @[expose] public section
@@ -50,7 +52,7 @@ theorem rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomi
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialCoefficient],
       fun E hE => rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting.heads]) _ rfl)⟩
 
-theorem rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting.heads rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting .complex :=
+theorem rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting.heads rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialCoefficient],
       fun E hE => rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_01_02YVersion4_16Rule002XPowerTimesPolynomialTimesQuadraticBinomialPowerRewriting.heads]) _ rfl)⟩
 

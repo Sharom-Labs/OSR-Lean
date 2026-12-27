@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules005To017WithExplicitExpansions
 public import OSR.Toolkit.BinomialExpansion
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -14,19 +16,19 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi04_01_01_03Rule005TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_03Rule005TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected.heads
-    rubi04_01_01_03Rule005TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+    rubi04_01_01_03Rule005TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomial_expansion {}
 
 theorem rubi04_01_01_03Rule005TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_03Rule005TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected.heads
-    rubi04_01_01_03Rule005TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+    rubi04_01_01_03Rule005TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomial_expansion {}
 
 theorem rubi04_01_01_03Rule017TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_03Rule017TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected.heads
-    rubi04_01_01_03Rule017TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+    rubi04_01_01_03Rule017TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_binomial_expansion {}
 
 theorem rubi04_01_01_03Rule017TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_03Rule017TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected.heads
-    rubi04_01_01_03Rule017TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+    rubi04_01_01_03Rule017TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_binomial_expansion {}
 
 end OSR.Rubi

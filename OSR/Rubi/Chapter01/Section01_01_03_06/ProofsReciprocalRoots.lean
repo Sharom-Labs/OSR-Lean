@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedRules003To036
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.PowerIdentities
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReciprocalRootSubstitution
 
 @[expose] public section
@@ -33,7 +35,7 @@ theorem rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitution_holds_r
     (PowerIdentities.realWithHeads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitution.heads rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitution .complex :=
+theorem rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitution.heads rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitution.heads, Heads.denominator], fun E hE => rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitution_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)
     (PowerIdentities.complexWithHeads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_03_06Rule022XPowerTimesThreeBinomialPowersSubstitution.heads]) _ rfl)⟩

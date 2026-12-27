@@ -53,7 +53,7 @@ abbrev halfImaginaryUnitTimesDifference (n₁ n₂ : String) : Expr :=
     (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.int 2) (.int (-1)))) (.var n₂))
 
 /-- A rule over ℂ that writes the integrand as `(i/2) H₁ - (i/2) H₂`, where this holds off the listed cuts. -/
-theorem holdsForAllExponentsWithHeads_halfImaginaryUnitTimesDifference {hs : List HeadSemantics} {r : CalculusRule} {n₁ n₂ : String} {H₁ H₂ : Expr}
+theorem holdsOffAllCutsWithHeads_halfImaginaryUnitTimesDifference {hs : List HeadSemantics} {r : CalculusRule} {n₁ n₂ : String} {H₁ H₂ : Expr}
     (hr : r.shape = .antiderivRec ∧ r.excluded = [] ∧ r.offCutComplex ≠ []) (hn : n₁ ≠ n₂ ∧ n₁ ≠ r.x ∧ n₂ ≠ r.x)
     (hG : r.result = halfImaginaryUnitTimesDifference n₁ n₂) (hH : r.integrals = [(n₁, H₁), (n₂, H₂)])
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs) (hi : Heads.imaginaryUnit ∈ hs)
@@ -67,8 +67,8 @@ theorem holdsForAllExponentsWithHeads_halfImaginaryUnitTimesDifference {hs : Lis
         exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env r.body =
           Complex.I * 2⁻¹ * exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env H₁ -
             Complex.I * 2⁻¹ * exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env H₂) :
-    r.HoldsForAllExponentsWithHeads hs .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_recurrence hr hsup hthin fun E hE => ?_
+    r.HoldsOffAllCutsWithHeads hs .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_recurrence hr hsup hthin fun E hE => ?_
   obtain ⟨hi1, hi2⟩ := imaginaryUnit_complex hi hE
   have L := InterpretationLaws.complexWithHeads E
   replace hi1 : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi1

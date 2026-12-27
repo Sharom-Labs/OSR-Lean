@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_03.StatedRules003To021
 public import OSR.Rubi.Chapter03.Section03_01_03.StatedRules006To018
 public import OSR.Toolkit.EllipticRoot
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.LawsWithHeads
@@ -23,8 +25,8 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- Rubi 4.17.3.0, 3.1.3 #7, off the branch cuts. -/
-theorem rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReduction_holds_complex : rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReduction.heads])
+theorem rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReduction_holds_complex : rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReduction.heads])
     (fun _ _ => branchCutsAreThin_cons_of_varying (by decide) fun env hcs t hF => by
       simp [rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, (PowerDerivativeLaws.complexWithHeads _).pow_neg_one] at hcs ⊢
       exact ⟨.inl hcs.2.2.1, ((HasNonzeroDerivativeNear.var t).const_mul (mul_ne_zero hcs.2.2.2 (inv_ne_zero hcs.2.2.1))
@@ -79,8 +81,8 @@ theorem rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionRealForm
       rw [← mul_assoc, h2, mul_comm]⟩
 
 /-- RUBI 3.1.3 #4, off the branch cuts. -/
-theorem rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopy_holds_complex : rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopy.HoldsForAllExponentsWithHeads rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopy.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopy.heads])
+theorem rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopy_holds_complex : rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopy.HoldsForAllExponentsWithHeads rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopy.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopy.heads])
     (fun _ _ => branchCutsAreThin_cons_of_varying (by decide) fun env hcs t hF => by
       simp [rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopy, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, (PowerDerivativeLaws.complexWithHeads _).pow_neg_one] at hcs ⊢
       exact ⟨.inl hcs.2.2.1, ((HasNonzeroDerivativeNear.var t).const_mul (mul_ne_zero hcs.2.2.2 (inv_ne_zero hcs.2.2.1))
@@ -135,7 +137,7 @@ theorem rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopy
       rw [← mul_assoc, h2, mul_comm]⟩
 
 /-- RUBI 3.1.3 #3, off the branch cut of `ln(d + e x)`. -/
-theorem rubi03_01_03Rule006LinearInLogOverLinearReduction_holds_complex : rubi03_01_03Rule006LinearInLogOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_01_03Rule006LinearInLogOverLinearReduction.heads .complex :=
+theorem rubi03_01_03Rule006LinearInLogOverLinearReduction_holds_complex : rubi03_01_03Rule006LinearInLogOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_01_03Rule006LinearInLogOverLinearReduction.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi03_01_03Rule006LinearInLogOverLinearReduction.heads], fun E _ => ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       simp only [rubi03_01_03Rule006LinearInLogOverLinearReduction, List.mem_singleton] at he
       subst he
@@ -301,8 +303,8 @@ theorem rubi03_01_03Rule015LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction
       exact trivial⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi03_01_03Rule015LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction_holds_complex : rubi03_01_03Rule015LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction.HoldsForAllExponentsWithHeads rubi03_01_03Rule015LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule015LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi03_01_03Rule015LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction_holds_off_all_cuts : rubi03_01_03Rule015LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction.HoldsOffAllCutsWithHeads rubi03_01_03Rule015LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction.heads .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule015LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_01_03Rule015LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (LogDerivativeLaws.complex_away_from_log_cut E) (inverseFunctionDerivativeLaws_complexAwayFromLogCut E) (EllipticRadicandLaws.complex_away_from_log_cut E)
       fun u h h0 => by
         have := (squareRootDefinedAndNonzero_complex_iff_mem_slitPlane (E := E)).1 ⟨h, h0⟩
@@ -316,8 +318,8 @@ theorem rubi03_01_03Rule016LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction
       exact abs_le.1 h2⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi03_01_03Rule016LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction_holds_complex : rubi03_01_03Rule016LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction.HoldsForAllExponentsWithHeads rubi03_01_03Rule016LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule016LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi03_01_03Rule016LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction_holds_off_all_cuts : rubi03_01_03Rule016LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction.HoldsOffAllCutsWithHeads rubi03_01_03Rule016LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction.heads .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_03Rule016LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_01_03Rule016LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (LogDerivativeLaws.complex_away_from_log_cut E) (inverseFunctionDerivativeLaws_complexAwayFromLogCut E) (EllipticRadicandLaws.complex_away_from_log_cut E)
       fun u h h0 => by
         have := (squareRootDefinedAndNonzero_complex_iff_mem_slitPlane (E := E)).1 ⟨h, h0⟩

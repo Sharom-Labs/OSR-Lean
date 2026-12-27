@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_01_03_05.StatedRules001To018
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
@@ -28,7 +30,7 @@ theorem rubi01_01_03_05Rule016ThreePowersOfBinomialInLinearSubstitutionNonzeroSl
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 /-- Instance: `u0 = 0`, all other parameters `1`, at `x = 1`. -/
-theorem rubi01_01_03_05Rule016ThreePowersOfBinomialInLinearSubstitutionNonzeroSlope_holds_complex : rubi01_01_03_05Rule016ThreePowersOfBinomialInLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_05Rule016ThreePowersOfBinomialInLinearSubstitutionNonzeroSlope_holds_complex : rubi01_01_03_05Rule016ThreePowersOfBinomialInLinearSubstitutionNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 0) rfl)
 
 end OSR.Rubi

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_07.StatedRules001To014AndVersion4_16Rules003To011
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -76,7 +78,7 @@ theorem rubi01_01_01_07Rule003SqrtLinearTimesLinearOverThreeSqrtsOfLinearReducti
 
 /-- Instance: all ten coefficients are 1, at `x = 0`. -/
 theorem rubi01_01_01_07Rule003SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction_holds_complex :
-    rubi01_01_01_07Rule003SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .complex :=
+    rubi01_01_01_07Rule003SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_07Rule003SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.complex QuadraticRadicandNonzeroLaw.complex
 
 end OSR.Rubi

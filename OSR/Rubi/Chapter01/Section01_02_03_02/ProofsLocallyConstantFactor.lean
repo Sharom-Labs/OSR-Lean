@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules009To039AndVersion4_16Rules004To007
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
@@ -47,7 +48,7 @@ theorem rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting_hold
 theorem rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting.heads], fun E _ => rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting .complex :=
+theorem rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting.heads], fun E _ => rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -119,8 +120,8 @@ theorem rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting_bran
       ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting.heads]) rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting.heads]) rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting]))
 
 theorem rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -255,8 +256,8 @@ theorem rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting_branch_cuts_t
       try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting.heads rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting.heads]) rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting.heads rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting.heads]) rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting]))
 
 theorem rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -412,8 +413,19 @@ theorem rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting_branch_cuts_thi
         ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting.heads]) rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting.heads rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting.heads]) rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting]))
+
+open OSR.Calculus in
+/-- `rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting.withConstantsOffCut with id := "integration.rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingWithConstantsOffCut" }
+
+/-- The heads of `rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingWithConstantsOffCut`. -/
+noncomputable def rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting.heads
+
+theorem rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting.heads]) rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting_holds_off_all_cuts
 
 end OSR.Rubi

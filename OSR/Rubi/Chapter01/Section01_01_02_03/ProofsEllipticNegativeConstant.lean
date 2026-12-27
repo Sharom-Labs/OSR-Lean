@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules046To052
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import OSR.FractionalPower.WithExt

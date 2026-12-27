@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules020To070
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -63,7 +65,7 @@ theorem rubi01_01_03_03Rule020TwoBinomialPowersRewriting_holds_of_laws [CharZero
 theorem rubi01_01_03_03Rule020TwoBinomialPowersRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule020TwoBinomialPowersRewriting.heads rubi01_01_03_03Rule020TwoBinomialPowersRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule020TwoBinomialPowersRewriting.heads], fun E _ => rubi01_01_03_03Rule020TwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_01_03_03Rule020TwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule020TwoBinomialPowersRewriting.heads rubi01_01_03_03Rule020TwoBinomialPowersRewriting .complex :=
+theorem rubi01_01_03_03Rule020TwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule020TwoBinomialPowersRewriting.heads rubi01_01_03_03Rule020TwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule020TwoBinomialPowersRewriting.heads], fun E _ => rubi01_01_03_03Rule020TwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -81,7 +83,7 @@ theorem rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated_holds_of_laws [CharZe
 theorem rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated.heads rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated.heads], fun E _ => rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated.heads rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated .complex :=
+theorem rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated.heads rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated.heads], fun E _ => rubi01_01_03_03Rule069TwoFunctionPowersUnevaluated_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -117,7 +119,7 @@ theorem rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting_holds_of_law
 theorem rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting.heads rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting.heads], fun E _ => rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting.heads rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting .complex :=
+theorem rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting.heads rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting.heads], fun E _ => rubi01_01_03_03Rule070XPowerTimesTwoFunctionPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter03.Section03.RegionalLogarithms
 public import OSR.Rubi.Chapter03.Section03_03.StatedRule061WithExchangedLogarithm
 
@@ -25,10 +26,21 @@ def rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegio
 
 def rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion.heads : List HeadSemantics := [Heads.rewrites]
 
-theorem rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion_holds_complex :
-    rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion.HoldsForAllExponentsWithHeads rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion.heads .complex := by
+theorem rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion_holds_off_all_cuts :
+    rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion.HoldsOffAllCutsWithHeads rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion.heads .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.rewrites, rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion.heads], fun E hE => ?_⟩
   exact regional_log_reduction (reads_rewrites_complex List.mem_cons_self hE) regional061Weight (.var "a") (.var "b") (.var "p") regional061Source regional061Target
+
+open OSR.Calculus in
+/-- `rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion.withConstantsOffCut with id := "integration.rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegionWithConstantsOffCut" }
+
+/-- The heads of `rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegionWithConstantsOffCut`. -/
+noncomputable def rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion.heads
+
+theorem rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegionWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion.heads] <;> decide) rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion_holds_off_all_cuts
 
 /-- The affine base of the nested power. -/
 def regional061Z (env : String → ℂ) (z : ℂ) : ℂ := env "e" + env "f" * z

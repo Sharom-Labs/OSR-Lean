@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules020To060
 public import OSR.Toolkit.RealNestedAffinePower
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 /-! # Flatten nested trigonometric powers while retaining the affine weight. -/
 
@@ -17,7 +19,7 @@ def rubi04_03_02_01Rule059PowerOfLinearInTanTimesTanPowerRewritingAbsoluteBase :
     (.app2 .mul (.var "d") (nestedTrigBase (TrigMonomial.tan).op)) "c" "p" "n" (nestedAffineTrigWeight .tan)
 
 theorem rubi04_03_02_01Rule059PowerOfLinearInTanTimesTanPowerRewritingAbsoluteBase_holds_real :
-    rubi04_03_02_01Rule059PowerOfLinearInTanTimesTanPowerRewritingAbsoluteBase.HoldsForAllExponents .real :=
+    rubi04_03_02_01Rule059PowerOfLinearInTanTimesTanPowerRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   trailingNestedRealPowerReduction_holds _ _ _ _ _ _ (by decide) (by decide) (by decide)
     rfl rfl rfl (nestedTrigBase_scaled_cont .tan "d" (by decide)) (by decide)
 
@@ -35,7 +37,7 @@ def rubi04_03_02_01Rule060PowerOfLinearInCotTimesCotPowerRewritingAbsoluteBase :
     (.app2 .mul (.var "d") (nestedTrigBase (TrigMonomial.cot).op)) "c" "p" "n" (nestedAffineTrigWeight .cot)
 
 theorem rubi04_03_02_01Rule060PowerOfLinearInCotTimesCotPowerRewritingAbsoluteBase_holds_real :
-    rubi04_03_02_01Rule060PowerOfLinearInCotTimesCotPowerRewritingAbsoluteBase.HoldsForAllExponents .real :=
+    rubi04_03_02_01Rule060PowerOfLinearInCotTimesCotPowerRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   trailingNestedRealPowerReduction_holds _ _ _ _ _ _ (by decide) (by decide) (by decide)
     rfl rfl rfl (nestedTrigBase_scaled_cont .cot "d" (by decide)) (by decide)
 

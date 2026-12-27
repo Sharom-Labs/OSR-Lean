@@ -2,8 +2,10 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_02.StatedRules005To024
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.RealLaws
 import OSR.SymbolicDerivative.Substitution
@@ -277,7 +279,7 @@ theorem rubi05_03_02Rule009XPowerTimesPowerOfLinearInArctanOfXPowerSubstitution_
 theorem rubi05_03_02Rule009XPowerTimesPowerOfLinearInArctanOfXPowerSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi05_03_02Rule009XPowerTimesPowerOfLinearInArctanOfXPowerSubstitution .real :=
   rubi05_03_02Rule009XPowerTimesPowerOfLinearInArctanOfXPowerSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi05_03_02Rule009XPowerTimesPowerOfLinearInArctanOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi05_03_02Rule009XPowerTimesPowerOfLinearInArctanOfXPowerSubstitution .complex :=
+theorem rubi05_03_02Rule009XPowerTimesPowerOfLinearInArctanOfXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi05_03_02Rule009XPowerTimesPowerOfLinearInArctanOfXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi05_03_02Rule009XPowerTimesPowerOfLinearInArctanOfXPowerSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 end

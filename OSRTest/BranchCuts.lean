@@ -66,7 +66,7 @@ example (E : HeadInterpretation ℝ) (G : Expr) (cs : List Condition) :
 
 /-! ## 2 and 3. The exclusion is needed and enough -/
 
-theorem without_refuted : ¬ (rule (.app1 .ln x) [] []).HoldsForAllExponentsWithHeads [] .real := by
+theorem without_refuted : ¬ (rule (.app1 .ln x) [] []).HoldsOffAllCutsWithHeads [] .real := by
   rintro ⟨-, h⟩
   have h1 := ((h HeadInterpretation.none (by simp [HeadInterpretation.Admits])) (fun _ => 0) (by simp [rule]) (-1 : ℝ)
     ((eventually_ne_nhds (by norm_num)).mono fun v (hv : v ≠ 0) => by
@@ -74,7 +74,7 @@ theorem without_refuted : ¬ (rule (.app1 .ln x) [] []).HoldsForAllExponentsWith
   have h2 : (0 : ℝ) < -1 := by simpa [rule, DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real] using h1
   norm_num at h2
 
-theorem with_real : (rule (.app1 .ln x) [] [x]).HoldsForAllExponentsWithHeads [] .real := by
+theorem with_real : (rule (.app1 .ln x) [] [x]).HoldsOffAllCutsWithHeads [] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ⟨fun env _ _ => ⟨1, ?_⟩, fun env _ t ht => ?_⟩⟩
   · filter_upwards [lt_mem_nhds (zero_lt_one (α := ℝ))] with v hv
     exact (definedWithPowers_undefinedOnBranchCutsOf_real _ _).2 ⟨by simpa [DefinedWithPowers, evalWithPowers] using hv.ne',
@@ -86,7 +86,7 @@ theorem with_real : (rule (.app1 .ln x) [] [x]).HoldsForAllExponentsWithHeads []
     simp only [CalculusRule.awayFromBranchCuts, evalWithPowers_undefinedOnBranchCutsOf]
     simpa [evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real] using Real.hasDerivAt_log hp.self_of_nhds.ne'
 
-theorem with_complex : (rule (.app1 .ln x) [] [x]).HoldsForAllExponentsWithHeads [] .complex := by
+theorem with_complex : (rule (.app1 .ln x) [] [x]).HoldsOffAllCutsWithHeads [] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env _ t _ e he => ?_,
     fun env _ t ht => ?_⟩⟩
   · obtain rfl := List.mem_singleton.1 he
@@ -102,7 +102,7 @@ theorem with_complex : (rule (.app1 .ln x) [] [x]).HoldsForAllExponentsWithHeads
 /-! ## 4. Must fail: wrong off the cut -/
 
 theorem wrong_refuted :
-    ¬ (rule (.app2 .mul (.int 2) (.app1 .ln x)) [] [x]).HoldsForAllExponentsWithHeads [] .real := by
+    ¬ (rule (.app2 .mul (.int 2) (.app1 .ln x)) [] [x]).HoldsOffAllCutsWithHeads [] .real := by
   rintro ⟨-, h⟩
   have h1 := ((h HeadInterpretation.none (by simp [HeadInterpretation.Admits])).2 (fun _ => 0) (by simp [rule, CalculusRule.awayFromBranchCuts])
     (1 : ℝ) (by
@@ -118,7 +118,7 @@ theorem wrong_refuted :
 
 /-! ## 5. Must fail: an exclusion that covers everything -/
 
-theorem everything_real (G : Expr) : ¬ (rule G [] [.app2 .sub x x]).HoldsForAllExponentsWithHeads [] .real := by
+theorem everything_real (G : Expr) : ¬ (rule G [] [.app2 .sub x x]).HoldsOffAllCutsWithHeads [] .real := by
   rintro ⟨-, h⟩
   obtain ⟨s, hs⟩ := (h HeadInterpretation.none (by simp [HeadInterpretation.Admits])).1 (fun _ => 0) (by simp [rule])
     ⟨1, (eventually_ne_nhds one_ne_zero).mono fun v (hv : v ≠ 0) => by
@@ -131,25 +131,25 @@ theorem region_refuted {G : Expr} {cs : List Condition} {e : Expr} {env : String
     (hc : ∀ c ∈ cs, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation HeadInterpretation.none) (PowerExtension.complexWithHeads HeadInterpretation.none) env c)
     (ht : t ≠ 0) (he : ∀ᶠ v in 𝓝 t, evalWithPowers (FieldInterpretation.complex.withHeadInterpretation HeadInterpretation.none)
       (PowerExtension.complexWithHeads HeadInterpretation.none) (Function.update env "x" v) e ∉ Complex.slitPlane) :
-    ¬ (rule G cs [e]).HoldsForAllExponentsWithHeads [] .complex := by
+    ¬ (rule G cs [e]).HoldsOffAllCutsWithHeads [] .complex := by
   rintro ⟨-, h⟩
   obtain ⟨s, hs, hs'⟩ := ((h HeadInterpretation.none (by simp [HeadInterpretation.Admits])).1 env hc t
     ((eventually_ne_nhds ht).mono fun v (hv : v ≠ 0) => by
       simpa [rule, DefinedWithPowers, evalWithPowers] using hv)).and_eventually he |>.exists
   exact hs' (((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 hs.self_of_nhds).2 e (by simp)).2
 
-theorem everything_complex (G : Expr) : ¬ (rule G [] [.app2 .sub x x]).HoldsForAllExponentsWithHeads [] .complex :=
+theorem everything_complex (G : Expr) : ¬ (rule G [] [.app2 .sub x x]).HoldsOffAllCutsWithHeads [] .complex :=
   region_refuted (env := fun _ => 0) (by simp) one_ne_zero (.of_forall fun v => by simp [evalWithPowers])
 
 /-! ## 6. Must fail: an exclusion that covers an open region over ℂ -/
 
 /-- Without `d ≠ 0`, `c = d = 0` would exclude every point. -/
-theorem parameters_refuted (G : Expr) : ¬ (rule G [] [u]).HoldsForAllExponentsWithHeads [] .complex :=
+theorem parameters_refuted (G : Expr) : ¬ (rule G [] [u]).HoldsOffAllCutsWithHeads [] .complex :=
   region_refuted (env := fun _ => 0) (by simp) one_ne_zero (.of_forall fun v => by simp [evalWithPowers])
 
 /-- `|x| - 1` is `0` or a negative real number in the unit disk. -/
 theorem disk_refuted (G : Expr) :
-    ¬ (rule G [] [.app2 .sub (.app1 .abs x) (.int 1)]).HoldsForAllExponentsWithHeads [] .complex := by
+    ¬ (rule G [] [.app2 .sub (.app1 .abs x) (.int 1)]).HoldsOffAllCutsWithHeads [] .complex := by
   refine region_refuted (env := fun _ => 0) (t := 1 / 2) (by simp) (by norm_num) ?_
   have h : ∀ᶠ v : ℂ in 𝓝 (1 / 2), ‖v‖ < 1 :=
     continuous_norm.continuousAt.eventually_lt continuousAt_const (by norm_num)

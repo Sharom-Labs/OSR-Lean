@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_06.StatedRules018To028
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BracketMoves
 import OSR.Toolkit.ReductionFormula
 
@@ -19,7 +21,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 theorem rubi04_07_06Rule018LinearPowerTimesTwoPowersOfFunctionOfLinearUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_06Rule018LinearPowerTimesTwoPowersOfFunctionOfLinearUnevaluated.heads rubi04_07_06Rule018LinearPowerTimesTwoPowersOfFunctionOfLinearUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_06Rule018LinearPowerTimesTwoPowersOfFunctionOfLinearUnevaluated.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
-theorem rubi04_07_06Rule018LinearPowerTimesTwoPowersOfFunctionOfLinearUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_06Rule018LinearPowerTimesTwoPowersOfFunctionOfLinearUnevaluated.heads rubi04_07_06Rule018LinearPowerTimesTwoPowersOfFunctionOfLinearUnevaluated .complex :=
+theorem rubi04_07_06Rule018LinearPowerTimesTwoPowersOfFunctionOfLinearUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_06Rule018LinearPowerTimesTwoPowersOfFunctionOfLinearUnevaluated.heads rubi04_07_06Rule018LinearPowerTimesTwoPowersOfFunctionOfLinearUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_06Rule018LinearPowerTimesTwoPowersOfFunctionOfLinearUnevaluated.heads], fun _ _ => same_integral (by decide) fun _ h => ⟨h, rfl⟩⟩
 
 end
@@ -56,7 +58,7 @@ theorem rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewriting_
 theorem rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewriting.heads rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewriting.heads], fun E _ => rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewriting.heads rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewriting .complex :=
+theorem rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewriting.heads rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewriting.heads], fun E _ => rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end

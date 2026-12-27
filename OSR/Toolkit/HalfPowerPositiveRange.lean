@@ -85,14 +85,14 @@ theorem branchCutsLeaveAPoint_x_of_trinomial (E : HeadInterpretation ℝ) (cs : 
 
 /-- Attach a positive-argument proof to a linear expansion. This keeps the half-line restriction
 visible in the exported rule. -/
-theorem holdsForAllExponentsWithHeads_reduction_on_pos_x {r : CalculusRule}
+theorem holdsOffAllCutsWithHeads_reduction_on_pos_x {r : CalculusRule}
     (hr : r.shape = .antiderivRec ∧ r.x = "x" ∧ r.offCutReal = [.var "x"] ∧ r.excluded = [])
     (hrange : ∀ E : HeadInterpretation ℝ, BranchCutsLeaveAPoint (FieldInterpretation.real.withHeadInterpretation E)
       (PowerExtension.realWithHeads E) "x" r.conditions r.body [.var "x"])
     (h : ∀ E : HeadInterpretation ℝ, ReductionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E)
       (PowerExtension.realWithHeads E) "x" r.conditions (undefinedOnBranchCutsOf r.body [.var "x"])
         r.result r.integrals) :
-    CalculusRule.HoldsForAllExponentsWithHeads [] r .real := by
+    CalculusRule.HoldsOffAllCutsWithHeads [] r .real := by
   obtain ⟨hs, hx, hcut, he⟩ := hr
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   rw [hcut]

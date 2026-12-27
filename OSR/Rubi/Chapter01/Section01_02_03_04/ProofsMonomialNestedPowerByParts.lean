@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedLocallyConstantFactor
 public import OSR.Toolkit.NestedMonomialPrimitive
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LogarithmParts
 
 @[expose] public noncomputable section
@@ -32,7 +34,7 @@ def rubi01_02_03_04Rule113XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewriting
     description := "Integrate the nested monomial part and differentiate the binomial weight" }
 
 theorem rubi01_02_03_04Rule113XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingMonomialByParts_holds_complex :
-    rubi01_02_03_04Rule113XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingMonomialByParts.HoldsForAllExponents .complex := by
+    rubi01_02_03_04Rule113XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingMonomialByParts.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change ReductionHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _ _
   intro env hc t hF
   have K := PowerDerivativeLaws.complex

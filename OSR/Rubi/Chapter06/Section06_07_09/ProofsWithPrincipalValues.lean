@@ -11,15 +11,15 @@ import OSR.Rubi.Chapter06.Section06_07_09.ProofsRules092To096ByExpansion
 # Rules of section 06.07.09 with principal values for the roots of constants
 
 Each theorem uses the proof for every interpretation with the laws, for the turned branch
-(`holdsWithPrincipalValuesWithHeads_of_turned`).
+(`holdsForAllExponentsWithHeads_of_turned`).
 -/
 
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-theorem rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingNondegenerate_holds_with_principal_values :
-    rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingNondegenerate.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingNondegenerate_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+theorem rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingNondegenerate_holds_complex :
+    rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingNondegenerate.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 => rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingNondegenerate_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
 
 end OSR.Rubi

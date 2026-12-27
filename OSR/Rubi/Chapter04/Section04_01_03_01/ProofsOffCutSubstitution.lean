@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedOffCutSubstitution
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSubstitution
 import OSR.Toolkit.LocallyConstantTrigonometric
 
@@ -116,8 +118,8 @@ theorem rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionAwayFromBranch
         try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionAwayFromBranchCuts.heads rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionAwayFromBranchCuts.heads]) rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
+theorem rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionAwayFromBranchCuts.heads rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionAwayFromBranchCuts.heads]) rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
     fun E => rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionAwayFromBranchCuts]))
 
@@ -223,8 +225,8 @@ theorem rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionAwayFromBranch
         try ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionAwayFromBranchCuts.heads rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionAwayFromBranchCuts.heads]) rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
+theorem rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionAwayFromBranchCuts.heads rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_substitution_off_cuts_without_excluded ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionAwayFromBranchCuts.heads]) rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionAwayFromBranchCuts_branch_cuts_thin_complex
     fun E => rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionAwayFromBranchCuts]))
 

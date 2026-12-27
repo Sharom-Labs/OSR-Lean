@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules014To099
 public import OSR.Rubi.Chapter08.Section08_06.Lemmas
 public import OSR.Rubi.Chapter08.Section08_06.LemmasGammaAndIncompleteGammaPowers
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.ExponentialRules
 public import OSR.Toolkit.IntegralFunctions
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_03.Lemmas
 import OSR.Toolkit.IncompleteGammaPowers
@@ -106,7 +108,7 @@ theorem rubi02_03Rule014ExpOfBinomialInLinearClosedFormNondegenerate_holds_real 
         refine hF.mono fun v h => ⟨h, ⟨h.1, L⟩, ?_⟩
         exact Section02_03.real_neg_of_eq_neg_of_pos (T.mul _ _ (T.neg _ ‹_›) (T.even _ _ ‹_› h.1)) (by ring))⟩
 
-theorem rubi02_03Rule014ExpOfBinomialInLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule014ExpOfBinomialInLinearClosedForm.heads rubi02_03Rule014ExpOfBinomialInLinearClosedForm .complex :=
+theorem rubi02_03Rule014ExpOfBinomialInLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule014ExpOfBinomialInLinearClosedForm.heads rubi02_03Rule014ExpOfBinomialInLinearClosedForm .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule014ExpOfBinomialInLinearClosedForm.heads, Heads.incompleteGamma], fun E hE =>
     ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
@@ -166,7 +168,7 @@ theorem rubi02_03Rule016ExpOfBinomialInLinearOverLinearClosedForm_holds_real : C
         exact hF.mono fun v h => ⟨h, ⟨h.1.1, hX.1⟩, by
           simp [hb, A.ne_zero _ _ h.1.1, (ExponentialBaseLaws.real E).ln_ne _ hX.1 h1]⟩)⟩
 
-theorem rubi02_03Rule016ExpOfBinomialInLinearOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule016ExpOfBinomialInLinearOverLinearClosedForm.heads rubi02_03Rule016ExpOfBinomialInLinearOverLinearClosedForm .complex :=
+theorem rubi02_03Rule016ExpOfBinomialInLinearOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule016ExpOfBinomialInLinearOverLinearClosedForm.heads rubi02_03Rule016ExpOfBinomialInLinearOverLinearClosedForm .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule016ExpOfBinomialInLinearOverLinearClosedForm.heads, Heads.expIntegralEi], fun E hE =>
     ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
@@ -237,7 +239,7 @@ theorem rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormNondegene
         refine hF.mono fun v h => ⟨h, ⟨h.2.1, L⟩, ?_⟩
         exact Section02_03.real_neg_of_eq_neg_of_pos (T.mul _ _ (T.neg _ ‹_›) (T.even _ _ ‹_› h.2.1)) (by ring))⟩
 
-theorem rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.heads rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm .complex :=
+theorem rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.heads rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.heads, Heads.incompleteGamma], fun E hE =>
     ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
@@ -253,6 +255,8 @@ theorem rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm_holds_co
       (TrigAndExpLaws.complexWithHeads E) (ExponentialBaseLaws.complex E)
       (Section08_06.IncompleteGammaDerivativeLaws.complex (hE.of_single_head (by simp [rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.heads])))
       (Section08_06.IncompleteGammaPowerLaws.complex E) (fun _ h _ => ⟨.inl h, .inl h⟩))⟩⟩
+
+theorem rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.heads rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b"] (by decide) rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm_holds_off_all_cuts
 
 /-- `b + 2 c x` is not 0 where `1/(d + e x)` is defined. -/
 theorem Section02_03.quadratic_derivative_ne_zero_of_linear_inv_defined (K : PowerDerivativeLaws I P) {b c d e v : 𝕜} (hbc : b * e + -(2 * c * d) = 0) (hc : c ≠ 0)
@@ -316,7 +320,7 @@ theorem rubi02_03Rule045ExpOfQuadraticOverLinearClosedForm_holds_real : Calculus
         exact hF.mono fun v h => ⟨h, ⟨hX.1, .inl hc⟩, by
           simp [Section02_03.quadratic_derivative_ne_zero_of_linear_inv_defined K hbc hc he h.2, hc, (ExponentialBaseLaws.real E).ln_ne _ hX.1 h1]⟩)⟩
 
-theorem rubi02_03Rule045ExpOfQuadraticOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule045ExpOfQuadraticOverLinearClosedForm.heads rubi02_03Rule045ExpOfQuadraticOverLinearClosedForm .complex :=
+theorem rubi02_03Rule045ExpOfQuadraticOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule045ExpOfQuadraticOverLinearClosedForm.heads rubi02_03Rule045ExpOfQuadraticOverLinearClosedForm .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b", "c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule045ExpOfQuadraticOverLinearClosedForm.heads, Heads.expIntegralEi], fun E hE =>
     ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
@@ -407,7 +411,7 @@ theorem rubi02_03Rule099ExpOfLinearPowerClosedFormNondegenerate_holds_real : Cal
         refine hF.mono fun v h => ⟨h, ⟨h.1, L⟩, ?_⟩
         exact Section02_03.real_neg_of_eq_neg_of_pos (T.mul _ _ (T.neg _ ‹_›) (T.even _ _ ‹_› h.1.2)) (by ring))⟩
 
-theorem rubi02_03Rule099ExpOfLinearPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule099ExpOfLinearPowerClosedForm.heads rubi02_03Rule099ExpOfLinearPowerClosedForm .complex :=
+theorem rubi02_03Rule099ExpOfLinearPowerClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule099ExpOfLinearPowerClosedForm.heads rubi02_03Rule099ExpOfLinearPowerClosedForm .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["d"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule099ExpOfLinearPowerClosedForm.heads, Heads.incompleteGamma], fun E hE =>
     ⟨branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he

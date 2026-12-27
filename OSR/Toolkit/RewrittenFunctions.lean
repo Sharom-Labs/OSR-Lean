@@ -23,7 +23,7 @@ other point.
   points left out;
 * `zerosIsolated`: the expressions whose zeros a rule may leave out;
 * `IsFunctionRewriting r`: the rule `r` has this form.  The pairs are read off its conditions;
-* `holdsForAllExponentsWithHeads_real_of_function_rewriting`, `holdsForAllExponentsWithHeads_complex_of_function_rewriting`: `r` holds.
+* `holdsOffAllCutsWithHeads_real_of_function_rewriting`, `holdsOffAllCutsWithHeads_complex_of_function_rewriting`: `r` holds.
 -/
 
 namespace OSR
@@ -359,16 +359,16 @@ theorem holdsAwayFromExcludedPointsWithPowers_of_function_rewriting {𝕜 : Type
     exact ⟨h', h⟩
 
 /-- **A rule that only writes functions differently holds over ℝ.** -/
-theorem holdsForAllExponentsWithHeads_real_of_function_rewriting (hr : IsFunctionRewriting r) :
-    r.HoldsForAllExponentsWithHeads [Heads.rewrites] .real := by
+theorem holdsOffAllCutsWithHeads_real_of_function_rewriting (hr : IsFunctionRewriting r) :
+    r.HoldsOffAllCutsWithHeads [Heads.rewrites] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.rewrites], fun E hE => ?_⟩
   rw [hr.offCutReal]
   exact holdsAwayFromExcludedPointsWithPowers_of_function_rewriting (fun u k => Real.rpow_intCast u k)
     (reads_rewrites_real List.mem_cons_self hE) hr
 
 /-- **A rule that only writes functions differently holds over ℂ.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_function_rewriting (hr : IsFunctionRewriting r) :
-    r.HoldsForAllExponentsWithHeads [Heads.rewrites] .complex := by
+theorem holdsOffAllCutsWithHeads_complex_of_function_rewriting (hr : IsFunctionRewriting r) :
+    r.HoldsOffAllCutsWithHeads [Heads.rewrites] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.rewrites], fun E hE => ?_⟩
   rw [hr.offCutComplex]
   exact holdsAwayFromExcludedPointsWithPowers_of_function_rewriting (fun u k => Complex.cpow_intCast u k)

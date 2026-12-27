@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_07.StatedRules005To013WithAssumedExpansion
 public import OSR.Toolkit.AssumedExpansions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,19 +18,19 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluatedAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluatedAssumedExpansion.heads
-    rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluatedAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluatedAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluatedAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluatedAssumedExpansion.heads
-    rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluatedAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi01_02_01_07Rule005LinearPowerTimesPolynomialTimesQuadraticPowerUnevaluatedAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewritingAssumedExpansion.heads
-    rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewritingAssumedExpansion.heads
-    rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi01_02_01_07Rule013LinearPowerTimesPolynomialTimesQuadraticPowerRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 end OSR.Rubi

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules001To036
 public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules039To043OfSqrtOfLinearInSin
 import Mathlib.Data.String.Basic
@@ -258,7 +259,7 @@ theorem rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts_bra
 
 set_option maxHeartbeats 600000 in
 /-- Instance: `a = 2`, `b = d = 1`, `c = 0`, near `x = 0`. -/
-theorem rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.heads rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts .complex := by
+theorem rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.heads rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.heads], fun E hE => ⟨rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
   change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.body rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.offCutComplex) rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.result
   intro env hcs t hF'
@@ -347,7 +348,7 @@ theorem rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts_bra
 
 set_option maxHeartbeats 600000 in
 /-- Instance: `a = −2`, `b = d = 1`, `c = 0`, near `x = 0`. -/
-theorem rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.heads rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts .complex := by
+theorem rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.heads rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.heads], fun E hE => ⟨rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
   change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.body rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.offCutComplex) rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.result
   intro env hcs t hF'

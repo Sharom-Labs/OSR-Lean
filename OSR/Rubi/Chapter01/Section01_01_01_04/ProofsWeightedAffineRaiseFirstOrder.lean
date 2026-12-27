@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules001To016WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedVersion4_16Rules008To024WithPowersOfLinear
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -128,7 +130,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_04Rule010ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_complex :
-    rubi01_01_01_04Rule010ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_01_04Rule010ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Rule014ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -156,7 +158,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_04Rule014ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_complex :
-    rubi01_01_01_04Rule014ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_01_04Rule014ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Rule014ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -184,7 +186,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_04Version4_16Rule010ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_complex :
-    rubi01_01_01_04Version4_16Rule010ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_01_04Version4_16Rule010ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Rule014ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -212,7 +214,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_04Version4_16Rule011ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_complex :
-    rubi01_01_01_04Version4_16Rule011ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_01_04Version4_16Rule011ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Rule014ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -240,7 +242,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_04Version4_16Rule014ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_complex :
-    rubi01_01_01_04Version4_16Rule014ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_01_04Version4_16Rule014ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_04Rule014ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
 example :

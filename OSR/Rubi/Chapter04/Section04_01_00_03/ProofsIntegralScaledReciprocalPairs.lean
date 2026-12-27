@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_03.StatedOffCutFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralScaledReciprocal
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.ReciprocalTrigCutInstances
@@ -24,7 +26,7 @@ noncomputable def rubi04_01_00_03Rule012CscPowerTimesSecPowerRewritingIntegralRe
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_01_00_03Rule012CscPowerTimesSecPowerRewritingIntegralReciprocalOrders_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_03Rule012CscPowerTimesSecPowerRewritingIntegralReciprocalOrders.heads rubi04_01_00_03Rule012CscPowerTimesSecPowerRewritingIntegralReciprocalOrders .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_03Rule012CscPowerTimesSecPowerRewritingIntegralReciprocalOrders.heads rubi04_01_00_03Rule012CscPowerTimesSecPowerRewritingIntegralReciprocalOrders .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_01_00_03Rule012CscPowerTimesSecPowerRewritingIntegralReciprocalOrders.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
@@ -110,7 +112,7 @@ noncomputable def rubi04_01_00_03Rule013CscPowerTimesSecPowerRewritingIntegralRe
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_01_00_03Rule013CscPowerTimesSecPowerRewritingIntegralReciprocalOrders_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_03Rule013CscPowerTimesSecPowerRewritingIntegralReciprocalOrders.heads rubi04_01_00_03Rule013CscPowerTimesSecPowerRewritingIntegralReciprocalOrders .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_00_03Rule013CscPowerTimesSecPowerRewritingIntegralReciprocalOrders.heads rubi04_01_00_03Rule013CscPowerTimesSecPowerRewritingIntegralReciprocalOrders .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_01_00_03Rule013CscPowerTimesSecPowerRewritingIntegralReciprocalOrders.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

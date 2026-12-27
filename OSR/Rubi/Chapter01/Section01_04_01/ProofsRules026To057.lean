@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules001To026ByRewriting
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.OppositeArguments
@@ -67,7 +69,7 @@ theorem rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedFormCopyFrom01_01_0
 
 theorem rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedFormCopyFrom01_01_01_07_holds_real : rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedFormCopyFrom01_01_01_07.HoldsForAllExponents .real := (rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedFormCopyFrom01_01_01_07_holds_of_laws InterpretationLaws.real).antiderivative_holds_of_no_integrals
 
-theorem rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedFormCopyFrom01_01_01_07_holds_complex : rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedFormCopyFrom01_01_01_07.HoldsForAllExponents .complex :=
+theorem rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedFormCopyFrom01_01_01_07_holds_complex : rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedFormCopyFrom01_01_01_07.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     (rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedFormCopyFrom01_01_01_07_holds_of_laws InterpretationLaws.complex).antiderivative_holds_of_no_integrals
 
 theorem rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedForm_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -122,7 +124,7 @@ theorem rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedForm_holds_of_laws 
 theorem rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedForm_holds_real : rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedForm.HoldsForAllExponents .real :=
     (rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedForm_holds_of_laws InterpretationLaws.real).antiderivative_holds_of_no_integrals
 
-theorem rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedForm_holds_complex : rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedForm.HoldsForAllExponents .complex :=
+theorem rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedForm_holds_complex : rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     (rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedForm_holds_of_laws InterpretationLaws.complex).antiderivative_holds_of_no_integrals
 
 /-- 1.4.1 #57 where `c + d x ^ n` is positive. -/
@@ -143,9 +145,9 @@ def rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewriting
 
 def rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
-theorem rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingAwayFromBranchCuts.heads rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingAwayFromBranchCuts.heads])
+theorem rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingAwayFromBranchCuts.heads rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide)) fun E _ env hcs t hF hD => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   have c0 := (L.conditionHoldsWithPowers_iff_conditionHolds env _).1 (hcs _ (List.mem_of_getElem? (i := 0) rfl))
@@ -204,6 +206,9 @@ theorem rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewri
   · filter_upwards [hp, hD] with v h1 h2 using (key _ h2 h1).2.2.1
   · rw [(key _ hD.self_of_nhds hp.self_of_nhds).2.2.2, ← mul_assoc]
     simpa [assignmentWithIntegralValues] using hΦ
+
+theorem rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingAwayFromBranchCuts_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingAwayFromBranchCuts.heads rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingAwayFromBranchCuts_holds_off_all_cuts
 
 theorem rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate_holds_real : rubi01_04_01Rule057FunctionTimesPowerOfQuotientOfBinomialByBinomialRewritingNondegenerate.HoldsForAllExponents .real := by
   refine InterpretationLaws.real.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_

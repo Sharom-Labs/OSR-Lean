@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedRules033To059
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.LinearCombinationPolynomials
 
@@ -74,7 +76,7 @@ private theorem x_power_times_polynomial_cubic_rewriting_holds {𝕜 : Type} [No
   generalize (c ^ 2 + -1 * c * d * x + d ^ 2 * x ^ 2) ^ k = B at *
   field_simp
 
-theorem rubi01_04_03Rule056XPowerTimesPolynomialTimesLinearPowerTimesCubicBinomialPowerRewritingAwayFromQuadraticZeros_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule056XPowerTimesPolynomialTimesLinearPowerTimesCubicBinomialPowerRewritingAwayFromQuadraticZeros.heads rubi01_04_03Rule056XPowerTimesPolynomialTimesLinearPowerTimesCubicBinomialPowerRewritingAwayFromQuadraticZeros .complex :=
+theorem rubi01_04_03Rule056XPowerTimesPolynomialTimesLinearPowerTimesCubicBinomialPowerRewritingAwayFromQuadraticZeros_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule056XPowerTimesPolynomialTimesLinearPowerTimesCubicBinomialPowerRewritingAwayFromQuadraticZeros.heads rubi01_04_03Rule056XPowerTimesPolynomialTimesLinearPowerTimesCubicBinomialPowerRewritingAwayFromQuadraticZeros .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [rubi01_04_03Rule056XPowerTimesPolynomialTimesLinearPowerTimesCubicBinomialPowerRewritingAwayFromQuadraticZeros.heads, rubi01_04_03Rule056XPowerTimesPolynomialTimesLinearPowerTimesCubicBinomialPowerRewriting.heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.denominator], fun E _ =>
     ⟨x_power_times_polynomial_cubic_rewriting_excluded_points_isolated (PolynomialLawsNearPoint.complexWithHeads E),
       x_power_times_polynomial_cubic_rewriting_holds (PolynomialLawsNearPoint.complexWithHeads E)⟩⟩
@@ -126,7 +128,7 @@ private theorem polynomial_cubic_rewriting_holds {𝕜 : Type} [NontriviallyNorm
   generalize (c ^ 2 + -1 * c * d * x + d ^ 2 * x ^ 2) ^ k = B at *
   field_simp
 
-theorem rubi01_04_03Rule057PolynomialTimesLinearPowerTimesCubicBinomialPowerRewritingAwayFromQuadraticZeros_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule057PolynomialTimesLinearPowerTimesCubicBinomialPowerRewritingAwayFromQuadraticZeros.heads rubi01_04_03Rule057PolynomialTimesLinearPowerTimesCubicBinomialPowerRewritingAwayFromQuadraticZeros .complex :=
+theorem rubi01_04_03Rule057PolynomialTimesLinearPowerTimesCubicBinomialPowerRewritingAwayFromQuadraticZeros_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule057PolynomialTimesLinearPowerTimesCubicBinomialPowerRewritingAwayFromQuadraticZeros.heads rubi01_04_03Rule057PolynomialTimesLinearPowerTimesCubicBinomialPowerRewritingAwayFromQuadraticZeros .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [rubi01_04_03Rule057PolynomialTimesLinearPowerTimesCubicBinomialPowerRewritingAwayFromQuadraticZeros.heads, rubi01_04_03Rule057PolynomialTimesLinearPowerTimesCubicBinomialPowerRewriting.heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.denominator], fun E _ =>
     ⟨polynomial_cubic_rewriting_excluded_points_isolated (PolynomialLawsNearPoint.complexWithHeads E),
       polynomial_cubic_rewriting_holds (PolynomialLawsNearPoint.complexWithHeads E)⟩⟩

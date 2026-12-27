@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_03.StatedRules012To022
 public import OSR.Toolkit.PolyLog
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutPolyLog
 import OSR.Toolkit.ElementaryDerivatives
@@ -178,8 +180,8 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- `rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction` over ℂ, off the branch cuts. -/
-theorem rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction.heads rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction.heads, Heads.polyLog])
+theorem rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction.heads rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction.heads, Heads.polyLog])
     (fun E _ => branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (x := "x") (by decide) fun env hcs t hF e he => by
       have hf := ne_zero_of_conditionHoldsWithPowers hcs "f" (by simp [rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction])
       have hg := ne_zero_of_conditionHoldsWithPowers hcs "g" (by simp [rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction])
@@ -206,8 +208,8 @@ theorem rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearP
       (PolyLogDerivativeLaws.complex_away_from_log_cut (hE.of_single_head (by simp [rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction.heads]))) one_sub_mem_polyLogPlane
 
 /-- `rubi03_02_03Rule014PolylogOfQuotientOfLinearByLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction` over ℂ, off the branch cuts. -/
-theorem rubi03_02_03Rule014PolylogOfQuotientOfLinearByLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_03Rule014PolylogOfQuotientOfLinearByLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction.heads rubi03_02_03Rule014PolylogOfQuotientOfLinearByLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_03Rule014PolylogOfQuotientOfLinearByLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction.heads, Heads.polyLog])
+theorem rubi03_02_03Rule014PolylogOfQuotientOfLinearByLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_03Rule014PolylogOfQuotientOfLinearByLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction.heads rubi03_02_03Rule014PolylogOfQuotientOfLinearByLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_03Rule014PolylogOfQuotientOfLinearByLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction.heads, Heads.polyLog])
     (fun E _ => branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (x := "x") (by decide) fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have hf := ne_zero_of_conditionHoldsWithPowers hcs "f" (by simp [rubi03_02_03Rule014PolylogOfQuotientOfLinearByLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction])

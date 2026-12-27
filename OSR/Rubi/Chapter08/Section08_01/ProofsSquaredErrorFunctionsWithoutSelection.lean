@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_01.StatedRules001To024OfPowersOfErfErfcAndErfi
 public import OSR.Toolkit.ErrorIntegrals
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
@@ -51,7 +53,7 @@ theorem rubi08_01Rule016XPowerTimesErfSquaredReductionWithDenominatorConditions_
       (TrigAndExpLaws.realWithHeads E) (SignSymmetryLaws.real E)
     (ErfHeadHasItsMeaning.real (by simp [rubi08_01Rule016XPowerTimesErfSquaredReductionWithDenominatorConditions.heads, rubi08_01Rule016XPowerTimesErfSquaredReduction.heads]) hE)⟩
 
-theorem rubi08_01Rule016XPowerTimesErfSquaredReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule016XPowerTimesErfSquaredReductionWithDenominatorConditions.heads rubi08_01Rule016XPowerTimesErfSquaredReductionWithDenominatorConditions .complex :=
+theorem rubi08_01Rule016XPowerTimesErfSquaredReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule016XPowerTimesErfSquaredReductionWithDenominatorConditions.heads rubi08_01Rule016XPowerTimesErfSquaredReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule016XPowerTimesErfSquaredReductionWithDenominatorConditions.heads, rubi08_01Rule016XPowerTimesErfSquaredReduction.heads, Heads.erf], fun E hE => rubi08_01Rule016XPowerTimesErfSquaredReductionWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_01Rule016XPowerTimesErfSquaredReductionWithDenominatorConditions.heads, rubi08_01Rule016XPowerTimesErfSquaredReduction.heads]) hE)⟩
@@ -89,7 +91,7 @@ theorem rubi08_01Rule017XPowerTimesErfcSquaredReductionWithDenominatorConditions
       (TrigAndExpLaws.realWithHeads E) (SignSymmetryLaws.real E)
     (ErfcHeadHasItsMeaning.real (by simp [rubi08_01Rule017XPowerTimesErfcSquaredReductionWithDenominatorConditions.heads, rubi08_01Rule017XPowerTimesErfcSquaredReduction.heads]) hE)⟩
 
-theorem rubi08_01Rule017XPowerTimesErfcSquaredReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule017XPowerTimesErfcSquaredReductionWithDenominatorConditions.heads rubi08_01Rule017XPowerTimesErfcSquaredReductionWithDenominatorConditions .complex :=
+theorem rubi08_01Rule017XPowerTimesErfcSquaredReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_01Rule017XPowerTimesErfcSquaredReductionWithDenominatorConditions.heads rubi08_01Rule017XPowerTimesErfcSquaredReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_01Rule017XPowerTimesErfcSquaredReductionWithDenominatorConditions.heads, rubi08_01Rule017XPowerTimesErfcSquaredReduction.heads, Heads.erfc], fun E hE => rubi08_01Rule017XPowerTimesErfcSquaredReductionWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads
       E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfcHeadHasItsMeaning.complex (by simp [rubi08_01Rule017XPowerTimesErfcSquaredReductionWithDenominatorConditions.heads, rubi08_01Rule017XPowerTimesErfcSquaredReduction.heads]) hE)⟩

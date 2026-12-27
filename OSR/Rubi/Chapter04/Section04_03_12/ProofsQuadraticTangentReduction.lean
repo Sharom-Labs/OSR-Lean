@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_03_12.StatedRules001To010
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.AddedTerm
 import OSR.Toolkit.BranchCutDirect
@@ -62,8 +64,8 @@ def rubi04_03_12Rule005LinearTimesTanOfQuadraticReductionAwayFromBranchCuts : Ca
 def rubi04_03_12Rule005LinearTimesTanOfQuadraticReductionAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = 0`, `b = c = d = e = 1`, and `x = 0`. -/
-theorem rubi04_03_12Rule005LinearTimesTanOfQuadraticReductionAwayFromBranchCuts_holds_complex : rubi04_03_12Rule005LinearTimesTanOfQuadraticReductionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_03_12Rule005LinearTimesTanOfQuadraticReductionAwayFromBranchCuts.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_recurrence (by decide)
+theorem rubi04_03_12Rule005LinearTimesTanOfQuadraticReductionAwayFromBranchCuts_holds_complex : rubi04_03_12Rule005LinearTimesTanOfQuadraticReductionAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_03_12Rule005LinearTimesTanOfQuadraticReductionAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_recurrence (by decide)
     (by simp [AllHeadsHaveMeaning, rubi04_03_12Rule005LinearTimesTanOfQuadraticReductionAwayFromBranchCuts.heads]) ?_ ?_
   · intro E _
     refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t _ e he => ?_

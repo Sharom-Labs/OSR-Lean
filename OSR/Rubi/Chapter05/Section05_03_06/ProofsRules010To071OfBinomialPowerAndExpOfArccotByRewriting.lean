@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules019To040OfExpOfArctanTimesXPowersOrOfLinear
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules043To056OfExpOfArccot
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules058To071OfExpOfArccotAndPowersOfQuadraticBinomial
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.ConjugatePowers
 import OSR.Toolkit.CutResultLaws
@@ -54,8 +56,8 @@ theorem rubi05_03_06Rule010FunctionTimesBinomialPowerTimesExpOfArctanRewriting_b
       exact ⟨hasDerivAt_id' v, one_ne_zero⟩⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi05_03_06Rule010FunctionTimesBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule010FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule010FunctionTimesBinomialPowerTimesExpOfArctanRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule010FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads])
+theorem rubi05_03_06Rule010FunctionTimesBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule010FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule010FunctionTimesBinomialPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule010FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads])
     rubi05_03_06Rule010FunctionTimesBinomialPowerTimesExpOfArctanRewriting_branch_cuts_thin_complex fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   have L := InterpretationLaws.complexWithHeads E
@@ -111,8 +113,8 @@ theorem rubi05_03_06Rule051FunctionTimesLinearPowerTimesExpOfArccotRewriting_bra
       exact ⟨hasDerivAt_id' v, one_ne_zero⟩⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi05_03_06Rule051FunctionTimesLinearPowerTimesExpOfArccotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule051FunctionTimesLinearPowerTimesExpOfArccotRewriting.heads rubi05_03_06Rule051FunctionTimesLinearPowerTimesExpOfArccotRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule051FunctionTimesLinearPowerTimesExpOfArccotRewriting.heads])
+theorem rubi05_03_06Rule051FunctionTimesLinearPowerTimesExpOfArccotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule051FunctionTimesLinearPowerTimesExpOfArccotRewriting.heads rubi05_03_06Rule051FunctionTimesLinearPowerTimesExpOfArccotRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule051FunctionTimesLinearPowerTimesExpOfArccotRewriting.heads])
     rubi05_03_06Rule051FunctionTimesLinearPowerTimesExpOfArccotRewriting_branch_cuts_thin_complex fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   have L := InterpretationLaws.complexWithHeads E
@@ -161,8 +163,8 @@ theorem rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting_b
       exact ⟨hasDerivAt_id' v, one_ne_zero⟩⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads])
+theorem rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads])
     rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting_branch_cuts_thin_complex fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   have L := InterpretationLaws.complexWithHeads E
@@ -220,8 +222,8 @@ theorem rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewriting_branch_cuts_th
         simp [*]
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewriting.heads rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewriting.heads])
+theorem rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewriting.heads rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewriting.heads])
     rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewriting_branch_cuts_thin_complex fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   have L := InterpretationLaws.complexWithHeads E
@@ -275,8 +277,8 @@ theorem rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewriting_b
         simp [*]
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewriting.heads rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewriting.heads])
+theorem rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewriting.heads rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewriting.heads])
     rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewriting_branch_cuts_thin_complex fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   have L := InterpretationLaws.complexWithHeads E
@@ -317,8 +319,8 @@ theorem rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRe
       exact ⟨hasDerivAt_id' v, one_ne_zero⟩⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewriting.heads rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewriting.heads])
+theorem rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewriting.heads rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewriting.heads])
     rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewriting_branch_cuts_thin_complex fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   have L := InterpretationLaws.complexWithHeads E
@@ -366,8 +368,8 @@ theorem rubi05_03_06Rule071FunctionTimesBinomialPowerTimesExpOfArccotRewriting_b
       exact ⟨by simp [*], (hasDerivAt_const_add_div_sq 1 (1 * (env "a" ^ 2)⁻¹) v0).congr_of_eventuallyEq (.of_forall fun v => by simp only [mul_inv]; ring), neg_ne_zero.2 (mul_ne_zero (mul_ne_zero two_ne_zero (mul_ne_zero one_ne_zero (inv_ne_zero (pow_ne_zero 2 (left_ne_zero_of_mul w0))))) (inv_ne_zero (pow_ne_zero 3 v0)))⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi05_03_06Rule071FunctionTimesBinomialPowerTimesExpOfArccotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule071FunctionTimesBinomialPowerTimesExpOfArccotRewriting.heads rubi05_03_06Rule071FunctionTimesBinomialPowerTimesExpOfArccotRewriting .complex := by
-  refine holdsForAllExponentsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule071FunctionTimesBinomialPowerTimesExpOfArccotRewriting.heads])
+theorem rubi05_03_06Rule071FunctionTimesBinomialPowerTimesExpOfArccotRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule071FunctionTimesBinomialPowerTimesExpOfArccotRewriting.heads rubi05_03_06Rule071FunctionTimesBinomialPowerTimesExpOfArccotRewriting .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_one_integral_reduction_off_cuts (n := "I1") ⟨rfl, rfl, rfl, rfl⟩ rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule071FunctionTimesBinomialPowerTimesExpOfArccotRewriting.heads])
     rubi05_03_06Rule071FunctionTimesBinomialPowerTimesExpOfArccotRewriting_branch_cuts_thin_complex fun E hE env hc t hF => ?_
   have ht := hF.self_of_nhds
   have L := InterpretationLaws.complexWithHeads E

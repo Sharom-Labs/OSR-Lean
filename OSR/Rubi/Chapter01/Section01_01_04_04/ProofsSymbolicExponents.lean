@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_04_04.StatedRules001To011
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.SymbolicExponents
@@ -54,7 +56,7 @@ theorem rubi01_01_04_04Rule005XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSum
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_04_04Rule005XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumSubstitution.heads, Heads.greatestCommonDivisor], fun E hE => rubi01_01_04_04Rule005XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E)
     (hE Heads.greatestCommonDivisor (by simp [rubi01_01_04_04Rule005XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_01_04_04Rule005XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_04_04Rule005XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumSubstitution.heads rubi01_01_04_04Rule005XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumSubstitution .complex :=
+theorem rubi01_01_04_04Rule005XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_04_04Rule005XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumSubstitution.heads rubi01_01_04_04Rule005XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_04_04Rule005XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumSubstitution.heads, Heads.greatestCommonDivisor], fun E hE => rubi01_01_04_04Rule005XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E)
     (hE Heads.greatestCommonDivisor (by simp [rubi01_01_04_04Rule005XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumSubstitution.heads]) _ rfl)⟩
 

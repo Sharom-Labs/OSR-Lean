@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedRule038
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.HeadFree
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
@@ -106,8 +108,8 @@ def rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitut
 def rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAffineDomainOffCut.heads : List HeadSemantics := rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution.heads
 
 /-- Instance: `p = 0`, all other parameters `1`, at `x = 1`. -/
-theorem rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAffineDomainOffCut_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAffineDomainOffCut.heads rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAffineDomainOffCut .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+theorem rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAffineDomainOffCut_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAffineDomainOffCut.heads rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAffineDomainOffCut .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAffineDomainOffCut.heads, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution.heads, AllHeadsHaveMeaning]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -159,7 +161,7 @@ def rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitut
 def rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionIntegralAffineDomain.heads : List HeadSemantics := rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution.heads
 
 /-- Instance: `m = 0`, `v0 = v1 = -1`, `a = c = e = 2`, all others `1`, at `x = 0`. -/
-theorem rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionIntegralAffineDomain_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionIntegralAffineDomain.heads rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionIntegralAffineDomain .complex := by
+theorem rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionIntegralAffineDomain_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionIntegralAffineDomain.heads rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionIntegralAffineDomain .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionIntegralAffineDomain.heads, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers, CalculusRule.HoldsAwayFromExcludedPointsWithPowers,
     CalculusRule.HoldsForIntegrandWithPowers, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionIntegralAffineDomain, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution]
@@ -233,6 +235,6 @@ private theorem zero_affine_exponent_holds {𝕜 : Type} [RCLike 𝕜]
 theorem rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionZeroAffineExponent_holds_real : rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionZeroAffineExponent.HoldsForAllExponents .real := zero_affine_exponent_holds InterpretationLaws.real
 
 /-- The same instance works over ℂ. -/
-theorem rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionZeroAffineExponent_holds_complex : rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionZeroAffineExponent.HoldsForAllExponents .complex := zero_affine_exponent_holds InterpretationLaws.complex
+theorem rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionZeroAffineExponent_holds_complex : rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionZeroAffineExponent.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| zero_affine_exponent_holds InterpretationLaws.complex
 
 end OSR.Rubi

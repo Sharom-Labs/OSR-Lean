@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
 import Aesop.Frontend.Tactic
 import Aesop.Main
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01.Lemmas
 
 @[expose] public section
@@ -74,7 +76,7 @@ theorem rubi01_01_03_03Rule001TwoBinomialPowersUnevaluated_holds_of_laws (I : Fi
 theorem rubi01_01_03_03Rule001TwoBinomialPowersUnevaluated_holds_real : rubi01_01_03_03Rule001TwoBinomialPowersUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_03_03Rule001TwoBinomialPowersUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_03_03Rule001TwoBinomialPowersUnevaluated_holds_complex : rubi01_01_03_03Rule001TwoBinomialPowersUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_03Rule001TwoBinomialPowersUnevaluated_holds_complex : rubi01_01_03_03Rule001TwoBinomialPowersUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_03Rule001TwoBinomialPowersUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -120,7 +122,7 @@ theorem rubi01_01_03_03Rule002TwoBinomialPowersRewriting_holds_of_laws {𝕜 : T
 theorem rubi01_01_03_03Rule002TwoBinomialPowersRewriting_holds_real : rubi01_01_03_03Rule002TwoBinomialPowersRewriting.HoldsForAllExponents .real :=
   rubi01_01_03_03Rule002TwoBinomialPowersRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi01_01_03_03Rule002TwoBinomialPowersRewriting_holds_complex : rubi01_01_03_03Rule002TwoBinomialPowersRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_03Rule002TwoBinomialPowersRewriting_holds_complex : rubi01_01_03_03Rule002TwoBinomialPowersRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_03Rule002TwoBinomialPowersRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 end
@@ -171,7 +173,7 @@ theorem rubi01_01_03_03Rule003TwoBinomialPowersSubstitution_holds_of_laws (I : F
 theorem rubi01_01_03_03Rule003TwoBinomialPowersSubstitution_holds_real : rubi01_01_03_03Rule003TwoBinomialPowersSubstitution.HoldsForAllExponents .real :=
   rubi01_01_03_03Rule003TwoBinomialPowersSubstitution_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_03_03Rule003TwoBinomialPowersSubstitution_holds_complex : rubi01_01_03_03Rule003TwoBinomialPowersSubstitution.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_03Rule003TwoBinomialPowersSubstitution_holds_complex : rubi01_01_03_03Rule003TwoBinomialPowersSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_03Rule003TwoBinomialPowersSubstitution_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end

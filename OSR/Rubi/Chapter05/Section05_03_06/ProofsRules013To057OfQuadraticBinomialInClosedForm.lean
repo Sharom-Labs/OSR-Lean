@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.TrigReduction
@@ -51,8 +53,8 @@ theorem rubi05_03_06Rule013ExpOfArctanOverQuadraticBinomialClosedForm_holds_real
       (rubi05_03_06Rule013ExpOfArctanOverQuadraticBinomialClosedForm_holds_of_laws (InterpretationLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)).antiderivative_holds_of_no_integrals⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi05_03_06Rule013ExpOfArctanOverQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule013ExpOfArctanOverQuadraticBinomialClosedForm.heads rubi05_03_06Rule013ExpOfArctanOverQuadraticBinomialClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule013ExpOfArctanOverQuadraticBinomialClosedForm.heads])
+theorem rubi05_03_06Rule013ExpOfArctanOverQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule013ExpOfArctanOverQuadraticBinomialClosedForm.heads rubi05_03_06Rule013ExpOfArctanOverQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule013ExpOfArctanOverQuadraticBinomialClosedForm.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ =>
       (rubi05_03_06Rule013ExpOfArctanOverQuadraticBinomialClosedForm_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)).antiderivative_holds_of_no_integrals
@@ -91,8 +93,8 @@ theorem rubi05_03_06Rule057ExpOfArccotOverQuadraticBinomialClosedForm_holds_real
       (rubi05_03_06Rule057ExpOfArccotOverQuadraticBinomialClosedForm_holds_of_laws (InterpretationLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)).antiderivative_holds_of_no_integrals⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi05_03_06Rule057ExpOfArccotOverQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule057ExpOfArccotOverQuadraticBinomialClosedForm.heads rubi05_03_06Rule057ExpOfArccotOverQuadraticBinomialClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule057ExpOfArccotOverQuadraticBinomialClosedForm.heads])
+theorem rubi05_03_06Rule057ExpOfArccotOverQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule057ExpOfArccotOverQuadraticBinomialClosedForm.heads rubi05_03_06Rule057ExpOfArccotOverQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule057ExpOfArccotOverQuadraticBinomialClosedForm.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ =>
       (rubi05_03_06Rule057ExpOfArccotOverQuadraticBinomialClosedForm_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)).antiderivative_holds_of_no_integrals

@@ -73,11 +73,11 @@ theorem cubic_square_root_four_positive_printed_form_cuts_are_thin (E : HeadInte
 
 theorem cubic_square_root_four_positive_printed_form_holds_away_from_branch_cuts {r : CalculusRule} (hs : r.shape = .antideriv) (hx : r.x = "x") (hb : r.body = cubicSquareRootFourIntegrand)
     (hr : r.result = cubicSquareRootFourPositivePrintedForm) (hc : r.conditions = cubicSquareRootFourPositivePrintedConditions) (he : r.excluded = []) (ho : r.offCutComplex = cubicSquareRootFourPositiveCuts) :
-    r.HoldsForAllExponentsWithHeads [] .complex := by
+    r.HoldsOffAllCutsWithHeads [] .complex := by
   cases r
   dsimp only at hs hx hb hr hc he ho
   subst hs hx hb hr hc he ho
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [cubicSquareRootFourPositiveCuts]) (by simp [AllHeadsHaveMeaning])
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [cubicSquareRootFourPositiveCuts]) (by simp [AllHeadsHaveMeaning])
     cubic_square_root_four_positive_printed_form_cuts_are_thin fun E env hc t hF hC => ?_
   simp only [cubicSquareRootFourPositivePrintedConditions, cubicSquareRootFourPositiveConditions, cubicSquareRootFourIntegrand, cubicSquareRootFourPositivePrintedForm, cubicSquareRootFourPositiveCuts, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -157,11 +157,11 @@ theorem cubic_square_root_four_negative_printed_form_cuts_are_thin (E : HeadInte
 
 theorem cubic_square_root_four_negative_printed_form_holds_away_from_branch_cuts {r : CalculusRule} (hs : r.shape = .antideriv) (hx : r.x = "x") (hb : r.body = cubicSquareRootFourIntegrand)
     (hr : r.result = cubicSquareRootFourNegativePrintedForm) (hc : r.conditions = cubicSquareRootFourNegativePrintedConditions) (he : r.excluded = []) (ho : r.offCutComplex = cubicSquareRootFourNegativeCuts) :
-    r.HoldsForAllExponentsWithHeads [] .complex := by
+    r.HoldsOffAllCutsWithHeads [] .complex := by
   cases r
   dsimp only at hs hx hb hr hc he ho
   subst hs hx hb hr hc he ho
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [cubicSquareRootFourNegativeCuts]) (by simp [AllHeadsHaveMeaning])
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [cubicSquareRootFourNegativeCuts]) (by simp [AllHeadsHaveMeaning])
     cubic_square_root_four_negative_printed_form_cuts_are_thin fun E env hc t hF hC => ?_
   simp only [cubicSquareRootFourNegativePrintedConditions, cubicSquareRootFourNegativeConditions, cubicSquareRootFourIntegrand, cubicSquareRootFourNegativePrintedForm, cubicSquareRootFourNegativeCuts, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢

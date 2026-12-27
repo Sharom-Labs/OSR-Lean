@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.FractionalRoots
 import OSR.Toolkit.PowerSubstitution
@@ -25,7 +27,7 @@ def rubi01_01_03_03Rule039FourthRootOfQuarticBinomialOverQuarticBinomialSubstitu
       (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.pow (.var "x") (.int 4))))) (.int (-1)))] }
 
 /-- Instance: `a=-1`, `b=c=d=1`, at `x=2`; the printed normalization takes a root on its cut. -/
-theorem rubi01_01_03_03Rule039FourthRootOfQuarticBinomialOverQuarticBinomialSubstitutionInverseRadicand_holds_complex : rubi01_01_03_03Rule039FourthRootOfQuarticBinomialOverQuarticBinomialSubstitutionInverseRadicand.HoldsForAllExponents .complex := by
+theorem rubi01_01_03_03Rule039FourthRootOfQuarticBinomialOverQuarticBinomialSubstitutionInverseRadicand_holds_complex : rubi01_01_03_03Rule039FourthRootOfQuarticBinomialOverQuarticBinomialSubstitutionInverseRadicand.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine InterpretationLaws.complex.substitution_holds_of_symbolicDerivative_without_factor
     (derivative% (ruleForSubstitutionVariable rubi01_01_03_03Rule039FourthRootOfQuarticBinomialOverQuarticBinomialSubstitutionInverseRadicand))
     (derivative% (ruleForSubstitutedIntegrand rubi01_01_03_03Rule039FourthRootOfQuarticBinomialOverQuarticBinomialSubstitutionInverseRadicand)) rfl rfl (by decide) fun env hc t hF _ => ?_

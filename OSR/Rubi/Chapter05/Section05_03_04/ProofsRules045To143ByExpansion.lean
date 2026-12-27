@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules007To163AndUnreleasedRules148To161
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanByParts
 import OSR.Toolkit.ArctanLogarithm
 import OSR.Toolkit.ErrorIntegrals
@@ -53,8 +55,8 @@ theorem Section05_03_04.one_sub_I_mul_mem_slitPlane {E : HeadInterpretation ℂ}
     exact neg_ne_zero.2 h3
 
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value, over ℂ. -/
-theorem rubi05_03_04Rule045ArctanOverQuadraticBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule045ArctanOverQuadraticBinomialExpansion.heads rubi05_03_04Rule045ArctanOverQuadraticBinomialExpansion .complex := by
-  refine holdsForAllExponentsWithHeads_halfImaginaryUnitTimesDifference (by decide) (by decide) rfl rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule045ArctanOverQuadraticBinomialExpansion.heads, Heads.imaginaryUnit])
+theorem rubi05_03_04Rule045ArctanOverQuadraticBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule045ArctanOverQuadraticBinomialExpansion.heads rubi05_03_04Rule045ArctanOverQuadraticBinomialExpansion .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_halfImaginaryUnitTimesDifference (by decide) (by decide) rfl rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule045ArctanOverQuadraticBinomialExpansion.heads, Heads.imaginaryUnit])
     (by simp [rubi05_03_04Rule045ArctanOverQuadraticBinomialExpansion.heads]) (fun E hE => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => ?_) fun E hi hi' env hd hcut => ?_
   · obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_04Rule045ArctanOverQuadraticBinomialExpansion.heads) (by simp [rubi05_03_04Rule045ArctanOverQuadraticBinomialExpansion.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -89,8 +91,8 @@ theorem rubi05_03_04Rule045ArctanOverQuadraticBinomialExpansion_holds_complex : 
     exact ⟨by simpa [hi', x0] using g1, by simpa [hi', x0] using g2, by rw [e]; ring⟩
 
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value, over ℂ. -/
-theorem rubi05_03_04Rule046ArccotOverQuadraticBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule046ArccotOverQuadraticBinomialExpansion.heads rubi05_03_04Rule046ArccotOverQuadraticBinomialExpansion .complex := by
-  refine holdsForAllExponentsWithHeads_halfImaginaryUnitTimesDifference (by decide) (by decide) rfl rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule046ArccotOverQuadraticBinomialExpansion.heads, Heads.imaginaryUnit])
+theorem rubi05_03_04Rule046ArccotOverQuadraticBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule046ArccotOverQuadraticBinomialExpansion.heads rubi05_03_04Rule046ArccotOverQuadraticBinomialExpansion .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_halfImaginaryUnitTimesDifference (by decide) (by decide) rfl rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule046ArccotOverQuadraticBinomialExpansion.heads, Heads.imaginaryUnit])
     (by simp [rubi05_03_04Rule046ArccotOverQuadraticBinomialExpansion.heads]) (fun E hE => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => ?_) fun E hi hi' env hd hcut => ?_
   · obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_04Rule046ArccotOverQuadraticBinomialExpansion.heads) (by simp [rubi05_03_04Rule046ArccotOverQuadraticBinomialExpansion.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -122,8 +124,8 @@ theorem rubi05_03_04Rule046ArccotOverQuadraticBinomialExpansion_holds_complex : 
     exact ⟨by simpa [hi', x0, w0] using g1, by simpa [hi', x0, w0] using g2, by rw [e]; ring⟩
 
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value, over ℂ. -/
-theorem rubi05_03_04Rule140ArctanOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule140ArctanOverBinomialExpansion.heads rubi05_03_04Rule140ArctanOverBinomialExpansion .complex := by
-  refine holdsForAllExponentsWithHeads_halfImaginaryUnitTimesDifference (by decide) (by decide) rfl rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule140ArctanOverBinomialExpansion.heads, Heads.imaginaryUnit])
+theorem rubi05_03_04Rule140ArctanOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule140ArctanOverBinomialExpansion.heads rubi05_03_04Rule140ArctanOverBinomialExpansion .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_halfImaginaryUnitTimesDifference (by decide) (by decide) rfl rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule140ArctanOverBinomialExpansion.heads, Heads.imaginaryUnit])
     (by simp [rubi05_03_04Rule140ArctanOverBinomialExpansion.heads]) (fun E hE => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => ?_) fun E hi hi' env hd hcut => ?_
   · obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_04Rule140ArctanOverBinomialExpansion.heads) (by simp [rubi05_03_04Rule140ArctanOverBinomialExpansion.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -158,8 +160,8 @@ theorem rubi05_03_04Rule140ArctanOverBinomialExpansion_holds_complex : CalculusR
     exact ⟨by simpa [hi', x0] using g1, by simpa [hi', x0] using g2, by rw [e]; ring⟩
 
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value, over ℂ. -/
-theorem rubi05_03_04Rule141ArccotOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule141ArccotOverBinomialExpansion.heads rubi05_03_04Rule141ArccotOverBinomialExpansion .complex := by
-  refine holdsForAllExponentsWithHeads_halfImaginaryUnitTimesDifference (by decide) (by decide) rfl rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule141ArccotOverBinomialExpansion.heads, Heads.imaginaryUnit])
+theorem rubi05_03_04Rule141ArccotOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule141ArccotOverBinomialExpansion.heads rubi05_03_04Rule141ArccotOverBinomialExpansion .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_halfImaginaryUnitTimesDifference (by decide) (by decide) rfl rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule141ArccotOverBinomialExpansion.heads, Heads.imaginaryUnit])
     (by simp [rubi05_03_04Rule141ArccotOverBinomialExpansion.heads]) (fun E hE => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => ?_) fun E hi hi' env hd hcut => ?_
   · obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_04Rule141ArccotOverBinomialExpansion.heads) (by simp [rubi05_03_04Rule141ArccotOverBinomialExpansion.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -191,8 +193,8 @@ theorem rubi05_03_04Rule141ArccotOverBinomialExpansion_holds_complex : CalculusR
     exact ⟨by simpa [hi', x0, w0] using g1, by simpa [hi', x0, w0] using g2, by rw [e]; ring⟩
 
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value, over ℂ. -/
-theorem rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansion.heads rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansion .complex := by
-  refine holdsForAllExponentsWithHeads_halfImaginaryUnitTimesDifference (by decide) (by decide) rfl rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansion.heads, Heads.imaginaryUnit])
+theorem rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansion.heads rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansion .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_halfImaginaryUnitTimesDifference (by decide) (by decide) rfl rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansion.heads, Heads.imaginaryUnit])
     (by simp [rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansion.heads]) (fun E hE => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => ?_) fun E hi hi' env hd hcut => ?_
   · obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansion.heads) (by simp [rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansion.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
@@ -240,8 +242,8 @@ theorem rubi05_03_04Rule142LogOfXPowerTimesArctanOfXPowerOverXExpansion_holds_co
     exact ⟨by simpa [hi', x0, hx, hl] using g1, by simpa [hi', x0, hx, hl] using g2, by rw [e]; ring⟩
 
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value, over ℂ. -/
-theorem rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansion.heads rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansion .complex := by
-  refine holdsForAllExponentsWithHeads_halfImaginaryUnitTimesDifference (by decide) (by decide) rfl rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansion.heads, Heads.imaginaryUnit])
+theorem rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansion.heads rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansion .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_halfImaginaryUnitTimesDifference (by decide) (by decide) rfl rfl (by simp [AllHeadsHaveMeaning, rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansion.heads, Heads.imaginaryUnit])
     (by simp [rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansion.heads]) (fun E hE => branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env hc => ?_) fun E hi hi' env hd hcut => ?_
   · obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansion.heads) (by simp [rubi05_03_04Rule143LogOfXPowerTimesArccotOfXPowerOverXExpansion.heads]) hE
     replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi

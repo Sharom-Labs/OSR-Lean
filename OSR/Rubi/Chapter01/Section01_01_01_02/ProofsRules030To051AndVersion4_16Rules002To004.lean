@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.RootsOfRealSum
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
 import OSR.SymbolicDerivative.ComplexInverseFunctions
@@ -58,7 +60,7 @@ theorem rubi01_01_01_02Version4_16Rule004TwoLinearPowersClosedForm_holds_of_laws
 theorem rubi01_01_01_02Version4_16Rule004TwoLinearPowersClosedForm_holds_real : rubi01_01_01_02Version4_16Rule004TwoLinearPowersClosedForm.HoldsForAllExponents .real :=
   rubi01_01_01_02Version4_16Rule004TwoLinearPowersClosedForm_holds_of_laws FieldInterpretation.real FractionalPower.PowerExtension.real FractionalPower.PowerDerivativeLaws.real
 
-theorem rubi01_01_01_02Version4_16Rule004TwoLinearPowersClosedForm_holds_complex : rubi01_01_01_02Version4_16Rule004TwoLinearPowersClosedForm.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_02Version4_16Rule004TwoLinearPowersClosedForm_holds_complex : rubi01_01_01_02Version4_16Rule004TwoLinearPowersClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_02Version4_16Rule004TwoLinearPowersClosedForm_holds_of_laws FieldInterpretation.complex FractionalPower.PowerExtension.complex FractionalPower.PowerDerivativeLaws.complex
 
 end
@@ -402,7 +404,7 @@ theorem rubi01_01_01_02Rule031OneOverProductOfSqrtXAndSqrtLinearSubstitution_hol
   rubi01_01_01_02Rule031OneOverProductOfSqrtXAndSqrtLinearSubstitution_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
     Section01_01_01_02.real_root_sq_and_hasDerivAt Section01_01_01_02.real_eventually_rootDefined_and_root_ne_zero
 
-theorem rubi01_01_01_02Rule031OneOverProductOfSqrtXAndSqrtLinearSubstitution_holds_complex : rubi01_01_01_02Rule031OneOverProductOfSqrtXAndSqrtLinearSubstitution.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_02Rule031OneOverProductOfSqrtXAndSqrtLinearSubstitution_holds_complex : rubi01_01_01_02Rule031OneOverProductOfSqrtXAndSqrtLinearSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_02Rule031OneOverProductOfSqrtXAndSqrtLinearSubstitution_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Section01_01_01_02.complex_root_sq_and_hasDerivAt Section01_01_01_02.complex_eventually_rootDefined_and_root_ne_zero
 
@@ -417,7 +419,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi01_01_01_02Rule051TwoLinearPowersSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_01_02Rule051TwoLinearPowersSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi01_01_01_02Rule051TwoLinearPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_01_02Rule051TwoLinearPowersSubstitution .complex :=
+theorem rubi01_01_01_02Rule051TwoLinearPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_01_02Rule051TwoLinearPowersSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
@@ -452,7 +454,7 @@ theorem rubi01_01_01_02Rule030OneOverTwoSqrtsOfLinearRewriting_holds_of_laws [Ch
 
 theorem rubi01_01_01_02Rule030OneOverTwoSqrtsOfLinearRewriting_holds_real : rubi01_01_01_02Rule030OneOverTwoSqrtsOfLinearRewriting.HoldsForAllExponents .real := rubi01_01_01_02Rule030OneOverTwoSqrtsOfLinearRewriting_holds_of_laws InterpretationLawsNearPoint.real RootMulLawWhenSumIsReal.real
 
-theorem rubi01_01_01_02Rule030OneOverTwoSqrtsOfLinearRewriting_holds_complex : rubi01_01_01_02Rule030OneOverTwoSqrtsOfLinearRewriting.HoldsForAllExponents .complex := rubi01_01_01_02Rule030OneOverTwoSqrtsOfLinearRewriting_holds_of_laws InterpretationLawsNearPoint.complex RootMulLawWhenSumIsReal.complex
+theorem rubi01_01_01_02Rule030OneOverTwoSqrtsOfLinearRewriting_holds_complex : rubi01_01_01_02Rule030OneOverTwoSqrtsOfLinearRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_01_02Rule030OneOverTwoSqrtsOfLinearRewriting_holds_of_laws InterpretationLawsNearPoint.complex RootMulLawWhenSumIsReal.complex
 
 end
 
@@ -559,8 +561,8 @@ private theorem rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearT
       exact dA
 
 /-- Instance: `a = 2`, `b = c = d = 1`, at `x = 0`. -/
-theorem rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads])
+theorem rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_holds_off_all_cuts : rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.HoldsOffAllCutsWithHeads rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads])
     (fun E _ => rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_thin E) fun E _ env hc t hF hC => ?_
   simp only [rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts, rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc,
     forall_eq_or_imp, forall_eq] at hc hF hC ⊢

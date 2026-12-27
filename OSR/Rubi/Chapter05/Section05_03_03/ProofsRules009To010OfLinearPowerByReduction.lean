@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_03.StatedRules001To022
 public import OSR.Toolkit.NonzeroFactors
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter05.Section05_03_03.ProofsRules009To022OfLinearPowerByReduction
 import OSR.Toolkit.BranchCutShapes
@@ -39,8 +41,8 @@ theorem rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopy_holds
 
 /-- Off the branch cuts, over ℂ. -/
 theorem rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopy_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopy.heads rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopy .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopy.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopy.heads rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopy .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopy.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopy_holds_of_laws _ _ (InterpretationLaws.complex_away_from_log_cut E).pow (ArctanDerivativeLaws.complex_away_from_log_cut E) (.complex_away_from_log_cut E)
 
@@ -59,8 +61,8 @@ theorem rubi05_03_03Rule010LinearPowerTimesLinearInArccotReduction_holds_real : 
     rubi05_03_03Rule010LinearPowerTimesLinearInArccotReduction_holds_of_laws _ _ (PowerDerivativeLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E) (.realWithHeads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi05_03_03Rule010LinearPowerTimesLinearInArccotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule010LinearPowerTimesLinearInArccotReduction.heads rubi05_03_03Rule010LinearPowerTimesLinearInArccotReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule010LinearPowerTimesLinearInArccotReduction.heads])
+theorem rubi05_03_03Rule010LinearPowerTimesLinearInArccotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule010LinearPowerTimesLinearInArccotReduction.heads rubi05_03_03Rule010LinearPowerTimesLinearInArccotReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule010LinearPowerTimesLinearInArccotReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi05_03_03Rule010LinearPowerTimesLinearInArccotReduction_holds_of_laws _ _ (InterpretationLaws.complex_away_from_log_cut E).pow (ArctanDerivativeLaws.complex_away_from_log_cut E) (.complex_away_from_log_cut E)
 

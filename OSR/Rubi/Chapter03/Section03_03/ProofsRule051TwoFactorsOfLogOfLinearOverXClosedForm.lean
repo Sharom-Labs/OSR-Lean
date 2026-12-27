@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules003To058
 public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.PolyLog
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutPolyLog
 import OSR.Toolkit.BranchCutResult
@@ -65,8 +67,8 @@ theorem Section03_03.hasDerivAt_polyLog_antiderivative_of_log_mul_log {X A B Y R
   ring
 
 /-- RUBI 3.3 #41, over ℂ off the branch cuts of the seven logarithms in the result. -/
-theorem rubi03_03Rule051TwoFactorsOfLogOfLinearOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule051TwoFactorsOfLogOfLinearOverXClosedForm.heads rubi03_03Rule051TwoFactorsOfLogOfLinearOverXClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule051TwoFactorsOfLogOfLinearOverXClosedForm.heads, Heads.polyLog])
+theorem rubi03_03Rule051TwoFactorsOfLogOfLinearOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule051TwoFactorsOfLogOfLinearOverXClosedForm.heads rubi03_03Rule051TwoFactorsOfLogOfLinearOverXClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule051TwoFactorsOfLogOfLinearOverXClosedForm.heads, Heads.polyLog])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF => ?_) fun E hE env hcs t hF hcut => ?_
   · have K := PowerDerivativeLaws.complexWithHeads E
     simp [rubi03_03Rule051TwoFactorsOfLogOfLinearOverXClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one] at hcs hF

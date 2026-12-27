@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter05.Section05_03_07.ProofsRule018XPowerTimesArccotOfQuotientOfXBySqrtQuadraticBinomialReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules001To002WithArccotOrArctanOfBinomialByReduction -- shake: keep (proof discovery)
@@ -126,8 +128,8 @@ theorem rubi05_03_07Rule015ArctanOfQuotientOfXBySqrtQuadraticBinomialOverXReduct
       exact ⟨fun _ => 1, .of_forall fun v => ⟨hasDerivAt_id' v, one_ne_zero⟩⟩
 
 /-- Off the branch cuts of `arctan` and of the logarithm in the result. -/
-theorem rubi05_03_07Rule015ArctanOfQuotientOfXBySqrtQuadraticBinomialOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule015ArctanOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads rubi05_03_07Rule015ArctanOfQuotientOfXBySqrtQuadraticBinomialOverXReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule015ArctanOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads])
+theorem rubi05_03_07Rule015ArctanOfQuotientOfXBySqrtQuadraticBinomialOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule015ArctanOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads rubi05_03_07Rule015ArctanOfQuotientOfXBySqrtQuadraticBinomialOverXReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule015ArctanOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads])
     (fun E _ => rubi05_03_07Rule015ArctanOfQuotientOfXBySqrtQuadraticBinomialOverXReduction_branch_cuts_thin_complex E) fun E _ env hc t hF => ?_
   have ht := hF.self_of_nhds
   simp only [rubi05_03_07Rule015ArctanOfQuotientOfXBySqrtQuadraticBinomialOverXReduction, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc ht ⊢
@@ -154,8 +156,8 @@ theorem rubi05_03_07Rule016ArccotOfQuotientOfXBySqrtQuadraticBinomialOverXReduct
       exact ⟨fun _ => 1, .of_forall fun v => ⟨hasDerivAt_id' v, one_ne_zero⟩⟩
 
 /-- Off the branch cuts of `arctan` and of the logarithm in the result. -/
-theorem rubi05_03_07Rule016ArccotOfQuotientOfXBySqrtQuadraticBinomialOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule016ArccotOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads rubi05_03_07Rule016ArccotOfQuotientOfXBySqrtQuadraticBinomialOverXReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule016ArccotOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads])
+theorem rubi05_03_07Rule016ArccotOfQuotientOfXBySqrtQuadraticBinomialOverXReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule016ArccotOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads rubi05_03_07Rule016ArccotOfQuotientOfXBySqrtQuadraticBinomialOverXReduction .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule016ArccotOfQuotientOfXBySqrtQuadraticBinomialOverXReduction.heads])
     (fun E _ => rubi05_03_07Rule016ArccotOfQuotientOfXBySqrtQuadraticBinomialOverXReduction_branch_cuts_thin_complex E) fun E _ env hc t hF => ?_
   have ht := hF.self_of_nhds
   simp only [rubi05_03_07Rule016ArccotOfQuotientOfXBySqrtQuadraticBinomialOverXReduction, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc ht ⊢
@@ -208,8 +210,8 @@ theorem rubi05_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanOfQuoti
         mul_ne_zero hc.2 (inv_ne_zero r0)⟩
 
 /-- Off the branch cuts of `arctan` and of the logarithm in the result. -/
-theorem rubi05_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanOfQuotientOfXBySqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanOfQuotientOfXBySqrtQuadraticBinomialClosedForm.heads rubi05_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanOfQuotientOfXBySqrtQuadraticBinomialClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanOfQuotientOfXBySqrtQuadraticBinomialClosedForm.heads]) (fun E _ => rubi05_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanOfQuotientOfXBySqrtQuadraticBinomialClosedForm_branch_cuts_thin_complex E)
+theorem rubi05_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanOfQuotientOfXBySqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanOfQuotientOfXBySqrtQuadraticBinomialClosedForm.heads rubi05_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanOfQuotientOfXBySqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanOfQuotientOfXBySqrtQuadraticBinomialClosedForm.heads]) (fun E _ => rubi05_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanOfQuotientOfXBySqrtQuadraticBinomialClosedForm_branch_cuts_thin_complex E)
     fun E _ env hc t hF => ?_
   simp only [rubi05_03_07Rule019OneOverProductOfSqrtQuadraticBinomialAndArctanOfQuotientOfXBySqrtQuadraticBinomialClosedForm, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢
@@ -245,8 +247,8 @@ theorem rubi05_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccotOfQuoti
         mul_ne_zero (neg_ne_zero.2 hc.2) (inv_ne_zero r0)⟩
 
 /-- Off the branch cuts of `arctan` and of the logarithm in the result. -/
-theorem rubi05_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccotOfQuotientOfXBySqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccotOfQuotientOfXBySqrtQuadraticBinomialClosedForm.heads rubi05_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccotOfQuotientOfXBySqrtQuadraticBinomialClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccotOfQuotientOfXBySqrtQuadraticBinomialClosedForm.heads]) (fun E _ => rubi05_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccotOfQuotientOfXBySqrtQuadraticBinomialClosedForm_branch_cuts_thin_complex E)
+theorem rubi05_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccotOfQuotientOfXBySqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccotOfQuotientOfXBySqrtQuadraticBinomialClosedForm.heads rubi05_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccotOfQuotientOfXBySqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccotOfQuotientOfXBySqrtQuadraticBinomialClosedForm.heads]) (fun E _ => rubi05_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccotOfQuotientOfXBySqrtQuadraticBinomialClosedForm_branch_cuts_thin_complex E)
     fun E _ env hc t hF => ?_
   simp only [rubi05_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccotOfQuotientOfXBySqrtQuadraticBinomialClosedForm, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢

@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.CosineSineSum
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.SamplePythagoreanTriple
@@ -82,7 +84,7 @@ theorem rubi04_01_06Rule019OneOverThreeHalvesPowerOfLinearInCosAndSinReduction_h
 
 theorem rubi04_01_06Rule019OneOverThreeHalvesPowerOfLinearInCosAndSinReduction_holds_real : rubi04_01_06Rule019OneOverThreeHalvesPowerOfLinearInCosAndSinReduction.HoldsForAllExponents .real := rubi04_01_06Rule019OneOverThreeHalvesPowerOfLinearInCosAndSinReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_01_06Rule019OneOverThreeHalvesPowerOfLinearInCosAndSinReduction_holds_complex : rubi04_01_06Rule019OneOverThreeHalvesPowerOfLinearInCosAndSinReduction.HoldsForAllExponents .complex := rubi04_01_06Rule019OneOverThreeHalvesPowerOfLinearInCosAndSinReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi04_01_06Rule019OneOverThreeHalvesPowerOfLinearInCosAndSinReduction_holds_complex : rubi04_01_06Rule019OneOverThreeHalvesPowerOfLinearInCosAndSinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_06Rule019OneOverThreeHalvesPowerOfLinearInCosAndSinReduction_holds_of_laws InterpretationLaws.complex
 
 end
 
@@ -191,7 +193,7 @@ def rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution.heads : List HeadSema
 
 /-- Instance: `a = b = e = 1`, `c = I`, `d = 0`, at `x = 0`.
 The radicand is `2` and the linear trigonometric term is `1`. -/
-theorem rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution.heads rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution .complex := by
+theorem rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution.heads rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution.heads], fun E _ => ?_⟩
   have K := PowerDerivativeLaws.complexWithHeads E
   intro env hc t hF
@@ -208,7 +210,7 @@ def rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution.heads : List H
 
 /-- Instance: `a = b = e = 1`, `c = I`, `d = 0`, at `x = 0`.
 The radicand is `2` and the linear trigonometric term is `1`. -/
-theorem rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution.heads rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution .complex := by
+theorem rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution.heads rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution.heads], fun E _ => ?_⟩
   have K := PowerDerivativeLaws.complexWithHeads E
   intro env hc t hF
@@ -227,7 +229,7 @@ def rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedForm.heads : List HeadSemant
 
 /-- Instance: `a = b = e = 1`, `c = I`, `d = 0`, at `x = 0`.
 The radicand is `2` and the linear trigonometric term is `1`. -/
-theorem rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedForm.heads rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedForm .complex := by
+theorem rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedForm.heads rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedForm .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedForm.heads], fun E _ => ?_⟩
   have K := PowerDerivativeLaws.complexWithHeads E
   intro env hc t hF
@@ -290,7 +292,7 @@ theorem rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedFormNondegenerate_holds_
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedFormNondegenerate.heads], fun E _ =>
     ⟨rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedFormNondegenerate_excluded_points_isolated (InterpretationLaws.realWithHeads E), rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedFormNondegenerate_holds_of_laws (InterpretationLaws.realWithHeads E) (inverseFunctionDerivativeLaws_realWithHeads E)⟩⟩
 
-theorem rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedFormNondegenerate.heads rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedFormNondegenerate .complex :=
+theorem rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedFormNondegenerate.heads rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedFormNondegenerate.heads], fun E _ =>
     ⟨rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedFormNondegenerate_excluded_points_isolated (InterpretationLaws.complexWithHeads E), rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedFormNondegenerate_holds_of_laws (InterpretationLaws.complexWithHeads E) (inverseFunctionDerivativeLaws_complexWithHeads E)⟩⟩
 

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsSquareQuarticAbsoluteValue
 public import OSR.Toolkit.MagnitudePowerTransfer
 import Mathlib.Analysis.Complex.OpenMapping
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteRatios
 import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.SubstitutionDomain
@@ -38,7 +40,7 @@ def rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansionRati
 
 theorem rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansionRationalForm_holds_complex :
     rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansionRationalForm.HoldsForAllExponentsWithHeads
-      rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansionRationalForm.heads .complex := by
+      rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansionRationalForm.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansionRationalForm.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.reduction_holds_of_factor_values_near (by decide) fun env hc t hF => ?_

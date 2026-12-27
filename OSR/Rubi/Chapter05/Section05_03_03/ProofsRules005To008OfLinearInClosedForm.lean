@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_03.StatedRules005To008
 public import OSR.Toolkit.BranchCutLogarithm
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ArctanLinear
@@ -84,8 +86,8 @@ theorem rubi05_03_03Rule005SquareOfLinearInArctanOverLinearClosedForm_result_has
   · field_simp
 
 /-- RUBI 5.3.3 #5, over ℂ off the branch cuts of the arctangent and of the logarithms in the result. -/
-theorem rubi05_03_03Rule005SquareOfLinearInArctanOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule005SquareOfLinearInArctanOverLinearClosedForm.heads rubi05_03_03Rule005SquareOfLinearInArctanOverLinearClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule005SquareOfLinearInArctanOverLinearClosedForm.heads, Heads.imaginaryUnit, Heads.polyLog])
+theorem rubi05_03_03Rule005SquareOfLinearInArctanOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule005SquareOfLinearInArctanOverLinearClosedForm.heads rubi05_03_03Rule005SquareOfLinearInArctanOverLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule005SquareOfLinearInArctanOverLinearClosedForm.heads, Heads.imaginaryUnit, Heads.polyLog])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
       have hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I ∧
@@ -180,8 +182,8 @@ theorem rubi05_03_03Rule006SquareOfLinearInArccotOverLinearClosedForm_result_has
   · field_simp
 
 /-- RUBI 5.3.3 #6, over ℂ off the branch cuts of the arctangent and of the logarithms in the result. -/
-theorem rubi05_03_03Rule006SquareOfLinearInArccotOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule006SquareOfLinearInArccotOverLinearClosedForm.heads rubi05_03_03Rule006SquareOfLinearInArccotOverLinearClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule006SquareOfLinearInArccotOverLinearClosedForm.heads, Heads.imaginaryUnit, Heads.polyLog])
+theorem rubi05_03_03Rule006SquareOfLinearInArccotOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule006SquareOfLinearInArccotOverLinearClosedForm.heads rubi05_03_03Rule006SquareOfLinearInArccotOverLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule006SquareOfLinearInArccotOverLinearClosedForm.heads, Heads.imaginaryUnit, Heads.polyLog])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
       have hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I ∧
@@ -282,8 +284,8 @@ theorem rubi05_03_03Rule007CubeOfLinearInArctanOverLinearClosedForm_result_hasDe
   · field_simp
 
 /-- RUBI 5.3.3 #7, over ℂ off the branch cuts of the arctangent and of the logarithms in the result. -/
-theorem rubi05_03_03Rule007CubeOfLinearInArctanOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule007CubeOfLinearInArctanOverLinearClosedForm.heads rubi05_03_03Rule007CubeOfLinearInArctanOverLinearClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule007CubeOfLinearInArctanOverLinearClosedForm.heads, Heads.imaginaryUnit, Heads.polyLog])
+theorem rubi05_03_03Rule007CubeOfLinearInArctanOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule007CubeOfLinearInArctanOverLinearClosedForm.heads rubi05_03_03Rule007CubeOfLinearInArctanOverLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule007CubeOfLinearInArctanOverLinearClosedForm.heads, Heads.imaginaryUnit, Heads.polyLog])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
       have hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I ∧
@@ -378,8 +380,8 @@ theorem rubi05_03_03Rule008CubeOfLinearInArccotOverLinearClosedForm_result_hasDe
   · field_simp
 
 /-- RUBI 5.3.3 #8, over ℂ off the branch cuts of the arctangent and of the logarithms in the result. -/
-theorem rubi05_03_03Rule008CubeOfLinearInArccotOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule008CubeOfLinearInArccotOverLinearClosedForm.heads rubi05_03_03Rule008CubeOfLinearInArccotOverLinearClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule008CubeOfLinearInArccotOverLinearClosedForm.heads, Heads.imaginaryUnit, Heads.polyLog])
+theorem rubi05_03_03Rule008CubeOfLinearInArccotOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule008CubeOfLinearInArccotOverLinearClosedForm.heads rubi05_03_03Rule008CubeOfLinearInArccotOverLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule008CubeOfLinearInArccotOverLinearClosedForm.heads, Heads.imaginaryUnit, Heads.polyLog])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
       have hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I ∧

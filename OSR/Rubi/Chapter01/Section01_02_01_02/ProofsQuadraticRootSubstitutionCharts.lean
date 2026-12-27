@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules084To128WithRootsOfQuadraticAndGeneralForms
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
@@ -34,8 +36,8 @@ private def chart (k : ℤ) : CalculusRule := {
   conditions := [] }
 
 private theorem chart_holds (k : ℤ) (hk : k = 1 ∨ k = -1) :
-    (chart k).HoldsForAllExponentsWithHeads [] .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    (chart k).HoldsOffAllCutsWithHeads [] .complex := by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning]) (fun E => ?_) fun E => ?_
   have scale0 : (k : ℂ) ≠ 0 := by rcases hk with rfl | rfl <;> norm_num
   · refine branchCutsAreThin_of_varying_bases fun env _ t _ _ e he => ?_
@@ -96,7 +98,7 @@ def rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitutionPositive
 def rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitutionPositiveRootChart.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitutionPositiveRootChart_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitutionPositiveRootChart.heads rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitutionPositiveRootChart .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitutionPositiveRootChart.heads rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitutionPositiveRootChart .complex := .of_off_all_cuts (by decide) <|
   QuadraticRadicalCharts.chart_holds (1) (Or.inl rfl)
 
 example :
@@ -120,7 +122,7 @@ def rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitutionNegative
 def rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitutionNegativeRootChart.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitutionNegativeRootChart_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitutionNegativeRootChart.heads rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitutionNegativeRootChart .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitutionNegativeRootChart.heads rubi01_02_01_02Version4_16Rule089XPowerOverSqrtQuadraticSubstitutionNegativeRootChart .complex := .of_off_all_cuts (by decide) <|
   QuadraticRadicalCharts.chart_holds (-1) (Or.inr rfl)
 
 example :

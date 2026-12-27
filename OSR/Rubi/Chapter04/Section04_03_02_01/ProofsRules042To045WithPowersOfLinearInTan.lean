@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules022To042WithTwoPowersOfLinearInTan
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules043To058WithExpansionsInTanOrCot
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_03.Lemmas
 import OSR.Rubi.Chapter04.Section04_03_02_01.Lemmas
 import OSR.Rubi.Chapter04.Section04_03_02_01.Lemmas.IntegerProducts
@@ -113,13 +115,13 @@ theorem rubi04_03_02_01Rule043PowerOfLinearInTanOverLinearInTanExpansion_holds_o
   clear hn1 hn2 hg1 hb20 hb40
   grind
 
-theorem rubi04_03_02_01Rule043PowerOfLinearInTanOverLinearInTanExpansion_holds_complex : rubi04_03_02_01Rule043PowerOfLinearInTanOverLinearInTanExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_03_02_01Rule043PowerOfLinearInTanOverLinearInTanExpansion_holds_complex : rubi04_03_02_01Rule043PowerOfLinearInTanOverLinearInTanExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_02_01Rule043PowerOfLinearInTanOverLinearInTanExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.hasDerivAt_complex_fieldInterpretation_tan_linear
 
 /-- 4.3.2.1 #42 fails over `ℂ`: at `a = c = 1`, `b = i`, `d = e = f = 0`, the integrand is constant
   and the result divides by `f`. -/
 theorem rubi04_03_02_01Rule042TwoPowersOfLinearInTanReduction_not_holds_complex :
-    ¬rubi04_03_02_01Rule042TwoPowersOfLinearInTanReduction.HoldsForAllExponents .complex := by
+    ¬rubi04_03_02_01Rule042TwoPowersOfLinearInTanReduction.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "a" then 1 else if s = "b" then Complex.I else if s = "c"
     then 1 else if s = "m" then 1 else if s = "n" then -2 else 0
@@ -212,7 +214,7 @@ theorem rubi04_03_02_01Rule045TwoPowersOfLinearInTanSubstitution_holds_of_laws {
       decide)))) (.pow K ⟨⟨(definedWithPowers_square trivial), ⟨trivial, trivial⟩⟩, g1⟩ (.lit (-1)))) (by ring)
       (by ring) (by ring) (by ring)
 
-theorem rubi04_03_02_01Rule045TwoPowersOfLinearInTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule045TwoPowersOfLinearInTanSubstitution .complex :=
+theorem rubi04_03_02_01Rule045TwoPowersOfLinearInTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule045TwoPowersOfLinearInTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_02_01Rule045TwoPowersOfLinearInTanSubstitution_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end
@@ -288,7 +290,7 @@ theorem rubi04_03_02_01Rule042TwoPowersOfLinearInTanReductionNondegenerate_holds
   subst eD1 eD2 eD3
   ring
 
-theorem rubi04_03_02_01Rule042TwoPowersOfLinearInTanReductionNondegenerate_holds_complex : rubi04_03_02_01Rule042TwoPowersOfLinearInTanReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_03_02_01Rule042TwoPowersOfLinearInTanReductionNondegenerate_holds_complex : rubi04_03_02_01Rule042TwoPowersOfLinearInTanReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_03_02_01Rule042TwoPowersOfLinearInTanReductionNondegenerate_holds_of_laws InterpretationLaws.complex .complex
 
 end

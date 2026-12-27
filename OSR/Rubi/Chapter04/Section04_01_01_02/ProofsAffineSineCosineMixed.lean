@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_02.ProofsRules029To030OfCosPowerAndPowerOfLinearInSinByReduction
 public import OSR.Rubi.Chapter04.Section04_01_01_02.ProofsRules031To033WithPowersOfCosAndLinearInSin
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section
@@ -84,7 +86,7 @@ theorem rubi04_01_01_02Rule029CosPowerTimesPowerOfLinearInSinReductionWithWritte
   rubi04_01_01_02Rule029CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real (TrigAndExpLaws.real)
 
 theorem rubi04_01_01_02Rule029CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_02Rule029CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_02Rule029CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_02Rule029CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex (TrigAndExpLaws.complex)
 
 /-- The recurrence keeps the equations used by the identity and the divisors not forced by definedness. -/
@@ -162,7 +164,7 @@ theorem rubi04_01_01_02Rule030CosPowerTimesPowerOfLinearInSinReductionWithWritte
   rubi04_01_01_02Rule030CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real (TrigAndExpLaws.real)
 
 theorem rubi04_01_01_02Rule030CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_02Rule030CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_02Rule030CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_02Rule030CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex (TrigAndExpLaws.complex)
 
 /-- The recurrence keeps the equations used by the identity and the divisors not forced by definedness. -/
@@ -232,7 +234,7 @@ theorem rubi04_01_01_02Rule033CosPowerTimesPowerOfLinearInSinReductionWithWritte
   rubi04_01_01_02Rule033CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real (⟨TrigAndExpLaws.real.sin, TrigAndExpLaws.real.cos, TrigAndExpLaws.real.sq⟩)
 
 theorem rubi04_01_01_02Rule033CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_02Rule033CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_02Rule033CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_02Rule033CosPowerTimesPowerOfLinearInSinReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex (⟨TrigAndExpLaws.complex.sin, TrigAndExpLaws.complex.cos, TrigAndExpLaws.complex.sq⟩)
 
 end OSR.Rubi

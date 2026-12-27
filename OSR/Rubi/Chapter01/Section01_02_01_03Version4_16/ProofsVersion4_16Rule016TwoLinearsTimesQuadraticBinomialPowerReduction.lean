@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules001To026WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
@@ -159,8 +161,10 @@ theorem rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerRe
 theorem rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate_holds_real : rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate_holds_complex : rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate_holds_off_all_cuts : rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate_holds_complex : rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -185,8 +189,8 @@ theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomi
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReduction_holds_complex : rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "c")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReduction_holds_complex : rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "c")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
     (by simp [rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReduction, rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate]) (by
       intro env h
       have h0 := h (.gt (.int (-1)) (.var "p")) (by simp [rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReduction])
@@ -200,10 +204,10 @@ theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomi
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate_holds_complex
+    rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReduction_holds_real : rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "c")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
+theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReduction_holds_real : rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "c")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
     (by simp [rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReduction, rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate]) (by
       intro env h
       have h0 := h (.gt (.int (-1)) (.var "p")) (by simp [rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReduction])
@@ -216,7 +220,7 @@ theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomi
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate_holds_real
+    rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReduction_holds_real_integer_exponents : rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_02_01_03Version4_16Rule016TwoLinearsTimesQuadraticBinomialPowerReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "c")) (.app2 .add (.var "p") (.int 1))) (.int 0))]

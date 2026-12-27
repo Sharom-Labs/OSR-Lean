@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules076To082OfXPowerAndQuadraticBinomialPowerByReduction
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -107,7 +109,7 @@ theorem rubi07_03_04Rule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
     rubi07_03_04Rule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReductionCopyFrom07_03_01Corrected_holds_of_laws InterpretationLaws.real .real
 
 theorem rubi07_03_04Rule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReductionCopyFrom07_03_01Corrected_holds_complex :
-    rubi07_03_04Rule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReductionCopyFrom07_03_01Corrected.HoldsForAllExponents .complex :=
+    rubi07_03_04Rule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReductionCopyFrom07_03_01Corrected.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi07_03_04Rule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReductionCopyFrom07_03_01Corrected_holds_of_laws InterpretationLaws.complex .complex
 
 /-- The rule with the factor `1/f`, which Rubi's rule lacks. -/
@@ -193,7 +195,7 @@ theorem rubi07_03_04Rule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
     rubi07_03_04Rule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReductionCorrected_holds_of_laws InterpretationLaws.real .real
 
 theorem rubi07_03_04Rule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReductionCorrected_holds_complex : rubi07_03_04Rule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReductionCorrected.HoldsForAllExponents
-    .complex := rubi07_03_04Rule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReductionCorrected_holds_of_laws InterpretationLaws.complex .complex
+    .complex := .of_off_all_cuts (by decide) <| rubi07_03_04Rule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReductionCorrected_holds_of_laws InterpretationLaws.complex .complex
 
 end
 

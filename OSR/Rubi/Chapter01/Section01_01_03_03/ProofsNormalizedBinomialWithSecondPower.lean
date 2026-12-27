@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules004To067
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NormalizedBinomialPower
 
 @[expose] public section
@@ -28,7 +30,7 @@ theorem rubi01_01_03_03Rule067TwoBinomialPowersRewritingConstantScale_holds_real
   normalized_binomial_constant_scale_holds_real true W
 
 theorem rubi01_01_03_03Rule067TwoBinomialPowersRewritingConstantScale_holds_complex :
-    rubi01_01_03_03Rule067TwoBinomialPowersRewritingConstantScale.HoldsForAllExponents .complex :=
+    rubi01_01_03_03Rule067TwoBinomialPowersRewritingConstantScale.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   normalized_binomial_constant_scale_holds_complex true W
 
 end OSR.Rubi

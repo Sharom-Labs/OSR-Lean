@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules003To114AndVersion4_16Rules079To080
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -36,7 +38,7 @@ theorem rubi01_02_03_04Rule094XPowerTimesTwoBinomialPowersRewriting_holds_of_law
 theorem rubi01_02_03_04Rule094XPowerTimesTwoBinomialPowersRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule094XPowerTimesTwoBinomialPowersRewriting.heads rubi01_02_03_04Rule094XPowerTimesTwoBinomialPowersRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule094XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ => rubi01_02_03_04Rule094XPowerTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_03_04Rule094XPowerTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule094XPowerTimesTwoBinomialPowersRewriting.heads rubi01_02_03_04Rule094XPowerTimesTwoBinomialPowersRewriting .complex :=
+theorem rubi01_02_03_04Rule094XPowerTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule094XPowerTimesTwoBinomialPowersRewriting.heads rubi01_02_03_04Rule094XPowerTimesTwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule094XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ => rubi01_02_03_04Rule094XPowerTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end

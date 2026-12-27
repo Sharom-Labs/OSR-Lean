@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules001To042
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.LocallyInteger
 import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.Trigonometric
@@ -241,7 +243,7 @@ theorem rubi04_07_07Rule013ExpTimesSecPowerReduction_holds_of_laws (I : FieldInt
 theorem rubi04_07_07Rule013ExpTimesSecPowerReduction_holds_real : rubi04_07_07Rule013ExpTimesSecPowerReduction.HoldsForAllExponents .real :=
   rubi04_07_07Rule013ExpTimesSecPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_07_07Rule013ExpTimesSecPowerReduction_holds_complex : rubi04_07_07Rule013ExpTimesSecPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi04_07_07Rule013ExpTimesSecPowerReduction_holds_complex : rubi04_07_07Rule013ExpTimesSecPowerReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
   rubi04_07_07Rule013ExpTimesSecPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
@@ -308,7 +310,7 @@ theorem rubi04_07_07Rule014ExpTimesCscPowerReduction_holds_of_laws (I : FieldInt
 theorem rubi04_07_07Rule014ExpTimesCscPowerReduction_holds_real : rubi04_07_07Rule014ExpTimesCscPowerReduction.HoldsForAllExponents .real :=
   rubi04_07_07Rule014ExpTimesCscPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_07_07Rule014ExpTimesCscPowerReduction_holds_complex : rubi04_07_07Rule014ExpTimesCscPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi04_07_07Rule014ExpTimesCscPowerReduction_holds_complex : rubi04_07_07Rule014ExpTimesCscPowerReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
   rubi04_07_07Rule014ExpTimesCscPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_05.StatedRules001To040
 public import OSR.Rubi.Chapter01.Section01_01_02_05.StatedRootQuotient
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.QuotientByRoot
 import OSR.Toolkit.ReciprocalOfLinear
@@ -103,8 +105,8 @@ theorem rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitution_h
     field_simp
     linear_combination z1 - a * c2
 
-theorem rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.complexWithHeads E
     refine branchCutsAreThin_of_varying_or_slitPlane_bases fun env hc t hF e he => ?_
     simp only [List.mem_cons, List.not_mem_nil, or_false] at he
@@ -285,8 +287,8 @@ theorem rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomi
     field_simp
     linear_combination z1 - a * c2 + c * R1 ^ 2 * a2
 
-theorem rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.complexWithHeads E
     refine branchCutsAreThin_of_varying_or_slitPlane_bases fun env hc t hF e he => ?_
     simp only [List.mem_cons, List.not_mem_nil, or_false] at he
@@ -468,8 +470,8 @@ theorem rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitution_holds_rea
     field_simp
     done
 
-theorem rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAwayFromBranchCuts.heads rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAwayFromBranchCuts.heads rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.complexWithHeads E
     refine branchCutsAreThin_of_varying_or_slitPlane_bases fun env hc t hF e he => ?_
     simp only [List.mem_cons, List.not_mem_nil, or_false] at he

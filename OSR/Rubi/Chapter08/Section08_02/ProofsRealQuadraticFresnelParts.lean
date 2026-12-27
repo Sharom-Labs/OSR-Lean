@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_02.StatedRules019To034OfExpSinOrCosTimesPowersOfFresnelSAndFresnelC
 public import OSR.Rubi.Chapter08.Section08_02.StatedRules029To030
 import OSR.Toolkit.ErrorIntegrals

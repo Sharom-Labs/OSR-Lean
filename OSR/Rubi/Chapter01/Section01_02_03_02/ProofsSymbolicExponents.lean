@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules009To039AndVersion4_16Rules004To007
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRule010
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules021To040
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedSymbolicExponents
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
@@ -26,8 +28,8 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi01_02_03_02Rule040LinearPowerTimesPowerOfTrinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule040LinearPowerTimesPowerOfTrinomialInLinearSubstitution.heads rubi01_02_03_02Rule040LinearPowerTimesPowerOfTrinomialInLinearSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule040LinearPowerTimesPowerOfTrinomialInLinearSubstitution.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_02_03_02Rule040LinearPowerTimesPowerOfTrinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule040LinearPowerTimesPowerOfTrinomialInLinearSubstitution.heads rubi01_02_03_02Rule040LinearPowerTimesPowerOfTrinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule040LinearPowerTimesPowerOfTrinomialInLinearSubstitution.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     exact hasNonzeroDerivativeNear_of_varying_base _ hc (by decide) (.of_forall fun v => by simp [TermIsDefined])
@@ -67,8 +69,8 @@ theorem rubi01_02_03_02Rule040LinearPowerTimesPowerOfTrinomialInLinearSubstituti
   refine ⟨⟨((hasStrictDerivAt_id v).const_mul v1 |>.const_add v0).congr_deriv (mul_one _), h2⟩,
     ⟨⟨by simp only [hv], w1, mul_ne_zero h2 w3⟩, by field_simp⟩, by simp only [hv, w1, and_self, or_true], by field_simp⟩
 
-theorem rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitution.heads rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitution.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitution.heads rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitution.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     exact hasNonzeroDerivativeNear_of_varying_base _ hc (by decide) (.of_forall fun v => by simp [TermIsDefined])
@@ -159,7 +161,7 @@ theorem rubi01_02_03_02Rule010XPowerTimesTrinomialPowerSubstitution_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule010XPowerTimesTrinomialPowerSubstitution.heads, Heads.greatestCommonDivisor], fun E hE => rubi01_02_03_02Rule010XPowerTimesTrinomialPowerSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E)
     (hE Heads.greatestCommonDivisor (by simp [rubi01_02_03_02Rule010XPowerTimesTrinomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_02_03_02Rule010XPowerTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule010XPowerTimesTrinomialPowerSubstitution.heads rubi01_02_03_02Rule010XPowerTimesTrinomialPowerSubstitution .complex :=
+theorem rubi01_02_03_02Rule010XPowerTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule010XPowerTimesTrinomialPowerSubstitution.heads rubi01_02_03_02Rule010XPowerTimesTrinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule010XPowerTimesTrinomialPowerSubstitution.heads, Heads.greatestCommonDivisor], fun E hE => rubi01_02_03_02Rule010XPowerTimesTrinomialPowerSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E)
     (hE Heads.greatestCommonDivisor (by simp [rubi01_02_03_02Rule010XPowerTimesTrinomialPowerSubstitution.heads]) _ rfl)⟩
 

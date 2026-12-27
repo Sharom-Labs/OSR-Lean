@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_04.StatedVersion4_16Rules019To020
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import OSR.Toolkit.BinomialFractionSums
@@ -19,7 +20,7 @@ namespace OSR.Rubi
 section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Heads Filter Topology
 
-theorem rubi09_04Version4_16Rule019OneOverBinomialInFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_04Version4_16Rule019OneOverBinomialInFunctionRewriting.heads rubi09_04Version4_16Rule019OneOverBinomialInFunctionRewriting .complex :=
+theorem rubi09_04Version4_16Rule019OneOverBinomialInFunctionRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi09_04Version4_16Rule019OneOverBinomialInFunctionRewriting.heads rubi09_04Version4_16Rule019OneOverBinomialInFunctionRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_04Version4_16Rule019OneOverBinomialInFunctionRewriting.heads, imaginaryUnit, finiteSum], fun E hE => by
     have L := InterpretationLaws.complexWithHeads E
     have hS := hE finiteSum (by simp [rubi09_04Version4_16Rule019OneOverBinomialInFunctionRewriting.heads]) _ rfl
@@ -93,7 +94,7 @@ theorem rubi09_04Version4_16Rule019OneOverBinomialInFunctionRewriting_holds_comp
       rw [h3]
       field_simp⟩
 
-theorem rubi09_04Version4_16Rule020OneOverBinomialInFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_04Version4_16Rule020OneOverBinomialInFunctionRewriting.heads rubi09_04Version4_16Rule020OneOverBinomialInFunctionRewriting .complex :=
+theorem rubi09_04Version4_16Rule020OneOverBinomialInFunctionRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi09_04Version4_16Rule020OneOverBinomialInFunctionRewriting.heads rubi09_04Version4_16Rule020OneOverBinomialInFunctionRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_04Version4_16Rule020OneOverBinomialInFunctionRewriting.heads, imaginaryUnit, finiteSum], fun E hE => by
     have L := InterpretationLaws.complexWithHeads E
     have hS := hE finiteSum (by simp [rubi09_04Version4_16Rule020OneOverBinomialInFunctionRewriting.heads]) _ rfl

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_01.StatedRules001To025
 public import OSR.Rubi.Chapter03.Section03_02_01.StatedRules008To013
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.LawsWithHeads
@@ -19,8 +21,8 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- RUBI 3.2.1 #11, off the branch cuts. -/
-theorem rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReductionListCopy_holds_complex : rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReductionListCopy.HoldsForAllExponentsWithHeads rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReductionListCopy.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReductionListCopy.heads])
+theorem rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReductionListCopy_holds_complex : rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReductionListCopy.HoldsForAllExponentsWithHeads rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReductionListCopy.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReductionListCopy.heads])
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E _ env hcs t hF hD => by
     have K := (InterpretationLaws.complex_away_from_log_cut E).pow
     have A' := (InterpretationLaws.complex_away_from_log_cut E).alg
@@ -65,8 +67,8 @@ theorem rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinea
     rfl⟩
 
 /-- Rubi 4.17.3.0, 3.2.1 #12, off the branch cuts. -/
-theorem rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction_holds_complex : rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.heads])
+theorem rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction_holds_complex : rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinearReduction.heads])
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E _ env hcs t hF hD => by
     have K := (InterpretationLaws.complex_away_from_log_cut E).pow
     have A' := (InterpretationLaws.complex_away_from_log_cut E).alg
@@ -111,8 +113,8 @@ theorem rubi03_02_01Rule012LinearInLogOfPowerOfQuotientOfLinearByLinearOverLinea
     rfl⟩
 
 /-- RUBI 3.2.1 #12, off the branch cuts. -/
-theorem rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReductionListCopy_holds_complex : rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReductionListCopy.HoldsForAllExponentsWithHeads rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReductionListCopy.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReductionListCopy.heads])
+theorem rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReductionListCopy_holds_complex : rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReductionListCopy.HoldsForAllExponentsWithHeads rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReductionListCopy.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReductionListCopy.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       have K := PowerDerivativeLaws.complexWithHeads E
       simp [rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReductionListCopy, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one] at hcs hF
@@ -171,8 +173,8 @@ theorem rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReductionListCo
     rw [hE]⟩
 
 /-- Rubi 4.17.3.0, 3.2.1 #13, off the branch cuts. -/
-theorem rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReduction_holds_complex : rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReduction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReduction.heads])
+theorem rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReduction_holds_complex : rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReduction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReduction.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       have K := PowerDerivativeLaws.complexWithHeads E
       simp [rubi03_02_01Rule013LinearInLogOfTwoLinearPowersOverLinearReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one] at hcs hF

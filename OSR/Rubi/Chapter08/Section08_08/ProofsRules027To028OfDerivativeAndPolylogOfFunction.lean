@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_08.StatedRules027To028
 public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.ReadsDerivative
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ElementaryDerivatives
 import OSR.Toolkit.PolyLogArcs
@@ -49,7 +51,7 @@ theorem rubi08_08Rule027DerivativeTimesPolylogOfFunctionOverFunctionClosedForm_h
       (derivativeHeadHasItsMeaning_real (by simp [rubi08_08Rule027DerivativeTimesPolylogOfFunctionOverFunctionClosedForm.heads]) hE)⟩
 
 /-- RUBI 8.8 #25, over ℂ. -/
-theorem rubi08_08Rule027DerivativeTimesPolylogOfFunctionOverFunctionClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule027DerivativeTimesPolylogOfFunctionOverFunctionClosedForm.heads rubi08_08Rule027DerivativeTimesPolylogOfFunctionOverFunctionClosedForm .complex :=
+theorem rubi08_08Rule027DerivativeTimesPolylogOfFunctionOverFunctionClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_08Rule027DerivativeTimesPolylogOfFunctionOverFunctionClosedForm.heads rubi08_08Rule027DerivativeTimesPolylogOfFunctionOverFunctionClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_08Rule027DerivativeTimesPolylogOfFunctionOverFunctionClosedForm.heads, Heads.polyLog, Heads.derivative],
     fun E hE => rubi08_08Rule027DerivativeTimesPolylogOfFunctionOverFunctionClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_08Rule027DerivativeTimesPolylogOfFunctionOverFunctionClosedForm.heads])))
       (derivativeHeadHasItsMeaning_complex (by simp [rubi08_08Rule027DerivativeTimesPolylogOfFunctionOverFunctionClosedForm.heads]) hE)⟩

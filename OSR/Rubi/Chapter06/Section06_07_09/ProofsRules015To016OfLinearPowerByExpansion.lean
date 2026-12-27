@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules015To028OfLinearPowerByExpansion
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -138,7 +140,7 @@ theorem rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion_ho
 theorem rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion_holds_real : rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion.HoldsForAllExponents .real :=
   rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion_holds_complex : rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion.HoldsForAllExponents .complex :=
+theorem rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion_holds_complex : rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
 
@@ -201,7 +203,7 @@ theorem rubi06_07_09Rule015LinearPowerTimesSechPowerOverLinearInSinhExpansion_ho
   subst hz1 hz5
   grind
 
-theorem rubi06_07_09Rule015LinearPowerTimesSechPowerOverLinearInSinhExpansion_holds_complex : rubi06_07_09Rule015LinearPowerTimesSechPowerOverLinearInSinhExpansion.HoldsForAllExponents .complex :=
+theorem rubi06_07_09Rule015LinearPowerTimesSechPowerOverLinearInSinhExpansion_holds_complex : rubi06_07_09Rule015LinearPowerTimesSechPowerOverLinearInSinhExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_07_09Rule015LinearPowerTimesSechPowerOverLinearInSinhExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
 

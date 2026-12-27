@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
 public import OSR.Toolkit.ReductionScale
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -76,7 +78,7 @@ theorem rubi01_01_03_04Rule013XPowerTimesBinomialPowerTimesBinomialReduction_hol
 
 theorem rubi01_01_03_04Rule013XPowerTimesBinomialPowerTimesBinomialReduction_holds_real : rubi01_01_03_04Rule013XPowerTimesBinomialPowerTimesBinomialReduction.HoldsForAllExponents .real := rubi01_01_03_04Rule013XPowerTimesBinomialPowerTimesBinomialReduction_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi01_01_03_04Rule013XPowerTimesBinomialPowerTimesBinomialReduction_holds_complex : rubi01_01_03_04Rule013XPowerTimesBinomialPowerTimesBinomialReduction.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_04Rule013XPowerTimesBinomialPowerTimesBinomialReduction_holds_complex : rubi01_01_03_04Rule013XPowerTimesBinomialPowerTimesBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi01_01_03_04Rule013XPowerTimesBinomialPowerTimesBinomialReduction_holds_of_laws InterpretationLaws.complex .complex .complex
 
 theorem rubi01_01_03_04Rule014XPowerTimesTwoBinomialPowersTimesBinomialReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) (S : PositiveScaleLaws I P) :
@@ -156,7 +158,7 @@ theorem rubi01_01_03_04Rule014XPowerTimesTwoBinomialPowersTimesBinomialReduction
 
 theorem rubi01_01_03_04Rule014XPowerTimesTwoBinomialPowersTimesBinomialReduction_holds_real : rubi01_01_03_04Rule014XPowerTimesTwoBinomialPowersTimesBinomialReduction.HoldsForAllExponents .real := rubi01_01_03_04Rule014XPowerTimesTwoBinomialPowersTimesBinomialReduction_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi01_01_03_04Rule014XPowerTimesTwoBinomialPowersTimesBinomialReduction_holds_complex : rubi01_01_03_04Rule014XPowerTimesTwoBinomialPowersTimesBinomialReduction.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_04Rule014XPowerTimesTwoBinomialPowersTimesBinomialReduction_holds_complex : rubi01_01_03_04Rule014XPowerTimesTwoBinomialPowersTimesBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi01_01_03_04Rule014XPowerTimesTwoBinomialPowersTimesBinomialReduction_holds_of_laws InterpretationLaws.complex .complex .complex
 
 end

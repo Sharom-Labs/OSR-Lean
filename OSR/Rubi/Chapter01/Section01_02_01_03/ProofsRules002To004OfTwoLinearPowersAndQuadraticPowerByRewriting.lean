@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
 public import OSR.SymbolicDerivative.Laws
 public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.Rubi.Chapter01.Section01_02_01_02.RuleLemmas
 import OSR.Rubi.Chapter01.Section01_02_01_03.Lemmas
@@ -150,7 +152,7 @@ theorem rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewritingConstan
 theorem rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewritingConstantCase_holds_real : rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewritingConstantCase.HoldsForAllExponents .real :=
   rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewritingConstantCase_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewritingConstantCase_holds_complex : rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewritingConstantCase.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewritingConstantCase_holds_complex : rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewritingConstantCase.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewritingConstantCase_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- #4: the quadratic has discriminant `0`, and `p` is an integer. -/
@@ -173,7 +175,7 @@ theorem rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewriting_holds_
 theorem rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewriting_holds_real : rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewriting.HoldsForAllExponents .real :=
   rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewriting_holds_complex : rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewriting_holds_complex : rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 theorem Section01_02_01_03.complex_pow_add (u m n : ℂ) (hm : PowerExtension.complex.powDefined u m)
@@ -232,7 +234,7 @@ theorem rubi01_02_01_03Rule002TwoLinearPowersTimesQuadraticPowerRewriting_holds_
   · exact ⟨Or.inr ⟨right_ne_zero_of_mul h, j, rfl⟩,
       by simp [PowerExtension.real, Real.rpow_intCast, mul_zpow]⟩
 
-theorem rubi01_02_01_03Rule002TwoLinearPowersTimesQuadraticPowerRewriting_holds_complex : rubi01_02_01_03Rule002TwoLinearPowersTimesQuadraticPowerRewriting.HoldsForAllExponents .complex := by
+theorem rubi01_02_01_03Rule002TwoLinearPowersTimesQuadraticPowerRewriting_holds_complex : rubi01_02_01_03Rule002TwoLinearPowersTimesQuadraticPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   apply rubi01_02_01_03Rule002TwoLinearPowersTimesQuadraticPowerRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex _ Section01_02_01_03.complex_pow_add
   intro r u m hr hm
   change (0 : ℂ).im = 0 ∧ r.im = 0 ∧ (0 : ℂ).re < r.re at hr

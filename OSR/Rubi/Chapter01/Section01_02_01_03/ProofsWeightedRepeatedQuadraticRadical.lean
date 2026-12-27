@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsWeightedQuadraticRadicalParts
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialPowerQuadratic
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionDomain
@@ -143,7 +145,7 @@ theorem rubi01_02_01_03Rule031TwoLinearPowersOverQuadraticToThreeHalvesReduction
   rewrite_holds InterpretationLaws.real true
 
 theorem rubi01_02_01_03Rule031TwoLinearPowersOverQuadraticToThreeHalvesReductionAtRepeatedRoot_holds_complex :
-    rubi01_02_01_03Rule031TwoLinearPowersOverQuadraticToThreeHalvesReductionAtRepeatedRoot.HoldsForAllExponents .complex :=
+    rubi01_02_01_03Rule031TwoLinearPowersOverQuadraticToThreeHalvesReductionAtRepeatedRoot.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rewrite_holds InterpretationLaws.complex true
 
 example :
@@ -189,7 +191,7 @@ theorem rubi01_02_01_03Rule032XPowerTimesLinearPowerOverQuadraticToThreeHalvesRe
   rewrite_holds InterpretationLaws.real false
 
 theorem rubi01_02_01_03Rule032XPowerTimesLinearPowerOverQuadraticToThreeHalvesReductionAtRepeatedRoot_holds_complex :
-    rubi01_02_01_03Rule032XPowerTimesLinearPowerOverQuadraticToThreeHalvesReductionAtRepeatedRoot.HoldsForAllExponents .complex :=
+    rubi01_02_01_03Rule032XPowerTimesLinearPowerOverQuadraticToThreeHalvesReductionAtRepeatedRoot.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rewrite_holds InterpretationLaws.complex false
 
 example :

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralProductCutInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralProductCuts
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.LocallyConstantSquares
@@ -25,7 +27,7 @@ def rubi01_01_02_09Rule010TwoLinearPowersTimesQuadraticBinomialPowerRewritingInt
 noncomputable def rubi01_01_02_09Rule010TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegralCombinedProduct.heads : List HeadSemantics := rubi01_01_02_09Rule010TwoLinearPowersTimesQuadraticBinomialPowerRewriting.heads
 
 theorem rubi01_01_02_09Rule010TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegralCombinedProduct_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule010TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegralCombinedProduct.heads rubi01_01_02_09Rule010TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegralCombinedProduct .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule010TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegralCombinedProduct.heads rubi01_01_02_09Rule010TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegralCombinedProduct .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_09Rule010TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegralCombinedProduct.heads, rubi01_01_02_09Rule010TwoLinearPowersTimesQuadraticBinomialPowerRewriting.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_

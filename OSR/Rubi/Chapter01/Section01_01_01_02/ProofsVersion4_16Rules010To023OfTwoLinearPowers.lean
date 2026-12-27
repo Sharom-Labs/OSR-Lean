@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
 public import OSR.Toolkit.ReductionScale
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004
 import OSR.Toolkit.ChainRuleSubstitution
@@ -308,7 +310,7 @@ theorem rubi01_01_01_02Version4_16Rule011TwoLinearPowersReduction_holds_of_laws 
 theorem rubi01_01_01_02Version4_16Rule011TwoLinearPowersReduction_holds_real : rubi01_01_01_02Version4_16Rule011TwoLinearPowersReduction.HoldsForAllExponents .real :=
   rubi01_01_01_02Version4_16Rule011TwoLinearPowersReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real StrictOrderLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi01_01_01_02Version4_16Rule011TwoLinearPowersReduction_holds_complex : rubi01_01_01_02Version4_16Rule011TwoLinearPowersReduction.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_02Version4_16Rule011TwoLinearPowersReduction_holds_complex : rubi01_01_01_02Version4_16Rule011TwoLinearPowersReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_02Version4_16Rule011TwoLinearPowersReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex StrictOrderLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 omit [CharZero 𝕜] in
@@ -326,7 +328,7 @@ theorem rubi01_01_01_02Version4_16Rule012TwoLinearPowersUnevaluated_holds_of_law
 theorem rubi01_01_01_02Version4_16Rule012TwoLinearPowersUnevaluated_holds_real : rubi01_01_01_02Version4_16Rule012TwoLinearPowersUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_01_02Version4_16Rule012TwoLinearPowersUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_01_02Version4_16Rule012TwoLinearPowersUnevaluated_holds_complex : rubi01_01_01_02Version4_16Rule012TwoLinearPowersUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_02Version4_16Rule012TwoLinearPowersUnevaluated_holds_complex : rubi01_01_01_02Version4_16Rule012TwoLinearPowersUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_02Version4_16Rule012TwoLinearPowersUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- 1.1.1.2 #13: rewriting as the same integral. -/
@@ -343,7 +345,7 @@ theorem rubi01_01_01_02Version4_16Rule013TwoLinearPowersUnevaluated_holds_of_law
 theorem rubi01_01_01_02Version4_16Rule013TwoLinearPowersUnevaluated_holds_real : rubi01_01_01_02Version4_16Rule013TwoLinearPowersUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_01_02Version4_16Rule013TwoLinearPowersUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_01_02Version4_16Rule013TwoLinearPowersUnevaluated_holds_complex : rubi01_01_01_02Version4_16Rule013TwoLinearPowersUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_02Version4_16Rule013TwoLinearPowersUnevaluated_holds_complex : rubi01_01_01_02Version4_16Rule013TwoLinearPowersUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_02Version4_16Rule013TwoLinearPowersUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- 1.1.1.2 #14: raising `m` by 1. -/
@@ -391,7 +393,7 @@ theorem rubi01_01_01_02Version4_16Rule014TwoLinearPowersReduction_holds_of_laws 
 theorem rubi01_01_01_02Version4_16Rule014TwoLinearPowersReduction_holds_real : rubi01_01_01_02Version4_16Rule014TwoLinearPowersReduction.HoldsForAllExponents .real :=
   rubi01_01_01_02Version4_16Rule014TwoLinearPowersReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_01_02Version4_16Rule014TwoLinearPowersReduction_holds_complex : rubi01_01_01_02Version4_16Rule014TwoLinearPowersReduction.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_02Version4_16Rule014TwoLinearPowersReduction_holds_complex : rubi01_01_01_02Version4_16Rule014TwoLinearPowersReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_02Version4_16Rule014TwoLinearPowersReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -471,10 +473,13 @@ theorem rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate_h
   :=
   rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real StrictOrderLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate.HoldsForAllExponents
+theorem rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate_holds_off_all_cuts : rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate.HoldsOffAllCuts
   .complex :=
   rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex StrictOrderLaws.complex
     Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate.HoldsForAllExponents
+  .complex := .of_off_all_cuts (by decide) rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -482,15 +487,15 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi01_01_01_02Version4_16Rule010TwoLinearPowersReduction_holds_complex : rubi01_01_01_02Version4_16Rule010TwoLinearPowersReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_01_02Version4_16Rule010TwoLinearPowersReduction_holds_complex : rubi01_01_01_02Version4_16Rule010TwoLinearPowersReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate) rfl []
     (by simp [rubi01_01_01_02Version4_16Rule010TwoLinearPowersReduction, rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate]) (by simp)
-    rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate_holds_complex
+    rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_01_02Version4_16Rule010TwoLinearPowersReduction_holds_real : rubi01_01_01_02Version4_16Rule010TwoLinearPowersReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi01_01_01_02Version4_16Rule010TwoLinearPowersReduction_holds_real : rubi01_01_01_02Version4_16Rule010TwoLinearPowersReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate) rfl []
     (by simp [rubi01_01_01_02Version4_16Rule010TwoLinearPowersReduction, rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate]) (by simp)
-    rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate_holds_real
+    rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate_holds_real.off_all_cuts_real
 
 namespace OSR.Rubi
 
@@ -498,7 +503,7 @@ open OSR.Calculus OSR.Toolkit OSR.FractionalPower Filter Topology
 
 /-- Instance: `a = b = d = 1`, `c = -1`, at `x = 2`. -/
 theorem rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm_holds_complex :
-    rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm.HoldsForAllExponents .complex := by
+    rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change AntiderivativeHoldsForAllExponents _ _ "x" rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm.conditions
     rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm.body rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm.result
   have L := InterpretationLaws.complex
@@ -560,9 +565,9 @@ def rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToT
 def rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = 2`, `b = c = d = 1`, at `x = 0`. -/
-theorem rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads .complex := by
+theorem rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_holds_off_all_cuts : rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.HoldsOffAllCutsWithHeads rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads .complex := by
   refine ⟨by simp [rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads, AllHeadsHaveMeaning], fun E e => ?_⟩
-  have h := rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_holds_complex.2 E e
+  have h := rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_holds_off_all_cuts.2 E e
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
   have hc (env : String → ℂ) (h : ∀ c ∈ rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.conditions, ConditionHoldsWithPowers I P env c) :
@@ -628,7 +633,7 @@ theorem rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution_hol
 
 /-- Instance: `a = b = d = 1`, `c = 2`, at `x = I`. -/
 theorem rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution_holds_complex :
-    (sqrtSubst23).HoldsForAllExponents .complex :=
+    (sqrtSubst23).HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution_holds_of_laws InterpretationLaws.complex .complex
 
 end OSR.Rubi

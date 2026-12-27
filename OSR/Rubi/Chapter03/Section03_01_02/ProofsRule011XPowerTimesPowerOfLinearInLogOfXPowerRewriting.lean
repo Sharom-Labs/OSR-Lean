@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_02.StatedRules001To011
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.OffCutWeights
 import OSR.Toolkit.WeightedIntegral
@@ -25,8 +27,8 @@ def rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingAwayFromBra
 def rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 theorem rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingAwayFromBranchCuts.heads rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_off_cuts_of_complexAwayFromLogCut (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingAwayFromBranchCuts.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingAwayFromBranchCuts.heads rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_off_cuts_of_complexAwayFromLogCut (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide)) (fun _ _ hF e he => by
       simp only [rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingAwayFromBranchCuts, List.mem_cons, List.not_mem_nil, or_false] at he
       rcases he with rfl | rfl

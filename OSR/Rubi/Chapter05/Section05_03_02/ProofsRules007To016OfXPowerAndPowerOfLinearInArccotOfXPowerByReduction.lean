@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_02.StatedRules005To024
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanPowers
 import OSR.Toolkit.CutResultLaws
 import OSR.Toolkit.ReductionFormula
@@ -101,8 +103,8 @@ theorem rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReduction_hol
     exact ⟨A, φ, A', h1, h2, h3, h4 _ (List.mem_singleton_self _), h5, h6 _ (List.mem_singleton_self _)⟩⟩
 
 /-- Off the branch cut of the arctangent. -/
-theorem rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReduction.heads rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReduction.heads])
+theorem rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReduction.heads rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReduction.heads])
     (fun E _ => (branchCutsAreThin_arctan_monomial (fun env hc => by
       simp only [rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReduction] at hc
       read_rule at hc
@@ -119,8 +121,8 @@ theorem rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReduction_hol
     exact ⟨A, φ, A', h1, h2, h3, h4 _ (List.mem_singleton_self _), h5, h6 _ (List.mem_singleton_self _)⟩⟩
 
 /-- Off the branch cut of the arctangent. -/
-theorem rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReduction.heads rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReduction.heads])
+theorem rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReduction.heads rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReduction.heads])
     (fun E _ => (branchCutsAreThin_arccot_monomial (fun env hc => by
       simp only [rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReduction] at hc
       read_rule at hc
@@ -137,7 +139,7 @@ def rubi05_03_02Rule016XPowerTimesPowerOfLinearInArccotOfXPowerRewriting.heads :
 theorem rubi05_03_02Rule016XPowerTimesPowerOfLinearInArccotOfXPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule016XPowerTimesPowerOfLinearInArccotOfXPowerRewriting.heads rubi05_03_02Rule016XPowerTimesPowerOfLinearInArccotOfXPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_02Rule016XPowerTimesPowerOfLinearInArccotOfXPowerRewriting.heads], fun E _ => rubi05_03_02Rule016XPowerTimesPowerOfLinearInArccotOfXPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi05_03_02Rule016XPowerTimesPowerOfLinearInArccotOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule016XPowerTimesPowerOfLinearInArccotOfXPowerRewriting.heads rubi05_03_02Rule016XPowerTimesPowerOfLinearInArccotOfXPowerRewriting .complex :=
+theorem rubi05_03_02Rule016XPowerTimesPowerOfLinearInArccotOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule016XPowerTimesPowerOfLinearInArccotOfXPowerRewriting.heads rubi05_03_02Rule016XPowerTimesPowerOfLinearInArccotOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_03_02Rule016XPowerTimesPowerOfLinearInArccotOfXPowerRewriting.heads], fun E _ => rubi05_03_02Rule016XPowerTimesPowerOfLinearInArccotOfXPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end OSR.Rubi

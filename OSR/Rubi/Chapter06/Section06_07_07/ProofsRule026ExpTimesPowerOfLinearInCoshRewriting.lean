@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
 import Mathlib.Tactic.Linter.Style
 
@@ -204,7 +205,7 @@ theorem rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting_holds_of_laws (I
 theorem rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting_holds_real : rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting.HoldsForAllExponents .real :=
   rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting_holds_complex : rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting.HoldsForAllExponents .complex :=
+theorem rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting_holds_off_all_cuts : rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting.HoldsOffAllCuts .complex :=
   rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end

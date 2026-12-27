@@ -1,11 +1,13 @@
 module
 
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.ProofsRules001To032OfLogOfFunction
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules001To043AndUnreleasedRule042
 public import OSR.Toolkit.BranchCutPolyLog
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Nonconstant
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter03.Section03_05.ProofsRules001To032OfLogOfFunction
 import OSR.Toolkit.BranchCutPolyLog
@@ -34,8 +36,8 @@ def rubi03_05Rule001DerivativeTimesLogOfFunctionOverLinearInFunctionClosedFormNo
 noncomputable def rubi03_05Rule001DerivativeTimesLogOfFunctionOverLinearInFunctionClosedFormNonconstantFunction.heads : List HeadSemantics := [OSR.Heads.polyLog, OSR.Heads.derivative, OSR.Heads.nonconstant]
 
 theorem rubi03_05Rule001DerivativeTimesLogOfFunctionOverLinearInFunctionClosedFormNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule001DerivativeTimesLogOfFunctionOverLinearInFunctionClosedFormNonconstantFunction.heads
-    rubi03_05Rule001DerivativeTimesLogOfFunctionOverLinearInFunctionClosedFormNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule001DerivativeTimesLogOfFunctionOverLinearInFunctionClosedFormNonconstantFunction.heads, Heads.polyLog, Heads.derivative, Heads.nonconstant, Heads.nonconstantSymbol])
+    rubi03_05Rule001DerivativeTimesLogOfFunctionOverLinearInFunctionClosedFormNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule001DerivativeTimesLogOfFunctionOverLinearInFunctionClosedFormNonconstantFunction.heads, Heads.polyLog, Heads.derivative, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
       have dn := nonconstantHeadHasItsMeaning_complex (by simp [rubi03_05Rule001DerivativeTimesLogOfFunctionOverLinearInFunctionClosedFormNonconstantFunction.heads]) hE
@@ -68,8 +70,8 @@ def rubi03_05Rule002LinearInLogOfFunctionTimesLogOfFunctionTimesDerivativeOverLi
 noncomputable def rubi03_05Rule002LinearInLogOfFunctionTimesLogOfFunctionTimesDerivativeOverLinearInFunctionReductionNonconstantFunction.heads : List HeadSemantics := [OSR.Heads.polyLog, OSR.Heads.derivative, OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
 theorem rubi03_05Rule002LinearInLogOfFunctionTimesLogOfFunctionTimesDerivativeOverLinearInFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule002LinearInLogOfFunctionTimesLogOfFunctionTimesDerivativeOverLinearInFunctionReductionNonconstantFunction.heads
-    rubi03_05Rule002LinearInLogOfFunctionTimesLogOfFunctionTimesDerivativeOverLinearInFunctionReductionNonconstantFunction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule002LinearInLogOfFunctionTimesLogOfFunctionTimesDerivativeOverLinearInFunctionReductionNonconstantFunction.heads, Heads.polyLog, Heads.derivative, Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
+    rubi03_05Rule002LinearInLogOfFunctionTimesLogOfFunctionTimesDerivativeOverLinearInFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule002LinearInLogOfFunctionTimesLogOfFunctionTimesDerivativeOverLinearInFunctionReductionNonconstantFunction.heads, Heads.polyLog, Heads.derivative, Heads.differentiable, Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => by
       have K := PowerDerivativeLaws.complexWithHeads E
       have dn := nonconstantHeadHasItsMeaning_complex (by simp [rubi03_05Rule002LinearInLogOfFunctionTimesLogOfFunctionTimesDerivativeOverLinearInFunctionReductionNonconstantFunction.heads]) hE

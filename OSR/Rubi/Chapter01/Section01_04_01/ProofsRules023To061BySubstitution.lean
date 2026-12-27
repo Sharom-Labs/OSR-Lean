@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules022To061
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LinearCombinationPolynomials
@@ -65,7 +67,7 @@ theorem rubi01_04_01Rule060PowerOfQuotientOfBinomialByBinomialSubstitutionNondeg
     (PowerDerivativeLaws.realWithHeads E) (Toolkit.PowerAlgebraLaws.real_with_heads E)
     (hE Heads.denominator (by simp [rubi01_04_01Rule060PowerOfQuotientOfBinomialByBinomialSubstitutionNondegenerate.heads]) _ rfl)⟩
 
-theorem rubi01_04_01Rule060PowerOfQuotientOfBinomialByBinomialSubstitutionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule060PowerOfQuotientOfBinomialByBinomialSubstitutionNondegenerate.heads rubi01_04_01Rule060PowerOfQuotientOfBinomialByBinomialSubstitutionNondegenerate .complex :=
+theorem rubi01_04_01Rule060PowerOfQuotientOfBinomialByBinomialSubstitutionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule060PowerOfQuotientOfBinomialByBinomialSubstitutionNondegenerate.heads rubi01_04_01Rule060PowerOfQuotientOfBinomialByBinomialSubstitutionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule060PowerOfQuotientOfBinomialByBinomialSubstitutionNondegenerate.heads, Heads.denominator], fun E hE => rubi01_04_01Rule060PowerOfQuotientOfBinomialByBinomialSubstitutionNondegenerate_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Toolkit.PowerAlgebraLaws.complex_with_heads E)
     (hE Heads.denominator (by simp [rubi01_04_01Rule060PowerOfQuotientOfBinomialByBinomialSubstitutionNondegenerate.heads]) _ rfl)⟩
@@ -108,7 +110,7 @@ theorem rubi01_04_01Rule061XPowerTimesPowerOfQuotientOfLinearByLinearSubstitutio
     (PowerDerivativeLaws.realWithHeads E) (Toolkit.PowerAlgebraLaws.real_with_heads E)
     (hE Heads.denominator (by simp [rubi01_04_01Rule061XPowerTimesPowerOfQuotientOfLinearByLinearSubstitutionNondegenerate.heads]) _ rfl)⟩
 
-theorem rubi01_04_01Rule061XPowerTimesPowerOfQuotientOfLinearByLinearSubstitutionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule061XPowerTimesPowerOfQuotientOfLinearByLinearSubstitutionNondegenerate.heads rubi01_04_01Rule061XPowerTimesPowerOfQuotientOfLinearByLinearSubstitutionNondegenerate .complex :=
+theorem rubi01_04_01Rule061XPowerTimesPowerOfQuotientOfLinearByLinearSubstitutionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule061XPowerTimesPowerOfQuotientOfLinearByLinearSubstitutionNondegenerate.heads rubi01_04_01Rule061XPowerTimesPowerOfQuotientOfLinearByLinearSubstitutionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule061XPowerTimesPowerOfQuotientOfLinearByLinearSubstitutionNondegenerate.heads, Heads.denominator], fun E hE => rubi01_04_01Rule061XPowerTimesPowerOfQuotientOfLinearByLinearSubstitutionNondegenerate_holds_of_laws
     (PowerDerivativeLaws.complexWithHeads E) (Toolkit.PowerAlgebraLaws.complex_with_heads E)
     (hE Heads.denominator (by simp [rubi01_04_01Rule061XPowerTimesPowerOfQuotientOfLinearByLinearSubstitutionNondegenerate.heads]) _ rfl)⟩
@@ -159,7 +161,7 @@ theorem rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting_holds_real 
       Heads.polynomialRemainder, Heads.identicallyEqual],
       fun E hE => rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl)⟩
 
-theorem rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting .complex :=
+theorem rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient,
       Heads.polynomialRemainder, Heads.identicallyEqual],
       fun E hE => rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl)⟩

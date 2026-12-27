@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRule074
 public import OSR.Toolkit.AppellF1Calc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.LawsWithHeads
@@ -58,7 +60,7 @@ theorem rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormNondegenerat
   ⟨appellF1_allHeadsHaveMeaning_real, fun E hE => rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
     (AppellF1DerivativeLaws.real (by simp [rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormNondegenerate.heads, rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedForm.heads]) hE)⟩
 
-theorem rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormNondegenerate.heads rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormNondegenerate .complex :=
+theorem rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormNondegenerate.heads rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨appellF1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (AppellF1DerivativeLaws.complex (by simp [rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormNondegenerate.heads, rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedForm.heads]) hE)⟩
 

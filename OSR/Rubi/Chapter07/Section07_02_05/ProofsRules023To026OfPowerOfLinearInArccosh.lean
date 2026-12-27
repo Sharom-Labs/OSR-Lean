@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_05.StatedRules001To034
 public import OSR.Toolkit.ReductionScale
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.ComplexArccosh
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.OffLogLaws
@@ -68,7 +70,7 @@ theorem rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewriting_h
 theorem rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewriting_holds_real : rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewriting.HoldsForAllExponents .real :=
   rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real ArccoshDerivativeLaws.real
 
-theorem rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewriting_holds_complex : rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewriting.HoldsForAllExponents .complex :=
+theorem rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewriting_holds_complex : rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_02_05Rule026TwoLinearPowersTimesPowerOfLinearInArccoshRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     ArccoshDerivativeLaws.complex
 
@@ -197,8 +199,8 @@ theorem rubi07_02_05Rule023LogOfLinearPowerTimesPowerOfLinearInArccoshOverTwoSqr
       (LogDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi07_02_05Rule023LogOfLinearPowerTimesPowerOfLinearInArccoshOverTwoSqrtsOfLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule023LogOfLinearPowerTimesPowerOfLinearInArccoshOverTwoSqrtsOfLinearReduction.heads rubi07_02_05Rule023LogOfLinearPowerTimesPowerOfLinearInArccoshOverTwoSqrtsOfLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_02_05Rule023LogOfLinearPowerTimesPowerOfLinearInArccoshOverTwoSqrtsOfLinearReduction.heads])
+theorem rubi07_02_05Rule023LogOfLinearPowerTimesPowerOfLinearInArccoshOverTwoSqrtsOfLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_05Rule023LogOfLinearPowerTimesPowerOfLinearInArccoshOverTwoSqrtsOfLinearReduction.heads rubi07_02_05Rule023LogOfLinearPowerTimesPowerOfLinearInArccoshOverTwoSqrtsOfLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi07_02_05Rule023LogOfLinearPowerTimesPowerOfLinearInArccoshOverTwoSqrtsOfLinearReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ =>
       rubi07_02_05Rule023LogOfLinearPowerTimesPowerOfLinearInArccoshOverTwoSqrtsOfLinearReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (NatCombinationOfPositiveDifferencesNonzeroLaw.complex_away_from_log_cut E) (PositiveScaleLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)

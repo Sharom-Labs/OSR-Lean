@@ -21,13 +21,13 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut_holds_with_principal_values :
-    rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut.HoldsWithPrincipalValuesWithHeads rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut_holds_complex.1
+theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut_holds_complex :
+    rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut_holds_off_all_cuts.1
     (fun _ E => branchCutsAreThin_of_moves (by decide)) (.inl rfl) fun E _ δ h0 h1 =>
       rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (InterpretationLawsNearPoint.turned E h0 h1) (root_defined_of_pow_defined_of_not_int_turned E δ)
 
-/-- The proof of `rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut_holds_complex`, from the laws. -/
+/-- The proof of `rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut_holds_off_all_cuts`, from the laws. -/
 theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut_holds_of_laws {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLawsNearPoint I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut.conditions
@@ -84,9 +84,9 @@ theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut_holds_of_
   ring
 
 
-theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut_holds_with_principal_values :
-    rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_turned_of_integers [(.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))] (by decide)
+theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut_holds_complex :
+    rubi01_02_03_03Rule025BinomialOverTrinomialExpansionOffRootCut.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned_of_integers [(.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))] (by decide)
     (fun env hc hi e he => by
       obtain rfl := List.mem_singleton.1 he
       exact exists_integer_of_int (hc _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))))

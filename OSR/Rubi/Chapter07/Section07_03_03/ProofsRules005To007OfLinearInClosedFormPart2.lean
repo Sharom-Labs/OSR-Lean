@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_03.ProofsRules005To007OfLinearInClosedForm
 public import OSR.Toolkit.BranchCutLogarithm
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutPolyLog
 import OSR.Toolkit.BranchCutResult
@@ -129,8 +131,8 @@ theorem rubi07_03_03Rule005SquareOfLinearInArctanhOverLinearClosedForm_holds_rea
       exact Section07_03_03.hasShiftedLogarithmValuesAt_real E h h2.1 (by simpa [Section07_03_03.shiftedLogarithmArgument] using h1)⟩⟩
 
 /-- RUBI 7.3.1 #13 over ℂ, off the cut of its second logarithm. -/
-theorem rubi07_03_03Rule005SquareOfLinearInArctanhOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule005SquareOfLinearInArctanhOverLinearClosedForm.heads rubi07_03_03Rule005SquareOfLinearInArctanhOverLinearClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) polyLog_allHeadsHaveMeaning_complex (fun E _ =>
+theorem rubi07_03_03Rule005SquareOfLinearInArctanhOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule005SquareOfLinearInArctanhOverLinearClosedForm.heads rubi07_03_03Rule005SquareOfLinearInArctanhOverLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) polyLog_allHeadsHaveMeaning_complex (fun E _ =>
     branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have K := PowerDerivativeLaws.complexWithHeads E
@@ -187,8 +189,8 @@ theorem rubi07_03_03Rule007CubeOfLinearInArctanhOverLinearClosedForm_holds_real 
       exact Section07_03_03.hasShiftedLogarithmValuesAt_real E h h2.1 (by simpa [Section07_03_03.shiftedLogarithmArgument] using h1)⟩⟩
 
 /-- RUBI 7.3.1 #15 over ℂ, off the cut of its second logarithm. -/
-theorem rubi07_03_03Rule007CubeOfLinearInArctanhOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule007CubeOfLinearInArctanhOverLinearClosedForm.heads rubi07_03_03Rule007CubeOfLinearInArctanhOverLinearClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) polyLog_allHeadsHaveMeaning_complex (fun E _ =>
+theorem rubi07_03_03Rule007CubeOfLinearInArctanhOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule007CubeOfLinearInArctanhOverLinearClosedForm.heads rubi07_03_03Rule007CubeOfLinearInArctanhOverLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result (by decide) polyLog_allHeadsHaveMeaning_complex (fun E _ =>
     branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have K := PowerDerivativeLaws.complexWithHeads E

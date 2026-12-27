@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_01.StatedRule031
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.Hypergeometric2F1Calc
 import OSR.Toolkit.LawsWithHeads
@@ -97,7 +99,7 @@ theorem rubi01_01_02_01Rule031QuadraticBinomialPowerClosedFormNonnegativeOrNonin
       have h : env "b" = 0 := by simpa [ConditionHoldsWithPowers, evalWithPowers, DefinedWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real] using hb
       simp [← he, h])⟩
 
-theorem rubi01_01_02_01Rule031QuadraticBinomialPowerClosedFormNonnegativeOrNoninteger_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule031QuadraticBinomialPowerClosedFormNonnegativeOrNoninteger.heads rubi01_01_02_01Rule031QuadraticBinomialPowerClosedFormNonnegativeOrNoninteger .complex :=
+theorem rubi01_01_02_01Rule031QuadraticBinomialPowerClosedFormNonnegativeOrNoninteger_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule031QuadraticBinomialPowerClosedFormNonnegativeOrNoninteger.heads rubi01_01_02_01Rule031QuadraticBinomialPowerClosedFormNonnegativeOrNoninteger .complex := .of_off_all_cuts (by decide) <|
   ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => quadratic_primitive (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (Hypergeometric2F1DerivativeLaws.complex (by simp [rubi01_01_02_01Rule031QuadraticBinomialPowerClosedFormNonnegativeOrNoninteger.heads, rubi01_01_02_01Rule031QuadraticBinomialPowerClosedForm.heads]) hE)
     (fun k hk => by

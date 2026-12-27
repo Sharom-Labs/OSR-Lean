@@ -1,7 +1,9 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_05_01_04.ProofsRules004To007WithPowersOfCotAndLinearInCsc -- shake: keep (proof discovery)
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_04.ProofsRules012To014WithPowersOfCotAndLinearInCscByExpansion
+import OSR.FractionalPower.PrincipalValues.Transfer
 public import OSR.Rubi.Chapter04.Section04_05_01_04.ProofsRules015To020WithPowersOfCotAndLinearInCsc -- shake: keep (proof discovery)
 
 @[expose] public section
@@ -49,7 +51,7 @@ theorem rubi04_05_01_04Rule012SqrtCotOverLinearInCscExpansionNondegenerate_holds
 theorem rubi04_05_01_04Rule012SqrtCotOverLinearInCscExpansionNondegenerate_holds_real : rubi04_05_01_04Rule012SqrtCotOverLinearInCscExpansionNondegenerate.HoldsForAllExponents .real :=
   rubi04_05_01_04Rule012SqrtCotOverLinearInCscExpansionNondegenerate_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_05_01_04Rule012SqrtCotOverLinearInCscExpansionNondegenerate_holds_complex : rubi04_05_01_04Rule012SqrtCotOverLinearInCscExpansionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_04Rule012SqrtCotOverLinearInCscExpansionNondegenerate_holds_complex : rubi04_05_01_04Rule012SqrtCotOverLinearInCscExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_04Rule012SqrtCotOverLinearInCscExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_05_01_04Rule017CotPowerTimesPowerOfLinearInCscRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -81,7 +83,7 @@ theorem rubi04_05_01_04Rule017CotPowerTimesPowerOfLinearInCscRewriting_holds_of_
   rw [pow_two, pow_two, mul_zpow]
   ring
 
-theorem rubi04_05_01_04Rule017CotPowerTimesPowerOfLinearInCscRewriting_holds_complex : rubi04_05_01_04Rule017CotPowerTimesPowerOfLinearInCscRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_04Rule017CotPowerTimesPowerOfLinearInCscRewriting_holds_complex : rubi04_05_01_04Rule017CotPowerTimesPowerOfLinearInCscRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_04Rule017CotPowerTimesPowerOfLinearInCscRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_05_01_04Rule018PowerOfLinearInCscOverCotSquaredRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -116,7 +118,7 @@ theorem rubi04_05_01_04Rule018PowerOfLinearInCscOverCotSquaredRewriting_holds_of
   refine ⟨⟨⟨h2, hu⟩, L.fn.sec_of _ C0, inv_ne_zero (pow_ne_zero 2 hm)⟩, ?_⟩
   rw [zpow_one, zpow_neg, zpow_ofNat, mul_comm]
 
-theorem rubi04_05_01_04Rule018PowerOfLinearInCscOverCotSquaredRewriting_holds_complex : rubi04_05_01_04Rule018PowerOfLinearInCscOverCotSquaredRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_04Rule018PowerOfLinearInCscOverCotSquaredRewriting_holds_complex : rubi04_05_01_04Rule018PowerOfLinearInCscOverCotSquaredRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_04Rule018PowerOfLinearInCscOverCotSquaredRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -151,7 +153,7 @@ theorem rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewriting_holds_of_
 theorem rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewriting_holds_real : rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewriting.HoldsForAllExponents .real :=
   rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewriting_holds_complex : rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewriting_holds_complex : rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_04Rule020CotPowerTimesPowerOfLinearInCscRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_05_01_04Rule005LinearInCscOverCotRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -179,7 +181,7 @@ theorem rubi04_05_01_04Rule005LinearInCscOverCotRewriting_holds_of_laws [CharZer
 theorem rubi04_05_01_04Rule005LinearInCscOverCotRewriting_holds_real : rubi04_05_01_04Rule005LinearInCscOverCotRewriting.HoldsForAllExponents .real :=
   rubi04_05_01_04Rule005LinearInCscOverCotRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_05_01_04Rule005LinearInCscOverCotRewriting_holds_complex : rubi04_05_01_04Rule005LinearInCscOverCotRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_04Rule005LinearInCscOverCotRewriting_holds_complex : rubi04_05_01_04Rule005LinearInCscOverCotRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_04Rule005LinearInCscOverCotRewriting_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

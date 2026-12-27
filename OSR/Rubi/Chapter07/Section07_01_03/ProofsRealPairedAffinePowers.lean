@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_03.StatedRules002To017
 public import OSR.Toolkit.RealPairedAffinePowers
 

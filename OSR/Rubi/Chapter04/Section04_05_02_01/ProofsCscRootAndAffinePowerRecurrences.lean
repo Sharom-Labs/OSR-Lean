@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedRules002To046
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.CosecantReduction
 import OSR.Toolkit.SubstitutionRule
@@ -117,7 +119,7 @@ theorem rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReductionW
       env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 3) rfl))⟩,
     ((rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors_holds_of_laws (InterpretationLaws.realWithHeads E)).holds_away_from_excluded_expression _)⟩⟩
 
-theorem rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors.heads rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors .complex :=
+theorem rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors.heads rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors .complex := .of_off_all_cuts (by decide) <|
   ⟨by
       simp [AllHeadsHaveMeaning, rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors.heads, rubi04_05_02_01Rule004SqrtOfLinearInCscTimesPowerOfLinearInCscReduction.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_cosecant_sum
         (TrigAndExpLaws.complexWithHeads E) (by decide) (by decide) (by decide)
@@ -233,7 +235,7 @@ theorem rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReductionW
       env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 3) rfl))⟩,
     ((rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors_holds_of_laws (InterpretationLaws.realWithHeads E)).holds_away_from_excluded_expression _)⟩⟩
 
-theorem rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors.heads rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors .complex :=
+theorem rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors.heads rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors .complex := .of_off_all_cuts (by decide) <|
   ⟨by
       simp [AllHeadsHaveMeaning, rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReductionWithWrittenDivisors.heads, rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReduction.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_cosecant_sum
         (TrigAndExpLaws.complexWithHeads E) (by decide) (by decide) (by decide)

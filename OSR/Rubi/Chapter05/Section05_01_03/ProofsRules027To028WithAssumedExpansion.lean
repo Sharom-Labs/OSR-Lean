@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_03.StatedRules027To028WithAssumedExpansion
 public import OSR.Toolkit.AssumedExpansions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,19 +18,19 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi05_01_03Rule027QuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule027QuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingAssumedExpansion.heads
-    rubi05_01_03Rule027QuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi05_01_03Rule027QuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi05_01_03Rule027QuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule027QuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingAssumedExpansion.heads
-    rubi05_01_03Rule027QuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi05_01_03Rule027QuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 theorem rubi05_01_03Rule028QuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule028QuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingAssumedExpansion.heads
-    rubi05_01_03Rule028QuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingAssumedExpansion .real :=
-  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+    rubi05_01_03Rule028QuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingAssumedExpansion .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_assumed_expansion {}
 
 theorem rubi05_01_03Rule028QuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule028QuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingAssumedExpansion.heads
-    rubi05_01_03Rule028QuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingAssumedExpansion .complex :=
-  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+    rubi05_01_03Rule028QuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingAssumedExpansion .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_assumed_expansion {}
 
 end OSR.Rubi

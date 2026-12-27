@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules001To042
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.LocallyInteger
 import OSR.Toolkit.SampleValues
 import OSR.Toolkit.Trigonometric
@@ -189,10 +191,13 @@ theorem rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate_holds_of_laws
   subst hw1 hw2
   grind
 
-theorem rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate_holds_complex : rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate.HoldsForAllExponents
+theorem rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate_holds_off_all_cuts : rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate.HoldsOffAllCuts
   .complex :=
   rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex
+
+theorem rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate_holds_complex : rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate.HoldsForAllExponents
+  .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate_holds_off_all_cuts
 
 end
 
@@ -245,7 +250,7 @@ theorem rubi04_07_07Rule017ExpTimesSecPowerReduction_not_holds_real : ¬rubi04_0
 /-- 4.7.7 #17 fails over `ℂ` at `F = 2`, `b = c = 1`, `d = 0`, `n = 3`, `a = e = 0`: the result
   divides by
 `e`. -/
-theorem rubi04_07_07Rule017ExpTimesSecPowerReduction_not_holds_complex : ¬rubi04_07_07Rule017ExpTimesSecPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi04_07_07Rule017ExpTimesSecPowerReduction_not_holds_off_all_cuts : ¬rubi04_07_07Rule017ExpTimesSecPowerReduction.HoldsOffAllCuts .complex :=
   by
   let env : String → ℂ := fun s => if s = "F" then 2 else if s = "b" ∨ s = "c" then 1 else
     if s = "d" then 0 else if s = "n" then 3 else 0
@@ -273,7 +278,7 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_07_07Rule015ExpTimesSecPowerClosedForm_holds_complex : rubi04_07_07Rule015ExpTimesSecPowerClosedForm.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate) rfl []
+theorem OSR.Rubi.rubi04_07_07Rule015ExpTimesSecPowerClosedForm_holds_complex : rubi04_07_07Rule015ExpTimesSecPowerClosedForm.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate) rfl []
     (by simp [rubi04_07_07Rule015ExpTimesSecPowerClosedForm, rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate]) (by simp)
-    rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate_holds_complex
+    rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate_holds_off_all_cuts

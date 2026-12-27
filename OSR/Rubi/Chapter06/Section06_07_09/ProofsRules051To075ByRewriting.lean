@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules051To096WithHyperbolicFunctionsOfOtherArguments
 public import OSR.Toolkit.MiscellaneousHyperbolic
 import Mathlib.Data.String.Basic
@@ -431,12 +431,12 @@ theorem rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRe
 theorem rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting_holds_real : rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting.HoldsForAllExponents .real :=
   rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting_holds_complex : rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting.HoldsForAllExponents .complex :=
+theorem rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting_holds_complex : rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 omit [CharZero 𝕜] in
 /-- 6.7.9 #55: rewriting as another integral. -/
-theorem Section06_07_09.ruleProductOfSinhPowersToDoubleAngle_holdsForAllExponents (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+theorem Section06_07_09.ruleProductOfSinhPowersToDoubleAngle_holdsOffAllCuts (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
     (fc : TrigAndExpLaws I) (al : PowerAlgebraLaws I P) :
     ReductionHoldsForAllExponents I P "x" Toolkit.ruleProductOfSinhPowersToDoubleAngle.conditions
       Toolkit.ruleProductOfSinhPowersToDoubleAngle.body Toolkit.ruleProductOfSinhPowersToDoubleAngle.result
@@ -474,18 +474,29 @@ theorem Section06_07_09.ruleProductOfSinhPowersToDoubleAngle_holdsForAllExponent
   generalize I.fn UnaryOperation.cosh w = ch1 at *
   field_simp
 
-theorem rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting_holds_real : rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting.HoldsForAllExponents .real := by
-  show Toolkit.ruleProductOfSinhPowersToDoubleAngle.HoldsForAllExponents .real
-  exact Section06_07_09.ruleProductOfSinhPowersToDoubleAngle_holdsForAllExponents FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
+theorem rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting_holds_real : rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
+  show Toolkit.ruleProductOfSinhPowersToDoubleAngle.HoldsOffAllCuts .real
+  exact Section06_07_09.ruleProductOfSinhPowersToDoubleAngle_holdsOffAllCuts FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
 
-theorem rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting_holds_complex : rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting.HoldsForAllExponents .complex := by
-  show Toolkit.ruleProductOfSinhPowersToDoubleAngle.HoldsForAllExponents .complex
-  exact Section06_07_09.ruleProductOfSinhPowersToDoubleAngle_holdsForAllExponents FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
+theorem rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting_holds_off_all_cuts : rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting.HoldsOffAllCuts .complex := by
+  show Toolkit.ruleProductOfSinhPowersToDoubleAngle.HoldsOffAllCuts .complex
+  exact Section06_07_09.ruleProductOfSinhPowersToDoubleAngle_holdsOffAllCuts FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex
+
+open OSR.Calculus in
+/-- `rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting.withConstantsOffCut with id := "integration.rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingWithConstantsOffCut" }
+
+/-- The heads of `rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingWithConstantsOffCut`. -/
+noncomputable def rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
+
+theorem rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingWithConstantsOffCut_holds_complex : OSR.Rubi.rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting_holds_off_all_cuts
 
 omit [CharZero 𝕜] in
 /-- 6.7.9 #56: rewriting as another integral. -/
-theorem Section06_07_09.ruleProductOfCoshPowersToDoubleAngle_holdsForAllExponents (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+theorem Section06_07_09.ruleProductOfCoshPowersToDoubleAngle_holdsOffAllCuts (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
     (fc : TrigAndExpLaws I) (al : PowerAlgebraLaws I P) :
     ReductionHoldsForAllExponents I P "x" Toolkit.ruleProductOfCoshPowersToDoubleAngle.conditions
       Toolkit.ruleProductOfCoshPowersToDoubleAngle.body Toolkit.ruleProductOfCoshPowersToDoubleAngle.result
@@ -523,14 +534,25 @@ theorem Section06_07_09.ruleProductOfCoshPowersToDoubleAngle_holdsForAllExponent
   generalize I.fn UnaryOperation.cosh w = ch1 at *
   field_simp
 
-theorem rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting_holds_real : rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting.HoldsForAllExponents .real := by
-  show Toolkit.ruleProductOfCoshPowersToDoubleAngle.HoldsForAllExponents .real
-  exact Section06_07_09.ruleProductOfCoshPowersToDoubleAngle_holdsForAllExponents FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
+theorem rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting_holds_real : rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
+  show Toolkit.ruleProductOfCoshPowersToDoubleAngle.HoldsOffAllCuts .real
+  exact Section06_07_09.ruleProductOfCoshPowersToDoubleAngle_holdsOffAllCuts FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
 
-theorem rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting_holds_complex : rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting.HoldsForAllExponents .complex := by
-  show Toolkit.ruleProductOfCoshPowersToDoubleAngle.HoldsForAllExponents .complex
-  exact Section06_07_09.ruleProductOfCoshPowersToDoubleAngle_holdsForAllExponents FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
+theorem rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting_holds_off_all_cuts : rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting.HoldsOffAllCuts .complex := by
+  show Toolkit.ruleProductOfCoshPowersToDoubleAngle.HoldsOffAllCuts .complex
+  exact Section06_07_09.ruleProductOfCoshPowersToDoubleAngle_holdsOffAllCuts FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex
+
+open OSR.Calculus in
+/-- `rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting.withConstantsOffCut with id := "integration.rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingWithConstantsOffCut" }
+
+/-- The heads of `rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingWithConstantsOffCut`. -/
+noncomputable def rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
+
+theorem rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingWithConstantsOffCut_holds_complex : OSR.Rubi.rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting_holds_off_all_cuts
 
 end
 

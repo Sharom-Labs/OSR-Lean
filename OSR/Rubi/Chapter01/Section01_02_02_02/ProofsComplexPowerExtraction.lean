@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnreleasedRules024To027AndVersion4_16Rules001To015
 import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRule018XPowerTimesQuarticTrinomialPowerReduction -- shake: keep (the layout row also discovers the previous proofs here)
@@ -15,6 +16,7 @@ import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules010To012OfXPowerAndQuart
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules014To016OfQuarticTrinomialPower -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules020To021OfXPowerAndQuarticTrinomialPowerByReduction -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsVersion4_16Rules008To014OfXPowerAndQuarticTrinomialPower -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
@@ -28,8 +30,8 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 /-- Instance: `b = c = d = m = p = 1`, at `x = 1`. -/
 theorem rubi01_02_02_02Rule001XPowerTimesQuarticPowerRewriting_holds_complex :
-    rubi01_02_02_02Rule001XPowerTimesQuarticPowerRewriting.HoldsForAllExponents .complex := by
-  show rubi01_02_02_02Rule001XPowerTimesQuarticPowerRewritingCopy.HoldsForAllExponents .complex
+    rubi01_02_02_02Rule001XPowerTimesQuarticPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
+  show rubi01_02_02_02Rule001XPowerTimesQuarticPowerRewritingCopy.HoldsOffAllCuts .complex
   let P := PowerExtension.complex
   let L := InterpretationLaws.complex
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc t hF => ?_

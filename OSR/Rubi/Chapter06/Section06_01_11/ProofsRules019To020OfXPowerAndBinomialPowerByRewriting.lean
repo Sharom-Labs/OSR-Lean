@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter06.Section06_01_11.StatedRules001To022
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter06.Section06_01_11.Lemmas.ReversedBinomials
 
 @[expose] public section
@@ -249,7 +251,7 @@ theorem rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting_holds_of_l
 theorem rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting_holds_real : rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.HoldsForAllExponents .real :=
   rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting_holds_complex : rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.HoldsForAllExponents .complex :=
+theorem rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting_holds_complex : rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- 6.1.11 #20: reversing a binomial with integer exponents. -/
@@ -287,7 +289,7 @@ theorem rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting_holds_of_l
 theorem rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting_holds_real : rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.HoldsForAllExponents .real :=
   rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting_holds_complex : rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.HoldsForAllExponents .complex :=
+theorem rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting_holds_complex : rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end

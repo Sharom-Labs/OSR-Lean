@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules027To087
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationRoots
 
 @[expose] public section
@@ -128,7 +130,7 @@ theorem rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingNondege
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate.heads, rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewriting.heads],
       fun E _ => rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate.heads rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate .complex :=
+theorem rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate.heads rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate.heads, rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewriting.heads],
       fun E _ => rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

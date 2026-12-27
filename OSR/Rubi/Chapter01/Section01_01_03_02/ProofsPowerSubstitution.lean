@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedPowerSubstitution
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.SubstitutionDomain
@@ -66,7 +68,7 @@ theorem rubi01_01_03_02Rule084XPowerTimesTwoBinomialPowersSubstitution_holds_rea
 
 /-- Over ℂ: `(v^M)^(n/M) = v^n` for an integer `n/M`, and for a real `M` with `|M| ≤ 1`, where `M arg v` stays in `(-π, π)`. -/
 
-theorem rubi01_01_03_02Rule084XPowerTimesTwoBinomialPowersSubstitutionSmallExponents_holds_complex : rubi01_01_03_02Rule084XPowerTimesTwoBinomialPowersSubstitutionSmallExponents.HoldsForAllExponents .complex := by
+theorem rubi01_01_03_02Rule084XPowerTimesTwoBinomialPowersSubstitutionSmallExponents_holds_complex : rubi01_01_03_02Rule084XPowerTimesTwoBinomialPowersSubstitutionSmallExponents.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine rubi01_01_03_02Rule084XPowerTimesTwoBinomialPowersSubstitution_holds_of_laws InterpretationLaws.complex fun env hc => ?_
   simp only [rubi01_01_03_02Rule084XPowerTimesTwoBinomialPowersSubstitutionSmallExponents] at hc
   read_rule at hc

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules001To003OfCscPower
 public import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules008To011WithPowersOfLinearInCsc
 public import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules012To016OfPowersOfLinearInCsc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Secant
 import OSR.Toolkit.Trigonometric
 
@@ -80,7 +82,7 @@ theorem rubi04_05_01_01Rule002CscPowerReductionWithWrittenDivisors_holds_real : 
   rubi04_05_01_01Rule002CscPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_05_01_01Rule002CscPowerReductionWithWrittenDivisors_holds_complex : rubi04_05_01_01Rule002CscPowerReductionWithWrittenDivisors.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_01Rule002CscPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 /-- #3: use the divisors of the written recurrence, not its selection tests. -/
@@ -145,7 +147,7 @@ theorem rubi04_05_01_01Rule003CscPowerReductionWithWrittenDivisors_holds_real : 
   rubi04_05_01_01Rule003CscPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_05_01_01Rule003CscPowerReductionWithWrittenDivisors_holds_complex : rubi04_05_01_01Rule003CscPowerReductionWithWrittenDivisors.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_01Rule003CscPowerReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 /-- #10: use the divisors of the written recurrence, not its selection tests. -/
@@ -204,7 +206,7 @@ theorem rubi04_05_01_01Rule010PowerOfLinearInCscReductionWithWrittenDivisors_hol
 theorem rubi04_05_01_01Rule010PowerOfLinearInCscReductionWithWrittenDivisors_holds_real : rubi04_05_01_01Rule010PowerOfLinearInCscReductionWithWrittenDivisors.HoldsForAllExponents .real :=
   rubi04_05_01_01Rule010PowerOfLinearInCscReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq_eq_one_add_cot_sq Toolkit.hasDerivAt_real_csc_linear_and_cot_linear
 
-theorem rubi04_05_01_01Rule010PowerOfLinearInCscReductionWithWrittenDivisors_holds_complex : rubi04_05_01_01Rule010PowerOfLinearInCscReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_01Rule010PowerOfLinearInCscReductionWithWrittenDivisors_holds_complex : rubi04_05_01_01Rule010PowerOfLinearInCscReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_01Rule010PowerOfLinearInCscReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_cot_defined_of_csc_defined Toolkit.complex_csc_sq_eq_one_add_cot_sq
     Toolkit.hasDerivAt_complex_csc_linear_and_cot_linear
 
@@ -265,7 +267,7 @@ theorem rubi04_05_01_01Rule012PowerOfLinearInCscReductionWithWrittenDivisors_hol
 theorem rubi04_05_01_01Rule012PowerOfLinearInCscReductionWithWrittenDivisors_holds_real : rubi04_05_01_01Rule012PowerOfLinearInCscReductionWithWrittenDivisors.HoldsForAllExponents .real :=
   rubi04_05_01_01Rule012PowerOfLinearInCscReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq_eq_one_add_cot_sq Toolkit.hasDerivAt_real_csc_linear_and_cot_linear
 
-theorem rubi04_05_01_01Rule012PowerOfLinearInCscReductionWithWrittenDivisors_holds_complex : rubi04_05_01_01Rule012PowerOfLinearInCscReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_01Rule012PowerOfLinearInCscReductionWithWrittenDivisors_holds_complex : rubi04_05_01_01Rule012PowerOfLinearInCscReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_01Rule012PowerOfLinearInCscReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_cot_defined_of_csc_defined Toolkit.complex_csc_sq_eq_one_add_cot_sq
     Toolkit.hasDerivAt_complex_csc_linear_and_cot_linear
 

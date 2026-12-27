@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules001To014OfLinearPower
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules015To028OfLinearPowerByExpansion
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NonzeroLinears
 
 /-!
@@ -69,7 +71,7 @@ theorem rubi06_07_09Rule007LinearPowerTimesCoshPowerOverLinearInSinhExpansionWit
   subst hz1 hz5
   grind
 
-theorem rubi06_07_09Rule007LinearPowerTimesCoshPowerOverLinearInSinhExpansionWithoutSelectionConditions_holds_complex : rubi06_07_09Rule007LinearPowerTimesCoshPowerOverLinearInSinhExpansionWithoutSelectionConditions.HoldsForAllExponents .complex :=
+theorem rubi06_07_09Rule007LinearPowerTimesCoshPowerOverLinearInSinhExpansionWithoutSelectionConditions_holds_complex : rubi06_07_09Rule007LinearPowerTimesCoshPowerOverLinearInSinhExpansionWithoutSelectionConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_07_09Rule007LinearPowerTimesCoshPowerOverLinearInSinhExpansionWithoutSelectionConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 /-- Rubi 4.17.3.0 6.7.9 #15, without its selection tests: only `a^2 + b^2 = 0` is left. -/
@@ -128,7 +130,7 @@ theorem rubi06_07_09Rule015LinearPowerTimesSechPowerOverLinearInSinhExpansionWit
   subst hz1 hz5
   grind
 
-theorem rubi06_07_09Rule015LinearPowerTimesSechPowerOverLinearInSinhExpansionWithoutSelectionConditions_holds_complex : rubi06_07_09Rule015LinearPowerTimesSechPowerOverLinearInSinhExpansionWithoutSelectionConditions.HoldsForAllExponents .complex :=
+theorem rubi06_07_09Rule015LinearPowerTimesSechPowerOverLinearInSinhExpansionWithoutSelectionConditions_holds_complex : rubi06_07_09Rule015LinearPowerTimesSechPowerOverLinearInSinhExpansionWithoutSelectionConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_07_09Rule015LinearPowerTimesSechPowerOverLinearInSinhExpansionWithoutSelectionConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 /-- Rubi 4.17.3.0 6.7.9 #16, without its selection tests: only `a^2 - b^2 = 0` is left. -/
@@ -190,7 +192,7 @@ theorem rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansionWit
 theorem rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansionWithoutSelectionConditions_holds_real : rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansionWithoutSelectionConditions.HoldsForAllExponents .real :=
   rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansionWithoutSelectionConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansionWithoutSelectionConditions_holds_complex : rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansionWithoutSelectionConditions.HoldsForAllExponents .complex :=
+theorem rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansionWithoutSelectionConditions_holds_complex : rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansionWithoutSelectionConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansionWithoutSelectionConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end OSR.Rubi

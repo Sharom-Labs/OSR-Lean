@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To027WithPowersOfLinearAndQuadraticBinomial
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules066To090WithPowersOfLinearAndQuadraticBinomial
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules091To116WithPowersOfLinear
 public import OSR.Toolkit.AffineQuadraticDegree
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -37,7 +39,7 @@ example :
     Complex.cpow_natCast, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
 
 theorem rubi01_01_02_09Rule013TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree_holds_complex :
-    rubi01_01_02_09Rule013TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree.HoldsForAllExponents .complex := holds InterpretationLaws.complex true
+    rubi01_01_02_09Rule013TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| holds InterpretationLaws.complex true
 
 example :
     let env : String → ℂ := fun k => if k = "m" ∨ k = "n" ∨ k = "p" then 1/2 else 1
@@ -72,7 +74,7 @@ example :
     Complex.cpow_natCast, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
 
 theorem rubi01_01_02_09Rule079TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree_holds_complex :
-    rubi01_01_02_09Rule079TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree.HoldsForAllExponents .complex := holds InterpretationLaws.complex true
+    rubi01_01_02_09Rule079TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| holds InterpretationLaws.complex true
 
 example :
     let env : String → ℂ := fun k => if k = "m" ∨ k = "n" ∨ k = "p" then 1/2 else if k = "a" then -1 else if k = "x" then 2 else 1
@@ -107,7 +109,7 @@ example :
     Complex.cpow_natCast, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
 
 theorem rubi01_01_02_09Rule084TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree_holds_complex :
-    rubi01_01_02_09Rule084TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree.HoldsForAllExponents .complex := holds InterpretationLaws.complex true
+    rubi01_01_02_09Rule084TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| holds InterpretationLaws.complex true
 
 example :
     let env : String → ℂ := fun k => if k = "m" ∨ k = "n" ∨ k = "p" then 1/2 else 1
@@ -142,7 +144,7 @@ example :
     Complex.cpow_natCast, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
 
 theorem rubi01_01_02_09Rule114TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree_holds_complex :
-    rubi01_01_02_09Rule114TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree.HoldsForAllExponents .complex := holds InterpretationLaws.complex true
+    rubi01_01_02_09Rule114TwoLinearPowersTimesQuadraticBinomialPowerReductionByDegree.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| holds InterpretationLaws.complex true
 
 example :
     let env : String → ℂ := fun k => if k = "m" ∨ k = "n" ∨ k = "p" then 1/2 else 1

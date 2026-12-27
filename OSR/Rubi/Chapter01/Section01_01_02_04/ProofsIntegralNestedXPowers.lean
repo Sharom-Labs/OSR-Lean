@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
 public import OSR.Toolkit.PowerIdentities
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralXOrder
 import OSR.Toolkit.LocallyConstantSlope
 
@@ -96,7 +98,7 @@ theorem rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewritingInte
       | (simp only [f0]; field_simp; ring1)
 
 theorem rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewritingIntegralXPower.heads rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewritingIntegralXPower .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewritingIntegralXPower.heads rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewritingIntegralXPower.heads, rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewriting.heads], fun E _ => ?_⟩
   exact rubi01_01_02_04Rule012TwoXPowersTimesQuadraticBinomialPowerRewritingIntegralXPower_holds_of_laws (InterpretationLaws.complexWithHeads E) (PowerIdentities.complexWithHeads E)
 

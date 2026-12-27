@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -65,7 +67,7 @@ example :
     Real.one_rpow, Complex.one_cpow]
 
 theorem rubi01_02_03_03Rule065CombinePairedMagnitudes_holds_complex :
-    rubi01_02_03_03Rule065CombinePairedMagnitudes.HoldsForAllExponents .complex := rubi01_02_03_03Rule065CombinePairedMagnitudes_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
+    rubi01_02_03_03Rule065CombinePairedMagnitudes.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_03_03Rule065CombinePairedMagnitudes_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
 example :
     let env : String → ℂ := fun k => if k = "q" ∨ k = "non2" then 1/2 else if k = "n2" then 3

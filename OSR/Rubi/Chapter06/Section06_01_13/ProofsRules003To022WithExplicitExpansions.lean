@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_13.StatedRules003To022WithExplicitExpansions
 public import OSR.Toolkit.PowersAsExponentialSums
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -14,35 +16,35 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi06_01_13Rule003PowerOfSinhOfQuadraticUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_13Rule003PowerOfSinhOfQuadraticUnevaluatedCorrected.heads
-    rubi06_01_13Rule003PowerOfSinhOfQuadraticUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_hyperbolic_exponentials {}
+    rubi06_01_13Rule003PowerOfSinhOfQuadraticUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_hyperbolic_exponentials {}
 
 theorem rubi06_01_13Rule003PowerOfSinhOfQuadraticUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_13Rule003PowerOfSinhOfQuadraticUnevaluatedCorrected.heads
-    rubi06_01_13Rule003PowerOfSinhOfQuadraticUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_hyperbolic_exponentials {}
+    rubi06_01_13Rule003PowerOfSinhOfQuadraticUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_hyperbolic_exponentials {}
 
 theorem rubi06_01_13Rule004PowerOfCoshOfQuadraticUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_13Rule004PowerOfCoshOfQuadraticUnevaluatedCorrected.heads
-    rubi06_01_13Rule004PowerOfCoshOfQuadraticUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_hyperbolic_exponentials {}
+    rubi06_01_13Rule004PowerOfCoshOfQuadraticUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_hyperbolic_exponentials {}
 
 theorem rubi06_01_13Rule004PowerOfCoshOfQuadraticUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_13Rule004PowerOfCoshOfQuadraticUnevaluatedCorrected.heads
-    rubi06_01_13Rule004PowerOfCoshOfQuadraticUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_hyperbolic_exponentials {}
+    rubi06_01_13Rule004PowerOfCoshOfQuadraticUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_hyperbolic_exponentials {}
 
 theorem rubi06_01_13Rule021LinearPowerTimesPowerOfSinhOfQuadraticUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_13Rule021LinearPowerTimesPowerOfSinhOfQuadraticUnevaluatedCorrected.heads
-    rubi06_01_13Rule021LinearPowerTimesPowerOfSinhOfQuadraticUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_hyperbolic_exponentials {}
+    rubi06_01_13Rule021LinearPowerTimesPowerOfSinhOfQuadraticUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_hyperbolic_exponentials {}
 
 theorem rubi06_01_13Rule021LinearPowerTimesPowerOfSinhOfQuadraticUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_13Rule021LinearPowerTimesPowerOfSinhOfQuadraticUnevaluatedCorrected.heads
-    rubi06_01_13Rule021LinearPowerTimesPowerOfSinhOfQuadraticUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_hyperbolic_exponentials {}
+    rubi06_01_13Rule021LinearPowerTimesPowerOfSinhOfQuadraticUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_hyperbolic_exponentials {}
 
 theorem rubi06_01_13Rule022LinearPowerTimesPowerOfCoshOfQuadraticUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_13Rule022LinearPowerTimesPowerOfCoshOfQuadraticUnevaluatedCorrected.heads
-    rubi06_01_13Rule022LinearPowerTimesPowerOfCoshOfQuadraticUnevaluatedCorrected .real :=
-  holdsForAllExponentsWithHeads_real_of_hyperbolic_exponentials {}
+    rubi06_01_13Rule022LinearPowerTimesPowerOfCoshOfQuadraticUnevaluatedCorrected .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_hyperbolic_exponentials {}
 
 theorem rubi06_01_13Rule022LinearPowerTimesPowerOfCoshOfQuadraticUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_13Rule022LinearPowerTimesPowerOfCoshOfQuadraticUnevaluatedCorrected.heads
-    rubi06_01_13Rule022LinearPowerTimesPowerOfCoshOfQuadraticUnevaluatedCorrected .complex :=
-  holdsForAllExponentsWithHeads_complex_of_hyperbolic_exponentials {}
+    rubi06_01_13Rule022LinearPowerTimesPowerOfCoshOfQuadraticUnevaluatedCorrected .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_hyperbolic_exponentials {}
 
 end OSR.Rubi

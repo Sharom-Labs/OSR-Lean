@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules034To053OfThreePowersOfSinOrCos
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
@@ -122,7 +124,7 @@ theorem rubi04_07_04Rule040TwoSinPowersTimesCosPowerReduction_holds_of_laws (I :
 theorem rubi04_07_04Rule040TwoSinPowersTimesCosPowerReduction_holds_real : rubi04_07_04Rule040TwoSinPowersTimesCosPowerReduction.HoldsForAllExponents .real :=
   rubi04_07_04Rule040TwoSinPowersTimesCosPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_07_04Rule040TwoSinPowersTimesCosPowerReduction_holds_complex : rubi04_07_04Rule040TwoSinPowersTimesCosPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi04_07_04Rule040TwoSinPowersTimesCosPowerReduction_holds_complex : rubi04_07_04Rule040TwoSinPowersTimesCosPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_04Rule040TwoSinPowersTimesCosPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 /-- 4.7.4 #39: lowering `m` by 2 and raising `n` by 2. -/
@@ -238,7 +240,7 @@ theorem rubi04_07_04Rule041CosPowerTimesTwoSinPowersReduction_holds_of_laws (I :
 theorem rubi04_07_04Rule041CosPowerTimesTwoSinPowersReduction_holds_real : rubi04_07_04Rule041CosPowerTimesTwoSinPowersReduction.HoldsForAllExponents .real :=
   rubi04_07_04Rule041CosPowerTimesTwoSinPowersReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_07_04Rule041CosPowerTimesTwoSinPowersReduction_holds_complex : rubi04_07_04Rule041CosPowerTimesTwoSinPowersReduction.HoldsForAllExponents .complex :=
+theorem rubi04_07_04Rule041CosPowerTimesTwoSinPowersReduction_holds_complex : rubi04_07_04Rule041CosPowerTimesTwoSinPowersReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_07_04Rule041CosPowerTimesTwoSinPowersReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 
 end

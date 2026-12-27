@@ -1,4 +1,5 @@
 module
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRule047
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.Elliptic

@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_03.StatedRules002To017
 public import OSR.Toolkit.SubstitutionBoundaryTerm
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.InverseSecantSubstitution
 import OSR.Toolkit.WeightedInverseFunction
@@ -64,7 +66,7 @@ theorem rubi07_01_03Rule009PowerOfLinearInArcsinhOverQuadraticBinomialSubstituti
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_03Rule009PowerOfLinearInArcsinhOverQuadraticBinomialSubstitution.heads], fun E _ => rubi07_01_03Rule009PowerOfLinearInArcsinhOverQuadraticBinomialSubstitution_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (InverseFunctionValueLaws.real_with_heads E)
     (.realWithHeads E) nonzeroDerivativeMapsAreOpen_real⟩
 
-theorem rubi07_01_03Rule009PowerOfLinearInArcsinhOverQuadraticBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule009PowerOfLinearInArcsinhOverQuadraticBinomialSubstitution.heads rubi07_01_03Rule009PowerOfLinearInArcsinhOverQuadraticBinomialSubstitution .complex :=
+theorem rubi07_01_03Rule009PowerOfLinearInArcsinhOverQuadraticBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule009PowerOfLinearInArcsinhOverQuadraticBinomialSubstitution.heads rubi07_01_03Rule009PowerOfLinearInArcsinhOverQuadraticBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_03Rule009PowerOfLinearInArcsinhOverQuadraticBinomialSubstitution.heads], fun E _ => rubi07_01_03Rule009PowerOfLinearInArcsinhOverQuadraticBinomialSubstitution_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (InverseFunctionValueLaws.complexWithHeads E)
     (.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex⟩
 
@@ -118,7 +120,7 @@ theorem rubi07_01_03Rule012QuadraticBinomialPowerTimesPowerOfLinearInArcsinhSubs
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_03Rule012QuadraticBinomialPowerTimesPowerOfLinearInArcsinhSubstitution.heads], fun E _ => rubi07_01_03Rule012QuadraticBinomialPowerTimesPowerOfLinearInArcsinhSubstitution_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (InverseFunctionValueLaws.real_with_heads E)
     (.realWithHeads E) nonzeroDerivativeMapsAreOpen_real⟩
 
-theorem rubi07_01_03Rule012QuadraticBinomialPowerTimesPowerOfLinearInArcsinhSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule012QuadraticBinomialPowerTimesPowerOfLinearInArcsinhSubstitution.heads rubi07_01_03Rule012QuadraticBinomialPowerTimesPowerOfLinearInArcsinhSubstitution .complex :=
+theorem rubi07_01_03Rule012QuadraticBinomialPowerTimesPowerOfLinearInArcsinhSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule012QuadraticBinomialPowerTimesPowerOfLinearInArcsinhSubstitution.heads rubi07_01_03Rule012QuadraticBinomialPowerTimesPowerOfLinearInArcsinhSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_03Rule012QuadraticBinomialPowerTimesPowerOfLinearInArcsinhSubstitution.heads], fun E _ => rubi07_01_03Rule012QuadraticBinomialPowerTimesPowerOfLinearInArcsinhSubstitution_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (InverseFunctionValueLaws.complexWithHeads E)
     (.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex⟩
 

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_02.StatedRules005To024
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
@@ -7,6 +8,7 @@ import OSR.Rubi.Chapter05.Section05_03_02.ProofsRule019XPowerTimesLinearInArctan
 import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules005To009WithPowersOfXBySubstitution -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules010To015OfXPower -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules020To024OfXPower -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -47,6 +49,6 @@ theorem rubi05_03_02Rule015XPowerTimesPowerOfLinearInArctanOfXPowerRewriting_hol
   have h9 : P.powDefined x (-(k2 : 𝕜)) := by simpa using L.pow.int_defined x (-k2) h0
   exact ⟨H4, ⟨⟨⟨h9, H3⟩, mul_ne_zero (L.alg.ne_zero _ _ h9) (inv_ne_zero H3)⟩, H6⟩, H7⟩
 
-theorem rubi05_03_02Rule015XPowerTimesPowerOfLinearInArctanOfXPowerRewriting_holds_complex : rubi05_03_02Rule015XPowerTimesPowerOfLinearInArctanOfXPowerRewriting.HoldsForAllExponents .complex := rubi05_03_02Rule015XPowerTimesPowerOfLinearInArctanOfXPowerRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi05_03_02Rule015XPowerTimesPowerOfLinearInArctanOfXPowerRewriting_holds_complex : rubi05_03_02Rule015XPowerTimesPowerOfLinearInArctanOfXPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi05_03_02Rule015XPowerTimesPowerOfLinearInArctanOfXPowerRewriting_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

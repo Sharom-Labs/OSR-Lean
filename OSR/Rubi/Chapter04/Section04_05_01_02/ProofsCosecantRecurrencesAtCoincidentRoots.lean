@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules024To025OfPowerOfLinearInCscAndCscPowerByReduction
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules029To031OfPowerOfLinearInCscAndCscPowerByReduction
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section
@@ -99,7 +101,7 @@ theorem rubi04_05_01_02Rule024PowerOfLinearInCscTimesCscPowerReductionWithDenomi
   rubi04_05_01_02Rule024PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_05_01_02Rule024PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_complex : rubi04_05_01_02Rule024PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_02Rule024PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end
@@ -179,7 +181,7 @@ theorem rubi04_05_01_02Rule025PowerOfLinearInCscTimesCscPowerReductionWithDenomi
   rubi04_05_01_02Rule025PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_05_01_02Rule025PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_complex : rubi04_05_01_02Rule025PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_02Rule025PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end
@@ -268,7 +270,7 @@ theorem rubi04_05_01_02Rule030PowerOfLinearInCscTimesCscPowerReductionWithDenomi
   rubi04_05_01_02Rule030PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_05_01_02Rule030PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_complex : rubi04_05_01_02Rule030PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_02Rule030PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end
@@ -351,7 +353,7 @@ theorem rubi04_05_01_02Rule031PowerOfLinearInCscTimesCscPowerReductionWithDenomi
   rubi04_05_01_02Rule031PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_05_01_02Rule031PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_complex : rubi04_05_01_02Rule031PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_02Rule031PowerOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules009To039AndVersion4_16Rules004To007
 public import OSR.Toolkit.IntegralCutPointInstances
 public import OSR.Toolkit.IntegralScaledPolynomialInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralReciprocalOrders
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.SubstitutionDomain
@@ -25,7 +27,7 @@ def rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitutionIntegralXOrders :
 noncomputable def rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitutionIntegralXOrders.heads : List HeadSemantics := rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitution.heads
 
 theorem rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitutionIntegralXOrders_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitutionIntegralXOrders.heads rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitutionIntegralXOrders .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitutionIntegralXOrders.heads rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitutionIntegralXOrders .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitutionIntegralXOrders.heads, rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitution.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide)

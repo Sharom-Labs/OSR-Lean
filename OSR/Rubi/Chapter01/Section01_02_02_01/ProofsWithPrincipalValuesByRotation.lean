@@ -14,41 +14,41 @@ import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules016To041OfSqrtQuarticTri
 # Rules of section 1.2.2.1 with principal values, by rotating the parameters
 
 Each theorem follows from the old theorem of the rule for rotated parameters
-(`holdsWithPrincipalValuesWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
+(`holdsForAllExponentsWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
 -/
 
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-theorem rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex :
+    rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     []
-    rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_01Rule034OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate_holds_with_principal_values :
-    rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate.HoldsWithPrincipalValuesWithHeads rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate_holds_complex :
+    rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     []
-    rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerate_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex :
+    rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     []
-    rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_01Rule042OneOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_02_01Rule042OneOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_02_01Rule042OneOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated []
+theorem rubi01_02_02_01Rule042OneOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_complex :
+    rubi01_02_02_01Rule042OneOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule042OneOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated []
     [("a", [([], 2)]), ("b", [([], 2)]), ("c", [([], 2)])]
-    rubi01_02_02_01Rule042OneOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_01Rule042OneOverSqrtQuarticTrinomialRewritingAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
-theorem rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts_holds_with_principal_values :
-    rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts.HoldsWithPrincipalValuesWithHeads rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_rotated ["k", "p"]
+theorem rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts_holds_complex :
+    rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["k", "p"]
     [("b", [([], 4)]), ("c", [([], 8)]), ("x", [([], -2)])]
-    rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts_holds_complex (by decide) (.inl (by decide)) (.inl rfl)
+    rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
 end OSR.Rubi

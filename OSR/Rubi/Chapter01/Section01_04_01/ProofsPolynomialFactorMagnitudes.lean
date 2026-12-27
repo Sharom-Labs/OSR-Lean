@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules022To061
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -79,7 +81,7 @@ theorem rubi01_04_01Rule023TransferPolynomialPowerMagnitude_holds_real : Calculu
       Heads.polynomialRemainder, Heads.identicallyEqual],
       fun E hE => rubi01_04_01Rule023TransferPolynomialPowerMagnitude_holds_of_laws (InterpretationLaws.realWithHeads E) (real_laws E) (hE Heads.isPolynomial (by simp [rubi01_04_01Rule023TransferPolynomialPowerMagnitude.heads, rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_04_01Rule023TransferPolynomialPowerMagnitude.heads, rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rubi01_04_01Rule023TransferPolynomialPowerMagnitude.heads, rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_04_01Rule023TransferPolynomialPowerMagnitude.heads, rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl)⟩
 
-theorem rubi01_04_01Rule023TransferPolynomialPowerMagnitude_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule023TransferPolynomialPowerMagnitude.heads rubi01_04_01Rule023TransferPolynomialPowerMagnitude .complex :=
+theorem rubi01_04_01Rule023TransferPolynomialPowerMagnitude_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule023TransferPolynomialPowerMagnitude.heads rubi01_04_01Rule023TransferPolynomialPowerMagnitude .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule023TransferPolynomialPowerMagnitude.heads, rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads, rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads, Heads.isPolynomial, Heads.polynomialQuotient,
       Heads.polynomialRemainder, Heads.identicallyEqual],
       fun E hE => rubi01_04_01Rule023TransferPolynomialPowerMagnitude_holds_of_laws (InterpretationLaws.complexWithHeads E) (complex_laws E) (hE Heads.isPolynomial (by simp [rubi01_04_01Rule023TransferPolynomialPowerMagnitude.heads, rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl) (hE Heads.polynomialQuotient (by simp [rubi01_04_01Rule023TransferPolynomialPowerMagnitude.heads, rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl) (hE Heads.polynomialRemainder (by simp [rubi01_04_01Rule023TransferPolynomialPowerMagnitude.heads, rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl) (hE Heads.identicallyEqual (by simp [rubi01_04_01Rule023TransferPolynomialPowerMagnitude.heads, rubi01_04_01Rule023FunctionTimesTwoPolynomialPowersRewriting.heads]) _ rfl)⟩

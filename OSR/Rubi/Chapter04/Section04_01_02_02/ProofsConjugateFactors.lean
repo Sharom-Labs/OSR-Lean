@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules001To016WithPowersOfCosAndLinearInSin
 public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRule006CosPowerTimesSinPowerTimesLinearInSinExpansion -- shake: keep (proof discovery)
@@ -13,6 +14,7 @@ import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules007To008OfCosPower -- sh
 import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules012To014OfCosPowerAndTwoPowersOfLinearInSin -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules017To018OfCosPowerAndTwoPowersOfLinearInSinByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules019To022OfCosPower -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -47,6 +49,6 @@ theorem rubi04_01_02_02Rule002CosPowerTimesSinPowerTimesLinearInSinExpansion_hol
   generalize P.pow (I.cos (e + f * x)) p = Y
   field_simp
 
-theorem rubi04_01_02_02Rule002CosPowerTimesSinPowerTimesLinearInSinExpansion_holds_complex : rubi04_01_02_02Rule002CosPowerTimesSinPowerTimesLinearInSinExpansion.HoldsForAllExponents .complex := rubi04_01_02_02Rule002CosPowerTimesSinPowerTimesLinearInSinExpansion_holds_of_laws InterpretationLaws.complex
+theorem rubi04_01_02_02Rule002CosPowerTimesSinPowerTimesLinearInSinExpansion_holds_complex : rubi04_01_02_02Rule002CosPowerTimesSinPowerTimesLinearInSinExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_02_02Rule002CosPowerTimesSinPowerTimesLinearInSinExpansion_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

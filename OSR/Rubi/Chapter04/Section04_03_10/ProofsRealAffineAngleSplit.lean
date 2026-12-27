@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules005To028
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.ReductionFormula
@@ -214,7 +216,7 @@ def rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReductionRealA
 def rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReductionRealAngleSplit.heads : List HeadSemantics := []
 
 theorem rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReductionRealAngleSplit_holds_real :
-    rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReductionRealAngleSplit.HoldsForAllExponentsWithHeads rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReductionRealAngleSplit.heads .real := by
+    rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReductionRealAngleSplit.HoldsForAllExponentsWithHeads rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReductionRealAngleSplit.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReductionRealAngleSplit.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReduction .inverseSquare
 
@@ -236,7 +238,7 @@ def rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReductionRealAngleSpl
 def rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReductionRealAngleSplit.heads : List HeadSemantics := []
 
 theorem rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReductionRealAngleSplit_holds_real :
-    rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReductionRealAngleSplit.HoldsForAllExponentsWithHeads rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReductionRealAngleSplit.heads .real := by
+    rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReductionRealAngleSplit.HoldsForAllExponentsWithHeads rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReductionRealAngleSplit.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReductionRealAngleSplit.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReduction .logarithm
 
@@ -258,7 +260,7 @@ def rubi04_03_10Rule013LinearPowerOverLinearInTanReductionRealAngleSplit : Calcu
 def rubi04_03_10Rule013LinearPowerOverLinearInTanReductionRealAngleSplit.heads : List HeadSemantics := []
 
 theorem rubi04_03_10Rule013LinearPowerOverLinearInTanReductionRealAngleSplit_holds_real :
-    rubi04_03_10Rule013LinearPowerOverLinearInTanReductionRealAngleSplit.HoldsForAllExponentsWithHeads rubi04_03_10Rule013LinearPowerOverLinearInTanReductionRealAngleSplit.heads .real := by
+    rubi04_03_10Rule013LinearPowerOverLinearInTanReductionRealAngleSplit.HoldsForAllExponentsWithHeads rubi04_03_10Rule013LinearPowerOverLinearInTanReductionRealAngleSplit.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule013LinearPowerOverLinearInTanReductionRealAngleSplit.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_10Rule013LinearPowerOverLinearInTanReduction .power
 

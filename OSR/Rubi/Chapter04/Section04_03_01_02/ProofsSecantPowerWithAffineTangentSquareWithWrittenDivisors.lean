@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules028To034AndVersion4_16Rules022To026OfSecPower
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section
@@ -65,7 +67,7 @@ theorem rubi04_03_01_02Rule029SecPowerTimesSquareOfLinearInTanReductionWithWritt
 
 
 theorem rubi04_03_01_02Rule029SecPowerTimesSquareOfLinearInTanReductionWithWrittenDivisors_holds_complex : rubi04_03_01_02Rule029SecPowerTimesSquareOfLinearInTanReductionWithWrittenDivisors.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_01_02Rule029SecPowerTimesSquareOfLinearInTanReductionWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 

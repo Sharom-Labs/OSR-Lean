@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To022WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules078To088AndUnreleasedRules129To137AndVersion4_16Rules001To002WithRootsOfQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules059To083WithPowersOfLinear
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AddedTerm
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.BranchCutShapes
@@ -237,8 +239,8 @@ theorem rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewritingAwayFromBranchCuts
   field_simp
   ring
 
-theorem rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewritingAwayFromBranchCuts.heads rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewritingAwayFromBranchCuts.heads])
+theorem rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewritingAwayFromBranchCuts.heads rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewritingAwayFromBranchCuts.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ env hc t hF he => by
       have h1 := ReductionHoldsForAllExponents.hasDerivAt_of_added_zero_term (rubi01_02_01_02Rule079XPowerOverSqrtQuadraticRewritingAwayFromBranchCuts_holds_of_laws (.complex_away_from_log_cut E)) hc hF (he.mono fun v hv => by

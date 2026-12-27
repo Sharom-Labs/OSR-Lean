@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_05.StatedRules001To031
 public import OSR.Toolkit.IntegralFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_05.Lemmas
 import OSR.Rubi.Stated.Common
@@ -48,7 +50,7 @@ theorem rubi08_05Rule009XPowerTimesSinhIntegralSquaredReduction_holds_real : Cal
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule009XPowerTimesSinhIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.sinhIntegral_derivativeLaws_real hE)
     (fun _ => add_one_ne_zero_of_pos_real) (fun _ => trivial)⟩
 
-theorem rubi08_05Rule009XPowerTimesSinhIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule009XPowerTimesSinhIntegralSquaredReduction.heads rubi08_05Rule009XPowerTimesSinhIntegralSquaredReduction .complex :=
+theorem rubi08_05Rule009XPowerTimesSinhIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule009XPowerTimesSinhIntegralSquaredReduction.heads rubi08_05Rule009XPowerTimesSinhIntegralSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule009XPowerTimesSinhIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.sinhIntegral_derivativeLaws_complex hE)
     (fun _ => add_one_ne_zero_of_pos_complex) (fun _ => trivial)⟩
 
@@ -71,7 +73,7 @@ theorem rubi08_05Rule010XPowerTimesCoshIntegralSquaredReduction_holds_real : Cal
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule010XPowerTimesCoshIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.coshIntegral_derivativeLaws_real hE)
     (fun _ => add_one_ne_zero_of_pos_real) (fun _ => trivial)⟩
 
-theorem rubi08_05Rule010XPowerTimesCoshIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule010XPowerTimesCoshIntegralSquaredReduction.heads rubi08_05Rule010XPowerTimesCoshIntegralSquaredReduction .complex :=
+theorem rubi08_05Rule010XPowerTimesCoshIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule010XPowerTimesCoshIntegralSquaredReduction.heads rubi08_05Rule010XPowerTimesCoshIntegralSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule010XPowerTimesCoshIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.coshIntegral_derivativeLaws_complex hE)
     (fun _ => add_one_ne_zero_of_pos_complex) (fun _ => trivial)⟩
 
@@ -139,7 +141,7 @@ theorem rubi08_05Rule005LinearPowerTimesSinhIntegralReduction_holds_real : Calcu
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule005LinearPowerTimesSinhIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
     (Section08_05.sinhIntegral_derivativeLaws_real hE)⟩
 
-theorem rubi08_05Rule005LinearPowerTimesSinhIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule005LinearPowerTimesSinhIntegralReduction.heads rubi08_05Rule005LinearPowerTimesSinhIntegralReduction .complex :=
+theorem rubi08_05Rule005LinearPowerTimesSinhIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule005LinearPowerTimesSinhIntegralReduction.heads rubi08_05Rule005LinearPowerTimesSinhIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule005LinearPowerTimesSinhIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
     (Section08_05.sinhIntegral_derivativeLaws_complex hE)⟩
 
@@ -174,7 +176,7 @@ theorem rubi08_05Rule015SinhTimesSinhIntegralReduction_holds_real : CalculusRule
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule015SinhTimesSinhIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
     (Section08_05.sinhIntegral_derivativeLaws_real hE)⟩
 
-theorem rubi08_05Rule015SinhTimesSinhIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule015SinhTimesSinhIntegralReduction.heads rubi08_05Rule015SinhTimesSinhIntegralReduction .complex :=
+theorem rubi08_05Rule015SinhTimesSinhIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule015SinhTimesSinhIntegralReduction.heads rubi08_05Rule015SinhTimesSinhIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule015SinhTimesSinhIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
     (Section08_05.sinhIntegral_derivativeLaws_complex hE)⟩
 
@@ -209,7 +211,7 @@ theorem rubi08_05Rule021CoshTimesSinhIntegralReduction_holds_real : CalculusRule
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule021CoshTimesSinhIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
     (Section08_05.sinhIntegral_derivativeLaws_real hE)⟩
 
-theorem rubi08_05Rule021CoshTimesSinhIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule021CoshTimesSinhIntegralReduction.heads rubi08_05Rule021CoshTimesSinhIntegralReduction .complex :=
+theorem rubi08_05Rule021CoshTimesSinhIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule021CoshTimesSinhIntegralReduction.heads rubi08_05Rule021CoshTimesSinhIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule021CoshTimesSinhIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
     (Section08_05.sinhIntegral_derivativeLaws_complex hE)⟩
 
@@ -248,7 +250,7 @@ theorem rubi08_05Rule017LinearPowerTimesSinhTimesSinhIntegralReduction_holds_rea
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule017LinearPowerTimesSinhTimesSinhIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
     (Section08_05.sinhIntegral_derivativeLaws_real hE)⟩
 
-theorem rubi08_05Rule017LinearPowerTimesSinhTimesSinhIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule017LinearPowerTimesSinhTimesSinhIntegralReduction.heads rubi08_05Rule017LinearPowerTimesSinhTimesSinhIntegralReduction .complex :=
+theorem rubi08_05Rule017LinearPowerTimesSinhTimesSinhIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule017LinearPowerTimesSinhTimesSinhIntegralReduction.heads rubi08_05Rule017LinearPowerTimesSinhTimesSinhIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule017LinearPowerTimesSinhTimesSinhIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
     (Section08_05.sinhIntegral_derivativeLaws_complex hE)⟩
 
@@ -287,7 +289,7 @@ theorem rubi08_05Rule023LinearPowerTimesCoshTimesSinhIntegralReduction_holds_rea
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule023LinearPowerTimesCoshTimesSinhIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
     (Section08_05.sinhIntegral_derivativeLaws_real hE)⟩
 
-theorem rubi08_05Rule023LinearPowerTimesCoshTimesSinhIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule023LinearPowerTimesCoshTimesSinhIntegralReduction.heads rubi08_05Rule023LinearPowerTimesCoshTimesSinhIntegralReduction .complex :=
+theorem rubi08_05Rule023LinearPowerTimesCoshTimesSinhIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule023LinearPowerTimesCoshTimesSinhIntegralReduction.heads rubi08_05Rule023LinearPowerTimesCoshTimesSinhIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule023LinearPowerTimesCoshTimesSinhIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
     (Section08_05.sinhIntegral_derivativeLaws_complex hE)⟩
 
@@ -329,7 +331,7 @@ theorem rubi08_05Rule019LinearPowerTimesSinhTimesSinhIntegralReduction_holds_rea
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule019LinearPowerTimesSinhTimesSinhIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) StrictOrderLaws.real.ne
     (Section08_05.sinhIntegral_derivativeLaws_real hE)⟩
 
-theorem rubi08_05Rule019LinearPowerTimesSinhTimesSinhIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule019LinearPowerTimesSinhTimesSinhIntegralReduction.heads rubi08_05Rule019LinearPowerTimesSinhTimesSinhIntegralReduction .complex :=
+theorem rubi08_05Rule019LinearPowerTimesSinhTimesSinhIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule019LinearPowerTimesSinhTimesSinhIntegralReduction.heads rubi08_05Rule019LinearPowerTimesSinhTimesSinhIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule019LinearPowerTimesSinhTimesSinhIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) StrictOrderLaws.complex.ne
     (Section08_05.sinhIntegral_derivativeLaws_complex hE)⟩
 
@@ -371,7 +373,7 @@ theorem rubi08_05Rule025LinearPowerTimesCoshTimesSinhIntegralReduction_holds_rea
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule025LinearPowerTimesCoshTimesSinhIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) StrictOrderLaws.real.ne
     (Section08_05.sinhIntegral_derivativeLaws_real hE)⟩
 
-theorem rubi08_05Rule025LinearPowerTimesCoshTimesSinhIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule025LinearPowerTimesCoshTimesSinhIntegralReduction.heads rubi08_05Rule025LinearPowerTimesCoshTimesSinhIntegralReduction .complex :=
+theorem rubi08_05Rule025LinearPowerTimesCoshTimesSinhIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule025LinearPowerTimesCoshTimesSinhIntegralReduction.heads rubi08_05Rule025LinearPowerTimesCoshTimesSinhIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule025LinearPowerTimesCoshTimesSinhIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) StrictOrderLaws.complex.ne
     (Section08_05.sinhIntegral_derivativeLaws_complex hE)⟩
 
@@ -462,24 +464,24 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- `rubi08_05Rule028CoshIntegralOfLinearInLogOfXPowerReduction` over ℂ, off the branch cuts. -/
-theorem rubi08_05Rule028CoshIntegralOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule028CoshIntegralOfLinearInLogOfXPowerReduction.heads rubi08_05Rule028CoshIntegralOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) Section08_05.coshIntegral_allHeadsHaveMeaning_complex
+theorem rubi08_05Rule028CoshIntegralOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule028CoshIntegralOfLinearInLogOfXPowerReduction.heads rubi08_05Rule028CoshIntegralOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) Section08_05.coshIntegral_allHeadsHaveMeaning_complex
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_05Rule028CoshIntegralOfLinearInLogOfXPowerReduction]) (by simp [rubi08_05Rule028CoshIntegralOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let H := Section08_05.coshIntegral_derivativeLaws_complex hE
       rubi08_05Rule028CoshIntegralOfLinearInLogOfXPowerReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow ⟨H.head, H.dom, H.deriv⟩ (LogDerivativeLaws.complex_away_from_log_cut E) (fun _ h => Complex.slitPlane_ne_zero h) (fun _ => trivial)
 
 /-- `rubi08_05Rule027SinhIntegralOfLinearInLogOfXPowerReduction` over ℂ, off the branch cut and the excluded points. -/
-theorem rubi08_05Rule027SinhIntegralOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule027SinhIntegralOfLinearInLogOfXPowerReduction.heads rubi08_05Rule027SinhIntegralOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero (by decide) Section08_05.sinhIntegral_allHeadsHaveMeaning_complex
+theorem rubi08_05Rule027SinhIntegralOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule027SinhIntegralOfLinearInLogOfXPowerReduction.heads rubi08_05Rule027SinhIntegralOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero (by decide) Section08_05.sinhIntegral_allHeadsHaveMeaning_complex
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_05Rule027SinhIntegralOfLinearInLogOfXPowerReduction]) (by simp [rubi08_05Rule027SinhIntegralOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let H := Section08_05.sinhIntegral_derivativeLaws_complex hE
       rubi08_05Rule027SinhIntegralOfLinearInLogOfXPowerReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (InterpretationLaws.complex_away_from_log_cut E).fn (LogDerivativeLaws.complex_away_from_log_cut E) ⟨H.head, H.dom, H.deriv⟩
 
 /-- `rubi08_05Rule030XPowerTimesSinhIntegralOfLinearInLogOfXPowerReduction` over ℂ, off the branch cut and the excluded points. -/
-theorem rubi08_05Rule030XPowerTimesSinhIntegralOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule030XPowerTimesSinhIntegralOfLinearInLogOfXPowerReduction.heads rubi08_05Rule030XPowerTimesSinhIntegralOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero (by decide) Section08_05.sinhIntegral_allHeadsHaveMeaning_complex
+theorem rubi08_05Rule030XPowerTimesSinhIntegralOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule030XPowerTimesSinhIntegralOfLinearInLogOfXPowerReduction.heads rubi08_05Rule030XPowerTimesSinhIntegralOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero (by decide) Section08_05.sinhIntegral_allHeadsHaveMeaning_complex
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_05Rule030XPowerTimesSinhIntegralOfLinearInLogOfXPowerReduction]) (by simp [rubi08_05Rule030XPowerTimesSinhIntegralOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let H := Section08_05.sinhIntegral_derivativeLaws_complex hE

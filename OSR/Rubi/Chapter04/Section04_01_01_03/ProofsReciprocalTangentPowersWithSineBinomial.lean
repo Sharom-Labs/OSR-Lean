@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules001To028
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -110,7 +112,7 @@ theorem rubi04_01_01_03Rule019PowerOfLinearInSinOverTanFourthPowerReductionWithW
   rubi04_01_01_03Rule019PowerOfLinearInSinOverTanFourthPowerReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_01_03Rule019PowerOfLinearInSinOverTanFourthPowerReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_03Rule019PowerOfLinearInSinOverTanFourthPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_03Rule019PowerOfLinearInSinOverTanFourthPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_03Rule019PowerOfLinearInSinOverTanFourthPowerReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 /-- The written formula without the order tests used to select it. -/
@@ -182,7 +184,7 @@ theorem rubi04_01_01_03Rule021PowerOfLinearInSinOverTanFourthPowerReductionWithW
   rubi04_01_01_03Rule021PowerOfLinearInSinOverTanFourthPowerReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_01_03Rule021PowerOfLinearInSinOverTanFourthPowerReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_03Rule021PowerOfLinearInSinOverTanFourthPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_03Rule021PowerOfLinearInSinOverTanFourthPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_03Rule021PowerOfLinearInSinOverTanFourthPowerReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 /-- The written formula without the order tests used to select it. -/
@@ -305,7 +307,7 @@ theorem rubi04_01_01_03Rule022PowerOfLinearInSinOverTanSixthPowerReductionWithWr
   rubi04_01_01_03Rule022PowerOfLinearInSinOverTanSixthPowerReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real
 
 theorem rubi04_01_01_03Rule022PowerOfLinearInSinOverTanSixthPowerReductionWithWrittenDivisors_holds_complex :
-    rubi04_01_01_03Rule022PowerOfLinearInSinOverTanSixthPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex :=
+    rubi04_01_01_03Rule022PowerOfLinearInSinOverTanSixthPowerReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_01_03Rule022PowerOfLinearInSinOverTanSixthPowerReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

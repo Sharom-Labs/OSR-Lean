@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules025To056WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules022To029OfThreeLinearPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombination
 
 @[expose] public section
@@ -93,8 +95,10 @@ example :
     ConditionHoldsWithPowers, TermIsDefined, exprValue, evalWithPowers, DefinedWithPowers,
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
-theorem rubi01_01_01_03Rule030ThreeLinearPowersReductionWithDenominatorConditions_holds_complex : rubi01_01_01_03Rule030ThreeLinearPowersReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_03Rule030ThreeLinearPowersReductionWithDenominatorConditions_holds_off_all_cuts : rubi01_01_01_03Rule030ThreeLinearPowersReductionWithDenominatorConditions.HoldsOffAllCuts .complex :=
   rubi01_01_01_03Rule030ThreeLinearPowersReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_01_01_03Rule030ThreeLinearPowersReductionWithDenominatorConditions_holds_complex : rubi01_01_01_03Rule030ThreeLinearPowersReductionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Rule030ThreeLinearPowersReductionWithDenominatorConditions_holds_off_all_cuts
 
 example :
     let env : String → ℂ := fun k => if k ∈ ["b", "n", "p", "x"] then 0 else if k = "m" then 1/3 else 1
@@ -123,8 +127,8 @@ example :
     ConditionHoldsWithPowers, TermIsDefined, exprValue, evalWithPowers, DefinedWithPowers,
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
-theorem rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReductionWithDenominatorConditions_holds_complex : rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
-  rubi01_01_01_03Rule030ThreeLinearPowersReductionWithDenominatorConditions_holds_complex
+theorem rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReductionWithDenominatorConditions_holds_complex : rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReductionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Rule030ThreeLinearPowersReductionWithDenominatorConditions_holds_off_all_cuts
 
 example :
     let env : String → ℂ := fun k => if k ∈ ["b", "n", "p", "x"] then 0 else if k = "m" then 1/3 else 1
@@ -153,8 +157,8 @@ example :
     ConditionHoldsWithPowers, TermIsDefined, exprValue, evalWithPowers, DefinedWithPowers,
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff]
 
-theorem rubi01_01_01_03Version4_16Rule029ThreeLinearPowersReductionWithDenominatorConditions_holds_complex : rubi01_01_01_03Version4_16Rule029ThreeLinearPowersReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
-  rubi01_01_01_03Rule030ThreeLinearPowersReductionWithDenominatorConditions_holds_complex
+theorem rubi01_01_01_03Version4_16Rule029ThreeLinearPowersReductionWithDenominatorConditions_holds_complex : rubi01_01_01_03Version4_16Rule029ThreeLinearPowersReductionWithDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Rule030ThreeLinearPowersReductionWithDenominatorConditions_holds_off_all_cuts
 
 example :
     let env : String → ℂ := fun k => if k ∈ ["b", "n", "p", "x"] then 0 else if k = "m" then 1/3 else 1

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_09.StatedLocallyConstantFactor
 public import OSR.Toolkit.ZeroPolynomialCoefficients
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.ComplexSquareRoots
 
@@ -26,7 +28,7 @@ def rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingZeroCoeffici
 noncomputable def rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingZeroCoefficients.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingZeroCoefficients_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingZeroCoefficients.heads rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingZeroCoefficients .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingZeroCoefficients.heads rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingZeroCoefficients .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingZeroCoefficients.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingZeroCoefficients, rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting] at hc hF ⊢

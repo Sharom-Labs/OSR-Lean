@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -94,7 +96,7 @@ example :
     Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Real.one_rpow, Complex.one_cpow]
 
 theorem rubi01_04_01Rule044CombinePairedMagnitudes_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule044CombinePairedMagnitudes.heads rubi01_04_01Rule044CombinePairedMagnitudes .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule044CombinePairedMagnitudes.heads rubi01_04_01Rule044CombinePairedMagnitudes .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule044CombinePairedMagnitudes.heads], fun E _ => ?_⟩
   exact rubi01_04_01Rule044CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.complexWithHeads E) (complex_laws E)
 
@@ -158,7 +160,7 @@ example :
     Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Real.one_rpow, Complex.one_cpow]
 
 theorem rubi01_04_01Rule045CombinePairedMagnitudes_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule045CombinePairedMagnitudes.heads rubi01_04_01Rule045CombinePairedMagnitudes .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule045CombinePairedMagnitudes.heads rubi01_04_01Rule045CombinePairedMagnitudes .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule045CombinePairedMagnitudes.heads], fun E _ => ?_⟩
   exact rubi01_04_01Rule045CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.complexWithHeads E) (complex_laws E)
 

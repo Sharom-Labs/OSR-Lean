@@ -1,11 +1,13 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_03.ProofsRule023TwoLinearPowersTimesPowerOfLinearInLogOfLinearPowerSubstitution
 public import OSR.Rubi.Chapter03.Section03_03.ProofsRule047LinearPowerTimesPowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerSubstitution
 public import OSR.Rubi.Chapter03.Section03_03.ProofsRules001To002OfPowerOfLinearInLogOfLinearPowerBySubstitution
 public import OSR.Rubi.Chapter03.Section03_03.ProofsRules024To025OfXPowerAndBinomialPowerAndPowerOfLinearInLogOfLinearPower -- shake: keep (proof discovery)
 public import OSR.Rubi.Chapter03.Section03_03.ProofsRules052To057
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.PowerWeight
 import OSR.Toolkit.ReductionFormula
 
@@ -59,7 +61,7 @@ theorem rubi03_03Rule024XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearP
 
 theorem rubi03_03Rule024XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_real : rubi03_03Rule024XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponents .real := rubi03_03Rule024XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi03_03Rule024XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_complex : rubi03_03Rule024XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponents .complex := rubi03_03Rule024XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi03_03Rule024XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_complex : rubi03_03Rule024XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi03_03Rule024XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi03_03Rule001PowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_of_laws_subst {𝕂 : Type} [RCLike 𝕂] {I : FieldInterpretation 𝕂} {P : PowerExtension I}
     (L : InterpretationLaws I P) :
@@ -77,7 +79,7 @@ theorem rubi03_03Rule001PowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate
         tauto, (env "e"), by simpa using (hasStrictDerivAt_id v).const_mul (env "e"), h0, ?_⟩
   field_simp
 
-theorem rubi03_03Rule001PowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_complex : rubi03_03Rule001PowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi03_03Rule001PowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_complex : rubi03_03Rule001PowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi03_03Rule001PowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_of_laws_subst InterpretationLaws.complex
 
 theorem rubi03_03Rule002LinearPowerTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_of_laws_subst {𝕂 : Type} [RCLike 𝕂] {I : FieldInterpretation 𝕂} {P : PowerExtension I}
@@ -102,7 +104,7 @@ theorem rubi03_03Rule002LinearPowerTimesPowerOfLinearInLogOfLinearPowerSubstitut
         tauto, (env "e"), by simpa using (hasStrictDerivAt_id v).const_mul (env "e"), h0, ?_⟩
   field_simp
 
-theorem rubi03_03Rule002LinearPowerTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_complex : rubi03_03Rule002LinearPowerTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi03_03Rule002LinearPowerTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_complex : rubi03_03Rule002LinearPowerTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi03_03Rule002LinearPowerTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_of_laws_subst InterpretationLaws.complex
 
 theorem rubi03_03Rule023TwoLinearPowersTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_of_laws_subst {𝕂 : Type} [RCLike 𝕂] {I : FieldInterpretation 𝕂} {P : PowerExtension I}
@@ -129,7 +131,7 @@ theorem rubi03_03Rule023TwoLinearPowersTimesPowerOfLinearInLogOfLinearPowerSubst
         tauto, (env "e"), by simpa using (hasStrictDerivAt_id v).const_mul (env "e"), h0, ?_⟩
   field_simp
 
-theorem rubi03_03Rule023TwoLinearPowersTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_complex : rubi03_03Rule023TwoLinearPowersTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi03_03Rule023TwoLinearPowersTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_complex : rubi03_03Rule023TwoLinearPowersTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi03_03Rule023TwoLinearPowersTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_of_laws_subst InterpretationLaws.complex
 
 theorem rubi03_03Rule047LinearPowerTimesPowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_of_laws_subst {𝕂 : Type} [RCLike 𝕂] {I : FieldInterpretation 𝕂} {P : PowerExtension I}
@@ -157,7 +159,7 @@ theorem rubi03_03Rule047LinearPowerTimesPowerOfLinearInLogOfLinearPowerTimesLine
         tauto, (env "e"), by simpa using (hasStrictDerivAt_id v).const_mul (env "e"), h0, ?_⟩
   field_simp
 
-theorem rubi03_03Rule047LinearPowerTimesPowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_complex : rubi03_03Rule047LinearPowerTimesPowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi03_03Rule047LinearPowerTimesPowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_complex : rubi03_03Rule047LinearPowerTimesPowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi03_03Rule047LinearPowerTimesPowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_of_laws_subst InterpretationLaws.complex
 
 theorem rubi03_03Rule056LinearPowerTimesTwoFactorsOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_of_laws_subst {𝕂 : Type} [RCLike 𝕂] {I : FieldInterpretation 𝕂} {P : PowerExtension I}
@@ -183,7 +185,7 @@ theorem rubi03_03Rule056LinearPowerTimesTwoFactorsOfLinearInLogOfLinearPowerSubs
         tauto, (env "l"), by simpa using (hasStrictDerivAt_id v).const_mul (env "l"), h0, ?_⟩
   field_simp
 
-theorem rubi03_03Rule056LinearPowerTimesTwoFactorsOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_complex : rubi03_03Rule056LinearPowerTimesTwoFactorsOfLinearInLogOfLinearPowerSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi03_03Rule056LinearPowerTimesTwoFactorsOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_complex : rubi03_03Rule056LinearPowerTimesTwoFactorsOfLinearInLogOfLinearPowerSubstitutionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi03_03Rule056LinearPowerTimesTwoFactorsOfLinearInLogOfLinearPowerSubstitutionNondegenerate_holds_of_laws_subst InterpretationLaws.complex
 
 end OSR.Rubi

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_11.StatedRules001To022
 public import OSR.Toolkit.QuadraticBinomialPoleSums
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -24,11 +26,11 @@ def rubi06_01_11Rule005BinomialPowerTimesSinhRewritingWithQuadraticPoleSums : Ca
 noncomputable def rubi06_01_11Rule005BinomialPowerTimesSinhRewritingWithQuadraticPoleSums.heads : List HeadSemantics := [Heads.binomial, Heads.finiteSum]
 
 theorem rubi06_01_11Rule005BinomialPowerTimesSinhRewritingWithQuadraticPoleSums_holds_real :
-    rubi06_01_11Rule005BinomialPowerTimesSinhRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule005BinomialPowerTimesSinhRewritingWithQuadraticPoleSums.heads .real :=
+    rubi06_01_11Rule005BinomialPowerTimesSinhRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule005BinomialPowerTimesSinhRewritingWithQuadraticPoleSums.heads .real := .of_off_all_cuts_real <|
   holds_for_all_exponents_real_of_quadratic_binomial_poles {}
 
 theorem rubi06_01_11Rule005BinomialPowerTimesSinhRewritingWithQuadraticPoleSums_holds_complex :
-    rubi06_01_11Rule005BinomialPowerTimesSinhRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule005BinomialPowerTimesSinhRewritingWithQuadraticPoleSums.heads .complex :=
+    rubi06_01_11Rule005BinomialPowerTimesSinhRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule005BinomialPowerTimesSinhRewritingWithQuadraticPoleSums.heads .complex := .of_off_all_cuts (by decide) <|
   holds_for_all_exponents_complex_of_quadratic_binomial_poles {}
 
 /-- Keep the cosh weight and separate the negative powers of the two linear poles. -/
@@ -44,11 +46,11 @@ def rubi06_01_11Rule006BinomialPowerTimesCoshRewritingWithQuadraticPoleSums : Ca
 noncomputable def rubi06_01_11Rule006BinomialPowerTimesCoshRewritingWithQuadraticPoleSums.heads : List HeadSemantics := [Heads.binomial, Heads.finiteSum]
 
 theorem rubi06_01_11Rule006BinomialPowerTimesCoshRewritingWithQuadraticPoleSums_holds_real :
-    rubi06_01_11Rule006BinomialPowerTimesCoshRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule006BinomialPowerTimesCoshRewritingWithQuadraticPoleSums.heads .real :=
+    rubi06_01_11Rule006BinomialPowerTimesCoshRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule006BinomialPowerTimesCoshRewritingWithQuadraticPoleSums.heads .real := .of_off_all_cuts_real <|
   holds_for_all_exponents_real_of_quadratic_binomial_poles {}
 
 theorem rubi06_01_11Rule006BinomialPowerTimesCoshRewritingWithQuadraticPoleSums_holds_complex :
-    rubi06_01_11Rule006BinomialPowerTimesCoshRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule006BinomialPowerTimesCoshRewritingWithQuadraticPoleSums.heads .complex :=
+    rubi06_01_11Rule006BinomialPowerTimesCoshRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule006BinomialPowerTimesCoshRewritingWithQuadraticPoleSums.heads .complex := .of_off_all_cuts (by decide) <|
   holds_for_all_exponents_complex_of_quadratic_binomial_poles {}
 
 /-- Keep the sinh weight and separate the negative powers of the two linear poles. -/
@@ -64,11 +66,11 @@ def rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingWithQuadraticPo
 noncomputable def rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingWithQuadraticPoleSums.heads : List HeadSemantics := [Heads.binomial, Heads.finiteSum]
 
 theorem rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingWithQuadraticPoleSums_holds_real :
-    rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingWithQuadraticPoleSums.heads .real :=
+    rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingWithQuadraticPoleSums.heads .real := .of_off_all_cuts_real <|
   holds_for_all_exponents_real_of_quadratic_binomial_poles {}
 
 theorem rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingWithQuadraticPoleSums_holds_complex :
-    rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingWithQuadraticPoleSums.heads .complex :=
+    rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingWithQuadraticPoleSums.heads .complex := .of_off_all_cuts (by decide) <|
   holds_for_all_exponents_complex_of_quadratic_binomial_poles {}
 
 /-- Keep the cosh weight and separate the negative powers of the two linear poles. -/
@@ -84,11 +86,11 @@ def rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingWithQuadraticPo
 noncomputable def rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingWithQuadraticPoleSums.heads : List HeadSemantics := [Heads.binomial, Heads.finiteSum]
 
 theorem rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingWithQuadraticPoleSums_holds_real :
-    rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingWithQuadraticPoleSums.heads .real :=
+    rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingWithQuadraticPoleSums.heads .real := .of_off_all_cuts_real <|
   holds_for_all_exponents_real_of_quadratic_binomial_poles {}
 
 theorem rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingWithQuadraticPoleSums_holds_complex :
-    rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingWithQuadraticPoleSums.heads .complex :=
+    rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingWithQuadraticPoleSums.HoldsForAllExponentsWithHeads rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingWithQuadraticPoleSums.heads .complex := .of_off_all_cuts (by decide) <|
   holds_for_all_exponents_complex_of_quadratic_binomial_poles {}
 
 end OSR.Rubi

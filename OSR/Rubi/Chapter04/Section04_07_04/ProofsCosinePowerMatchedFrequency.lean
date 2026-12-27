@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules034To053OfThreePowersOfSinOrCos
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.SubstitutionDomain
@@ -82,7 +84,7 @@ theorem rubi04_07_04Rule053CosPowerTimesSinClosedFormMatchedFrequency_holds_real
 
 /-- Instance: `a = c = 0`, `b = e = m = 1`, `d = 3`, and `x = π/6`.
 The cosine base is positive and the two frequencies match. -/
-theorem rubi04_07_04Rule053CosPowerTimesSinClosedFormMatchedFrequency_holds_complex : rubi04_07_04Rule053CosPowerTimesSinClosedFormMatchedFrequency.HoldsForAllExponents .complex :=
+theorem rubi04_07_04Rule053CosPowerTimesSinClosedFormMatchedFrequency_holds_complex : rubi04_07_04Rule053CosPowerTimesSinClosedFormMatchedFrequency.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   matched_frequency_derivative InterpretationLaws.complex Complex.sin_neg
 
 end OSR.Rubi

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules001To044
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantTrigonometric
 
@@ -94,8 +96,8 @@ private theorem rubi04_05_02_02Rule040CscPowerTimesTwoPowersOfLinearInCscRewriti
     exact ((hS.const_mul (c := env "c") (by tauto)).const_add (env "d")).congr fun v => by slope_values [rubi04_05_02_02Rule040CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts]
 
 /-- Instance: `a = d = 2`, `b = c = f = g = 1`, `e = π/2 − 1`, `x = 1`, `m = 1`, `n = 1/2`, and `p = −3/2`. -/
-theorem rubi04_05_02_02Rule040CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_holds_complex : rubi04_05_02_02Rule040CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_05_02_02Rule040CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.heads .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+theorem rubi04_05_02_02Rule040CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_holds_complex : rubi04_05_02_02Rule040CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_05_02_02Rule040CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi04_05_02_02Rule040CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.heads]) rubi04_05_02_02Rule040CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_branch_cuts_thin (Or.inl rfl)
     fun E => rubi04_05_02_02Rule040CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_holds_of_laws E
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_05_02_02Rule040CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts]))
@@ -176,8 +178,8 @@ private theorem rubi04_05_02_02Rule041CscPowerTimesTwoPowersOfLinearInCscRewriti
     exact ((hS.const_mul (c := env "c") (by tauto)).const_add (env "d")).congr fun v => by slope_values [rubi04_05_02_02Rule041CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts]
 
 /-- Instance: `a = d = 2`, `b = c = f = g = 1`, `e = π/2 − 1`, `x = 1`, `m = n = 1/2`, and `p = −1`. -/
-theorem rubi04_05_02_02Rule041CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_holds_complex : rubi04_05_02_02Rule041CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_05_02_02Rule041CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.heads .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+theorem rubi04_05_02_02Rule041CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_holds_complex : rubi04_05_02_02Rule041CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_05_02_02Rule041CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi04_05_02_02Rule041CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts.heads]) rubi04_05_02_02Rule041CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_branch_cuts_thin (Or.inl rfl)
     fun E => rubi04_05_02_02Rule041CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts_holds_of_laws E
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_05_02_02Rule041CscPowerTimesTwoPowersOfLinearInCscRewritingAwayFromBranchCuts]))

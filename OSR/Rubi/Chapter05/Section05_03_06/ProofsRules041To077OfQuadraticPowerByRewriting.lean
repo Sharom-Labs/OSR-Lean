@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules072To077AndVersion4_16Rule033WithExpOfArccotOrArccothOfLinear
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
@@ -67,8 +69,8 @@ theorem rubi05_03_06Rule041FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRe
       exact .inl (by nlinarith [sq_nonneg (env "a" + env "b" * x)]))⟩
 
 /-- Off the branch cut of `(1 + (a + b x)²)^p`, over ℂ. -/
-theorem rubi05_03_06Rule041FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingCorrected_holds_complex : rubi05_03_06Rule041FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingCorrected.HoldsForAllExponentsWithHeads rubi05_03_06Rule041FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingCorrected.heads .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule041FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingCorrected.heads])
+theorem rubi05_03_06Rule041FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingCorrected_holds_complex : rubi05_03_06Rule041FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingCorrected.HoldsForAllExponentsWithHeads rubi05_03_06Rule041FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingCorrected.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule041FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingCorrected.heads])
     (fun E => branchCutsAreThin_of_varying_bases fun env hc t _ _ e he => by
       slope_values [rubi05_03_06Rule041FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingCorrected] at hc
       obtain rfl := List.mem_singleton.1 he
@@ -133,8 +135,8 @@ theorem rubi05_03_06Rule077FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRe
       exact .inl (by nlinarith [sq_nonneg (env "a" + env "b" * x)]))⟩
 
 /-- Off the branch cut of `(1 + (a + b x)²)^p`, over ℂ. -/
-theorem rubi05_03_06Rule077FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingCorrected_holds_complex : rubi05_03_06Rule077FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingCorrected.HoldsForAllExponentsWithHeads rubi05_03_06Rule077FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingCorrected.heads .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule077FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingCorrected.heads])
+theorem rubi05_03_06Rule077FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingCorrected_holds_complex : rubi05_03_06Rule077FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingCorrected.HoldsForAllExponentsWithHeads rubi05_03_06Rule077FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingCorrected.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule077FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingCorrected.heads])
     (fun E => branchCutsAreThin_of_varying_bases fun env hc t _ _ e he => by
       slope_values [rubi05_03_06Rule077FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingCorrected] at hc
       obtain rfl := List.mem_singleton.1 he

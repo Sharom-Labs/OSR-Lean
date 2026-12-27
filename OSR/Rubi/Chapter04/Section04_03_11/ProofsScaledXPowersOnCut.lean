@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_11.StatedOffCutFactor
 public import OSR.Toolkit.ScaledXCutInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_03_11.ProofsOffCutFactor
 
 @[expose] public section
@@ -22,8 +24,8 @@ def rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingIntegralX
 noncomputable def rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingIntegralXPowers.heads : List HeadSemantics := rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingAwayFromBranchCuts.heads
 
 theorem rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingIntegralXPowers_holds_complex :
-    rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingAwayFromBranchCuts_holds_complex
+    rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi04_03_11Rule020XPowerTimesPowerOfLinearInCotOfBinomialRewritingAwayFromBranchCuts_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut_of_integral_m E "e" "k" (by decide) (by decide) [_] (by
     simp only [List.mem_singleton]; rintro d rfl; analytic_power_expression)
@@ -45,8 +47,8 @@ def rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingIntegralX
 noncomputable def rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingIntegralXPowers.heads : List HeadSemantics := rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingAwayFromBranchCuts.heads
 
 theorem rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingIntegralXPowers_holds_complex :
-    rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingAwayFromBranchCuts_holds_complex
+    rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi04_03_11Rule019XPowerTimesPowerOfLinearInTanOfBinomialRewritingAwayFromBranchCuts_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut_of_integral_m E "e" "k" (by decide) (by decide) [_] (by
     simp only [List.mem_singleton]; rintro d rfl; analytic_power_expression)

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules009To039AndVersion4_16Rules004To007
 public import OSR.Toolkit.ScaledXCutInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRule039XPowerTimesPowerOfXPowerSumRewriting
 
 @[expose] public section
@@ -22,8 +24,8 @@ def rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers : 
 noncomputable def rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.heads : List HeadSemantics := rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting.heads
 
 theorem rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers_holds_complex :
-    rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.heads .complex := by
-  obtain ⟨hs, hold⟩ := rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting_holds_complex
+    rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewritingIntegralXPowers.heads .complex := .of_off_all_cuts (by decide) <| by
+  obtain ⟨hs, hold⟩ := rubi01_02_03_02Rule039XPowerTimesPowerOfXPowerSumRewriting_holds_off_all_cuts
   refine ⟨hs, fun E hE => ?_⟩
   exact scaled_reduction_across_x_cut_of_integral_m_with_tail E "d" "k" (by decide) (by decide) [_] [_] (by
     simp only [List.mem_singleton]; rintro d rfl; analytic_power_expression)

@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_03_01.StatedRules001To031
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LogarithmProducts
@@ -139,7 +141,7 @@ theorem rubi04_03_03_01Rule027PowerOfLinearInTanTimesLinearInTanOverLinearInTanE
 theorem rubi04_03_03_01Rule027PowerOfLinearInTanTimesLinearInTanOverLinearInTanExpansion_holds_real : rubi04_03_03_01Rule027PowerOfLinearInTanTimesLinearInTanOverLinearInTanExpansion.HoldsForAllExponents .real :=
   rubi04_03_03_01Rule027PowerOfLinearInTanTimesLinearInTanOverLinearInTanExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.hasDerivAt_real_fieldInterpretation_tan_linear
 
-theorem rubi04_03_03_01Rule027PowerOfLinearInTanTimesLinearInTanOverLinearInTanExpansion_holds_complex : rubi04_03_03_01Rule027PowerOfLinearInTanTimesLinearInTanOverLinearInTanExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_03_03_01Rule027PowerOfLinearInTanTimesLinearInTanOverLinearInTanExpansion_holds_complex : rubi04_03_03_01Rule027PowerOfLinearInTanTimesLinearInTanOverLinearInTanExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_03_01Rule027PowerOfLinearInTanTimesLinearInTanOverLinearInTanExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.hasDerivAt_complex_fieldInterpretation_tan_linear
 
 end
@@ -204,7 +206,7 @@ theorem rubi04_03_03_01Rule031TwoPowersOfLinearInTanTimesLinearInTanSubstitution
       hy.symm)))) (S.var (by decide)) (by decide))))) (.pow K ⟨⟨trivial, ⟨⟨trivial, trivial⟩,
       trivial⟩⟩, g1⟩ (.lit (-1)))) (by ring) (by ring) (by ring) (by ring)
 
-theorem rubi04_03_03_01Rule031TwoPowersOfLinearInTanTimesLinearInTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_03_01Rule031TwoPowersOfLinearInTanTimesLinearInTanSubstitution .complex :=
+theorem rubi04_03_03_01Rule031TwoPowersOfLinearInTanTimesLinearInTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_03_01Rule031TwoPowersOfLinearInTanTimesLinearInTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_03_01Rule031TwoPowersOfLinearInTanTimesLinearInTanSubstitution_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end

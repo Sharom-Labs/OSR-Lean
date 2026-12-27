@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter08.Section08_05.StatedRules003To004
 public import OSR.Toolkit.HypergeometricIntegrals
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCutShapes
@@ -133,18 +135,18 @@ theorem rubi08_05Rule004CoshIntegralOverXClosedFormNondegenerate_holds_real :
   ⟨Section08_05.allHeadsHaveMeaning_real.2, fun E hE => rubi08_05Rule004CoshIntegralOverXClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E)
     (.real (.tail _ (.head _)) hE) (Section08_05.isHypergeometricCoshIntegral_coshIntegral_real hE)⟩
 
-theorem rubi08_05Rule003SinhIntegralOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule003SinhIntegralOverXClosedForm.heads rubi08_05Rule003SinhIntegralOverXClosedForm .complex :=
+theorem rubi08_05Rule003SinhIntegralOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule003SinhIntegralOverXClosedForm.heads rubi08_05Rule003SinhIntegralOverXClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.allHeadsHaveMeaning_complex.1, fun E hE => rubi08_05Rule003SinhIntegralOverXClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (.complex (.tail _ (.head _)) hE)
     (Section08_05.isHypergeometricSinhIntegral_sinhIntegral_complex hE)⟩
 
 theorem rubi08_05Rule004CoshIntegralOverXClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule004CoshIntegralOverXClosedFormNondegenerate.heads rubi08_05Rule004CoshIntegralOverXClosedFormNondegenerate .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule004CoshIntegralOverXClosedFormNondegenerate.heads rubi08_05Rule004CoshIntegralOverXClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.allHeadsHaveMeaning_complex.2, fun E hE => rubi08_05Rule004CoshIntegralOverXClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (.complex (.tail _ (.head _)) hE) (Section08_05.isHypergeometricCoshIntegral_coshIntegral_complex hE)⟩
 
 /-- Over ℂ, off the cut of `ln x` in the result. -/
-theorem rubi08_05Rule004CoshIntegralOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule004CoshIntegralOverXClosedForm.heads rubi08_05Rule004CoshIntegralOverXClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi08_05Rule004CoshIntegralOverXClosedForm]) Section08_05.allHeadsHaveMeaning_complex.2
+theorem rubi08_05Rule004CoshIntegralOverXClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule004CoshIntegralOverXClosedForm.heads rubi08_05Rule004CoshIntegralOverXClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi08_05Rule004CoshIntegralOverXClosedForm]) Section08_05.allHeadsHaveMeaning_complex.2
     (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E hE env hcs t hF hC => ?_
   refine rubi08_05Rule004CoshIntegralOverXClosedForm_result_hasDerivAt_integrand (PowerDerivativeLaws.complexWithHeads E)
     (.complex (.tail _ (.head _)) hE) (Section08_05.isHypergeometricCoshIntegral_coshIntegral_complex hE) env t hcs hF (hC.mono fun v hv => ?_)

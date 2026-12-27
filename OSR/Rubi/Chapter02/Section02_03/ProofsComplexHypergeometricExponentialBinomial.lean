@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules058To068
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter02.Section02_03.ProofsRules059To091AndUnreleasedRule107OfExpOfSquareOfLinearInLogOfLinearPowerByRewriting
@@ -121,7 +122,7 @@ private theorem rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexH
       · simpa [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using hb
       · exact hc c h) t hF
 
-theorem rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomain_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomain.heads rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomain .complex :=
+theorem rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomain_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomain.heads rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomain .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomain.heads, rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedForm.heads, Heads.hypergeometric2F1], fun E hE =>
     ⟨rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomain_thin E,
     antiderivativeHoldsForAllExponents_undefinedOnBranchCutsOf complex_power_half_defined_iff_mem_slitPlane (rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomain_result_hasDerivAt_integrand (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
@@ -130,5 +131,16 @@ theorem rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeom
         have := hq.2.2
         simp [hm] at this
         linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]))⟩⟩
+
+open OSR.Calculus in
+/-- `rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomain`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomainWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomain.withConstantsOffCut with id := "integration.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomainWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomainWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomainWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomain.heads
+
+theorem rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomainWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomainWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomainWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomain.heads, rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedForm.heads] <;> decide) rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormWithComplexHypergeometricDomain_holds_off_all_cuts
 
 end OSR.Rubi

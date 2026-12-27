@@ -13,7 +13,7 @@ then write `T` for `S` in the result (`Subst[Int[…, x], S, T]`).  For 3.2.2 #1
 `T = e u^n v^(-n)` and `S = e (u/v)^n`, and for 3.3 #61 `T = c (d z^m)^n` and `S = c d^n z^(m n)`.
 RUBI's step is right where `T/S` doesn't change with `x`.
 
-* `holdsForAllExponentsWithHeads_real_of_exchanged_logarithm`, `holdsForAllExponentsWithHeads_complex_of_exchanged_logarithm`:
+* `holdsOffAllCutsWithHeads_real_of_exchanged_logarithm`, `holdsOffAllCutsWithHeads_complex_of_exchanged_logarithm`:
   `∫ w (a + b ln T)^p dx = ∫ w (a + b ln S)^p dx` with the condition that `T` can be written as `S`;
 * `real_power_of_quotient`: over ℝ, `(a/b)^n = a^n b^(-n)` wherever the two powers have values;
 * `real_power_of_scaled_power`: over ℝ, `d^n z^(m n) = (d z^m)^n` where the powers on both sides of
@@ -92,15 +92,15 @@ theorem holdsAwayFromExcludedPointsWithPowers_of_exchanged_logarithm {𝕜 : Typ
   exact h
 
 /-- **A rule that exchanges the term in a logarithm holds over ℝ.** -/
-theorem holdsForAllExponentsWithHeads_real_of_exchanged_logarithm (w a b p T S : Expr)
-    (hr : IsExchangedLogarithm r w a b p T S) : r.HoldsForAllExponentsWithHeads [Heads.rewrites] .real := by
+theorem holdsOffAllCutsWithHeads_real_of_exchanged_logarithm (w a b p T S : Expr)
+    (hr : IsExchangedLogarithm r w a b p T S) : r.HoldsOffAllCutsWithHeads [Heads.rewrites] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.rewrites], fun E hE => ?_⟩
   rw [hr.offCutReal]
   exact holdsAwayFromExcludedPointsWithPowers_of_exchanged_logarithm (reads_rewrites_real List.mem_cons_self hE) hr
 
 /-- **A rule that exchanges the term in a logarithm holds over ℂ.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_exchanged_logarithm (w a b p T S : Expr)
-    (hr : IsExchangedLogarithm r w a b p T S) : r.HoldsForAllExponentsWithHeads [Heads.rewrites] .complex := by
+theorem holdsOffAllCutsWithHeads_complex_of_exchanged_logarithm (w a b p T S : Expr)
+    (hr : IsExchangedLogarithm r w a b p T S) : r.HoldsOffAllCutsWithHeads [Heads.rewrites] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.rewrites], fun E hE => ?_⟩
   rw [hr.offCutComplex]
   exact holdsAwayFromExcludedPointsWithPowers_of_exchanged_logarithm (reads_rewrites_complex List.mem_cons_self hE) hr

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules001To044
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.LocallyConstantSquares
 
@@ -52,7 +54,7 @@ theorem rubi04_05_02_02Rule010CscTimesTwoPowersOfLinearInCscRewriting_holds_of_l
 theorem rubi04_05_02_02Rule010CscTimesTwoPowersOfLinearInCscRewriting_holds_real : rubi04_05_02_02Rule010CscTimesTwoPowersOfLinearInCscRewriting.HoldsForAllExponents .real :=
   rubi04_05_02_02Rule010CscTimesTwoPowersOfLinearInCscRewriting_holds_of_laws (InterpretationLaws.real)
 
-theorem rubi04_05_02_02Rule010CscTimesTwoPowersOfLinearInCscRewriting_holds_complex : rubi04_05_02_02Rule010CscTimesTwoPowersOfLinearInCscRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_05_02_02Rule010CscTimesTwoPowersOfLinearInCscRewriting_holds_complex : rubi04_05_02_02Rule010CscTimesTwoPowersOfLinearInCscRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_02_02Rule010CscTimesTwoPowersOfLinearInCscRewriting_holds_of_laws (InterpretationLaws.complex)
 
 theorem rubi04_05_02_02Rule014CscPowerTimesTwoPowersOfLinearInCscRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
@@ -89,7 +91,7 @@ theorem rubi04_05_02_02Rule014CscPowerTimesTwoPowersOfLinearInCscRewriting_holds
 theorem rubi04_05_02_02Rule014CscPowerTimesTwoPowersOfLinearInCscRewriting_holds_real : rubi04_05_02_02Rule014CscPowerTimesTwoPowersOfLinearInCscRewriting.HoldsForAllExponents .real :=
   rubi04_05_02_02Rule014CscPowerTimesTwoPowersOfLinearInCscRewriting_holds_of_laws (InterpretationLaws.real)
 
-theorem rubi04_05_02_02Rule014CscPowerTimesTwoPowersOfLinearInCscRewriting_holds_complex : rubi04_05_02_02Rule014CscPowerTimesTwoPowersOfLinearInCscRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_05_02_02Rule014CscPowerTimesTwoPowersOfLinearInCscRewriting_holds_complex : rubi04_05_02_02Rule014CscPowerTimesTwoPowersOfLinearInCscRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_02_02Rule014CscPowerTimesTwoPowersOfLinearInCscRewriting_holds_of_laws (InterpretationLaws.complex)
 
 end OSR.Rubi

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_01.StatedRule014
 public import OSR.Toolkit.RealReciprocalTrigFactors
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealPowerValues
 
 /-! # A real power reduction that preserves the source domain. -/
@@ -20,7 +22,7 @@ def rubi04_05_01_01Rule014PowerOfLinearInCscRewritingAbsoluteBase : CalculusRule
     none
 
 theorem rubi04_05_01_01Rule014PowerOfLinearInCscRewritingAbsoluteBase_holds_real :
-    rubi04_05_01_01Rule014PowerOfLinearInCscRewritingAbsoluteBase.HoldsForAllExponents .real :=
+    rubi04_05_01_01Rule014PowerOfLinearInCscRewritingAbsoluteBase.HoldsForAllExponents .real := .of_off_all_cuts_real <|
   realPowerFactorRule_holds _ _ _ _ rfl rfl rfl (by decide)
     (affine_cosecant_factor_replacement "c" "d" "n" (by decide) (by decide) (by decide))
 

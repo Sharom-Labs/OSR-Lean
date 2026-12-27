@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
@@ -9,6 +10,7 @@ import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules005To012OfArctanOrArccotOfB
 import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules016To017WithPowersOfXByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules019To021WithPowersOfQuadraticBinomialAndArctanOfQuotientOfXBySqrtQuadraticBinomialInClosedForm -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules022To025OfPowersOfArctanOrArccotOfXOverSqrtQuadraticBinomial -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -35,6 +37,8 @@ theorem rubi05_03_07Rule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting_
   have H6 : c ≠ 0 := left_ne_zero_of_mul H3
   exact ⟨⟨⟨⟨H6, H1, H6⟩, H4⟩, H5⟩, rfl⟩
 
-theorem rubi05_03_07Rule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting_holds_complex : rubi05_03_07Rule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting.HoldsForAllExponents .complex := rubi05_03_07Rule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting_holds_of_laws_in_section_05_03_07 InterpretationLaws.complex
+theorem rubi05_03_07Rule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting_holds_off_all_cuts : rubi05_03_07Rule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting.HoldsOffAllCuts .complex := rubi05_03_07Rule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting_holds_of_laws_in_section_05_03_07 InterpretationLaws.complex
+
+theorem rubi05_03_07Rule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting_holds_complex : rubi05_03_07Rule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi05_03_07Rule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting_holds_off_all_cuts
 
 end OSR.Rubi

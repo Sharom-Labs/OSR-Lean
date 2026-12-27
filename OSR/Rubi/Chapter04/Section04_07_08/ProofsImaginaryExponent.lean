@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_08.StatedImaginaryExponent
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.ErrorIntegrals
@@ -35,7 +37,7 @@ theorem rubi04_07_08Rule009PowerOfSinOfLinearInLogRewritingAwayFromBranchCuts_br
     rfl
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi04_07_08Rule009PowerOfSinOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule009PowerOfSinOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule009PowerOfSinOfLinearInLogRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_08Rule009PowerOfSinOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule009PowerOfSinOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule009PowerOfSinOfLinearInLogRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_08Rule009PowerOfSinOfLinearInLogRewritingAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_07_08Rule009PowerOfSinOfLinearInLogRewritingAwayFromBranchCuts_branch_cuts_thin_complex E hE, ?_⟩⟩
   have hι : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).1
   have hιd : (FieldInterpretation.complex.withHeadInterpretation E).ext.headDefined ⟨"nums1", "i"⟩ [] := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).2
@@ -109,7 +111,7 @@ theorem rubi04_07_08Rule010PowerOfCosOfLinearInLogRewritingAwayFromBranchCuts_br
     rfl
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi04_07_08Rule010PowerOfCosOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule010PowerOfCosOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule010PowerOfCosOfLinearInLogRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_08Rule010PowerOfCosOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule010PowerOfCosOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule010PowerOfCosOfLinearInLogRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_08Rule010PowerOfCosOfLinearInLogRewritingAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_07_08Rule010PowerOfCosOfLinearInLogRewritingAwayFromBranchCuts_branch_cuts_thin_complex E hE, ?_⟩⟩
   have hι : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).1
   have hιd : (FieldInterpretation.complex.withHeadInterpretation E).ext.headDefined ⟨"nums1", "i"⟩ [] := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).2
@@ -183,7 +185,7 @@ theorem rubi04_07_08Rule021XPowerTimesPowerOfSinOfLinearInLogRewritingAwayFromBr
     rfl
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi04_07_08Rule021XPowerTimesPowerOfSinOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule021XPowerTimesPowerOfSinOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule021XPowerTimesPowerOfSinOfLinearInLogRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_08Rule021XPowerTimesPowerOfSinOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule021XPowerTimesPowerOfSinOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule021XPowerTimesPowerOfSinOfLinearInLogRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_08Rule021XPowerTimesPowerOfSinOfLinearInLogRewritingAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_07_08Rule021XPowerTimesPowerOfSinOfLinearInLogRewritingAwayFromBranchCuts_branch_cuts_thin_complex E hE, ?_⟩⟩
   have hι : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).1
   have hιd : (FieldInterpretation.complex.withHeadInterpretation E).ext.headDefined ⟨"nums1", "i"⟩ [] := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).2
@@ -257,7 +259,7 @@ theorem rubi04_07_08Rule022XPowerTimesPowerOfCosOfLinearInLogRewritingAwayFromBr
     rfl
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi04_07_08Rule022XPowerTimesPowerOfCosOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule022XPowerTimesPowerOfCosOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule022XPowerTimesPowerOfCosOfLinearInLogRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_08Rule022XPowerTimesPowerOfCosOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule022XPowerTimesPowerOfCosOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule022XPowerTimesPowerOfCosOfLinearInLogRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_08Rule022XPowerTimesPowerOfCosOfLinearInLogRewritingAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_07_08Rule022XPowerTimesPowerOfCosOfLinearInLogRewritingAwayFromBranchCuts_branch_cuts_thin_complex E hE, ?_⟩⟩
   have hι : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).1
   have hιd : (FieldInterpretation.complex.withHeadInterpretation E).ext.headDefined ⟨"nums1", "i"⟩ [] := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).2
@@ -331,7 +333,7 @@ theorem rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingAwayFromBranchCuts_br
     rfl
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingAwayFromBranchCuts_branch_cuts_thin_complex E hE, ?_⟩⟩
   have hι : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).1
   have hιd : (FieldInterpretation.complex.withHeadInterpretation E).ext.headDefined ⟨"nums1", "i"⟩ [] := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).2
@@ -408,7 +410,7 @@ theorem rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingAwayFromBranchCuts_br
     rfl
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingAwayFromBranchCuts_branch_cuts_thin_complex E hE, ?_⟩⟩
   have hι : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).1
   have hιd : (FieldInterpretation.complex.withHeadInterpretation E).ext.headDefined ⟨"nums1", "i"⟩ [] := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).2
@@ -485,7 +487,7 @@ theorem rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingAwayFromBr
     rfl
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingAwayFromBranchCuts_branch_cuts_thin_complex E hE, ?_⟩⟩
   have hι : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).1
   have hιd : (FieldInterpretation.complex.withHeadInterpretation E).ext.headDefined ⟨"nums1", "i"⟩ [] := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).2
@@ -562,7 +564,7 @@ theorem rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingAwayFromBr
     rfl
 
 /-- Off the branch cuts of the new base and of the powers of `x`, over ℂ. -/
-theorem rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingAwayFromBranchCuts .complex := by
+theorem rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingAwayFromBranchCuts.heads rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingAwayFromBranchCuts.heads, Heads.imaginaryUnit], fun E hE => ⟨rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingAwayFromBranchCuts_branch_cuts_thin_complex E hE, ?_⟩⟩
   have hι : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).1
   have hιd : (FieldInterpretation.complex.withHeadInterpretation E).ext.headDefined ⟨"nums1", "i"⟩ [] := (imaginaryUnit_complex (List.mem_singleton.2 rfl) hE).2

@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_05.StatedRules001To034
 public import OSR.Toolkit.LogInversePowerOrder
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.ComplexArccosh
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionScale
 
 /-! # Integration by parts with square-root weights and unrestricted orders. -/
@@ -108,7 +110,7 @@ private theorem rubi07_02_05Rule016LinearPowerTimesTwoSqrtsOfLinearTimesPowerOfL
 
 theorem rubi07_02_05Rule016LinearPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionWithoutOrder_holds_real : rubi07_02_05Rule016LinearPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionWithoutOrder.HoldsForAllExponents .real := rubi07_02_05Rule016LinearPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionWithoutOrder_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi07_02_05Rule016LinearPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionWithoutOrder_holds_complex : rubi07_02_05Rule016LinearPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionWithoutOrder.HoldsForAllExponents .complex :=
+theorem rubi07_02_05Rule016LinearPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionWithoutOrder_holds_complex : rubi07_02_05Rule016LinearPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionWithoutOrder.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi07_02_05Rule016LinearPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionWithoutOrder_holds_of_laws InterpretationLaws.complex .complex .complex
 
 /-- The original source has a value at these orders `m = n = 0`. -/

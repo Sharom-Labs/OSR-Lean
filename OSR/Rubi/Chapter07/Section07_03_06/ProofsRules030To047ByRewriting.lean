@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules013To037OfExpOfArctanhTimesPowersOfQuadraticBinomial
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules041To047OfExpOfArctanhOfLinear
 public import OSR.SymbolicDerivative.Laws
@@ -9,6 +10,7 @@ public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter07.Section07_03_06.Lemmas
 import OSR.Rubi.Chapter07.Section07_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter07.Section07_03_06.RuleLemmas
@@ -397,7 +399,7 @@ theorem rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewriting_holds_r
   rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewritingNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
     _root_.OSR.Rubi.Section07.ExpMulArtanhLaws.real.int InverseFunctionDerivativeLaws.real PowerAlgebraLaws.real _
 
-theorem rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewriting_holds_complex : rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewriting.HoldsForAllExponents .complex :=
+theorem rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewriting_holds_complex : rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewritingNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
     Section07_03_06.exp_two_mul_arctanh_eq_pow_div_pow InverseFunctionDerivativeLaws.complex PowerAlgebraLaws.complex _
 
@@ -434,7 +436,7 @@ theorem rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewritingConstant
 theorem rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewritingConstantCase_holds_real : rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewritingConstantCase.HoldsForAllExponents .real :=
   rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewritingConstantCase_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewritingConstantCase_holds_complex : rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewritingConstantCase.HoldsForAllExponents .complex :=
+theorem rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewritingConstantCase_holds_complex : rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewritingConstantCase.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewritingConstantCase_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 /-- Release 7.3.6 #44 fails at `d = u = 1`, `a = b = c = e = n = p = 0` and `x = 1`: the
@@ -468,7 +470,7 @@ theorem rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearR
 
 /-- Release 7.3.6 #44 fails over `ℂ` at `d = u = 1`, `a = b = c = e = n = p = 0` and `x = 1`: the
 integrand contains `x ^ 0`, which is defined, while the result contains `0 ^ 0`, which is not. -/
-theorem rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingNondegenerate_not_holds_complex : ¬rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingNondegenerate.HoldsForAllExponents
+theorem rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingNondegenerate_not_holds_off_all_cuts : ¬rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingNondegenerate.HoldsOffAllCuts
   .complex := by
   intro h
   let env : String → ℂ := fun s => if s = "d" ∨ s = "u" then 1 else 0
@@ -540,7 +542,7 @@ theorem rubi07_03_06Rule030XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRew
   rw [zpow_neg, h6, mul_zpow, mul_zpow, mul_zpow, inv_zpow, zpow_add₀ h3, zpow_one]
   field_simp
 
-theorem rubi07_03_06Rule030XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_complex : rubi07_03_06Rule030XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting.HoldsForAllExponents .complex := rubi07_03_06Rule030XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_of_laws InverseFunctionLawsNearPoint.complex
+theorem rubi07_03_06Rule030XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_complex : rubi07_03_06Rule030XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi07_03_06Rule030XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_of_laws InverseFunctionLawsNearPoint.complex
 
 theorem rubi07_03_06Rule031XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_of_laws [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) :
     ReductionHoldsForAllExponents I P "x" rubi07_03_06Rule031XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting.conditions rubi07_03_06Rule031XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting.body rubi07_03_06Rule031XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting.result rubi07_03_06Rule031XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting.integrals := by
@@ -570,7 +572,7 @@ theorem rubi07_03_06Rule031XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRew
   rw [h6, mul_zpow, mul_zpow, mul_zpow, inv_zpow, zpow_add₀ h4, zpow_one]
   field_simp
 
-theorem rubi07_03_06Rule031XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_complex : rubi07_03_06Rule031XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting.HoldsForAllExponents .complex := rubi07_03_06Rule031XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_of_laws InverseFunctionLawsNearPoint.complex
+theorem rubi07_03_06Rule031XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_complex : rubi07_03_06Rule031XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi07_03_06Rule031XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_of_laws InverseFunctionLawsNearPoint.complex
 
 theorem rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting.conditions rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting.body rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting.result rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting.integrals := by
@@ -591,7 +593,9 @@ theorem rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_of_l
 
 theorem rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_real : rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting.HoldsForAllExponents .real := rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_complex : rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting.HoldsForAllExponents .complex := rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_off_all_cuts : rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting.HoldsOffAllCuts .complex := rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_of_laws InterpretationLaws.complex
+
+theorem rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_complex : rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_off_all_cuts
 
 end
 

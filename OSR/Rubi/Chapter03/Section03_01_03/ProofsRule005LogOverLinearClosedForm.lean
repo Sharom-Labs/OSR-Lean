@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_03.StatedRule005
 public import OSR.Toolkit.PolyLog
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCutPolyLog
@@ -68,8 +70,8 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- `rubi03_01_03Rule005LogOverLinearClosedForm` over ℂ, off the branch cuts. -/
-theorem rubi03_01_03Rule005LogOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_03Rule005LogOverLinearClosedForm.heads rubi03_01_03Rule005LogOverLinearClosedForm .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) polyLog_allHeadsHaveMeaning_complex
+theorem rubi03_01_03Rule005LogOverLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_03Rule005LogOverLinearClosedForm.heads rubi03_01_03Rule005LogOverLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) polyLog_allHeadsHaveMeaning_complex
     (fun E _ => branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (x := "x") (by decide) fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have hc := ne_zero_of_conditionHoldsWithPowers hcs "c" (by simp [rubi03_01_03Rule005LogOverLinearClosedForm])

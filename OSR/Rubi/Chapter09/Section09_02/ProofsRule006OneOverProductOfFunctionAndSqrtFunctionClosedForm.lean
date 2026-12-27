@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_02.StatedRules005To013
 import OSR.FractionalPower.InverseFunctions
 import OSR.FractionalPower.WithExt

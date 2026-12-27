@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.CosineSineSum
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.SamplePhasePi
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.ThinLogarithmCuts
@@ -116,8 +118,8 @@ theorem rubi04_01_06Rule024LinearInCosAndSinOverLinearInCosAndSinClosedFormCorre
   · simpa [N0, e0, abs_defined_real, ln_defined_abs_real] using hv
 
 theorem rubi04_01_06Rule024LinearInCosAndSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule024LinearInCosAndSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate.heads rubi04_01_06Rule024LinearInCosAndSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi04_01_06Rule024LinearInCosAndSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule024LinearInCosAndSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate.heads rubi04_01_06Rule024LinearInCosAndSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi04_01_06Rule024LinearInCosAndSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate.heads])
     (fun E _ => Section04_01_06.branchCutsAreThin_ln_cosine_add_sine (by simp [rubi04_01_06Rule024LinearInCosAndSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate, rubi04_01_06Rule024LinearInCosAndSinOverLinearInCosAndSinClosedForm]) (by simp [rubi04_01_06Rule024LinearInCosAndSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate, rubi04_01_06Rule024LinearInCosAndSinOverLinearInCosAndSinClosedForm])) fun E _ env hc t hF => ?_
   simp only [rubi04_01_06Rule024LinearInCosAndSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate, rubi04_01_06Rule024LinearInCosAndSinOverLinearInCosAndSinClosedForm, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢
@@ -161,8 +163,8 @@ theorem rubi04_01_06Rule025LinearInSinOverLinearInCosAndSinClosedFormCorrected_h
   · simpa [N0, e0, abs_defined_real, ln_defined_abs_real] using hv
 
 theorem rubi04_01_06Rule025LinearInSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule025LinearInSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate.heads rubi04_01_06Rule025LinearInSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi04_01_06Rule025LinearInSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule025LinearInSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate.heads rubi04_01_06Rule025LinearInSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi04_01_06Rule025LinearInSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate.heads])
     (fun E _ => Section04_01_06.branchCutsAreThin_ln_cosine_add_sine (by simp [rubi04_01_06Rule025LinearInSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate, rubi04_01_06Rule025LinearInSinOverLinearInCosAndSinClosedForm]) (by simp [rubi04_01_06Rule025LinearInSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate, rubi04_01_06Rule025LinearInSinOverLinearInCosAndSinClosedForm])) fun E _ env hc t hF => ?_
   simp only [rubi04_01_06Rule025LinearInSinOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate, rubi04_01_06Rule025LinearInSinOverLinearInCosAndSinClosedForm, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢
@@ -206,8 +208,8 @@ theorem rubi04_01_06Rule026LinearInCosOverLinearInCosAndSinClosedFormCorrected_h
   · simpa [N0, e0, abs_defined_real, ln_defined_abs_real] using hv
 
 theorem rubi04_01_06Rule026LinearInCosOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule026LinearInCosOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate.heads rubi04_01_06Rule026LinearInCosOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi04_01_06Rule026LinearInCosOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate.heads])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule026LinearInCosOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate.heads rubi04_01_06Rule026LinearInCosOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_antiderivative_near_point (by decide) (by simp [AllHeadsHaveMeaning, rubi04_01_06Rule026LinearInCosOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate.heads])
     (fun E _ => Section04_01_06.branchCutsAreThin_ln_cosine_add_sine (by simp [rubi04_01_06Rule026LinearInCosOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate, rubi04_01_06Rule026LinearInCosOverLinearInCosAndSinClosedForm]) (by simp [rubi04_01_06Rule026LinearInCosOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate, rubi04_01_06Rule026LinearInCosOverLinearInCosAndSinClosedForm])) fun E _ env hc t hF => ?_
   simp only [rubi04_01_06Rule026LinearInCosOverLinearInCosAndSinClosedFormAwayFromBranchCutsNondegenerate, rubi04_01_06Rule026LinearInCosOverLinearInCosAndSinClosedForm, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢

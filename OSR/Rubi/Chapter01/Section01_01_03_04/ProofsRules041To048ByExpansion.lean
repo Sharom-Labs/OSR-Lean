@@ -3,7 +3,7 @@ module
 import OSR.SymbolicDerivative.ComplexLaws
 import OSR.Toolkit.ErrorIntegrals
 import OSR.Toolkit.HalfPowerLaws
-public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
@@ -124,7 +124,7 @@ theorem rubi01_01_03_04Rule041XPowerOverTwoBinomialsExpansion_holds_of_laws (I :
 theorem rubi01_01_03_04Rule041XPowerOverTwoBinomialsExpansion_holds_real : rubi01_01_03_04Rule041XPowerOverTwoBinomialsExpansion.HoldsForAllExponents .real :=
   rubi01_01_03_04Rule041XPowerOverTwoBinomialsExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real PowerAlgebraLaws.real StrictOrderLaws.real
 
-theorem rubi01_01_03_04Rule041XPowerOverTwoBinomialsExpansion_holds_complex : rubi01_01_03_04Rule041XPowerOverTwoBinomialsExpansion.HoldsForAllExponents .complex :=
+theorem rubi01_01_03_04Rule041XPowerOverTwoBinomialsExpansion_holds_complex : rubi01_01_03_04Rule041XPowerOverTwoBinomialsExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_04Rule041XPowerOverTwoBinomialsExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex PowerAlgebraLaws.complex
     StrictOrderLaws.complex
 
@@ -204,7 +204,7 @@ theorem rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExp
 
 theorem rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionNondegenerate_holds_real : rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionNondegenerate.HoldsForAllExponents .real := rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionNondegenerate_holds_of_laws InterpretationLawsNearPoint.real
 
-theorem rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionNondegenerate_holds_complex : rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionNondegenerate.HoldsForAllExponents .complex := rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionNondegenerate_holds_of_laws InterpretationLawsNearPoint.complex
+theorem rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionNondegenerate_holds_complex : rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionNondegenerate_holds_of_laws InterpretationLawsNearPoint.complex
 
 end
 
@@ -328,7 +328,7 @@ def rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedF
 def rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads : List HeadSemantics := []
 
 /-- Instance: `a = 4`, `b = c = d = 1`, at `x = 1 + i`. -/
-theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
+theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
   cubic_square_root_four_positive_printed_form_holds_away_from_branch_cuts rfl rfl rfl rfl rfl rfl rfl
 
 /-- The antiderivative with real logarithms in place of the printed inverse hyperbolic tangents, which have no real value where their arguments pass `±1`. -/
@@ -340,7 +340,7 @@ def rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedF
 def rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.heads : List HeadSemantics := []
 
 /-- Instance: `a = 4`, `b = c = d = 1`, at `x = 1`. -/
-theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.heads .real :=
+theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.heads .real := .of_off_all_cuts_real <|
   cubic_square_root_four_positive_logarithms_hold_real rfl rfl rfl rfl rfl rfl rfl
 
 /-- 1.1.3.4 #78 fails over ℝ at `a = 4`, `b = c = d = 1` and `x = 0`: the integrand is defined there, and the argument of the first printed
@@ -374,33 +374,7 @@ theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClo
 theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_complex : ¬rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsForAllExponents .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have h3 : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
-  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
-    (P := PowerExtension.complexWithHeads .none) (fun s => if s = "a" then 4 else 1) 0 ?_ ?_ fun h => ?_
-  · dsimp only [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
-    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-    read_rule
-    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, one_mul, true_or, true_and, and_true]
-    norm_num
-  · dsimp only [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
-    read_rule
-    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
-      or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, one_mul, true_or, true_and, and_true, or_self]
-    have c1 : ContinuousAt (fun v : ℂ => 1 + v ^ 3) 0 := by fun_prop
-    have c2 : ContinuousAt (fun v : ℂ => 4 + v ^ 3) 0 := by fun_prop
-    filter_upwards [c1.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.slitPlane])),
-      c2.eventually_ne (show (4 + 0 ^ 3 : ℂ) ≠ 0 from by norm_num)] with v h1 h2
-    exact ⟨.inl h1, mul_ne_zero h2 (fun h => Complex.slitPlane_ne_zero h1 ((complex_sqrt_eq_zero _).1 h))⟩
-  · dsimp only [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm] at h
-    read_rule at h
-    replace h := h.1.1.1.1.2.2
-    simp only [pr, sq] at h
-    change _ ∧ _ - _ ∈ Complex.slitPlane at h
-    norm_num [complex_sqrt_one] at h
-
-theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsWithPrincipalValues .complex := by
-  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
-  have h3 : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
-  refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "a" then 4 else 1) (by constants_off_cuts [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]) 0 ?_ ?_ fun h => ?_
+  refine not_holdsForAllExponents_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "a" then 4 else 1) (by constants_off_cuts [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]) 0 ?_ ?_ fun h => ?_
   · dsimp only [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
     simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     read_rule
@@ -435,7 +409,7 @@ def rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedF
 def rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads : List HeadSemantics := []
 
 /-- Instance: `a = 4`, `b = 1`, `c = d = -1`, at `x = 1 + i`. -/
-theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
+theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
   cubic_square_root_four_negative_printed_form_holds_away_from_branch_cuts rfl rfl rfl rfl rfl rfl rfl
 
 /-- The antiderivative with real logarithms in place of the printed inverse hyperbolic tangents, which have no real value where their arguments pass `±1`. -/
@@ -447,7 +421,7 @@ def rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedF
 def rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.heads : List HeadSemantics := []
 
 /-- Instance: `a = 4`, `b = 1`, `c = d = -1`, at `x = -2`. -/
-theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.heads .real :=
+theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.heads .real := .of_off_all_cuts_real <|
   cubic_square_root_four_negative_logarithms_hold_real rfl rfl rfl rfl rfl rfl rfl
 
 /-- 1.1.3.4 #79 fails over ℝ at `a = -4`, `b = d = 1`, `c = -1` and `x = 2`: the integrand is defined there, and the printed `(d/c)^(1/3)` is
@@ -477,7 +451,7 @@ theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClo
 
 /-- 1.1.3.4 #79 fails over ℂ at `a = -4`, `b = d = 1`, `c = -1` and `x = 2`: the integrand is defined there, and the printed `(d/c)^(1/3)` is
 `(-1)^(1/3)`, which has no value. -/
-theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_complex : ¬rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsForAllExponents .complex := by
+theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_off_all_cuts : ¬rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsOffAllCuts .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have h3 : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
   refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
@@ -554,8 +528,8 @@ theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClo
     simp only [complex_cpow_three_halves, pow_eq_zero_iff (three_ne_zero), hcs, a0, n6, hk, hR, p0, q0, s0, w0, hu.1, mul_eq_zero, not_false_eq_true, true_or, true_and, or_self]
 
 /-- Instance: `a = b = d = 1`, `c = 10 + 6√3`, at `x = 1`. -/
-theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -589,6 +563,17 @@ theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClo
     refine D.congr_of_eventuallyEq (.of_forall fun v => ?_)
     ring_nf
 
+open OSR.Calculus in
+/-- `rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.withConstantsOffCut with id := "integration.rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut" }
+
+/-- The heads of `rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut`. -/
+noncomputable def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads
+
+theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads]) rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts
+
 /-- The antiderivative with real logarithms where `(b c - 10 a d)/(6 a d)`, a square root of 3, is positive. -/
 def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected : CalculusRule := { rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm with
   id := rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "PositiveRatioRealLogarithmsCorrected"
@@ -599,7 +584,7 @@ def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedF
 def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.heads : List HeadSemantics := []
 
 /-- Instance: `a = b = d = 1`, `c = 10 + 6√3`, at `x = 1`. -/
-theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.heads .real :=
+theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.heads .real := .of_off_all_cuts_real <|
   cubic_square_root_twenty_positive_positive_ratio_logarithms_hold_real rfl rfl rfl rfl rfl rfl rfl
 
 /-- The antiderivative with real logarithms where `(b c - 10 a d)/(6 a d)`, a square root of 3, is negative. -/
@@ -612,7 +597,7 @@ def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedF
 def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.heads : List HeadSemantics := []
 
 /-- Instance: `a = b = d = 1`, `c = 10 - 6√3`, at `x = 1`. -/
-theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.heads .real :=
+theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.heads .real := .of_off_all_cuts_real <|
   cubic_square_root_twenty_positive_negative_ratio_logarithms_hold_real rfl rfl rfl rfl rfl rfl rfl
 
 /-- 1.1.3.4 #81 fails over ℝ at `a = b = d = 1`, `c = 10 - 6√3` and `x = 0`: the integrand is defined there, and the printed square root of
@@ -648,7 +633,7 @@ theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClo
 
 /-- 1.1.3.4 #81 fails over ℂ at `a = b = d = 1`, `c = 10 - 6√3` and `x = 0`: the integrand is defined there, and the printed square root of
 `(b c - 10 a d)/(6 a d) = -√3` has no value. -/
-theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_complex : ¬rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsForAllExponents .complex := by
+theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_off_all_cuts : ¬rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsOffAllCuts .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have h3 : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
   refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
@@ -730,8 +715,8 @@ theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClo
     simp only [complex_cpow_three_halves, pow_eq_zero_iff (three_ne_zero), hcs, a0, n6, hk, hR, p0, q0, s0, w0, hu.1, mul_eq_zero, not_false_eq_true, true_or, true_and, or_self]
 
 /-- Instance: `a = b = -1`, `d = 1`, `c = 10 + 6√3`, at `x = 1 + i`. -/
-theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -765,6 +750,17 @@ theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClo
     refine D.congr_of_eventuallyEq (.of_forall fun v => ?_)
     ring_nf
 
+open OSR.Calculus in
+/-- `rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.withConstantsOffCut with id := "integration.rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut" }
+
+/-- The heads of `rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut`. -/
+noncomputable def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads
+
+theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerateWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads]) rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts
+
 /-- The antiderivative with real logarithms where `(b c - 10 a d)/(6 a d)`, a square root of 3, is positive. -/
 def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected : CalculusRule := { rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm with
   id := rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "PositiveRatioRealLogarithmsCorrected"
@@ -775,7 +771,7 @@ def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedF
 def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.heads : List HeadSemantics := []
 
 /-- Instance: `a = b = -1`, `d = 1`, `c = 10 + 6√3`, at `x = -2`. -/
-theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.heads .real :=
+theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.heads .real := .of_off_all_cuts_real <|
   cubic_square_root_twenty_negative_positive_ratio_logarithms_hold_real rfl rfl rfl rfl rfl rfl rfl
 
 /-- The antiderivative with real logarithms where `(b c - 10 a d)/(6 a d)`, a square root of 3, is negative. -/
@@ -788,7 +784,7 @@ def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedF
 def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.heads : List HeadSemantics := []
 
 /-- Instance: `a = b = -1`, `d = 1`, `c = 10 - 6√3`, at `x = -2`. -/
-theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.heads .real :=
+theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.heads .real := .of_off_all_cuts_real <|
   cubic_square_root_twenty_negative_negative_ratio_logarithms_hold_real rfl rfl rfl rfl rfl rfl rfl
 
 /-- 1.1.3.4 #82 fails over ℝ at `a = b = -1`, `d = 1`, `c = 10 - 6√3` and `x = -2`: the integrand is defined there, and the printed square root
@@ -824,7 +820,7 @@ theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClo
 
 /-- 1.1.3.4 #82 fails over ℂ at `a = b = -1`, `d = 1`, `c = 10 - 6√3` and `x = -2`: the integrand is defined there, and the printed square root
 of `(b c - 10 a d)/(6 a d) = -√3` has no value. -/
-theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_complex : ¬rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsForAllExponents .complex := by
+theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_off_all_cuts : ¬rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsOffAllCuts .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have h3 : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
   refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
@@ -907,8 +903,8 @@ theorem rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBino
     simp only [c0, hk, r0, w0, hu.1, not_false_eq_true, true_or, true_and, or_self]
 
 /-- Instance: `a = c = d = 1`, `b = 2`, at `x = 1 + i`. -/
-theorem rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -931,7 +927,7 @@ theorem rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBino
 
 /-- 1.1.3.4 #84 fails over ℂ at `a = 2`, `b = c = d = 1` and `x = 0`: the integrand is defined there, and the printed `((b c - a d)/c)^(1/3)` is
 `(-1)^(1/3)`, on the branch cut. -/
-theorem rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm_not_holds_complex : ¬rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm.HoldsForAllExponents .complex := by
+theorem rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm_not_holds_off_all_cuts : ¬rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm.HoldsOffAllCuts .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have h3 : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
   refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)

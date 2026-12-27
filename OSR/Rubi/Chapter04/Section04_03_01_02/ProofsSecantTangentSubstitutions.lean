@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.ImaginaryUnit
 public import OSR.Rubi.Chapter04.Section04_03_01_02.StatedRules007To031AndVersion4_16Rule027
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanByParts
 import OSR.Toolkit.ErrorIntegrals
 import OSR.Toolkit.ImaginaryLogarithmFactor
@@ -138,8 +140,8 @@ private theorem complex_tan_sec_in_exp {z : ℂ} (hc : Complex.cos z ≠ 0) :
     simpa only [Q, h2, add_comm (1 : ℂ), sub_eq_add_neg, neg_one_mul] using ((tan_eq_exp_ratio z).1).symm
 
 /-- The exponential coordinate preserves both values and their branch domains. -/
-theorem rubi04_03_01_02Rule031SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi04_03_01_02Rule031SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads
       rubi04_03_01_02Rule031SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm.heads
       rubi04_03_01_02Rule031SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm .complex := by
   let hs := rubi04_03_01_02Rule031SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm.heads
@@ -175,11 +177,16 @@ theorem rubi04_03_01_02Rule031SecPowerTimesPowerOfLinearInTanSubstitutionExponen
   · simp only [h.2.1, h.2.2, L.fn.sec_eq, hcos']
     field_simp
 
+theorem rubi04_03_01_02Rule031SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads
+      rubi04_03_01_02Rule031SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm.heads
+      rubi04_03_01_02Rule031SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm .complex := .of_off_all_cuts (by decide) rubi04_03_01_02Rule031SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm_holds_off_all_cuts
+
 /-- The older rule has the same input and uses the same exponential substitution. -/
 theorem rubi04_03_01_02Version4_16Rule027SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads
       rubi04_03_01_02Version4_16Rule027SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm.heads
-      rubi04_03_01_02Version4_16Rule027SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm .complex :=
-  rubi04_03_01_02Rule031SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm_holds_complex
+      rubi04_03_01_02Version4_16Rule027SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm .complex := .of_off_all_cuts (by decide) <|
+  rubi04_03_01_02Rule031SecPowerTimesPowerOfLinearInTanSubstitutionExponentialForm_holds_off_all_cuts
 
 end OSR.Rubi

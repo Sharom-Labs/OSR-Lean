@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_03_12.StatedRules003To004
 public import OSR.Toolkit.BranchCuts
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.LawsWithHeads
@@ -93,8 +95,8 @@ theorem rubi06_03_12Rule003LinearTimesTanhOfQuadraticReduction_holds_real : Calc
       (ne_zero_of_conditionHoldsWithPowers hcs "c" (by simp [rubi06_03_12Rule003LinearTimesTanhOfQuadraticReduction])) hF (.of_forall fun _ => Real.cosh_pos _)⟩
 
 /-- RUBI 6.3.12 #3 over ℂ, off the branch cut of the logarithm in the result. -/
-theorem rubi06_03_12Rule003LinearTimesTanhOfQuadraticReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_12Rule003LinearTimesTanhOfQuadraticReduction.heads rubi06_03_12Rule003LinearTimesTanhOfQuadraticReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi06_03_12Rule003LinearTimesTanhOfQuadraticReduction.heads]) (fun E _ =>
+theorem rubi06_03_12Rule003LinearTimesTanhOfQuadraticReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_12Rule003LinearTimesTanhOfQuadraticReduction.heads rubi06_03_12Rule003LinearTimesTanhOfQuadraticReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi06_03_12Rule003LinearTimesTanhOfQuadraticReduction.heads]) (fun E _ =>
     branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have K := PowerDerivativeLaws.complexWithHeads E
@@ -141,8 +143,8 @@ theorem rubi06_03_12Rule004LinearTimesCothOfQuadraticReduction_result_hasDerivAt
   ring
 
 /-- RUBI 6.3.12 #4 over ℂ, off the branch cut of the logarithm in the result. -/
-theorem rubi06_03_12Rule004LinearTimesCothOfQuadraticReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_12Rule004LinearTimesCothOfQuadraticReduction.heads rubi06_03_12Rule004LinearTimesCothOfQuadraticReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi06_03_12Rule004LinearTimesCothOfQuadraticReduction.heads]) (fun E _ =>
+theorem rubi06_03_12Rule004LinearTimesCothOfQuadraticReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_12Rule004LinearTimesCothOfQuadraticReduction.heads rubi06_03_12Rule004LinearTimesCothOfQuadraticReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi06_03_12Rule004LinearTimesCothOfQuadraticReduction.heads]) (fun E _ =>
     branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have K := PowerDerivativeLaws.complexWithHeads E

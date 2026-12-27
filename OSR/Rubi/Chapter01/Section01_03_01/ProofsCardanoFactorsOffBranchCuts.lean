@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.ImaginaryUnit
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules002To018
 public import OSR.Toolkit.ReductionFormula
@@ -300,8 +301,8 @@ theorem cardano_holds_complex {hs : List HeadSemantics} (hsup : AllHeadsHaveMean
       IsCardanoRoot (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env u)
     (hr : r.shape = .antiderivRec ∧ r.x = "x" ∧ r.excluded = [] ∧ r.result = .app2 .mul (cardanoFactor u) (.var "I1") ∧ r.integrals = [("I1", cardanoIntegrand w u)])
     (hb : r.body = cardanoBody w) (hc : r.conditions = [.ne (.var "d") (.int 0), .defined u]) (hcut : r.offCutComplex = [cardanoLinear u, cardanoQuadratic u]) :
-    r.HoldsForAllExponentsWithHeads hs .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor hr ⟨by decide, hn⟩ (by simp [hcut]) hsup fun E hE env hc' t hF => ?_
+    r.HoldsOffAllCutsWithHeads hs .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor hr ⟨by decide, hn⟩ (by simp [hcut]) hsup fun E hE env hc' t hF => ?_
   have L := InterpretationLaws.complexWithHeads E
   have hlt : ∀ n : ℕ, 0 < n → (FieldInterpretation.complex.withHeadInterpretation E).lt 0 (n : ℂ) := fun n hn => by
     refine ⟨?_, ?_, ?_⟩ <;> simp [hn]
@@ -334,7 +335,7 @@ theorem rubi01_03_01Rule005CubicPowerRewritingOffBranchCuts_holds_real : rubi01_
     cardano_reduction_real E false (cardanoPrincipalRoot cardanoSquareRoot) (by decide) fun _ =>
       isCardanoRoot_principal (InterpretationLaws.realWithHeads E) (isDiscriminantRoot_sqrt (InterpretationLaws.realWithHeads E))⟩
 
-theorem rubi01_03_01Rule005CubicPowerRewritingOffBranchCuts_holds_complex : rubi01_03_01Rule005CubicPowerRewritingOffBranchCuts.HoldsForAllExponentsWithHeads rubi01_03_01Rule005CubicPowerRewritingOffBranchCuts.heads .complex :=
+theorem rubi01_03_01Rule005CubicPowerRewritingOffBranchCuts_holds_off_all_cuts : rubi01_03_01Rule005CubicPowerRewritingOffBranchCuts.HoldsOffAllCutsWithHeads rubi01_03_01Rule005CubicPowerRewritingOffBranchCuts.heads .complex :=
   cardano_holds_complex (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule005CubicPowerRewritingOffBranchCuts.heads]) rubi01_03_01Rule005CubicPowerRewritingOffBranchCuts false (cardanoPrincipalRoot cardanoSquareRoot) (by decide)
     (fun E _ _ => isCardanoRoot_principal (InterpretationLaws.complexWithHeads E) (isDiscriminantRoot_sqrt (InterpretationLaws.complexWithHeads E)))
     ⟨rfl, rfl, rfl, rfl, rfl⟩ rfl rfl rfl
@@ -356,7 +357,7 @@ theorem rubi01_03_01Rule005CubicPowerRewritingOppositeCubeRootOffBranchCuts_hold
     cardano_reduction_real E false (cardanoOppositeRoot cardanoSquareRoot) (by decide) fun _ =>
       isCardanoRoot_opposite (InterpretationLaws.realWithHeads E) (isDiscriminantRoot_sqrt (InterpretationLaws.realWithHeads E))⟩
 
-theorem rubi01_03_01Rule005CubicPowerRewritingOppositeCubeRootOffBranchCuts_holds_complex : rubi01_03_01Rule005CubicPowerRewritingOppositeCubeRootOffBranchCuts.HoldsForAllExponentsWithHeads rubi01_03_01Rule005CubicPowerRewritingOppositeCubeRootOffBranchCuts.heads .complex :=
+theorem rubi01_03_01Rule005CubicPowerRewritingOppositeCubeRootOffBranchCuts_holds_off_all_cuts : rubi01_03_01Rule005CubicPowerRewritingOppositeCubeRootOffBranchCuts.HoldsOffAllCutsWithHeads rubi01_03_01Rule005CubicPowerRewritingOppositeCubeRootOffBranchCuts.heads .complex :=
   cardano_holds_complex (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule005CubicPowerRewritingOppositeCubeRootOffBranchCuts.heads]) rubi01_03_01Rule005CubicPowerRewritingOppositeCubeRootOffBranchCuts false (cardanoOppositeRoot cardanoSquareRoot) (by decide)
     (fun E _ _ => isCardanoRoot_opposite (InterpretationLaws.complexWithHeads E) (isDiscriminantRoot_sqrt (InterpretationLaws.complexWithHeads E)))
     ⟨rfl, rfl, rfl, rfl, rfl⟩ rfl rfl rfl
@@ -373,7 +374,7 @@ def rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOffBranchCuts : Ca
 /-- The heads `rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOffBranchCuts` uses, with their registered meanings. -/
 def rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOffBranchCuts.heads : List HeadSemantics := [Heads.imaginaryUnit]
 
-theorem rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOffBranchCuts_holds_complex : rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOffBranchCuts.HoldsForAllExponentsWithHeads rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOffBranchCuts.heads .complex :=
+theorem rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOffBranchCuts_holds_off_all_cuts : rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOffBranchCuts.HoldsOffAllCutsWithHeads rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOffBranchCuts.heads .complex :=
   cardano_holds_complex (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOffBranchCuts.heads, Heads.imaginaryUnit]) rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOffBranchCuts false (cardanoPrincipalRoot cardanoImaginarySquareRoot) (by decide)
     (fun E hE _ => isCardanoRoot_principal (InterpretationLaws.complexWithHeads E) (isDiscriminantRoot_imaginary E hE)) ⟨rfl, rfl, rfl, rfl, rfl⟩ rfl rfl rfl
 
@@ -389,7 +390,7 @@ def rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOppositeCubeRootOf
 /-- The heads `rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts` uses, with their registered meanings. -/
 def rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts.heads : List HeadSemantics := [Heads.imaginaryUnit]
 
-theorem rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts_holds_complex : rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts.HoldsForAllExponentsWithHeads rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts.heads .complex :=
+theorem rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts_holds_off_all_cuts : rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts.HoldsOffAllCutsWithHeads rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts.heads .complex :=
   cardano_holds_complex (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts.heads, Heads.imaginaryUnit]) rubi01_03_01Rule005CubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts false (cardanoOppositeRoot cardanoImaginarySquareRoot) (by decide)
     (fun E hE _ => isCardanoRoot_opposite (InterpretationLaws.complexWithHeads E) (isDiscriminantRoot_imaginary E hE)) ⟨rfl, rfl, rfl, rfl, rfl⟩ rfl rfl rfl
 
@@ -409,7 +410,7 @@ theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOffBranchCuts_hold
     cardano_reduction_real E true (cardanoPrincipalRoot cardanoSquareRoot) (by decide) fun _ =>
       isCardanoRoot_principal (InterpretationLaws.realWithHeads E) (isDiscriminantRoot_sqrt (InterpretationLaws.realWithHeads E))⟩
 
-theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOffBranchCuts_holds_complex : rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOffBranchCuts.HoldsForAllExponentsWithHeads rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOffBranchCuts.heads .complex :=
+theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOffBranchCuts_holds_off_all_cuts : rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOffBranchCuts.HoldsOffAllCutsWithHeads rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOffBranchCuts.heads .complex :=
   cardano_holds_complex (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOffBranchCuts.heads]) rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOffBranchCuts true (cardanoPrincipalRoot cardanoSquareRoot) (by decide)
     (fun E _ _ => isCardanoRoot_principal (InterpretationLaws.complexWithHeads E) (isDiscriminantRoot_sqrt (InterpretationLaws.complexWithHeads E)))
     ⟨rfl, rfl, rfl, rfl, rfl⟩ rfl rfl rfl
@@ -431,7 +432,7 @@ theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOppositeCubeRootOf
     cardano_reduction_real E true (cardanoOppositeRoot cardanoSquareRoot) (by decide) fun _ =>
       isCardanoRoot_opposite (InterpretationLaws.realWithHeads E) (isDiscriminantRoot_sqrt (InterpretationLaws.realWithHeads E))⟩
 
-theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOppositeCubeRootOffBranchCuts_holds_complex : rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOppositeCubeRootOffBranchCuts.HoldsForAllExponentsWithHeads rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOppositeCubeRootOffBranchCuts.heads .complex :=
+theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOppositeCubeRootOffBranchCuts_holds_off_all_cuts : rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOppositeCubeRootOffBranchCuts.HoldsOffAllCutsWithHeads rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOppositeCubeRootOffBranchCuts.heads .complex :=
   cardano_holds_complex (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOppositeCubeRootOffBranchCuts.heads]) rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingOppositeCubeRootOffBranchCuts true (cardanoOppositeRoot cardanoSquareRoot) (by decide)
     (fun E _ _ => isCardanoRoot_opposite (InterpretationLaws.complexWithHeads E) (isDiscriminantRoot_sqrt (InterpretationLaws.complexWithHeads E)))
     ⟨rfl, rfl, rfl, rfl, rfl⟩ rfl rfl rfl
@@ -448,7 +449,7 @@ def rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOf
 /-- The heads `rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOffBranchCuts` uses, with their registered meanings. -/
 def rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOffBranchCuts.heads : List HeadSemantics := [Heads.imaginaryUnit]
 
-theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOffBranchCuts_holds_complex : rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOffBranchCuts.HoldsForAllExponentsWithHeads rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOffBranchCuts.heads .complex :=
+theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOffBranchCuts_holds_off_all_cuts : rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOffBranchCuts.HoldsOffAllCutsWithHeads rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOffBranchCuts.heads .complex :=
   cardano_holds_complex (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOffBranchCuts.heads, Heads.imaginaryUnit]) rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOffBranchCuts true (cardanoPrincipalRoot cardanoImaginarySquareRoot) (by decide)
     (fun E hE _ => isCardanoRoot_principal (InterpretationLaws.complexWithHeads E) (isDiscriminantRoot_imaginary E hE)) ⟨rfl, rfl, rfl, rfl, rfl⟩ rfl rfl rfl
 
@@ -464,7 +465,7 @@ def rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOp
 /-- The heads `rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts` uses, with their registered meanings. -/
 def rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts.heads : List HeadSemantics := [Heads.imaginaryUnit]
 
-theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts_holds_complex : rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts.HoldsForAllExponentsWithHeads rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts.heads .complex :=
+theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts_holds_off_all_cuts : rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts.HoldsOffAllCutsWithHeads rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts.heads .complex :=
   cardano_holds_complex (by simp [AllHeadsHaveMeaning, rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts.heads, Heads.imaginaryUnit]) rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingNegativeDiscriminantOppositeCubeRootOffBranchCuts true (cardanoOppositeRoot cardanoImaginarySquareRoot) (by decide)
     (fun E hE _ => isCardanoRoot_opposite (InterpretationLaws.complexWithHeads E) (isDiscriminantRoot_imaginary E hE)) ⟨rfl, rfl, rfl, rfl, rfl⟩ rfl rfl rfl
 
@@ -527,15 +528,15 @@ theorem cardano_complex_sample_refutes (w : Bool) {cs : List Condition}
       (by simp [assignmentWithIntegralValues, cardanoComplexSample]) h1
 
 /-- With `a = 1`, `b = -1`, `d = 1` and `p = 3 / 2` the integrand has the value 1 at 0. RUBI's cube root is that of `-9 + √69`, which is negative, so it has no value. -/
-theorem rubi01_03_01Rule005CubicPowerRewriting_not_holds_complex : ¬ rubi01_03_01Rule005CubicPowerRewriting.HoldsForAllExponents .complex := by
+theorem rubi01_03_01Rule005CubicPowerRewriting_not_holds_off_all_cuts : ¬ rubi01_03_01Rule005CubicPowerRewriting.HoldsOffAllCuts .complex := by
   refine cardano_complex_sample_refutes false fun c hc => ?_
   simp only [rubi01_03_01Rule005CubicPowerRewriting, List.mem_cons, List.not_mem_nil, or_false] at hc
   rcases hc with rfl | rfl | rfl | rfl <;>
     norm_num [three_halves_ne_int, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex, cardanoComplexSample]
 
 /-- The same example with `(1 + x) ^ 1` in front: `a = d = e = f = m = 1`, `b = -1`, `p = 3 / 2` and `x = 0`. -/
-theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting_not_holds_complex :
-    ¬ rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting.HoldsForAllExponents .complex := by
+theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting_not_holds_off_all_cuts :
+    ¬ rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting.HoldsOffAllCuts .complex := by
   refine cardano_complex_sample_refutes true fun c hc => ?_
   simp only [rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting, List.mem_cons, List.not_mem_nil, or_false] at hc
   rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>

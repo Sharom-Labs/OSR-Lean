@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To076
 public import OSR.Toolkit.WeightedRecurrence
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.IntegerLiterals
@@ -128,8 +130,10 @@ theorem rubi01_04_01Rule066FunctionTimesPowerOfBinomialInBinomialRewriting_holds
 theorem rubi01_04_01Rule066FunctionTimesPowerOfBinomialInBinomialRewriting_holds_real : rubi01_04_01Rule066FunctionTimesPowerOfBinomialInBinomialRewriting.HoldsForAllExponents .real :=
   rubi01_04_01Rule066FunctionTimesPowerOfBinomialInBinomialRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_04_01Rule066FunctionTimesPowerOfBinomialInBinomialRewriting_holds_complex : rubi01_04_01Rule066FunctionTimesPowerOfBinomialInBinomialRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_04_01Rule066FunctionTimesPowerOfBinomialInBinomialRewriting_holds_off_all_cuts : rubi01_04_01Rule066FunctionTimesPowerOfBinomialInBinomialRewriting.HoldsOffAllCuts .complex :=
   rubi01_04_01Rule066FunctionTimesPowerOfBinomialInBinomialRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_04_01Rule066FunctionTimesPowerOfBinomialInBinomialRewriting_holds_complex : rubi01_04_01Rule066FunctionTimesPowerOfBinomialInBinomialRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_04_01Rule066FunctionTimesPowerOfBinomialInBinomialRewriting_holds_off_all_cuts
 
 end
 
@@ -152,7 +156,7 @@ theorem rubi01_04_01Rule062XPowerTimesPowerOfQuotientOfBinomialByBinomialSubstit
 theorem rubi01_04_01Rule062XPowerTimesPowerOfQuotientOfBinomialByBinomialSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_04_01Rule062XPowerTimesPowerOfQuotientOfBinomialByBinomialSubstitution .real :=
   rubi01_04_01Rule062XPowerTimesPowerOfQuotientOfBinomialByBinomialSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi01_04_01Rule062XPowerTimesPowerOfQuotientOfBinomialByBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_04_01Rule062XPowerTimesPowerOfQuotientOfBinomialByBinomialSubstitution .complex :=
+theorem rubi01_04_01Rule062XPowerTimesPowerOfQuotientOfBinomialByBinomialSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_04_01Rule062XPowerTimesPowerOfQuotientOfBinomialByBinomialSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi01_04_01Rule062XPowerTimesPowerOfQuotientOfBinomialByBinomialSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 end
@@ -210,7 +214,7 @@ theorem rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewriti
       · exact Or.inr ⟨right_ne_zero_of_mul h, k, hk⟩
 
 theorem rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingCorrected_holds_complex :
-    rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingCorrected.HoldsForAllExponents .complex :=
+    rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingCorrected.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingCorrected_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex PowerAlgebraLaws.complex
     fun e u p he h => by
       obtain ⟨-, hi, he⟩ : (0 : ℂ).im = 0 ∧ e.im = 0 ∧ (0 : ℂ).re < e.re := he

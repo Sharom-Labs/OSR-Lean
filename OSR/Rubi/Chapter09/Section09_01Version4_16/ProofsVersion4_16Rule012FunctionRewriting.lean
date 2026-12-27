@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_01Version4_16.StatedVersion4_16Rule012
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -33,7 +35,7 @@ theorem rubi09_01Version4_16Rule012FunctionRewriting_holds_of_laws [CharZero �
 theorem rubi09_01Version4_16Rule012FunctionRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi09_01Version4_16Rule012FunctionRewriting.heads rubi09_01Version4_16Rule012FunctionRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_01Version4_16Rule012FunctionRewriting.heads], fun E _ => rubi09_01Version4_16Rule012FunctionRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi09_01Version4_16Rule012FunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_01Version4_16Rule012FunctionRewriting.heads rubi09_01Version4_16Rule012FunctionRewriting .complex :=
+theorem rubi09_01Version4_16Rule012FunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_01Version4_16Rule012FunctionRewriting.heads rubi09_01Version4_16Rule012FunctionRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_01Version4_16Rule012FunctionRewriting.heads], fun E _ => rubi09_01Version4_16Rule012FunctionRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end

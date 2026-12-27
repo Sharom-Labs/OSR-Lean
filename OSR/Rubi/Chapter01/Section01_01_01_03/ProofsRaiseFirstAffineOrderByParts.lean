@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules030To069WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombination
 
 @[expose] public section
@@ -79,7 +81,7 @@ example :
     FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff,
     Toolkit.productOfThreeLinearPowers, Toolkit.linearExpression, Toolkit.productOfLinearPowersNAndP]
 
-theorem rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsFormWithBoundaryDenominator_holds_complex : rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsFormWithBoundaryDenominator.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsFormWithBoundaryDenominator_holds_complex : rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsFormWithBoundaryDenominator.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsFormWithBoundaryDenominator_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 example :

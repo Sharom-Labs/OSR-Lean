@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules025To036OfXPowerTimesQuadraticBinomialTimesQuarticPower
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
@@ -522,8 +524,10 @@ theorem rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialP
 theorem rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate_holds_real : rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate.HoldsForAllExponents .real :=
   rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate_holds_complex : rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate_holds_off_all_cuts : rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate_holds_complex : rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate_holds_off_all_cuts
 
 end
 
@@ -552,8 +556,8 @@ theorem OSR.Rubi.rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticT
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopy_holds_complex : rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopy.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "c") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 4) (.var "p"))) (.int 3))) (.int 0))]
+theorem OSR.Rubi.rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopy_holds_complex : rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopy.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "c") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 4) (.var "p"))) (.int 3))) (.int 0))]
     (by simp [rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopy, rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)) (by simp [rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopy])
@@ -571,10 +575,10 @@ theorem OSR.Rubi.rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticT
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate_holds_complex
+    rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopy_holds_real : rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopy.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "c") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 4) (.var "p"))) (.int 3))) (.int 0))]
+theorem OSR.Rubi.rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopy_holds_real : rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopy.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "c") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 4) (.var "p"))) (.int 3))) (.int 0))]
     (by simp [rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopy, rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)) (by simp [rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopy])
@@ -591,7 +595,7 @@ theorem OSR.Rubi.rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticT
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate_holds_real
+    rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopy_holds_real_integer_exponents : rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopy.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_02_02_04Rule033XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionListCopyNondegenerate) rfl [(.ne (.app2 .mul (.var "c") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 4) (.var "p"))) (.int 3))) (.int 0))]

@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules037To045
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.PowerSuccSubstitution
@@ -30,7 +32,7 @@ theorem rubi09_03Rule037FunctionOfXPowerTimesXPowerSubstitution_holds_real : Cal
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule037FunctionOfXPowerTimesXPowerSubstitution.heads], fun E _ =>
     rubi09_03Rule037FunctionOfXPowerTimesXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Toolkit.PowerAlgebraLaws.real_with_heads E)⟩
 
-theorem rubi09_03Rule037FunctionOfXPowerTimesXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule037FunctionOfXPowerTimesXPowerSubstitution.heads rubi09_03Rule037FunctionOfXPowerTimesXPowerSubstitution .complex :=
+theorem rubi09_03Rule037FunctionOfXPowerTimesXPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule037FunctionOfXPowerTimesXPowerSubstitution.heads rubi09_03Rule037FunctionOfXPowerTimesXPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule037FunctionOfXPowerTimesXPowerSubstitution.heads], fun E _ =>
     rubi09_03Rule037FunctionOfXPowerTimesXPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Toolkit.PowerAlgebraLaws.complex_with_heads E)⟩
 

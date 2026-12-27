@@ -6,11 +6,11 @@ public import OSR.HeadSemantics
 
 /-! # Exclusions over ℝ that contain no interval
 
-`CalculusRule.HoldsForAllExponentsWithHeads` over ℝ asks only that some interval is left (`BranchCutsLeaveAPoint`), because a branch cut is an
+`CalculusRule.HoldsOffAllCutsWithHeads` over ℝ asks only that some interval is left (`BranchCutsLeaveAPoint`), because a branch cut is an
 interval there.  Some rules leave out less.  For `arcsin(u)` with a differentiable `u` that is constant
 near no point, the points left out are those with `u = 1` or `u = -1`, and they contain no interval.
 They need not be isolated: `u = 1 - x^4 sin(1/x)^2` takes the value `1` at points that accumulate at `0`.
-So `CalculusRule.excluded` cannot leave them out.  `CalculusRule.OffCutThinReal` says over ℝ what `CalculusRule.HoldsForAllExponentsWithHeads` says
+So `CalculusRule.excluded` cannot leave them out.  `CalculusRule.OffCutThinReal` says over ℝ what `CalculusRule.HoldsOffAllCutsWithHeads` says
 over ℂ, where such a rule counts as proved.
 
 The exporter looks for the theorem `<rule>_offCutThin_real` (`OSRExport/Discovery.lean`) and then writes

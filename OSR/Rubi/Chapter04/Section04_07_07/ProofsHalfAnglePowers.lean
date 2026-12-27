@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedHalfAnglePowers
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Rubi.Chapter04.Section04_07_07.ProofsHalfAngles
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.AbsoluteRatios
@@ -121,8 +123,8 @@ theorem rubi04_07_07Rule030ExpTimesPowerOfLinearInSinRewritingAwayFromBranchCuts
         congr 1
         ring⟩
 
-theorem rubi04_07_07Rule030ExpTimesPowerOfLinearInSinRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule030ExpTimesPowerOfLinearInSinRewritingAwayFromBranchCuts.heads rubi04_07_07Rule030ExpTimesPowerOfLinearInSinRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_07Rule030ExpTimesPowerOfLinearInSinRewritingAwayFromBranchCuts.heads]) rubi04_07_07Rule030ExpTimesPowerOfLinearInSinRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_07_07Rule030ExpTimesPowerOfLinearInSinRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule030ExpTimesPowerOfLinearInSinRewritingAwayFromBranchCuts.heads rubi04_07_07Rule030ExpTimesPowerOfLinearInSinRewritingAwayFromBranchCuts .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_07Rule030ExpTimesPowerOfLinearInSinRewritingAwayFromBranchCuts.heads]) rubi04_07_07Rule030ExpTimesPowerOfLinearInSinRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_07_07Rule030ExpTimesPowerOfLinearInSinRewritingAwayFromBranchCuts_holds_complex_with_heads_aux E (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_07Rule030ExpTimesPowerOfLinearInSinRewritingAwayFromBranchCuts]))
 
 theorem rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingRealForm.heads rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingRealForm .real := by
@@ -187,8 +189,8 @@ theorem rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts
         congr 1
         ring⟩
 
-theorem rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.heads rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.heads]) rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.heads rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.heads]) rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_holds_complex_with_heads_aux E (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_07Rule031ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts]))
 
 theorem rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingRealForm.heads rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingRealForm .real := by
@@ -253,8 +255,8 @@ theorem rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts
         congr 1
         ring⟩
 
-theorem rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.heads rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.heads]) rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.heads rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.heads]) rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_holds_complex_with_heads_aux E (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts]))
 
 end OSR.Rubi

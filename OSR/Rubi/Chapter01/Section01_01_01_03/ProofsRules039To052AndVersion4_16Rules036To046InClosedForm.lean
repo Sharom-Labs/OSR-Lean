@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules039To052AndVersion4_16Rules036To046
 public import OSR.Toolkit.EllipticArc
 import OSR.FractionalPower.InverseFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 
 @[expose] public section
@@ -70,7 +72,7 @@ theorem rubi01_01_01_03Rule039SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedFor
   ⟨ellipticE_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Rule039SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (PositivityLaws.real E) (EllipticEHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root⟩
 
-theorem rubi01_01_01_03Rule039SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule039SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm.heads rubi01_01_01_03Rule039SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm .complex :=
+theorem rubi01_01_01_03Rule039SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Rule039SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm.heads rubi01_01_01_03Rule039SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm .complex :=
   ⟨ellipticE_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Rule039SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E)
     (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (EllipticEHeadHasItsMeaning.complex hE) InverseFunctionDerivativeLaws.complex.root⟩
 
@@ -120,7 +122,7 @@ theorem rubi01_01_01_03Version4_16Rule036SqrtLinearOverProductOfSqrtXAndSqrtLine
   ⟨ellipticE_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Version4_16Rule036SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (PositivityLaws.real E) (EllipticEHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root⟩
 
-theorem rubi01_01_01_03Version4_16Rule036SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule036SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm.heads rubi01_01_01_03Version4_16Rule036SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm .complex :=
+theorem rubi01_01_01_03Version4_16Rule036SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Version4_16Rule036SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm.heads rubi01_01_01_03Version4_16Rule036SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm .complex :=
   ⟨ellipticE_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Version4_16Rule036SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E)
     (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (EllipticEHeadHasItsMeaning.complex hE) InverseFunctionDerivativeLaws.complex.root⟩
 
@@ -170,7 +172,7 @@ theorem rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedForm
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (PositivityLaws.real E) (EllipticFHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root⟩
 
-theorem rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate .complex :=
+theorem rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E)
     (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (EllipticFHeadHasItsMeaning.complex hE) InverseFunctionDerivativeLaws.complex.root⟩
 
@@ -220,7 +222,7 @@ theorem rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedForm
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (PositivityLaws.real E) (EllipticFHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root⟩
 
-theorem rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate .complex :=
+theorem rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E)
     (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (EllipticFHeadHasItsMeaning.complex hE) InverseFunctionDerivativeLaws.complex.root⟩
 
@@ -270,7 +272,7 @@ theorem rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinea
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (PositivityLaws.real E) (EllipticFHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root⟩
 
-theorem rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate .complex :=
+theorem rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E)
     (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (EllipticFHeadHasItsMeaning.complex hE) InverseFunctionDerivativeLaws.complex.root⟩
 
@@ -320,7 +322,7 @@ theorem rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinea
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (PositivityLaws.real E) (EllipticFHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root⟩
 
-theorem rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate .complex :=
+theorem rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E)
     (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (EllipticFHeadHasItsMeaning.complex hE) InverseFunctionDerivativeLaws.complex.root⟩
 
@@ -408,7 +410,7 @@ theorem rubi01_01_01_03Rule044SqrtLinearOverTwoSqrtsOfLinearClosedForm_holds_rea
   ⟨ellipticE_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Rule044SqrtLinearOverTwoSqrtsOfLinearClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (PositivityLaws.real E) (EllipticEHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root⟩
 
-theorem rubi01_01_01_03Rule044SqrtLinearOverTwoSqrtsOfLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule044SqrtLinearOverTwoSqrtsOfLinearClosedForm.heads rubi01_01_01_03Rule044SqrtLinearOverTwoSqrtsOfLinearClosedForm .complex :=
+theorem rubi01_01_01_03Rule044SqrtLinearOverTwoSqrtsOfLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule044SqrtLinearOverTwoSqrtsOfLinearClosedForm.heads rubi01_01_01_03Rule044SqrtLinearOverTwoSqrtsOfLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticE_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Rule044SqrtLinearOverTwoSqrtsOfLinearClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E)
     (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (EllipticEHeadHasItsMeaning.complex hE) InverseFunctionDerivativeLaws.complex.root⟩
 
@@ -496,7 +498,7 @@ theorem rubi01_01_01_03Version4_16Rule039SqrtLinearOverTwoSqrtsOfLinearClosedFor
   ⟨ellipticE_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Version4_16Rule039SqrtLinearOverTwoSqrtsOfLinearClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (PositivityLaws.real E) (EllipticEHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root⟩
 
-theorem rubi01_01_01_03Version4_16Rule039SqrtLinearOverTwoSqrtsOfLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule039SqrtLinearOverTwoSqrtsOfLinearClosedForm.heads rubi01_01_01_03Version4_16Rule039SqrtLinearOverTwoSqrtsOfLinearClosedForm .complex :=
+theorem rubi01_01_01_03Version4_16Rule039SqrtLinearOverTwoSqrtsOfLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule039SqrtLinearOverTwoSqrtsOfLinearClosedForm.heads rubi01_01_01_03Version4_16Rule039SqrtLinearOverTwoSqrtsOfLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticE_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Version4_16Rule039SqrtLinearOverTwoSqrtsOfLinearClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E)
     (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (EllipticEHeadHasItsMeaning.complex hE) InverseFunctionDerivativeLaws.complex.root⟩
 
@@ -565,7 +567,7 @@ theorem rubi01_01_01_03Rule051OneOverThreeSqrtsOfLinearClosedForm_holds_real : C
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Rule051OneOverThreeSqrtsOfLinearClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (PositivityLaws.real E) (EllipticFHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root⟩
 
-theorem rubi01_01_01_03Rule051OneOverThreeSqrtsOfLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule051OneOverThreeSqrtsOfLinearClosedForm.heads rubi01_01_01_03Rule051OneOverThreeSqrtsOfLinearClosedForm .complex :=
+theorem rubi01_01_01_03Rule051OneOverThreeSqrtsOfLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule051OneOverThreeSqrtsOfLinearClosedForm.heads rubi01_01_01_03Rule051OneOverThreeSqrtsOfLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Rule051OneOverThreeSqrtsOfLinearClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E)
     (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (EllipticFHeadHasItsMeaning.complex hE) InverseFunctionDerivativeLaws.complex.root⟩
 
@@ -634,7 +636,7 @@ theorem rubi01_01_01_03Version4_16Rule045OneOverThreeSqrtsOfLinearClosedForm_hol
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Version4_16Rule045OneOverThreeSqrtsOfLinearClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (PositivityLaws.real E) (EllipticFHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root⟩
 
-theorem rubi01_01_01_03Version4_16Rule045OneOverThreeSqrtsOfLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule045OneOverThreeSqrtsOfLinearClosedForm.heads rubi01_01_01_03Version4_16Rule045OneOverThreeSqrtsOfLinearClosedForm .complex :=
+theorem rubi01_01_01_03Version4_16Rule045OneOverThreeSqrtsOfLinearClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule045OneOverThreeSqrtsOfLinearClosedForm.heads rubi01_01_01_03Version4_16Rule045OneOverThreeSqrtsOfLinearClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Version4_16Rule045OneOverThreeSqrtsOfLinearClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E)
     (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (EllipticFHeadHasItsMeaning.complex hE) InverseFunctionDerivativeLaws.complex.root⟩
 
@@ -705,7 +707,7 @@ theorem rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormNondegenerate_h
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (PositivityLaws.real E) (EllipticFHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root⟩
 
-theorem rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormNondegenerate .complex :=
+theorem rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E)
     (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (EllipticFHeadHasItsMeaning.complex hE) InverseFunctionDerivativeLaws.complex.root⟩
 
@@ -776,7 +778,7 @@ theorem rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormNond
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (PositivityLaws.real E) (EllipticFHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root⟩
 
-theorem rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormNondegenerate .complex :=
+theorem rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E)
     (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (EllipticFHeadHasItsMeaning.complex hE) InverseFunctionDerivativeLaws.complex.root⟩
 
@@ -883,7 +885,7 @@ theorem rubi01_01_01_03Rule049OneOverThreeSqrtsOfLinearClosedFormNondegenerate_h
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Rule049OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (PositivityLaws.real E) (EllipticFHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root (SqrtOneSubDivLaw.real E)⟩
 
-theorem rubi01_01_01_03Rule049OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule049OneOverThreeSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Rule049OneOverThreeSqrtsOfLinearClosedFormNondegenerate .complex :=
+theorem rubi01_01_01_03Rule049OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule049OneOverThreeSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Rule049OneOverThreeSqrtsOfLinearClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Rule049OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E)
     (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (EllipticFHeadHasItsMeaning.complex hE) InverseFunctionDerivativeLaws.complex.root (SqrtOneSubDivLaw.complex E)⟩
 
@@ -990,7 +992,7 @@ theorem rubi01_01_01_03Version4_16Rule044OneOverThreeSqrtsOfLinearClosedFormNond
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Version4_16Rule044OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (PositivityLaws.real E) (EllipticFHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root (SqrtOneSubDivLaw.real E)⟩
 
-theorem rubi01_01_01_03Version4_16Rule044OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule044OneOverThreeSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Version4_16Rule044OneOverThreeSqrtsOfLinearClosedFormNondegenerate .complex :=
+theorem rubi01_01_01_03Version4_16Rule044OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule044OneOverThreeSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Version4_16Rule044OneOverThreeSqrtsOfLinearClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Version4_16Rule044OneOverThreeSqrtsOfLinearClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E)
     (EllipticIntegralDerivativeLaws.complex E) (PositivityLaws.complex E) (EllipticFHeadHasItsMeaning.complex hE) InverseFunctionDerivativeLaws.complex.root (SqrtOneSubDivLaw.complex E)⟩
 

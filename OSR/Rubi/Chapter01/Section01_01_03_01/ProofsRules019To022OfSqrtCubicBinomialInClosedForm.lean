@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules008To022AndUnreleasedRules067To070
 public import OSR.Toolkit.EllipticCubic
 import OSR.FractionalPower.InverseFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.EllipticPiQuartic
@@ -122,8 +124,8 @@ theorem rubi01_01_03_01Rule019OneOverSqrtCubicBinomialClosedForm_branch_cuts_thi
     · simp [evalWithPowers, evalArgumentsWithPowers, K.pow_two, K.pow_neg_one]
 
 /-- RUBI 1.1.3.1 #57, over ℂ, off the cuts of the roots in the result. -/
-theorem rubi01_01_03_01Rule019OneOverSqrtCubicBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule019OneOverSqrtCubicBinomialClosedForm.heads rubi01_01_03_01Rule019OneOverSqrtCubicBinomialClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_01_03_01Rule019OneOverSqrtCubicBinomialClosedForm]) ellipticF_allHeadsHaveMeaning_complex
+theorem rubi01_01_03_01Rule019OneOverSqrtCubicBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule019OneOverSqrtCubicBinomialClosedForm.heads rubi01_01_03_01Rule019OneOverSqrtCubicBinomialClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_01_03_01Rule019OneOverSqrtCubicBinomialClosedForm]) ellipticF_allHeadsHaveMeaning_complex
     (fun E₀ _ => rubi01_01_03_01Rule019OneOverSqrtCubicBinomialClosedForm_branch_cuts_thin_complex E₀) fun E₀ hE env hcs t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E₀
   have Q := CubicConstants.complex (σ := 1) E₀ (.inl rfl)
@@ -244,8 +246,8 @@ theorem rubi01_01_03_01Rule022OneOverSqrtCubicBinomialClosedForm_branch_cuts_thi
     · simp [evalWithPowers, evalArgumentsWithPowers, K.pow_two, K.pow_neg_one]
 
 /-- RUBI 1.1.3.1 #58, over ℂ, off the cuts of the roots in the result. -/
-theorem rubi01_01_03_01Rule022OneOverSqrtCubicBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule022OneOverSqrtCubicBinomialClosedForm.heads rubi01_01_03_01Rule022OneOverSqrtCubicBinomialClosedForm .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_01_03_01Rule022OneOverSqrtCubicBinomialClosedForm]) ellipticF_allHeadsHaveMeaning_complex
+theorem rubi01_01_03_01Rule022OneOverSqrtCubicBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule022OneOverSqrtCubicBinomialClosedForm.heads rubi01_01_03_01Rule022OneOverSqrtCubicBinomialClosedForm .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by simp [rubi01_01_03_01Rule022OneOverSqrtCubicBinomialClosedForm]) ellipticF_allHeadsHaveMeaning_complex
     (fun E₀ _ => rubi01_01_03_01Rule022OneOverSqrtCubicBinomialClosedForm_branch_cuts_thin_complex E₀) fun E₀ hE env hcs t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E₀
   have Q := CubicConstants.complex (σ := -1) E₀ (.inr rfl)

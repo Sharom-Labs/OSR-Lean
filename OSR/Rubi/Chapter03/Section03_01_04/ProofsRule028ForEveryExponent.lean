@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_04.StatedRules001To032
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowerOfPower
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.EulerShiftCovers
@@ -93,8 +95,8 @@ def rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSu
 /-- The heads `rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionSmallExponents` uses, with their registered meanings. -/
 def rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionSmallExponents.heads : List HeadSemantics := []
 
-theorem rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable_holds_real : rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable.heads .real := by
-  refine holdsForAllExponentsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable.heads]) (fun E env hc ⟨t, ht⟩ => ?_) fun E => ?_
+theorem rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable_holds_real : rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable.heads .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_substitution_covers ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable.heads]) (fun E env hc ⟨t, ht⟩ => ?_) fun E => ?_
   · have L := InterpretationLaws.realWithHeads E
     have hc := L.allConditionsHold_of_conditions hc
     have h := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 ht.self_of_nhds
@@ -124,7 +126,7 @@ theorem rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPow
   read_rule at hc
   exact isPowerOfPowerAt_real_of_small_exponent n0 (hc.1.elim le_of_lt fun h => h.ge) (hc.2.elim le_of_lt fun h => h.ge) hn hs'
 
-theorem rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionSmallExponents_holds_complex : rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionSmallExponents.HoldsForAllExponentsWithHeads rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionSmallExponents.heads .complex := by
+theorem rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionSmallExponents_holds_complex : rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionSmallExponents.HoldsForAllExponentsWithHeads rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionSmallExponents.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionSmallExponents.heads], fun E _ => ⟨?_, ?_⟩⟩
   · refine branchCutsAreThin_of_defined_near_and_varying fun env hc t hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
@@ -143,7 +145,7 @@ def rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSu
   if v = "n" then 2 else if v = "m" then 0 else if v = "b" then 0 else if v = "e" then 0 else 1
 
 /-- Over ℂ at `n = 2`, `m = 0`, `b = 0`, `e = 0`, all other parameters 1 and `x = i`: the integrand has a value, but `y = x^n` is `-1`, and the new integrand contains `(-1)^(-1/2)`, which has none. -/
-theorem rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable_not_holds_complex : ¬rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable.heads .complex := fun h => by
+theorem rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable_not_holds_complex : ¬rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| fun h => by
   have L := InterpretationLaws.complexWithHeads (functionsEqualOne ℂ)
   refine not_substitutionHoldsForAllExponents_of_new_integrand_undefined (x := "x") rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionSquareSample Complex.I (fun k hk => ?_) ?_ (fun h => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)
   · simp only [rubi03_01_04Rule028XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk

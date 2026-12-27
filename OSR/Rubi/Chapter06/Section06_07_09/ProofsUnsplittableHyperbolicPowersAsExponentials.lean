@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules029To050WithProductsOfHyperbolicFunctions
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules053To092WithFunctionsInPlaceOfConstants
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombination
 
 @[expose] public section
@@ -48,7 +50,7 @@ theorem rubi06_07_09Rule041TwoSinhPowersRewritingWithUnsplitExponentialBases_hol
   rubi06_07_09Rule041TwoSinhPowersRewritingWithUnsplitExponentialBases_holds_of_laws .real
 
 theorem rubi06_07_09Rule041TwoSinhPowersRewritingWithUnsplitExponentialBases_holds_complex :
-    rubi06_07_09Rule041TwoSinhPowersRewritingWithUnsplitExponentialBases.HoldsForAllExponents .complex :=
+    rubi06_07_09Rule041TwoSinhPowersRewritingWithUnsplitExponentialBases.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_07_09Rule041TwoSinhPowersRewritingWithUnsplitExponentialBases_holds_of_laws .complex
 
 /-- Use the exponential identities without distributing either outer power. -/
@@ -79,7 +81,7 @@ theorem rubi06_07_09Rule042TwoCoshPowersRewritingWithUnsplitExponentialBases_hol
   rubi06_07_09Rule042TwoCoshPowersRewritingWithUnsplitExponentialBases_holds_of_laws .real
 
 theorem rubi06_07_09Rule042TwoCoshPowersRewritingWithUnsplitExponentialBases_holds_complex :
-    rubi06_07_09Rule042TwoCoshPowersRewritingWithUnsplitExponentialBases.HoldsForAllExponents .complex :=
+    rubi06_07_09Rule042TwoCoshPowersRewritingWithUnsplitExponentialBases.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_07_09Rule042TwoCoshPowersRewritingWithUnsplitExponentialBases_holds_of_laws .complex
 
 /-- Use the exponential identities without distributing either outer power. -/
@@ -110,7 +112,7 @@ theorem rubi06_07_09Rule043SinhPowerTimesCoshPowerRewritingWithUnsplitExponentia
   rubi06_07_09Rule043SinhPowerTimesCoshPowerRewritingWithUnsplitExponentialBases_holds_of_laws .real
 
 theorem rubi06_07_09Rule043SinhPowerTimesCoshPowerRewritingWithUnsplitExponentialBases_holds_complex :
-    rubi06_07_09Rule043SinhPowerTimesCoshPowerRewritingWithUnsplitExponentialBases.HoldsForAllExponents .complex :=
+    rubi06_07_09Rule043SinhPowerTimesCoshPowerRewritingWithUnsplitExponentialBases.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_07_09Rule043SinhPowerTimesCoshPowerRewritingWithUnsplitExponentialBases_holds_of_laws .complex
 
 /-- Use the exponential identities without distributing either outer power. -/
@@ -141,7 +143,7 @@ theorem rubi06_07_09Rule044CoshPowerTimesSinhPowerRewritingWithUnsplitExponentia
   rubi06_07_09Rule044CoshPowerTimesSinhPowerRewritingWithUnsplitExponentialBases_holds_of_laws .real
 
 theorem rubi06_07_09Rule044CoshPowerTimesSinhPowerRewritingWithUnsplitExponentialBases_holds_complex :
-    rubi06_07_09Rule044CoshPowerTimesSinhPowerRewritingWithUnsplitExponentialBases.HoldsForAllExponents .complex :=
+    rubi06_07_09Rule044CoshPowerTimesSinhPowerRewritingWithUnsplitExponentialBases.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_07_09Rule044CoshPowerTimesSinhPowerRewritingWithUnsplitExponentialBases_holds_of_laws .complex
 
 /-- Use the exponential identities without distributing either outer power. -/
@@ -175,7 +177,7 @@ theorem rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfF
     rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.heads rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.heads rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.heads], fun E _ =>
     rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

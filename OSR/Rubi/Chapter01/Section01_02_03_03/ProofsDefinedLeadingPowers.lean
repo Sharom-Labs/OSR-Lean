@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPowersOfBinomial
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules039To067AndVersion4_16Rules011To012WithPowersOfBinomialAndTrinomial
 public import OSR.Toolkit.LocallyConstantFactor
@@ -102,10 +103,21 @@ theorem rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLe
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.heads], fun E _ =>
     rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower_holds_of_laws (InterpretationLaws.realWithHeads E) NonintegerPowerImpliesAllPowers.real⟩
 
-theorem rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.heads rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower .complex :=
+theorem rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.heads rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.heads], fun E _ =>
     rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower_holds_of_laws (InterpretationLaws.complexWithHeads E) NonintegerPowerImpliesAllPowers.complex⟩
+
+open OSR.Calculus in
+/-- `rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPowerWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.withConstantsOffCut with id := "integration.rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPowerWithConstantsOffCut" }
+
+/-- The heads of `rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPowerWithConstantsOffCut`. -/
+noncomputable def rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPowerWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.heads
+
+theorem rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPowerWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPowerWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPowerWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.heads]) rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower_holds_off_all_cuts
 
 /-- Use the printed reduction whenever its leading power is defined by the exponent condition. -/
 def rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower : CalculusRule := { rubi01_02_03_03Rule039TwoBinomialPowersReduction with
@@ -178,10 +190,21 @@ theorem rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower_hold
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.heads], fun E _ =>
     rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower_holds_of_laws (InterpretationLaws.realWithHeads E) NonintegerPowerImpliesAllPowers.real⟩
 
-theorem rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.heads rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower .complex :=
+theorem rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.heads rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.heads], fun E _ =>
     rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower_holds_of_laws (InterpretationLaws.complexWithHeads E) NonintegerPowerImpliesAllPowers.complex⟩
+
+open OSR.Calculus in
+/-- `rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPowerWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.withConstantsOffCut with id := "integration.rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPowerWithConstantsOffCut" }
+
+/-- The heads of `rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPowerWithConstantsOffCut`. -/
+noncomputable def rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPowerWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.heads
+
+theorem rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPowerWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPowerWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPowerWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.heads]) rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower_holds_off_all_cuts
 
 private def leadingPowerSampleEnv {𝕜 : Type} [Field 𝕜] : String → 𝕜
   | "n" | "p" => 1 / 2

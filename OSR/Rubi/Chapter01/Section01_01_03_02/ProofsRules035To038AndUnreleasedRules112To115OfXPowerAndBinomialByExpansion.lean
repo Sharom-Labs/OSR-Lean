@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules035To046AndUnreleasedRules112To115
 public import OSR.Toolkit.BinomialPartialFractions
 public import OSR.Toolkit.LinearCombinationPolynomials
@@ -94,7 +95,7 @@ theorem rubi01_01_03_02Rule035XPowerOverBinomialExpansion_holds_real : CalculusR
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule035XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02Rule035XPowerOverBinomialExpansion_holds_of_laws (.realWithHeads E) (.real E) (hE Heads.finiteSum (by simp [rubi01_01_03_02Rule035XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_02Rule035XPowerOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule035XPowerOverBinomialExpansion.heads rubi01_01_03_02Rule035XPowerOverBinomialExpansion .complex :=
+theorem rubi01_01_03_02Rule035XPowerOverBinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_02Rule035XPowerOverBinomialExpansion.heads rubi01_01_03_02Rule035XPowerOverBinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule035XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02Rule035XPowerOverBinomialExpansion_holds_of_laws (.complexWithHeads E) (.complex E) (hE Heads.finiteSum (by simp [rubi01_01_03_02Rule035XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
@@ -175,7 +176,7 @@ theorem rubi01_01_03_02UnreleasedRule112XPowerOverBinomialExpansion_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02UnreleasedRule112XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02UnreleasedRule112XPowerOverBinomialExpansion_holds_of_laws (.realWithHeads E) (.real E) (hE Heads.finiteSum (by simp [rubi01_01_03_02UnreleasedRule112XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_02UnreleasedRule112XPowerOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02UnreleasedRule112XPowerOverBinomialExpansion.heads rubi01_01_03_02UnreleasedRule112XPowerOverBinomialExpansion .complex :=
+theorem rubi01_01_03_02UnreleasedRule112XPowerOverBinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_02UnreleasedRule112XPowerOverBinomialExpansion.heads rubi01_01_03_02UnreleasedRule112XPowerOverBinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02UnreleasedRule112XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02UnreleasedRule112XPowerOverBinomialExpansion_holds_of_laws (.complexWithHeads E) (.complex E) (hE Heads.finiteSum (by simp [rubi01_01_03_02UnreleasedRule112XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
@@ -256,7 +257,7 @@ theorem rubi01_01_03_02Rule036XPowerOverBinomialExpansion_holds_real : CalculusR
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule036XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02Rule036XPowerOverBinomialExpansion_holds_of_laws (.realWithHeads E) (.real E) (hE Heads.finiteSum (by simp [rubi01_01_03_02Rule036XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_02Rule036XPowerOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule036XPowerOverBinomialExpansion.heads rubi01_01_03_02Rule036XPowerOverBinomialExpansion .complex :=
+theorem rubi01_01_03_02Rule036XPowerOverBinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_02Rule036XPowerOverBinomialExpansion.heads rubi01_01_03_02Rule036XPowerOverBinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule036XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02Rule036XPowerOverBinomialExpansion_holds_of_laws (.complexWithHeads E) (.complex E) (hE Heads.finiteSum (by simp [rubi01_01_03_02Rule036XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
@@ -337,7 +338,7 @@ theorem rubi01_01_03_02UnreleasedRule113XPowerOverBinomialExpansion_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02UnreleasedRule113XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02UnreleasedRule113XPowerOverBinomialExpansion_holds_of_laws (.realWithHeads E) (.real E) (hE Heads.finiteSum (by simp [rubi01_01_03_02UnreleasedRule113XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_02UnreleasedRule113XPowerOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02UnreleasedRule113XPowerOverBinomialExpansion.heads rubi01_01_03_02UnreleasedRule113XPowerOverBinomialExpansion .complex :=
+theorem rubi01_01_03_02UnreleasedRule113XPowerOverBinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_02UnreleasedRule113XPowerOverBinomialExpansion.heads rubi01_01_03_02UnreleasedRule113XPowerOverBinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02UnreleasedRule113XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02UnreleasedRule113XPowerOverBinomialExpansion_holds_of_laws (.complexWithHeads E) (.complex E) (hE Heads.finiteSum (by simp [rubi01_01_03_02UnreleasedRule113XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
@@ -425,7 +426,7 @@ theorem rubi01_01_03_02Rule037XPowerOverBinomialExpansion_holds_real : CalculusR
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule037XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02Rule037XPowerOverBinomialExpansion_holds_of_laws (.realWithHeads E) (.real E) (hE Heads.finiteSum (by simp [rubi01_01_03_02Rule037XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_02Rule037XPowerOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule037XPowerOverBinomialExpansion.heads rubi01_01_03_02Rule037XPowerOverBinomialExpansion .complex :=
+theorem rubi01_01_03_02Rule037XPowerOverBinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_02Rule037XPowerOverBinomialExpansion.heads rubi01_01_03_02Rule037XPowerOverBinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule037XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02Rule037XPowerOverBinomialExpansion_holds_of_laws (.complexWithHeads E) (.complex E) (hE Heads.finiteSum (by simp [rubi01_01_03_02Rule037XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
@@ -513,7 +514,7 @@ theorem rubi01_01_03_02UnreleasedRule114XPowerOverBinomialExpansion_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02UnreleasedRule114XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02UnreleasedRule114XPowerOverBinomialExpansion_holds_of_laws (.realWithHeads E) (.real E) (hE Heads.finiteSum (by simp [rubi01_01_03_02UnreleasedRule114XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_02UnreleasedRule114XPowerOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02UnreleasedRule114XPowerOverBinomialExpansion.heads rubi01_01_03_02UnreleasedRule114XPowerOverBinomialExpansion .complex :=
+theorem rubi01_01_03_02UnreleasedRule114XPowerOverBinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_02UnreleasedRule114XPowerOverBinomialExpansion.heads rubi01_01_03_02UnreleasedRule114XPowerOverBinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02UnreleasedRule114XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02UnreleasedRule114XPowerOverBinomialExpansion_holds_of_laws (.complexWithHeads E) (.complex E) (hE Heads.finiteSum (by simp [rubi01_01_03_02UnreleasedRule114XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
@@ -601,7 +602,7 @@ theorem rubi01_01_03_02Rule038XPowerOverBinomialExpansion_holds_real : CalculusR
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule038XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02Rule038XPowerOverBinomialExpansion_holds_of_laws (.realWithHeads E) (.real E) (hE Heads.finiteSum (by simp [rubi01_01_03_02Rule038XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_02Rule038XPowerOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule038XPowerOverBinomialExpansion.heads rubi01_01_03_02Rule038XPowerOverBinomialExpansion .complex :=
+theorem rubi01_01_03_02Rule038XPowerOverBinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_02Rule038XPowerOverBinomialExpansion.heads rubi01_01_03_02Rule038XPowerOverBinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule038XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02Rule038XPowerOverBinomialExpansion_holds_of_laws (.complexWithHeads E) (.complex E) (hE Heads.finiteSum (by simp [rubi01_01_03_02Rule038XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
@@ -689,7 +690,7 @@ theorem rubi01_01_03_02UnreleasedRule115XPowerOverBinomialExpansion_holds_real :
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02UnreleasedRule115XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02UnreleasedRule115XPowerOverBinomialExpansion_holds_of_laws (.realWithHeads E) (.real E) (hE Heads.finiteSum (by simp [rubi01_01_03_02UnreleasedRule115XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_02UnreleasedRule115XPowerOverBinomialExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02UnreleasedRule115XPowerOverBinomialExpansion.heads rubi01_01_03_02UnreleasedRule115XPowerOverBinomialExpansion .complex :=
+theorem rubi01_01_03_02UnreleasedRule115XPowerOverBinomialExpansion_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_02UnreleasedRule115XPowerOverBinomialExpansion.heads rubi01_01_03_02UnreleasedRule115XPowerOverBinomialExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02UnreleasedRule115XPowerOverBinomialExpansion.heads, Heads.finiteSum], fun E hE =>
     rubi01_01_03_02UnreleasedRule115XPowerOverBinomialExpansion_holds_of_laws (.complexWithHeads E) (.complex E) (hE Heads.finiteSum (by simp [rubi01_01_03_02UnreleasedRule115XPowerOverBinomialExpansion.heads]) _ rfl)⟩
 

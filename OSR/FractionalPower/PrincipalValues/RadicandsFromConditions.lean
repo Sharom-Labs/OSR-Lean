@@ -33,7 +33,7 @@ theorem holdsOnDomain_antiderivRec_of_integrand {r : CalculusRule} {D : (String 
 end
 
 /-- **A rule with principal values from its proof for every branch, if the conditions keep the radicands `es` off the cut.** -/
-theorem holdsWithPrincipalValuesWithHeads_of_turned_of_radicands {hs : List HeadSemantics} {r : CalculusRule} (es : List Expr)
+theorem holdsForAllExponentsWithHeads_of_turned_of_radicands {hs : List HeadSemantics} {r : CalculusRule} (es : List Expr)
     (hr : r.canBeTurned (undefinedOnBranchCutsOf r.body es) = true) (hshape : r.shape = .antiderivRec) (hcut : r.offCutComplex = [])
     (hex : r.excluded = []) (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hes : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → ∀ env : String → ℂ,
@@ -47,7 +47,7 @@ theorem holdsWithPrincipalValuesWithHeads_of_turned_of_radicands {hs : List Head
         Complex.slitPlane)
     (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → ∀ δ : ℝ, 0 < δ → δ < 1 →
       ReductionHoldsForAllExponents _ (PowerExtension.turned E δ) r.x r.conditions r.body r.result r.integrals) :
-    r.HoldsWithPrincipalValuesWithHeads hs .complex := by
+    r.HoldsForAllExponentsWithHeads hs .complex := by
   refine ⟨hsup, fun E hE => ⟨fun hne => absurd hcut hne, fun _ _ _ _ e he => (by simp [hex] at he), ?_⟩⟩
   rw [hcut, hex]
   refine holdsOnDomain_antiderivRec_of_integrand hshape (fun _ => evalWithPowers_undefinedOnBranchCutsOf _ _)

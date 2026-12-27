@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRules028To067
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.MonomialOverRoot
 import OSR.Toolkit.SubstitutionDomain
@@ -92,7 +94,7 @@ theorem rubi01_01_02_04Rule056XPowerTimesTwoQuadraticBinomialPowersSubstitution_
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_04Rule056XPowerTimesTwoQuadraticBinomialPowersSubstitution.heads, Heads.denominator], fun E hE =>
     rubi01_01_02_04Rule056XPowerTimesTwoQuadraticBinomialPowersSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E) (hE Heads.denominator (by simp [rubi01_01_02_04Rule056XPowerTimesTwoQuadraticBinomialPowersSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_01_02_04Rule056XPowerTimesTwoQuadraticBinomialPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule056XPowerTimesTwoQuadraticBinomialPowersSubstitution.heads rubi01_01_02_04Rule056XPowerTimesTwoQuadraticBinomialPowersSubstitution .complex :=
+theorem rubi01_01_02_04Rule056XPowerTimesTwoQuadraticBinomialPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule056XPowerTimesTwoQuadraticBinomialPowersSubstitution.heads rubi01_01_02_04Rule056XPowerTimesTwoQuadraticBinomialPowersSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_04Rule056XPowerTimesTwoQuadraticBinomialPowersSubstitution.heads, Heads.denominator], fun E hE =>
     rubi01_01_02_04Rule056XPowerTimesTwoQuadraticBinomialPowersSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E) (hE Heads.denominator (by simp [rubi01_01_02_04Rule056XPowerTimesTwoQuadraticBinomialPowersSubstitution.heads]) _ rfl)⟩
 

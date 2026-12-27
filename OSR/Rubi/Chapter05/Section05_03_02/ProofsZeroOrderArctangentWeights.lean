@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_02.StatedRules001To022
 public import OSR.Rubi.Chapter05.Section05_03_02.StatedRules005To024
 public import OSR.Toolkit.ZeroOrderArctangent
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
@@ -26,7 +28,7 @@ def rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReductionZeroOrde
 noncomputable def rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReductionZeroOrder.heads : List HeadSemantics := []
 
 theorem rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReductionZeroOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReductionZeroOrder.heads rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReductionZeroOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReductionZeroOrder.heads rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReductionZeroOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReductionZeroOrder.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReductionZeroOrder, rubi05_03_02Rule007XPowerTimesPowerOfLinearInArctanOfXPowerReduction] at hc hF ⊢
@@ -63,7 +65,7 @@ def rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReductionZeroOrde
 noncomputable def rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReductionZeroOrder.heads : List HeadSemantics := []
 
 theorem rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReductionZeroOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReductionZeroOrder.heads rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReductionZeroOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReductionZeroOrder.heads rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReductionZeroOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReductionZeroOrder.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReductionZeroOrder, rubi05_03_02Rule008XPowerTimesPowerOfLinearInArccotOfXPowerReduction] at hc hF ⊢
@@ -100,7 +102,7 @@ def rubi05_03_02Rule011XPowerTimesPowerOfLinearInArctanOfXPowerRewritingZeroOrde
 noncomputable def rubi05_03_02Rule011XPowerTimesPowerOfLinearInArctanOfXPowerRewritingZeroOrder.heads : List HeadSemantics := []
 
 theorem rubi05_03_02Rule011XPowerTimesPowerOfLinearInArctanOfXPowerRewritingZeroOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule011XPowerTimesPowerOfLinearInArctanOfXPowerRewritingZeroOrder.heads rubi05_03_02Rule011XPowerTimesPowerOfLinearInArctanOfXPowerRewritingZeroOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule011XPowerTimesPowerOfLinearInArctanOfXPowerRewritingZeroOrder.heads rubi05_03_02Rule011XPowerTimesPowerOfLinearInArctanOfXPowerRewritingZeroOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_02Rule011XPowerTimesPowerOfLinearInArctanOfXPowerRewritingZeroOrder.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi05_03_02Rule011XPowerTimesPowerOfLinearInArctanOfXPowerRewritingZeroOrder, rubi05_03_02Rule011XPowerTimesPowerOfLinearInArctanOfXPowerRewriting] at hc hF ⊢
@@ -137,7 +139,7 @@ def rubi05_03_02Rule012XPowerTimesPowerOfLinearInArccotOfXPowerRewritingZeroOrde
 noncomputable def rubi05_03_02Rule012XPowerTimesPowerOfLinearInArccotOfXPowerRewritingZeroOrder.heads : List HeadSemantics := []
 
 theorem rubi05_03_02Rule012XPowerTimesPowerOfLinearInArccotOfXPowerRewritingZeroOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule012XPowerTimesPowerOfLinearInArccotOfXPowerRewritingZeroOrder.heads rubi05_03_02Rule012XPowerTimesPowerOfLinearInArccotOfXPowerRewritingZeroOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule012XPowerTimesPowerOfLinearInArccotOfXPowerRewritingZeroOrder.heads rubi05_03_02Rule012XPowerTimesPowerOfLinearInArccotOfXPowerRewritingZeroOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_02Rule012XPowerTimesPowerOfLinearInArccotOfXPowerRewritingZeroOrder.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi05_03_02Rule012XPowerTimesPowerOfLinearInArccotOfXPowerRewritingZeroOrder, rubi05_03_02Rule012XPowerTimesPowerOfLinearInArccotOfXPowerRewriting] at hc hF ⊢

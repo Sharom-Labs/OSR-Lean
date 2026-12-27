@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_02.StatedRule017
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
@@ -17,7 +19,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi01_04_02Rule017LinearPowerTimesTwoQuadraticPowersUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_02Rule017LinearPowerTimesTwoQuadraticPowersUnevaluated.heads rubi01_04_02Rule017LinearPowerTimesTwoQuadraticPowersUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_02Rule017LinearPowerTimesTwoQuadraticPowersUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi01_04_02Rule017LinearPowerTimesTwoQuadraticPowersUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_02Rule017LinearPowerTimesTwoQuadraticPowersUnevaluated.heads rubi01_04_02Rule017LinearPowerTimesTwoQuadraticPowersUnevaluated .complex :=
+theorem rubi01_04_02Rule017LinearPowerTimesTwoQuadraticPowersUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_02Rule017LinearPowerTimesTwoQuadraticPowersUnevaluated.heads rubi01_04_02Rule017LinearPowerTimesTwoQuadraticPowersUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_04_02Rule017LinearPowerTimesTwoQuadraticPowersUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 end

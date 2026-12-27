@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.IntegralNormalizedSquares
 import OSR.Toolkit.LocallyConstantSlope
 
@@ -24,7 +26,7 @@ noncomputable def rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewritingIntegra
 
 set_option maxHeartbeats 800000 in
 theorem rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewritingIntegralNormalizedOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewritingIntegralNormalizedOrder.heads rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewritingIntegralNormalizedOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewritingIntegralNormalizedOrder.heads rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewritingIntegralNormalizedOrder .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <| by
   refine ⟨by simp [rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewritingIntegralNormalizedOrder.heads, rubi06_07_07Rule030ExpTimesPowerOfLinearInCoshRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_02.StatedRules005To013
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReadsDerivative
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.PiecewiseLinear
 import OSR.Toolkit.ReductionFormula
@@ -90,7 +92,7 @@ theorem rubi09_02Rule012TwoFunctionPowersReductionWithPartsDivisor_holds_real : 
     rubi09_02Rule012TwoFunctionPowersReductionWithPartsDivisor_holds_of_laws (.realWithHeads E) (derivativeHeadHasItsMeaning_real (by simp [rubi09_02Rule012TwoFunctionPowersReductionWithPartsDivisor.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule012TwoFunctionPowersReductionWithPartsDivisor.heads]) _ rfl)⟩
 
-theorem rubi09_02Rule012TwoFunctionPowersReductionWithPartsDivisor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule012TwoFunctionPowersReductionWithPartsDivisor.heads rubi09_02Rule012TwoFunctionPowersReductionWithPartsDivisor .complex :=
+theorem rubi09_02Rule012TwoFunctionPowersReductionWithPartsDivisor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule012TwoFunctionPowersReductionWithPartsDivisor.heads rubi09_02Rule012TwoFunctionPowersReductionWithPartsDivisor .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_02Rule012TwoFunctionPowersReductionWithPartsDivisor.heads, Heads.derivative, Heads.piecewiseLinear], fun E hE =>
     rubi09_02Rule012TwoFunctionPowersReductionWithPartsDivisor_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule012TwoFunctionPowersReductionWithPartsDivisor.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule012TwoFunctionPowersReductionWithPartsDivisor.heads]) _ rfl)⟩
@@ -167,7 +169,7 @@ theorem rubi09_02Rule013TwoFunctionPowersReductionWithPartsDivisor_holds_real : 
     rubi09_02Rule013TwoFunctionPowersReductionWithPartsDivisor_holds_of_laws (.realWithHeads E) (derivativeHeadHasItsMeaning_real (by simp [rubi09_02Rule013TwoFunctionPowersReductionWithPartsDivisor.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule013TwoFunctionPowersReductionWithPartsDivisor.heads]) _ rfl)⟩
 
-theorem rubi09_02Rule013TwoFunctionPowersReductionWithPartsDivisor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule013TwoFunctionPowersReductionWithPartsDivisor.heads rubi09_02Rule013TwoFunctionPowersReductionWithPartsDivisor .complex :=
+theorem rubi09_02Rule013TwoFunctionPowersReductionWithPartsDivisor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi09_02Rule013TwoFunctionPowersReductionWithPartsDivisor.heads rubi09_02Rule013TwoFunctionPowersReductionWithPartsDivisor .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi09_02Rule013TwoFunctionPowersReductionWithPartsDivisor.heads, Heads.derivative, Heads.piecewiseLinear], fun E hE =>
     rubi09_02Rule013TwoFunctionPowersReductionWithPartsDivisor_holds_of_laws (.complexWithHeads E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule013TwoFunctionPowersReductionWithPartsDivisor.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rubi09_02Rule013TwoFunctionPowersReductionWithPartsDivisor.heads]) _ rfl)⟩

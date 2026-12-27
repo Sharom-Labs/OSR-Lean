@@ -8,7 +8,7 @@ import Mathlib.Data.String.Basic
 /-!
 # Rules without heads, over ℝ with an open part
 
-`CalculusRule.HoldsForAllExponentsWithHeads` reads a rule in `FieldInterpretation.real.withExt E` for every `E`. If no part of the rule
+`CalculusRule.HoldsOffAllCutsWithHeads` reads a rule in `FieldInterpretation.real.withExt E` for every `E`. If no part of the rule
 contains a head or a function metavariable, that is the same as reading it in `FieldInterpretation.real`.
 -/
 

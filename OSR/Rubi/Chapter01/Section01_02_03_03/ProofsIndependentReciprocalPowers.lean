@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.OffCutComplex
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedLocallyConstantFactor
 import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantRatios
@@ -102,8 +104,8 @@ private theorem rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExpon
       exact binomial_normalization_varies_or_off_cut hp hcond
 
 
-theorem rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.heads rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.heads]) rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers_cuts (.inl rfl)
+theorem rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers_holds_complex : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.heads rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers .complex :=
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.heads]) rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers_cuts (.inl rfl)
     fun E => rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers, rubi01_02_03_03Rule052TwoBinomialPowersRewriting]))
 
 private def independentExponentsSample052 : String → ℂ
@@ -138,8 +140,8 @@ def rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents : Calcu
 noncomputable def rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
 
 theorem rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents_holds_complex :
-    rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_of_constants_off_cut (cs := rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.conditions) (by decide) (by simp [rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.heads])
+    rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.heads .complex := .of_off_all_cuts (by decide) <|
+  OSR.FractionalPower.holdsOffAllCutsWithHeads_of_constants_off_cut (cs := rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.conditions) (by decide) (by simp [rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.heads])
     rubi01_02_03_03Rule052TwoBinomialPowersRewritingIndependentExponents.withDefinedPowers_holds_complex
 
 end OSR.Rubi

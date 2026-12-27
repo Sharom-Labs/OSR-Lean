@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_07.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantQuotients
 
 @[expose] public section
@@ -59,8 +61,8 @@ theorem rubi01_02_01_07Rule007LinearPowerTimesPolynomialTimesQuadraticPowerRewri
       slope_values [rubi01_02_01_07Rule007LinearPowerTimesPolynomialTimesQuadraticPowerRewriting]⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_02_01_07Rule007LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule007LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads rubi01_02_01_07Rule007LinearPowerTimesPolynomialTimesQuadraticPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule007LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) rubi01_02_01_07Rule007LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_07Rule007LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule007LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads rubi01_02_01_07Rule007LinearPowerTimesPolynomialTimesQuadraticPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule007LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) rubi01_02_01_07Rule007LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_07Rule007LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_07Rule007LinearPowerTimesPolynomialTimesQuadraticPowerRewriting]))
 
 theorem rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -120,8 +122,8 @@ theorem rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewri
       slope_values [rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting]⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads]) rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting]))
 
 end OSR.Rubi

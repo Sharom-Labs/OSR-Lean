@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_05.StatedRules001To031
 public import OSR.Toolkit.IntegralFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_05.Lemmas
 import OSR.Rubi.Stated.Common
@@ -47,7 +49,7 @@ theorem rubi08_05Rule001SinhIntegralClosedForm_holds_real : CalculusRule.HoldsFo
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule001SinhIntegralClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.sinhIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sinh Real.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial)⟩
 
-theorem rubi08_05Rule001SinhIntegralClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule001SinhIntegralClosedForm.heads rubi08_05Rule001SinhIntegralClosedForm .complex :=
+theorem rubi08_05Rule001SinhIntegralClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule001SinhIntegralClosedForm.heads rubi08_05Rule001SinhIntegralClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule001SinhIntegralClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.sinhIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sinh Complex.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial)⟩
 
@@ -74,7 +76,7 @@ theorem rubi08_05Rule002CoshIntegralClosedForm_holds_real : CalculusRule.HoldsFo
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule002CoshIntegralClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.coshIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sinh Real.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => ne_of_gt h)⟩
 
-theorem rubi08_05Rule002CoshIntegralClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule002CoshIntegralClosedForm.heads rubi08_05Rule002CoshIntegralClosedForm .complex :=
+theorem rubi08_05Rule002CoshIntegralClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule002CoshIntegralClosedForm.heads rubi08_05Rule002CoshIntegralClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule002CoshIntegralClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.coshIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sinh Complex.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => Complex.slitPlane_ne_zero h)⟩
 
@@ -110,7 +112,7 @@ theorem rubi08_05Rule006LinearPowerTimesCoshIntegralReduction_holds_real : Calcu
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule006LinearPowerTimesCoshIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.coshIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sinh Real.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => ne_of_gt h)⟩
 
-theorem rubi08_05Rule006LinearPowerTimesCoshIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule006LinearPowerTimesCoshIntegralReduction.heads rubi08_05Rule006LinearPowerTimesCoshIntegralReduction .complex :=
+theorem rubi08_05Rule006LinearPowerTimesCoshIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule006LinearPowerTimesCoshIntegralReduction.heads rubi08_05Rule006LinearPowerTimesCoshIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule006LinearPowerTimesCoshIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.coshIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sinh Complex.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => Complex.slitPlane_ne_zero h)⟩
 
@@ -137,7 +139,7 @@ theorem rubi08_05Rule007SinhIntegralSquaredReduction_holds_real : CalculusRule.H
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule007SinhIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.sinhIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sinh Real.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial)⟩
 
-theorem rubi08_05Rule007SinhIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule007SinhIntegralSquaredReduction.heads rubi08_05Rule007SinhIntegralSquaredReduction .complex :=
+theorem rubi08_05Rule007SinhIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule007SinhIntegralSquaredReduction.heads rubi08_05Rule007SinhIntegralSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule007SinhIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.sinhIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sinh Complex.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial)⟩
 
@@ -165,7 +167,7 @@ theorem rubi08_05Rule008CoshIntegralSquaredReduction_holds_real : CalculusRule.H
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule008CoshIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.coshIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sinh Real.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => ne_of_gt h)⟩
 
-theorem rubi08_05Rule008CoshIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule008CoshIntegralSquaredReduction.heads rubi08_05Rule008CoshIntegralSquaredReduction .complex :=
+theorem rubi08_05Rule008CoshIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule008CoshIntegralSquaredReduction.heads rubi08_05Rule008CoshIntegralSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule008CoshIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.coshIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sinh Complex.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => Complex.slitPlane_ne_zero h)⟩
 
@@ -202,7 +204,7 @@ theorem rubi08_05Rule011LinearPowerTimesSinhIntegralSquaredReduction_holds_real 
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule011LinearPowerTimesSinhIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.sinhIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sinh Real.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ => add_one_ne_zero_of_pos_real)⟩
 
-theorem rubi08_05Rule011LinearPowerTimesSinhIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule011LinearPowerTimesSinhIntegralSquaredReduction.heads rubi08_05Rule011LinearPowerTimesSinhIntegralSquaredReduction .complex :=
+theorem rubi08_05Rule011LinearPowerTimesSinhIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule011LinearPowerTimesSinhIntegralSquaredReduction.heads rubi08_05Rule011LinearPowerTimesSinhIntegralSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.sinhIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule011LinearPowerTimesSinhIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.sinhIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sinh Complex.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ => add_one_ne_zero_of_pos_complex)⟩
 
@@ -240,7 +242,7 @@ theorem rubi08_05Rule012LinearPowerTimesCoshIntegralSquaredReduction_holds_real 
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule012LinearPowerTimesCoshIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.coshIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sinh Real.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => ne_of_gt h) (fun _ => add_one_ne_zero_of_pos_real)⟩
 
-theorem rubi08_05Rule012LinearPowerTimesCoshIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule012LinearPowerTimesCoshIntegralSquaredReduction.heads rubi08_05Rule012LinearPowerTimesCoshIntegralSquaredReduction .complex :=
+theorem rubi08_05Rule012LinearPowerTimesCoshIntegralSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule012LinearPowerTimesCoshIntegralSquaredReduction.heads rubi08_05Rule012LinearPowerTimesCoshIntegralSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule012LinearPowerTimesCoshIntegralSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.coshIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sinh Complex.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => Complex.slitPlane_ne_zero h) (fun _ => add_one_ne_zero_of_pos_complex)⟩
 
@@ -271,7 +273,7 @@ theorem rubi08_05Rule016CoshTimesCoshIntegralReduction_holds_real : CalculusRule
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule016CoshTimesCoshIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.coshIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sinh Real.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => ne_of_gt h)⟩
 
-theorem rubi08_05Rule016CoshTimesCoshIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule016CoshTimesCoshIntegralReduction.heads rubi08_05Rule016CoshTimesCoshIntegralReduction .complex :=
+theorem rubi08_05Rule016CoshTimesCoshIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule016CoshTimesCoshIntegralReduction.heads rubi08_05Rule016CoshTimesCoshIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule016CoshTimesCoshIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.coshIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sinh Complex.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => Complex.slitPlane_ne_zero h)⟩
 
@@ -302,7 +304,7 @@ theorem rubi08_05Rule022SinhTimesCoshIntegralReduction_holds_real : CalculusRule
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule022SinhTimesCoshIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.coshIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sinh Real.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => ne_of_gt h)⟩
 
-theorem rubi08_05Rule022SinhTimesCoshIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule022SinhTimesCoshIntegralReduction.heads rubi08_05Rule022SinhTimesCoshIntegralReduction .complex :=
+theorem rubi08_05Rule022SinhTimesCoshIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule022SinhTimesCoshIntegralReduction.heads rubi08_05Rule022SinhTimesCoshIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule022SinhTimesCoshIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.coshIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sinh Complex.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => Complex.slitPlane_ne_zero h)⟩
 
@@ -341,7 +343,7 @@ theorem rubi08_05Rule018LinearPowerTimesCoshTimesCoshIntegralReduction_holds_rea
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule018LinearPowerTimesCoshTimesCoshIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.coshIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sinh Real.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => ne_of_gt h)⟩
 
-theorem rubi08_05Rule018LinearPowerTimesCoshTimesCoshIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule018LinearPowerTimesCoshTimesCoshIntegralReduction.heads rubi08_05Rule018LinearPowerTimesCoshTimesCoshIntegralReduction .complex :=
+theorem rubi08_05Rule018LinearPowerTimesCoshTimesCoshIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule018LinearPowerTimesCoshTimesCoshIntegralReduction.heads rubi08_05Rule018LinearPowerTimesCoshTimesCoshIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule018LinearPowerTimesCoshTimesCoshIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.coshIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sinh Complex.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => Complex.slitPlane_ne_zero h)⟩
 
@@ -380,7 +382,7 @@ theorem rubi08_05Rule024LinearPowerTimesSinhTimesCoshIntegralReduction_holds_rea
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule024LinearPowerTimesSinhTimesCoshIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.coshIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sinh Real.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => ne_of_gt h)⟩
 
-theorem rubi08_05Rule024LinearPowerTimesSinhTimesCoshIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule024LinearPowerTimesSinhTimesCoshIntegralReduction.heads rubi08_05Rule024LinearPowerTimesSinhTimesCoshIntegralReduction .complex :=
+theorem rubi08_05Rule024LinearPowerTimesSinhTimesCoshIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule024LinearPowerTimesSinhTimesCoshIntegralReduction.heads rubi08_05Rule024LinearPowerTimesSinhTimesCoshIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule024LinearPowerTimesSinhTimesCoshIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.coshIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sinh Complex.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => Complex.slitPlane_ne_zero h)⟩
 
@@ -422,7 +424,7 @@ theorem rubi08_05Rule020LinearPowerTimesCoshTimesCoshIntegralReduction_holds_rea
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule020LinearPowerTimesCoshTimesCoshIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.coshIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sinh Real.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => ne_of_gt h) (fun _ => add_one_ne_zero_of_lt_neg_one_real)⟩
 
-theorem rubi08_05Rule020LinearPowerTimesCoshTimesCoshIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule020LinearPowerTimesCoshTimesCoshIntegralReduction.heads rubi08_05Rule020LinearPowerTimesCoshTimesCoshIntegralReduction .complex :=
+theorem rubi08_05Rule020LinearPowerTimesCoshTimesCoshIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule020LinearPowerTimesCoshTimesCoshIntegralReduction.heads rubi08_05Rule020LinearPowerTimesCoshTimesCoshIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule020LinearPowerTimesCoshTimesCoshIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.coshIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sinh Complex.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => Complex.slitPlane_ne_zero h) (fun _ => add_one_ne_zero_of_lt_neg_one_complex)⟩
 
@@ -464,7 +466,7 @@ theorem rubi08_05Rule026LinearPowerTimesSinhTimesCoshIntegralReduction_holds_rea
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_real, fun E hE => rubi08_05Rule026LinearPowerTimesSinhTimesCoshIntegralReduction_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_05.coshIntegral_derivativeLaws_real hE)
     Real.hasDerivAt_sinh Real.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => ne_of_gt h) (fun _ => add_one_ne_zero_of_lt_neg_one_real)⟩
 
-theorem rubi08_05Rule026LinearPowerTimesSinhTimesCoshIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule026LinearPowerTimesSinhTimesCoshIntegralReduction.heads rubi08_05Rule026LinearPowerTimesSinhTimesCoshIntegralReduction .complex :=
+theorem rubi08_05Rule026LinearPowerTimesSinhTimesCoshIntegralReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_05Rule026LinearPowerTimesSinhTimesCoshIntegralReduction.heads rubi08_05Rule026LinearPowerTimesSinhTimesCoshIntegralReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_05.coshIntegral_allHeadsHaveMeaning_complex, fun E hE => rubi08_05Rule026LinearPowerTimesSinhTimesCoshIntegralReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_05.coshIntegral_derivativeLaws_complex hE)
     Complex.hasDerivAt_sinh Complex.hasDerivAt_cosh (fun _ => trivial) (fun _ => trivial) (fun _ h => Complex.slitPlane_ne_zero h) (fun _ => add_one_ne_zero_of_lt_neg_one_complex)⟩
 

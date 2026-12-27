@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.PositiveFactor
 import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.ReductionTwoIntegrals
@@ -96,7 +98,7 @@ private theorem rubi02_03Rule103NormalizeExponentialSum_holds_of_laws {𝕜 : Ty
 theorem rubi02_03Rule103NormalizeExponentialSum_holds_real : rubi02_03Rule103NormalizeExponentialSum.HoldsForAllExponents .real :=
   rubi02_03Rule103NormalizeExponentialSum_holds_of_laws InterpretationLaws.real MagnitudePowerTransfer.real scale_real
 
-theorem rubi02_03Rule103NormalizeExponentialSum_holds_complex : rubi02_03Rule103NormalizeExponentialSum.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule103NormalizeExponentialSum_holds_complex : rubi02_03Rule103NormalizeExponentialSum.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["v0", "v1", "w0", "w1"] (by decide) <|
   rubi02_03Rule103NormalizeExponentialSum_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex scale_complex
 
 example :
@@ -150,7 +152,7 @@ private theorem rubi02_03Rule104NormalizeExponentialSum_holds_of_laws {𝕜 : Ty
 theorem rubi02_03Rule104NormalizeExponentialSum_holds_real : rubi02_03Rule104NormalizeExponentialSum.HoldsForAllExponents .real :=
   rubi02_03Rule104NormalizeExponentialSum_holds_of_laws InterpretationLaws.real MagnitudePowerTransfer.real scale_real
 
-theorem rubi02_03Rule104NormalizeExponentialSum_holds_complex : rubi02_03Rule104NormalizeExponentialSum.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule104NormalizeExponentialSum_holds_complex : rubi02_03Rule104NormalizeExponentialSum.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F", "G"] ["v0", "v1", "w0", "w1"] (by decide) <|
   rubi02_03Rule104NormalizeExponentialSum_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex scale_complex
 
 example :

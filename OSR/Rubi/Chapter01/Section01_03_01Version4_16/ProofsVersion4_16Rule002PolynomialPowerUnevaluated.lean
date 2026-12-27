@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_01Version4_16.StatedVersion4_16Rule002
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.SubstitutionRule
 
@@ -18,7 +20,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi01_03_01Version4_16Rule002PolynomialPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Version4_16Rule002PolynomialPowerUnevaluated.heads rubi01_03_01Version4_16Rule002PolynomialPowerUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_01Version4_16Rule002PolynomialPowerUnevaluated.heads, Heads.isPolynomial], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi01_03_01Version4_16Rule002PolynomialPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Version4_16Rule002PolynomialPowerUnevaluated.heads rubi01_03_01Version4_16Rule002PolynomialPowerUnevaluated .complex :=
+theorem rubi01_03_01Version4_16Rule002PolynomialPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_01Version4_16Rule002PolynomialPowerUnevaluated.heads rubi01_03_01Version4_16Rule002PolynomialPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_01Version4_16Rule002PolynomialPowerUnevaluated.heads, Heads.isPolynomial], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 end

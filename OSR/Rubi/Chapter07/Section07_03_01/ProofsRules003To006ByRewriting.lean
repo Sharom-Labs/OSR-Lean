@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_01.StatedRules001To010
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.InverseSecantSubstitution
 import OSR.Toolkit.RewrittenIntegrand
@@ -32,7 +34,7 @@ theorem rubi07_03_01Rule003PowerOfLinearInArctanhOfXPowerRewriting_holds_of_laws
 theorem rubi07_03_01Rule003PowerOfLinearInArctanhOfXPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Rule003PowerOfLinearInArctanhOfXPowerRewriting.heads rubi07_03_01Rule003PowerOfLinearInArctanhOfXPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_01Rule003PowerOfLinearInArctanhOfXPowerRewriting.heads], fun E _ => rubi07_03_01Rule003PowerOfLinearInArctanhOfXPowerRewriting_holds_of_laws (.realWithHeads E) (InverseFunctionValueLaws.real_with_heads E)⟩
 
-theorem rubi07_03_01Rule003PowerOfLinearInArctanhOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Rule003PowerOfLinearInArctanhOfXPowerRewriting.heads rubi07_03_01Rule003PowerOfLinearInArctanhOfXPowerRewriting .complex :=
+theorem rubi07_03_01Rule003PowerOfLinearInArctanhOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Rule003PowerOfLinearInArctanhOfXPowerRewriting.heads rubi07_03_01Rule003PowerOfLinearInArctanhOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_01Rule003PowerOfLinearInArctanhOfXPowerRewriting.heads], fun E _ => rubi07_03_01Rule003PowerOfLinearInArctanhOfXPowerRewriting_holds_of_laws (.complexWithHeads E) (InverseFunctionValueLaws.complexWithHeads E)⟩
 
 theorem rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (V : InverseFunctionValueLaws I) :
@@ -54,7 +56,7 @@ theorem rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting_holds_of_laws
 theorem rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting.heads rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting.heads], fun E _ => rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting_holds_of_laws (.realWithHeads E) (InverseFunctionValueLaws.real_with_heads E)⟩
 
-theorem rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting.heads rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting .complex :=
+theorem rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting.heads rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting.heads], fun E _ => rubi07_03_01Rule004PowerOfLinearInArccothOfXPowerRewriting_holds_of_laws (.complexWithHeads E) (InverseFunctionValueLaws.complexWithHeads E)⟩
 
 theorem rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (_ : InverseFunctionValueLaws I) :
@@ -72,7 +74,7 @@ theorem rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting_holds_of_laws
 theorem rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting.heads rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting.heads], fun E _ => rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting_holds_of_laws (.realWithHeads E) (InverseFunctionValueLaws.real_with_heads E)⟩
 
-theorem rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting.heads rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting .complex :=
+theorem rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting.heads rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting.heads], fun E _ => rubi07_03_01Rule005PowerOfLinearInArctanhOfXPowerRewriting_holds_of_laws (.complexWithHeads E) (InverseFunctionValueLaws.complexWithHeads E)⟩
 
 theorem rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (_ : InverseFunctionValueLaws I) :
@@ -91,7 +93,7 @@ theorem rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting_holds_of_laws
 theorem rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting.heads rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting.heads], fun E _ => rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting_holds_of_laws (.realWithHeads E) (InverseFunctionValueLaws.real_with_heads E)⟩
 
-theorem rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting.heads rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting .complex :=
+theorem rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting.heads rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting.heads], fun E _ => rubi07_03_01Rule006PowerOfLinearInArccothOfXPowerRewriting_holds_of_laws (.complexWithHeads E) (InverseFunctionValueLaws.complexWithHeads E)⟩
 
 end

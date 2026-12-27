@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules003To046
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowersOfXOutOfSums
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombinationPowerFactor
 import OSR.Toolkit.PowersOfFunctionsOutOfSums
 
@@ -121,12 +123,12 @@ theorem rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunction
 def rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingSample : String → ℂ := fun s => if s = "a" then 1 else if s = "n" then 4 else if s = "p" then 2⁻¹ else 0
 
 /-- Over ℂ, at `a = 1`, `n = 4`, `p = 1/2`, `m = 0`, with `u(x) = x`, `v(x) = 0`, `w(x) = 1`, and `x = 1 + 2 i`: the integrand is `3 - 4 i`, the new one `-3 + 4 i`. -/
-theorem rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingWithoutSignChange_not_holds_complex : ¬rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingWithoutSignChange.HoldsForAllExponentsWithHeads rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingWithoutSignChange.heads .complex := by
+theorem rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingWithoutSignChange_not_holds_complex : ¬rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingWithoutSignChange.HoldsForAllExponentsWithHeads rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingWithoutSignChange.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
   have hP : (PowerExtension.complexWithHeads (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ))).pow = fun u p => u ^ p := rfl
   have hD : ∀ u p : ℂ, (PowerExtension.complexWithHeads (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ))).powDefined u p ↔ u ∈ Complex.slitPlane ∨ (u ≠ 0 ∧ ∃ k : ℤ, p = k) := fun _ _ => Iff.rfl
   have hu : ∀ n l, (FieldInterpretation.complex.withHeadInterpretation (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ))).ext.fn n l = (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ) n l.sum := fun _ _ => rfl
   have hu' : ∀ n l, (FieldInterpretation.complex.withHeadInterpretation (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ))).ext.fnDefined n l := fun _ _ => trivial
-  refine not_holdsForAllExponentsWithHeads_nil_complex_of_not_reductionAt (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ)) rfl rfl rfl rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingSample (t := 1 + 2 * Complex.I) ?_ ?_ ?_
+  refine not_holdsOffAllCutsWithHeads_nil_complex_of_not_reductionAt (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ)) rfl rfl rfl rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingSample (t := 1 + 2 * Complex.I) ?_ ?_ ?_
   · have k1 : ConditionHoldsWithPowers _ (PowerExtension.complexWithHeads (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ))) rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingSample (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) :=
       conditionHoldsWithPowers_int (by simp [DefinedWithPowers, evalWithPowers, hD]) 2 (by norm_num [rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingSample, evalWithPowers, hP, Complex.cpow_neg_one])
     have k2 : ConditionHoldsWithPowers _ (PowerExtension.complexWithHeads (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ))) rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingSample (.int (.app2 .mul (.app2 .mul (.var "n") (.var "p")) (.pow (.int 2) (.int (-1))))) :=
@@ -147,13 +149,13 @@ theorem rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunction
 def rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingAbsoluteBasesSample : String → ℂ := fun s => if s = "a" ∨ s = "n" then 1 else if s = "p" then 2⁻¹ else 0
 
 /-- Over ℂ, at `a = n = 1`, `p = 1/2`, `m = 0`, with `u(x) = x`, `v(x) = 0`, `w(x) = 1`, and `x = i`: the integrand is a root of `i`, the new integrand is `1`. -/
-theorem rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingAbsoluteBases_not_holds_complex : ¬rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingAbsoluteBases.HoldsForAllExponentsWithHeads rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingAbsoluteBases.heads .complex := by
+theorem rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingAbsoluteBases_not_holds_complex : ¬rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingAbsoluteBases.HoldsForAllExponentsWithHeads rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingAbsoluteBases.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
   have hP : (PowerExtension.complexWithHeads (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ))).pow = fun u p => u ^ p := rfl
   have hD : ∀ u p : ℂ, (PowerExtension.complexWithHeads (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ))).powDefined u p ↔ u ∈ Complex.slitPlane ∨ (u ≠ 0 ∧ ∃ k : ℤ, p = k) := fun _ _ => Iff.rfl
   have hu : ∀ n l, (FieldInterpretation.complex.withHeadInterpretation (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ))).ext.fn n l = (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ) n l.sum := fun _ _ => rfl
   have hu' : ∀ n l, (FieldInterpretation.complex.withHeadInterpretation (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ))).ext.fnDefined n l := fun _ _ => trivial
   have ha : ∀ z, (FieldInterpretation.complex.withHeadInterpretation (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ))).fn .abs z = (‖z‖ : ℂ) := fun _ => rfl
-  refine not_holdsForAllExponentsWithHeads_nil_complex_of_not_reductionAt (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ)) rfl rfl rfl rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingAbsoluteBasesSample (t := Complex.I) ?_ ?_ ?_
+  refine not_holdsOffAllCutsWithHeads_nil_complex_of_not_reductionAt (functionsOfArgument (fun n z => if n = "u" then z else if n = "w" then 1 else 0 : String → ℂ → ℂ)) rfl rfl rfl rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingAbsoluteBasesSample (t := Complex.I) ?_ ?_ ?_
   · simp [rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingAbsoluteBases, rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingAbsoluteBasesSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.toInt?_eq, two_inv_ne_int]
   · filter_upwards [Complex.isOpen_slitPlane.mem_nhds (show Complex.I ∈ Complex.slitPlane by simp [Complex.mem_slitPlane_iff])] with v hv
     simp [rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingAbsoluteBases, rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewriting, rubi09_03Rule012FunctionPowerTimesPowerOfPowerSumInFunctionTimesFunctionRewritingAbsoluteBasesSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, hD, hP, hu, hu', hv]

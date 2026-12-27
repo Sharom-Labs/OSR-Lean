@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_09.StatedRules001To022
 public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Chapter04.Section04_05_09.Lemmas.DoubledExponents -- shake: keep (proof discovery)
@@ -8,6 +9,7 @@ import OSR.Rubi.Chapter04.Section04_05_09.ProofsRule002PowerOfTrinomialInCscRewr
 import OSR.Rubi.Chapter04.Section04_05_09.ProofsRule011SecPowerTimesPowerOfTrinomialInSecRewriting -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_09.ProofsRule012CscPowerTimesPowerOfTrinomialInCscRewriting -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_09.ProofsRules021To022WithPowersOfLinearInCscOrSecAndQuadraticInCscOrSecByRewriting -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -44,7 +46,7 @@ theorem rubi04_05_09Rule021LinearInSecTimesPowerOfQuadraticInSecRewriting_holds_
 
 theorem rubi04_05_09Rule021LinearInSecTimesPowerOfQuadraticInSecRewriting_holds_real : rubi04_05_09Rule021LinearInSecTimesPowerOfQuadraticInSecRewriting.HoldsForAllExponents .real := rubi04_05_09Rule021LinearInSecTimesPowerOfQuadraticInSecRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_05_09Rule021LinearInSecTimesPowerOfQuadraticInSecRewriting_holds_complex : rubi04_05_09Rule021LinearInSecTimesPowerOfQuadraticInSecRewriting.HoldsForAllExponents .complex := rubi04_05_09Rule021LinearInSecTimesPowerOfQuadraticInSecRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi04_05_09Rule021LinearInSecTimesPowerOfQuadraticInSecRewriting_holds_complex : rubi04_05_09Rule021LinearInSecTimesPowerOfQuadraticInSecRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_05_09Rule021LinearInSecTimesPowerOfQuadraticInSecRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting.conditions rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting.body rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting.result rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting.integrals := by
@@ -72,6 +74,6 @@ theorem rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting_holds_
 
 theorem rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting_holds_real : rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting.HoldsForAllExponents .real := rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting_holds_complex : rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting.HoldsForAllExponents .complex := rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting_holds_complex : rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_05_09Rule022LinearInCscTimesPowerOfQuadraticInCscRewriting_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

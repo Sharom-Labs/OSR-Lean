@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules024To048
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -57,7 +59,7 @@ theorem rubi01_01_02_07Rule042LinearPowerTimesQuadraticBinomialPowerReduction_ho
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule042LinearPowerTimesQuadraticBinomialPowerReduction.heads], fun E _ =>
     rubi01_01_02_07Rule042LinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_01_02_07Rule042LinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule042LinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_07Rule042LinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_07Rule042LinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule042LinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_07Rule042LinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule042LinearPowerTimesQuadraticBinomialPowerReduction.heads], fun E _ =>
     rubi01_01_02_07Rule042LinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -98,7 +100,7 @@ theorem rubi01_01_02_07Rule043LinearPowerTimesQuadraticBinomialPowerReduction_ho
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule043LinearPowerTimesQuadraticBinomialPowerReduction.heads], fun E _ =>
     rubi01_01_02_07Rule043LinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_01_02_07Rule043LinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule043LinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_07Rule043LinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_07Rule043LinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule043LinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_07Rule043LinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule043LinearPowerTimesQuadraticBinomialPowerReduction.heads], fun E _ =>
     rubi01_01_02_07Rule043LinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -146,7 +148,7 @@ theorem rubi01_01_02_07Rule044LinearPowerTimesQuadraticBinomialPowerReduction_ho
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule044LinearPowerTimesQuadraticBinomialPowerReduction.heads], fun E _ =>
     rubi01_01_02_07Rule044LinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (.realWithHeads E)⟩
 
-theorem rubi01_01_02_07Rule044LinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule044LinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_07Rule044LinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_07Rule044LinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule044LinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_07Rule044LinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule044LinearPowerTimesQuadraticBinomialPowerReduction.heads], fun E _ =>
     rubi01_01_02_07Rule044LinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complexWithHeads E)⟩
 
@@ -197,7 +199,7 @@ theorem rubi01_01_02_07Rule045LinearPowerTimesQuadraticBinomialPowerReduction_ho
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule045LinearPowerTimesQuadraticBinomialPowerReduction.heads], fun E _ =>
     rubi01_01_02_07Rule045LinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (.realWithHeads E)⟩
 
-theorem rubi01_01_02_07Rule045LinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule045LinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_07Rule045LinearPowerTimesQuadraticBinomialPowerReduction .complex :=
+theorem rubi01_01_02_07Rule045LinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule045LinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_01_02_07Rule045LinearPowerTimesQuadraticBinomialPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule045LinearPowerTimesQuadraticBinomialPowerReduction.heads], fun E _ =>
     rubi01_01_02_07Rule045LinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complexWithHeads E)⟩
 
@@ -259,7 +261,7 @@ theorem rubi01_01_02_07Rule046LinearPowerTimesQuadraticBinomialPowerReductionNon
     rubi01_01_02_07Rule046LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate_holds_of_laws (InterpretationLaws.realWithHeads E) (.realWithHeads E)⟩
 
 theorem rubi01_01_02_07Rule046LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule046LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate.heads rubi01_01_02_07Rule046LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule046LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate.heads rubi01_01_02_07Rule046LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule046LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate.heads, rubi01_01_02_07Rule046LinearPowerTimesQuadraticBinomialPowerReduction.heads], fun E _ =>
     rubi01_01_02_07Rule046LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complexWithHeads E)⟩
 
@@ -319,7 +321,7 @@ theorem rubi01_01_02_07Rule048LinearPowerTimesQuadraticBinomialPowerReductionNon
     rubi01_01_02_07Rule048LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi01_01_02_07Rule048LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule048LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate.heads rubi01_01_02_07Rule048LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule048LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate.heads rubi01_01_02_07Rule048LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule048LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate.heads, rubi01_01_02_07Rule048LinearPowerTimesQuadraticBinomialPowerReduction.heads], fun E _ =>
     rubi01_01_02_07Rule048LinearPowerTimesQuadraticBinomialPowerReductionNondegenerate_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

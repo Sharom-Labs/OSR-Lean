@@ -19,7 +19,7 @@ because the integrand is defined; otherwise it is a condition of the rule (`Expr
 * `Expr.isPolynomial cs e`: `e` is a polynomial in `x` if the conditions `cs` hold;
 * `coefficient_sum_read`: the sum over the coefficients is defined and has the value of `e`;
 * `IsCoefficientExpansion r`, `IsPolynomialDivision r`: the rule `r` has one of the forms above;
-* `holdsForAllExponentsWithHeads_real_of_coefficient_expansion` and its siblings: `r` holds.
+* `holdsOffAllCutsWithHeads_real_of_coefficient_expansion` and its siblings: `r` holds.
 -/
 
 namespace OSR
@@ -436,9 +436,9 @@ theorem holdsAwayFromExcludedPointsWithPowers_of_polynomial_division [CharZero �
   exact h
 
 /-- **A rule that multiplies out a polynomial factor holds over ℝ.** -/
-theorem holdsForAllExponentsWithHeads_real_of_coefficient_expansion (hr : IsCoefficientExpansion r)
+theorem holdsOffAllCutsWithHeads_real_of_coefficient_expansion (hr : IsCoefficientExpansion r)
     (h : withoutPolynomialFunctions r.conditions = true) :
-    r.HoldsForAllExponentsWithHeads [polynomialCoefficient, polynomialDegree, finiteSum] .real := by
+    r.HoldsOffAllCutsWithHeads [polynomialCoefficient, polynomialDegree, finiteSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, polynomialCoefficient, polynomialDegree, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutReal]
   exact holdsAwayFromExcludedPointsWithPowers_of_coefficient_expansion (PolynomialLawsNearPoint.realWithHeads E)
@@ -446,9 +446,9 @@ theorem holdsForAllExponentsWithHeads_real_of_coefficient_expansion (hr : IsCoef
     (hE polynomialDegree (by simp) _ rfl) (hE finiteSum (by simp) _ rfl) hr
 
 /-- **A rule that multiplies out a polynomial factor holds over ℂ.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_coefficient_expansion (hr : IsCoefficientExpansion r)
+theorem holdsOffAllCutsWithHeads_complex_of_coefficient_expansion (hr : IsCoefficientExpansion r)
     (h : withoutPolynomialFunctions r.conditions = true) :
-    r.HoldsForAllExponentsWithHeads [polynomialCoefficient, polynomialDegree, finiteSum] .complex := by
+    r.HoldsOffAllCutsWithHeads [polynomialCoefficient, polynomialDegree, finiteSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, polynomialCoefficient, polynomialDegree, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutComplex]
   exact holdsAwayFromExcludedPointsWithPowers_of_coefficient_expansion (PolynomialLawsNearPoint.complexWithHeads E)
@@ -456,8 +456,8 @@ theorem holdsForAllExponentsWithHeads_complex_of_coefficient_expansion (hr : IsC
     (hE polynomialDegree (by simp) _ rfl) (hE finiteSum (by simp) _ rfl) hr
 
 /-- **The same over ℝ for a factor with a function `f(x)`** that a condition makes a polynomial. -/
-theorem holdsForAllExponentsWithHeads_real_of_polynomial_function_expansion (hr : IsCoefficientExpansion r) :
-    r.HoldsForAllExponentsWithHeads [isPolynomial, polynomialCoefficient, polynomialDegree, finiteSum] .real := by
+theorem holdsOffAllCutsWithHeads_real_of_polynomial_function_expansion (hr : IsCoefficientExpansion r) :
+    r.HoldsOffAllCutsWithHeads [isPolynomial, polynomialCoefficient, polynomialDegree, finiteSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, isPolynomial, polynomialCoefficient, polynomialDegree, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutReal]
   exact holdsAwayFromExcludedPointsWithPowers_of_coefficient_expansion (PolynomialLawsNearPoint.realWithHeads E)
@@ -465,8 +465,8 @@ theorem holdsForAllExponentsWithHeads_real_of_polynomial_function_expansion (hr 
     (hE polynomialDegree (by simp) _ rfl) (hE finiteSum (by simp) _ rfl) hr
 
 /-- **The same over ℂ for a factor with a function `f(x)`** that a condition makes a polynomial. -/
-theorem holdsForAllExponentsWithHeads_complex_of_polynomial_function_expansion (hr : IsCoefficientExpansion r) :
-    r.HoldsForAllExponentsWithHeads [isPolynomial, polynomialCoefficient, polynomialDegree, finiteSum] .complex := by
+theorem holdsOffAllCutsWithHeads_complex_of_polynomial_function_expansion (hr : IsCoefficientExpansion r) :
+    r.HoldsOffAllCutsWithHeads [isPolynomial, polynomialCoefficient, polynomialDegree, finiteSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, isPolynomial, polynomialCoefficient, polynomialDegree, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutComplex]
   exact holdsAwayFromExcludedPointsWithPowers_of_coefficient_expansion (PolynomialLawsNearPoint.complexWithHeads E)
@@ -474,9 +474,9 @@ theorem holdsForAllExponentsWithHeads_complex_of_polynomial_function_expansion (
     (hE polynomialDegree (by simp) _ rfl) (hE finiteSum (by simp) _ rfl) hr
 
 /-- **A rule that divides one polynomial by another holds over ℝ.** -/
-theorem holdsForAllExponentsWithHeads_real_of_polynomial_division (hr : IsPolynomialDivision r)
+theorem holdsOffAllCutsWithHeads_real_of_polynomial_division (hr : IsPolynomialDivision r)
     (h : withoutPolynomialFunctions r.conditions = true) :
-    r.HoldsForAllExponentsWithHeads [polynomialQuotient, polynomialRemainder] .real := by
+    r.HoldsOffAllCutsWithHeads [polynomialQuotient, polynomialRemainder] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, polynomialQuotient, polynomialRemainder], fun E hE => ?_⟩
   rw [hr.offCutReal]
   exact holdsAwayFromExcludedPointsWithPowers_of_polynomial_division (PolynomialLawsNearPoint.realWithHeads E)
@@ -484,9 +484,9 @@ theorem holdsForAllExponentsWithHeads_real_of_polynomial_division (hr : IsPolyno
     (hE polynomialQuotient (by simp) _ rfl) (hE polynomialRemainder (by simp) _ rfl) hr
 
 /-- **A rule that divides one polynomial by another holds over ℂ.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_polynomial_division (hr : IsPolynomialDivision r)
+theorem holdsOffAllCutsWithHeads_complex_of_polynomial_division (hr : IsPolynomialDivision r)
     (h : withoutPolynomialFunctions r.conditions = true) :
-    r.HoldsForAllExponentsWithHeads [polynomialQuotient, polynomialRemainder] .complex := by
+    r.HoldsOffAllCutsWithHeads [polynomialQuotient, polynomialRemainder] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, polynomialQuotient, polynomialRemainder], fun E hE => ?_⟩
   rw [hr.offCutComplex]
   exact holdsAwayFromExcludedPointsWithPowers_of_polynomial_division (PolynomialLawsNearPoint.complexWithHeads E)

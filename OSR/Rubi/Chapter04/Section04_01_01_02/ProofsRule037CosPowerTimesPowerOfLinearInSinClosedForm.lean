@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_01_01_02.ProofsCosinePowerRealEndpoint -- shake: keep (the exporter looks up the real counterexample)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.AppellF1Calc
 import OSR.Toolkit.EllipticPiComplex
@@ -8,6 +9,7 @@ import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.SubstitutionDomain
+public import OSR.FractionalPower.PrincipalValues.Statement
 
 @[expose] public section
 noncomputable section
@@ -310,9 +312,9 @@ private theorem cosine_appell_result (E : HeadInterpretation ℂ)
 /-- Instance: `a = i`, `b = f = g = 1`, `e = x = 0`, `m = -1`, `p = 1/2`;
 the two cut expressions are `i` and `-i`. -/
 theorem rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts_holds_complex :
-    rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts.heads .complex := by
+    rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   let R := rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative
     (r := R) rfl rfl (by simp [R, rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts]) appellF1_allHeadsHaveMeaning_complex
     (fun E _ => cosine_appell_cuts_thin E) fun E hE env hc t hbody hcut => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
@@ -337,7 +339,7 @@ def rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormTerminating.h
 /-- Instance: `a = 3`, `b = f = g = 1`, `e = x = 0`, `p = 3`, `m = -4`.
 The first Appell argument is `4/3`, but the series terminates. -/
 theorem rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormTerminating_holds_complex :
-    rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormTerminating.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormTerminating.heads .complex := by
+    rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormTerminating.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormTerminating.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨appellF1_allHeadsHaveMeaning_complex, fun E hE => ?_⟩
   change AntiderivativeHoldsForAllExponents _ _ rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormTerminating.x
     rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormTerminating.conditions rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormTerminating.body rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormTerminating.result
@@ -411,7 +413,7 @@ private theorem cosine_complex_sample_body (E : HeadInterpretation ℂ) {a p : �
 /-- At `a = 3`, `p = 1/2`, `m = -1`, `b = f = g = 1`, `e = x = 0`, the
 first Appell argument lies on its cut and the corresponding series does not terminate. -/
 theorem rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm_not_holds_complex :
-    ¬ rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm.heads .complex := by
+    ¬ rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
   intro ⟨hs,h⟩
   obtain ⟨E,hE⟩ := exists_admits_of_allHeadsHaveMeaning HeadSemantics.complex rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm.heads hs
   have hR : AntiderivativeHoldsForAllExponents _ _ rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm.x rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm.conditions rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm.body rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm.result := h E hE

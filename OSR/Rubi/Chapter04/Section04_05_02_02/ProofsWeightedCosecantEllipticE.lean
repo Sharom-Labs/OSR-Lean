@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules019To046
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.EllipticPiFactor
@@ -90,9 +92,9 @@ private theorem weighted_cosecant_elliptic_ratio_branch_cuts_thin (E : HeadInter
 `c = 2, e = π/6, x = 0`, the two cut radicands are `1/16` and `3/8`. -/
 theorem rubi04_05_02_02Rule046FourTrigPowersClosedFormAwayFromBranchCuts_holds_complex :
     rubi04_05_02_02Rule046FourTrigPowersClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads
-      rubi04_05_02_02Rule046FourTrigPowersClosedFormAwayFromBranchCuts.heads .complex := by
+      rubi04_05_02_02Rule046FourTrigPowersClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   let R := rubi04_05_02_02Rule046FourTrigPowersClosedFormAwayFromBranchCuts
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative
     (r := R) rfl rfl (by simp [R, rubi04_05_02_02Rule046FourTrigPowersClosedFormAwayFromBranchCuts])
     ellipticE_allHeadsHaveMeaning_complex (fun E _ => weighted_cosecant_elliptic_ratio_branch_cuts_thin E) fun E hE env hc t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E

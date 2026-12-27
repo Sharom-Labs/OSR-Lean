@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.InverseHyperbolicUnsplitPower
 public import OSR.Rubi.Chapter07.Section07_01_02.StatedRules001To007
 import OSR.FractionalPower.Functions
 import OSR.FractionalPower.InverseFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 /-! # Substitution with an unsplit powered base -/
 
@@ -52,7 +54,7 @@ theorem rubi07_01_02Rule006XPowerTimesPowerOfLinearInArcsinhSubstitutionWithUnsp
     InverseFunctionDerivativeLaws.real InverseFunctionValueLaws.real TrigAndExpLaws.real
 
 theorem rubi07_01_02Rule006XPowerTimesPowerOfLinearInArcsinhSubstitutionWithUnsplitPower_holds_complex :
-    rubi07_01_02Rule006XPowerTimesPowerOfLinearInArcsinhSubstitutionWithUnsplitPower.HoldsForAllExponents .complex :=
+    rubi07_01_02Rule006XPowerTimesPowerOfLinearInArcsinhSubstitutionWithUnsplitPower.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_01_02Rule006XPowerTimesPowerOfLinearInArcsinhSubstitutionWithUnsplitPower_holds_of_laws PowerDerivativeLaws.complex
     InverseFunctionDerivativeLaws.complex InverseFunctionValueLaws.complex TrigAndExpLaws.complex
 

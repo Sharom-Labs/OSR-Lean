@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_01.StatedRules002To033
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LiteralSubstitution
 import OSR.Toolkit.NonintegerFractions
 import OSR.Toolkit.RealRule
@@ -68,7 +70,7 @@ theorem rubi01_01_02_01Rule029OneOverSixthRootOfQuadraticBinomialReduction_holds
 theorem rubi01_01_02_01Rule029OneOverSixthRootOfQuadraticBinomialReduction_holds_real : rubi01_01_02_01Rule029OneOverSixthRootOfQuadraticBinomialReduction.HoldsForAllExponents .real :=
   rubi01_01_02_01Rule029OneOverSixthRootOfQuadraticBinomialReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi01_01_02_01Rule029OneOverSixthRootOfQuadraticBinomialReduction_holds_complex : rubi01_01_02_01Rule029OneOverSixthRootOfQuadraticBinomialReduction.HoldsForAllExponents .complex :=
+theorem rubi01_01_02_01Rule029OneOverSixthRootOfQuadraticBinomialReduction_holds_complex : rubi01_01_02_01Rule029OneOverSixthRootOfQuadraticBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_01Rule029OneOverSixthRootOfQuadraticBinomialReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 end
@@ -82,7 +84,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "v0" "v1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitution .complex :=
+theorem rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "v0" "v1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end

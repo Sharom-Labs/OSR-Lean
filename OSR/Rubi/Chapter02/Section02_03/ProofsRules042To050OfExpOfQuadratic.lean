@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ReductionExponent
 import OSR.Toolkit.SubstitutionRule
@@ -36,7 +38,7 @@ theorem rubi02_03Rule050LinearPowerTimesExpOfQuadraticUnevaluated_holds_of_laws 
 theorem rubi02_03Rule050LinearPowerTimesExpOfQuadraticUnevaluated_holds_real : rubi02_03Rule050LinearPowerTimesExpOfQuadraticUnevaluated.HoldsForAllExponents .real :=
   rubi02_03Rule050LinearPowerTimesExpOfQuadraticUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi02_03Rule050LinearPowerTimesExpOfQuadraticUnevaluated_holds_complex : rubi02_03Rule050LinearPowerTimesExpOfQuadraticUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule050LinearPowerTimesExpOfQuadraticUnevaluated_holds_complex : rubi02_03Rule050LinearPowerTimesExpOfQuadraticUnevaluated.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b", "c"] (by decide) <|
   rubi02_03Rule050LinearPowerTimesExpOfQuadraticUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -48,7 +50,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi02_03Rule042ExpOfQuadraticUnevaluated_holds_real : rubi02_03Rule042ExpOfQuadraticUnevaluated.HoldsForAllExponents .real :=
   reductionHoldsForAllExponents_self (by decide)
 
-theorem rubi02_03Rule042ExpOfQuadraticUnevaluated_holds_complex : rubi02_03Rule042ExpOfQuadraticUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule042ExpOfQuadraticUnevaluated_holds_complex : rubi02_03Rule042ExpOfQuadraticUnevaluated.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["v0", "v1", "v2"] (by decide) <|
   reductionHoldsForAllExponents_self (by decide)
 
 end
@@ -101,7 +103,7 @@ theorem rubi02_03Rule044LinearPowerTimesExpOfQuadraticReduction_holds_of_laws [C
 
 theorem rubi02_03Rule044LinearPowerTimesExpOfQuadraticReduction_holds_real : rubi02_03Rule044LinearPowerTimesExpOfQuadraticReduction.HoldsForAllExponents .real := rubi02_03Rule044LinearPowerTimesExpOfQuadraticReduction_holds_of_laws InterpretationLaws.real (.real .none)
 
-theorem rubi02_03Rule044LinearPowerTimesExpOfQuadraticReduction_holds_complex : rubi02_03Rule044LinearPowerTimesExpOfQuadraticReduction.HoldsForAllExponents .complex := rubi02_03Rule044LinearPowerTimesExpOfQuadraticReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi02_03Rule044LinearPowerTimesExpOfQuadraticReduction_holds_complex : rubi02_03Rule044LinearPowerTimesExpOfQuadraticReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b", "c"] (by decide) <| rubi02_03Rule044LinearPowerTimesExpOfQuadraticReduction_holds_of_laws InterpretationLaws.complex
     (.complex .none)
 
 theorem rubi02_03Rule044LinearPowerTimesExpOfQuadraticReductionListCopy_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (K : ExponentialBaseLaws I P) :
@@ -151,7 +153,7 @@ theorem rubi02_03Rule044LinearPowerTimesExpOfQuadraticReductionListCopy_holds_of
 theorem rubi02_03Rule044LinearPowerTimesExpOfQuadraticReductionListCopy_holds_real : rubi02_03Rule044LinearPowerTimesExpOfQuadraticReductionListCopy.HoldsForAllExponents .real :=
     rubi02_03Rule044LinearPowerTimesExpOfQuadraticReductionListCopy_holds_of_laws InterpretationLaws.real (.real .none)
 
-theorem rubi02_03Rule044LinearPowerTimesExpOfQuadraticReductionListCopy_holds_complex : rubi02_03Rule044LinearPowerTimesExpOfQuadraticReductionListCopy.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule044LinearPowerTimesExpOfQuadraticReductionListCopy_holds_complex : rubi02_03Rule044LinearPowerTimesExpOfQuadraticReductionListCopy.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b", "c"] (by decide) <|
     rubi02_03Rule044LinearPowerTimesExpOfQuadraticReductionListCopy_holds_of_laws InterpretationLaws.complex (.complex .none)
 
 theorem rubi02_03Rule046LinearPowerTimesExpOfQuadraticReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) (K : ExponentialBaseLaws I P) :
@@ -201,7 +203,7 @@ theorem rubi02_03Rule046LinearPowerTimesExpOfQuadraticReduction_holds_of_laws [C
 theorem rubi02_03Rule046LinearPowerTimesExpOfQuadraticReduction_holds_real : rubi02_03Rule046LinearPowerTimesExpOfQuadraticReduction.HoldsForAllExponents .real := rubi02_03Rule046LinearPowerTimesExpOfQuadraticReduction_holds_of_laws InterpretationLaws.real .real
     (.real .none)
 
-theorem rubi02_03Rule046LinearPowerTimesExpOfQuadraticReduction_holds_complex : rubi02_03Rule046LinearPowerTimesExpOfQuadraticReduction.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule046LinearPowerTimesExpOfQuadraticReduction_holds_complex : rubi02_03Rule046LinearPowerTimesExpOfQuadraticReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b", "c"] (by decide) <|
     rubi02_03Rule046LinearPowerTimesExpOfQuadraticReduction_holds_of_laws InterpretationLaws.complex .complex (.complex .none)
 
 theorem rubi02_03Rule046LinearPowerTimesExpOfQuadraticReductionListCopy_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I)
@@ -254,7 +256,7 @@ theorem rubi02_03Rule046LinearPowerTimesExpOfQuadraticReductionListCopy_holds_of
 theorem rubi02_03Rule046LinearPowerTimesExpOfQuadraticReductionListCopy_holds_real : rubi02_03Rule046LinearPowerTimesExpOfQuadraticReductionListCopy.HoldsForAllExponents .real :=
     rubi02_03Rule046LinearPowerTimesExpOfQuadraticReductionListCopy_holds_of_laws InterpretationLaws.real .real (.real .none)
 
-theorem rubi02_03Rule046LinearPowerTimesExpOfQuadraticReductionListCopy_holds_complex : rubi02_03Rule046LinearPowerTimesExpOfQuadraticReductionListCopy.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule046LinearPowerTimesExpOfQuadraticReductionListCopy_holds_complex : rubi02_03Rule046LinearPowerTimesExpOfQuadraticReductionListCopy.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b", "c"] (by decide) <|
     rubi02_03Rule046LinearPowerTimesExpOfQuadraticReductionListCopy_holds_of_laws InterpretationLaws.complex .complex (.complex .none)
 
 theorem rubi02_03Rule047LinearTimesExpOfQuadraticReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (K : ExponentialBaseLaws I P) :
@@ -283,7 +285,7 @@ theorem rubi02_03Rule047LinearTimesExpOfQuadraticReduction_holds_of_laws [CharZe
 
 theorem rubi02_03Rule047LinearTimesExpOfQuadraticReduction_holds_real : rubi02_03Rule047LinearTimesExpOfQuadraticReduction.HoldsForAllExponents .real := rubi02_03Rule047LinearTimesExpOfQuadraticReduction_holds_of_laws InterpretationLaws.real (.real .none)
 
-theorem rubi02_03Rule047LinearTimesExpOfQuadraticReduction_holds_complex : rubi02_03Rule047LinearTimesExpOfQuadraticReduction.HoldsForAllExponents .complex := rubi02_03Rule047LinearTimesExpOfQuadraticReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi02_03Rule047LinearTimesExpOfQuadraticReduction_holds_complex : rubi02_03Rule047LinearTimesExpOfQuadraticReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b", "c"] (by decide) <| rubi02_03Rule047LinearTimesExpOfQuadraticReduction_holds_of_laws InterpretationLaws.complex
     (.complex .none)
 
 theorem rubi02_03Rule048LinearPowerTimesExpOfQuadraticReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (K : ExponentialBaseLaws I P) :
@@ -330,7 +332,7 @@ theorem rubi02_03Rule048LinearPowerTimesExpOfQuadraticReduction_holds_of_laws [C
 
 theorem rubi02_03Rule048LinearPowerTimesExpOfQuadraticReduction_holds_real : rubi02_03Rule048LinearPowerTimesExpOfQuadraticReduction.HoldsForAllExponents .real := rubi02_03Rule048LinearPowerTimesExpOfQuadraticReduction_holds_of_laws InterpretationLaws.real (.real .none)
 
-theorem rubi02_03Rule048LinearPowerTimesExpOfQuadraticReduction_holds_complex : rubi02_03Rule048LinearPowerTimesExpOfQuadraticReduction.HoldsForAllExponents .complex := rubi02_03Rule048LinearPowerTimesExpOfQuadraticReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi02_03Rule048LinearPowerTimesExpOfQuadraticReduction_holds_complex : rubi02_03Rule048LinearPowerTimesExpOfQuadraticReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b", "c"] (by decide) <| rubi02_03Rule048LinearPowerTimesExpOfQuadraticReduction_holds_of_laws InterpretationLaws.complex
     (.complex .none)
 
 theorem rubi02_03Rule049LinearPowerTimesExpOfQuadraticReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) (K : ExponentialBaseLaws I P) :
@@ -381,7 +383,7 @@ theorem rubi02_03Rule049LinearPowerTimesExpOfQuadraticReduction_holds_of_laws [C
 theorem rubi02_03Rule049LinearPowerTimesExpOfQuadraticReduction_holds_real : rubi02_03Rule049LinearPowerTimesExpOfQuadraticReduction.HoldsForAllExponents .real := rubi02_03Rule049LinearPowerTimesExpOfQuadraticReduction_holds_of_laws InterpretationLaws.real .real
     (.real .none)
 
-theorem rubi02_03Rule049LinearPowerTimesExpOfQuadraticReduction_holds_complex : rubi02_03Rule049LinearPowerTimesExpOfQuadraticReduction.HoldsForAllExponents .complex :=
+theorem rubi02_03Rule049LinearPowerTimesExpOfQuadraticReduction_holds_complex : rubi02_03Rule049LinearPowerTimesExpOfQuadraticReduction.HoldsForAllExponents .complex := OSR.FractionalPower.holdsForAllExponents_of_doubled_exponents ["F"] ["a", "b", "c"] (by decide) <|
     rubi02_03Rule049LinearPowerTimesExpOfQuadraticReduction_holds_of_laws InterpretationLaws.complex .complex (.complex .none)
 
 end

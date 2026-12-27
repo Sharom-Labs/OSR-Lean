@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01_05Version4_16.StatedVersion4_16Rule007
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 
 @[expose] public section
@@ -80,7 +82,7 @@ theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPow
   rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
 theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction_holds_complex : rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end

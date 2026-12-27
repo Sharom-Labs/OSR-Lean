@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_07.StatedRules001To032
 public import OSR.Toolkit.NestedTrigMagnitudeReduction
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -34,7 +36,7 @@ example :
     Real.sin_pi_div_two, Real.tan_pi_div_four, Real.cos_pi_div_four, Complex.tan, RealFunctions.sec, ComplexFunctions.sec]
 
 theorem rubi04_05_07Rule004ExtractNestedPowerMagnitude_holds_complex :
-    rubi04_05_07Rule004ExtractNestedPowerMagnitude.HoldsForAllExponents .complex :=
+    rubi04_05_07Rule004ExtractNestedPowerMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   nested_trig_magnitude_holds InterpretationLaws.complex MagnitudePowerTransfer.complex (nestedTrigMagnitudeBase .sec)
 
 example :
@@ -77,7 +79,7 @@ example :
     DefinedArgumentsWithPowers, evalArgumentsWithPowers]
 
 theorem rubi04_05_07Rule007ExtractNestedPowerMagnitude_holds_complex :
-    rubi04_05_07Rule007ExtractNestedPowerMagnitude.HoldsForAllExponentsWithHeads rubi04_05_07Rule007ExtractNestedPowerMagnitude.heads .complex := by
+    rubi04_05_07Rule007ExtractNestedPowerMagnitude.HoldsForAllExponentsWithHeads rubi04_05_07Rule007ExtractNestedPowerMagnitude.heads .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_05_07Rule007ExtractNestedPowerMagnitude.heads], fun E _ => ?_⟩
   exact weighted_nested_trig_magnitude_holds (InterpretationLaws.complexWithHeads E)
     (MagnitudePowerTransfer.complex_with_heads E) (.fn "u" (.args [v "x"])) (nestedTrigMagnitudeBase .sec)

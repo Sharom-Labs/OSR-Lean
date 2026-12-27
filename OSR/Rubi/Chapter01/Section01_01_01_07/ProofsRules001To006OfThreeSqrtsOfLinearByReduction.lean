@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_07.StatedRules001To014AndVersion4_16Rules003To011
 public import OSR.Toolkit.LinearPowerRuleCopies
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
@@ -93,8 +95,10 @@ theorem rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReduct
 theorem rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate_holds_real : rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate.HoldsForAllExponents .real :=
   rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate_holds_complex : rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate_holds_off_all_cuts : rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate_holds_complex : rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -102,8 +106,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReduction_holds_complex : rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate) rfl [(.ne (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1)) (.int 0))]
+theorem OSR.Rubi.rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReduction_holds_complex : rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate) rfl [(.ne (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1)) (.int 0))]
     (by simp [rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReduction, rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate, rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionCopy]) (by
       intro env h
       have h0 := h (.int (.app2 .mul (.int 2) (.var "m"))) (by simp [rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReduction])
@@ -116,10 +120,10 @@ theorem OSR.Rubi.rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLin
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate_holds_complex
+    rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReduction_holds_real : rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate) rfl [(.ne (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1)) (.int 0))]
+theorem OSR.Rubi.rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReduction_holds_real : rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate) rfl [(.ne (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1)) (.int 0))]
     (by simp [rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReduction, rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate, rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionCopy]) (by
       intro env h
       have h0 := h (.int (.app2 .mul (.int 2) (.var "m"))) (by simp [rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReduction])
@@ -131,7 +135,7 @@ theorem OSR.Rubi.rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLin
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate_holds_real
+    rubi01_01_01_07Rule006LinearPowerTimesLinearOverThreeSqrtsOfLinearReductionNondegenerate_holds_real.off_all_cuts_real
 
 /-! ### Results that are linear combinations of integrals -/
 
@@ -189,7 +193,7 @@ theorem rubi01_01_01_07Rule001TwoLinearsOverThreeSqrtsOfLinearReduction_holds_of
 
 theorem rubi01_01_01_07Rule001TwoLinearsOverThreeSqrtsOfLinearReduction_holds_real : rubi01_01_01_07Rule001TwoLinearsOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .real := rubi01_01_01_07Rule001TwoLinearsOverThreeSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_01_01_07Rule001TwoLinearsOverThreeSqrtsOfLinearReduction_holds_complex : rubi01_01_01_07Rule001TwoLinearsOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .complex := rubi01_01_01_07Rule001TwoLinearsOverThreeSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.complex
+theorem rubi01_01_01_07Rule001TwoLinearsOverThreeSqrtsOfLinearReduction_holds_complex : rubi01_01_01_07Rule001TwoLinearsOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_01_07Rule001TwoLinearsOverThreeSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (E : QuadraticRadicandNonzeroLaw I) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction.conditions rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction.body rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction.result rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction.integrals := by
@@ -284,7 +288,7 @@ theorem rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReducti
 
 theorem rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction_holds_real : rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .real := rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction_holds_complex : rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .complex := rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction_holds_complex : rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_01_07Rule005SqrtLinearTimesLinearOverThreeSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end
 

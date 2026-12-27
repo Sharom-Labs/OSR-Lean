@@ -129,7 +129,7 @@ private theorem holds_away_from_excluded_points_of_quadratic_binomial_poles
 
 /-- Real partial fractions for the distinct-real-roots branch. -/
 theorem holds_for_all_exponents_real_of_quadratic_binomial_poles {r : CalculusRule} (h : IsQuadraticBinomialPoleSums r) :
-    r.HoldsForAllExponentsWithHeads [binomial, finiteSum] .real := by
+    r.HoldsOffAllCutsWithHeads [binomial, finiteSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, binomial, finiteSum], fun E hE => ?_⟩
   rw [h.offCutReal]
   exact holds_away_from_excluded_points_of_quadratic_binomial_poles (PolynomialLawsNearPoint.realWithHeads E)
@@ -137,7 +137,7 @@ theorem holds_for_all_exponents_real_of_quadratic_binomial_poles {r : CalculusRu
 
 /-- Complex partial fractions for the distinct-roots branch. -/
 theorem holds_for_all_exponents_complex_of_quadratic_binomial_poles {r : CalculusRule} (h : IsQuadraticBinomialPoleSums r) :
-    r.HoldsForAllExponentsWithHeads [binomial, finiteSum] .complex := by
+    r.HoldsOffAllCutsWithHeads [binomial, finiteSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, binomial, finiteSum], fun E hE => ?_⟩
   rw [h.offCutComplex]
   exact holds_away_from_excluded_points_of_quadratic_binomial_poles (PolynomialLawsNearPoint.complexWithHeads E)

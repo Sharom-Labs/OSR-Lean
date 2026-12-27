@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules019To040OfExpOfArctanTimesXPowersOrOfLinear
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules043To056OfExpOfArccot
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain
 
@@ -103,7 +105,7 @@ theorem rubi05_03_06Rule031NormalizePowerByMagnitude_holds_real :
     rubi05_03_06Rule031NormalizePowerByMagnitude_holds_of_laws (InterpretationLaws.realWithHeads E) (real_magnitude E)⟩
 
 theorem rubi05_03_06Rule031NormalizePowerByMagnitude_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule031NormalizePowerByMagnitude.heads rubi05_03_06Rule031NormalizePowerByMagnitude .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule031NormalizePowerByMagnitude.heads rubi05_03_06Rule031NormalizePowerByMagnitude .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [rubi05_03_06Rule031NormalizePowerByMagnitude.heads, AllHeadsHaveMeaning], fun E _ =>
     rubi05_03_06Rule031NormalizePowerByMagnitude_holds_of_laws (InterpretationLaws.complexWithHeads E) (complex_magnitude E)⟩
 
@@ -158,7 +160,7 @@ theorem rubi05_03_06Rule050NormalizePowerByMagnitude_holds_real :
     rubi05_03_06Rule050NormalizePowerByMagnitude_holds_of_laws (InterpretationLaws.realWithHeads E) (real_magnitude E)⟩
 
 theorem rubi05_03_06Rule050NormalizePowerByMagnitude_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule050NormalizePowerByMagnitude.heads rubi05_03_06Rule050NormalizePowerByMagnitude .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule050NormalizePowerByMagnitude.heads rubi05_03_06Rule050NormalizePowerByMagnitude .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [rubi05_03_06Rule050NormalizePowerByMagnitude.heads, AllHeadsHaveMeaning], fun E _ =>
     rubi05_03_06Rule050NormalizePowerByMagnitude_holds_of_laws (InterpretationLaws.complexWithHeads E) (complex_magnitude E)⟩
 

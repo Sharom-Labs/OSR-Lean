@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.ProportionalAffinePowers
 import OSR.Toolkit.SubstitutionDomain
@@ -101,7 +103,7 @@ example :
   have hj' : (1 : ℤ) = j * 2 := by exact_mod_cast hj
   omega
 
-theorem rubi01_02_01_03Rule001MergeProportionalPowersOnFirstBase_holds_complex : rubi01_02_01_03Rule001MergeProportionalPowersOnFirstBase.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_03Rule001MergeProportionalPowersOnFirstBase_holds_complex : rubi01_02_01_03Rule001MergeProportionalPowersOnFirstBase.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rewrite_holds InterpretationLaws.complex merge_complex true
 
 example :
@@ -143,7 +145,7 @@ example :
     PowerExtension.real, Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im]
   exact ⟨1, by norm_num⟩
 
-theorem rubi01_02_01_03Rule001MergeProportionalPowersOnSecondBase_holds_complex : rubi01_02_01_03Rule001MergeProportionalPowersOnSecondBase.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_03Rule001MergeProportionalPowersOnSecondBase_holds_complex : rubi01_02_01_03Rule001MergeProportionalPowersOnSecondBase.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rewrite_holds InterpretationLaws.complex merge_complex false
 
 example :

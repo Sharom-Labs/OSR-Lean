@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRule035
 import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)
 import OSR.Toolkit.EllipticRoot
@@ -55,8 +56,8 @@ private def binomial35SampleComplex (_v : String) : ℂ :=
   1
 
 /-- At zero, with both binomial coefficients one, the integrand is defined but the printed result is not. -/
-theorem rubi01_01_03_07Rule035QuadraticBinomialOverSqrtBinomialClosedForm_not_holds_complex :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule035QuadraticBinomialOverSqrtBinomialClosedForm.heads rubi01_01_03_07Rule035QuadraticBinomialOverSqrtBinomialClosedForm .complex := by
+theorem rubi01_01_03_07Rule035QuadraticBinomialOverSqrtBinomialClosedForm_not_holds_off_all_cuts :
+    ¬ CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_07Rule035QuadraticBinomialOverSqrtBinomialClosedForm.heads rubi01_01_03_07Rule035QuadraticBinomialOverSqrtBinomialClosedForm .complex := by
   intro h
   obtain ⟨E₀, hE₀⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let E : HeadInterpretation ℂ := { E₀ with fn := fun _ _ => 1, fnDefined := fun _ _ => True }

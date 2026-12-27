@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules014To015
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BinomialHypergeometric
 import OSR.Toolkit.BranchCuts
@@ -31,7 +33,7 @@ private theorem half_cut_sample_not_integer (j : ℤ) : (1 / 2 : ℂ) ≠ j := b
 /-- At `a = -1`, `b = 2`, `c = d = 1`, `p = 1/2`, `q = -2` and `x = 1`,
 the two binomial bases are positive but the newly introduced power has base `-1/2`. -/
 theorem rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedForm_not_holds_complex :
-    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedForm.heads rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedForm .complex := by
+    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedForm.heads rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedForm .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have hc : ∀ c ∈ rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedForm.conditions, ConditionHoldsWithPowers
@@ -73,7 +75,7 @@ def rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormAwayFromBranchCuts
 theorem rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormAwayFromBranchCuts_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads
       rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormAwayFromBranchCuts.heads
-      rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormAwayFromBranchCuts .complex := by
+      rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => ⟨?_, ?_⟩⟩
   · apply branchCutsAreThin_of_hasNonzeroDerivativeNear
     intro env hcs t hF e he
@@ -217,7 +219,7 @@ def rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormTerminating.heads 
 theorem rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormTerminating_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads
       rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormTerminating.heads
-      rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormTerminating .complex := by
+      rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormTerminating .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE env hcs t hF => ?_⟩
   have K := PowerDerivativeLaws.complexWithHeads E
   have H := Hypergeometric2F1DerivativeLaws.complex (by simp [rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormTerminating.heads, rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedForm.heads]) hE

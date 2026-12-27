@@ -60,9 +60,9 @@ private theorem exterior_quartic_cuts_thin (E : HeadInterpretation ℂ) :
   exact exterior_trinomial_cuts E ha0 hc0 hd hA cut hcut
 
 /-- The original quotient-root result differentiates on its exact slit-plane domain. -/
-theorem rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
+theorem rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
     ellipticE_allHeadsHaveMeaning_complex (fun E _ => exterior_quartic_cuts_thin E) fun E hE env hc t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have L := EllipticRadicandLaws.complex E
@@ -260,24 +260,6 @@ private theorem weighted_trinomial_sample_t_four : ((2 : ℂ) * Complex.I) ^ 4 =
 /-- With `a = -2`, `b = c = e = 1`, `d = -1`, `x = 2i` the quartic is 10, but the scaled amplitude root is cut. -/
 theorem rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm_not_holds_complex :
     ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm .complex := by
-  intro h
-  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
-  have K := PowerDerivativeLaws.complexWithHeads E
-  have hc : ∀ c ∈ rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
-      (PowerExtension.complexWithHeads E) weightedTrinomialSample c := by
-    norm_num [rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm, weightedTrinomialSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
-      K.pow_two, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
-      weighted_trinomial_sample_sqrt_nine, intValue?_two_complex]
-  have ht : -2 + ((2 : ℂ) * Complex.I) ^ 2 + ((2 : ℂ) * Complex.I) ^ 4 ∈ Complex.slitPlane := by
-    rw [weighted_trinomial_sample_t_sq, weighted_trinomial_sample_t_four]; exact Or.inl (by norm_num)
-  have bad := (h.2 E hE weightedTrinomialSample hc _ (weighted_trinomial_sample_body E ht)).1.self_of_nhds
-  norm_num [rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm, weightedTrinomialSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
-    evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
-    FieldInterpretation.withHeadInterpretation, intValue?_two_complex, intValue?_neg_one_complex,
-    weighted_trinomial_sample_sqrt_nine, weighted_trinomial_sample_t_sq, weighted_trinomial_sample_t_four, Complex.mem_slitPlane_iff] at bad
-
-theorem rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm_not_holds_with_principal_values :
-    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have K := PowerDerivativeLaws.complexWithHeads E

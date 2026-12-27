@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_07.StatedRules001To014AndVersion4_16Rules003To011
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsRule009WithQuadratic -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsRules001To006OfThreeSqrtsOfLinearByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsRules007To008OfLinear -- shake: keep (proof discovery)
@@ -83,6 +85,6 @@ theorem rubi01_01_01_07Rule009LinearPowerTimesQuadraticOverThreeSqrtsOfLinearRed
 
 theorem rubi01_01_01_07Rule009LinearPowerTimesQuadraticOverThreeSqrtsOfLinearReduction_holds_real : rubi01_01_01_07Rule009LinearPowerTimesQuadraticOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .real := rubi01_01_01_07Rule009LinearPowerTimesQuadraticOverThreeSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi01_01_01_07Rule009LinearPowerTimesQuadraticOverThreeSqrtsOfLinearReduction_holds_complex : rubi01_01_01_07Rule009LinearPowerTimesQuadraticOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .complex := rubi01_01_01_07Rule009LinearPowerTimesQuadraticOverThreeSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi01_01_01_07Rule009LinearPowerTimesQuadraticOverThreeSqrtsOfLinearReduction_holds_complex : rubi01_01_01_07Rule009LinearPowerTimesQuadraticOverThreeSqrtsOfLinearReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_01_07Rule009LinearPowerTimesQuadraticOverThreeSqrtsOfLinearReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end OSR.Rubi

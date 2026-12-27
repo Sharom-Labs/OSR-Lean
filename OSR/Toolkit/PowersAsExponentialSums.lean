@@ -17,8 +17,8 @@ expansion is the binomial theorem for the two exponentials of `sin v`:
 * `Expr.withExponentialSums`: the integrand with a sum in place of each power of such a function
   whose exponent is a natural number by the conditions;
 * `IsExponentialSumRewriting`: the rule has the form above;
-* `holdsForAllExponentsWithHeads_complex_of_trigonometric_exponentials`: over ℂ, because the sum has `i`;
-* `holdsForAllExponentsWithHeads_real_of_hyperbolic_exponentials`, `holdsForAllExponentsWithHeads_complex_of_hyperbolic_exponentials`.
+* `holdsOffAllCutsWithHeads_complex_of_trigonometric_exponentials`: over ℂ, because the sum has `i`;
+* `holdsOffAllCutsWithHeads_real_of_hyperbolic_exponentials`, `holdsOffAllCutsWithHeads_complex_of_hyperbolic_exponentials`.
 -/
 
 namespace OSR
@@ -213,9 +213,9 @@ theorem reads_terms_trigonometric {E : HeadInterpretation ℂ}
   | _ => exact absurd h (by simp [Expr.trigonometricExponentials])
 
 /-- **A rule that writes powers of `sin` and `cos` as sums of exponentials holds over ℂ.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_trigonometric_exponentials {r : CalculusRule}
+theorem holdsOffAllCutsWithHeads_complex_of_trigonometric_exponentials {r : CalculusRule}
     (hr : IsExponentialSumRewriting Expr.trigonometricExponentials r) :
-    r.HoldsForAllExponentsWithHeads [Heads.imaginaryUnit, Heads.binomialSum] .complex := by
+    r.HoldsOffAllCutsWithHeads [Heads.imaginaryUnit, Heads.binomialSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.imaginaryUnit, Heads.binomialSum], fun E hE => ?_⟩
   have hi := hE Heads.imaginaryUnit (by simp) _ rfl []
   rw [hr.offCutComplex]
@@ -274,18 +274,18 @@ theorem reads_terms_hyperbolic_complex (E : HeadInterpretation ℂ) :
   | _ => exact absurd h (by simp [Expr.hyperbolicExponentials])
 
 /-- **A rule that writes powers of `sinh` and `cosh` as sums of exponentials holds over ℝ.** -/
-theorem holdsForAllExponentsWithHeads_real_of_hyperbolic_exponentials {r : CalculusRule}
+theorem holdsOffAllCutsWithHeads_real_of_hyperbolic_exponentials {r : CalculusRule}
     (hr : IsExponentialSumRewriting Expr.hyperbolicExponentials r) :
-    r.HoldsForAllExponentsWithHeads [Heads.binomialSum] .real := by
+    r.HoldsOffAllCutsWithHeads [Heads.binomialSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.binomialSum], fun E hE => ?_⟩
   rw [hr.offCutReal]
   exact holdsAwayFromExcludedPointsWithPowers_of_exponential_sum (PolynomialLawsNearPoint.realWithHeads E) (reads_terms_hyperbolic_real E)
     (hE Heads.binomialSum (by simp) _ rfl) hr
 
 /-- **A rule that writes powers of `sinh` and `cosh` as sums of exponentials holds over ℂ.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_hyperbolic_exponentials {r : CalculusRule}
+theorem holdsOffAllCutsWithHeads_complex_of_hyperbolic_exponentials {r : CalculusRule}
     (hr : IsExponentialSumRewriting Expr.hyperbolicExponentials r) :
-    r.HoldsForAllExponentsWithHeads [Heads.binomialSum] .complex := by
+    r.HoldsOffAllCutsWithHeads [Heads.binomialSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.binomialSum], fun E hE => ?_⟩
   rw [hr.offCutComplex]
   exact holdsAwayFromExcludedPointsWithPowers_of_exponential_sum (PolynomialLawsNearPoint.complexWithHeads E) (reads_terms_hyperbolic_complex E)

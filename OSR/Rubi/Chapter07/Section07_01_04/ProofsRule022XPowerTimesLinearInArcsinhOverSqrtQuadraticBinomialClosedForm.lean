@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_04.StatedRule022
 public import OSR.Toolkit.Hypergeometric3F2Calc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -65,7 +67,7 @@ theorem rubi07_01_04Rule022XPowerTimesLinearInArcsinhOverSqrtQuadraticBinomialCl
     rubi07_01_04Rule022XPowerTimesLinearInArcsinhOverSqrtQuadraticBinomialClosedForm_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)
       (.real (by simp [rubi07_01_04Rule022XPowerTimesLinearInArcsinhOverSqrtQuadraticBinomialClosedForm.heads]) (by simp [rubi07_01_04Rule022XPowerTimesLinearInArcsinhOverSqrtQuadraticBinomialClosedForm.heads]) hE)⟩
 
-theorem rubi07_01_04Rule022XPowerTimesLinearInArcsinhOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_04Rule022XPowerTimesLinearInArcsinhOverSqrtQuadraticBinomialClosedForm.heads rubi07_01_04Rule022XPowerTimesLinearInArcsinhOverSqrtQuadraticBinomialClosedForm .complex :=
+theorem rubi07_01_04Rule022XPowerTimesLinearInArcsinhOverSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_04Rule022XPowerTimesLinearInArcsinhOverSqrtQuadraticBinomialClosedForm.heads rubi07_01_04Rule022XPowerTimesLinearInArcsinhOverSqrtQuadraticBinomialClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_04Rule022XPowerTimesLinearInArcsinhOverSqrtQuadraticBinomialClosedForm.heads, Heads.hypergeometricPFQ, Heads.hypergeometric2F1], fun E hE =>
     rubi07_01_04Rule022XPowerTimesLinearInArcsinhOverSqrtQuadraticBinomialClosedForm_holds_of_laws (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)
       (.complex (by simp [rubi07_01_04Rule022XPowerTimesLinearInArcsinhOverSqrtQuadraticBinomialClosedForm.heads]) (by simp [rubi07_01_04Rule022XPowerTimesLinearInArcsinhOverSqrtQuadraticBinomialClosedForm.heads]) hE)⟩

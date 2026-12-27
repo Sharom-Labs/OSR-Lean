@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRule025
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -34,7 +36,7 @@ theorem rubi04_03_10Rule025LinearPowerTimesTanPowerUnevaluated_holds_of_laws [Ch
 theorem rubi04_03_10Rule025LinearPowerTimesTanPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule025LinearPowerTimesTanPowerUnevaluated.heads rubi04_03_10Rule025LinearPowerTimesTanPowerUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule025LinearPowerTimesTanPowerUnevaluated.heads], fun E _ => rubi04_03_10Rule025LinearPowerTimesTanPowerUnevaluated_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_03_10Rule025LinearPowerTimesTanPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule025LinearPowerTimesTanPowerUnevaluated.heads rubi04_03_10Rule025LinearPowerTimesTanPowerUnevaluated .complex :=
+theorem rubi04_03_10Rule025LinearPowerTimesTanPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule025LinearPowerTimesTanPowerUnevaluated.heads rubi04_03_10Rule025LinearPowerTimesTanPowerUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule025LinearPowerTimesTanPowerUnevaluated.heads], fun E _ => rubi04_03_10Rule025LinearPowerTimesTanPowerUnevaluated_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end

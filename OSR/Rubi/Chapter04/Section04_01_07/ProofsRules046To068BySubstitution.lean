@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedRules006To068
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.FreeFactor
 import OSR.Toolkit.MonomialCarry
@@ -51,7 +53,7 @@ theorem rubi04_01_07Rule046PowerOfBinomialInSinSubstitution_holds_real : Calculu
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule046PowerOfBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule046PowerOfBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_07Rule046PowerOfBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule046PowerOfBinomialInSinSubstitution.heads rubi04_01_07Rule046PowerOfBinomialInSinSubstitution .complex :=
+theorem rubi04_01_07Rule046PowerOfBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule046PowerOfBinomialInSinSubstitution.heads rubi04_01_07Rule046PowerOfBinomialInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule046PowerOfBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule046PowerOfBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -83,7 +85,7 @@ theorem rubi04_01_07Rule049SinPowerTimesPowerOfQuarticBinomialInSinSubstitution_
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule049SinPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule049SinPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_07Rule049SinPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule049SinPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads rubi04_01_07Rule049SinPowerTimesPowerOfQuarticBinomialInSinSubstitution .complex :=
+theorem rubi04_01_07Rule049SinPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule049SinPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads rubi04_01_07Rule049SinPowerTimesPowerOfQuarticBinomialInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule049SinPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule049SinPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -116,7 +118,7 @@ theorem rubi04_01_07Rule050SinPowerTimesPowerOfBinomialInSinSubstitution_holds_r
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule050SinPowerTimesPowerOfBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule050SinPowerTimesPowerOfBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_07Rule050SinPowerTimesPowerOfBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule050SinPowerTimesPowerOfBinomialInSinSubstitution.heads rubi04_01_07Rule050SinPowerTimesPowerOfBinomialInSinSubstitution .complex :=
+theorem rubi04_01_07Rule050SinPowerTimesPowerOfBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule050SinPowerTimesPowerOfBinomialInSinSubstitution.heads rubi04_01_07Rule050SinPowerTimesPowerOfBinomialInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule050SinPowerTimesPowerOfBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule050SinPowerTimesPowerOfBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -151,7 +153,7 @@ theorem rubi04_01_07Rule051SinPowerTimesPowerOfQuarticBinomialInSinSubstitution_
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule051SinPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule051SinPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_07Rule051SinPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule051SinPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads rubi04_01_07Rule051SinPowerTimesPowerOfQuarticBinomialInSinSubstitution .complex :=
+theorem rubi04_01_07Rule051SinPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule051SinPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads rubi04_01_07Rule051SinPowerTimesPowerOfQuarticBinomialInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule051SinPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule051SinPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -188,7 +190,7 @@ theorem rubi04_01_07Rule052SinPowerTimesPowerOfBinomialInSinSubstitution_holds_r
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule052SinPowerTimesPowerOfBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule052SinPowerTimesPowerOfBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_07Rule052SinPowerTimesPowerOfBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule052SinPowerTimesPowerOfBinomialInSinSubstitution.heads rubi04_01_07Rule052SinPowerTimesPowerOfBinomialInSinSubstitution .complex :=
+theorem rubi04_01_07Rule052SinPowerTimesPowerOfBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule052SinPowerTimesPowerOfBinomialInSinSubstitution.heads rubi04_01_07Rule052SinPowerTimesPowerOfBinomialInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule052SinPowerTimesPowerOfBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule052SinPowerTimesPowerOfBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -220,7 +222,7 @@ theorem rubi04_01_07Rule057CosPowerTimesPowerOfBinomialInSinSubstitution_holds_r
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule057CosPowerTimesPowerOfBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule057CosPowerTimesPowerOfBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_07Rule057CosPowerTimesPowerOfBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule057CosPowerTimesPowerOfBinomialInSinSubstitution.heads rubi04_01_07Rule057CosPowerTimesPowerOfBinomialInSinSubstitution .complex :=
+theorem rubi04_01_07Rule057CosPowerTimesPowerOfBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule057CosPowerTimesPowerOfBinomialInSinSubstitution.heads rubi04_01_07Rule057CosPowerTimesPowerOfBinomialInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule057CosPowerTimesPowerOfBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule057CosPowerTimesPowerOfBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -255,7 +257,7 @@ theorem rubi04_01_07Rule058CosPowerTimesPowerOfQuarticBinomialInSinSubstitution_
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule058CosPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule058CosPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_07Rule058CosPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule058CosPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads rubi04_01_07Rule058CosPowerTimesPowerOfQuarticBinomialInSinSubstitution .complex :=
+theorem rubi04_01_07Rule058CosPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule058CosPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads rubi04_01_07Rule058CosPowerTimesPowerOfQuarticBinomialInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule058CosPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule058CosPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -291,7 +293,7 @@ theorem rubi04_01_07Rule059CosPowerTimesPowerOfBinomialInSinSubstitution_holds_r
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule059CosPowerTimesPowerOfBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule059CosPowerTimesPowerOfBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_07Rule059CosPowerTimesPowerOfBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule059CosPowerTimesPowerOfBinomialInSinSubstitution.heads rubi04_01_07Rule059CosPowerTimesPowerOfBinomialInSinSubstitution .complex :=
+theorem rubi04_01_07Rule059CosPowerTimesPowerOfBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule059CosPowerTimesPowerOfBinomialInSinSubstitution.heads rubi04_01_07Rule059CosPowerTimesPowerOfBinomialInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule059CosPowerTimesPowerOfBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule059CosPowerTimesPowerOfBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -324,7 +326,7 @@ theorem rubi04_01_07Rule065TanPowerTimesPowerOfBinomialInSinSubstitution_holds_r
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule065TanPowerTimesPowerOfBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule065TanPowerTimesPowerOfBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_07Rule065TanPowerTimesPowerOfBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule065TanPowerTimesPowerOfBinomialInSinSubstitution.heads rubi04_01_07Rule065TanPowerTimesPowerOfBinomialInSinSubstitution .complex :=
+theorem rubi04_01_07Rule065TanPowerTimesPowerOfBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule065TanPowerTimesPowerOfBinomialInSinSubstitution.heads rubi04_01_07Rule065TanPowerTimesPowerOfBinomialInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule065TanPowerTimesPowerOfBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule065TanPowerTimesPowerOfBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -358,7 +360,7 @@ theorem rubi04_01_07Rule066TanPowerTimesPowerOfQuarticBinomialInSinSubstitution_
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule066TanPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule066TanPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_07Rule066TanPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule066TanPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads rubi04_01_07Rule066TanPowerTimesPowerOfQuarticBinomialInSinSubstitution .complex :=
+theorem rubi04_01_07Rule066TanPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule066TanPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads rubi04_01_07Rule066TanPowerTimesPowerOfQuarticBinomialInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule066TanPowerTimesPowerOfQuarticBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule066TanPowerTimesPowerOfQuarticBinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -426,7 +428,7 @@ theorem rubi04_01_07Rule068TanPowerTimesPowerOfBinomialInSinSubstitutionCorrecte
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule068TanPowerTimesPowerOfBinomialInSinSubstitutionCorrected.heads, rubi04_01_07Rule068TanPowerTimesPowerOfBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule068TanPowerTimesPowerOfBinomialInSinSubstitutionCorrected_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_07Rule068TanPowerTimesPowerOfBinomialInSinSubstitutionCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule068TanPowerTimesPowerOfBinomialInSinSubstitutionCorrected.heads rubi04_01_07Rule068TanPowerTimesPowerOfBinomialInSinSubstitutionCorrected .complex :=
+theorem rubi04_01_07Rule068TanPowerTimesPowerOfBinomialInSinSubstitutionCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule068TanPowerTimesPowerOfBinomialInSinSubstitutionCorrected.heads rubi04_01_07Rule068TanPowerTimesPowerOfBinomialInSinSubstitutionCorrected .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule068TanPowerTimesPowerOfBinomialInSinSubstitutionCorrected.heads, rubi04_01_07Rule068TanPowerTimesPowerOfBinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_07Rule068TanPowerTimesPowerOfBinomialInSinSubstitutionCorrected_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 

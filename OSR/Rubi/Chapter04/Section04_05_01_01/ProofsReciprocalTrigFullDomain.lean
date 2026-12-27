@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_01.StatedOffCutFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.ReciprocalPowerAcrossCut
 import OSR.Toolkit.ReciprocalTrigCutInstances
@@ -23,8 +25,8 @@ def rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain : CalculusRule :=
 noncomputable def rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain.heads : List HeadSemantics := []
 
 set_option maxHeartbeats 800000 in
-theorem rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain.heads rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain .complex := by
+theorem rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain.heads rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain .complex := by
   refine ⟨by simp [rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
@@ -53,6 +55,9 @@ theorem rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain_holds_complex :
   · exact (hasDerivAt_const t (1 : ℂ)).congr_of_eventuallyEq
       (near.mono fun _ ⟨_, _, _, _, _, _, _, _, _, _, h⟩ => h)
   · simp [hfac, hpval]
+
+theorem rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain.heads rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain .complex := .of_off_all_cuts (by decide) rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain_holds_off_all_cuts
 
 noncomputable def reciprocalTrigSample04050101Rule007 (s : String) : ℂ :=
   if s = "c" then ((Real.pi / 4 : ℝ) : ℂ) else if s = "b" then -1 else 1

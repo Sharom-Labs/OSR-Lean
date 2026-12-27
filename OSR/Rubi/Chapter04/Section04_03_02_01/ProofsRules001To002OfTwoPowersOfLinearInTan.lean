@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To021WithProductsOfPowerAndLinearInTan
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.MonomialCarry
 
 @[expose] public section
@@ -74,7 +76,7 @@ theorem rubi04_03_02_01Rule001TwoPowersOfLinearInTanRewriting_holds_of_laws [Cha
 theorem rubi04_03_02_01Rule001TwoPowersOfLinearInTanRewriting_holds_real : rubi04_03_02_01Rule001TwoPowersOfLinearInTanRewriting.HoldsForAllExponents .real :=
   rubi04_03_02_01Rule001TwoPowersOfLinearInTanRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_03_02_01Rule001TwoPowersOfLinearInTanRewriting_holds_complex : rubi04_03_02_01Rule001TwoPowersOfLinearInTanRewriting.HoldsForAllExponents .complex :=
+theorem rubi04_03_02_01Rule001TwoPowersOfLinearInTanRewriting_holds_complex : rubi04_03_02_01Rule001TwoPowersOfLinearInTanRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_02_01Rule001TwoPowersOfLinearInTanRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end
@@ -144,7 +146,7 @@ theorem rubi04_03_02_01Rule002TwoPowersOfLinearInTanSubstitution_holds_of_laws {
           ring))))
       (by ring) (by ring) (by ring) (by ring)
 
-theorem rubi04_03_02_01Rule002TwoPowersOfLinearInTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule002TwoPowersOfLinearInTanSubstitution .complex :=
+theorem rubi04_03_02_01Rule002TwoPowersOfLinearInTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_03_02_01Rule002TwoPowersOfLinearInTanSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_02_01Rule002TwoPowersOfLinearInTanSubstitution_holds_of_laws PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end

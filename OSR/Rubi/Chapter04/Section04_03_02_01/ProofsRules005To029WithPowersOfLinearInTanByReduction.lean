@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules022To042WithTwoPowersOfLinearInTan
 public import OSR.Rubi.Chapter04.Section04_03_03_01.StatedRules001To031
 public import OSR.Rubi.Chapter04.Section04_03_04_02.StatedRules001To023
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_03.Lemmas
 import OSR.Rubi.Chapter04.Section04_03_02_01.Lemmas
 import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To021WithProductsOfPowerAndLinearInTan
@@ -61,7 +63,7 @@ variable [CharZero 𝕜]
 /-- 4.3.2.1 #28 fails over `ℂ`: at `a = c = 1`, `b = i`, `d = e = f = 0`, the integrand is constant
   and the result divides by `f`. -/
 theorem rubi04_03_02_01Rule028TwoPowersOfLinearInTanReduction_not_holds_complex :
-    ¬rubi04_03_02_01Rule028TwoPowersOfLinearInTanReduction.HoldsForAllExponents .complex := by
+    ¬rubi04_03_02_01Rule028TwoPowersOfLinearInTanReduction.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "a" then 1 else if s = "b" then Complex.I else if s = "c"
     then 1 else if s = "m" then -2 else if s = "n" then 1 else 0
@@ -88,7 +90,7 @@ theorem rubi04_03_02_01Rule028TwoPowersOfLinearInTanReduction_not_holds_complex 
 /-- 4.3.2.1 #29 fails over `ℂ`: at `a = c = 1`, `b = i`, `d = e = f = 0`, the integrand is constant
   and the result divides by `f`. -/
 theorem rubi04_03_02_01Rule029TwoPowersOfLinearInTanReduction_not_holds_complex :
-    ¬rubi04_03_02_01Rule029TwoPowersOfLinearInTanReduction.HoldsForAllExponents .complex := by
+    ¬rubi04_03_02_01Rule029TwoPowersOfLinearInTanReduction.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "a" then 1 else if s = "b" then Complex.I else if s = "c"
     then 1 else if s = "m" then 1 else if s = "n" then -2 else 0
@@ -190,7 +192,7 @@ theorem rubi04_03_02_01Rule028TwoPowersOfLinearInTanReductionNondegenerate_holds
   subst eD1 eD2 eD3
   ring
 
-theorem rubi04_03_02_01Rule028TwoPowersOfLinearInTanReductionNondegenerate_holds_complex : rubi04_03_02_01Rule028TwoPowersOfLinearInTanReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_03_02_01Rule028TwoPowersOfLinearInTanReductionNondegenerate_holds_complex : rubi04_03_02_01Rule028TwoPowersOfLinearInTanReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_03_02_01Rule028TwoPowersOfLinearInTanReductionNondegenerate_holds_of_laws InterpretationLaws.complex .complex
 
 /-- `rubi04_03_02_01Rule029TwoPowersOfLinearInTanReduction` where the denominators of the result are not zero. -/
@@ -262,7 +264,7 @@ theorem rubi04_03_02_01Rule029TwoPowersOfLinearInTanReductionNondegenerate_holds
   subst eD1 eD2 eD3 eD4
   ring
 
-theorem rubi04_03_02_01Rule029TwoPowersOfLinearInTanReductionNondegenerate_holds_complex : rubi04_03_02_01Rule029TwoPowersOfLinearInTanReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_03_02_01Rule029TwoPowersOfLinearInTanReductionNondegenerate_holds_complex : rubi04_03_02_01Rule029TwoPowersOfLinearInTanReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
     rubi04_03_02_01Rule029TwoPowersOfLinearInTanReductionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end

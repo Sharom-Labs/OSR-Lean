@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To076
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.MiscellaneousAlgebraic
 public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.WeakerConditions
 
@@ -92,7 +94,7 @@ theorem rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate_holds_of_laws
 theorem rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate_holds_real : rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate.HoldsForAllExponents .real :=
   rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate_holds_complex : rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate_holds_off_all_cuts : rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate.HoldsOffAllCuts .complex :=
   rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -118,8 +120,8 @@ theorem OSR.Rubi.rubi01_04_01Rule034TwoFunctionPowersRewriting_holds_complex_int
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi01_04_01Rule034TwoFunctionPowersRewriting_holds_complex : rubi01_04_01Rule034TwoFunctionPowersRewriting.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate) rfl [(.or (.ne (.var "b") (.int 0)) (.eq (.var "m") (.int 0)))]
+theorem OSR.Rubi.rubi01_04_01Rule034TwoFunctionPowersRewriting_holds_off_all_cuts : rubi01_04_01Rule034TwoFunctionPowersRewriting.HoldsOffAllCuts .complex :=
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate) rfl [(.or (.ne (.var "b") (.int 0)) (.eq (.var "m") (.int 0)))]
     (by simp [rubi01_04_01Rule034TwoFunctionPowersRewriting, rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "m")) (by simp [rubi01_04_01Rule034TwoFunctionPowersRewriting])
@@ -133,10 +135,10 @@ theorem OSR.Rubi.rubi01_04_01Rule034TwoFunctionPowersRewriting_holds_complex : r
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate_holds_complex
+    rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi01_04_01Rule034TwoFunctionPowersRewriting_holds_real : rubi01_04_01Rule034TwoFunctionPowersRewriting.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate) rfl [(.or (.ne (.var "b") (.int 0)) (.eq (.var "m") (.int 0)))]
+theorem OSR.Rubi.rubi01_04_01Rule034TwoFunctionPowersRewriting_holds_real : rubi01_04_01Rule034TwoFunctionPowersRewriting.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate) rfl [(.or (.ne (.var "b") (.int 0)) (.eq (.var "m") (.int 0)))]
     (by simp [rubi01_04_01Rule034TwoFunctionPowersRewriting, rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "m")) (by simp [rubi01_04_01Rule034TwoFunctionPowersRewriting])
@@ -149,7 +151,7 @@ theorem OSR.Rubi.rubi01_04_01Rule034TwoFunctionPowersRewriting_holds_real : rubi
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate_holds_real
+    rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi01_04_01Rule034TwoFunctionPowersRewriting_holds_real_integer_exponents : rubi01_04_01Rule034TwoFunctionPowersRewriting.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_04_01Rule034TwoFunctionPowersRewritingNondegenerate) rfl [(.or (.ne (.var "b") (.int 0)) (.eq (.var "m") (.int 0)))]
@@ -240,7 +242,7 @@ theorem rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewriting_holds_of_laws
 
 theorem rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewriting_holds_real : rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewriting.HoldsForAllExponents .real := rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewriting_holds_complex : rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewriting.HoldsForAllExponents .complex := rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewriting_holds_off_all_cuts : rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewriting.HoldsOffAllCuts .complex := rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting.conditions rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting.body rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting.result rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting.integrals := by
@@ -305,7 +307,7 @@ theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting_holds_of_laws
 
 theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting_holds_real : rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting.HoldsForAllExponents .real := rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting_holds_complex : rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting.HoldsForAllExponents .complex := rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting_holds_off_all_cuts : rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting.HoldsOffAllCuts .complex := rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting.conditions rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting.body rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting.result rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting.integrals := by
@@ -341,7 +343,7 @@ theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting_holds_of_laws
 
 theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting_holds_real : rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting.HoldsForAllExponents .real := rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting_holds_of_laws InterpretationLaws.real
 
-theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting_holds_complex : rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting.HoldsForAllExponents .complex := rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting_holds_off_all_cuts : rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting.HoldsOffAllCuts .complex := rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting_holds_of_laws InterpretationLaws.complex
 
 end
 

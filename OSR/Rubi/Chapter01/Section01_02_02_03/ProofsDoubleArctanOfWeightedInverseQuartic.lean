@@ -99,11 +99,11 @@ private theorem weighted_trinomial_quartic_cuts_thin (E : HeadInterpretation ℂ
       simpa only [div_eq_mul_inv, mul_inv, mul_comm (env "a")⁻¹] using double_arctan_quartic_radicand ha hb hcoef hx
 
 /-- On the remaining complex domain the arctangent chain and both principal roots are valid. -/
-theorem rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads
       rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads
       rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
     ellipticE_allHeadsHaveMeaning_complex (fun E _ => weighted_trinomial_quartic_cuts_thin E) fun E hE env hc t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have R := EllipticRadicandLaws.complex E
@@ -178,9 +178,9 @@ private theorem weighted_trinomial_34_conditions_imply_47 (E : HeadInterpretatio
   exact ⟨fun h0 => by have := h.1.2.2; rw [h0] at this; exact (lt_irrefl _ this),
     h.2.1, h.2.2.2⟩
 
-theorem rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts .complex := by
-  have h := rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_complex
+theorem rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.heads rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts .complex := by
+  have h := rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts
   refine ⟨h.1, fun E hE => ?_⟩
   have h := h.2 E hE
   exact ⟨fun env hc => h.1 env (weighted_trinomial_34_conditions_imply_47 E env hc),
@@ -199,7 +199,7 @@ private theorem weighted_trinomial_arctan_sample_refutes (r : CalculusRule)
     (hc : ∀ E : HeadInterpretation ℂ, ∀ c ∈ r.conditions,
       ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
         (PowerExtension.complexWithHeads E) weightedTrinomialArctanSample c) :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.heads r .complex := by
+    ¬ CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.heads r .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let t : ℂ := 2 * Complex.I
@@ -231,8 +231,8 @@ private theorem weighted_trinomial_arctan_sample_refutes (r : CalculusRule)
 
 /-- At `a = c = 1`, `b = -3`, `d = 1`, `e = -1`, and `x = 2i`, the integrand radicand is `29`,
 but the arctangent radicand is `-3`, on its cut. -/
-theorem rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm_not_holds_complex :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm .complex := by
+theorem rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm_not_holds_off_all_cuts :
+    ¬ CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm .complex := by
   refine weighted_trinomial_arctan_sample_refutes _ ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ fun E => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   norm_num [rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm, weightedTrinomialArctanSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
@@ -242,8 +242,8 @@ theorem rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedFor
 
 /-- At `a = c = 1`, `b = -3`, `d = 1`, `e = -1`, and `x = 2i`, the integrand radicand is `29`,
 but the arctangent radicand is `-3`, on its cut. -/
-theorem rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedForm_not_holds_complex :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedForm .complex := by
+theorem rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedForm_not_holds_off_all_cuts :
+    ¬ CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedForm .complex := by
   refine weighted_trinomial_arctan_sample_refutes _ ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ fun E => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   norm_num [rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedForm, weightedTrinomialArctanSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
@@ -350,11 +350,11 @@ private theorem weighted_binomial_quartic_cuts_thin (E : HeadInterpretation ℂ)
       simpa only [zero_mul, add_zero, div_eq_mul_inv, mul_inv, mul_comm (env "a")⁻¹] using double_arctan_quartic_radicand ha (b := 0) (m := 2⁻¹) (by ring) hcoef hx
 
 /-- On the remaining complex domain the arctangent chain and both principal roots are valid. -/
-theorem rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads
       rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.heads
       rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
     ellipticE_allHeadsHaveMeaning_complex (fun E _ => weighted_binomial_quartic_cuts_thin E) fun E hE env hc t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have R := EllipticRadicandLaws.complex E
@@ -461,44 +461,6 @@ theorem rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm
 /-- With `a = c = d = 1`, `e = -1` and `x = 2i`, the body radicand is 17 and the arctangent radicand is -3. -/
 theorem rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm_not_holds_complex :
     ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm.heads
-      rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm .complex := by
-  intro h
-  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
-  let env := weightedTrinomialArctanSample
-  let t : ℂ := 2 * Complex.I
-  let I := FieldInterpretation.complex.withHeadInterpretation E
-  let P := PowerExtension.complexWithHeads E
-  have K := PowerDerivativeLaws.complexWithHeads E
-  have hc : ∀ c ∈ rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm.conditions,
-      ConditionHoldsWithPowers I P env c := by
-    norm_num [rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm, env, weightedTrinomialArctanSample, I, P, ConditionHoldsWithPowers,
-      DefinedWithPowers, evalWithPowers, K.pow_neg_one, K.pow_two, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
-      show (PowerExtension.complexWithHeads E).pow (1 : ℂ) 4⁻¹ = 1 by change (1 : ℂ) ^ ((4 : ℂ)⁻¹ : ℂ) = 1; simp,
-      PowerExtension.complexWithHeads, Complex.one_mem_slitPlane]
-  have h4 : t ^ 4 = 16 := by dsimp [t]; rw [mul_pow, show Complex.I ^ 4 = (Complex.I ^ 2) ^ 2 by ring, Complex.I_sq]; norm_num
-  have ht : 1 + t ^ 4 ∈ Complex.slitPlane := by rw [h4]; exact Or.inl (by norm_num)
-  have hF : ∀ᶠ x in 𝓝 t, DefinedWithPowers I P (Function.update env "x" x)
-      rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm.body := by
-    filter_upwards [weighted_binomial_arctan_sample_slit_near ht] with x hx
-    norm_num [rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm, env, weightedTrinomialArctanSample, I, P, DefinedWithPowers,
-      evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
-      intValue?_neg_one_complex, intValue?_two_complex, complex_pow4,
-      hx, Heads.sqrt_ne_zero_of_mem_slitPlane hx]
-  have hq : P.pow (1 : ℂ) (4 : ℂ)⁻¹ = 1 := by
-    change (1 : ℂ) ^ ((4 : ℂ)⁻¹ : ℂ) = 1
-    simp
-  have bad := (h.2 E hE env hc t hF).1.self_of_nhds
-  simp [rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm, env, weightedTrinomialArctanSample, DefinedWithPowers,
-    DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, complex_pow4,
-    K.pow_neg_one, K.pow_two, intValue?_neg_one_complex, intValue?_two_complex, show (PowerExtension.complexWithHeads E).pow (1 : ℂ) 4⁻¹ = 1 from hq,
-    FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation] at bad
-  have h2 : t ^ 2 = -4 := by dsimp [t]; rw [mul_pow, Complex.I_sq]; norm_num
-  have hx : 1 + t ^ 2 ∈ Complex.slitPlane := bad.2.2.1.2
-  rw [h2] at hx
-  norm_num [Complex.mem_slitPlane_iff] at hx
-
-theorem rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm_not_holds_with_principal_values :
-    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm.heads
       rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
@@ -638,11 +600,11 @@ private theorem quadratic_denominator_quartic_cuts_thin (E : HeadInterpretation 
       simpa only [div_eq_mul_inv, mul_inv, mul_comm (env "a")⁻¹] using double_arctan_quartic_radicand ha hb hcoef hx
 
 /-- The printed primitive uses the uncombined second-kind derivative on the two-cut domain. -/
-theorem rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormAwayFromBranchCuts_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads
+theorem rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormAwayFromBranchCuts_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads
       rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormAwayFromBranchCuts.heads
       rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative rfl rfl (by decide)
     ellipticE_allHeadsHaveMeaning_complex (fun E _ => quadratic_denominator_quartic_cuts_thin E) fun E hE env hc t hF hC => ?_
   have K := PowerDerivativeLaws.complexWithHeads E
   have R := EllipticRadicandLaws.complex E
@@ -735,25 +697,6 @@ private theorem quadratic_denominator_sample_conditions (E : HeadInterpretation 
 its denominator is nonzero, but the arctangent radicand is `-3`, on the cut. -/
 theorem rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedForm_not_holds_complex :
     ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedForm.heads rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedForm .complex := by
-  intro h
-  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
-  let t : ℂ := 2 * Complex.I
-  have h2 : t ^ 2 = -4 := by dsimp [t]; rw [mul_pow, Complex.I_sq]; norm_num
-  have h4 : t ^ 4 = 16 := by rw [show t ^ 4 = (t ^ 2) ^ 2 by ring, h2]; norm_num
-  have ht : 1 + -3 * t ^ 2 + t ^ 4 ∈ Complex.slitPlane := by rw [h2, h4]; exact Or.inl (by norm_num)
-  have hF := quadratic_denominator_sample_body E (t := t) (by rw [h2]; norm_num) ht
-  have bad := (h.2 E hE quadraticDenominatorArctanSample (quadratic_denominator_sample_conditions E) t hF).1.self_of_nhds
-  have K := PowerDerivativeLaws.complexWithHeads E
-  have hs : ComplexFunctions.sqrt (1 : ℂ) = 1 := by simp [ComplexFunctions.sqrt]
-  norm_num [rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedForm, quadraticDenominatorArctanSample, DefinedWithPowers, DefinedArgumentsWithPowers,
-    evalWithPowers, evalArgumentsWithPowers, K.pow_neg_one, K.pow_two, complex_pow4, hs,
-    FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, intValue?_two_complex] at bad
-  have hx : 1 + t ^ 2 ∈ Complex.slitPlane := bad.2.1
-  rw [h2] at hx
-  norm_num [Complex.mem_slitPlane_iff] at hx
-
-theorem rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedForm_not_holds_with_principal_values :
-    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedForm.heads rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedForm .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let t : ℂ := 2 * Complex.I

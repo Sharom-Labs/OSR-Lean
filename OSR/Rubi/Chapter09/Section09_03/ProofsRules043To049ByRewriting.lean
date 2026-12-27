@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedLocallyConstantFactor
 import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.FactorSlope

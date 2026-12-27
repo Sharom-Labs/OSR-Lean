@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_02.StatedRules001To015
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.SubstitutionDomain
 
@@ -85,7 +87,7 @@ theorem rubi01_03_02Rule008UnsplitGeometricQuotient_holds_real : CalculusRule.Ho
     ⟨rubi01_03_02Rule008UnsplitGeometricQuotient_excluded_points_isolated (InterpretationLawsNearPoint.realWithHeads E),
       rubi01_03_02Rule008UnsplitGeometricQuotient_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)⟩⟩
 
-theorem rubi01_03_02Rule008UnsplitGeometricQuotient_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule008UnsplitGeometricQuotient.heads rubi01_03_02Rule008UnsplitGeometricQuotient .complex :=
+theorem rubi01_03_02Rule008UnsplitGeometricQuotient_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule008UnsplitGeometricQuotient.heads rubi01_03_02Rule008UnsplitGeometricQuotient .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [rubi01_03_02Rule008UnsplitGeometricQuotient.heads, AllHeadsHaveMeaning], fun E _ =>
     ⟨rubi01_03_02Rule008UnsplitGeometricQuotient_excluded_points_isolated (InterpretationLawsNearPoint.complexWithHeads E),
       rubi01_03_02Rule008UnsplitGeometricQuotient_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)⟩⟩
@@ -140,7 +142,7 @@ theorem rubi01_03_02Rule009UnsplitGeometricQuotient_holds_real : CalculusRule.Ho
     ⟨rubi01_03_02Rule009UnsplitGeometricQuotient_excluded_points_isolated (InterpretationLawsNearPoint.realWithHeads E),
       rubi01_03_02Rule009UnsplitGeometricQuotient_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)⟩⟩
 
-theorem rubi01_03_02Rule009UnsplitGeometricQuotient_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule009UnsplitGeometricQuotient.heads rubi01_03_02Rule009UnsplitGeometricQuotient .complex :=
+theorem rubi01_03_02Rule009UnsplitGeometricQuotient_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule009UnsplitGeometricQuotient.heads rubi01_03_02Rule009UnsplitGeometricQuotient .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [rubi01_03_02Rule009UnsplitGeometricQuotient.heads, AllHeadsHaveMeaning], fun E _ =>
     ⟨rubi01_03_02Rule009UnsplitGeometricQuotient_excluded_points_isolated (InterpretationLawsNearPoint.complexWithHeads E),
       rubi01_03_02Rule009UnsplitGeometricQuotient_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)⟩⟩

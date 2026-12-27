@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_01.ProofsRules008To009WithPowersOfQuadraticBinomial
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_02.Lemmas
 import OSR.Rubi.Chapter01.Section01_01_02_01.Lemmas.IntegerExponentFromDomain -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.Toolkit.Algebraic
@@ -121,7 +123,7 @@ theorem rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluated_holds_of_laws (I
 theorem rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluated_holds_real : rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluated.HoldsForAllExponents .real :=
   rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluated_holds_complex : rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluated_holds_complex : rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -157,12 +159,12 @@ theorem rubi01_01_02_01Rule005QuadraticBinomialPowerReductionCopy_holds_of_laws 
   subst hz hs
   ring
 
-theorem rubi01_01_02_01Rule005QuadraticBinomialPowerReduction_holds_real : rubi01_01_02_01Rule005QuadraticBinomialPowerReduction.HoldsForAllExponents .real := by
-  show rubi01_01_02_01Rule005QuadraticBinomialPowerReductionCopy.HoldsForAllExponents .real
+theorem rubi01_01_02_01Rule005QuadraticBinomialPowerReduction_holds_real : rubi01_01_02_01Rule005QuadraticBinomialPowerReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <| by
+  show rubi01_01_02_01Rule005QuadraticBinomialPowerReductionCopy.HoldsOffAllCuts .real
   exact rubi01_01_02_01Rule005QuadraticBinomialPowerReductionCopy_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section01_01_02.real_exponent_ne_zero_of_order_condition
 
-theorem rubi01_01_02_01Rule005QuadraticBinomialPowerReduction_holds_complex : rubi01_01_02_01Rule005QuadraticBinomialPowerReduction.HoldsForAllExponents .complex := by
-  show rubi01_01_02_01Rule005QuadraticBinomialPowerReductionCopy.HoldsForAllExponents .complex
+theorem rubi01_01_02_01Rule005QuadraticBinomialPowerReduction_holds_complex : rubi01_01_02_01Rule005QuadraticBinomialPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
+  show rubi01_01_02_01Rule005QuadraticBinomialPowerReductionCopy.HoldsOffAllCuts .complex
   exact rubi01_01_02_01Rule005QuadraticBinomialPowerReductionCopy_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_ne_of_pos_and_ne_of_lt_neg_one
 
 /-- 1.1.2.1 #2: at `a = 0`, `b = 1` and `x = 1` the integrand is a power of `1`, but the result
@@ -191,7 +193,7 @@ theorem rubi01_01_02_01Rule002OneOverQuadraticBinomialToThreeHalvesClosedForm_no
 
 /-- The same constants over `ℂ`. -/
 theorem rubi01_01_02_01Rule002OneOverQuadraticBinomialToThreeHalvesClosedForm_not_holds_complex :
-    ¬rubi01_01_02_01Rule002OneOverQuadraticBinomialToThreeHalvesClosedForm.HoldsForAllExponents .complex := by
+    ¬rubi01_01_02_01Rule002OneOverQuadraticBinomialToThreeHalvesClosedForm.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "a" then 0 else 1
   have hcs : ∀ c ∈ rubi01_01_02_01Rule002OneOverQuadraticBinomialToThreeHalvesClosedForm.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c := by
@@ -245,7 +247,7 @@ theorem rubi01_01_02_01Rule003QuadraticBinomialPowerReduction_not_holds_real :
 
 /-- The same constants over `ℂ`. -/
 theorem rubi01_01_02_01Rule003QuadraticBinomialPowerReduction_not_holds_complex :
-    ¬rubi01_01_02_01Rule003QuadraticBinomialPowerReduction.HoldsForAllExponents .complex := by
+    ¬rubi01_01_02_01Rule003QuadraticBinomialPowerReduction.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "a" then 0 else if s = "p" then -5 / 2 else 1
   have hcs : ∀ c ∈ rubi01_01_02_01Rule003QuadraticBinomialPowerReduction.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c := by

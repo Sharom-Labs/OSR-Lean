@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedRules001To076
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
@@ -352,9 +354,11 @@ theorem rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate_h
 theorem rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate_holds_real : rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate.HoldsForAllExponents .real :=
   rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate_holds_complex : rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate_holds_off_all_cuts : rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
+
+theorem rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate_holds_complex : rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -381,8 +385,8 @@ theorem OSR.Rubi.rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction_holds
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
     rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction_holds_complex : rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "f")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.var "a") (.var "b"))) (.int 0))]
+theorem OSR.Rubi.rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction_holds_complex : rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "f")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.var "a") (.var "b"))) (.int 0))]
     (by simp [rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction, rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.var "a") (.var "b")) (.int 0)) (by simp [rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction])
@@ -398,10 +402,10 @@ theorem OSR.Rubi.rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction_holds
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate_holds_complex
+    rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction_holds_real : rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "f")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.var "a") (.var "b"))) (.int 0))]
+theorem OSR.Rubi.rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction_holds_real : rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "f")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.var "a") (.var "b"))) (.int 0))]
     (by simp [rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction, rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate]) (by
       intro env h
       have h0 := h (.ne (.app2 .add (.var "a") (.var "b")) (.int 0)) (by simp [rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction])
@@ -416,7 +420,7 @@ theorem OSR.Rubi.rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction_holds
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate_holds_real
+    rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction_holds_real_integer_exponents : rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_01_07Rule016PowerOfQuadraticBinomialInSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "f")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.var "a") (.var "b"))) (.int 0))]

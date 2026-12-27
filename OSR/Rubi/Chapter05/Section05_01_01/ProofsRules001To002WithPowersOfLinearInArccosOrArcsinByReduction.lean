@@ -2,9 +2,11 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_01.StatedRules001To006
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.InverseSine
 
 @[expose] public section
@@ -189,7 +191,7 @@ theorem rubi05_01_01Rule001PowerOfLinearInArcsinReduction_holds_of_laws (I : Fie
 theorem rubi05_01_01Rule001PowerOfLinearInArcsinReduction_holds_real : rubi05_01_01Rule001PowerOfLinearInArcsinReduction.HoldsForAllExponents .real :=
   rubi05_01_01Rule001PowerOfLinearInArcsinReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real StrictOrderLaws.real
 
-theorem rubi05_01_01Rule001PowerOfLinearInArcsinReduction_holds_complex : rubi05_01_01Rule001PowerOfLinearInArcsinReduction.HoldsForAllExponents .complex :=
+theorem rubi05_01_01Rule001PowerOfLinearInArcsinReduction_holds_complex : rubi05_01_01Rule001PowerOfLinearInArcsinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_01_01Rule001PowerOfLinearInArcsinReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex StrictOrderLaws.complex
 
 omit [CharZero 𝕜] in
@@ -248,7 +250,7 @@ theorem rubi05_01_01Rule002PowerOfLinearInArccosReduction_holds_of_laws (I : Fie
 theorem rubi05_01_01Rule002PowerOfLinearInArccosReduction_holds_real : rubi05_01_01Rule002PowerOfLinearInArccosReduction.HoldsForAllExponents .real :=
   rubi05_01_01Rule002PowerOfLinearInArccosReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real StrictOrderLaws.real
 
-theorem rubi05_01_01Rule002PowerOfLinearInArccosReduction_holds_complex : rubi05_01_01Rule002PowerOfLinearInArccosReduction.HoldsForAllExponents .complex :=
+theorem rubi05_01_01Rule002PowerOfLinearInArccosReduction_holds_complex : rubi05_01_01Rule002PowerOfLinearInArccosReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi05_01_01Rule002PowerOfLinearInArccosReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex StrictOrderLaws.complex
 
 end

@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_02.StatedRules051To055OfFresnelSAndFresnelCOfLinearInLog
 public import OSR.Toolkit.ErrorIntegrals
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCutLogarithm
@@ -150,16 +152,16 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- `rubi08_02Rule051FresnelSOfLinearInLogOfXPowerReduction` over ℂ, off the branch cuts. -/
-theorem rubi08_02Rule051FresnelSOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule051FresnelSOfLinearInLogOfXPowerReduction.heads rubi08_02Rule051FresnelSOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_02Rule051FresnelSOfLinearInLogOfXPowerReduction.heads, Heads.fresnelS])
+theorem rubi08_02Rule051FresnelSOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule051FresnelSOfLinearInLogOfXPowerReduction.heads rubi08_02Rule051FresnelSOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_02Rule051FresnelSOfLinearInLogOfXPowerReduction.heads, Heads.fresnelS])
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_02Rule051FresnelSOfLinearInLogOfXPowerReduction]) (by simp [rubi08_02Rule051FresnelSOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let H := FresnelSHeadHasItsMeaning.complex (by simp [rubi08_02Rule051FresnelSOfLinearInLogOfXPowerReduction.heads]) hE
       rubi08_02Rule051FresnelSOfLinearInLogOfXPowerReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (LogDerivativeLaws.complex_away_from_log_cut E) ⟨H.head, H.dom, H.deriv⟩
 
 /-- `rubi08_02Rule052FresnelCOfLinearInLogOfXPowerReduction` over ℂ, off the branch cuts. -/
-theorem rubi08_02Rule052FresnelCOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule052FresnelCOfLinearInLogOfXPowerReduction.heads rubi08_02Rule052FresnelCOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_02Rule052FresnelCOfLinearInLogOfXPowerReduction.heads, Heads.fresnelC])
+theorem rubi08_02Rule052FresnelCOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule052FresnelCOfLinearInLogOfXPowerReduction.heads rubi08_02Rule052FresnelCOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_02Rule052FresnelCOfLinearInLogOfXPowerReduction.heads, Heads.fresnelC])
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_02Rule052FresnelCOfLinearInLogOfXPowerReduction]) (by simp [rubi08_02Rule052FresnelCOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let L := InterpretationLaws.complex_away_from_log_cut E
@@ -167,8 +169,8 @@ theorem rubi08_02Rule052FresnelCOfLinearInLogOfXPowerReduction_holds_complex : C
       rubi08_02Rule052FresnelCOfLinearInLogOfXPowerReduction_holds_of_laws L.pow (LogDerivativeLaws.complex_away_from_log_cut E) ⟨H.head, H.dom, H.deriv⟩
 
 /-- `rubi08_02Rule054XPowerTimesFresnelSOfLinearInLogOfXPowerReduction` over ℂ, off the branch cuts. -/
-theorem rubi08_02Rule054XPowerTimesFresnelSOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule054XPowerTimesFresnelSOfLinearInLogOfXPowerReduction.heads rubi08_02Rule054XPowerTimesFresnelSOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_02Rule054XPowerTimesFresnelSOfLinearInLogOfXPowerReduction.heads, Heads.fresnelS])
+theorem rubi08_02Rule054XPowerTimesFresnelSOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule054XPowerTimesFresnelSOfLinearInLogOfXPowerReduction.heads rubi08_02Rule054XPowerTimesFresnelSOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_02Rule054XPowerTimesFresnelSOfLinearInLogOfXPowerReduction.heads, Heads.fresnelS])
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_02Rule054XPowerTimesFresnelSOfLinearInLogOfXPowerReduction]) (by simp [rubi08_02Rule054XPowerTimesFresnelSOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let L := InterpretationLaws.complex_away_from_log_cut E
@@ -176,8 +178,8 @@ theorem rubi08_02Rule054XPowerTimesFresnelSOfLinearInLogOfXPowerReduction_holds_
       rubi08_02Rule054XPowerTimesFresnelSOfLinearInLogOfXPowerReduction_holds_of_laws L.pow (LogDerivativeLaws.complex_away_from_log_cut E) ⟨H.head, H.dom, H.deriv⟩
 
 /-- `rubi08_02Rule055XPowerTimesFresnelCOfLinearInLogOfXPowerReduction` over ℂ, off the branch cuts. -/
-theorem rubi08_02Rule055XPowerTimesFresnelCOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule055XPowerTimesFresnelCOfLinearInLogOfXPowerReduction.heads rubi08_02Rule055XPowerTimesFresnelCOfLinearInLogOfXPowerReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_02Rule055XPowerTimesFresnelCOfLinearInLogOfXPowerReduction.heads, Heads.fresnelC])
+theorem rubi08_02Rule055XPowerTimesFresnelCOfLinearInLogOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule055XPowerTimesFresnelCOfLinearInLogOfXPowerReduction.heads rubi08_02Rule055XPowerTimesFresnelCOfLinearInLogOfXPowerReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi08_02Rule055XPowerTimesFresnelCOfLinearInLogOfXPowerReduction.heads, Heads.fresnelC])
     (fun E _ => branchCutsAreThin_mul_pow (by decide) (by decide) (by simp [rubi08_02Rule055XPowerTimesFresnelCOfLinearInLogOfXPowerReduction]) (by simp [rubi08_02Rule055XPowerTimesFresnelCOfLinearInLogOfXPowerReduction])
       (by decide) (by decide))
     fun E hE => let L := InterpretationLaws.complex_away_from_log_cut E

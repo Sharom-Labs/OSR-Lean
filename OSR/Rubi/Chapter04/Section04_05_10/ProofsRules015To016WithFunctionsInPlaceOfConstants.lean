@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_10.StatedRules015To016WithFunctionsInPlaceOfConstants
 public import OSR.Toolkit.RewrittenFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,19 +18,19 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi04_05_10Rule015LinearPowerTimesPowerOfLinearInSecUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_10Rule015LinearPowerTimesPowerOfLinearInSecUnevaluatedFunctionVariables.heads
-    rubi04_05_10Rule015LinearPowerTimesPowerOfLinearInSecUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi04_05_10Rule015LinearPowerTimesPowerOfLinearInSecUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi04_05_10Rule015LinearPowerTimesPowerOfLinearInSecUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_10Rule015LinearPowerTimesPowerOfLinearInSecUnevaluatedFunctionVariables.heads
-    rubi04_05_10Rule015LinearPowerTimesPowerOfLinearInSecUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi04_05_10Rule015LinearPowerTimesPowerOfLinearInSecUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi04_05_10Rule016LinearPowerTimesPowerOfLinearInCscUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_10Rule016LinearPowerTimesPowerOfLinearInCscUnevaluatedFunctionVariables.heads
-    rubi04_05_10Rule016LinearPowerTimesPowerOfLinearInCscUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi04_05_10Rule016LinearPowerTimesPowerOfLinearInCscUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi04_05_10Rule016LinearPowerTimesPowerOfLinearInCscUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_10Rule016LinearPowerTimesPowerOfLinearInCscUnevaluatedFunctionVariables.heads
-    rubi04_05_10Rule016LinearPowerTimesPowerOfLinearInCscUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi04_05_10Rule016LinearPowerTimesPowerOfLinearInCscUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 end OSR.Rubi

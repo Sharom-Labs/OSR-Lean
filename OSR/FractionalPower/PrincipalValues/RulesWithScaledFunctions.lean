@@ -11,8 +11,8 @@ import OSR.FractionalPower.PrincipalValues.Transfer
 
 A function variable such as `u(x)` cannot be multiplied by a number the way a parameter can.  `r.withFactors L` is the rule `r` with `c * u(…)`
 in place of `u(…)`, for new parameters `c`.  The old theorem of `r` gives that of `r.withFactors L`, because it holds for every reading of `u`
-(`holdsForAllExponentsWithHeads_withFactors`).  The new statement of `r.withFactors L` gives that of `r`, with 1 for every new parameter
-(`holdsWithPrincipalValuesWithHeads_of_withFactors`).  In between, the new parameters can have weights.
+(`holdsOffAllCutsWithHeads_withFactors`).  The new statement of `r.withFactors L` gives that of `r`, with 1 for every new parameter
+(`holdsForAllExponentsWithHeads_of_withFactors`).  In between, the new parameters can have weights.
 -/
 
 namespace OSR.FractionalPower
@@ -253,9 +253,9 @@ theorem conditions_of_canHaveFactors {L : List (String × String)} {r : Calculus
   exact List.all_eq_true.1 hr.1.1.1.1.2
 
 /-- **The old theorem with factors.**  It holds for every reading of a function variable, so also for a number times that reading. -/
-theorem holdsForAllExponentsWithHeads_withFactors {hs : List HeadSemantics} {r : CalculusRule} (L : List (String × String))
-    (hr : r.canHaveFactors L = true) (h : r.HoldsForAllExponentsWithHeads hs .complex) :
-    (r.withFactors L).HoldsForAllExponentsWithHeads hs .complex := by
+theorem holdsOffAllCutsWithHeads_withFactors {hs : List HeadSemantics} {r : CalculusRule} (L : List (String × String))
+    (hr : r.canHaveFactors L = true) (h : r.HoldsOffAllCutsWithHeads hs .complex) :
+    (r.withFactors L).HoldsOffAllCutsWithHeads hs .complex := by
   refine ⟨h.1, fun E hE => ?_⟩
   refine holdsOffBranchCutsWithPowers_iff.2 ((holdsOnDomainOffBranchCuts_iff_forall (r := r.withFactors L) (shape_of_canHaveFactors (r := r) hr)).2
     fun env hc => ?_)
@@ -270,9 +270,9 @@ theorem holdsForAllExponentsWithHeads_withFactors {hs : List HeadSemantics} {r :
   exact hc _ (List.mem_map_of_mem hm)
 
 /-- **Principal values without the factors.** -/
-theorem holdsWithPrincipalValuesWithHeads_of_withFactors {hs : List HeadSemantics} {r : CalculusRule} (L : List (String × String))
-    (hr : r.canHaveFactors L = true) (h : (r.withFactors L).HoldsWithPrincipalValuesWithHeads hs .complex) :
-    r.HoldsWithPrincipalValuesWithHeads hs .complex := by
+theorem holdsForAllExponentsWithHeads_of_withFactors {hs : List HeadSemantics} {r : CalculusRule} (L : List (String × String))
+    (hr : r.canHaveFactors L = true) (h : (r.withFactors L).HoldsForAllExponentsWithHeads hs .complex) :
+    r.HoldsForAllExponentsWithHeads hs .complex := by
   refine ⟨h.1, fun E hE => (holdsOnDomainOffBranchCuts_iff_forall (shape_of_canHaveFactors hr)).2 fun env hc => ?_⟩
   have hV : ∀ q ∈ L, q.2 ∉ r.varyingVariables := fun q hq hm => by
     simp only [CalculusRule.canHaveFactors, Bool.and_eq_true] at hr
@@ -293,12 +293,12 @@ theorem holdsWithPrincipalValuesWithHeads_of_withFactors {hs : List HeadSemantic
   rwa [scaleFunctions_one] at this
 
 /-- **A rule with principal values from its old theorem, with weights for its function variables.** -/
-theorem holdsWithPrincipalValuesWithHeads_of_rotated_functions {hs : List HeadSemantics} {r : CalculusRule} (L : List (String × String))
-    (ex : List String) (ω : List (String × Weight)) (h : r.HoldsForAllExponentsWithHeads hs .complex) (hL : r.canHaveFactors L = true)
+theorem holdsForAllExponentsWithHeads_of_rotated_functions {hs : List HeadSemantics} {r : CalculusRule} (L : List (String × String))
+    (ex : List String) (ω : List (String × Weight)) (h : r.HoldsOffAllCutsWithHeads hs .complex) (hL : r.canHaveFactors L = true)
     (hr : (r.withFactors L).canUseRotatedParameters ex ω = true) (hcut : (r.withFactors L).cutsStay ex ω = true)
-    (hex : r.excluded = [] ∨ r.excluded = [.var r.x]) : r.HoldsWithPrincipalValuesWithHeads hs .complex :=
-  holdsWithPrincipalValuesWithHeads_of_withFactors L hL
-    (holdsWithPrincipalValuesWithHeads_of_rotated ex ω (holdsForAllExponentsWithHeads_withFactors L hL h) hr (.inl hcut)
+    (hex : r.excluded = [] ∨ r.excluded = [.var r.x]) : r.HoldsForAllExponentsWithHeads hs .complex :=
+  holdsForAllExponentsWithHeads_of_withFactors L hL
+    (holdsForAllExponentsWithHeads_of_rotated ex ω (holdsOffAllCutsWithHeads_withFactors L hL h) hr (.inl hcut)
       (hex.imp (fun h => by simp [CalculusRule.withFactors, h]) fun h => by simp [CalculusRule.withFactors, h, Expr.withFactors]))
 
 end OSR.FractionalPower

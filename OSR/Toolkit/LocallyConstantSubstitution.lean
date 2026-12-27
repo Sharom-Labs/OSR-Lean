@@ -134,14 +134,14 @@ theorem InterpretationLaws.isolated_of_zeros {𝕜 : Type} [RCLike 𝕜] {I : Fi
   exact h5 h6
 
 /-- A substitution rule that leaves out the zeros of `p`. -/
-theorem holdsForAllExponentsWithHeads_substitution_away_from_zeros {hs : List HeadSemantics} {r : CalculusRule} {p : Expr}
+theorem holdsOffAllCutsWithHeads_substitution_away_from_zeros {hs : List HeadSemantics} {r : CalculusRule} {p : Expr}
     (hr : r.shape = .antiderivSubst ∧ r.x = "x" ∧ r.excluded = [p])
     (h : ∀ {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}, InterpretationLaws I P → NonzeroDerivativeMapsAreOpen 𝕜 →
       ExcludedPointsAreIsolatedForAllExponents I P "x" r.conditions r.body [p] ∧
         SubstitutionHoldsForAllExponents I P "x" r.conditions (undefinedAtZerosOf r.body [p]) r.result r.integrals
           r.substs) :
-    (AllHeadsHaveMeaning HeadSemantics.real hs → r.offCutReal = [] → CalculusRule.HoldsForAllExponentsWithHeads hs r .real) ∧
-      (AllHeadsHaveMeaning HeadSemantics.complex hs → r.offCutComplex = [] → CalculusRule.HoldsForAllExponentsWithHeads hs r .complex) := by
+    (AllHeadsHaveMeaning HeadSemantics.real hs → r.offCutReal = [] → CalculusRule.HoldsOffAllCutsWithHeads hs r .real) ∧
+      (AllHeadsHaveMeaning HeadSemantics.complex hs → r.offCutComplex = [] → CalculusRule.HoldsOffAllCutsWithHeads hs r .complex) := by
   obtain ⟨h1, h2, h3⟩ := hr
   refine ⟨fun hsup h4 => ⟨hsup, fun E _ => ?_⟩, fun hsup h4 => ⟨hsup, fun E _ => ?_⟩⟩
   · rw [h4]
@@ -151,15 +151,15 @@ theorem holdsForAllExponentsWithHeads_substitution_away_from_zeros {hs : List He
     simp only [CalculusRule.HoldsOffBranchCutsWithPowers, CalculusRule.HoldsAwayFromExcludedPointsWithPowers, CalculusRule.HoldsForIntegrandWithPowers, h1, h2, h3]
     exact h (InterpretationLaws.complexWithHeads E) nonzeroDerivativeMapsAreOpen_complex
 
-/-- `holdsForAllExponentsWithHeads_reduction_off_branch_cuts` for a rule with a substitution. -/
-theorem holdsForAllExponentsWithHeads_substitution_off_cuts_without_excluded {hs : List HeadSemantics} {r : CalculusRule} {e : Expr} {es : List Expr}
+/-- `holdsOffAllCutsWithHeads_reduction_off_branch_cuts` for a rule with a substitution. -/
+theorem holdsOffAllCutsWithHeads_substitution_off_cuts_without_excluded {hs : List HeadSemantics} {r : CalculusRule} {e : Expr} {es : List Expr}
     (hr : r.shape = .antiderivSubst ∧ r.x = "x" ∧ r.offCutComplex = e :: es ∧ r.excluded = [])
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
       r.conditions r.body (e :: es))
     (h : ∀ E : HeadInterpretation ℂ, SubstitutionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
       r.conditions (undefinedAtZerosOf (undefinedOnBranchCutsOf r.body (e :: es)) []) r.result r.integrals r.substs) :
-    CalculusRule.HoldsForAllExponentsWithHeads hs r .complex := by
+    CalculusRule.HoldsOffAllCutsWithHeads hs r .complex := by
   obtain ⟨h1, h2, h3, h4⟩ := hr
   refine ⟨hsup, fun E _ => ?_⟩
   rw [h3]

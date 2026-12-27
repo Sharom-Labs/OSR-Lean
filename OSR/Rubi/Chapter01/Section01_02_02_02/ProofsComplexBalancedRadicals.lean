@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnreleasedRules024To027AndVersion4_16Rules001To015
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules026To041AndVersion4_16Rules001To005OfXPower -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BalancedRootFactors
 import OSR.Toolkit.SubstitutionDomain
 
@@ -16,7 +18,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 /-- Instance: `a = 1`, `c = -1`, `b = 1`, at `x = 1/2`. -/
 theorem rubi01_02_02_02Rule034XSquaredOverSqrtQuarticTrinomialRewriting_holds_complex :
-    rubi01_02_02_02Rule034XSquaredOverSqrtQuarticTrinomialRewriting.HoldsForAllExponents .complex := by
+    rubi01_02_02_02Rule034XSquaredOverSqrtQuarticTrinomialRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   let I := FieldInterpretation.complex
   let L := InterpretationLaws.complex
   let N := InterpretationLawsNearPoint.complex

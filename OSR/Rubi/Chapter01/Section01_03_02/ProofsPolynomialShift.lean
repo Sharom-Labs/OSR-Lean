@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_02.StatedRules004To005
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseSubstitution
 import OSR.Toolkit.LinearCombinationPolynomials
@@ -44,7 +46,7 @@ theorem rubi01_03_02Rule004PolynomialTimesQuarticPowerSubstitution_holds_real : 
     fun E hE => rubi01_03_02Rule004PolynomialTimesQuarticPowerSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_03_02Rule004PolynomialTimesQuarticPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_03_02Rule004PolynomialTimesQuarticPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule004PolynomialTimesQuarticPowerSubstitution.heads rubi01_03_02Rule004PolynomialTimesQuarticPowerSubstitution .complex :=
+theorem rubi01_03_02Rule004PolynomialTimesQuarticPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule004PolynomialTimesQuarticPowerSubstitution.heads rubi01_03_02Rule004PolynomialTimesQuarticPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_02Rule004PolynomialTimesQuarticPowerSubstitution.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_03_02Rule004PolynomialTimesQuarticPowerSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_03_02Rule004PolynomialTimesQuarticPowerSubstitution.heads]) _ rfl)⟩
@@ -73,7 +75,7 @@ theorem rubi01_03_02Rule005PolynomialTimesQuarticPowerSubstitution_holds_real : 
     fun E hE => rubi01_03_02Rule005PolynomialTimesQuarticPowerSubstitution_holds_of_laws (InterpretationLaws.realWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_03_02Rule005PolynomialTimesQuarticPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_03_02Rule005PolynomialTimesQuarticPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule005PolynomialTimesQuarticPowerSubstitution.heads rubi01_03_02Rule005PolynomialTimesQuarticPowerSubstitution .complex :=
+theorem rubi01_03_02Rule005PolynomialTimesQuarticPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule005PolynomialTimesQuarticPowerSubstitution.heads rubi01_03_02Rule005PolynomialTimesQuarticPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_02Rule005PolynomialTimesQuarticPowerSubstitution.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_03_02Rule005PolynomialTimesQuarticPowerSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_03_02Rule005PolynomialTimesQuarticPowerSubstitution.heads]) _ rfl)⟩

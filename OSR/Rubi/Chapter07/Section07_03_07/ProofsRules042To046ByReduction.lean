@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules035To042OfLinearPowerTimesArctanhOrArccothOfLinearInTanhOrCoth
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules043To050OfArctanhOrArccothOfTanOrCot
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanhByParts
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.ReductionTwoIntegrals
@@ -56,7 +58,7 @@ theorem rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReduction_holds_
 theorem rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReduction.heads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReduction.heads], fun E _ => rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) two_ne_zero⟩
 
-theorem rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReduction.heads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReduction .complex :=
+theorem rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReduction.heads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReduction.heads], fun E _ => rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) two_ne_zero⟩
 
 theorem rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFrom07_03_04_holds_of_laws (L : InterpretationLaws I P) (F : TrigAndExpLaws I) (A : InverseFunctionDerivativeLaws I) (two : (2 : 𝕜) ≠ 0) :
@@ -89,7 +91,7 @@ theorem rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFro
 theorem rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFrom07_03_04_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFrom07_03_04.heads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFrom07_03_04 .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFrom07_03_04.heads], fun E _ => rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFrom07_03_04_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) two_ne_zero⟩
 
-theorem rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFrom07_03_04_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFrom07_03_04.heads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFrom07_03_04 .complex :=
+theorem rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFrom07_03_04_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFrom07_03_04.heads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFrom07_03_04 .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFrom07_03_04.heads], fun E _ => rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionCopyFrom07_03_04_holds_of_laws (InterpretationLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) two_ne_zero⟩
 
 theorem rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCopy_holds_of_laws (L : InterpretationLaws I P) (F : TrigAndExpLaws I) (A : InverseFunctionDerivativeLaws I) (two : (2 : 𝕜) ≠ 0) :
@@ -122,7 +124,7 @@ theorem rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCop
 theorem rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCopy_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCopy.heads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCopy .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCopy.heads], fun E _ => rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCopy_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) two_ne_zero⟩
 
-theorem rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCopy_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCopy.heads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCopy .complex :=
+theorem rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCopy_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCopy.heads rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCopy .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCopy.heads], fun E _ => rubi07_03_07Rule042LinearPowerTimesArccothOfLinearInCothReductionListCopy_holds_of_laws (InterpretationLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) two_ne_zero⟩
 
 theorem rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04_holds_of_laws (L : InterpretationLaws I P) (F : TrigAndExpLaws I) (A : InverseFunctionDerivativeLaws I) :
@@ -146,12 +148,14 @@ theorem rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04_holds_of_laws (
 theorem rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04.heads rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04 .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04.heads], fun E _ => rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04.heads rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04 .complex :=
+theorem rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04.heads rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04 .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04.heads], fun E _ => rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04_holds_of_laws (InterpretationLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
+
+theorem rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04.heads rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04 .complex := .of_off_all_cuts (by decide) rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04_holds_off_all_cuts
 
 theorem rubi07_03_07Rule043ArctanhOfTanReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule043ArctanhOfTanReduction.heads rubi07_03_07Rule043ArctanhOfTanReduction .real := rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04_holds_real
 
-theorem rubi07_03_07Rule043ArctanhOfTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule043ArctanhOfTanReduction.heads rubi07_03_07Rule043ArctanhOfTanReduction .complex := rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04_holds_complex
+theorem rubi07_03_07Rule043ArctanhOfTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule043ArctanhOfTanReduction.heads rubi07_03_07Rule043ArctanhOfTanReduction .complex := .of_off_all_cuts (by decide) <| rubi07_03_07Rule043ArctanhOfTanReductionCopyFrom07_03_04_holds_off_all_cuts
 
 theorem rubi07_03_07Rule044ArccothOfTanReduction_holds_of_laws (L : InterpretationLaws I P) (F : TrigAndExpLaws I) (A : InverseFunctionDerivativeLaws I) :
     ReductionHoldsForAllExponents I P rubi07_03_07Rule044ArccothOfTanReduction.x rubi07_03_07Rule044ArccothOfTanReduction.conditions rubi07_03_07Rule044ArccothOfTanReduction.body rubi07_03_07Rule044ArccothOfTanReduction.result rubi07_03_07Rule044ArccothOfTanReduction.integrals := by
@@ -174,7 +178,7 @@ theorem rubi07_03_07Rule044ArccothOfTanReduction_holds_of_laws (L : Interpretati
 theorem rubi07_03_07Rule044ArccothOfTanReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule044ArccothOfTanReduction.heads rubi07_03_07Rule044ArccothOfTanReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule044ArccothOfTanReduction.heads], fun E _ => rubi07_03_07Rule044ArccothOfTanReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_03_07Rule044ArccothOfTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule044ArccothOfTanReduction.heads rubi07_03_07Rule044ArccothOfTanReduction .complex :=
+theorem rubi07_03_07Rule044ArccothOfTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule044ArccothOfTanReduction.heads rubi07_03_07Rule044ArccothOfTanReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule044ArccothOfTanReduction.heads], fun E _ => rubi07_03_07Rule044ArccothOfTanReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
 
 theorem rubi07_03_07Rule045ArctanhOfCotReduction_holds_of_laws (L : InterpretationLaws I P) (F : TrigAndExpLaws I) (A : InverseFunctionDerivativeLaws I) :
@@ -198,7 +202,7 @@ theorem rubi07_03_07Rule045ArctanhOfCotReduction_holds_of_laws (L : Interpretati
 theorem rubi07_03_07Rule045ArctanhOfCotReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule045ArctanhOfCotReduction.heads rubi07_03_07Rule045ArctanhOfCotReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule045ArctanhOfCotReduction.heads], fun E _ => rubi07_03_07Rule045ArctanhOfCotReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_03_07Rule045ArctanhOfCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule045ArctanhOfCotReduction.heads rubi07_03_07Rule045ArctanhOfCotReduction .complex :=
+theorem rubi07_03_07Rule045ArctanhOfCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule045ArctanhOfCotReduction.heads rubi07_03_07Rule045ArctanhOfCotReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule045ArctanhOfCotReduction.heads], fun E _ => rubi07_03_07Rule045ArctanhOfCotReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
 
 theorem rubi07_03_07Rule046ArccothOfCotReduction_holds_of_laws (L : InterpretationLaws I P) (F : TrigAndExpLaws I) (A : InverseFunctionDerivativeLaws I) :
@@ -222,7 +226,7 @@ theorem rubi07_03_07Rule046ArccothOfCotReduction_holds_of_laws (L : Interpretati
 theorem rubi07_03_07Rule046ArccothOfCotReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule046ArccothOfCotReduction.heads rubi07_03_07Rule046ArccothOfCotReduction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule046ArccothOfCotReduction.heads], fun E _ => rubi07_03_07Rule046ArccothOfCotReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_03_07Rule046ArccothOfCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule046ArccothOfCotReduction.heads rubi07_03_07Rule046ArccothOfCotReduction .complex :=
+theorem rubi07_03_07Rule046ArccothOfCotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_07Rule046ArccothOfCotReduction.heads rubi07_03_07Rule046ArccothOfCotReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_07Rule046ArccothOfCotReduction.heads], fun E _ => rubi07_03_07Rule046ArccothOfCotReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
 
 end OSR.Rubi

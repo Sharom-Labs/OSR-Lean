@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules043To056OfExpOfArccot
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules058To071OfExpOfArccotAndPowersOfQuadraticBinomial
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.BranchCutSubstitution
 import OSR.Toolkit.ConjugatePowers
@@ -22,8 +24,8 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 set_option linter.unusedSimpArgs false
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_06Rule044ExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule044ExpOfArccotSubstitution.heads rubi05_03_06Rule044ExpOfArccotSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule044ExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule044ExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule044ExpOfArccotSubstitution.heads rubi05_03_06Rule044ExpOfArccotSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule044ExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   have J := PowerIdentities.complex_away_from_log_cut E
@@ -52,8 +54,8 @@ theorem rubi05_03_06Rule044ExpOfArccotSubstitution_holds_complex : CalculusRule.
     field_simp
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_06Rule045XPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule045XPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule045XPowerTimesExpOfArccotSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule045XPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule045XPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule045XPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule045XPowerTimesExpOfArccotSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule045XPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   have J := PowerIdentities.complex_away_from_log_cut E
@@ -83,8 +85,8 @@ theorem rubi05_03_06Rule045XPowerTimesExpOfArccotSubstitution_holds_complex : Ca
     field_simp
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_06Rule046ExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule046ExpOfArccotSubstitution.heads rubi05_03_06Rule046ExpOfArccotSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule046ExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule046ExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule046ExpOfArccotSubstitution.heads rubi05_03_06Rule046ExpOfArccotSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule046ExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   have J := PowerIdentities.complex_away_from_log_cut E
@@ -109,8 +111,8 @@ theorem rubi05_03_06Rule046ExpOfArccotSubstitution_holds_complex : CalculusRule.
     field_simp
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_06Rule048XPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule048XPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule048XPowerTimesExpOfArccotSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule048XPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule048XPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule048XPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule048XPowerTimesExpOfArccotSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule048XPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   have J := PowerIdentities.complex_away_from_log_cut E
@@ -142,8 +144,8 @@ theorem rubi05_03_06Rule048XPowerTimesExpOfArccotSubstitution_holds_complex : Ca
   · linear_combination -z * r4
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_06Rule052BinomialPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule052BinomialPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule052BinomialPowerTimesExpOfArccotSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule052BinomialPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule052BinomialPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule052BinomialPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule052BinomialPowerTimesExpOfArccotSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule052BinomialPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   have J := PowerIdentities.complex_away_from_log_cut E
@@ -173,8 +175,8 @@ theorem rubi05_03_06Rule052BinomialPowerTimesExpOfArccotSubstitution_holds_compl
   · ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_06Rule053XPowerTimesBinomialPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule053XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule053XPowerTimesBinomialPowerTimesExpOfArccotSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule053XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule053XPowerTimesBinomialPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule053XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule053XPowerTimesBinomialPowerTimesExpOfArccotSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule053XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   have J := PowerIdentities.complex_away_from_log_cut E
@@ -205,8 +207,8 @@ theorem rubi05_03_06Rule053XPowerTimesBinomialPowerTimesExpOfArccotSubstitution_
   · ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_06Rule055XPowerTimesBinomialPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule055XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule055XPowerTimesBinomialPowerTimesExpOfArccotSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule055XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule055XPowerTimesBinomialPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule055XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule055XPowerTimesBinomialPowerTimesExpOfArccotSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule055XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   have J := PowerIdentities.complex_away_from_log_cut E
@@ -237,8 +239,8 @@ theorem rubi05_03_06Rule055XPowerTimesBinomialPowerTimesExpOfArccotSubstitution_
   · linear_combination -(powerAwayFromLogCut E).pow (env "c") (env "p") * z * r4
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_06Rule068BinomialPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule068BinomialPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule068BinomialPowerTimesExpOfArccotSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule068BinomialPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule068BinomialPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule068BinomialPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule068BinomialPowerTimesExpOfArccotSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule068BinomialPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   have J := PowerIdentities.complex_away_from_log_cut E
@@ -273,8 +275,8 @@ theorem rubi05_03_06Rule068BinomialPowerTimesExpOfArccotSubstitution_holds_compl
   · ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_06Rule069XPowerTimesBinomialPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule069XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule069XPowerTimesBinomialPowerTimesExpOfArccotSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule069XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule069XPowerTimesBinomialPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule069XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule069XPowerTimesBinomialPowerTimesExpOfArccotSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule069XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   have J := PowerIdentities.complex_away_from_log_cut E
@@ -310,8 +312,8 @@ theorem rubi05_03_06Rule069XPowerTimesBinomialPowerTimesExpOfArccotSubstitution_
   · ring
 
 /-- Off the branch cut of the arctangent, over ℂ. -/
-theorem rubi05_03_06Rule070XPowerTimesBinomialPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule070XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule070XPowerTimesBinomialPowerTimesExpOfArccotSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule070XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
+theorem rubi05_03_06Rule070XPowerTimesBinomialPowerTimesExpOfArccotSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule070XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads rubi05_03_06Rule070XPowerTimesBinomialPowerTimesExpOfArccotSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule070XPowerTimesBinomialPowerTimesExpOfArccotSubstitution.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   have J := PowerIdentities.complex_away_from_log_cut E

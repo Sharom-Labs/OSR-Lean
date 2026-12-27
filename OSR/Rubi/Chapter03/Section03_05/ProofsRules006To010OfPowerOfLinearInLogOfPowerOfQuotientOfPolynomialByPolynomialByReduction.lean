@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.LiteralPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.Polynomial
 public import OSR.Rubi.Chapter03.Section03_05.ProofsRule015LinearPowerTimesLogOfBinomialInExpReduction
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules001To043AndUnreleasedRule042
@@ -14,6 +15,7 @@ public import OSR.Toolkit.Nonconstant
 public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.ReductionDerivative
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter03.Section03_05.ProofsRule015LinearPowerTimesLogOfBinomialInExpReduction
 import OSR.Toolkit.BranchCutResult
@@ -196,8 +198,8 @@ theorem rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynom
       (fun f => hE Heads.isPolynomial (by simp [rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReduction.heads]) _ rfl [f] [])⟩
 
 /-- RUBI 3.5 #4, off the branch cut. -/
-theorem rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction_holds_complex : rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction.heads, Heads.isPolynomial, Heads.derivative,
+theorem rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction_holds_complex : rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction.heads, Heads.isPolynomial, Heads.derivative,
       Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
@@ -263,8 +265,8 @@ theorem rubi03_05Rule007PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynom
     field_simp⟩
 
 /-- RUBI 3.5 #5, off the branch cuts. -/
-theorem rubi03_05Rule007PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialOverLinearReductionNonconstantFunction_holds_complex : rubi03_05Rule007PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialOverLinearReductionNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule007PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialOverLinearReductionNonconstantFunction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule007PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialOverLinearReductionNonconstantFunction.heads, Heads.isPolynomial, Heads.derivative,
+theorem rubi03_05Rule007PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialOverLinearReductionNonconstantFunction_holds_complex : rubi03_05Rule007PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialOverLinearReductionNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule007PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialOverLinearReductionNonconstantFunction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule007PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialOverLinearReductionNonconstantFunction.heads, Heads.isPolynomial, Heads.derivative,
       Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => branchCutsAreThin_cons_of_varying (by decide) fun env hcs t hF => by
       have K := PowerDerivativeLaws.complexWithHeads E
@@ -329,8 +331,8 @@ theorem rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPol
       (fun f => hE Heads.isPolynomial (by simp [rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReduction.heads]) _ rfl [f] [])⟩
 
 /-- RUBI 3.5 #6, off the branch cut. -/
-theorem rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction_holds_complex : rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction.heads, Heads.isPolynomial, Heads.derivative,
+theorem rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction_holds_complex : rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionNonconstantFunction.heads, Heads.isPolynomial, Heads.derivative,
       Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
@@ -360,8 +362,8 @@ theorem rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadrati
       (fun f => hE Heads.isPolynomial (by simp [rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByParts.heads]) _ rfl [f] [])⟩
 
 /-- RUBI 3.5 #35, off the branch cut. -/
-theorem rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsNonconstantFunction_holds_complex : rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsNonconstantFunction.heads .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsNonconstantFunction.heads, Heads.isPolynomial, Heads.derivative,
+theorem rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsNonconstantFunction_holds_complex : rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsNonconstantFunction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsNonconstantFunction.heads, Heads.isPolynomial, Heads.derivative,
       Heads.nonconstant, Heads.nonconstantSymbol])
     (fun E hE => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
@@ -390,8 +392,8 @@ theorem rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByParts_holds_real : rub
   ⟨by simp [AllHeadsHaveMeaning, rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByParts.heads], fun E _ => rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByParts_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- RUBI 3.5 #36, off the branch cut. -/
-theorem rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsNonconstantFunction_holds_complex : rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsNonconstantFunction.heads .complex :=
-  holdsForAllExponentsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsNonconstantFunction.heads])
+theorem rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsNonconstantFunction_holds_complex : rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsNonconstantFunction.HoldsForAllExponentsWithHeads rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsNonconstantFunction.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsNonconstantFunction.heads])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have K := PowerDerivativeLaws.complexWithHeads E

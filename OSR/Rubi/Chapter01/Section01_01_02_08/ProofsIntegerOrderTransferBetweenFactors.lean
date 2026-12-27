@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules039To061WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules062To085WithPowersOfLinearAndXAndQuadraticBinomial
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -101,7 +103,7 @@ example :
 
 
 theorem rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder_holds_complex :
-    rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder_holds_of_laws InterpretationLaws.complex
 
 example :
@@ -141,7 +143,7 @@ example :
 
 
 theorem rubi01_01_02_08Rule071XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder_holds_complex :
-    rubi01_01_02_08Rule071XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder.HoldsForAllExponents .complex :=
+    rubi01_01_02_08Rule071XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_08Rule071XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder_holds_of_laws InterpretationLaws.complex
 
 example :

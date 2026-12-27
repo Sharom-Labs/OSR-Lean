@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.CosineSineSum
@@ -188,9 +190,11 @@ theorem rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate_holds_
 theorem rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate_holds_real : rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate.HoldsForAllExponents .real :=
   rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate_holds_complex : rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate_holds_off_all_cuts : rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
+
+theorem rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate_holds_complex : rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -273,7 +277,7 @@ theorem rubi04_01_06Rule003OneOverLinearInCosAndSinClosedFormNondegenerate_holds
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_06Rule003OneOverLinearInCosAndSinClosedFormNondegenerate.heads], fun E _ =>
     ⟨rubi04_01_06Rule003OneOverLinearInCosAndSinClosedFormNondegenerate_excluded_points_isolated (InterpretationLaws.realWithHeads E), rubi04_01_06Rule003OneOverLinearInCosAndSinClosedFormNondegenerate_holds_of_laws (InterpretationLaws.realWithHeads E)⟩⟩
 
-theorem rubi04_01_06Rule003OneOverLinearInCosAndSinClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule003OneOverLinearInCosAndSinClosedFormNondegenerate.heads rubi04_01_06Rule003OneOverLinearInCosAndSinClosedFormNondegenerate .complex :=
+theorem rubi04_01_06Rule003OneOverLinearInCosAndSinClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule003OneOverLinearInCosAndSinClosedFormNondegenerate.heads rubi04_01_06Rule003OneOverLinearInCosAndSinClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_06Rule003OneOverLinearInCosAndSinClosedFormNondegenerate.heads], fun E _ =>
     ⟨rubi04_01_06Rule003OneOverLinearInCosAndSinClosedFormNondegenerate_excluded_points_isolated (InterpretationLaws.complexWithHeads E), rubi04_01_06Rule003OneOverLinearInCosAndSinClosedFormNondegenerate_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩⟩
 
@@ -283,8 +287,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction_holds_complex : rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "e") (.var "n")) (.int 0))]
+theorem OSR.Rubi.rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction_holds_complex : rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "e") (.var "n")) (.int 0))]
     (by simp [rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction, rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate]) (by
       intro env h
       have h0 := h (.gt (.var "n") (.int 0)) (by simp [rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction])
@@ -297,10 +301,10 @@ theorem OSR.Rubi.rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction_holds_comp
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate_holds_complex
+    rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction_holds_real : rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "e") (.var "n")) (.int 0))]
+theorem OSR.Rubi.rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction_holds_real : rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "e") (.var "n")) (.int 0))]
     (by simp [rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction, rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate]) (by
       intro env h
       have h0 := h (.gt (.var "n") (.int 0)) (by simp [rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction])
@@ -312,7 +316,7 @@ theorem OSR.Rubi.rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction_holds_real
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate_holds_real
+    rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction_holds_real_integer_exponents : rubi04_01_06Rule002PowerOfLinearInCosAndSinReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_01_06Rule002PowerOfLinearInCosAndSinReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "e") (.var "n")) (.int 0))]

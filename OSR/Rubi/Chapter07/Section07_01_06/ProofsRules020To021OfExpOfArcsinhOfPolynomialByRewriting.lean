@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_06.StatedRules019To021AndUnreleasedRule021
 public import OSR.Toolkit.LinearCombinationFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -38,7 +40,7 @@ theorem rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewriting_holds_of_laws [Char
 theorem rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewriting.heads rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewriting.heads, Heads.isPolynomial], fun E _ => rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewriting_holds_of_laws (InverseFunctionLawsNearPoint.realWithHeads E)⟩
 
-theorem rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewriting.heads rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewriting .complex :=
+theorem rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewriting.heads rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewriting.heads, Heads.isPolynomial], fun E _ => rubi07_01_06Rule020ExpOfArcsinhOfPolynomialRewriting_holds_of_laws (InverseFunctionLawsNearPoint.complexWithHeads E)⟩
 
 theorem rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting_holds_of_laws [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) :
@@ -59,7 +61,7 @@ theorem rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting_holds_of
 theorem rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting.heads rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting.heads, Heads.isPolynomial], fun E _ => rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting_holds_of_laws (InverseFunctionLawsNearPoint.realWithHeads E)⟩
 
-theorem rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting.heads rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting .complex :=
+theorem rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting.heads rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting.heads, Heads.isPolynomial], fun E _ => rubi07_01_06Rule021XPowerTimesExpOfArcsinhOfPolynomialRewriting_holds_of_laws (InverseFunctionLawsNearPoint.complexWithHeads E)⟩
 
 end

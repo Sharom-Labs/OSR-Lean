@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules001To037
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.WeakerConditions
@@ -195,9 +197,11 @@ theorem rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate_holds_of_la
 theorem rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate_holds_real : rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate.HoldsForAllExponents .real :=
   rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate_holds_complex : rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate_holds_off_all_cuts : rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
+
+theorem rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate_holds_complex : rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -210,15 +214,15 @@ theorem OSR.Rubi.rubi04_01_10Rule001LinearPowerTimesSinReduction_holds_complex_i
     (by simp [rubi04_01_10Rule001LinearPowerTimesSinReduction, rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate]) (by simp)
     rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate_holds_complex_integer_exponents
 
-theorem OSR.Rubi.rubi04_01_10Rule001LinearPowerTimesSinReduction_holds_complex : rubi04_01_10Rule001LinearPowerTimesSinReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi04_01_10Rule001LinearPowerTimesSinReduction_holds_complex : rubi04_01_10Rule001LinearPowerTimesSinReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate) rfl []
     (by simp [rubi04_01_10Rule001LinearPowerTimesSinReduction, rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate]) (by simp)
-    rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate_holds_complex
+    rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_01_10Rule001LinearPowerTimesSinReduction_holds_real : rubi04_01_10Rule001LinearPowerTimesSinReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi04_01_10Rule001LinearPowerTimesSinReduction_holds_real : rubi04_01_10Rule001LinearPowerTimesSinReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate) rfl []
     (by simp [rubi04_01_10Rule001LinearPowerTimesSinReduction, rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate]) (by simp)
-    rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate_holds_real
+    rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_01_10Rule001LinearPowerTimesSinReduction_holds_real_integer_exponents : rubi04_01_10Rule001LinearPowerTimesSinReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_01_10Rule001LinearPowerTimesSinReductionNondegenerate) rfl []

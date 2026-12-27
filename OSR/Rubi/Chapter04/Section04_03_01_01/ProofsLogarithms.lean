@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_01.StatedLogarithms
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.LocallyConstantTrigonometric
@@ -52,7 +54,7 @@ theorem rubi04_03_01_01Rule003TanClosedFormAwayFromBranchCuts_branch_cuts_thin_c
   exact ⟨.of_forall fun v => by simp [DefinedWithPowers, evalWithPowers, evalArgumentsWithPowers, DefinedArgumentsWithPowers, hk.1],
     ((hasNonzeroDerivativeNear_cosine (E := E) (t := t) (a := env "c") hd).const_mul hk.2).congr fun v => by simp [evalWithPowers, evalArgumentsWithPowers]⟩
 
-theorem rubi04_03_01_01Rule003TanClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_01_01Rule003TanClosedFormAwayFromBranchCuts.heads rubi04_03_01_01Rule003TanClosedFormAwayFromBranchCuts .complex := by
+theorem rubi04_03_01_01Rule003TanClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_01_01Rule003TanClosedFormAwayFromBranchCuts.heads rubi04_03_01_01Rule003TanClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_01_01Rule003TanClosedFormAwayFromBranchCuts.heads], fun E hE => ⟨rubi04_03_01_01Rule003TanClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
   change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_03_01_01Rule003TanClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_03_01_01Rule003TanClosedFormAwayFromBranchCuts.body rubi04_03_01_01Rule003TanClosedFormAwayFromBranchCuts.offCutComplex)
     rubi04_03_01_01Rule003TanClosedFormAwayFromBranchCuts.result

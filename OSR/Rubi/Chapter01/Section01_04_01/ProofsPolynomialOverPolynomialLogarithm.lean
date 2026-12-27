@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules006To080
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LogAbs
@@ -161,7 +163,7 @@ private theorem polynomial_logarithm_cut_thin (E : HeadInterpretation ℂ)
       Function.update_of_ne, ite_false, String.reduceEq, FieldInterpretation.withHeadInterpretation, hqcval]
     rfl
 
-theorem rubi01_04_01Rule024PolynomialOverPolynomialClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule024PolynomialOverPolynomialClosedFormAwayFromBranchCuts.heads rubi01_04_01Rule024PolynomialOverPolynomialClosedFormAwayFromBranchCuts .complex := by
+theorem rubi01_04_01Rule024PolynomialOverPolynomialClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule024PolynomialOverPolynomialClosedFormAwayFromBranchCuts.heads rubi01_04_01Rule024PolynomialOverPolynomialClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_04_01Rule024PolynomialOverPolynomialClosedFormAwayFromBranchCuts.heads, rubi01_04_01Rule024PolynomialOverPolynomialClosedForm.heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree, Heads.identicallyEqual, Heads.derivative], ?_⟩
   intro E hE
   refine ⟨?_, ?_⟩

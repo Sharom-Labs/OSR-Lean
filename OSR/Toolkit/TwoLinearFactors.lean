@@ -14,7 +14,7 @@ If `b c - a d ≠ 0`, then `1/((a + b x) (c + d x))` is
 * `inverse_read`, `ne_zero_of_inverse_defined`: `e^(-1)`, as the statements write it;
 * `IsTwoLinearFactors r`: the rule `r` is `∫ (e + f x)^p/((a + b x) (c + d x)) dx`, with the partial
   fractions in the integral;
-* `holdsForAllExponentsWithHeads_real_of_two_linear_factors`, `holdsForAllExponentsWithHeads_complex_of_two_linear_factors`: `r` holds.
+* `holdsOffAllCutsWithHeads_real_of_two_linear_factors`, `holdsOffAllCutsWithHeads_complex_of_two_linear_factors`: `r` holds.
 -/
 
 namespace OSR
@@ -135,14 +135,14 @@ theorem holdsAwayFromExcludedPointsWithPowers_of_two_linear_factors (K : PowerDe
   rw [hr.integrals, hr.conditions, hr.body]
   exact h
 
-theorem holdsForAllExponentsWithHeads_real_of_two_linear_factors {r : CalculusRule} (hr : IsTwoLinearFactors r)
-    (h : r.offCutReal = [] := by rfl) : r.HoldsForAllExponentsWithHeads [] .real := by
+theorem holdsOffAllCutsWithHeads_real_of_two_linear_factors {r : CalculusRule} (hr : IsTwoLinearFactors r)
+    (h : r.offCutReal = [] := by rfl) : r.HoldsOffAllCutsWithHeads [] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   rw [h]
   exact holdsAwayFromExcludedPointsWithPowers_of_two_linear_factors (PowerDerivativeLaws.realWithHeads E) hr
 
-theorem holdsForAllExponentsWithHeads_complex_of_two_linear_factors {r : CalculusRule} (hr : IsTwoLinearFactors r)
-    (h : r.offCutComplex = [] := by rfl) : r.HoldsForAllExponentsWithHeads [] .complex := by
+theorem holdsOffAllCutsWithHeads_complex_of_two_linear_factors {r : CalculusRule} (hr : IsTwoLinearFactors r)
+    (h : r.offCutComplex = [] := by rfl) : r.HoldsOffAllCutsWithHeads [] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   rw [h]
   exact holdsAwayFromExcludedPointsWithPowers_of_two_linear_factors (PowerDerivativeLaws.complexWithHeads E) hr

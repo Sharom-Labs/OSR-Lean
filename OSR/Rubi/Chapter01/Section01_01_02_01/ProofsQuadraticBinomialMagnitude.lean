@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_01.StatedRule032
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
@@ -58,7 +60,7 @@ theorem rubi01_01_02_01Rule032QuadraticBinomialPowerRewritingByCoefficientMagnit
     (fun hb => add_pos_of_nonneg_of_pos (abs_nonneg _) (abs_pos.mpr hb))
   exact ⟨hp, hp.ne'⟩
 
-theorem rubi01_01_02_01Rule032QuadraticBinomialPowerRewritingByCoefficientMagnitude_holds_complex : rubi01_01_02_01Rule032QuadraticBinomialPowerRewritingByCoefficientMagnitude.HoldsForAllExponents .complex := by
+theorem rubi01_01_02_01Rule032QuadraticBinomialPowerRewritingByCoefficientMagnitude_holds_complex : rubi01_01_02_01Rule032QuadraticBinomialPowerRewritingByCoefficientMagnitude.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine magnitude_scale InterpretationLawsNearPoint.complex ?_ (fun _ => trivial)
   intro a b h
   have hp : 0 < ‖a‖ + ‖b‖ := h.elim

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules013To115
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.RootLeaves
@@ -36,7 +38,7 @@ theorem rubi01_02_01_03Rule019TwoLinearPowersOverQuadraticSubstitution_holds_rea
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_02_01_03Rule019TwoLinearPowersOverQuadraticSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_02_01_03Rule019TwoLinearPowersOverQuadraticSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule019TwoLinearPowersOverQuadraticSubstitution.heads rubi01_02_01_03Rule019TwoLinearPowersOverQuadraticSubstitution .complex :=
+theorem rubi01_02_01_03Rule019TwoLinearPowersOverQuadraticSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule019TwoLinearPowersOverQuadraticSubstitution.heads rubi01_02_01_03Rule019TwoLinearPowersOverQuadraticSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_03Rule019TwoLinearPowersOverQuadraticSubstitution.heads, Heads.denominator], fun E hE => rubi01_02_01_03Rule019TwoLinearPowersOverQuadraticSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_02_01_03Rule019TwoLinearPowersOverQuadraticSubstitution.heads]) _ rfl)⟩

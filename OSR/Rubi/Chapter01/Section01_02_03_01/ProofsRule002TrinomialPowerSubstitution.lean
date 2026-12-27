@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedRule002
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 
@@ -33,7 +35,7 @@ theorem rubi01_02_03_01Rule002TrinomialPowerSubstitution_holds_real : CalculusRu
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_02_03_01Rule002TrinomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_02_03_01Rule002TrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_01Rule002TrinomialPowerSubstitution.heads rubi01_02_03_01Rule002TrinomialPowerSubstitution .complex :=
+theorem rubi01_02_03_01Rule002TrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_01Rule002TrinomialPowerSubstitution.heads rubi01_02_03_01Rule002TrinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_01Rule002TrinomialPowerSubstitution.heads, Heads.denominator], fun E hE => rubi01_02_03_01Rule002TrinomialPowerSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_02_03_01Rule002TrinomialPowerSubstitution.heads]) _ rfl)⟩

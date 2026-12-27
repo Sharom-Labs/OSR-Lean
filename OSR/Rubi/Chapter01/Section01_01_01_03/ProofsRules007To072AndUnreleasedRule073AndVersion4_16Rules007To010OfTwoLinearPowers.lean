@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules007To080AndUnreleasedRules071To073AndVersion4_16Rules007To068
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.RootSubstitution
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.ReductionFormula
@@ -38,7 +40,7 @@ theorem rubi01_01_01_03Rule071XPowerTimesTwoLinearPowersSubstitution_holds_real 
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_01_03Rule071XPowerTimesTwoLinearPowersSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_03Rule071XPowerTimesTwoLinearPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule071XPowerTimesTwoLinearPowersSubstitution.heads rubi01_01_01_03Rule071XPowerTimesTwoLinearPowersSubstitution .complex :=
+theorem rubi01_01_01_03Rule071XPowerTimesTwoLinearPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule071XPowerTimesTwoLinearPowersSubstitution.heads rubi01_01_01_03Rule071XPowerTimesTwoLinearPowersSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule071XPowerTimesTwoLinearPowersSubstitution.heads, Heads.denominator], fun E hE => rubi01_01_01_03Rule071XPowerTimesTwoLinearPowersSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_01_03Rule071XPowerTimesTwoLinearPowersSubstitution.heads]) _ rfl)⟩
@@ -60,7 +62,7 @@ theorem rubi01_01_01_03Rule072ThreeLinearPowersSubstitution_holds_real : Calculu
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_01_03Rule072ThreeLinearPowersSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_03Rule072ThreeLinearPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule072ThreeLinearPowersSubstitution.heads rubi01_01_01_03Rule072ThreeLinearPowersSubstitution .complex :=
+theorem rubi01_01_01_03Rule072ThreeLinearPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule072ThreeLinearPowersSubstitution.heads rubi01_01_01_03Rule072ThreeLinearPowersSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule072ThreeLinearPowersSubstitution.heads, Heads.denominator], fun E hE => rubi01_01_01_03Rule072ThreeLinearPowersSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_01_03Rule072ThreeLinearPowersSubstitution.heads]) _ rfl)⟩
@@ -82,7 +84,7 @@ theorem rubi01_01_01_03UnreleasedRule073XPowerTimesTwoLinearPowersSubstitution_h
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_01_03UnreleasedRule073XPowerTimesTwoLinearPowersSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_01_01_03UnreleasedRule073XPowerTimesTwoLinearPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03UnreleasedRule073XPowerTimesTwoLinearPowersSubstitution.heads rubi01_01_01_03UnreleasedRule073XPowerTimesTwoLinearPowersSubstitution .complex :=
+theorem rubi01_01_01_03UnreleasedRule073XPowerTimesTwoLinearPowersSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03UnreleasedRule073XPowerTimesTwoLinearPowersSubstitution.heads rubi01_01_01_03UnreleasedRule073XPowerTimesTwoLinearPowersSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_03UnreleasedRule073XPowerTimesTwoLinearPowersSubstitution.heads, Heads.denominator], fun E hE => rubi01_01_01_03UnreleasedRule073XPowerTimesTwoLinearPowersSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_01_01_03UnreleasedRule073XPowerTimesTwoLinearPowersSubstitution.heads]) _ rfl)⟩
@@ -132,7 +134,7 @@ theorem rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansion_holds_of_laws 
 theorem rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansion.heads rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansion.heads], fun E _ => rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansion_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansion.heads rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansion .complex :=
+theorem rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansion.heads rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansion.heads], fun E _ => rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 theorem rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -168,7 +170,7 @@ theorem rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion_hol
 theorem rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion.heads rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion.heads], fun E _ => rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion.heads rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion .complex :=
+theorem rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion.heads rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion.heads], fun E _ => rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end
@@ -228,7 +230,7 @@ theorem rubi01_01_01_03Rule007LinearTimesTwoLinearPowersReductionNondegenerate_h
     rubi01_01_01_03Rule007LinearTimesTwoLinearPowersReductionNondegenerate_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi01_01_01_03Rule007LinearTimesTwoLinearPowersReductionNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule007LinearTimesTwoLinearPowersReductionNondegenerate.heads rubi01_01_01_03Rule007LinearTimesTwoLinearPowersReductionNondegenerate .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule007LinearTimesTwoLinearPowersReductionNondegenerate.heads rubi01_01_01_03Rule007LinearTimesTwoLinearPowersReductionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule007LinearTimesTwoLinearPowersReductionNondegenerate.heads, rubi01_01_01_03Rule007LinearTimesTwoLinearPowersReduction.heads], fun E _ =>
     rubi01_01_01_03Rule007LinearTimesTwoLinearPowersReductionNondegenerate_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -283,7 +285,7 @@ theorem rubi01_01_01_03Version4_16Rule007LinearTimesTwoLinearPowersReductionNond
     rubi01_01_01_03Version4_16Rule007LinearTimesTwoLinearPowersReductionNondegenerate_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi01_01_01_03Version4_16Rule007LinearTimesTwoLinearPowersReductionNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule007LinearTimesTwoLinearPowersReductionNondegenerate.heads rubi01_01_01_03Version4_16Rule007LinearTimesTwoLinearPowersReductionNondegenerate .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule007LinearTimesTwoLinearPowersReductionNondegenerate.heads rubi01_01_01_03Version4_16Rule007LinearTimesTwoLinearPowersReductionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_03Version4_16Rule007LinearTimesTwoLinearPowersReductionNondegenerate.heads, rubi01_01_01_03Version4_16Rule007LinearTimesTwoLinearPowersReduction.heads], fun E _ =>
     rubi01_01_01_03Version4_16Rule007LinearTimesTwoLinearPowersReductionNondegenerate_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

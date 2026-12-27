@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_07.ProofsRules001To005OfZetaAndLinearPower
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 
@@ -33,7 +35,7 @@ theorem rubi08_07Rule003LinearPowerTimesZetaRewritingWithoutSelection_holds_of_l
 theorem rubi08_07Rule003LinearPowerTimesZetaRewritingWithoutSelection_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule003LinearPowerTimesZetaRewritingWithoutSelection.heads rubi08_07Rule003LinearPowerTimesZetaRewritingWithoutSelection .real :=
   ⟨Section08_07.polyGamma_zeta_allHeadsHaveMeaning_real, fun _ hE => rubi08_07Rule003LinearPowerTimesZetaRewritingWithoutSelection_holds_of_laws (Section08_07.ZetaDerivativeLaws.real hE (.tail _ (.head _))) (Section08_07.TrigammaDerivativeLaws.real hE)⟩
 
-theorem rubi08_07Rule003LinearPowerTimesZetaRewritingWithoutSelection_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule003LinearPowerTimesZetaRewritingWithoutSelection.heads rubi08_07Rule003LinearPowerTimesZetaRewritingWithoutSelection .complex :=
+theorem rubi08_07Rule003LinearPowerTimesZetaRewritingWithoutSelection_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule003LinearPowerTimesZetaRewritingWithoutSelection.heads rubi08_07Rule003LinearPowerTimesZetaRewritingWithoutSelection .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_07.allHeadsHaveMeaning_polyGamma_zeta_complex, fun _ hE =>
     rubi08_07Rule003LinearPowerTimesZetaRewritingWithoutSelection_holds_of_laws (Section08_07.ZetaDerivativeLaws.complex hE (.tail _ (.head _))) (Section08_07.TrigammaDerivativeLaws.complex hE)⟩
 
@@ -67,7 +69,7 @@ theorem rubi08_07Rule004LinearPowerTimesZetaReductionWithDenominatorConditions_h
 theorem rubi08_07Rule004LinearPowerTimesZetaReductionWithDenominatorConditions_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule004LinearPowerTimesZetaReductionWithDenominatorConditions.heads rubi08_07Rule004LinearPowerTimesZetaReductionWithDenominatorConditions .real :=
   ⟨Section08_07.allHeadsHaveMeaning_real, fun E hE => rubi08_07Rule004LinearPowerTimesZetaReductionWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (Section08_07.ZetaDerivativeLaws.real hE (.head _))⟩
 
-theorem rubi08_07Rule004LinearPowerTimesZetaReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule004LinearPowerTimesZetaReductionWithDenominatorConditions.heads rubi08_07Rule004LinearPowerTimesZetaReductionWithDenominatorConditions .complex :=
+theorem rubi08_07Rule004LinearPowerTimesZetaReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_07Rule004LinearPowerTimesZetaReductionWithDenominatorConditions.heads rubi08_07Rule004LinearPowerTimesZetaReductionWithDenominatorConditions .complex := .of_off_all_cuts (by decide) <|
   ⟨Section08_07.allHeadsHaveMeaning_complex, fun E hE =>
     rubi08_07Rule004LinearPowerTimesZetaReductionWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (Section08_07.ZetaDerivativeLaws.complex hE (.head _))⟩
 

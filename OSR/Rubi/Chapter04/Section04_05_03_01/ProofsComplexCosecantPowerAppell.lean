@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRule011
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.CosecantAppellComplex
 import OSR.Toolkit.EllipticPiComplex
@@ -82,9 +84,9 @@ private theorem cosecant_power_appell_complex_cuts {j : ℤ} (hj : (j:ℂ)^2 = 1
 
 set_option maxHeartbeats 400000 in
 private theorem cosecant_power_appell_complex_holds {j : ℤ} (hj : (j:ℂ)^2 = 1) (id : String) :
-    (cosecantPowerAppellComplexVariant j id).HoldsForAllExponentsWithHeads [appellF1] .complex := by
+    (cosecantPowerAppellComplexVariant j id).HoldsOffAllCutsWithHeads [appellF1] .complex := by
   let R := cosecantPowerAppellComplexVariant j id
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative (r := R) rfl rfl
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative (r := R) rfl rfl
     (by simp [R,cosecantPowerAppellComplexVariant]) appellF1_allHeadsHaveMeaning_complex
     (fun E _ => cosecant_power_appell_complex_cuts hj id E) fun E hE env hcs t hF hC => ?_
   have H := AppellF1DerivativeLaws.complex (by simp) hE
@@ -191,7 +193,7 @@ noncomputable def rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInC
 
 theorem rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexPositive_holds_complex :
     rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexPositive.HoldsForAllExponentsWithHeads
-      rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexPositive.heads .complex :=
+      rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexPositive.heads .complex := .of_off_all_cuts (by decide) <|
   cosecant_power_appell_complex_holds (j := (1)) (by norm_num) _
 
 /-- At phase π/2, the exponent is −1 and the original base is −1, on the noninteger power cut. -/
@@ -207,7 +209,7 @@ noncomputable def rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInC
 
 theorem rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexNegative_holds_complex :
     rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexNegative.HoldsForAllExponentsWithHeads
-      rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexNegative.heads .complex :=
+      rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexNegative.heads .complex := .of_off_all_cuts (by decide) <|
   cosecant_power_appell_complex_holds (j := (-1)) (by norm_num) _
 
 /-- At phase −π/2, the exponent is −1 and the original base is −3, on the noninteger power cut. -/

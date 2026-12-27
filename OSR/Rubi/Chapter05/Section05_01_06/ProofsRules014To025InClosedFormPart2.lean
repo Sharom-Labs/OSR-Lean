@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules014To025
 public import OSR.Toolkit.HalfPowerLaws
 public import OSR.Toolkit.IntegralFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_04.Lemmas
 import OSR.Rubi.Stated.Common
@@ -95,7 +97,7 @@ theorem rubi05_01_06Rule015OneOverLinearInArccosOfQuadraticBinomialClosedFormNon
 
 /-- RUBI 5.1.6 #15 with the added condition, over ℂ. -/
 theorem rubi05_01_06Rule015OneOverLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule015OneOverLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.heads
-    rubi05_01_06Rule015OneOverLinearInArccosOfQuadraticBinomialClosedFormNondegenerate .complex :=
+    rubi05_01_06Rule015OneOverLinearInArccosOfQuadraticBinomialClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule015OneOverLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.heads, rubi05_01_06Rule015OneOverLinearInArccosOfQuadraticBinomialClosedForm.heads, Heads.sinIntegral,
       Heads.cosIntegral],
     fun E hE => rubi05_01_06Rule015OneOverLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (HalfPowerDerivativeLaws.complex E)
@@ -172,7 +174,7 @@ theorem rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormNon
 
 /-- RUBI 5.1.6 #16 with the added condition, over ℂ. -/
 theorem rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.heads
-    rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormNondegenerate .complex :=
+    rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.heads, rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedForm.heads, Heads.sinIntegral,
       Heads.cosIntegral],
     fun E hE => rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (HalfPowerDerivativeLaws.complex E)
@@ -253,7 +255,7 @@ theorem rubi05_01_06Rule024OneOverSquareOfLinearInArccosOfQuadraticBinomialClose
 
 /-- RUBI 5.1.6 #24 with the added condition, over ℂ. -/
 theorem rubi05_01_06Rule024OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule024OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.heads
-    rubi05_01_06Rule024OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate .complex :=
+    rubi05_01_06Rule024OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule024OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.heads, rubi05_01_06Rule024OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedForm.heads, Heads.sinIntegral,
       Heads.cosIntegral],
     fun E hE => rubi05_01_06Rule024OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (HalfPowerDerivativeLaws.complex E)
@@ -333,7 +335,7 @@ theorem rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClose
 
 /-- RUBI 5.1.6 #25 with the added condition, over ℂ. -/
 theorem rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.heads
-    rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate .complex :=
+    rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.heads, rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedForm.heads, Heads.sinIntegral,
       Heads.cosIntegral],
     fun E hE => rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (HalfPowerDerivativeLaws.complex E)
@@ -411,7 +413,7 @@ theorem rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormNon
 
 /-- RUBI 5.1.6 #14 with the added condition, over ℂ. -/
 theorem rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate.heads
-    rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate .complex :=
+    rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate.heads, rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedForm.heads, Heads.sinIntegral,
       Heads.cosIntegral],
     fun E hE => rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (HalfPowerDerivativeLaws.complex E)
@@ -492,7 +494,7 @@ theorem rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClose
 
 /-- RUBI 5.1.6 #23 with the added condition, over ℂ. -/
 theorem rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate.heads
-    rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate .complex :=
+    rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate.heads, rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedForm.heads, Heads.sinIntegral,
       Heads.cosIntegral],
     fun E hE => rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (HalfPowerDerivativeLaws.complex E)

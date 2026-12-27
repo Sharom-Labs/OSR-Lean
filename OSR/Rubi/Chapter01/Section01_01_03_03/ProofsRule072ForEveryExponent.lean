@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowersOfXOutOfSums
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.PositivePoints
 
 /-!
@@ -69,8 +71,8 @@ def rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable : CalculusR
 /-- The heads `rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable` uses, with their registered meanings. -/
 def rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable.heads : List HeadSemantics := []
 
-theorem rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable_holds_real : rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable.heads .real := by
-  refine holdsForAllExponentsWithHeads_real_of_reductionAt_pos rfl rfl rfl (by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable.heads]) (fun E env hcs t ht => ?_)
+theorem rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable_holds_real : rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable.heads .real := .of_off_all_cuts_real <| by
+  refine holdsOffAllCutsWithHeads_real_of_reductionAt_pos rfl rfl rfl (by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable.heads]) (fun E env hcs t ht => ?_)
     fun E env hcs t ht hF => ?_
   · have hx0 : ∀ v : ℝ, (Function.update env "x" v) "x" = v := fun v => by simp
     have L := InterpretationLaws.realWithHeads E
@@ -197,8 +199,8 @@ def rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts : Calculu
 /-- The heads `rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts` uses, with their registered meanings. -/
 def rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
-theorem rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts_holds_complex : rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts.heads .complex := by
-  refine holdsForAllExponentsWithHeads_complex_of_reductionAt_slitPlane rfl rfl rfl (by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts.heads]) fun E env hcs t ht hF => ?_
+theorem rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts_holds_complex : rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_complex_of_reductionAt_slitPlane rfl rfl rfl (by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts.heads]) fun E env hcs t ht hF => ?_
   simp [rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hcs
   refine rubi01_01_03_03Rule072TwoBinomialPowersRewriting_at_point (InterpretationLaws.complexWithHeads E) env hcs.1 hF ?_
   filter_upwards [Complex.isOpen_slitPlane.mem_nhds ht] with v hv _
@@ -233,14 +235,14 @@ theorem rubi01_01_03_03Rule072TwoBinomialPowersRewriting_eventually_defined {I :
   simp [rubi01_01_03_03Rule072TwoBinomialPowersRewriting, rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariableSample, DefinedWithPowers, evalWithPowers, hP, show v ≠ 0 from h, k1, k2]
 
 /-- Over ℂ, at `n = 4`, `q = 1/2`, `a = c = 1`, the others `0`, and `x = 1 + 2 i`: the integrand is `1`, the new integrand is `-1`. -/
-theorem rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable_not_holds_complex : ¬rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable.heads .complex :=
-  not_holdsForAllExponentsWithHeads_complex_of_not_reductionAt rfl rfl rfl rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariableSample (t := 1 + 2 * Complex.I) (by simp [Complex.mem_slitPlane_iff])
+theorem rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable_not_holds_complex : ¬rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable.heads .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <|
+  not_holdsOffAllCutsWithHeads_complex_of_not_reductionAt rfl rfl rfl rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariableSample (t := 1 + 2 * Complex.I) (by simp [Complex.mem_slitPlane_iff])
     fun E => ⟨by
       simp [rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariable, rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariableSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex],
       rubi01_01_03_03Rule072TwoBinomialPowersRewriting_eventually_defined (fun _ _ => Iff.rfl), rubi01_01_03_03Rule072TwoBinomialPowersRewriting_not_reductionAt rfl⟩
 
 /-- Over ℂ, at `n = 4`, `q = 1/2`, `a = c = 1`, the others `0`, and `x = 1 + 2 i`: the integrand is `1`, the new integrand is `-1`. -/
-theorem rubi01_01_03_03Rule072TwoBinomialPowersRewritingWithoutSignChange_not_holds_complex : ¬rubi01_01_03_03Rule072TwoBinomialPowersRewritingWithoutSignChange.HoldsForAllExponents .complex := fun h => by
+theorem rubi01_01_03_03Rule072TwoBinomialPowersRewritingWithoutSignChange_not_holds_complex : ¬rubi01_01_03_03Rule072TwoBinomialPowersRewritingWithoutSignChange.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| fun h => by
   refine rubi01_01_03_03Rule072TwoBinomialPowersRewriting_not_reductionAt rfl (h rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariableSample ?_ (1 + 2 * Complex.I) (rubi01_01_03_03Rule072TwoBinomialPowersRewriting_eventually_defined fun _ _ => Iff.rfl))
   have h1 : ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex rubi01_01_03_03Rule072TwoBinomialPowersRewritingPositiveVariableSample (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))) :=
     conditionHoldsWithPowers_int (by simp [DefinedWithPowers, evalWithPowers, PowerExtension.complex]) 2
@@ -256,7 +258,7 @@ theorem rubi01_01_03_03Rule072TwoBinomialPowersRewritingWithoutSignChange_not_ho
 def rubi01_01_03_03Rule072TwoBinomialPowersRewritingAbsoluteBasesSample : String → ℂ := fun s => if s = "n" ∨ s = "a" ∨ s = "d" then 1 else if s = "mn" then -1 else if s = "q" then 2⁻¹ else 0
 
 /-- Over ℂ, at `n = a = d = 1`, `q = 1/2`, the others `0`, and `x = -i`: the integrand is the root of `i`, the new integrand is `1`. -/
-theorem rubi01_01_03_03Rule072TwoBinomialPowersRewritingAbsoluteBases_not_holds_complex : ¬rubi01_01_03_03Rule072TwoBinomialPowersRewritingAbsoluteBases.HoldsForAllExponents .complex := fun h => by
+theorem rubi01_01_03_03Rule072TwoBinomialPowersRewritingAbsoluteBases_not_holds_complex : ¬rubi01_01_03_03Rule072TwoBinomialPowersRewritingAbsoluteBases.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| fun h => by
   have hx : -Complex.I ∈ Complex.slitPlane := by simp [Complex.mem_slitPlane_iff]
   have hP : PowerExtension.complex.pow = fun u p => u ^ p := rfl
   refine not_reductionAt_of_value_ne (I := FieldInterpretation.complex) (P := PowerExtension.complex) (env := rubi01_01_03_03Rule072TwoBinomialPowersRewritingAbsoluteBasesSample) (x := "x") (n := "I1") (F := rubi01_01_03_03Rule072TwoBinomialPowersRewriting.body)
@@ -276,8 +278,8 @@ theorem rubi01_01_03_03Rule072TwoBinomialPowersRewritingAbsoluteBases_not_holds_
 def rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCutsSample : String → ℝ := fun s => if s = "n" ∨ s = "a" ∨ s = "d" then 1 else if s = "c" then 2 else if s = "mn" then -1 else if s = "q" then 2⁻¹ else 0
 
 /-- Over ℝ, at `n = a = d = 1`, `c = 2`, `q = 1/2`, the others `0`, and `x = -1`: the integrand is `1`, but the new integrand contains a root of `x`, which has no value. -/
-theorem rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts_not_holds_real : ¬rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts.heads .real := by
-  refine not_holdsForAllExponentsWithHeads_nil_real_of_not_reductionAt (functionsEqualOne ℝ) rfl rfl rfl rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCutsSample (t := -1) ?_ ?_ fun h => ?_
+theorem rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts_not_holds_real : ¬rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts.heads .real := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts_real <| by
+  refine not_holdsOffAllCutsWithHeads_nil_real_of_not_reductionAt (functionsEqualOne ℝ) rfl rfl rfl rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCutsSample (t := -1) ?_ ?_ fun h => ?_
   · simp [rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCuts, rubi01_01_03_03Rule072TwoBinomialPowersRewritingAwayFromBranchCutsSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real]
   · have hc : ContinuousAt (fun v : ℝ => 2 + v⁻¹) (-1) := continuousAt_const.add (continuousAt_inv₀ (by norm_num))
     filter_upwards [isOpen_ne.mem_nhds (show (-1 : ℝ) ≠ 0 by norm_num), hc.eventually (lt_mem_nhds (show (0 : ℝ) < 2 + (-1)⁻¹ by norm_num))] with v hv h1

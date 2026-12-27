@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_03_03_01.StatedRules001To031
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.ReductionFormula
@@ -260,7 +262,7 @@ def rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReductionRealRem
 
 theorem rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder_holds_real :
     rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads
-      rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads .real := by
+      rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReduction .lower
 
@@ -285,7 +287,7 @@ def rubi04_03_03_01Rule007TwoPowersOfLinearInTanTimesLinearInTanReductionRealRem
 
 theorem rubi04_03_03_01Rule007TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder_holds_real :
     rubi04_03_03_01Rule007TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads
-      rubi04_03_03_01Rule007TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads .real := by
+      rubi04_03_03_01Rule007TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_03_01Rule007TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_03_01Rule007TwoPowersOfLinearInTanTimesLinearInTanReduction .lowerBalanced
 
@@ -310,7 +312,7 @@ def rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReductionRealRem
 
 theorem rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder_holds_real :
     rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads
-      rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads .real := by
+      rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReduction .raise
 
@@ -335,7 +337,7 @@ def rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReductionRealRem
 
 theorem rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder_holds_real :
     rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads
-      rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads .real := by
+      rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReduction .raiseBoth
 
@@ -360,7 +362,7 @@ def rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionRealRem
 
 theorem rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder_holds_real :
     rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads
-      rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads .real := by
+      rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReduction .lowerSecond
 
@@ -385,7 +387,7 @@ def rubi04_03_03_01Rule011TwoPowersOfLinearInTanTimesLinearInTanReductionRealRem
 
 theorem rubi04_03_03_01Rule011TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder_holds_real :
     rubi04_03_03_01Rule011TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads
-      rubi04_03_03_01Rule011TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads .real := by
+      rubi04_03_03_01Rule011TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_03_01Rule011TwoPowersOfLinearInTanTimesLinearInTanReductionRealRemainder.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_03_01Rule011TwoPowersOfLinearInTanTimesLinearInTanReduction .raiseSecond
 

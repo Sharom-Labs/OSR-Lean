@@ -1,9 +1,11 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_06.StatedRules024To026AndUnreleasedRule026
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReductionDerivative
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.SharedIntegrals
 
@@ -101,7 +103,7 @@ theorem rubi07_02_06Rule024FunctionTimesLinearInArccoshOfFunctionByParts_differe
   exact (hc'.arccosh _ hf (he _ hf)).differentiableAt.comp t hu
 
 theorem rubi07_02_06Rule024FunctionTimesLinearInArccoshOfFunctionByPartsDifferentiableFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule024FunctionTimesLinearInArccoshOfFunctionByPartsDifferentiableFunction.heads
-    rubi07_02_06Rule024FunctionTimesLinearInArccoshOfFunctionByPartsDifferentiableFunction .complex :=
+    rubi07_02_06Rule024FunctionTimesLinearInArccoshOfFunctionByPartsDifferentiableFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_06Rule024FunctionTimesLinearInArccoshOfFunctionByPartsDifferentiableFunction.heads, Heads.derivative, Heads.differentiable], fun E
       hE =>
     rubi07_02_06Rule024FunctionTimesLinearInArccoshOfFunctionByPartsDifferentiableFunction_holds_of_laws (.complexWithHeads E) (ArccoshDerivativeLaws.complex_with_heads E) (fun u h => fun h0 =>
@@ -196,7 +198,7 @@ theorem rubi07_02_06UnreleasedRule026FunctionTimesLinearInArccoshOfFunctionByPar
   exact (hc'.arccosh _ hf (he _ hf)).differentiableAt.comp t hu
 
 theorem rubi07_02_06UnreleasedRule026FunctionTimesLinearInArccoshOfFunctionByPartsDifferentiableFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi07_02_06UnreleasedRule026FunctionTimesLinearInArccoshOfFunctionByPartsDifferentiableFunction.heads rubi07_02_06UnreleasedRule026FunctionTimesLinearInArccoshOfFunctionByPartsDifferentiableFunction .complex :=
+    rubi07_02_06UnreleasedRule026FunctionTimesLinearInArccoshOfFunctionByPartsDifferentiableFunction.heads rubi07_02_06UnreleasedRule026FunctionTimesLinearInArccoshOfFunctionByPartsDifferentiableFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_06UnreleasedRule026FunctionTimesLinearInArccoshOfFunctionByPartsDifferentiableFunction.heads, Heads.derivative, Heads.differentiable],
       fun E hE =>
     rubi07_02_06UnreleasedRule026FunctionTimesLinearInArccoshOfFunctionByPartsDifferentiableFunction_holds_of_laws (.complexWithHeads E) (ArccoshDerivativeLaws.complex_with_heads E) (fun u h => fun

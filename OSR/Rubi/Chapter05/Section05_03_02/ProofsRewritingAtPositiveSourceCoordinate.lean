@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules021To022OfXPowerByRewriting
 import OSR.Toolkit.LocallyConstantBases
 

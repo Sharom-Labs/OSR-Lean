@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules093To118WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.LiteralSubstitution
 import OSR.Toolkit.WeightedRecurrence
@@ -46,7 +48,7 @@ theorem rubi01_02_01_03Rule117TwoLinearPowersTimesQuadraticPowerUnevaluated_hold
 theorem rubi01_02_01_03Rule117TwoLinearPowersTimesQuadraticPowerUnevaluated_holds_real : rubi01_02_01_03Rule117TwoLinearPowersTimesQuadraticPowerUnevaluated.HoldsForAllExponents .real :=
   rubi01_02_01_03Rule117TwoLinearPowersTimesQuadraticPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real
 
-theorem rubi01_02_01_03Rule117TwoLinearPowersTimesQuadraticPowerUnevaluated_holds_complex : rubi01_02_01_03Rule117TwoLinearPowersTimesQuadraticPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_03Rule117TwoLinearPowersTimesQuadraticPowerUnevaluated_holds_complex : rubi01_02_01_03Rule117TwoLinearPowersTimesQuadraticPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_03Rule117TwoLinearPowersTimesQuadraticPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex
 
 omit [CharZero 𝕜] in
@@ -73,7 +75,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi01_02_01_03Rule118TwoLinearPowersTimesPowerOfQuadraticInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_02_01_03Rule118TwoLinearPowersTimesPowerOfQuadraticInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi01_02_01_03Rule118TwoLinearPowersTimesPowerOfQuadraticInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_01_03Rule118TwoLinearPowersTimesPowerOfQuadraticInLinearSubstitution .complex :=
+theorem rubi01_02_01_03Rule118TwoLinearPowersTimesPowerOfQuadraticInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_01_03Rule118TwoLinearPowersTimesPowerOfQuadraticInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end

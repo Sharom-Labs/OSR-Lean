@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules043To056OfExpOfArccot
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralNormalizedFactor
 import OSR.Toolkit.LocallyConstantSlope
 
@@ -24,7 +26,7 @@ noncomputable def rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotR
 
 set_option maxHeartbeats 800000 in
 theorem rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewritingIntegralNormalizedOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewritingIntegralNormalizedOrder.heads rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewritingIntegralNormalizedOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewritingIntegralNormalizedOrder.heads rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewritingIntegralNormalizedOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewritingIntegralNormalizedOrder.heads, rubi05_03_06Rule056FunctionTimesBinomialPowerTimesExpOfArccotRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let P := PowerExtension.complexWithHeads E
   let L := InterpretationLaws.complexWithHeads E
@@ -63,7 +65,7 @@ noncomputable def rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewritingInteg
 
 set_option maxHeartbeats 800000 in
 theorem rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewritingIntegralNormalizedOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewritingIntegralNormalizedOrder.heads rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewritingIntegralNormalizedOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewritingIntegralNormalizedOrder.heads rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewritingIntegralNormalizedOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewritingIntegralNormalizedOrder.heads, rubi05_03_06Rule054BinomialPowerTimesExpOfArccotRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let P := PowerExtension.complexWithHeads E
   let L := InterpretationLaws.complexWithHeads E

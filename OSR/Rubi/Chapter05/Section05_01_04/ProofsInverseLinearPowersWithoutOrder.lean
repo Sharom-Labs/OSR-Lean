@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules039To060OfXPowerOverSqrtQuadraticBinomialAndGeneralForms
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.HalfShiftInverseWeight
 import OSR.Toolkit.InverseLinearProductOrders
 import OSR.Toolkit.LawsWithHeads
@@ -91,7 +93,7 @@ theorem rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinR
     (inverseFunctionDerivativeLaws_realWithHeads E)⟩
 
 theorem rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder.heads rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder.heads rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder.heads], fun E _ => rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder_holds_of_laws
     (InterpretationLawsNearPoint.complexWithHeads E) (RealSumPowers.complexWithHeads E)
     (PositiveScaleLaws.complexWithHeads E) (InverseLinearProductDomain.complex E)

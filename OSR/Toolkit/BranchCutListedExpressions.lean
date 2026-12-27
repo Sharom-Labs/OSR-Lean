@@ -83,9 +83,9 @@ theorem branchCutsAreThin_of_defined_near_and_varying {E : HeadInterpretation �
     · exact ⟨h6.1, h4⟩
     · exact ((definedWithPowers_undefinedOnBranchCutsOf_complex F es).1 h5).2 a ha
 
-/-- `holdsForAllExponentsWithHeads_awayFromBranchCuts_of_complex_antiderivative` where the proof may also use that the listed
+/-- `holdsOffAllCutsWithHeads_awayFromBranchCuts_of_complex_antiderivative` where the proof may also use that the listed
 expressions are defined, for a result that has no value at some points. -/
-theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed {hs : List HeadSemantics} {r : CalculusRule} (hsh : r.shape = .antideriv)
+theorem holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed {hs : List HeadSemantics} {r : CalculusRule} (hsh : r.shape = .antideriv)
     (hex : r.excluded = []) (hne : r.offCutComplex ≠ []) (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.offCutComplex)
@@ -103,7 +103,7 @@ theorem holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed {hs :
           (Function.update env r.x v) r.result)
           (evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
             (Function.update env r.x t) r.body) t) :
-    r.HoldsForAllExponentsWithHeads hs .complex := by
+    r.HoldsOffAllCutsWithHeads hs .complex := by
   refine ⟨hsup, fun E _ => ?_⟩
   have h1 := hthin E
   have h2 := h E

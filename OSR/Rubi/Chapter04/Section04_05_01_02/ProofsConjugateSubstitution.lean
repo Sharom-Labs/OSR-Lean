@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To016WithPowersOfCscAndLinearInCsc
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules017To030WithPowersOfLinearInCscAndCsc
 public import OSR.Toolkit.ShiftedRootQuotient
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
@@ -70,7 +72,7 @@ theorem rubi04_05_01_02Rule015SqrtOfLinearInCscTimesSqrtCscSubstitution_holds_of
 
 theorem rubi04_05_01_02Rule015SqrtOfLinearInCscTimesSqrtCscSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_05_01_02Rule015SqrtOfLinearInCscTimesSqrtCscSubstitution .real := rubi04_05_01_02Rule015SqrtOfLinearInCscTimesSqrtCscSubstitution_holds_of_laws InterpretationLaws.real nonzeroDerivativeMapsAreOpen_real (shiftedRootQuotientLaws_real (E := .none))
 
-theorem rubi04_05_01_02Rule015SqrtOfLinearInCscTimesSqrtCscSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_01_02Rule015SqrtOfLinearInCscTimesSqrtCscSubstitution .complex := rubi04_05_01_02Rule015SqrtOfLinearInCscTimesSqrtCscSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex (shiftedRootQuotientLaws_complex (E := .none))
+theorem rubi04_05_01_02Rule015SqrtOfLinearInCscTimesSqrtCscSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_01_02Rule015SqrtOfLinearInCscTimesSqrtCscSubstitution .complex := .of_off_all_cuts (by decide) <| rubi04_05_01_02Rule015SqrtOfLinearInCscTimesSqrtCscSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex (shiftedRootQuotientLaws_complex (E := .none))
 
 theorem rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜) (Q : ShiftedRootQuotientLaws I) :
     SubstitutionHoldsForAllExponents I P "x" rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution.conditions rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution.body rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution.result rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution.integrals rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution.substs := by
@@ -136,6 +138,6 @@ theorem rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution_holds_of_
 
 theorem rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution .real := rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution_holds_of_laws InterpretationLaws.real nonzeroDerivativeMapsAreOpen_real (shiftedRootQuotientLaws_real (E := .none))
 
-theorem rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution .complex := rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex (shiftedRootQuotientLaws_complex (E := .none))
+theorem rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution .complex := .of_off_all_cuts (by decide) <| rubi04_05_01_02Rule021SqrtCscOverSqrtOfLinearInCscSubstitution_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex (shiftedRootQuotientLaws_complex (E := .none))
 
 end OSR.Rubi

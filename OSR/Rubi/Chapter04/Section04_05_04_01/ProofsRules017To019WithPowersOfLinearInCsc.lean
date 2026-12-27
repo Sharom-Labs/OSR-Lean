@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_04_01.StatedRules001To027
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
 
@@ -158,10 +160,13 @@ theorem rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReduc
   :=
   rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
 
-theorem rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate_holds_complex : rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate.HoldsForAllExponents
+theorem rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate_holds_off_all_cuts : rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate.HoldsOffAllCuts
   .complex :=
   rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     StrictOrderLaws.complex
+
+theorem rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate_holds_complex : rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate.HoldsForAllExponents
+  .complex := .of_off_all_cuts (by decide) rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate_holds_off_all_cuts
 
 end
 
@@ -169,8 +174,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_complex : rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate) rfl [(.ne (.app2 .add (.var "m") (.int 1)) (.int 0))]
+theorem OSR.Rubi.rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_complex : rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate) rfl [(.ne (.app2 .add (.var "m") (.int 1)) (.int 0))]
     (by simp [rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReduction, rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate]) (by
       intro env h
       have h0 := h (.int (.app2 .mul (.int 2) (.var "m"))) (by simp [rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReduction])
@@ -184,10 +189,10 @@ theorem OSR.Rubi.rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialI
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind
         | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate_holds_complex
+    rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_real : rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate) rfl [(.ne (.app2 .add (.var "m") (.int 1)) (.int 0))]
+theorem OSR.Rubi.rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReduction_holds_real : rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate) rfl [(.ne (.app2 .add (.var "m") (.int 1)) (.int 0))]
     (by simp [rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReduction, rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate]) (by
       intro env h
       have h0 := h (.int (.app2 .mul (.int 2) (.var "m"))) (by simp [rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReduction])
@@ -200,4 +205,4 @@ theorem OSR.Rubi.rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialI
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate_holds_real
+    rubi04_05_04_01Rule017PowerOfLinearInCscTimesQuadraticBinomialInCscReductionNondegenerate_holds_real.off_all_cuts_real

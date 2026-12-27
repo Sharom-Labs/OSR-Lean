@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules023To032
 public import OSR.Toolkit.Elliptic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
@@ -52,7 +54,7 @@ theorem rubi04_01_01_01Rule008SqrtSinClosedForm_holds_of_laws (K : PowerDerivati
   rw [R.root_one]
   field_simp
 
-theorem rubi04_01_01_01Rule008SqrtSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule008SqrtSinClosedForm.heads rubi04_01_01_01Rule008SqrtSinClosedForm .complex :=
+theorem rubi04_01_01_01Rule008SqrtSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule008SqrtSinClosedForm.heads rubi04_01_01_01Rule008SqrtSinClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticE_allHeadsHaveMeaning_complex, fun E hE => rubi04_01_01_01Rule008SqrtSinClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E)
     (EllipticEHeadHasItsMeaning.complex hE)
     (ellipticEDefinedWhereIntegrandDefined_complex 2)⟩
@@ -80,7 +82,7 @@ theorem rubi04_01_01_01Rule009OneOverSqrtSinClosedForm_holds_of_laws (K : PowerD
   have := hF0.self_of_nhds
   field_simp
 
-theorem rubi04_01_01_01Rule009OneOverSqrtSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule009OneOverSqrtSinClosedForm.heads rubi04_01_01_01Rule009OneOverSqrtSinClosedForm .complex :=
+theorem rubi04_01_01_01Rule009OneOverSqrtSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule009OneOverSqrtSinClosedForm.heads rubi04_01_01_01Rule009OneOverSqrtSinClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi04_01_01_01Rule009OneOverSqrtSinClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E)
     (EllipticFHeadHasItsMeaning.complex hE)
     (ellipticFDefinedWhereIntegrandDefined_complex (by norm_num))⟩
@@ -112,10 +114,12 @@ theorem rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm_holds_of_laws (K : Pow
     (h4.const_mul (2 * I.root (a + b) 2 * d⁻¹)).congr_deriv ?_⟩
   field_simp
 
-theorem rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm.heads rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm .complex :=
+theorem rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm.heads rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm .complex :=
   ⟨ellipticE_allHeadsHaveMeaning_complex, fun E hE => rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E)
     (EllipticEHeadHasItsMeaning.complex hE)
     (fun _ h => h) (fun _ _ => ellipticEDefinedWhereIntegrandDefined_complex _)⟩
+
+theorem rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm.heads rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm .complex := .of_off_all_cuts (by decide) rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm_holds_off_all_cuts
 
 theorem rubi04_01_01_01Rule023SqrtOfLinearInSinClosedFormNondegenerate_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule023SqrtOfLinearInSinClosedFormNondegenerate.heads rubi04_01_01_01Rule023SqrtOfLinearInSinClosedFormNondegenerate .real :=
   ⟨ellipticE_allHeadsHaveMeaning_real, fun E hE => rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E) (EllipticIntegralDerivativeLaws.real E)
@@ -129,8 +133,8 @@ theorem rubi04_01_01_01Rule023SqrtOfLinearInSinClosedFormNondegenerate_holds_rea
       linarith [h.2.2.2.2.2])⟩
 
 theorem rubi04_01_01_01Rule023SqrtOfLinearInSinClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule023SqrtOfLinearInSinClosedFormNondegenerate.heads rubi04_01_01_01Rule023SqrtOfLinearInSinClosedFormNondegenerate .complex :=
-  ⟨rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm_holds_complex.1, fun E hE env h => rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm_holds_complex.2 E hE env fun c hc =>
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule023SqrtOfLinearInSinClosedFormNondegenerate.heads rubi04_01_01_01Rule023SqrtOfLinearInSinClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
+  ⟨rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm_holds_off_all_cuts.1, fun E hE env h => rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm_holds_off_all_cuts.2 E hE env fun c hc =>
     h c ((by simp [rubi04_01_01_01Rule023SqrtOfLinearInSinClosedFormNondegenerate, rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm] :
       ∀ c ∈ rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm.conditions, c ∈ rubi04_01_01_01Rule023SqrtOfLinearInSinClosedFormNondegenerate.conditions) c hc)⟩
 
@@ -161,10 +165,12 @@ theorem rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm_holds_of_laws (K : Pow
     (h4.const_mul (2 * I.root (a + -b) 2 * d⁻¹)).congr_deriv ?_⟩
   field_simp
 
-theorem rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm.heads rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm .complex :=
+theorem rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm.heads rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm .complex :=
   ⟨ellipticE_allHeadsHaveMeaning_complex, fun E hE => rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E)
     (EllipticEHeadHasItsMeaning.complex hE)
     (fun _ h => h) (fun _ _ => ellipticEDefinedWhereIntegrandDefined_complex _)⟩
+
+theorem rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm.heads rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm .complex := .of_off_all_cuts (by decide) rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm_holds_off_all_cuts
 
 theorem rubi04_01_01_01Rule024SqrtOfLinearInSinClosedFormNondegenerate_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule024SqrtOfLinearInSinClosedFormNondegenerate.heads rubi04_01_01_01Rule024SqrtOfLinearInSinClosedFormNondegenerate .real :=
   ⟨ellipticE_allHeadsHaveMeaning_real, fun E hE => rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E) (EllipticIntegralDerivativeLaws.real E)
@@ -179,8 +185,8 @@ theorem rubi04_01_01_01Rule024SqrtOfLinearInSinClosedFormNondegenerate_holds_rea
       linarith [h.2.2.2.2.2])⟩
 
 theorem rubi04_01_01_01Rule024SqrtOfLinearInSinClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule024SqrtOfLinearInSinClosedFormNondegenerate.heads rubi04_01_01_01Rule024SqrtOfLinearInSinClosedFormNondegenerate .complex :=
-  ⟨rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm_holds_complex.1, fun E hE env h => rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm_holds_complex.2 E hE env fun c hc =>
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule024SqrtOfLinearInSinClosedFormNondegenerate.heads rubi04_01_01_01Rule024SqrtOfLinearInSinClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
+  ⟨rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm_holds_off_all_cuts.1, fun E hE env h => rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm_holds_off_all_cuts.2 E hE env fun c hc =>
     h c ((by simp [rubi04_01_01_01Rule024SqrtOfLinearInSinClosedFormNondegenerate, rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm] :
       ∀ c ∈ rubi04_01_01_01Rule024SqrtOfLinearInSinClosedForm.conditions, c ∈ rubi04_01_01_01Rule024SqrtOfLinearInSinClosedFormNondegenerate.conditions) c hc)⟩
 
@@ -214,7 +220,7 @@ theorem rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm_holds_of_laws (
   have := hF0.self_of_nhds
   field_simp
 
-theorem rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm.heads rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm .complex :=
+theorem rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm.heads rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm .complex :=
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E)
     (EllipticFHeadHasItsMeaning.complex hE)
     (fun _ h => h) (fun env h => by
@@ -223,6 +229,8 @@ theorem rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm_holds_complex :
       have h0 : env "a" + env "b" ≠ 0 := ((EllipticRadicandLaws.complex E).pos _ h.2.1).2
       field_simp at h1
       linear_combination (-(env "a" + env "b")) * h1)⟩
+
+theorem rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm.heads rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm .complex := .of_off_all_cuts (by decide) rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm_holds_off_all_cuts
 
 theorem rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedFormNondegenerate_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedFormNondegenerate.heads rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedFormNondegenerate .real :=
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E) (EllipticIntegralDerivativeLaws.real E)
@@ -236,8 +244,8 @@ theorem rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedFormNondegenerate_ho
       linarith [h.2.2.2.2.2])⟩
 
 theorem rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedFormNondegenerate.heads rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedFormNondegenerate .complex :=
-  ⟨rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm_holds_complex.1, fun E hE env h => rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm_holds_complex.2 E hE env fun c hc =>
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedFormNondegenerate.heads rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
+  ⟨rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm_holds_off_all_cuts.1, fun E hE env h => rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm_holds_off_all_cuts.2 E hE env fun c hc =>
     h c ((by simp [rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedFormNondegenerate, rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm] :
       ∀ c ∈ rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm.conditions, c ∈ rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedFormNondegenerate.conditions) c hc)⟩
 
@@ -271,7 +279,7 @@ theorem rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm_holds_of_laws (
   have := hF0.self_of_nhds
   field_simp
 
-theorem rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm.heads rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm .complex :=
+theorem rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm.heads rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm .complex :=
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E)
     (EllipticFHeadHasItsMeaning.complex hE)
     (fun _ h => h) (fun env h => by
@@ -280,6 +288,8 @@ theorem rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm_holds_complex :
       have h0 : env "a" + -env "b" ≠ 0 := ((EllipticRadicandLaws.complex E).pos _ h.2.1).2
       field_simp at h1
       linear_combination (-(env "a" + -env "b")) * h1)⟩
+
+theorem rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm.heads rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm .complex := .of_off_all_cuts (by decide) rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm_holds_off_all_cuts
 
 theorem rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedFormNondegenerate_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedFormNondegenerate.heads rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedFormNondegenerate .real :=
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E) (EllipticIntegralDerivativeLaws.real E)
@@ -294,8 +304,8 @@ theorem rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedFormNondegenerate_ho
       linarith [h.2.2.2.2.2])⟩
 
 theorem rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedFormNondegenerate_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedFormNondegenerate.heads rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedFormNondegenerate .complex :=
-  ⟨rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm_holds_complex.1, fun E hE env h => rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm_holds_complex.2 E hE env fun c hc =>
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedFormNondegenerate.heads rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedFormNondegenerate .complex := .of_off_all_cuts (by decide) <|
+  ⟨rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm_holds_off_all_cuts.1, fun E hE env h => rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm_holds_off_all_cuts.2 E hE env fun c hc =>
     h c ((by simp [rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedFormNondegenerate, rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm] :
       ∀ c ∈ rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm.conditions, c ∈ rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedFormNondegenerate.conditions) c hc)⟩
 

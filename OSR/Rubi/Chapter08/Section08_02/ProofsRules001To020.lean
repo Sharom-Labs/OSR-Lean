@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_02.StatedRules001To018OfPowersOfFresnelSAndFresnelC
 public import OSR.Rubi.Chapter08.Section08_02.StatedRules019To034OfExpSinOrCosTimesPowersOfFresnelSAndFresnelC
 public import OSR.Toolkit.ErrorIntegrals
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
@@ -53,7 +55,7 @@ theorem rubi08_02Rule001FresnelSClosedForm_holds_real : CalculusRule.HoldsForAll
     (FresnelSHeadHasItsMeaning.real (by simp [rubi08_02Rule001FresnelSClosedForm.heads]) hE)⟩
 
 /-- RUBI 8.2 #1, over ℂ. -/
-theorem rubi08_02Rule001FresnelSClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule001FresnelSClosedForm.heads rubi08_02Rule001FresnelSClosedForm .complex :=
+theorem rubi08_02Rule001FresnelSClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule001FresnelSClosedForm.heads rubi08_02Rule001FresnelSClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule001FresnelSClosedForm.heads, Heads.fresnelS], fun E hE => rubi08_02Rule001FresnelSClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (FresnelSHeadHasItsMeaning.complex (by simp [rubi08_02Rule001FresnelSClosedForm.heads]) hE)⟩
 
@@ -83,7 +85,7 @@ theorem rubi08_02Rule002FresnelCClosedForm_holds_real : CalculusRule.HoldsForAll
     (FresnelCHeadHasItsMeaning.real (by simp [rubi08_02Rule002FresnelCClosedForm.heads]) hE)⟩
 
 /-- RUBI 8.2 #2, over ℂ. -/
-theorem rubi08_02Rule002FresnelCClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule002FresnelCClosedForm.heads rubi08_02Rule002FresnelCClosedForm .complex :=
+theorem rubi08_02Rule002FresnelCClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule002FresnelCClosedForm.heads rubi08_02Rule002FresnelCClosedForm .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule002FresnelCClosedForm.heads, Heads.fresnelC], fun E hE => rubi08_02Rule002FresnelCClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (FresnelCHeadHasItsMeaning.complex (by simp [rubi08_02Rule002FresnelCClosedForm.heads]) hE)⟩
 
@@ -110,7 +112,7 @@ theorem rubi08_02Rule003FresnelSSquaredReduction_holds_real : CalculusRule.Holds
     (FresnelSHeadHasItsMeaning.real (by simp [rubi08_02Rule003FresnelSSquaredReduction.heads]) hE)⟩
 
 /-- RUBI 8.2 #3, over ℂ. -/
-theorem rubi08_02Rule003FresnelSSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule003FresnelSSquaredReduction.heads rubi08_02Rule003FresnelSSquaredReduction .complex :=
+theorem rubi08_02Rule003FresnelSSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule003FresnelSSquaredReduction.heads rubi08_02Rule003FresnelSSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule003FresnelSSquaredReduction.heads, Heads.fresnelS], fun E hE => rubi08_02Rule003FresnelSSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (FresnelSHeadHasItsMeaning.complex (by simp [rubi08_02Rule003FresnelSSquaredReduction.heads]) hE)⟩
 
@@ -137,7 +139,7 @@ theorem rubi08_02Rule004FresnelCSquaredReduction_holds_real : CalculusRule.Holds
     (FresnelCHeadHasItsMeaning.real (by simp [rubi08_02Rule004FresnelCSquaredReduction.heads]) hE)⟩
 
 /-- RUBI 8.2 #4, over ℂ. -/
-theorem rubi08_02Rule004FresnelCSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule004FresnelCSquaredReduction.heads rubi08_02Rule004FresnelCSquaredReduction .complex :=
+theorem rubi08_02Rule004FresnelCSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule004FresnelCSquaredReduction.heads rubi08_02Rule004FresnelCSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule004FresnelCSquaredReduction.heads, Heads.fresnelC], fun E hE => rubi08_02Rule004FresnelCSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (FresnelCHeadHasItsMeaning.complex (by simp [rubi08_02Rule004FresnelCSquaredReduction.heads]) hE)⟩
 
@@ -161,7 +163,7 @@ theorem rubi08_02Rule007FresnelSOverXExpansion_holds_of_laws (K : PowerDerivativ
   ring
 
 /-- RUBI 8.2 #7, over ℂ. -/
-theorem rubi08_02Rule007FresnelSOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule007FresnelSOverXExpansion.heads rubi08_02Rule007FresnelSOverXExpansion .complex :=
+theorem rubi08_02Rule007FresnelSOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule007FresnelSOverXExpansion.heads rubi08_02Rule007FresnelSOverXExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule007FresnelSOverXExpansion.heads, Heads.imaginaryUnit, Heads.erf, Heads.fresnelS], fun E hE => rubi08_02Rule007FresnelSOverXExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_02Rule007FresnelSOverXExpansion.heads]) hE) (FresnelSHeadHasItsMeaning.complex (by simp [rubi08_02Rule007FresnelSOverXExpansion.heads]) hE) (imaginaryUnit_complex (by simp [rubi08_02Rule007FresnelSOverXExpansion.heads]) hE).1 (imaginaryUnit_complex (by simp [rubi08_02Rule007FresnelSOverXExpansion.heads]) hE).2 (complexFresnelS_erf _)⟩
 
@@ -185,7 +187,7 @@ theorem rubi08_02Rule008FresnelCOverXExpansion_holds_of_laws (K : PowerDerivativ
   ring
 
 /-- RUBI 8.2 #8, over ℂ. -/
-theorem rubi08_02Rule008FresnelCOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule008FresnelCOverXExpansion.heads rubi08_02Rule008FresnelCOverXExpansion .complex :=
+theorem rubi08_02Rule008FresnelCOverXExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule008FresnelCOverXExpansion.heads rubi08_02Rule008FresnelCOverXExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule008FresnelCOverXExpansion.heads, Heads.imaginaryUnit, Heads.erf, Heads.fresnelC], fun E hE => rubi08_02Rule008FresnelCOverXExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_02Rule008FresnelCOverXExpansion.heads]) hE) (FresnelCHeadHasItsMeaning.complex (by simp [rubi08_02Rule008FresnelCOverXExpansion.heads]) hE) (imaginaryUnit_complex (by simp [rubi08_02Rule008FresnelCOverXExpansion.heads]) hE).1 (imaginaryUnit_complex (by simp [rubi08_02Rule008FresnelCOverXExpansion.heads]) hE).2 (complexFresnelC_erf _)⟩
 
@@ -216,7 +218,7 @@ theorem rubi08_02Rule009XPowerTimesFresnelSReduction_holds_real : CalculusRule.H
     (FresnelSHeadHasItsMeaning.real (by simp [rubi08_02Rule009XPowerTimesFresnelSReduction.heads]) hE)⟩
 
 /-- RUBI 8.2 #9, over ℂ. -/
-theorem rubi08_02Rule009XPowerTimesFresnelSReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule009XPowerTimesFresnelSReduction.heads rubi08_02Rule009XPowerTimesFresnelSReduction .complex :=
+theorem rubi08_02Rule009XPowerTimesFresnelSReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule009XPowerTimesFresnelSReduction.heads rubi08_02Rule009XPowerTimesFresnelSReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule009XPowerTimesFresnelSReduction.heads, Heads.fresnelS], fun E hE => rubi08_02Rule009XPowerTimesFresnelSReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (FresnelSHeadHasItsMeaning.complex (by simp [rubi08_02Rule009XPowerTimesFresnelSReduction.heads]) hE)⟩
 
@@ -247,7 +249,7 @@ theorem rubi08_02Rule010XPowerTimesFresnelCReduction_holds_real : CalculusRule.H
     (FresnelCHeadHasItsMeaning.real (by simp [rubi08_02Rule010XPowerTimesFresnelCReduction.heads]) hE)⟩
 
 /-- RUBI 8.2 #10, over ℂ. -/
-theorem rubi08_02Rule010XPowerTimesFresnelCReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule010XPowerTimesFresnelCReduction.heads rubi08_02Rule010XPowerTimesFresnelCReduction .complex :=
+theorem rubi08_02Rule010XPowerTimesFresnelCReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule010XPowerTimesFresnelCReduction.heads rubi08_02Rule010XPowerTimesFresnelCReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule010XPowerTimesFresnelCReduction.heads, Heads.fresnelC], fun E hE => rubi08_02Rule010XPowerTimesFresnelCReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (FresnelCHeadHasItsMeaning.complex (by simp [rubi08_02Rule010XPowerTimesFresnelCReduction.heads]) hE)⟩
 
@@ -277,7 +279,7 @@ theorem rubi08_02Rule011LinearPowerTimesFresnelSReduction_holds_real : CalculusR
     (FresnelSHeadHasItsMeaning.real (by simp [rubi08_02Rule011LinearPowerTimesFresnelSReduction.heads]) hE)⟩
 
 /-- RUBI 8.2 #11, over ℂ. -/
-theorem rubi08_02Rule011LinearPowerTimesFresnelSReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule011LinearPowerTimesFresnelSReduction.heads rubi08_02Rule011LinearPowerTimesFresnelSReduction .complex :=
+theorem rubi08_02Rule011LinearPowerTimesFresnelSReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule011LinearPowerTimesFresnelSReduction.heads rubi08_02Rule011LinearPowerTimesFresnelSReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule011LinearPowerTimesFresnelSReduction.heads, Heads.fresnelS], fun E hE => rubi08_02Rule011LinearPowerTimesFresnelSReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (FresnelSHeadHasItsMeaning.complex (by simp [rubi08_02Rule011LinearPowerTimesFresnelSReduction.heads]) hE)⟩
 
@@ -307,7 +309,7 @@ theorem rubi08_02Rule012LinearPowerTimesFresnelCReduction_holds_real : CalculusR
     (FresnelCHeadHasItsMeaning.real (by simp [rubi08_02Rule012LinearPowerTimesFresnelCReduction.heads]) hE)⟩
 
 /-- RUBI 8.2 #12, over ℂ. -/
-theorem rubi08_02Rule012LinearPowerTimesFresnelCReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule012LinearPowerTimesFresnelCReduction.heads rubi08_02Rule012LinearPowerTimesFresnelCReduction .complex :=
+theorem rubi08_02Rule012LinearPowerTimesFresnelCReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule012LinearPowerTimesFresnelCReduction.heads rubi08_02Rule012LinearPowerTimesFresnelCReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule012LinearPowerTimesFresnelCReduction.heads, Heads.fresnelC], fun E hE => rubi08_02Rule012LinearPowerTimesFresnelCReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (FresnelCHeadHasItsMeaning.complex (by simp [rubi08_02Rule012LinearPowerTimesFresnelCReduction.heads]) hE)⟩
 
@@ -338,7 +340,7 @@ theorem rubi08_02Rule013XPowerTimesFresnelSSquaredReduction_holds_real : Calculu
     (FresnelSHeadHasItsMeaning.real (by simp [rubi08_02Rule013XPowerTimesFresnelSSquaredReduction.heads]) hE)⟩
 
 /-- RUBI 8.2 #13, over ℂ. -/
-theorem rubi08_02Rule013XPowerTimesFresnelSSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule013XPowerTimesFresnelSSquaredReduction.heads rubi08_02Rule013XPowerTimesFresnelSSquaredReduction .complex :=
+theorem rubi08_02Rule013XPowerTimesFresnelSSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule013XPowerTimesFresnelSSquaredReduction.heads rubi08_02Rule013XPowerTimesFresnelSSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule013XPowerTimesFresnelSSquaredReduction.heads, Heads.fresnelS], fun E hE => rubi08_02Rule013XPowerTimesFresnelSSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (FresnelSHeadHasItsMeaning.complex (by simp [rubi08_02Rule013XPowerTimesFresnelSSquaredReduction.heads]) hE)⟩
 
@@ -369,7 +371,7 @@ theorem rubi08_02Rule014XPowerTimesFresnelCSquaredReduction_holds_real : Calculu
     (FresnelCHeadHasItsMeaning.real (by simp [rubi08_02Rule014XPowerTimesFresnelCSquaredReduction.heads]) hE)⟩
 
 /-- RUBI 8.2 #14, over ℂ. -/
-theorem rubi08_02Rule014XPowerTimesFresnelCSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule014XPowerTimesFresnelCSquaredReduction.heads rubi08_02Rule014XPowerTimesFresnelCSquaredReduction .complex :=
+theorem rubi08_02Rule014XPowerTimesFresnelCSquaredReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule014XPowerTimesFresnelCSquaredReduction.heads rubi08_02Rule014XPowerTimesFresnelCSquaredReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule014XPowerTimesFresnelCSquaredReduction.heads, Heads.fresnelC], fun E hE => rubi08_02Rule014XPowerTimesFresnelCSquaredReduction_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (FresnelCHeadHasItsMeaning.complex (by simp [rubi08_02Rule014XPowerTimesFresnelCSquaredReduction.heads]) hE)⟩
 
@@ -403,7 +405,7 @@ theorem rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitution_holds_real :
     (FresnelSHeadHasItsMeaning.real (by simp [rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitution.heads]) hE)⟩
 
 /-- RUBI 8.2 #15, over ℂ. -/
-theorem rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitution.heads rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitution .complex :=
+theorem rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitution.heads rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitution.heads, Heads.fresnelS], fun E hE => rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (FresnelSHeadHasItsMeaning.complex (by simp [rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitution.heads]) hE)⟩
 
@@ -437,7 +439,7 @@ theorem rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitution_holds_real :
     (FresnelCHeadHasItsMeaning.real (by simp [rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitution.heads]) hE)⟩
 
 /-- RUBI 8.2 #16, over ℂ. -/
-theorem rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitution.heads rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitution .complex :=
+theorem rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitution.heads rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitution.heads, Heads.fresnelC], fun E hE => rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (FresnelCHeadHasItsMeaning.complex (by simp [rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitution.heads]) hE)⟩
 
@@ -462,7 +464,7 @@ theorem rubi08_02Rule019ExpOfQuadraticBinomialTimesFresnelSExpansion_holds_of_la
   ring
 
 /-- RUBI 8.2 #19, over ℂ. -/
-theorem rubi08_02Rule019ExpOfQuadraticBinomialTimesFresnelSExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule019ExpOfQuadraticBinomialTimesFresnelSExpansion.heads rubi08_02Rule019ExpOfQuadraticBinomialTimesFresnelSExpansion .complex :=
+theorem rubi08_02Rule019ExpOfQuadraticBinomialTimesFresnelSExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule019ExpOfQuadraticBinomialTimesFresnelSExpansion.heads rubi08_02Rule019ExpOfQuadraticBinomialTimesFresnelSExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule019ExpOfQuadraticBinomialTimesFresnelSExpansion.heads, Heads.imaginaryUnit, Heads.erf, Heads.fresnelS], fun E hE => rubi08_02Rule019ExpOfQuadraticBinomialTimesFresnelSExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_02Rule019ExpOfQuadraticBinomialTimesFresnelSExpansion.heads]) hE) (FresnelSHeadHasItsMeaning.complex (by simp [rubi08_02Rule019ExpOfQuadraticBinomialTimesFresnelSExpansion.heads]) hE) (imaginaryUnit_complex (by simp [rubi08_02Rule019ExpOfQuadraticBinomialTimesFresnelSExpansion.heads]) hE).1 (imaginaryUnit_complex (by simp [rubi08_02Rule019ExpOfQuadraticBinomialTimesFresnelSExpansion.heads]) hE).2 (complexFresnelS_erf _)⟩
 
@@ -487,7 +489,7 @@ theorem rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion_holds_of_la
   ring
 
 /-- RUBI 8.2 #20, over ℂ. -/
-theorem rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion.heads rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion .complex :=
+theorem rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion.heads rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion.heads, Heads.imaginaryUnit, Heads.erf, Heads.fresnelC], fun E hE => rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
     (ErfHeadHasItsMeaning.complex (by simp [rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion.heads]) hE) (FresnelCHeadHasItsMeaning.complex (by simp [rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion.heads]) hE) (imaginaryUnit_complex (by simp [rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion.heads]) hE).1 (imaginaryUnit_complex (by simp [rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion.heads]) hE).2 (complexFresnelC_erf _)⟩
 

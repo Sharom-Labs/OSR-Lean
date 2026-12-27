@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01_01.ProofsSqrtQuadraticSubstitutionComplex -- shake: keep (export reads the proof through this layout module)
 import Mathlib.Data.String.Basic
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_01.Lemmas
 import OSR.Toolkit.ChainRuleSubstitution
 import OSR.Toolkit.IntegerLiterals
@@ -62,7 +64,7 @@ theorem rubi01_02_01_01Version4_16Rule007QuadraticPowerReduction_holds_of_laws (
 theorem rubi01_02_01_01Version4_16Rule007QuadraticPowerReduction_holds_real : rubi01_02_01_01Version4_16Rule007QuadraticPowerReduction.HoldsForAllExponents .real :=
   rubi01_02_01_01Version4_16Rule007QuadraticPowerReduction_holds_of_laws FieldInterpretation.real FractionalPower.PowerExtension.real FractionalPower.PowerDerivativeLaws.real fun _ _ h => ne_of_lt h
 
-theorem rubi01_02_01_01Version4_16Rule007QuadraticPowerReduction_holds_complex : rubi01_02_01_01Version4_16Rule007QuadraticPowerReduction.HoldsForAllExponents .complex :=
+theorem rubi01_02_01_01Version4_16Rule007QuadraticPowerReduction_holds_complex : rubi01_02_01_01Version4_16Rule007QuadraticPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_01Version4_16Rule007QuadraticPowerReduction_holds_of_laws FieldInterpretation.complex FractionalPower.PowerExtension.complex FractionalPower.PowerDerivativeLaws.complex fun _ _ h e => by
     subst e; exact lt_irrefl _ h.2.2
 

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralReciprocalBinomial
 import OSR.Toolkit.LocallyConstantSlope
 
@@ -23,7 +25,7 @@ def rubi01_02_03_04Rule109XPowerTimesTwoBinomialPowersRewritingIntegralNormalize
 noncomputable def rubi01_02_03_04Rule109XPowerTimesTwoBinomialPowersRewritingIntegralNormalizedReciprocalOrder.heads : List HeadSemantics := rubi01_02_03_04Rule109XPowerTimesTwoBinomialPowersRewriting.heads
 
 theorem rubi01_02_03_04Rule109XPowerTimesTwoBinomialPowersRewritingIntegralNormalizedReciprocalOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule109XPowerTimesTwoBinomialPowersRewritingIntegralNormalizedReciprocalOrder.heads rubi01_02_03_04Rule109XPowerTimesTwoBinomialPowersRewritingIntegralNormalizedReciprocalOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule109XPowerTimesTwoBinomialPowersRewritingIntegralNormalizedReciprocalOrder.heads rubi01_02_03_04Rule109XPowerTimesTwoBinomialPowersRewritingIntegralNormalizedReciprocalOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_02_03_04Rule109XPowerTimesTwoBinomialPowersRewritingIntegralNormalizedReciprocalOrder.heads, rubi01_02_03_04Rule109XPowerTimesTwoBinomialPowersRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.reduction_holds_of_factor_derivative_zero (by decide) fun env hc t hN => ?_

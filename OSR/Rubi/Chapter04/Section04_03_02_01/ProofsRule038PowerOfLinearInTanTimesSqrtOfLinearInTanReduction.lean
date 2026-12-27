@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules022To042WithTwoPowersOfLinearInTan
 public import OSR.Toolkit.NoInstance
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AddedTerm
 
 @[expose] public section
@@ -86,7 +88,7 @@ theorem rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionN
   CalculusRule.noRealInstance_conditionSumOfSquaresIsZero_determinant "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
 
-theorem rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionNondegenerate_holds_complex : rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionNondegenerate_holds_complex : rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionNondegenerate_holds_of_laws InterpretationLaws.complex .complex Complex.hasStrictDerivAt_sin
     Complex.hasStrictDerivAt_cos
 

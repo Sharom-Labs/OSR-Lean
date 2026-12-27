@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRule032
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.EllipticRoot
@@ -202,7 +204,7 @@ private theorem affineSineHypergeometricCut_is_thin (E : HeadInterpretation ℂ)
 /-- Instance: `a=1, b=2, g=f=1, e=x=0, m=1/2, p=-3/2`, with cut factor `1/3`. -/
 theorem rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts_holds_complex :
     rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads
-      rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts.heads .complex := by
+      rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <| by
   let R := rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE =>
     ⟨affineSineHypergeometricCut_is_thin E, ?_⟩⟩

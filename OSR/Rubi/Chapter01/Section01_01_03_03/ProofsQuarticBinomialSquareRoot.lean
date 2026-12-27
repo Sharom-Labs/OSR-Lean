@@ -78,8 +78,8 @@ theorem rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedFormAw
     exists_int_eq_neg_one_and_true_iff, inv_four_int_or_iff, complexWithHeads_powDefined_fourth_iff, sq, sr, ac, ad, fa, lt, one_mul, true_or, true_and, and_true, or_self]
     simp only [a0, hm, hu, hv, mul_eq_zero, not_false_eq_true, true_or, true_and, and_true, or_self]
 
-theorem rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+theorem rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_off_all_cuts : rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsOffAllCutsWithHeads rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
     rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
   simp only [rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
   read_rule at hc hF hC ⊢
@@ -162,22 +162,7 @@ theorem rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_n
 /-- The printed rule fails over ℂ at the same point as over ℝ: the argument of the printed `arctanh` is on its branch cut. -/
 theorem rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_not_holds_complex : ¬rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm.HoldsForAllExponents .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
-  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
-    (P := PowerExtension.complexWithHeads .none) (fun s => if s = "a" then -1 else 1) 2 (rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_instance_complex .none).1 (rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_instance_complex .none).2 fun h => ?_
-  dsimp only [rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm] at h
-  read_rule at h
-  replace h := h.2.2.2.2
-  simp only [pr, sq, Complex.cpow_neg_one, Complex.cpow_ofNat] at h
-  have e : 1 - (-1 * -1 * 1 : ℂ) ^ (4⁻¹ : ℂ) * 2 * (-1 + -1 * ((-1 * -1 * 1 : ℂ) ^ (4⁻¹ : ℂ)) ^ 2 * 2 ^ 2) * (-1 * ComplexFunctions.sqrt (-1 + 1 * 2 ^ 4))⁻¹ =
-      ((1 - 10 * (√15)⁻¹ : ℝ) : ℂ) := by
-    rw [show (-1 + 1 * 2 ^ 4 : ℂ) = ((15 : ℝ) : ℂ) by norm_num, complex_sqrt_ofReal (by norm_num)]
-    norm_num
-  rw [e, Complex.ofReal_mem_slitPlane] at h
-  linarith [one_le_quartic_square_root_argument]
-
-theorem rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
-  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
-  refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "a" then -1 else 1) (by constants_off_cuts [rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm]) 2 (rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_instance_complex .none).1 (rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_instance_complex .none).2 fun h => ?_
+  refine not_holdsForAllExponents_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "a" then -1 else 1) (by constants_off_cuts [rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm]) 2 (rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_instance_complex .none).1 (rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_instance_complex .none).2 fun h => ?_
   dsimp only [rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm] at h
   read_rule at h
   replace h := h.2.2.2.2

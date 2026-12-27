@@ -7,7 +7,7 @@ public import OSR.FractionalPower.PrincipalValues.Laws
 /-!
 # The statement with principal values and the older one
 
-`holdsWithPrincipalValues_of_holdsForAllExponents` and `holdsWithPrincipalValuesWithHeads_of_holdsForAllExponentsWithHeads`
+`holdsForAllExponents_of_holdsOffAllCuts` and `holdsForAllExponentsWithHeads_of_holdsOffAllCutsWithHeads`
 derive the new statement from the older one if the integrand and the conditions have no root and no non-integer power of
 a constant other than a positive integer (`CalculusRule.hasNoConstantBases`).
 -/
@@ -147,9 +147,9 @@ theorem conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers {V : Princ
     exact ⟨(hasValueOffCuts_of_definedWithPowers_and L [] env a).2 h.1, h.2⟩
 
 /-- **The new statement from the old one.** -/
-theorem holdsWithPrincipalValuesWithHeads_of_holdsForAllExponentsWithHeads {r : CalculusRule} {hs : List HeadSemantics}
-    (hb : r.hasNoConstantBases = true) (h : r.HoldsForAllExponentsWithHeads hs .complex) :
-    r.HoldsWithPrincipalValuesWithHeads hs .complex := by
+theorem holdsForAllExponentsWithHeads_of_holdsOffAllCutsWithHeads {r : CalculusRule} {hs : List HeadSemantics}
+    (hb : r.hasNoConstantBases = true) (h : r.HoldsOffAllCutsWithHeads hs .complex) :
+    r.HoldsForAllExponentsWithHeads hs .complex := by
   simp only [CalculusRule.hasNoConstantBases, Bool.and_eq_true, List.all_eq_true (p := Condition.hasNoConstantBases)] at hb
   obtain ⟨⟨⟨hC, hF⟩, hes⟩, hex⟩ := hb
   refine ⟨h.1, fun E hE => ?_⟩
@@ -163,9 +163,9 @@ theorem holdsWithPrincipalValuesWithHeads_of_holdsForAllExponentsWithHeads {r : 
     (fun _ _ _ => hasValueOffCuts_of_definedWithPowers L _) (holdsOffBranchCutsWithPowers_iff.1 (h.2 E hE))
 
 /-- **The old statement from the new one.**  So a refutation of the old one refutes the new one. -/
-theorem holdsForAllExponentsWithHeads_of_holdsWithPrincipalValuesWithHeads {r : CalculusRule} {hs : List HeadSemantics}
-    (hb : r.hasNoConstantBasesAnywhere = true) (h : r.HoldsWithPrincipalValuesWithHeads hs .complex) :
-    r.HoldsForAllExponentsWithHeads hs .complex := by
+theorem holdsOffAllCutsWithHeads_of_holdsForAllExponentsWithHeads {r : CalculusRule} {hs : List HeadSemantics}
+    (hb : r.hasNoConstantBasesAnywhere = true) (h : r.HoldsForAllExponentsWithHeads hs .complex) :
+    r.HoldsOffAllCutsWithHeads hs .complex := by
   simp only [CalculusRule.hasNoConstantBasesAnywhere, CalculusRule.hasNoConstantBases, Bool.and_eq_true] at hb
   obtain ⟨⟨⟨⟨hC, hF⟩, hes⟩, hex⟩, hG⟩ := hb
   refine ⟨h.1, fun E hE => holdsOffBranchCutsWithPowers_iff.2 ?_⟩
@@ -178,25 +178,25 @@ theorem holdsForAllExponentsWithHeads_of_holdsWithPrincipalValuesWithHeads {r : 
     (fun c hm _ => conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers L (List.all_eq_true.1 hC c hm))
     (fun e he _ => definedWithPowers_of_hasValueOffCuts L (List.all_eq_true.1 hG e he)) (h.2 E hE)
 
-theorem holdsForAllExponents_complex_iff {r : CalculusRule} : r.HoldsForAllExponents .complex ↔
+theorem holdsOffAllCuts_complex_iff {r : CalculusRule} : r.HoldsOffAllCuts .complex ↔
     r.HoldsOnDomain FieldInterpretation.complex PowerExtension.complex (DefinedWithPowers _ PowerExtension.complex)
       (ConditionHoldsWithPowers _ PowerExtension.complex) r.body := by
-  unfold CalculusRule.HoldsForAllExponents CalculusRule.HoldsOnDomain
+  unfold CalculusRule.HoldsOffAllCuts CalculusRule.HoldsOnDomain
   cases r.shape <;> exact Iff.rfl
 
-theorem holdsWithPrincipalValues_of_holdsForAllExponents {r : CalculusRule} (hb : r.hasNoConstantBases = true)
-    (h : r.HoldsForAllExponents .complex) : r.HoldsWithPrincipalValues .complex := by
+theorem holdsForAllExponents_of_holdsOffAllCuts {r : CalculusRule} (hb : r.hasNoConstantBases = true)
+    (h : r.HoldsOffAllCuts .complex) : r.HoldsForAllExponents .complex := by
   simp only [CalculusRule.hasNoConstantBases, Bool.and_eq_true, List.all_eq_true (p := Condition.hasNoConstantBases)] at hb
   have L := PrincipalValueLaws.complex
   exact holdsOnDomain_mono (fun _ => definedWithPowers_of_hasValueOffCuts L hb.1.1.2)
     (fun c hm _ => conditionHoldsWithPowers_of_conditionHoldsWithPrincipalValues L (hb.1.1.1 c hm))
-    (fun _ _ _ => hasValueOffCuts_of_definedWithPowers L _) (holdsForAllExponents_complex_iff.1 h)
+    (fun _ _ _ => hasValueOffCuts_of_definedWithPowers L _) (holdsOffAllCuts_complex_iff.1 h)
 
-theorem holdsForAllExponents_of_holdsWithPrincipalValues {r : CalculusRule} (hb : r.hasNoConstantBasesAnywhere = true)
-    (h : r.HoldsWithPrincipalValues .complex) : r.HoldsForAllExponents .complex := by
+theorem holdsOffAllCuts_of_holdsForAllExponents {r : CalculusRule} (hb : r.hasNoConstantBasesAnywhere = true)
+    (h : r.HoldsForAllExponents .complex) : r.HoldsOffAllCuts .complex := by
   simp only [CalculusRule.hasNoConstantBasesAnywhere, CalculusRule.hasNoConstantBases, Bool.and_eq_true] at hb
   have L := PrincipalValueLaws.complex
-  exact holdsForAllExponents_complex_iff.2 (holdsOnDomain_mono (fun _ => hasValueOffCuts_of_definedWithPowers L _)
+  exact holdsOffAllCuts_complex_iff.2 (holdsOnDomain_mono (fun _ => hasValueOffCuts_of_definedWithPowers L _)
     (fun c hm _ => conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers L (List.all_eq_true.1 hb.1.1.1.1 c hm))
     (fun e he _ => definedWithPowers_of_hasValueOffCuts L (List.all_eq_true.1 hb.2 e he)) h)
 
@@ -204,43 +204,43 @@ theorem holdsForAllExponents_of_holdsWithPrincipalValues {r : CalculusRule} (hb 
 
 `.of_off_all_cuts (by decide)` turns a proof for constants off their cuts into one with principal values. -/
 
-theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.of_off_all_cuts {r : CalculusRule} {hs : List HeadSemantics}
-    (hb : r.hasNoConstantBases = true) (h : r.HoldsForAllExponentsWithHeads hs .complex) : r.HoldsWithPrincipalValuesWithHeads hs .complex :=
-  holdsWithPrincipalValuesWithHeads_of_holdsForAllExponentsWithHeads hb h
+theorem _root_.OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.of_off_all_cuts {r : CalculusRule} {hs : List HeadSemantics}
+    (hb : r.hasNoConstantBases = true) (h : r.HoldsOffAllCutsWithHeads hs .complex) : r.HoldsForAllExponentsWithHeads hs .complex :=
+  holdsForAllExponentsWithHeads_of_holdsOffAllCutsWithHeads hb h
 
-theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.of_off_all_cuts {r : CalculusRule}
-    (hb : r.hasNoConstantBases = true) (h : r.HoldsForAllExponents .complex) : r.HoldsWithPrincipalValues .complex :=
-  holdsWithPrincipalValues_of_holdsForAllExponents hb h
+theorem _root_.OSR.Calculus.CalculusRule.HoldsForAllExponents.of_off_all_cuts {r : CalculusRule}
+    (hb : r.hasNoConstantBases = true) (h : r.HoldsOffAllCuts .complex) : r.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_holdsOffAllCuts hb h
 
-theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.not_of_off_all_cuts {r : CalculusRule} {hs : List HeadSemantics}
-    (hb : r.hasNoConstantBasesAnywhere = true) (h : ¬r.HoldsForAllExponentsWithHeads hs .complex) :
-    ¬r.HoldsWithPrincipalValuesWithHeads hs .complex :=
-  mt (holdsForAllExponentsWithHeads_of_holdsWithPrincipalValuesWithHeads hb) h
+theorem _root_.OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts {r : CalculusRule} {hs : List HeadSemantics}
+    (hb : r.hasNoConstantBasesAnywhere = true) (h : ¬r.HoldsOffAllCutsWithHeads hs .complex) :
+    ¬r.HoldsForAllExponentsWithHeads hs .complex :=
+  mt (holdsOffAllCutsWithHeads_of_holdsForAllExponentsWithHeads hb) h
 
-theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.not_of_off_all_cuts {r : CalculusRule}
-    (hb : r.hasNoConstantBasesAnywhere = true) (h : ¬r.HoldsForAllExponents .complex) : ¬r.HoldsWithPrincipalValues .complex :=
-  mt (holdsForAllExponents_of_holdsWithPrincipalValues hb) h
-
-/-- Over ℝ the two statements are the same. -/
-theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.of_off_all_cuts_real {r : CalculusRule} {hs : List HeadSemantics}
-    (h : r.HoldsForAllExponentsWithHeads hs .real) : r.HoldsWithPrincipalValuesWithHeads hs .real := h
+theorem _root_.OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts {r : CalculusRule}
+    (hb : r.hasNoConstantBasesAnywhere = true) (h : ¬r.HoldsOffAllCuts .complex) : ¬r.HoldsForAllExponents .complex :=
+  mt (holdsOffAllCuts_of_holdsForAllExponents hb) h
 
 /-- Over ℝ the two statements are the same. -/
-theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.of_off_all_cuts_real {r : CalculusRule}
-    (h : r.HoldsForAllExponents .real) : r.HoldsWithPrincipalValues .real := h
+theorem _root_.OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.of_off_all_cuts_real {r : CalculusRule} {hs : List HeadSemantics}
+    (h : r.HoldsOffAllCutsWithHeads hs .real) : r.HoldsForAllExponentsWithHeads hs .real := h
+
+/-- Over ℝ the two statements are the same. -/
+theorem _root_.OSR.Calculus.CalculusRule.HoldsForAllExponents.of_off_all_cuts_real {r : CalculusRule}
+    (h : r.HoldsOffAllCuts .real) : r.HoldsForAllExponents .real := h
 
 /-- Over ℝ, back to the older statement, for the lemmas that take it. -/
-theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.off_all_cuts_real {r : CalculusRule} {hs : List HeadSemantics}
-    (h : r.HoldsWithPrincipalValuesWithHeads hs .real) : r.HoldsForAllExponentsWithHeads hs .real := h
+theorem _root_.OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.off_all_cuts_real {r : CalculusRule} {hs : List HeadSemantics}
+    (h : r.HoldsForAllExponentsWithHeads hs .real) : r.HoldsOffAllCutsWithHeads hs .real := h
 
 /-- Over ℝ, back to the older statement, for the lemmas that take it. -/
-theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.off_all_cuts_real {r : CalculusRule}
-    (h : r.HoldsWithPrincipalValues .real) : r.HoldsForAllExponents .real := h
+theorem _root_.OSR.Calculus.CalculusRule.HoldsForAllExponents.off_all_cuts_real {r : CalculusRule}
+    (h : r.HoldsForAllExponents .real) : r.HoldsOffAllCuts .real := h
 
-theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.not_of_off_all_cuts_real {r : CalculusRule} {hs : List HeadSemantics}
-    (h : ¬r.HoldsForAllExponentsWithHeads hs .real) : ¬r.HoldsWithPrincipalValuesWithHeads hs .real := h
+theorem _root_.OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts_real {r : CalculusRule} {hs : List HeadSemantics}
+    (h : ¬r.HoldsOffAllCutsWithHeads hs .real) : ¬r.HoldsForAllExponentsWithHeads hs .real := h
 
-theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.not_of_off_all_cuts_real {r : CalculusRule}
-    (h : ¬r.HoldsForAllExponents .real) : ¬r.HoldsWithPrincipalValues .real := h
+theorem _root_.OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts_real {r : CalculusRule}
+    (h : ¬r.HoldsOffAllCuts .real) : ¬r.HoldsForAllExponents .real := h
 
 end OSR.FractionalPower

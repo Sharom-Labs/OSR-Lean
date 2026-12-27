@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules085To086
 import Mathlib.Data.String.Basic
 import OSR.Decide
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.RootSubstitution
@@ -191,7 +193,7 @@ theorem rubi04_01_12Rule085LinearPowerTimesPowerOfLinearInSinOfBinomialInLinearS
 /-- Instance: `a = b = d = e = f = g = h = m = p = x = 1`, `c = 0`, `n = 1/2`,
 and both auxiliary functions take the value `2` at `n`. The affine base is `2` and the substituted variable is `√2`. -/
 theorem rubi04_01_12Rule085LinearPowerTimesPowerOfLinearInSinOfBinomialInLinearSubstitution_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule085LinearPowerTimesPowerOfLinearInSinOfBinomialInLinearSubstitution.heads rubi04_01_12Rule085LinearPowerTimesPowerOfLinearInSinOfBinomialInLinearSubstitution .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule085LinearPowerTimesPowerOfLinearInSinOfBinomialInLinearSubstitution.heads rubi04_01_12Rule085LinearPowerTimesPowerOfLinearInSinOfBinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule085LinearPowerTimesPowerOfLinearInSinOfBinomialInLinearSubstitution.heads, Heads.denominator], fun E hE =>
     affine_root_sine_or_cosine_holds (InterpretationLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
       (PowersOfNaturalRootsLaw.complexWithHeads E) (hE Heads.denominator (by simp [rubi04_01_12Rule085LinearPowerTimesPowerOfLinearInSinOfBinomialInLinearSubstitution.heads]) _ rfl)
@@ -219,7 +221,7 @@ theorem rubi04_01_12Rule086LinearPowerTimesPowerOfLinearInCosOfBinomialInLinearS
 /-- Instance: `a = b = d = e = f = g = h = m = p = x = 1`, `c = 0`, `n = 1/2`,
 and both auxiliary functions take the value `2` at `n`. The affine base is `2` and the substituted variable is `√2`. -/
 theorem rubi04_01_12Rule086LinearPowerTimesPowerOfLinearInCosOfBinomialInLinearSubstitution_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule086LinearPowerTimesPowerOfLinearInCosOfBinomialInLinearSubstitution.heads rubi04_01_12Rule086LinearPowerTimesPowerOfLinearInCosOfBinomialInLinearSubstitution .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule086LinearPowerTimesPowerOfLinearInCosOfBinomialInLinearSubstitution.heads rubi04_01_12Rule086LinearPowerTimesPowerOfLinearInCosOfBinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule086LinearPowerTimesPowerOfLinearInCosOfBinomialInLinearSubstitution.heads, Heads.denominator], fun E hE =>
     affine_root_sine_or_cosine_holds (InterpretationLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
       (PowersOfNaturalRootsLaw.complexWithHeads E) (hE Heads.denominator (by simp [rubi04_01_12Rule086LinearPowerTimesPowerOfLinearInCosOfBinomialInLinearSubstitution.heads]) _ rfl)

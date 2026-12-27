@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules004To075AndVersion4_16Rules018To118
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.AbsoluteRatios
 import OSR.Toolkit.LocallyConstantBases
@@ -149,8 +151,8 @@ private theorem linear_square_holds_at {E : HeadInterpretation ℂ} :
 
 /-- The only additional excluded points are on the cut of `b/2 + cx`. -/
 theorem rubi01_02_01_02Version4_16Rule018LinearPowerTimesQuadraticPowerRewritingLinearSquare_holds_complex :
-    rubi01_02_01_02Version4_16Rule018LinearPowerTimesQuadraticPowerRewritingLinearSquare.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule018LinearPowerTimesQuadraticPowerRewritingLinearSquare.heads .complex := by
-  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    rubi01_02_01_02Version4_16Rule018LinearPowerTimesQuadraticPowerRewritingLinearSquare.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule018LinearPowerTimesQuadraticPowerRewritingLinearSquare.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule018LinearPowerTimesQuadraticPowerRewritingLinearSquare.heads]) ?_ (.inl rfl) (fun E => linear_square_holds_at (E := E))
   intro E
   refine branchCutsAreThin_of_varying_bases fun env hc t _ _ e he => ?_

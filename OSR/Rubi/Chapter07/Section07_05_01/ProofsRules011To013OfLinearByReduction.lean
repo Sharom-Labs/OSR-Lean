@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_05_01.StatedRules001To036
 public import OSR.Toolkit.CutResultLaws
 public import OSR.Toolkit.CutResultSeveral
@@ -146,8 +147,8 @@ theorem rubi07_05_01Rule011LinearInArcsechOverLinearReduction_branch_cuts_thin_c
     fun env hc t hF => key env hc t (hF.mono fun v hv => hv.1) _ (by simp [rubi07_05_01Rule011LinearInArcsechOverLinearReduction])
 
 /-- Off the branch cuts of the three logarithms. -/
-theorem rubi07_05_01Rule011LinearInArcsechOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule011LinearInArcsechOverLinearReduction.heads rubi07_05_01Rule011LinearInArcsechOverLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_recurrence (by simp [rubi07_05_01Rule011LinearInArcsechOverLinearReduction]) (by simp [AllHeadsHaveMeaning, rubi07_05_01Rule011LinearInArcsechOverLinearReduction.heads]) (fun E _ => rubi07_05_01Rule011LinearInArcsechOverLinearReduction_branch_cuts_thin_complex E) fun E _ env hc t hF => by
+theorem rubi07_05_01Rule011LinearInArcsechOverLinearReduction_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_05_01Rule011LinearInArcsechOverLinearReduction.heads rubi07_05_01Rule011LinearInArcsechOverLinearReduction .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_recurrence (by simp [rubi07_05_01Rule011LinearInArcsechOverLinearReduction]) (by simp [AllHeadsHaveMeaning, rubi07_05_01Rule011LinearInArcsechOverLinearReduction.heads]) (fun E _ => rubi07_05_01Rule011LinearInArcsechOverLinearReduction_branch_cuts_thin_complex E) fun E _ env hc t hF => by
     have L := InterpretationLaws.complexWithHeads E
     refine L.recurrence_several_at (hF.eventually_nhds.mono fun s hs => ?_)
     exact rubi07_05_01Rule011LinearInArcsechOverLinearReduction_result_and_residual_integrals_eventually_hold L (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E) (.complex E) (.complex E) (ExponentialOfInverseHyperbolicLaws.complexWithHeads E) (.complex_ln_slitPlane E) (fun _ hz => ln_defined_of_mem_slitPlane E hz) (L.allConditionsHold_of_conditions hc)
@@ -330,8 +331,8 @@ theorem rubi07_05_01Rule013LinearInArccschOverLinearReduction_branch_cuts_thin_c
     fun env hc t hF => key env hc t (hF.mono fun v hv => hv.1) _ (by simp [rubi07_05_01Rule013LinearInArccschOverLinearReduction])
 
 /-- Off the branch cuts of the three logarithms. -/
-theorem rubi07_05_01Rule013LinearInArccschOverLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_01Rule013LinearInArccschOverLinearReduction.heads rubi07_05_01Rule013LinearInArccschOverLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_recurrence (by simp [rubi07_05_01Rule013LinearInArccschOverLinearReduction]) (by simp [AllHeadsHaveMeaning, rubi07_05_01Rule013LinearInArccschOverLinearReduction.heads]) (fun E _ => rubi07_05_01Rule013LinearInArccschOverLinearReduction_branch_cuts_thin_complex E) fun E _ env hc t hF => by
+theorem rubi07_05_01Rule013LinearInArccschOverLinearReduction_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_05_01Rule013LinearInArccschOverLinearReduction.heads rubi07_05_01Rule013LinearInArccschOverLinearReduction .complex :=
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_recurrence (by simp [rubi07_05_01Rule013LinearInArccschOverLinearReduction]) (by simp [AllHeadsHaveMeaning, rubi07_05_01Rule013LinearInArccschOverLinearReduction.heads]) (fun E _ => rubi07_05_01Rule013LinearInArccschOverLinearReduction_branch_cuts_thin_complex E) fun E _ env hc t hF => by
     have L := InterpretationLaws.complexWithHeads E
     refine L.recurrence_several_at (hF.eventually_nhds.mono fun s hs => ?_)
     exact rubi07_05_01Rule013LinearInArccschOverLinearReduction_result_and_residual_integrals_eventually_hold L (InverseFunctionDerivativeLaws.complex_with_heads E) (ExponentialOfInverseHyperbolicLaws.complexWithHeads E) (.complex_ln_slitPlane E) (fun _ hz => ln_defined_of_mem_slitPlane E hz) (L.allConditionsHold_of_conditions hc)

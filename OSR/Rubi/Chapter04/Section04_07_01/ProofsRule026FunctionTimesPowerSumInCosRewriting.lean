@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_01.StatedRules001To026
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -52,7 +54,7 @@ theorem rubi04_07_01Rule026FunctionTimesPowerSumInCosRewriting_holds_of_laws [Ch
 theorem rubi04_07_01Rule026FunctionTimesPowerSumInCosRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule026FunctionTimesPowerSumInCosRewriting.heads rubi04_07_01Rule026FunctionTimesPowerSumInCosRewriting .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_01Rule026FunctionTimesPowerSumInCosRewriting.heads], fun E _ => rubi04_07_01Rule026FunctionTimesPowerSumInCosRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
-theorem rubi04_07_01Rule026FunctionTimesPowerSumInCosRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule026FunctionTimesPowerSumInCosRewriting.heads rubi04_07_01Rule026FunctionTimesPowerSumInCosRewriting .complex :=
+theorem rubi04_07_01Rule026FunctionTimesPowerSumInCosRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule026FunctionTimesPowerSumInCosRewriting.heads rubi04_07_01Rule026FunctionTimesPowerSumInCosRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_01Rule026FunctionTimesPowerSumInCosRewriting.heads], fun E _ => rubi04_07_01Rule026FunctionTimesPowerSumInCosRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
 end

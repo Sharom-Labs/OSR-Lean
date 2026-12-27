@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedNestedPower
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.IntegralProductPower
 import OSR.Toolkit.LocallyConstantSlope
@@ -25,7 +27,7 @@ noncomputable def rubi04_05_02_01Rule048PowerOfLinearInCscTimesCscPowerRewriting
 
 set_option maxHeartbeats 800000 in
 theorem rubi04_05_02_01Rule048PowerOfLinearInCscTimesCscPowerRewritingIntegralOuterOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule048PowerOfLinearInCscTimesCscPowerRewritingIntegralOuterOrder.heads rubi04_05_02_01Rule048PowerOfLinearInCscTimesCscPowerRewritingIntegralOuterOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule048PowerOfLinearInCscTimesCscPowerRewritingIntegralOuterOrder.heads rubi04_05_02_01Rule048PowerOfLinearInCscTimesCscPowerRewritingIntegralOuterOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi04_05_02_01Rule048PowerOfLinearInCscTimesCscPowerRewritingIntegralOuterOrder.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let P := PowerExtension.complexWithHeads E
   let L := InterpretationLaws.complexWithHeads E

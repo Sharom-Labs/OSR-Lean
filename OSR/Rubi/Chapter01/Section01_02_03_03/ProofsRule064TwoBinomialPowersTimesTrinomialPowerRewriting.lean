@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules039To067AndVersion4_16Rules011To012WithPowersOfBinomialAndTrinomial
 public import OSR.Toolkit.WeightedRecurrence
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.TrinomialToolkit
 import OSR.Rubi.Chapter01.Section01_02.Lemmas
 import OSR.Toolkit.Algebraic
@@ -113,7 +115,7 @@ theorem rubi01_02_03_03Rule064TwoBinomialPowersTimesTrinomialPowerRewriting_hold
   rubi01_02_03_03Rule064TwoBinomialPowersTimesTrinomialPowerRewriting_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real real_defined_and_pow_add_mul_int
     Section01_02.real_pow_mul_of_opposite_slopes
 
-theorem rubi01_02_03_03Rule064TwoBinomialPowersTimesTrinomialPowerRewriting_holds_complex : rubi01_02_03_03Rule064TwoBinomialPowersTimesTrinomialPowerRewriting.HoldsForAllExponents .complex :=
+theorem rubi01_02_03_03Rule064TwoBinomialPowersTimesTrinomialPowerRewriting_holds_complex : rubi01_02_03_03Rule064TwoBinomialPowersTimesTrinomialPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_03_03Rule064TwoBinomialPowersTimesTrinomialPowerRewriting_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex complex_defined_and_pow_add_mul_int
     Section01_02.complex_pow_mul_of_opposite_slopes
 

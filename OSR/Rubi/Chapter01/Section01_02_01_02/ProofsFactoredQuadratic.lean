@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedFactoredQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules078To088AndUnreleasedRules129To137AndVersion4_16Rules001To002WithRootsOfQuadratic
 import OSR.Toolkit.AbsoluteFactors
@@ -106,8 +107,8 @@ theorem rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitutionAbsolute
     generalize (PowerExtension.realWithHeads E).pow |1 + -1 * (d + e * v) * (d + -1 * e * (b + s) * (2 * c)⁻¹)⁻¹| p = Y at v2 ⊢
     field_simp
 
-theorem rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts.heads rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts.heads rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.complexWithHeads E
     have Q := SquareRootLaws.complex E
     refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
@@ -266,8 +267,8 @@ theorem rubi01_02_01_02UnreleasedRule136LinearPowerTimesQuadraticPowerSubstituti
     generalize (PowerExtension.realWithHeads E).pow |1 + -1 * (d + e * v) * (d + -1 * e * (b + s) * (2 * c)⁻¹)⁻¹| p = Y at v2 ⊢
     field_simp
 
-theorem rubi01_02_01_02UnreleasedRule136LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02UnreleasedRule136LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts.heads rubi01_02_01_02UnreleasedRule136LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02UnreleasedRule136LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_02_01_02UnreleasedRule136LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_02UnreleasedRule136LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts.heads rubi01_02_01_02UnreleasedRule136LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02UnreleasedRule136LinearPowerTimesQuadraticPowerSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.complexWithHeads E
     have Q := SquareRootLaws.complex E
     refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
@@ -418,8 +419,8 @@ theorem rubi01_02_01_02UnreleasedRule137LinearPowerTimesQuadraticBinomialPowerSu
     generalize (PowerExtension.realWithHeads E).pow |1 + -1 * (d + e * v) * (d + -1 * e * s * c⁻¹)⁻¹| p = Y at v2 ⊢
     field_simp
 
-theorem rubi01_02_01_02UnreleasedRule137LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02UnreleasedRule137LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.heads rubi01_02_01_02UnreleasedRule137LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02UnreleasedRule137LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_02_01_02UnreleasedRule137LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_01_02UnreleasedRule137LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.heads rubi01_02_01_02UnreleasedRule137LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02UnreleasedRule137LinearPowerTimesQuadraticBinomialPowerSubstitutionAwayFromBranchCuts.heads]) (fun E => ?_) fun E => ?_
   · have L := InterpretationLaws.complexWithHeads E
     have Q := SquareRootLaws.complex E
     refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_

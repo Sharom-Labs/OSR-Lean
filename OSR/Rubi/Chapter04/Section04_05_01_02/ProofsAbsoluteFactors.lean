@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedAbsoluteFactors
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.AbsoluteRatios
 import OSR.Toolkit.LocallyConstantSubstitution
@@ -98,8 +100,8 @@ theorem rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm
   · simp only [s0, c0, f0, true_or, or_true, true_and, and_true, and_self, not_false_eq_true, mul_eq_zero, or_false, false_or, not_or, inv_eq_zero, neg_eq_zero, one_ne_zero, ne_eq]
 
 /-- Over ℝ, away from the zeros of the cotangent. -/
-theorem rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm.heads rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm .real :=
-  holdsForAllExponentsWithHeads_real_of_one_excluded_expression ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm.heads]) fun E =>
+theorem rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm.heads rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_one_excluded_expression ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm.heads]) fun E =>
     ⟨rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm_excluded_points_isolated_real E, rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real_with_heads_aux E⟩
 
 theorem rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_excluded_points_isolated_real (E : HeadInterpretation ℝ) : ExcludedPointsAreIsolatedForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.conditions rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.body
@@ -189,8 +191,8 @@ theorem rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealFor
   · simp only [s0, c0, f0, true_or, or_true, true_and, and_true, and_self, not_false_eq_true, mul_eq_zero, or_false, false_or, not_or, inv_eq_zero, neg_eq_zero, one_ne_zero, ne_eq]
 
 /-- Over ℝ, away from the zeros of the cotangent. -/
-theorem rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.heads rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm .real :=
-  holdsForAllExponentsWithHeads_real_of_one_excluded_expression ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.heads]) fun E =>
+theorem rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.heads rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_one_excluded_expression ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.heads]) fun E =>
     ⟨rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_excluded_points_isolated_real E, rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real_with_heads_aux E⟩
 
 theorem rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_excluded_points_isolated_real (E : HeadInterpretation ℝ) : ExcludedPointsAreIsolatedForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.conditions rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.body
@@ -267,8 +269,8 @@ theorem rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_hol
   · simp only [s0, c0, f0, true_or, or_true, true_and, and_true, and_self, not_false_eq_true, mul_eq_zero, or_false, false_or, not_or, inv_eq_zero, neg_eq_zero, one_ne_zero, ne_eq]
 
 /-- Over ℝ, away from the zeros of the cotangent. -/
-theorem rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.heads rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm .real :=
-  holdsForAllExponentsWithHeads_real_of_one_excluded_expression ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.heads]) fun E =>
+theorem rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.heads rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_one_excluded_expression ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.heads]) fun E =>
     ⟨rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_excluded_points_isolated_real E, rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_holds_real_with_heads_aux E⟩
 
 end OSR.Rubi

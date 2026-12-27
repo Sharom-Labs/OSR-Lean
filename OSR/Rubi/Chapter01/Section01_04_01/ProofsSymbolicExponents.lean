@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To076
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedSymbolicExponents
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.PowerIdentities
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
@@ -42,7 +44,7 @@ theorem rubi01_04_01Rule068BinomialPowerSubstitution_holds_of_laws (L : Interpre
 
 theorem rubi01_04_01Rule068BinomialPowerSubstitution_holds_real : rubi01_04_01Rule068BinomialPowerSubstitution.HoldsForAllExponents .real := rubi01_04_01Rule068BinomialPowerSubstitution_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi01_04_01Rule068BinomialPowerSubstitution_holds_complex : rubi01_04_01Rule068BinomialPowerSubstitution.HoldsForAllExponents .complex := rubi01_04_01Rule068BinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex
+theorem rubi01_04_01Rule068BinomialPowerSubstitution_holds_complex : rubi01_04_01Rule068BinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_04_01Rule068BinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex
 
 theorem rubi01_04_01Rule071TrinomialPowerSubstitution_holds_of_laws (L : InterpretationLaws I P) (O : InterpretationLawsNearPoint I P) (J : PowerIdentities I P) :
     SubstitutionHoldsForAllExponents I P "x" rubi01_04_01Rule071TrinomialPowerSubstitution.conditions rubi01_04_01Rule071TrinomialPowerSubstitution.body rubi01_04_01Rule071TrinomialPowerSubstitution.result rubi01_04_01Rule071TrinomialPowerSubstitution.integrals rubi01_04_01Rule071TrinomialPowerSubstitution.substs := by
@@ -63,7 +65,7 @@ theorem rubi01_04_01Rule071TrinomialPowerSubstitution_holds_of_laws (L : Interpr
 
 theorem rubi01_04_01Rule071TrinomialPowerSubstitution_holds_real : rubi01_04_01Rule071TrinomialPowerSubstitution.HoldsForAllExponents .real := rubi01_04_01Rule071TrinomialPowerSubstitution_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi01_04_01Rule071TrinomialPowerSubstitution_holds_complex : rubi01_04_01Rule071TrinomialPowerSubstitution.HoldsForAllExponents .complex := rubi01_04_01Rule071TrinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex
+theorem rubi01_04_01Rule071TrinomialPowerSubstitution_holds_complex : rubi01_04_01Rule071TrinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_04_01Rule071TrinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex
 
 theorem rubi01_04_01Rule074TrinomialPowerSubstitution_holds_of_laws (L : InterpretationLaws I P) (O : InterpretationLawsNearPoint I P) (J : PowerIdentities I P) :
     SubstitutionHoldsForAllExponents I P "x" rubi01_04_01Rule074TrinomialPowerSubstitution.conditions rubi01_04_01Rule074TrinomialPowerSubstitution.body rubi01_04_01Rule074TrinomialPowerSubstitution.result rubi01_04_01Rule074TrinomialPowerSubstitution.integrals rubi01_04_01Rule074TrinomialPowerSubstitution.substs := by
@@ -95,7 +97,7 @@ theorem rubi01_04_01Rule074TrinomialPowerSubstitution_holds_of_laws (L : Interpr
 
 theorem rubi01_04_01Rule074TrinomialPowerSubstitution_holds_real : rubi01_04_01Rule074TrinomialPowerSubstitution.HoldsForAllExponents .real := rubi01_04_01Rule074TrinomialPowerSubstitution_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi01_04_01Rule074TrinomialPowerSubstitution_holds_complex : rubi01_04_01Rule074TrinomialPowerSubstitution.HoldsForAllExponents .complex := rubi01_04_01Rule074TrinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex
+theorem rubi01_04_01Rule074TrinomialPowerSubstitution_holds_complex : rubi01_04_01Rule074TrinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_04_01Rule074TrinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex
 
 theorem rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution_holds_of_laws (L : InterpretationLaws I P) (O : InterpretationLawsNearPoint I P) (J : PowerIdentities I P) :
     SubstitutionHoldsForAllExponents I P "x" rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution.conditions rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution.body rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution.result rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution.integrals rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution.substs := by
@@ -125,7 +127,7 @@ theorem rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution_holds_of_laws (L
 
 theorem rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution_holds_real : rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution.HoldsForAllExponents .real := rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution_holds_complex : rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution.HoldsForAllExponents .complex := rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex
+theorem rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution_holds_complex : rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_04_01Rule069XPowerTimesBinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex
 
 theorem rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution_holds_of_laws (L : InterpretationLaws I P) (O : InterpretationLawsNearPoint I P) (J : PowerIdentities I P) :
     SubstitutionHoldsForAllExponents I P "x" rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution.conditions rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution.body rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution.result rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution.integrals rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution.substs := by
@@ -155,7 +157,7 @@ theorem rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution_holds_of_laws (
 
 theorem rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution_holds_real : rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution.HoldsForAllExponents .real := rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution_holds_complex : rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution.HoldsForAllExponents .complex := rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex
+theorem rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution_holds_complex : rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_04_01Rule072XPowerTimesTrinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex
 
 theorem rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution_holds_of_laws (L : InterpretationLaws I P) (O : InterpretationLawsNearPoint I P) (J : PowerIdentities I P) :
     SubstitutionHoldsForAllExponents I P "x" rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution.conditions rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution.body rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution.result rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution.integrals rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution.substs := by
@@ -196,10 +198,10 @@ theorem rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution_holds_of_laws (
 
 theorem rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution_holds_real : rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution.HoldsForAllExponents .real := rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution_holds_of_laws InterpretationLaws.real .real .real
 
-theorem rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution_holds_complex : rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution.HoldsForAllExponents .complex := rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex
+theorem rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution_holds_complex : rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_04_01Rule075XPowerTimesTrinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex .complex .complex
 
-theorem rubi01_04_01Rule070XPowerTimesBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule070XPowerTimesBinomialPowerSubstitution.heads rubi01_04_01Rule070XPowerTimesBinomialPowerSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule070XPowerTimesBinomialPowerSubstitution.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_04_01Rule070XPowerTimesBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule070XPowerTimesBinomialPowerSubstitution.heads rubi01_04_01Rule070XPowerTimesBinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule070XPowerTimesBinomialPowerSubstitution.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     refine hasNonzeroDerivativeNear_of_varying_base _ hc (by decide) (hF.mono fun v hv => ?_)
@@ -248,8 +250,8 @@ theorem rubi01_04_01Rule070XPowerTimesBinomialPowerSubstitutionCorrected_holds_r
   · simp only [hv, w4, w6, not_false_eq_true, and_self]
   · field_simp
 
-theorem rubi01_04_01Rule073XPowerTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule073XPowerTimesTrinomialPowerSubstitution.heads rubi01_04_01Rule073XPowerTimesTrinomialPowerSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule073XPowerTimesTrinomialPowerSubstitution.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_04_01Rule073XPowerTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule073XPowerTimesTrinomialPowerSubstitution.heads rubi01_04_01Rule073XPowerTimesTrinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule073XPowerTimesTrinomialPowerSubstitution.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     refine hasNonzeroDerivativeNear_of_varying_base _ hc (by decide) (hF.mono fun v hv => ?_)
@@ -298,8 +300,8 @@ theorem rubi01_04_01Rule073XPowerTimesTrinomialPowerSubstitutionCorrected_holds_
   · simp only [hv, w4, w6, not_false_eq_true, and_self, or_true]
   · field_simp
 
-theorem rubi01_04_01Rule076XPowerTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule076XPowerTimesTrinomialPowerSubstitution.heads rubi01_04_01Rule076XPowerTimesTrinomialPowerSubstitution .complex := by
-  refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule076XPowerTimesTrinomialPowerSubstitution.heads]) (fun E => ?_) fun E => ?_
+theorem rubi01_04_01Rule076XPowerTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule076XPowerTimesTrinomialPowerSubstitution.heads rubi01_04_01Rule076XPowerTimesTrinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_04_01Rule076XPowerTimesTrinomialPowerSubstitution.heads]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     refine hasNonzeroDerivativeNear_of_varying_base _ hc (by decide) (hF.mono fun v hv => ?_)

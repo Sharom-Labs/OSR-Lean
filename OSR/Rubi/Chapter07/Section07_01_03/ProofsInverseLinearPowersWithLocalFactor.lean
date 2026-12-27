@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_03.StatedRules002To017
 public import OSR.Toolkit.InverseLinearProductOrders
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain
@@ -73,7 +75,7 @@ theorem rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLo
     (all_orders_of_noninteger_real E)⟩
 
 theorem rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor.heads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor.heads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor.heads], fun E _ => rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor_holds_of_laws
     (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)
     (all_orders_of_noninteger_complex E)⟩
@@ -154,7 +156,7 @@ theorem rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLo
     (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase.heads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase.heads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase.heads], fun E _ => rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase_holds_of_laws
     (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
 

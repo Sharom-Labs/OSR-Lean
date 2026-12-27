@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules038To067WithPowersOfLinear
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.FactorSlope
@@ -129,7 +131,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 theorem rubi01_01_02_07Rule067LinearPowerTimesPowerOfQuadraticBinomialInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_02_07Rule067LinearPowerTimesPowerOfQuadraticBinomialInLinearSubstitution .real :=
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
-theorem rubi01_01_02_07Rule067LinearPowerTimesPowerOfQuadraticBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_02_07Rule067LinearPowerTimesPowerOfQuadraticBinomialInLinearSubstitution .complex :=
+theorem rubi01_01_02_07Rule067LinearPowerTimesPowerOfQuadraticBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_02_07Rule067LinearPowerTimesPowerOfQuadraticBinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
 
 end
@@ -173,7 +175,7 @@ theorem rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewriting_ho
 
 theorem rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewriting_holds_real : rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewriting.HoldsForAllExponents .real := rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws InterpretationLawsNearPoint.real
 
-theorem rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewriting_holds_complex : rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewriting.HoldsForAllExponents .complex := rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws InterpretationLawsNearPoint.complex
+theorem rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewriting_holds_complex : rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_02_07Rule064LinearPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws InterpretationLawsNearPoint.complex
 
 end
 
@@ -251,7 +253,7 @@ theorem rubi01_01_02_07Rule053OneOverProductOfLinearAndCubeRootOfQuadraticBinomi
 theorem rubi01_01_02_07Rule053OneOverProductOfLinearAndCubeRootOfQuadraticBinomialRewritingCorrected_holds_real : rubi01_01_02_07Rule053OneOverProductOfLinearAndCubeRootOfQuadraticBinomialRewritingCorrected.HoldsForAllExponents .real :=
   rubi01_01_02_07Rule053OneOverProductOfLinearAndCubeRootOfQuadraticBinomialRewritingCorrected_holds_of_laws InterpretationLaws.real powDefined_pos_mul_real inv_pos_real powDefined_and_pow_one_sub_mul_one_add_real
 
-theorem rubi01_01_02_07Rule053OneOverProductOfLinearAndCubeRootOfQuadraticBinomialRewritingCorrected_holds_complex : rubi01_01_02_07Rule053OneOverProductOfLinearAndCubeRootOfQuadraticBinomialRewritingCorrected.HoldsForAllExponents .complex :=
+theorem rubi01_01_02_07Rule053OneOverProductOfLinearAndCubeRootOfQuadraticBinomialRewritingCorrected_holds_complex : rubi01_01_02_07Rule053OneOverProductOfLinearAndCubeRootOfQuadraticBinomialRewritingCorrected.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_07Rule053OneOverProductOfLinearAndCubeRootOfQuadraticBinomialRewritingCorrected_holds_of_laws InterpretationLaws.complex powDefined_pos_mul_complex inv_pos_complex powDefined_and_pow_one_sub_mul_one_add_complex
 
 end
@@ -269,8 +271,8 @@ def rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewritingAwayFromBr
 def rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = -1`, `b = 4`, `c = d = 1`, at `x = (1 + Complex.I) / 2`. -/
-theorem rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+theorem rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor
     ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts])
     (by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -321,8 +323,8 @@ def rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewr
 def rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = -1`, `b = 4`, `c = d = 1`, at `x = (1 + Complex.I) / 2`. -/
-theorem rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+theorem rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor
     ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts])
     (by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E

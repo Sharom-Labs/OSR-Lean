@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules002To042AndVersion4_16Rules001To004
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.SubstitutionDomain
 
@@ -13,7 +15,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- Instance: `b=c=1` at `x=1`. -/
 theorem rubi01_02_02_01Rule024OneOverSqrtQuarticSubstitution_holds_complex :
-    rubi01_02_02_01Rule024OneOverSqrtQuarticSubstitution.HoldsForAllExponents .complex := by
+    rubi01_02_02_01Rule024OneOverSqrtQuarticSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine InterpretationLaws.complex.substitution_holds_of_symbolic_derivative (n := "I1")
     (C := .int (-1)) (g := xOverSqrtOfQuarticBinomial) (H := reciprocalOfOneMinusBTimesXSquared) _ _ rfl rfl (by decide)
     fun env hc t hF _ => ?_

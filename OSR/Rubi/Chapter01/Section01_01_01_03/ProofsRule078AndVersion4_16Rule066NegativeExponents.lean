@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules073To078AndVersion4_16Rules061To066
 public import OSR.Toolkit.AppellF1Calc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BinomialClosedFormsOffCut
 import OSR.Toolkit.EllipticPiComplex
@@ -142,18 +144,20 @@ theorem rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_thin
   · exact ⟨.inl hcs.2.2.2.2.2, key _ _ _ _ hcs.2.2.2.1 hcs.2.2.2.2.2⟩
 
 /-- Instance: `a = b = c = e = 1`, `d = f = -1`, `m = 1/2`, `n = p = -1`, at `x = 0`. -/
-theorem rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_real : rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts.heads .real :=
-  holdsForAllExponentsWithHeads_real_off_cut_of_point rfl rfl (by simp [rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts]) appellF1_allHeadsHaveMeaning_real rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_leaves_a_point
+theorem rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_real : rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts.heads .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_off_cut_of_point rfl rfl (by simp [rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts]) appellF1_allHeadsHaveMeaning_real rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_leaves_a_point
     fun E hE env hcs t hF ho => rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_at_point (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
       (AppellF1DerivativeLaws.real (by simp [rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts.heads]) hE) env hcs t hF (ho.mono fun _ h =>
         ⟨.inl (sub_lt_self 1 (h _ (by simp [rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts])).2), .inl (sub_lt_self 1 (h _ (by simp [rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts])).2)⟩)
 
 /-- Instance: `a = b = c = e = 1`, `d = f = -1`, `m = 1/2`, `n = p = -1`, at `x = 0`. -/
-theorem rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts.heads .complex :=
-  holdsForAllExponentsWithHeads_complex_off_cut_of_point rfl rfl (by simp [rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts]) appellF1_allHeadsHaveMeaning_complex rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_thin
+theorem rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_off_all_cuts : rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts.HoldsOffAllCutsWithHeads rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts.heads .complex :=
+  holdsOffAllCutsWithHeads_complex_off_cut_of_point rfl rfl (by simp [rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts]) appellF1_allHeadsHaveMeaning_complex rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_thin
     fun E hE env hcs t hF ho => rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_at_point (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
       (AppellF1DerivativeLaws.complex (by simp [rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts.heads]) hE) env hcs t hF (ho.mono fun _ h =>
         ⟨.inl (by rw [sub_sub_cancel]; exact (h _ (by simp [rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts])).2), .inl (by rw [sub_sub_cancel]; exact (h _ (by simp [rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts])).2)⟩)
+
+theorem rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_off_all_cuts
 
 /-- The printed result holds for every integer `n` and `p` wherever `1 + d (a + b x)/(b c - a d)` and `1 + f (a + b x)/(b e - a f)` are off the cuts of
 the Appell function, `(-∞, 0]`. -/
@@ -179,8 +183,8 @@ theorem rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedFormAwayFromBran
   rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_real
 
 /-- Instance: `a = b = c = e = 1`, `d = f = -1`, `m = 1/2`, `n = p = -1`, at `x = 0`. -/
-theorem rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedFormAwayFromBranchCuts.heads .complex :=
-  rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_complex
+theorem rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedFormAwayFromBranchCuts.heads .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Rule078ThreeLinearPowersClosedFormAwayFromBranchCuts_holds_off_all_cuts
 
 /-- The printed result also holds for negative integers `n` and `p` if `m` is not an integer and `d/(b c - a d) ≥ 0` or `f/(b e - a f) ≥ 0`: the arguments
 `-d (a + b x)/(b c - a d)` and `-f (a + b x)/(b e - a f)` stay below 1. -/
@@ -240,11 +244,13 @@ theorem rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne_holds
       linarith [mul_pos h4 (h3.resolve_right fun h => h.2.elim h2)]⟩
 
 /-- Instance: `a = 0`, `b = c = d = e = f = 1`, `m = 1/2`, `n = p = -1`, at `x = 1`. -/
-theorem rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne_holds_complex : rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne.heads .complex :=
+theorem rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne_holds_off_all_cuts : rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne.HoldsOffAllCutsWithHeads rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne.heads .complex :=
   ⟨appellF1_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
     (AppellF1DerivativeLaws.complex (by simp [rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne.heads]) hE) (by simp) fun r w q h1 h2 h3 =>
       one_sub_neg_mul_mem_slitPlane (by simpa [FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, and_comm] using h1)
         (h3.resolve_right fun h => h.2.elim h2)⟩
+
+theorem rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne_holds_complex : rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne.heads .complex := .of_off_all_cuts (by decide) rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne_holds_off_all_cuts
 
 /-- The printed result also holds for negative integers `n` and `p` if `m` is not an integer and `d/(b c - a d) ≥ 0` or `f/(b e - a f) ≥ 0`: the arguments
 `-d (a + b x)/(b c - a d)` and `-f (a + b x)/(b e - a f)` stay below 1. -/
@@ -270,7 +276,7 @@ theorem rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedFormArgumentsBel
   rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne_holds_real
 
 /-- Instance: `a = 0`, `b = c = d = e = f = 1`, `m = 1/2`, `n = p = -1`, at `x = 1`. -/
-theorem rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedFormArgumentsBelowOne_holds_complex : rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedFormArgumentsBelowOne.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedFormArgumentsBelowOne.heads .complex :=
-  rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne_holds_complex
+theorem rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedFormArgumentsBelowOne_holds_complex : rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedFormArgumentsBelowOne.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule066ThreeLinearPowersClosedFormArgumentsBelowOne.heads .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_01_03Rule078ThreeLinearPowersClosedFormArgumentsBelowOne_holds_off_all_cuts
 
 end OSR.Rubi

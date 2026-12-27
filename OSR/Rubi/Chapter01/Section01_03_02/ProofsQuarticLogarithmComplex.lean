@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_02.ProofsQuarticLogarithmReal
 public import OSR.Toolkit.QuarticLogarithmComplex
 import OSR.FractionalPower.LiteralPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.IntegerLiterals
@@ -210,14 +212,14 @@ def rubi01_03_02Rule015XOverSqrtQuarticClosedFormComplexForm.heads : List HeadSe
 
 theorem rubi01_03_02Rule015XOverSqrtQuarticClosedFormComplexForm_holds_complex :
     rubi01_03_02Rule015XOverSqrtQuarticClosedFormComplexForm.HoldsForAllExponentsWithHeads
-      rubi01_03_02Rule015XOverSqrtQuarticClosedFormComplexForm.heads .complex :=
+      rubi01_03_02Rule015XOverSqrtQuarticClosedFormComplexForm.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [rubi01_03_02Rule015XOverSqrtQuarticClosedFormComplexForm.heads, AllHeadsHaveMeaning], fun E _ => ⟨quartic_complex_cuts_thin E 1 (by norm_num), quartic_complex_chart E 1⟩⟩
 
 def rubi01_03_02Rule015XOverSqrtQuarticClosedFormNegativeComplexForm.heads : List HeadSemantics := []
 
 theorem rubi01_03_02Rule015XOverSqrtQuarticClosedFormNegativeComplexForm_holds_complex :
     rubi01_03_02Rule015XOverSqrtQuarticClosedFormNegativeComplexForm.HoldsForAllExponentsWithHeads
-      rubi01_03_02Rule015XOverSqrtQuarticClosedFormNegativeComplexForm.heads .complex :=
+      rubi01_03_02Rule015XOverSqrtQuarticClosedFormNegativeComplexForm.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [rubi01_03_02Rule015XOverSqrtQuarticClosedFormNegativeComplexForm.heads, AllHeadsHaveMeaning], fun E _ => ⟨quartic_complex_cuts_thin E (-1) (by norm_num), quartic_complex_chart E (-1)⟩⟩
 
 /-- The two logarithm charts together cover the entire domain of the original integrand. -/

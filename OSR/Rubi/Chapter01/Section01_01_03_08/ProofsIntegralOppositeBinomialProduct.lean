@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_08.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralProductCuts
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantSlope
@@ -29,7 +31,7 @@ noncomputable def rubi01_01_03_08Rule031XPowerTimesPolynomialTimesTwoBinomialPow
 
 set_option maxHeartbeats 800000 in
 theorem rubi01_01_03_08Rule031XPowerTimesPolynomialTimesTwoBinomialPowersRewritingIntegralOppositeProduct_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule031XPowerTimesPolynomialTimesTwoBinomialPowersRewritingIntegralOppositeProduct.heads rubi01_01_03_08Rule031XPowerTimesPolynomialTimesTwoBinomialPowersRewritingIntegralOppositeProduct .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule031XPowerTimesPolynomialTimesTwoBinomialPowersRewritingIntegralOppositeProduct.heads rubi01_01_03_08Rule031XPowerTimesPolynomialTimesTwoBinomialPowersRewritingIntegralOppositeProduct .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [rubi01_01_03_08Rule031XPowerTimesPolynomialTimesTwoBinomialPowersRewritingIntegralOppositeProduct.heads, rubi01_01_03_08Rule031XPowerTimesPolynomialTimesTwoBinomialPowersRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E

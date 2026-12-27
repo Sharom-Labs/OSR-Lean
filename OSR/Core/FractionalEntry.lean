@@ -13,7 +13,7 @@ namespace OSR.FractionalPower
 open OSR OSR.Calculus
 
 /-- A verification record of the extension: theorems proving `CalculusRule.HoldsF rule d`
-(`proofs`) or refuting it, `¬ CalculusRule.HoldsForAllExponents rule d` (`counterexamples`), per domain, as
+(`proofs`) or refuting it, `¬ CalculusRule.HoldsOffAllCuts rule d` (`counterexamples`), per domain, as
 `OSR.Calculus.CalculusCatalogEntry` records them for v1.  A domain has at most one of the two. -/
 structure ExportEntry where
   rule : CalculusRule

@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_04.Lemmas.Provenance
 public import OSR.Rubi.Chapter03.Section03_04.StatedRules002To040
 public import OSR.Toolkit.LogarithmProducts
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter03.Section03.Lemmas
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.IntegerLiterals
@@ -343,7 +345,7 @@ theorem rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution
 theorem rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution .real :=
   rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real
 
-theorem rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution .complex :=
+theorem rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
 end

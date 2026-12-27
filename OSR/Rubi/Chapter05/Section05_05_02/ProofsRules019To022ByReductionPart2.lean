@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_05_02.StatedRules019To022
 public import OSR.Toolkit.InverseSecantFunctions
 public import OSR.Toolkit.OffCutThin
 public import OSR.Toolkit.ReciprocalRoots
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionPowers
 
@@ -103,7 +105,7 @@ theorem rubi05_05_02Rule019ArcsecOfFunctionReductionNonconstantFunction_holds_re
 theorem rubi05_05_02Rule019ArcsecOfFunctionReductionNonconstantFunction_branch_cuts_thin_real : rubi05_05_02Rule019ArcsecOfFunctionReductionNonconstantFunction.OffCutThinReal rubi05_05_02Rule019ArcsecOfFunctionReductionNonconstantFunction.heads := fun _ hE => rubi05_05_02Rule019ArcsecOfFunctionReductionNonconstantFunction_branch_cuts_thin_real_of_admits hE
 
 /-- Off the branch cut of `√(u²)`. -/
-theorem rubi05_05_02Rule019ArcsecOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule019ArcsecOfFunctionReductionNonconstantFunction.heads rubi05_05_02Rule019ArcsecOfFunctionReductionNonconstantFunction .complex :=
+theorem rubi05_05_02Rule019ArcsecOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule019ArcsecOfFunctionReductionNonconstantFunction.heads rubi05_05_02Rule019ArcsecOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_02Rule019ArcsecOfFunctionReductionNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨branchCutsAreThin_inverseFunctionOfReciprocalU_complex (f := .arccos) (by decide) (by decide)
         (differentiableHeadHasItsMeaning_complex (by simp [rubi05_05_02Rule019ArcsecOfFunctionReductionNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_complex (by simp [rubi05_05_02Rule019ArcsecOfFunctionReductionNonconstantFunction.heads]) hE) (defined_trigonometric_inverseFunctionOfReciprocalU (.complexWithHeads E) (by decide) (by decide)) fun _ h => List.mem_append_right _ h,
@@ -194,7 +196,7 @@ theorem rubi05_05_02Rule020ArccscOfFunctionReductionNonconstantFunction_holds_re
 theorem rubi05_05_02Rule020ArccscOfFunctionReductionNonconstantFunction_branch_cuts_thin_real : rubi05_05_02Rule020ArccscOfFunctionReductionNonconstantFunction.OffCutThinReal rubi05_05_02Rule020ArccscOfFunctionReductionNonconstantFunction.heads := fun _ hE => rubi05_05_02Rule020ArccscOfFunctionReductionNonconstantFunction_branch_cuts_thin_real_of_admits hE
 
 /-- Off the branch cut of `√(u²)`. -/
-theorem rubi05_05_02Rule020ArccscOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule020ArccscOfFunctionReductionNonconstantFunction.heads rubi05_05_02Rule020ArccscOfFunctionReductionNonconstantFunction .complex :=
+theorem rubi05_05_02Rule020ArccscOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule020ArccscOfFunctionReductionNonconstantFunction.heads rubi05_05_02Rule020ArccscOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_02Rule020ArccscOfFunctionReductionNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨branchCutsAreThin_inverseFunctionOfReciprocalU_complex (f := .arcsin) (by decide) (by decide)
         (differentiableHeadHasItsMeaning_complex (by simp [rubi05_05_02Rule020ArccscOfFunctionReductionNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_complex (by simp [rubi05_05_02Rule020ArccscOfFunctionReductionNonconstantFunction.heads]) hE) (defined_trigonometric_inverseFunctionOfReciprocalU (.complexWithHeads E) (by decide) (by decide)) fun _ h => List.mem_append_right _ h,
@@ -300,7 +302,7 @@ theorem rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionNonc
 theorem rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionNonconstantFunction_branch_cuts_thin_real : rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionNonconstantFunction.OffCutThinReal rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionNonconstantFunction.heads := fun _ hE => rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionNonconstantFunction_branch_cuts_thin_real_of_admits hE
 
 /-- Off the branch cut of `√(u²)`. -/
-theorem rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionNonconstantFunction.heads rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionNonconstantFunction .complex :=
+theorem rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionNonconstantFunction.heads rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨branchCutsAreThin_inverseFunctionOfReciprocalU_complex (f := .arccos) (by decide) (by decide)
         (differentiableHeadHasItsMeaning_complex (by simp [rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_complex (by simp [rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionNonconstantFunction.heads]) hE) (defined_trigonometric_inverseFunctionOfReciprocalU (.complexWithHeads E) (by decide) (by decide)) fun _ h => List.mem_append_right _ h,
@@ -406,7 +408,7 @@ theorem rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionNonc
 theorem rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionNonconstantFunction_branch_cuts_thin_real : rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionNonconstantFunction.OffCutThinReal rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionNonconstantFunction.heads := fun _ hE => rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionNonconstantFunction_branch_cuts_thin_real_of_admits hE
 
 /-- Off the branch cut of `√(u²)`. -/
-theorem rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionNonconstantFunction.heads rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionNonconstantFunction .complex :=
+theorem rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionNonconstantFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionNonconstantFunction.heads rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionNonconstantFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨branchCutsAreThin_inverseFunctionOfReciprocalU_complex (f := .arcsin) (by decide) (by decide)
         (differentiableHeadHasItsMeaning_complex (by simp [rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_complex (by simp [rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionNonconstantFunction.heads]) hE) (defined_trigonometric_inverseFunctionOfReciprocalU (.complexWithHeads E) (by decide) (by decide)) fun _ h => List.mem_append_right _ h,

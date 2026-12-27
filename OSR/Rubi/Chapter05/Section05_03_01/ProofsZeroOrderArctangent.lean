@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_01.StatedRules001To010
 public import OSR.Rubi.Chapter05.Section05_03_01.StatedRules003To008
 public import OSR.Toolkit.ZeroOrderArctangent
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
@@ -40,7 +42,7 @@ def rubi05_03_01Rule001PowerOfLinearInArctanOfXPowerReductionZeroOrder : Calculu
 noncomputable def rubi05_03_01Rule001PowerOfLinearInArctanOfXPowerReductionZeroOrder.heads : List HeadSemantics := []
 
 theorem rubi05_03_01Rule001PowerOfLinearInArctanOfXPowerReductionZeroOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule001PowerOfLinearInArctanOfXPowerReductionZeroOrder.heads rubi05_03_01Rule001PowerOfLinearInArctanOfXPowerReductionZeroOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule001PowerOfLinearInArctanOfXPowerReductionZeroOrder.heads rubi05_03_01Rule001PowerOfLinearInArctanOfXPowerReductionZeroOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_01Rule001PowerOfLinearInArctanOfXPowerReductionZeroOrder.heads], fun E _ => ?_⟩
   refine arctan_const_primitive E fun env hc => ?_
   simp only [rubi05_03_01Rule001PowerOfLinearInArctanOfXPowerReductionZeroOrder, rubi05_03_01Rule001PowerOfLinearInArctanOfXPowerReduction] at hc ⊢
@@ -61,7 +63,7 @@ def rubi05_03_01Rule002PowerOfLinearInArccotOfXPowerReductionZeroOrder : Calculu
 noncomputable def rubi05_03_01Rule002PowerOfLinearInArccotOfXPowerReductionZeroOrder.heads : List HeadSemantics := []
 
 theorem rubi05_03_01Rule002PowerOfLinearInArccotOfXPowerReductionZeroOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule002PowerOfLinearInArccotOfXPowerReductionZeroOrder.heads rubi05_03_01Rule002PowerOfLinearInArccotOfXPowerReductionZeroOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule002PowerOfLinearInArccotOfXPowerReductionZeroOrder.heads rubi05_03_01Rule002PowerOfLinearInArccotOfXPowerReductionZeroOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_01Rule002PowerOfLinearInArccotOfXPowerReductionZeroOrder.heads], fun E _ => ?_⟩
   refine arctan_const_primitive E fun env hc => ?_
   simp only [rubi05_03_01Rule002PowerOfLinearInArccotOfXPowerReductionZeroOrder, rubi05_03_01Rule002PowerOfLinearInArccotOfXPowerReduction] at hc ⊢
@@ -82,7 +84,7 @@ def rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewritingZeroOrder : Calculu
 noncomputable def rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewritingZeroOrder.heads : List HeadSemantics := []
 
 theorem rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewritingZeroOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewritingZeroOrder.heads rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewritingZeroOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewritingZeroOrder.heads rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewritingZeroOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewritingZeroOrder.heads], fun E _ => ?_⟩
   refine arctan_const_primitive E fun env hc => ?_
   simp only [rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewritingZeroOrder, rubi05_03_01Rule003PowerOfLinearInArctanOfXPowerRewriting] at hc ⊢
@@ -103,7 +105,7 @@ def rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewritingZeroOrder : Calculu
 noncomputable def rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewritingZeroOrder.heads : List HeadSemantics := []
 
 theorem rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewritingZeroOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewritingZeroOrder.heads rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewritingZeroOrder .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewritingZeroOrder.heads rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewritingZeroOrder .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewritingZeroOrder.heads], fun E _ => ?_⟩
   refine arctan_const_primitive E fun env hc => ?_
   simp only [rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewritingZeroOrder, rubi05_03_01Rule004PowerOfLinearInArccotOfXPowerRewriting] at hc ⊢

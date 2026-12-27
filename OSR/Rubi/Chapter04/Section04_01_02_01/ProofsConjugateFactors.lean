@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To013OfTwoPowersOfLinearInSin
 public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule001TwoFactorsOfLinearInSinClosedForm -- shake: keep (proof discovery)
@@ -14,6 +15,7 @@ import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules010To013WithPowersOfLine
 import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules014To015ByExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules018To019OfLinearInSin -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules020To022OfPowerOfLinearInSinAndLinearInSin -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ConjugateRadicands
 import OSR.Toolkit.LocallyConstantSlope
 
@@ -42,6 +44,6 @@ theorem rubi04_01_02_01Rule008OneOverTwoSqrtsOfLinearInSinRewriting_holds_of_law
   refine ⟨c0, ⟨c0, ⟨rA, hA⟩, rC, hC⟩, conjugate_sine_logarithmic_slope_eq_zero h1 h2 q rA rC, ?_⟩
   field_simp
 
-theorem rubi04_01_02_01Rule008OneOverTwoSqrtsOfLinearInSinRewriting_holds_complex : rubi04_01_02_01Rule008OneOverTwoSqrtsOfLinearInSinRewriting.HoldsForAllExponents .complex := rubi04_01_02_01Rule008OneOverTwoSqrtsOfLinearInSinRewriting_holds_of_laws InterpretationLaws.complex
+theorem rubi04_01_02_01Rule008OneOverTwoSqrtsOfLinearInSinRewriting_holds_complex : rubi04_01_02_01Rule008OneOverTwoSqrtsOfLinearInSinRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_01_02_01Rule008OneOverTwoSqrtsOfLinearInSinRewriting_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

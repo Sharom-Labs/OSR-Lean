@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRule043AndUnreleasedRule019
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.QuarticRootFactors
@@ -23,8 +24,8 @@ def rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts : Cal
 def rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
 
 /-- Instance: `a = b = 1`, `c = -1`, `p = 1/2`, `k(p) = 0`, at `x = 1/2`. -/
-theorem rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts.heads rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+theorem rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts.heads rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor
     ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts])
     (by simp [AllHeadsHaveMeaning, rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
   let I := FieldInterpretation.complex.withHeadInterpretation E

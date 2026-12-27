@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantRatios
 
 @[expose] public section
@@ -107,8 +109,8 @@ theorem rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewriting_branch_cuts_thi
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewriting.heads rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewriting.heads]) rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewriting.heads rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewriting.heads]) rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewriting]))
 
 theorem rubi04_01_07Rule015OneOverSqrtOfQuadraticBinomialInSinRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -202,8 +204,8 @@ theorem rubi04_01_07Rule015OneOverSqrtOfQuadraticBinomialInSinRewriting_branch_c
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rubi04_01_07Rule015OneOverSqrtOfQuadraticBinomialInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule015OneOverSqrtOfQuadraticBinomialInSinRewriting.heads rubi04_01_07Rule015OneOverSqrtOfQuadraticBinomialInSinRewriting
-    .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_07Rule015OneOverSqrtOfQuadraticBinomialInSinRewriting.heads]) rubi04_01_07Rule015OneOverSqrtOfQuadraticBinomialInSinRewriting_branch_cuts_thin_complex
+    .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_07Rule015OneOverSqrtOfQuadraticBinomialInSinRewriting.heads]) rubi04_01_07Rule015OneOverSqrtOfQuadraticBinomialInSinRewriting_branch_cuts_thin_complex
       (.inl rfl)
     fun E => rubi04_01_07Rule015OneOverSqrtOfQuadraticBinomialInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
       (by simp [rubi04_01_07Rule015OneOverSqrtOfQuadraticBinomialInSinRewriting]))

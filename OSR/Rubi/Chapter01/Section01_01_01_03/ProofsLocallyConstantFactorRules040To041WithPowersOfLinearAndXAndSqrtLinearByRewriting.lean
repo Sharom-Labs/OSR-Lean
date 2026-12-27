@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.NoCommonDomain
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantRatios
 
@@ -84,8 +86,8 @@ theorem rubi01_01_01_03Rule040SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting
           ring1)⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_01_01_03Rule040SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule040SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting.heads rubi01_01_01_03Rule040SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule040SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting.heads]) rubi01_01_01_03Rule040SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_01_01_03Rule040SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule040SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting.heads rubi01_01_01_03Rule040SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule040SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting.heads]) rubi01_01_01_03Rule040SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_01_01_03Rule040SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_01_03Rule040SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting]))
 
 theorem rubi01_01_01_03Rule041SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
@@ -234,8 +236,8 @@ theorem rubi01_01_01_03Rule041SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting
       ring⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
-theorem rubi01_01_01_03Rule041SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule041SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting.heads rubi01_01_01_03Rule041SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule041SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting.heads]) rubi01_01_01_03Rule041SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting_branch_cuts_thin_complex (.inl rfl)
+theorem rubi01_01_01_03Rule041SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule041SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting.heads rubi01_01_01_03Rule041SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule041SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting.heads]) rubi01_01_01_03Rule041SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_01_01_03Rule041SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_01_03Rule041SqrtLinearOverProductOfSqrtXAndSqrtLinearRewriting]))
 
 /-- The integrand needs `b x > 0`, and the result has a root of `-b x`. -/

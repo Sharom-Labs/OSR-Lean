@@ -2,10 +2,12 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_02.StatedRules001To007
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.ComplexArccosh
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseHyperbolicCosine
@@ -244,7 +246,7 @@ theorem rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutionNondegen
   rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real ArccoshDerivativeLaws.real
     ArccoshValueLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real StrictOrderLaws.real
 
-theorem rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutionNondegenerate_holds_complex : rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutionNondegenerate_holds_off_all_cuts : rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutionNondegenerate.HoldsOffAllCuts .complex :=
   rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
     ArccoshDerivativeLaws.complex ArccoshValueLaws.complex TrigAndExpLaws.complex PowerAlgebraLaws.complex StrictOrderLaws.complex
 
@@ -270,7 +272,7 @@ theorem rubi07_02_02Rule007XPowerTimesPowerOfLinearInArccoshUnevaluated_holds_of
 theorem rubi07_02_02Rule007XPowerTimesPowerOfLinearInArccoshUnevaluated_holds_real : rubi07_02_02Rule007XPowerTimesPowerOfLinearInArccoshUnevaluated.HoldsForAllExponents .real :=
   rubi07_02_02Rule007XPowerTimesPowerOfLinearInArccoshUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi07_02_02Rule007XPowerTimesPowerOfLinearInArccoshUnevaluated_holds_complex : rubi07_02_02Rule007XPowerTimesPowerOfLinearInArccoshUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi07_02_02Rule007XPowerTimesPowerOfLinearInArccoshUnevaluated_holds_complex : rubi07_02_02Rule007XPowerTimesPowerOfLinearInArccoshUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_02_02Rule007XPowerTimesPowerOfLinearInArccoshUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -279,8 +281,8 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitution_holds_real : rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitution.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.pow (.var "c") (.app2 .add (.var "m") (.int 1)))) (.int 0))]
+theorem OSR.Rubi.rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitution_holds_real : rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitution.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.pow (.var "c") (.app2 .add (.var "m") (.int 1)))) (.int 0))]
     (by simp [rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitution, rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutionNondegenerate]) (by
       intro env h
       have h0 := h (.int (.var "m")) (by simp [rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitution])
@@ -300,7 +302,7 @@ theorem OSR.Rubi.rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutio
         | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
-    rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutionNondegenerate_holds_real
+    rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitution_holds_real_integer_exponents : rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitution.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.pow (.var "c") (.app2 .add (.var "m") (.int 1)))) (.int 0))]

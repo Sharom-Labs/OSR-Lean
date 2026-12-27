@@ -251,7 +251,7 @@ private theorem pal_complex_thin (E : HeadInterpretation ℂ) (positive square :
   exact ⟨hxD, hxC, d, hd0 hx, by simpa only [pal_complex_cut_eval] using hd'⟩
 
 theorem pal_complex_holds (positive square : Bool) (σ : ℤ) (suffix : String) (hσ : (σ : ℂ) ≠ 0) :
-    (palindromicComplexVariant positive square σ suffix).HoldsForAllExponentsWithHeads [] .complex := by
+    (palindromicComplexVariant positive square σ suffix).HoldsOffAllCutsWithHeads [] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   have hx : (palindromicRule positive).x = "x" := by cases positive <;> rfl
   have hs : (palindromicRule positive).shape = .antideriv := by cases positive <;> rfl

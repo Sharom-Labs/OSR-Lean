@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_03Version4_16.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.LocallyConstantExcluded
 public import OSR.Toolkit.PowerIdentities
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantRatios
 
 @[expose] public section
@@ -120,8 +122,8 @@ theorem rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewriting_bran
       try ring⟩
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewriting.heads rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_cuts_and_zeros ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewriting.heads]) rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewriting_branch_cuts_thin_complex 
+theorem rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewriting.heads rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewriting .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_reduction_off_cuts_and_zeros ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewriting.heads]) rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewriting_branch_cuts_thin_complex 
     (fun E => rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewriting_excluded_points_are_simple_zeros (InterpretationLaws.complexWithHeads E))
     fun E => rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (PowerIdentities.complexWithHeads E)
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewriting]))

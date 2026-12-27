@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_07.StatedRules045To046WithFunctionsInPlaceOfConstants
 public import OSR.Toolkit.RewrittenFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -16,19 +18,19 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rubi01_02_02_07Rule045XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule045XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables.heads
-    rubi01_02_02_07Rule045XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi01_02_02_07Rule045XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi01_02_02_07Rule045XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule045XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables.heads
-    rubi01_02_02_07Rule045XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi01_02_02_07Rule045XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 theorem rubi01_02_02_07Rule046XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule046XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables.heads
-    rubi01_02_02_07Rule046XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables .real :=
-  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+    rubi01_02_02_07Rule046XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables .real := .of_off_all_cuts_real <|
+  holdsOffAllCutsWithHeads_real_of_function_rewriting {}
 
 theorem rubi01_02_02_07Rule046XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule046XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables.heads
-    rubi01_02_02_07Rule046XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables .complex :=
-  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+    rubi01_02_02_07Rule046XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_complex_of_function_rewriting {}
 
 end OSR.Rubi

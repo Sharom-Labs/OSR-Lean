@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules009To039AndVersion4_16Rules004To007
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.PowerIdentities
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReciprocalRootSubstitution
 
 @[expose] public section
@@ -34,7 +36,7 @@ theorem rubi01_02_03_02Rule028XPowerTimesTrinomialPowerSubstitution_holds_real :
     (PowerIdentities.realWithHeads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi01_02_03_02Rule028XPowerTimesTrinomialPowerSubstitution.heads]) _ rfl)⟩
 
-theorem rubi01_02_03_02Rule028XPowerTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule028XPowerTimesTrinomialPowerSubstitution.heads rubi01_02_03_02Rule028XPowerTimesTrinomialPowerSubstitution .complex :=
+theorem rubi01_02_03_02Rule028XPowerTimesTrinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule028XPowerTimesTrinomialPowerSubstitution.heads rubi01_02_03_02Rule028XPowerTimesTrinomialPowerSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule028XPowerTimesTrinomialPowerSubstitution.heads, Heads.denominator], fun E hE => rubi01_02_03_02Rule028XPowerTimesTrinomialPowerSubstitution_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)
     (PowerIdentities.complexWithHeads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi01_02_03_02Rule028XPowerTimesTrinomialPowerSubstitution.heads]) _ rfl)⟩

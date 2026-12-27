@@ -13,9 +13,9 @@ result contains them only inside its integrals.  Such a rule follows from the th
 
 * `IsFunctionVariant us r r'`: `r'` is the rule `r` with a function `u(x)` in place of each constant
   `u` of `us`;
-* `holdsForAllExponentsWithHeads_real_of_constant_rule`, `holdsForAllExponentsWithHeads_complex_of_constant_rule`: `r'` holds if `r` does.  The
+* `holdsOffAllCutsWithHeads_real_of_constant_rule`, `holdsOffAllCutsWithHeads_complex_of_constant_rule`: `r'` holds if `r` does.  The
   conditions must not contain the variables `us`; over ℂ the rule may leave out branch cuts;
-* `holdsForAllExponentsWithHeads_real_of_constants`, `holdsForAllExponentsWithHeads_complex_of_constants`: the same from a theorem that isn't
+* `holdsOffAllCutsWithHeads_real_of_constants`, `holdsOffAllCutsWithHeads_complex_of_constants`: the same from a theorem that isn't
   the statement of a rule.  It is used where the rule for constants has a condition such as `v ≠ 0`
   that the rule for functions doesn't need.
 -/
@@ -188,8 +188,8 @@ theorem holdsAwayFromExcludedPointsWithPowers_of_constant_rule {𝕜 : Type} [No
   exact reductionHoldsForAllExponents_with_functions_of_conditions hok hcs h
 
 /-- **A rule for constants over ℝ gives the rule for functions of `x` in their place.** -/
-theorem holdsForAllExponentsWithHeads_real_of_constant_rule (hr : constantsReplaceableInRule us r = true)
-    (hv : IsFunctionVariant us r r') (h : r.HoldsForAllExponentsWithHeads hs .real) : r'.HoldsForAllExponentsWithHeads hs .real := by
+theorem holdsOffAllCutsWithHeads_real_of_constant_rule (hr : constantsReplaceableInRule us r = true)
+    (hv : IsFunctionVariant us r r') (h : r.HoldsOffAllCutsWithHeads hs .real) : r'.HoldsOffAllCutsWithHeads hs .real := by
   simp only [constantsReplaceableInRule, Bool.and_eq_true, decide_eq_true_eq,
     List.isEmpty_iff] at hr
   obtain ⟨⟨⟨⟨⟨⟨hs, hx⟩, hR⟩, hcs⟩, -⟩, hok⟩, -⟩ := hr
@@ -202,8 +202,8 @@ theorem holdsForAllExponentsWithHeads_real_of_constant_rule (hr : constantsRepla
   exact key
 
 /-- **A rule for constants over ℂ gives the rule for functions of `x` in their place.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_constant_rule (hr : constantsReplaceableInRule us r = true)
-    (hv : IsFunctionVariant us r r') (h : r.HoldsForAllExponentsWithHeads hs .complex) : r'.HoldsForAllExponentsWithHeads hs .complex := by
+theorem holdsOffAllCutsWithHeads_complex_of_constant_rule (hr : constantsReplaceableInRule us r = true)
+    (hv : IsFunctionVariant us r r') (h : r.HoldsOffAllCutsWithHeads hs .complex) : r'.HoldsOffAllCutsWithHeads hs .complex := by
   simp only [constantsReplaceableInRule, Bool.and_eq_true, decide_eq_true_eq,
     List.isEmpty_iff] at hr
   obtain ⟨⟨⟨⟨⟨⟨hs, hx⟩, -⟩, hcs⟩, hes⟩, hok⟩, hcut⟩ := hr
@@ -243,23 +243,23 @@ theorem holdsAwayFromExcludedPointsWithPowers_of_constants {𝕜 : Type} [Nontri
   exact reductionHoldsForAllExponents_with_functions_of_conditions hok hcs h
 
 /-- **A theorem for constants over ℝ gives the rule for functions of `x` in their place.** -/
-theorem holdsForAllExponentsWithHeads_real_of_constants {F : Expr} {ints : List (String × Expr)}
+theorem holdsOffAllCutsWithHeads_real_of_constants {F : Expr} {ints : List (String × Expr)}
     (hok : constantsReplaceable us r'.x F r'.result ints = true)
     (hcs : r'.conditions.all (conditionWithoutVariables us) = true)
     (hv : IsRuleForFunctions us F ints r')
     (h : ∀ E : HeadInterpretation ℝ, ReductionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) r'.x
-      r'.conditions F r'.result ints) : r'.HoldsForAllExponentsWithHeads [] .real := by
+      r'.conditions F r'.result ints) : r'.HoldsOffAllCutsWithHeads [] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   rw [hv.offCutReal]
   exact holdsAwayFromExcludedPointsWithPowers_of_constants hok hcs hv (h E)
 
 /-- **A theorem for constants over ℂ gives the rule for functions of `x` in their place.** -/
-theorem holdsForAllExponentsWithHeads_complex_of_constants {F : Expr} {ints : List (String × Expr)}
+theorem holdsOffAllCutsWithHeads_complex_of_constants {F : Expr} {ints : List (String × Expr)}
     (hok : constantsReplaceable us r'.x F r'.result ints = true)
     (hcs : r'.conditions.all (conditionWithoutVariables us) = true)
     (hv : IsRuleForFunctions us F ints r')
     (h : ∀ E : HeadInterpretation ℂ, ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) r'.x
-      r'.conditions F r'.result ints) : r'.HoldsForAllExponentsWithHeads [] .complex := by
+      r'.conditions F r'.result ints) : r'.HoldsOffAllCutsWithHeads [] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   rw [hv.offCutComplex]
   exact holdsAwayFromExcludedPointsWithPowers_of_constants hok hcs hv (h E)

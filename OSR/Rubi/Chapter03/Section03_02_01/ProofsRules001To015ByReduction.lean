@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_01.StatedRules001To025
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter03.Section03_02_01.ProofsRules014To015OfLinearPowerByReduction
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes
@@ -84,8 +86,8 @@ theorem rubi03_02_01Rule014LinearPowerTimesLinearInLogOfPowerOfQuotientOfLinearB
 
 /-- Off the branch cuts, over ℂ. -/
 theorem rubi03_02_01Rule014LinearPowerTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionListCopy_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi03_02_01Rule014LinearPowerTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionListCopy.heads rubi03_02_01Rule014LinearPowerTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionListCopy .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule014LinearPowerTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionListCopy.heads])
+    rubi03_02_01Rule014LinearPowerTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionListCopy.heads rubi03_02_01Rule014LinearPowerTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionListCopy .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule014LinearPowerTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionListCopy.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_02_01Rule014LinearPowerTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionListCopy_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
 
@@ -164,8 +166,8 @@ theorem rubi03_02_01Rule002PowerOfLinearInLogOfTwoLinearPowersReduction_holds_re
       (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi03_02_01Rule002PowerOfLinearInLogOfTwoLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_01Rule002PowerOfLinearInLogOfTwoLinearPowersReduction.heads rubi03_02_01Rule002PowerOfLinearInLogOfTwoLinearPowersReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule002PowerOfLinearInLogOfTwoLinearPowersReduction.heads])
+theorem rubi03_02_01Rule002PowerOfLinearInLogOfTwoLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_01Rule002PowerOfLinearInLogOfTwoLinearPowersReduction.heads rubi03_02_01Rule002PowerOfLinearInLogOfTwoLinearPowersReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule002PowerOfLinearInLogOfTwoLinearPowersReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_02_01Rule002PowerOfLinearInLogOfTwoLinearPowersReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
 
@@ -235,8 +237,8 @@ theorem rubi03_02_01Rule001PowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearRe
       (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi03_02_01Rule001PowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_01Rule001PowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearReduction.heads rubi03_02_01Rule001PowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule001PowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearReduction.heads])
+theorem rubi03_02_01Rule001PowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_01Rule001PowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearReduction.heads rubi03_02_01Rule001PowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule001PowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_02_01Rule001PowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
 
@@ -245,8 +247,8 @@ theorem rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction
       (LogDerivativeLaws.real_with_heads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction.heads rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction.heads])
+theorem rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction.heads rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction.heads])
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
 

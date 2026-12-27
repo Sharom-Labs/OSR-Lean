@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter03.Section03_01_02.ProofsRules003To004OfXPowerAndLinearInLogOfXPowerInClosedForm
 public import OSR.Rubi.Chapter03.Section03_01_02.ProofsWeightedLogarithmPowerOrders
 import OSR.Toolkit.EllipticPiComplex
@@ -88,9 +89,9 @@ private theorem weighted_linear_log_primitive (K : PowerDerivativeLaws I P) (L :
     field_simp
     ring
 
-theorem rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart_holds_complex :
-    rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.HoldsForAllExponentsWithHeads rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.heads .complex := by
-  apply holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.heads])
+theorem rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart_holds_off_all_cuts :
+    rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.HoldsOffAllCutsWithHeads rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.heads .complex := by
+  apply holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.heads])
   · refine fun E _ => linear_weighted_log_cut_thin E _ fun env h => ?_
     have hc := h weightedLogChart (by simp [rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart])
     simp [weightedLogChart, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
@@ -115,9 +116,20 @@ theorem rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithm
         · exact hb
         · exact hd)
 
-theorem rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart_holds_complex :
-    rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.HoldsForAllExponentsWithHeads rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.heads .complex := by
-  apply holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.heads])
+open OSR.Calculus in
+/-- `rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChartWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.withConstantsOffCut with id := "integration.rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChartWithConstantsOffCut" }
+
+/-- The heads of `rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChartWithConstantsOffCut`. -/
+noncomputable def rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChartWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.heads
+
+theorem rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChartWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChartWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChartWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.heads]) rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart_holds_off_all_cuts
+
+theorem rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart_holds_off_all_cuts :
+    rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.HoldsOffAllCutsWithHeads rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.heads .complex := by
+  apply holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.heads])
   · refine fun E _ => linear_weighted_log_cut_thin E _ fun env h => ?_
     have hc := h weightedLogChart (by simp [rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart])
     simp [weightedLogChart, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
@@ -133,5 +145,16 @@ theorem rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithm
       (LogDerivativeLaws.complex_away_from_log_cut E) env (fun c hm => by
         obtain rfl := List.mem_singleton.1 hm
         exact hc _ (by simp [rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart]))
+
+open OSR.Calculus in
+/-- `rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChartWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.withConstantsOffCut with id := "integration.rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChartWithConstantsOffCut" }
+
+/-- The heads of `rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChartWithConstantsOffCut`. -/
+noncomputable def rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChartWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.heads
+
+theorem rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChartWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChartWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChartWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart.heads]) rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart_holds_off_all_cuts
 
 end OSR.Rubi

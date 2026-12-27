@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
 public import OSR.Toolkit.NonzeroFactors
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.Nonconstant
 import OSR.Toolkit.OffLogLaws
@@ -122,8 +124,8 @@ theorem rubi05_03_07Rule049LinearPowerTimesArctanOfTanhReductionListCopy_holds_r
 
 /-- Off the branch cuts, over ℂ. -/
 theorem rubi05_03_07Rule049LinearPowerTimesArctanOfTanhReductionListCopy_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
-    rubi05_03_07Rule049LinearPowerTimesArctanOfTanhReductionListCopy.heads rubi05_03_07Rule049LinearPowerTimesArctanOfTanhReductionListCopy .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule049LinearPowerTimesArctanOfTanhReductionListCopy.heads]) (fun E _ =>
+    rubi05_03_07Rule049LinearPowerTimesArctanOfTanhReductionListCopy.heads rubi05_03_07Rule049LinearPowerTimesArctanOfTanhReductionListCopy .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule049LinearPowerTimesArctanOfTanhReductionListCopy.heads]) (fun E _ =>
     branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have F := TrigAndExpLaws.complexWithHeads E
@@ -175,8 +177,8 @@ theorem rubi05_03_07Rule051LinearPowerTimesArctanOfCothReduction_holds_real : Ca
     (TrigAndExpLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E) (OrderImpliesNonzeroLaws.realWithHeads E)⟩
 
 /-- Off the branch cuts, over ℂ. -/
-theorem rubi05_03_07Rule051LinearPowerTimesArctanOfCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule051LinearPowerTimesArctanOfCothReduction.heads rubi05_03_07Rule051LinearPowerTimesArctanOfCothReduction .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule051LinearPowerTimesArctanOfCothReduction.heads]) (fun E _ =>
+theorem rubi05_03_07Rule051LinearPowerTimesArctanOfCothReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule051LinearPowerTimesArctanOfCothReduction.heads rubi05_03_07Rule051LinearPowerTimesArctanOfCothReduction .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_07Rule051LinearPowerTimesArctanOfCothReduction.heads]) (fun E _ =>
     branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have F := TrigAndExpLaws.complexWithHeads E

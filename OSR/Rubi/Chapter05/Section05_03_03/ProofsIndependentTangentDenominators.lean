@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_03.StatedRules001To022
 public import OSR.Toolkit.LinearDenominatorLogCut
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter05.Section05_03.Lemmas
 import OSR.Rubi.Chapter05.Section05_03_03.ProofsRules001To020OfLinearByReduction
 import OSR.Toolkit.ArctanByParts
@@ -31,8 +33,8 @@ def rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenomi
 
 def rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenominator.heads : List HeadSemantics := []
 
-theorem rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenominator_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenominator.heads rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenominator .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenominator.heads])
+theorem rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenominator_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenominator.heads rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenominator .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenominator.heads])
     (fun E _ => by
       refine branchCutsAreThin_linearDenominatorLogArgument ?_ ?_
       · refine branchCutsAreThin_of_implied_conditions_or_mem_slitPlane fun env _ => ?_
@@ -96,8 +98,8 @@ def rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenomi
 
 def rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenominator.heads : List HeadSemantics := []
 
-theorem rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenominator_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenominator.heads rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenominator .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenominator.heads])
+theorem rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenominator_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenominator.heads rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenominator .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenominator.heads])
     (fun E _ => by
       refine branchCutsAreThin_linearDenominatorLogArgument ?_ ?_
       · refine branchCutsAreThin_arctan_of_deriv (z := (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))) fun env _ t h => ?_

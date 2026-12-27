@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_03_01.StatedRules017To032
 public import OSR.Toolkit.RealTangentBasis
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section
@@ -22,7 +24,7 @@ def rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBas
 def rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBasis.heads : List HeadSemantics := []
 
 theorem rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBasis_holds_real :
-    rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBasis.HoldsForAllExponentsWithHeads rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBasis.heads .real := by
+    rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBasis.HoldsForAllExponentsWithHeads rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBasis.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBasis.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_03_01Rule017TwoPowersOfLinearInTanTimesLinearInTanExpansion true
 
@@ -45,7 +47,7 @@ def rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBas
 def rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBasis.heads : List HeadSemantics := []
 
 theorem rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBasis_holds_real :
-    rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBasis.HoldsForAllExponentsWithHeads rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBasis.heads .real := by
+    rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBasis.HoldsForAllExponentsWithHeads rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBasis.heads .real := .of_off_all_cuts_real <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansionRealBasis.heads], fun E _ => ?_⟩
   exact chart_holds E rubi04_03_03_01Rule032TwoPowersOfLinearInTanTimesLinearInTanExpansion true
 

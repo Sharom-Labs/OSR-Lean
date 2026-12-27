@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedLocallyConstantFactor
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LogarithmParts
 import OSR.Toolkit.NestedMonomialPrimitive
 
@@ -60,7 +62,7 @@ def rubi01_02_03_03Rule055BinomialPowerTimesTrinomialPowerRewritingMonomialByPar
     [.eq (.var "a") (.int 0), .eq (.var "b") (.int 0)]
 
 theorem rubi01_02_03_03Rule055BinomialPowerTimesTrinomialPowerRewritingMonomialByParts_holds_complex :
-    rubi01_02_03_03Rule055BinomialPowerTimesTrinomialPowerRewritingMonomialByParts.HoldsForAllExponents .complex := by
+    rubi01_02_03_03Rule055BinomialPowerTimesTrinomialPowerRewritingMonomialByParts.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change ReductionHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _ _
   intro env hc t hF
   have K := PowerDerivativeLaws.complex
@@ -91,7 +93,7 @@ def rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewritingMonomialByP
     [.eq (.var "a") (.int 0), .eq (.var "c") (.int 0)]
 
 theorem rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewritingMonomialByParts_holds_complex :
-    rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewritingMonomialByParts.HoldsForAllExponents .complex := by
+    rubi01_02_03_03Rule058BinomialPowerTimesPowerOfXPowerSumRewritingMonomialByParts.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   change ReductionHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _ _
   intro env hc t hF
   have K := PowerDerivativeLaws.complex

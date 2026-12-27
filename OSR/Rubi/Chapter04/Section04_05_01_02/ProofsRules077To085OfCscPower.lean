@@ -1,12 +1,14 @@
 module
 
 public import OSR.FractionalPower.HalfPowers
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 public import OSR.Toolkit.CosecantReduction
 public import OSR.Toolkit.Secant
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To016WithPowersOfCscAndLinearInCsc
 import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules017To030WithPowersOfLinearInCscAndCsc
@@ -272,7 +274,7 @@ theorem rubi04_05_01_02Rule085PowerOfLinearInCscTimesCscPowerUnevaluated_holds_o
 theorem rubi04_05_01_02Rule085PowerOfLinearInCscTimesCscPowerUnevaluated_holds_real : rubi04_05_01_02Rule085PowerOfLinearInCscTimesCscPowerUnevaluated.HoldsForAllExponents .real :=
   rubi04_05_01_02Rule085PowerOfLinearInCscTimesCscPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
-theorem rubi04_05_01_02Rule085PowerOfLinearInCscTimesCscPowerUnevaluated_holds_complex : rubi04_05_01_02Rule085PowerOfLinearInCscTimesCscPowerUnevaluated.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_02Rule085PowerOfLinearInCscTimesCscPowerUnevaluated_holds_complex : rubi04_05_01_02Rule085PowerOfLinearInCscTimesCscPowerUnevaluated.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_02Rule085PowerOfLinearInCscTimesCscPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 end
@@ -357,7 +359,7 @@ theorem rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReduction_holds_rea
   rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real
 
 theorem rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReduction_holds_complex : rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReduction.HoldsForAllExponents
-  .complex :=
+  .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
 end
@@ -407,7 +409,7 @@ theorem rubi04_05_01_02Rule083ThreeHalvesPowerOfLinearInCscOverSqrtCscExpansion_
 theorem rubi04_05_01_02Rule083ThreeHalvesPowerOfLinearInCscOverSqrtCscExpansion_holds_real : rubi04_05_01_02Rule083ThreeHalvesPowerOfLinearInCscOverSqrtCscExpansion.HoldsForAllExponents .real :=
   rubi04_05_01_02Rule083ThreeHalvesPowerOfLinearInCscOverSqrtCscExpansion_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real HalfIntegerPowerLaws.real InverseFunctionDerivativeLaws.real TrigAndExpLaws.real
 
-theorem rubi04_05_01_02Rule083ThreeHalvesPowerOfLinearInCscOverSqrtCscExpansion_holds_complex : rubi04_05_01_02Rule083ThreeHalvesPowerOfLinearInCscOverSqrtCscExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_02Rule083ThreeHalvesPowerOfLinearInCscOverSqrtCscExpansion_holds_complex : rubi04_05_01_02Rule083ThreeHalvesPowerOfLinearInCscOverSqrtCscExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_02Rule083ThreeHalvesPowerOfLinearInCscOverSqrtCscExpansion_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex HalfIntegerPowerLaws.complex
     InverseFunctionDerivativeLaws.complex TrigAndExpLaws.complex
 
@@ -507,9 +509,11 @@ theorem rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerat
   rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq_eq_one_add_cot_sq Toolkit.hasDerivAt_real_csc_linear_and_cot_linear
     Toolkit.real_root_sq_eq_and_hasDerivAt Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one Toolkit.real_sin_ne_zero_of_csc_defined Toolkit.real_trig_derivatives Toolkit.real_trig_quotients Toolkit.real_cot_eq_cos_mul_inv_sin
 
-theorem rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate_holds_complex : rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate_holds_off_all_cuts : rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate.HoldsOffAllCuts .complex :=
   rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_cot_defined_of_csc_defined Toolkit.complex_csc_sq_eq_one_add_cot_sq
     Toolkit.hasDerivAt_complex_csc_linear_and_cot_linear Toolkit.complex_root_sq_eq_and_hasDerivAt Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one Toolkit.complex_sin_ne_zero_of_csc_defined Toolkit.complex_trig_derivatives Toolkit.complex_trig_quotients Toolkit.complex_cot_eq_cos_mul_inv_sin
+
+theorem rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate_holds_complex : rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate_holds_off_all_cuts
 
 /-- 4.5.1.2 #84 fails: at `a = 1`, `b = f = m = 0`, `d = e = -1`, `n = 1/2` the integrand is a
   constant, but the
@@ -544,7 +548,7 @@ theorem rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewriting_not_holds
   is a constant, but the
 integral contains the square root of the negative number `sin (-1)`. -/
 theorem rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewriting_not_holds_complex :
-    ¬rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewriting.HoldsForAllExponents .complex := by
+    ¬rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewriting.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   let env : String → ℂ := fun s => if s = "a" then 1 else if s = "d" ∨ s = "e" then -1 else
     if s = "n" then 2⁻¹ else 0
@@ -668,7 +672,7 @@ theorem rubi04_05_01_02Rule079ThreeHalvesPowerOfLinearInCscTimesCscPowerReductio
 
 theorem rubi04_05_01_02Rule079ThreeHalvesPowerOfLinearInCscTimesCscPowerReduction_holds_real : rubi04_05_01_02Rule079ThreeHalvesPowerOfLinearInCscTimesCscPowerReduction.HoldsForAllExponents .real := rubi04_05_01_02Rule079ThreeHalvesPowerOfLinearInCscTimesCscPowerReduction_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi04_05_01_02Rule079ThreeHalvesPowerOfLinearInCscTimesCscPowerReduction_holds_complex : rubi04_05_01_02Rule079ThreeHalvesPowerOfLinearInCscTimesCscPowerReduction.HoldsForAllExponents .complex := rubi04_05_01_02Rule079ThreeHalvesPowerOfLinearInCscTimesCscPowerReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_05_01_02Rule079ThreeHalvesPowerOfLinearInCscTimesCscPowerReduction_holds_complex : rubi04_05_01_02Rule079ThreeHalvesPowerOfLinearInCscTimesCscPowerReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_05_01_02Rule079ThreeHalvesPowerOfLinearInCscTimesCscPowerReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end
 
@@ -716,7 +720,7 @@ theorem rubi04_05_01_02Rule077OneOverProductOfSqrtOfLinearInCscAndSqrtCscExpansi
 
 theorem rubi04_05_01_02Rule077OneOverProductOfSqrtOfLinearInCscAndSqrtCscExpansion_holds_real : rubi04_05_01_02Rule077OneOverProductOfSqrtOfLinearInCscAndSqrtCscExpansion.HoldsForAllExponents .real := rubi04_05_01_02Rule077OneOverProductOfSqrtOfLinearInCscAndSqrtCscExpansion_holds_of_laws InterpretationLaws.real .real
 
-theorem rubi04_05_01_02Rule077OneOverProductOfSqrtOfLinearInCscAndSqrtCscExpansion_holds_complex : rubi04_05_01_02Rule077OneOverProductOfSqrtOfLinearInCscAndSqrtCscExpansion.HoldsForAllExponents .complex := rubi04_05_01_02Rule077OneOverProductOfSqrtOfLinearInCscAndSqrtCscExpansion_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_05_01_02Rule077OneOverProductOfSqrtOfLinearInCscAndSqrtCscExpansion_holds_complex : rubi04_05_01_02Rule077OneOverProductOfSqrtOfLinearInCscAndSqrtCscExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_05_01_02Rule077OneOverProductOfSqrtOfLinearInCscAndSqrtCscExpansion_holds_of_laws InterpretationLaws.complex .complex
 
 end
 
@@ -724,15 +728,15 @@ end OSR.Rubi
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReduction_holds_complex : rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReduction.HoldsForAllExponents .complex :=
-  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReduction_holds_complex : rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  Calculus.CalculusRule.HoldsOffAllCuts.complex_of_stronger_conditions (r := rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate) rfl []
     (by simp [rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReduction, rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate]) (by simp)
-    rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate_holds_complex
+    rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate_holds_off_all_cuts
 
-theorem OSR.Rubi.rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReduction_holds_real : rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReduction.HoldsForAllExponents .real :=
-  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate) rfl []
+theorem OSR.Rubi.rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReduction_holds_real : rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReduction.HoldsForAllExponents .real := .of_off_all_cuts_real <|
+  Calculus.CalculusRule.HoldsOffAllCuts.real_of_stronger_conditions (r := rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate) rfl []
     (by simp [rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReduction, rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate]) (by simp)
-    rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate_holds_real
+    rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate_holds_real.off_all_cuts_real
 
 theorem OSR.Rubi.rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReduction_holds_real_integer_exponents : rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReduction.Holds .real :=
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_05_01_02Rule078CscPowerOverSqrtOfLinearInCscReductionNondegenerate) rfl []

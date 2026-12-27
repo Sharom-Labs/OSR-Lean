@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedLocallyConstantFactor
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.LinearCombination
 
 @[expose] public section
@@ -51,7 +53,7 @@ theorem rubi06_07_07Rule009ExpTimesSinhPowerRewritingWithUnsplitExponentialBase_
     rubi06_07_07Rule009ExpTimesSinhPowerRewritingWithUnsplitExponentialBase_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_07_07Rule009ExpTimesSinhPowerRewritingWithUnsplitExponentialBase_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule009ExpTimesSinhPowerRewritingWithUnsplitExponentialBase.heads rubi06_07_07Rule009ExpTimesSinhPowerRewritingWithUnsplitExponentialBase .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule009ExpTimesSinhPowerRewritingWithUnsplitExponentialBase.heads rubi06_07_07Rule009ExpTimesSinhPowerRewritingWithUnsplitExponentialBase .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule009ExpTimesSinhPowerRewritingWithUnsplitExponentialBase.heads], fun E _ =>
     rubi06_07_07Rule009ExpTimesSinhPowerRewritingWithUnsplitExponentialBase_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -86,7 +88,7 @@ theorem rubi06_07_07Rule010ExpTimesCoshPowerRewritingWithUnsplitExponentialBase_
     rubi06_07_07Rule010ExpTimesCoshPowerRewritingWithUnsplitExponentialBase_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_07_07Rule010ExpTimesCoshPowerRewritingWithUnsplitExponentialBase_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule010ExpTimesCoshPowerRewritingWithUnsplitExponentialBase.heads rubi06_07_07Rule010ExpTimesCoshPowerRewritingWithUnsplitExponentialBase .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule010ExpTimesCoshPowerRewritingWithUnsplitExponentialBase.heads rubi06_07_07Rule010ExpTimesCoshPowerRewritingWithUnsplitExponentialBase .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule010ExpTimesCoshPowerRewritingWithUnsplitExponentialBase.heads], fun E _ =>
     rubi06_07_07Rule010ExpTimesCoshPowerRewritingWithUnsplitExponentialBase_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -125,7 +127,7 @@ theorem rubi06_07_07Rule011ExpTimesTanhPowerRewritingWithUnsplitExponentialBase_
     rubi06_07_07Rule011ExpTimesTanhPowerRewritingWithUnsplitExponentialBase_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_07_07Rule011ExpTimesTanhPowerRewritingWithUnsplitExponentialBase_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule011ExpTimesTanhPowerRewritingWithUnsplitExponentialBase.heads rubi06_07_07Rule011ExpTimesTanhPowerRewritingWithUnsplitExponentialBase .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule011ExpTimesTanhPowerRewritingWithUnsplitExponentialBase.heads rubi06_07_07Rule011ExpTimesTanhPowerRewritingWithUnsplitExponentialBase .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule011ExpTimesTanhPowerRewritingWithUnsplitExponentialBase.heads], fun E _ =>
     rubi06_07_07Rule011ExpTimesTanhPowerRewritingWithUnsplitExponentialBase_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -164,7 +166,7 @@ theorem rubi06_07_07Rule012ExpTimesCothPowerRewritingWithUnsplitExponentialBase_
     rubi06_07_07Rule012ExpTimesCothPowerRewritingWithUnsplitExponentialBase_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_07_07Rule012ExpTimesCothPowerRewritingWithUnsplitExponentialBase_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule012ExpTimesCothPowerRewritingWithUnsplitExponentialBase.heads rubi06_07_07Rule012ExpTimesCothPowerRewritingWithUnsplitExponentialBase .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule012ExpTimesCothPowerRewritingWithUnsplitExponentialBase.heads rubi06_07_07Rule012ExpTimesCothPowerRewritingWithUnsplitExponentialBase .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule012ExpTimesCothPowerRewritingWithUnsplitExponentialBase.heads], fun E _ =>
     rubi06_07_07Rule012ExpTimesCothPowerRewritingWithUnsplitExponentialBase_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -202,7 +204,7 @@ theorem rubi06_07_07Rule023ExpTimesSechPowerRewritingWithUnsplitExponentialBase_
     rubi06_07_07Rule023ExpTimesSechPowerRewritingWithUnsplitExponentialBase_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_07_07Rule023ExpTimesSechPowerRewritingWithUnsplitExponentialBase_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule023ExpTimesSechPowerRewritingWithUnsplitExponentialBase.heads rubi06_07_07Rule023ExpTimesSechPowerRewritingWithUnsplitExponentialBase .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule023ExpTimesSechPowerRewritingWithUnsplitExponentialBase.heads rubi06_07_07Rule023ExpTimesSechPowerRewritingWithUnsplitExponentialBase .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule023ExpTimesSechPowerRewritingWithUnsplitExponentialBase.heads], fun E _ =>
     rubi06_07_07Rule023ExpTimesSechPowerRewritingWithUnsplitExponentialBase_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
@@ -240,7 +242,7 @@ theorem rubi06_07_07Rule024ExpTimesCschPowerRewritingWithUnsplitExponentialBase_
     rubi06_07_07Rule024ExpTimesCschPowerRewritingWithUnsplitExponentialBase_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 theorem rubi06_07_07Rule024ExpTimesCschPowerRewritingWithUnsplitExponentialBase_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule024ExpTimesCschPowerRewritingWithUnsplitExponentialBase.heads rubi06_07_07Rule024ExpTimesCschPowerRewritingWithUnsplitExponentialBase .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule024ExpTimesCschPowerRewritingWithUnsplitExponentialBase.heads rubi06_07_07Rule024ExpTimesCschPowerRewritingWithUnsplitExponentialBase .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule024ExpTimesCschPowerRewritingWithUnsplitExponentialBase.heads], fun E _ =>
     rubi06_07_07Rule024ExpTimesCschPowerRewritingWithUnsplitExponentialBase_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 

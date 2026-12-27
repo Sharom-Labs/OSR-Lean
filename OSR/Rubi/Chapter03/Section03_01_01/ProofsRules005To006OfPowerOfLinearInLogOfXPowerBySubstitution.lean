@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_01.StatedRules001To006
 public import OSR.Toolkit.ExponentialRules
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.BranchCutSubstitution
@@ -51,8 +53,8 @@ theorem rubi03_01_01Rule005PowerOfLinearInLogOfXPowerSubstitution_holds_real : r
     (LogDerivativeLaws.real_with_heads E) (isExponentialBase_of_ln_real E)⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi03_01_01Rule005PowerOfLinearInLogOfXPowerSubstitution_holds_complex : rubi03_01_01Rule005PowerOfLinearInLogOfXPowerSubstitution.HoldsForAllExponentsWithHeads rubi03_01_01Rule005PowerOfLinearInLogOfXPowerSubstitution.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_01Rule005PowerOfLinearInLogOfXPowerSubstitution.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi03_01_01Rule005PowerOfLinearInLogOfXPowerSubstitution_holds_complex : rubi03_01_01Rule005PowerOfLinearInLogOfXPowerSubstitution.HoldsForAllExponentsWithHeads rubi03_01_01Rule005PowerOfLinearInLogOfXPowerSubstitution.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_01Rule005PowerOfLinearInLogOfXPowerSubstitution.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_01_01Rule005PowerOfLinearInLogOfXPowerSubstitution_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (InterpretationLaws.complex_away_from_log_cut E).alg (LogDerivativeLaws.complex_away_from_log_cut E) (isExponentialBase_of_ln_complexAwayFromLogCut E)
 
 /-- RUBI 3.1.1 #6, where the logarithm is differentiable. -/
@@ -83,8 +85,8 @@ theorem rubi03_01_01Rule006PowerOfLinearInLogOfXPowerSubstitution_holds_real : r
     (LogDerivativeLaws.real_with_heads E) (isExponentialBase_of_ln_real E)⟩
 
 /-- Off the branch cut of the logarithm, over ℂ. -/
-theorem rubi03_01_01Rule006PowerOfLinearInLogOfXPowerSubstitution_holds_complex : rubi03_01_01Rule006PowerOfLinearInLogOfXPowerSubstitution.HoldsForAllExponentsWithHeads rubi03_01_01Rule006PowerOfLinearInLogOfXPowerSubstitution.heads .complex :=
-  holdsForAllExponentsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_01Rule006PowerOfLinearInLogOfXPowerSubstitution.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
+theorem rubi03_01_01Rule006PowerOfLinearInLogOfXPowerSubstitution_holds_complex : rubi03_01_01Rule006PowerOfLinearInLogOfXPowerSubstitution.HoldsForAllExponentsWithHeads rubi03_01_01Rule006PowerOfLinearInLogOfXPowerSubstitution.heads .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_substitution (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_01Rule006PowerOfLinearInLogOfXPowerSubstitution.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_01_01Rule006PowerOfLinearInLogOfXPowerSubstitution_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (InterpretationLaws.complex_away_from_log_cut E).alg (LogDerivativeLaws.complex_away_from_log_cut E) (isExponentialBase_of_ln_complexAwayFromLogCut E)
 
 end OSR.Rubi

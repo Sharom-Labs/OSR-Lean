@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_07.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralFactoredProductInstances
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegralFactoredProducts
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantSlope
@@ -25,7 +27,7 @@ def rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting
 noncomputable def rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewritingIntegralFactoredProduct.heads : List HeadSemantics := rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads
 
 theorem rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewritingIntegralFactoredProduct_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewritingIntegralFactoredProduct.heads rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewritingIntegralFactoredProduct .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewritingIntegralFactoredProduct.heads rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewritingIntegralFactoredProduct .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewritingIntegralFactoredProduct.heads, rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_

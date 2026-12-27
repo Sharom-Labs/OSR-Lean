@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_01.StatedRules006To024
 public import OSR.Toolkit.Elliptic
 import OSR.FractionalPower.WithExt
@@ -65,7 +66,7 @@ theorem rubi01_01_02_01Rule006OneOverFractionalPowerOfQuadraticBinomialClosedFor
   ⟨ellipticE_allHeadsHaveMeaning_real, fun E hE => rubi01_01_02_01Rule006OneOverFractionalPowerOfQuadraticBinomialClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E) (EllipticIntegralDerivativeLaws.real E)
     (EllipticEHeadHasItsMeaning.real hE) (PowerAlgebraLaws.real_with_heads E)⟩
 
-theorem rubi01_01_02_01Rule006OneOverFractionalPowerOfQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule006OneOverFractionalPowerOfQuadraticBinomialClosedForm.heads rubi01_01_02_01Rule006OneOverFractionalPowerOfQuadraticBinomialClosedForm .complex :=
+theorem rubi01_01_02_01Rule006OneOverFractionalPowerOfQuadraticBinomialClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_01Rule006OneOverFractionalPowerOfQuadraticBinomialClosedForm.heads rubi01_01_02_01Rule006OneOverFractionalPowerOfQuadraticBinomialClosedForm .complex :=
   ⟨ellipticE_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_02_01Rule006OneOverFractionalPowerOfQuadraticBinomialClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E)
     (EllipticEHeadHasItsMeaning.complex hE) (PowerAlgebraLaws.complex_with_heads E)⟩
 
@@ -109,7 +110,7 @@ theorem rubi01_01_02_01Rule020OneOverFourthRootOfQuadraticBinomialClosedForm_hol
   ⟨ellipticE_allHeadsHaveMeaning_real, fun E hE => rubi01_01_02_01Rule020OneOverFourthRootOfQuadraticBinomialClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E) (EllipticIntegralDerivativeLaws.real E)
     (EllipticEHeadHasItsMeaning.real hE) (PowerAlgebraLaws.real_with_heads E)⟩
 
-theorem rubi01_01_02_01Rule020OneOverFourthRootOfQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule020OneOverFourthRootOfQuadraticBinomialClosedForm.heads rubi01_01_02_01Rule020OneOverFourthRootOfQuadraticBinomialClosedForm .complex :=
+theorem rubi01_01_02_01Rule020OneOverFourthRootOfQuadraticBinomialClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_01Rule020OneOverFourthRootOfQuadraticBinomialClosedForm.heads rubi01_01_02_01Rule020OneOverFourthRootOfQuadraticBinomialClosedForm .complex :=
   ⟨ellipticE_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_02_01Rule020OneOverFourthRootOfQuadraticBinomialClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E)
     (EllipticEHeadHasItsMeaning.complex hE) (PowerAlgebraLaws.complex_with_heads E)⟩
 
@@ -153,7 +154,7 @@ theorem rubi01_01_02_01Rule023OneOverQuadraticBinomialToThreeFourthsClosedForm_h
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi01_01_02_01Rule023OneOverQuadraticBinomialToThreeFourthsClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E) (EllipticIntegralDerivativeLaws.real E)
     (EllipticFHeadHasItsMeaning.real hE) (PowerAlgebraLaws.real_with_heads E)⟩
 
-theorem rubi01_01_02_01Rule023OneOverQuadraticBinomialToThreeFourthsClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule023OneOverQuadraticBinomialToThreeFourthsClosedForm.heads rubi01_01_02_01Rule023OneOverQuadraticBinomialToThreeFourthsClosedForm .complex :=
+theorem rubi01_01_02_01Rule023OneOverQuadraticBinomialToThreeFourthsClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_01Rule023OneOverQuadraticBinomialToThreeFourthsClosedForm.heads rubi01_01_02_01Rule023OneOverQuadraticBinomialToThreeFourthsClosedForm .complex :=
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_02_01Rule023OneOverQuadraticBinomialToThreeFourthsClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E)
     (EllipticFHeadHasItsMeaning.complex hE) (PowerAlgebraLaws.complex_with_heads E)⟩
 
@@ -197,7 +198,7 @@ theorem rubi01_01_02_01Rule024OneOverQuadraticBinomialToThreeFourthsClosedForm_h
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi01_01_02_01Rule024OneOverQuadraticBinomialToThreeFourthsClosedForm_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E) (EllipticIntegralDerivativeLaws.real E)
     (EllipticFHeadHasItsMeaning.real hE) (PowerAlgebraLaws.real_with_heads E)⟩
 
-theorem rubi01_01_02_01Rule024OneOverQuadraticBinomialToThreeFourthsClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule024OneOverQuadraticBinomialToThreeFourthsClosedForm.heads rubi01_01_02_01Rule024OneOverQuadraticBinomialToThreeFourthsClosedForm .complex :=
+theorem rubi01_01_02_01Rule024OneOverQuadraticBinomialToThreeFourthsClosedForm_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_02_01Rule024OneOverQuadraticBinomialToThreeFourthsClosedForm.heads rubi01_01_02_01Rule024OneOverQuadraticBinomialToThreeFourthsClosedForm .complex :=
   ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => rubi01_01_02_01Rule024OneOverQuadraticBinomialToThreeFourthsClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (EllipticRadicandLaws.complex E) (EllipticIntegralDerivativeLaws.complex E)
     (EllipticFHeadHasItsMeaning.complex hE) (PowerAlgebraLaws.complex_with_heads E)⟩
 

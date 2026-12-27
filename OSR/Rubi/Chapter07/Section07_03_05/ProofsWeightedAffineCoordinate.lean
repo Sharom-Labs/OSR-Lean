@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_05.StatedRules001To020
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AffineSubstitution
 
 /-! # Affine change of the inverse hyperbolic argument with an independent affine weight -/
@@ -46,7 +48,7 @@ theorem rubi07_03_05Rule009LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstit
   rubi07_03_05Rule009LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstitutionCopyFrom07_03_02WithNonzeroSlope_holds_of_laws PowerDerivativeLaws.real
 
 theorem rubi07_03_05Rule009LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstitutionCopyFrom07_03_02WithNonzeroSlope_holds_complex :
-    rubi07_03_05Rule009LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstitutionCopyFrom07_03_02WithNonzeroSlope.HoldsForAllExponents .complex :=
+    rubi07_03_05Rule009LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstitutionCopyFrom07_03_02WithNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_03_05Rule009LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstitutionCopyFrom07_03_02WithNonzeroSlope_holds_of_laws PowerDerivativeLaws.complex
 
 /-- Change the argument coordinate while preserving the full defined domain of both powers. -/
@@ -70,7 +72,7 @@ theorem rubi07_03_05Rule009LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstit
   rubi07_03_05Rule009LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstitutionWithNonzeroSlope_holds_of_laws PowerDerivativeLaws.real
 
 theorem rubi07_03_05Rule009LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstitutionWithNonzeroSlope_holds_complex :
-    rubi07_03_05Rule009LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstitutionWithNonzeroSlope.HoldsForAllExponents .complex :=
+    rubi07_03_05Rule009LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstitutionWithNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_03_05Rule009LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstitutionWithNonzeroSlope_holds_of_laws PowerDerivativeLaws.complex
 
 /-- Change the argument coordinate while preserving the full defined domain of both powers. -/
@@ -94,7 +96,7 @@ theorem rubi07_03_05Rule010LinearPowerTimesPowerOfLinearInArccothOfLinearSubstit
   rubi07_03_05Rule010LinearPowerTimesPowerOfLinearInArccothOfLinearSubstitutionCopyFrom07_03_02WithNonzeroSlope_holds_of_laws PowerDerivativeLaws.real
 
 theorem rubi07_03_05Rule010LinearPowerTimesPowerOfLinearInArccothOfLinearSubstitutionCopyFrom07_03_02WithNonzeroSlope_holds_complex :
-    rubi07_03_05Rule010LinearPowerTimesPowerOfLinearInArccothOfLinearSubstitutionCopyFrom07_03_02WithNonzeroSlope.HoldsForAllExponents .complex :=
+    rubi07_03_05Rule010LinearPowerTimesPowerOfLinearInArccothOfLinearSubstitutionCopyFrom07_03_02WithNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_03_05Rule010LinearPowerTimesPowerOfLinearInArccothOfLinearSubstitutionCopyFrom07_03_02WithNonzeroSlope_holds_of_laws PowerDerivativeLaws.complex
 
 /-- Change the argument coordinate while preserving the full defined domain of both powers. -/
@@ -118,7 +120,7 @@ theorem rubi07_03_05Rule010LinearPowerTimesPowerOfLinearInArccothOfLinearSubstit
   rubi07_03_05Rule010LinearPowerTimesPowerOfLinearInArccothOfLinearSubstitutionWithNonzeroSlope_holds_of_laws PowerDerivativeLaws.real
 
 theorem rubi07_03_05Rule010LinearPowerTimesPowerOfLinearInArccothOfLinearSubstitutionWithNonzeroSlope_holds_complex :
-    rubi07_03_05Rule010LinearPowerTimesPowerOfLinearInArccothOfLinearSubstitutionWithNonzeroSlope.HoldsForAllExponents .complex :=
+    rubi07_03_05Rule010LinearPowerTimesPowerOfLinearInArccothOfLinearSubstitutionWithNonzeroSlope.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi07_03_05Rule010LinearPowerTimesPowerOfLinearInArccothOfLinearSubstitutionWithNonzeroSlope_holds_of_laws PowerDerivativeLaws.complex
 
 end OSR.Rubi

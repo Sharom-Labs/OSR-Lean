@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_09.StatedRules011To042
 public import OSR.Toolkit.PositiveFactor
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.AffineSubstitution
 import OSR.Toolkit.LawsWithHeads
@@ -50,7 +52,7 @@ theorem rubi04_01_09Rule015CosPowerTimesPowerOfTrinomialInSinSubstitution_holds_
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule015CosPowerTimesPowerOfTrinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_09Rule015CosPowerTimesPowerOfTrinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_09Rule015CosPowerTimesPowerOfTrinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule015CosPowerTimesPowerOfTrinomialInSinSubstitution.heads rubi04_01_09Rule015CosPowerTimesPowerOfTrinomialInSinSubstitution .complex :=
+theorem rubi04_01_09Rule015CosPowerTimesPowerOfTrinomialInSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule015CosPowerTimesPowerOfTrinomialInSinSubstitution.heads rubi04_01_09Rule015CosPowerTimesPowerOfTrinomialInSinSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule015CosPowerTimesPowerOfTrinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_09Rule015CosPowerTimesPowerOfTrinomialInSinSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -86,7 +88,7 @@ theorem rubi04_01_09Rule016SinPowerTimesPowerOfTrinomialInCosSubstitution_holds_
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule016SinPowerTimesPowerOfTrinomialInCosSubstitution.heads], fun E _ =>
     rubi04_01_09Rule016SinPowerTimesPowerOfTrinomialInCosSubstitution_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)⟩
 
-theorem rubi04_01_09Rule016SinPowerTimesPowerOfTrinomialInCosSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule016SinPowerTimesPowerOfTrinomialInCosSubstitution.heads rubi04_01_09Rule016SinPowerTimesPowerOfTrinomialInCosSubstitution .complex :=
+theorem rubi04_01_09Rule016SinPowerTimesPowerOfTrinomialInCosSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule016SinPowerTimesPowerOfTrinomialInCosSubstitution.heads rubi04_01_09Rule016SinPowerTimesPowerOfTrinomialInCosSubstitution .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule016SinPowerTimesPowerOfTrinomialInCosSubstitution.heads], fun E _ =>
     rubi04_01_09Rule016SinPowerTimesPowerOfTrinomialInCosSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
 
@@ -162,7 +164,7 @@ theorem rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionCorrect
     rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionCorrected_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
       (Toolkit.PowerAlgebraLaws.real_with_heads E) (PositiveFactor.realWithHeads E)⟩
 
-theorem rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionCorrected.heads rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionCorrected .complex :=
+theorem rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionCorrected.heads rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionCorrected .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionCorrected.heads, rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionCorrected_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
       (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PositiveFactor.complexWithHeads E)⟩
@@ -231,7 +233,7 @@ theorem rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionCorrect
     rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionCorrected_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
       (Toolkit.PowerAlgebraLaws.real_with_heads E) (PositiveFactor.realWithHeads E)⟩
 
-theorem rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionCorrected.heads rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionCorrected .complex :=
+theorem rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionCorrected.heads rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionCorrected .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionCorrected.heads, rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitution.heads], fun E _ =>
     rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionCorrected_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
       (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PositiveFactor.complexWithHeads E)⟩
@@ -297,7 +299,7 @@ theorem rubi04_01_09Rule041CotPowerTimesPowerOfTrinomialInSinSubstitutionNondege
     rubi04_01_09Rule041CotPowerTimesPowerOfTrinomialInSinSubstitutionNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
       (Toolkit.PowerAlgebraLaws.real_with_heads E) (PositiveFactor.realWithHeads E)⟩
 
-theorem rubi04_01_09Rule041CotPowerTimesPowerOfTrinomialInSinSubstitutionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule041CotPowerTimesPowerOfTrinomialInSinSubstitutionNondegenerate.heads rubi04_01_09Rule041CotPowerTimesPowerOfTrinomialInSinSubstitutionNondegenerate .complex :=
+theorem rubi04_01_09Rule041CotPowerTimesPowerOfTrinomialInSinSubstitutionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule041CotPowerTimesPowerOfTrinomialInSinSubstitutionNondegenerate.heads rubi04_01_09Rule041CotPowerTimesPowerOfTrinomialInSinSubstitutionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule041CotPowerTimesPowerOfTrinomialInSinSubstitutionNondegenerate.heads, rubi04_01_09Rule041CotPowerTimesPowerOfTrinomialInSinSubstitution.heads], fun E _ =>
     rubi04_01_09Rule041CotPowerTimesPowerOfTrinomialInSinSubstitutionNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
       (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PositiveFactor.complexWithHeads E)⟩
@@ -363,7 +365,7 @@ theorem rubi04_01_09Rule042TanPowerTimesPowerOfTrinomialInCosSubstitutionNondege
     rubi04_01_09Rule042TanPowerTimesPowerOfTrinomialInCosSubstitutionNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
       (Toolkit.PowerAlgebraLaws.real_with_heads E) (PositiveFactor.realWithHeads E)⟩
 
-theorem rubi04_01_09Rule042TanPowerTimesPowerOfTrinomialInCosSubstitutionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule042TanPowerTimesPowerOfTrinomialInCosSubstitutionNondegenerate.heads rubi04_01_09Rule042TanPowerTimesPowerOfTrinomialInCosSubstitutionNondegenerate .complex :=
+theorem rubi04_01_09Rule042TanPowerTimesPowerOfTrinomialInCosSubstitutionNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule042TanPowerTimesPowerOfTrinomialInCosSubstitutionNondegenerate.heads rubi04_01_09Rule042TanPowerTimesPowerOfTrinomialInCosSubstitutionNondegenerate .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule042TanPowerTimesPowerOfTrinomialInCosSubstitutionNondegenerate.heads, rubi04_01_09Rule042TanPowerTimesPowerOfTrinomialInCosSubstitution.heads], fun E _ =>
     rubi04_01_09Rule042TanPowerTimesPowerOfTrinomialInCosSubstitutionNondegenerate_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
       (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PositiveFactor.complexWithHeads E)⟩

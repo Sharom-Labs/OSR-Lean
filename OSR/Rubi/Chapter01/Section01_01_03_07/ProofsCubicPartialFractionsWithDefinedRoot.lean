@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRules002To048
 public import OSR.Toolkit.LinearCombinationPolynomials
 import Mathlib.Data.String.Basic
@@ -93,7 +94,7 @@ theorem rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansionDefinedCubeRoo
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansionDefinedCubeRoot.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansionDefinedCubeRoot.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansionDefinedCubeRoot_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansionDefinedCubeRoot.heads rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansionDefinedCubeRoot .complex :=
+theorem rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansionDefinedCubeRoot_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansionDefinedCubeRoot.heads rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansionDefinedCubeRoot .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansionDefinedCubeRoot.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansionDefinedCubeRoot_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)
@@ -171,7 +172,7 @@ theorem rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansionDefinedCubeRoo
       (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansionDefinedCubeRoot.heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansionDefinedCubeRoot.heads]) _ rfl)⟩
 
-theorem rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansionDefinedCubeRoot_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansionDefinedCubeRoot.heads rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansionDefinedCubeRoot .complex :=
+theorem rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansionDefinedCubeRoot_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansionDefinedCubeRoot.heads rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansionDefinedCubeRoot .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansionDefinedCubeRoot.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansionDefinedCubeRoot_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E)

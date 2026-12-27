@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules027To058WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.SubstitutionDomain
@@ -55,8 +57,8 @@ private theorem quadratic_varies {a b c : ℂ} (hc : c ≠ 0) (t : ℂ) :
 theorem reduction_holds (r : CalculusRule) (constant useQuadratic plainLinear : Bool)
     (hx : r.x = "x") (hs : r.shape = .antiderivRec) (he : r.excluded = [])
     (hf : r.body = .app2 .mul (if plainLinear then linear else .pow linear (.var "m")) (.pow quadratic (.var "p"))) :
-    (reduction r constant useQuadratic plainLinear).HoldsForAllExponentsWithHeads [] .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨hs,hx,he,rfl,rfl⟩
+    (reduction r constant useQuadratic plainLinear).HoldsOffAllCutsWithHeads [] .complex := by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨hs,hx,he,rfl,rfl⟩
     (by rw [hf]; cases constant <;> cases useQuadratic <;> cases plainLinear <;> decide)
     (by cases constant <;> simp [reduction, cuts]) (by simp [AllHeadsHaveMeaning]) ?_
   intro E _ env hc t ht
@@ -249,7 +251,7 @@ def rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingComplexFactorsO
 def rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.heads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.heads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut .complex := .of_off_all_cuts (by decide) <|
   SharedQuadratic.reduction_holds rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewriting false false false rfl rfl rfl rfl
 
 example : (∀ c ∈ rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.conditions,
@@ -277,7 +279,7 @@ def rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingConstantComplem
 def rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingConstantComplement.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingConstantComplement_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingConstantComplement.heads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingConstantComplement .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingConstantComplement.heads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingConstantComplement .complex := .of_off_all_cuts (by decide) <|
   SharedQuadratic.reduction_holds rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewriting true false false rfl rfl rfl rfl
 
 example : (∀ c ∈ rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingConstantComplement.conditions,
@@ -305,7 +307,7 @@ def rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingComplexFactorsO
 def rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.heads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.heads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut .complex := .of_off_all_cuts (by decide) <|
   SharedQuadratic.reduction_holds rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewriting false true false rfl rfl rfl rfl
 
 example : (∀ c ∈ rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.conditions,
@@ -333,7 +335,7 @@ def rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingConstantComplem
 def rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingConstantComplement.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingConstantComplement_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingConstantComplement.heads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingConstantComplement .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingConstantComplement.heads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingConstantComplement .complex := .of_off_all_cuts (by decide) <|
   SharedQuadratic.reduction_holds rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewriting true false false rfl rfl rfl rfl
 
 example : (∀ c ∈ rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingConstantComplement.conditions,
@@ -361,7 +363,7 @@ def rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingComp
 def rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.heads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.heads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut .complex := .of_off_all_cuts (by decide) <|
   SharedQuadratic.reduction_holds rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewriting false true false rfl rfl rfl rfl
 
 example : (∀ c ∈ rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.conditions,
@@ -389,7 +391,7 @@ def rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingCons
 def rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingConstantComplement.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingConstantComplement_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingConstantComplement.heads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingConstantComplement .complex :=
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingConstantComplement.heads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingConstantComplement .complex := .of_off_all_cuts (by decide) <|
   SharedQuadratic.reduction_holds rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewriting true false false rfl rfl rfl rfl
 
 example : (∀ c ∈ rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingConstantComplement.conditions,

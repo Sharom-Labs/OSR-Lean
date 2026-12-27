@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules010To081
 import OSR.Rubi.Stated.Common
 
@@ -95,8 +96,8 @@ theorem Section02_03.quadratic_not_eventually_int {a b c d t : ℂ} (hb : b ≠ 
     simpa using ((hasDerivAt_id t).const_mul d).const_add c
   exact hd (h1.unique ((hasDerivAt_const t (0 : ℂ)).congr_of_eventuallyEq hlin))
 
-theorem rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm.heads rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm .complex := by
+theorem rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm_holds_off_all_cuts :
+    CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm.heads rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm .complex := by
   refine ⟨rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm_allHeadsHaveMeaning_complex, fun E hE => ?_⟩
   have hE' := hE Heads.erfi (by simp [rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm.heads]) _ rfl
   simp only [HeadInterpretation.GivesMeaning, Heads.erfi] at hE'
@@ -149,6 +150,17 @@ theorem rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm_holds_complex :
         PowerExtension.complexWithHeads, Function.update_self]
       simp [Complex.cpow_def_of_ne_zero hF, hw]
       ring_nf
+
+open OSR.Calculus in
+/-- `rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
+exponent an integer. -/
+def rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm.withConstantsOffCut with id := "integration.rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormWithConstantsOffCut" }
+
+/-- The heads of `rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormWithConstantsOffCut`. -/
+noncomputable def rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm.heads
+
+theorem rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormWithConstantsOffCut.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm.heads] <;> decide) rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm_holds_off_all_cuts
 
 end
 

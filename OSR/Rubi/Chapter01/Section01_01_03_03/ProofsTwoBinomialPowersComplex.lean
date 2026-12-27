@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules008To009
 import OSR.FractionalPower.PrincipalValues.Refutations
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BinomialHypergeometric
 import OSR.Toolkit.BranchCuts
@@ -27,7 +28,7 @@ private theorem half_cut_sample_not_integer (j : ℤ) : (1 / 2 : ℂ) ≠ j := b
 /-- At `a = -1`, `b = 2`, `c = d = 1`, `p = 1/2`, `q = -2` and `x = 1`,
 the two binomial bases are positive but the newly introduced power has base `-1/2`. -/
 theorem rubi01_01_03_03Rule009TwoBinomialPowersClosedForm_not_holds_complex :
-    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule009TwoBinomialPowersClosedForm.heads rubi01_01_03_03Rule009TwoBinomialPowersClosedForm .complex := by
+    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule009TwoBinomialPowersClosedForm.heads rubi01_01_03_03Rule009TwoBinomialPowersClosedForm .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have hc : ∀ c ∈ rubi01_01_03_03Rule009TwoBinomialPowersClosedForm.conditions, ConditionHoldsWithPowers
@@ -61,38 +62,6 @@ private def resonantBinomialSample (s : String) : ℂ :=
 the integrand is regular but the printed head has lower parameter zero. -/
 theorem rubi01_01_03_03Rule008TwoBinomialPowersClosedForm_not_holds_complex :
     ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule008TwoBinomialPowersClosedForm.heads rubi01_01_03_03Rule008TwoBinomialPowersClosedForm .complex := by
-  intro h
-  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
-  have H := Hypergeometric2F1DerivativeLaws.complex (by simp [rubi01_01_03_03Rule008TwoBinomialPowersClosedForm.heads]) hE
-  have hc : ∀ c ∈ rubi01_01_03_03Rule008TwoBinomialPowersClosedForm.conditions, ConditionHoldsWithPowers
-      (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) resonantBinomialSample c := by
-    norm_num [rubi01_01_03_03Rule008TwoBinomialPowersClosedForm, resonantBinomialSample,
-      ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex,
-      FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff]
-  have hA : ContinuousAt (fun v : ℂ => 1 + 2 * v⁻¹) 1 := by fun_prop (disch := norm_num)
-  have hC : ContinuousAt (fun v : ℂ => 1 + v⁻¹) 1 := by fun_prop (disch := norm_num)
-  have ns : ∀ᶠ v : ℂ in 𝓝 1, v ∈ Complex.slitPlane := Complex.isOpen_slitPlane.mem_nhds Complex.one_mem_slitPlane
-  have nA := hA (Complex.isOpen_slitPlane.mem_nhds (show (fun v : ℂ => 1 + 2 * v⁻¹) 1 ∈ Complex.slitPlane by norm_num))
-  have nC := hC (Complex.isOpen_slitPlane.mem_nhds (show (fun v : ℂ => 1 + v⁻¹) 1 ∈ Complex.slitPlane by norm_num))
-  have hF : ∀ᶠ x in 𝓝 (1 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
-      (PowerExtension.complexWithHeads E) (Function.update resonantBinomialSample "x" x)
-      rubi01_01_03_03Rule008TwoBinomialPowersClosedForm.body := by
-    filter_upwards [ns, nA, nC] with x hx hy hz
-    change 1 + 2 * x⁻¹ ∈ Complex.slitPlane at hy
-    change 1 + x⁻¹ ∈ Complex.slitPlane at hz
-    simp [rubi01_01_03_03Rule008TwoBinomialPowersClosedForm, resonantBinomialSample,
-      DefinedWithPowers, evalWithPowers, PowerExtension.complexWithHeads, Complex.cpow_neg_one, hx, hy, hz]
-  have bad := (h.2 E hE resonantBinomialSample hc 1 hF).1.self_of_nhds
-  have hneg : IsNonpositiveInteger (-1 : ℂ) := ⟨1, by norm_num⟩
-  norm_num [rubi01_01_03_03Rule008TwoBinomialPowersClosedForm, resonantBinomialSample, DefinedWithPowers, DefinedArgumentsWithPowers,
-    evalWithPowers, evalArgumentsWithPowers, H.dom, Hypergeometric2F1Domain, hneg,
-    FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
-    Complex.cpow_ofNat, Complex.cpow_neg_one] at bad
-  have badDom := (H.dom (-1) 1 0 (-(1 / 2))).1 bad
-  norm_num [Hypergeometric2F1Domain, hneg] at badDom
-
-theorem rubi01_01_03_03Rule008TwoBinomialPowersClosedForm_not_holds_with_principal_values :
-    ¬CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_01_03_03Rule008TwoBinomialPowersClosedForm.heads rubi01_01_03_03Rule008TwoBinomialPowersClosedForm .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have H := Hypergeometric2F1DerivativeLaws.complex (by simp [rubi01_01_03_03Rule008TwoBinomialPowersClosedForm.heads]) hE
@@ -192,7 +161,7 @@ def rubi01_01_03_03Rule008TwoBinomialPowersClosedFormAwayFromBranchCuts.heads : 
 
 theorem rubi01_01_03_03Rule008TwoBinomialPowersClosedFormAwayFromBranchCuts_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule008TwoBinomialPowersClosedFormAwayFromBranchCuts.heads
-      rubi01_01_03_03Rule008TwoBinomialPowersClosedFormAwayFromBranchCuts .complex := by
+      rubi01_01_03_03Rule008TwoBinomialPowersClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => ⟨?_, ?_⟩⟩
   · apply binomial_pair_cut_thin <;>
       simp [rubi01_01_03_03Rule008TwoBinomialPowersClosedFormAwayFromBranchCuts, rubi01_01_03_03Rule008TwoBinomialPowersClosedForm]
@@ -291,7 +260,7 @@ def rubi01_01_03_03Rule009TwoBinomialPowersClosedFormAwayFromBranchCuts.heads : 
 
 theorem rubi01_01_03_03Rule009TwoBinomialPowersClosedFormAwayFromBranchCuts_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule009TwoBinomialPowersClosedFormAwayFromBranchCuts.heads
-      rubi01_01_03_03Rule009TwoBinomialPowersClosedFormAwayFromBranchCuts .complex := by
+      rubi01_01_03_03Rule009TwoBinomialPowersClosedFormAwayFromBranchCuts .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => ⟨?_, ?_⟩⟩
   · apply binomial_pair_cut_thin <;>
       simp [rubi01_01_03_03Rule009TwoBinomialPowersClosedFormAwayFromBranchCuts, rubi01_01_03_03Rule009TwoBinomialPowersClosedForm, rubi01_01_03_03Rule008TwoBinomialPowersClosedForm]
@@ -392,7 +361,7 @@ def rubi01_01_03_03Rule009TwoBinomialPowersClosedFormTerminating.heads : List He
 
 theorem rubi01_01_03_03Rule009TwoBinomialPowersClosedFormTerminating_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule009TwoBinomialPowersClosedFormTerminating.heads
-      rubi01_01_03_03Rule009TwoBinomialPowersClosedFormTerminating .complex := by
+      rubi01_01_03_03Rule009TwoBinomialPowersClosedFormTerminating .complex := .of_off_all_cuts (by decide) <| by
     refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE env hcs t hF => ?_⟩
     let K := PowerDerivativeLaws.complexWithHeads E
     have H := Hypergeometric2F1DerivativeLaws.complex (by simp [rubi01_01_03_03Rule009TwoBinomialPowersClosedFormTerminating.heads,

@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_06.StatedRules022To023
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReductionDerivative
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionScale
 
 @[expose] public section
@@ -55,7 +57,7 @@ theorem rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction_hold
   ring
 
 theorem rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction.heads
-    rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction .complex :=
+    rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction.heads, Heads.derivative, Heads.differentiable],
     fun E hE => rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction_holds_of_laws (.complexWithHeads E) (ArccoshDerivativeLaws.complex_with_heads E)
         (fun u h => fun h0 => Complex.slitPlane_ne_zero h (by linear_combination h0))
@@ -118,7 +120,7 @@ theorem rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDif
       (I.fn .arccosh) (I.ext.fn "u" [x]))) * mul_inv_cancel₀ hdm
 
 theorem rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction.heads
-    rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction .complex :=
+    rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction.heads, Heads.derivative, Heads.differentiable],
     fun E hE => rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction_holds_of_laws (.complexWithHeads E) (ArccoshDerivativeLaws.complex_with_heads E)
         (fun u h => fun h0 => Complex.slitPlane_ne_zero h (by linear_combination h0))

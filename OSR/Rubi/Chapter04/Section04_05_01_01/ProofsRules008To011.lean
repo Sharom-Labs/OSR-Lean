@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_01.StatedRules001To021
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules001To003OfCscPower -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules004To007WithPowersOfCsc -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules008To011WithPowersOfLinearInCsc -- shake: keep (proof discovery)
@@ -53,7 +55,7 @@ theorem rubi04_05_01_01Rule011OneOverSqrtOfLinearInCscExpansion_holds_of_laws [C
 theorem rubi04_05_01_01Rule011OneOverSqrtOfLinearInCscExpansion_holds_real : rubi04_05_01_01Rule011OneOverSqrtOfLinearInCscExpansion.HoldsForAllExponents .real :=
   rubi04_05_01_01Rule011OneOverSqrtOfLinearInCscExpansion_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_05_01_01Rule011OneOverSqrtOfLinearInCscExpansion_holds_complex : rubi04_05_01_01Rule011OneOverSqrtOfLinearInCscExpansion.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_01Rule011OneOverSqrtOfLinearInCscExpansion_holds_complex : rubi04_05_01_01Rule011OneOverSqrtOfLinearInCscExpansion.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_01Rule011OneOverSqrtOfLinearInCscExpansion_holds_of_laws InterpretationLaws.complex
 
 theorem rubi04_05_01_01Rule008SquareOfLinearInCscReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -75,7 +77,7 @@ theorem rubi04_05_01_01Rule008SquareOfLinearInCscReduction_holds_of_laws [CharZe
 theorem rubi04_05_01_01Rule008SquareOfLinearInCscReduction_holds_real : rubi04_05_01_01Rule008SquareOfLinearInCscReduction.HoldsForAllExponents .real :=
   rubi04_05_01_01Rule008SquareOfLinearInCscReduction_holds_of_laws InterpretationLaws.real
 
-theorem rubi04_05_01_01Rule008SquareOfLinearInCscReduction_holds_complex : rubi04_05_01_01Rule008SquareOfLinearInCscReduction.HoldsForAllExponents .complex :=
+theorem rubi04_05_01_01Rule008SquareOfLinearInCscReduction_holds_complex : rubi04_05_01_01Rule008SquareOfLinearInCscReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_05_01_01Rule008SquareOfLinearInCscReduction_holds_of_laws InterpretationLaws.complex
 
 end OSR.Rubi

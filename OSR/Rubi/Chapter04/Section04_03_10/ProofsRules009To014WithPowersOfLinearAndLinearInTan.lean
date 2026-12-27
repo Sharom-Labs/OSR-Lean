@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules005To028
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialForm
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.UndefinedResults
@@ -194,7 +196,7 @@ theorem rubi04_03_10Rule010LinearPowerOverLinearInTanReduction_holds_of_laws [Ch
   subst eD1 eD2 eD3
   ring
 
-theorem rubi04_03_10Rule010LinearPowerOverLinearInTanReduction_holds_complex : rubi04_03_10Rule010LinearPowerOverLinearInTanReduction.HoldsForAllExponents .complex := rubi04_03_10Rule010LinearPowerOverLinearInTanReduction_holds_of_laws InterpretationLaws.complex .complex
+theorem rubi04_03_10Rule010LinearPowerOverLinearInTanReduction_holds_complex : rubi04_03_10Rule010LinearPowerOverLinearInTanReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi04_03_10Rule010LinearPowerOverLinearInTanReduction_holds_of_laws InterpretationLaws.complex .complex
 
 end
 
@@ -243,7 +245,7 @@ private theorem rubi04_03_10Rule013LinearPowerOverLinearInTanReduction_holds_of_
 def rubi04_03_10Rule013LinearPowerOverLinearInTanReduction.heads : List HeadSemantics := []
 
 /-- Instance: `a = i`, `b = c = d = f = 1`, `e = 0` and `m = 1/2`, near `x = 0`. -/
-theorem rubi04_03_10Rule013LinearPowerOverLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule013LinearPowerOverLinearInTanReduction.heads rubi04_03_10Rule013LinearPowerOverLinearInTanReduction .complex :=
+theorem rubi04_03_10Rule013LinearPowerOverLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule013LinearPowerOverLinearInTanReduction.heads rubi04_03_10Rule013LinearPowerOverLinearInTanReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule013LinearPowerOverLinearInTanReduction.heads], fun E _ =>
     rubi04_03_10Rule013LinearPowerOverLinearInTanReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E)⟩
 
@@ -308,7 +310,7 @@ private theorem rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting_h
 def rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting.heads : List HeadSemantics := []
 
 /-- Instance: `a = i`, `b = c = d = f = 1`, `e = 0`, `m = −1` and `n = −1`, near `x = 0`. -/
-theorem rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting.heads rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting .complex :=
+theorem rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting.heads rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting.heads], fun E _ =>
     rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E)⟩
 

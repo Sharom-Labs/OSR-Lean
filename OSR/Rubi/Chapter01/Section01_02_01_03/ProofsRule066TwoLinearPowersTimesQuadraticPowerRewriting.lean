@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules063To092WithPowersOfLinearAndQuadratic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.OppositeArguments
 
@@ -21,7 +23,7 @@ def rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingNondegenera
   conditions := rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewriting.conditions ++ [.or (.int (.var "p")) (.gt (.pow (.var "e") (.int 2))
       (.int 0))]}
 
-theorem rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate_holds_complex : rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate.HoldsForAllExponents .complex := by
+theorem rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate_holds_complex : rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
   refine InterpretationLaws.complex.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp [rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate, rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals,
       Expr.closed] at hc hF ⊢

@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules037To048OfXPowerTimesQuadraticBinomialPowerOverQuartic
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.SubstitutionDomain
 
@@ -83,7 +85,7 @@ theorem rubi01_02_02_04Rule038XPowerTimesQuadraticBinomialOverQuarticBinomialExp
 
 /-- Instance: `a = c = I`, `d = e = f = 1`, `m = 0`, at `x = 1`. -/
 theorem rubi01_02_02_04Rule038XPowerTimesQuadraticBinomialOverQuarticBinomialExpansionScaledRoot_holds_complex :
-    (quartic38).HoldsForAllExponents .complex :=
+    (quartic38).HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_02_04Rule038XPowerTimesQuadraticBinomialOverQuarticBinomialExpansionScaledRoot_holds_of_laws
     InterpretationLaws.complex .complex
 

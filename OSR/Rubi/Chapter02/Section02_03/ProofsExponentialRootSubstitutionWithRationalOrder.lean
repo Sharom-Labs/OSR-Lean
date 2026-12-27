@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules002To107AndUnreleasedRule094AndVersion4_16Rules002To003
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.RootLeaves
@@ -38,7 +40,7 @@ theorem rubi02_03Rule013ExpOfBinomialInLinearSubstitutionWithRationalOrder_holds
     (Toolkit.PowerAlgebraLaws.real_with_heads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi02_03Rule013ExpOfBinomialInLinearSubstitutionWithRationalOrder.heads, rubi02_03Rule013ExpOfBinomialInLinearSubstitution.heads]) _ rfl)⟩
 
-theorem rubi02_03Rule013ExpOfBinomialInLinearSubstitutionWithRationalOrder_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule013ExpOfBinomialInLinearSubstitutionWithRationalOrder.heads rubi02_03Rule013ExpOfBinomialInLinearSubstitutionWithRationalOrder .complex :=
+theorem rubi02_03Rule013ExpOfBinomialInLinearSubstitutionWithRationalOrder_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule013ExpOfBinomialInLinearSubstitutionWithRationalOrder.heads rubi02_03Rule013ExpOfBinomialInLinearSubstitutionWithRationalOrder .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule013ExpOfBinomialInLinearSubstitutionWithRationalOrder.heads, rubi02_03Rule013ExpOfBinomialInLinearSubstitution.heads, Heads.denominator], fun E hE => rubi02_03Rule013ExpOfBinomialInLinearSubstitutionWithRationalOrder_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi02_03Rule013ExpOfBinomialInLinearSubstitutionWithRationalOrder.heads, rubi02_03Rule013ExpOfBinomialInLinearSubstitution.heads]) _ rfl)⟩

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules001To024AndUnreleasedRule027
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules005To028
 import OSR.Heads.EllipticF
@@ -25,8 +26,8 @@ private theorem near_complex_tangent_root {a b e : ℂ} (hc : Complex.cos e ≠ 
 
 /-- With `a=-1, b=i, c=d=f=1, e=π/4, x=0`, the input root argument is `-1+i` but the
 first result integral needs a square root of `a=-1`, on the cut. -/
-theorem rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction_not_holds_complex :
-    ¬rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction.HoldsForAllExponents .complex := by
+theorem rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction_not_holds_off_all_cuts :
+    ¬rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction.HoldsOffAllCuts .complex := by
   intro h
   let env : String → ℂ := fun s => if s = "a" then -1 else if s = "b" then Complex.I else
     if s = "e" then (Real.pi/4 : ℝ) else if s = "c" ∨ s = "d" ∨ s = "f" then 1 else 0
@@ -55,8 +56,8 @@ theorem rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction_not_holds_compl
 
 /-- With `a=c=d=f=1, b=-2i, e=0, x=0`, the input root argument is `1` but the
 first result integral needs a square root of `a−i*b=-1`, on the cut. -/
-theorem rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReduction_not_holds_complex :
-    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReduction.heads
+theorem rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReduction_not_holds_off_all_cuts :
+    ¬CalculusRule.HoldsOffAllCutsWithHeads rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReduction.heads
       rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReduction .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
@@ -85,8 +86,8 @@ theorem rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReduction_not_holds_compl
 
 /-- With `a=c=d=f=1, b=-2i, e=0, x=0`, the input root argument is `1` but the
 first result integral needs a square root of `a−i*b=-1`, on the cut. -/
-theorem rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReduction_not_holds_complex :
-    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReduction.heads
+theorem rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReduction_not_holds_off_all_cuts :
+    ¬CalculusRule.HoldsOffAllCutsWithHeads rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReduction.heads
       rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReduction .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1

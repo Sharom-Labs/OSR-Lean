@@ -1,8 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules001To074
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
@@ -246,7 +248,7 @@ theorem rubi06_01_12Rule029XPowerTimesSinhOfBinomialReduction_holds_real : rubi0
   rubi06_01_12Rule029XPowerTimesSinhOfBinomialReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
     StrictOrderLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
 
-theorem rubi06_01_12Rule029XPowerTimesSinhOfBinomialReduction_holds_complex : rubi06_01_12Rule029XPowerTimesSinhOfBinomialReduction.HoldsForAllExponents .complex :=
+theorem rubi06_01_12Rule029XPowerTimesSinhOfBinomialReduction_holds_complex : rubi06_01_12Rule029XPowerTimesSinhOfBinomialReduction.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi06_01_12Rule029XPowerTimesSinhOfBinomialReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex StrictOrderLaws.complex Toolkit.complex_linear_ne_zero_of_one_lt_or_lt_neg_one
 

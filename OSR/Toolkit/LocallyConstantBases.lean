@@ -14,7 +14,7 @@ import OSR.Toolkit.VariesQuadratic
 
 `Bases` says that the bases of the new integral have their powers where the integrand has a value.
 Over ℂ that holds off their branch cuts (`restrictedIntegrandHasValueAndPowers_complex`); over ℝ it is shown for each rule.
-`holdsForAllExponentsWithHeads_reduction_off_branch_cuts` proves a rule over ℂ with the branch cuts of these bases left out.
+`holdsOffAllCutsWithHeads_reduction_off_branch_cuts` proves a rule over ℂ with the branch cuts of these bases left out.
 -/
 
 namespace OSR.Toolkit
@@ -95,7 +95,7 @@ theorem restrictedIntegrandHasValueAndPowers_real (E : HeadInterpretation ℝ) (
     rwa [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1] at this
 
 /-- **A rule with the branch cuts `es` of its new bases left out.** -/
-theorem holdsForAllExponentsWithHeads_reduction_off_branch_cuts {hs : List HeadSemantics} {r : CalculusRule} {e : Expr} {es ps : List Expr}
+theorem holdsOffAllCutsWithHeads_reduction_off_branch_cuts {hs : List HeadSemantics} {r : CalculusRule} {e : Expr} {es ps : List Expr}
     (hr : r.shape = .antiderivRec ∧ r.x = "x" ∧ r.offCutComplex = e :: es ∧ r.excluded = ps)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (hthin : ∀ E : HeadInterpretation ℂ, BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
@@ -103,7 +103,7 @@ theorem holdsForAllExponentsWithHeads_reduction_off_branch_cuts {hs : List HeadS
     (hex : ps = [] ∨ ps = [.var "x"])
     (h : ∀ E : HeadInterpretation ℂ, ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
       r.conditions (undefinedAtZerosOf (undefinedOnBranchCutsOf r.body (e :: es)) ps) r.result r.integrals) :
-    CalculusRule.HoldsForAllExponentsWithHeads hs r .complex := by
+    CalculusRule.HoldsOffAllCutsWithHeads hs r .complex := by
   obtain ⟨h1, h2, h3, h4⟩ := hr
   refine ⟨hsup, fun E _ => ?_⟩
   rw [h3]

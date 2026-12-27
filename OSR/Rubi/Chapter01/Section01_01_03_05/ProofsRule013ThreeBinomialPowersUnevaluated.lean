@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_05.StatedRule013
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
@@ -17,7 +19,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
 theorem rubi01_01_03_05Rule013ThreeBinomialPowersUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_05Rule013ThreeBinomialPowersUnevaluated.heads rubi01_01_03_05Rule013ThreeBinomialPowersUnevaluated .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_05Rule013ThreeBinomialPowersUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
-theorem rubi01_01_03_05Rule013ThreeBinomialPowersUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_05Rule013ThreeBinomialPowersUnevaluated.heads rubi01_01_03_05Rule013ThreeBinomialPowersUnevaluated .complex :=
+theorem rubi01_01_03_05Rule013ThreeBinomialPowersUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_05Rule013ThreeBinomialPowersUnevaluated.heads rubi01_01_03_05Rule013ThreeBinomialPowersUnevaluated .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_05Rule013ThreeBinomialPowersUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
 
 end

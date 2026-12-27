@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_07.StatedRule023
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.PolynomialReduction
@@ -77,7 +79,7 @@ theorem rubi01_02_01_07Rule023LinearPowerTimesPolynomialTimesQuadraticPowerReduc
     fun E hE => rubi01_02_01_07Rule023LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E)
       (hE Heads.isPolynomial (by simp [rubi01_02_01_07Rule023LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads]) _ rfl)⟩
 
-theorem rubi01_02_01_07Rule023LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule023LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads rubi01_02_01_07Rule023LinearPowerTimesPolynomialTimesQuadraticPowerReduction .complex :=
+theorem rubi01_02_01_07Rule023LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_07Rule023LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads rubi01_02_01_07Rule023LinearPowerTimesPolynomialTimesQuadraticPowerReduction .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_07Rule023LinearPowerTimesPolynomialTimesQuadraticPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => rubi01_02_01_07Rule023LinearPowerTimesPolynomialTimesQuadraticPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)

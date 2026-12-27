@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules019To040OfExpOfArctanTimesXPowersOrOfLinear
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules072To077AndVersion4_16Rule033WithExpOfArccotOrArccothOfLinear
 public import OSR.Toolkit.IntegralCoordinateInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.ConjugatePowers
 import OSR.Toolkit.CutResultLaws
@@ -34,8 +36,8 @@ def rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewr
 noncomputable def rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower.heads : List HeadSemantics := rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads
 
 theorem rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower.heads rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower.heads, rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower.heads rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower.heads, rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_arctan (c := "a") (by decide) (by decide)) fun E hE env hc t hF => ?_
   have hN := hF.mono fun v hv => hv.2
   have ht := hF.self_of_nhds
@@ -89,8 +91,8 @@ def rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegr
 noncomputable def rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower.heads : List HeadSemantics := rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads
 
 theorem rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower.heads rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower.heads, rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower.heads rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower.heads, rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewriting.heads, Heads.imaginaryUnit])
     (fun E _ => branchCutsAreThin_arctan (c := "a") (by decide) (by decide)) fun E hE env hc t hF => ?_
   have hN := hF.mono fun v hv => hv.2
   have ht := hF.self_of_nhds
