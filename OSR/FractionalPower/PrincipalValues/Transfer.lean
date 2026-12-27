@@ -200,4 +200,33 @@ theorem holdsForAllExponents_of_holdsWithPrincipalValues {r : CalculusRule} (hb 
     (fun c hm _ => conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers L (List.all_eq_true.1 hb.1.1.1.1 c hm))
     (fun e he _ => definedWithPowers_of_hasValueOffCuts L (List.all_eq_true.1 hb.2 e he)) h)
 
+/-! ## In front of a proof
+
+`.of_off_all_cuts (by decide)` turns a proof for constants off their cuts into one with principal values. -/
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.of_off_all_cuts {r : CalculusRule} {hs : List HeadSemantics}
+    (hb : r.hasNoConstantBases = true) (h : r.HoldsForAllExponentsWithHeads hs .complex) : r.HoldsWithPrincipalValuesWithHeads hs .complex :=
+  holdsWithPrincipalValuesWithHeads_of_holdsForAllExponentsWithHeads hb h
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.of_off_all_cuts {r : CalculusRule}
+    (hb : r.hasNoConstantBases = true) (h : r.HoldsForAllExponents .complex) : r.HoldsWithPrincipalValues .complex :=
+  holdsWithPrincipalValues_of_holdsForAllExponents hb h
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.not_of_off_all_cuts {r : CalculusRule} {hs : List HeadSemantics}
+    (hb : r.hasNoConstantBasesAnywhere = true) (h : ¬r.HoldsForAllExponentsWithHeads hs .complex) :
+    ¬r.HoldsWithPrincipalValuesWithHeads hs .complex :=
+  mt (holdsForAllExponentsWithHeads_of_holdsWithPrincipalValuesWithHeads hb) h
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.not_of_off_all_cuts {r : CalculusRule}
+    (hb : r.hasNoConstantBasesAnywhere = true) (h : ¬r.HoldsForAllExponents .complex) : ¬r.HoldsWithPrincipalValues .complex :=
+  mt (holdsForAllExponents_of_holdsWithPrincipalValues hb) h
+
+/-- Over ℝ the two statements are the same. -/
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.of_off_all_cuts_real {r : CalculusRule} {hs : List HeadSemantics}
+    (h : r.HoldsForAllExponentsWithHeads hs .real) : r.HoldsWithPrincipalValuesWithHeads hs .real := h
+
+/-- Over ℝ the two statements are the same. -/
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.of_off_all_cuts_real {r : CalculusRule}
+    (h : r.HoldsForAllExponents .real) : r.HoldsWithPrincipalValues .real := h
+
 end OSR.FractionalPower
