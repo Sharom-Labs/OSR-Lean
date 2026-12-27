@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReduction
 public import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule082XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccothReduction
+import OSR.Rubi.Chapter07.Section07_03_04.LinkedQuadraticDerivatives
 
 @[expose] public section
 noncomputable section
@@ -14,9 +15,6 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
   {I : FieldInterpretation 𝕜} {P : PowerExtension I}
-
-/-- Both the direct and reciprocal arguments use the same quadratic in their derivative. -/
-private def linkedBase (c d x : 𝕜) : 𝕜 := d + (-(c ^ 2 * d)) * x ^ 2
 
 omit [CharZero 𝕜] in
 private theorem linked_weight_derivative_with_extra_term (K : PowerDerivativeLaws I P) {c d f t m q : 𝕜}
@@ -155,36 +153,6 @@ private theorem raising_monomial_with_linked_weight (K : PowerDerivativeLaws I P
   simp only [pow_one]
   field_simp
   ring
-
-omit [CharZero 𝕜] in
-private theorem linked_direct_derivative (ic : InverseFunctionDerivativeLaws I) {a b c d t : 𝕜}
-    (hA : I.fnDefined .arctanh (c * t)) (hB : linkedBase c d t ≠ 0) :
-    HasDerivAt (fun x => a + b * I.fn .arctanh (c * x)) (b * c * d / linkedBase c d t) t := by
-  refine (((hasDerivAt_fun_comp (f := fun x => c * x) (ic.hasDerivAt_arctanh _ hA)
-    ((hasDerivAt_id' t).const_mul c)).const_mul b).const_add a).congr_deriv ?_
-  have hlink : linkedBase c d t = d * (1 + -(c * t) ^ 2) := by unfold linkedBase; ring
-  have hd := left_ne_zero_of_mul (hlink ▸ hB)
-  have h0 := right_ne_zero_of_mul (hlink ▸ hB)
-  rw [hlink]
-  field_simp
-
-omit [CharZero 𝕜] in
-private theorem linked_reciprocal_derivative (ic : InverseFunctionDerivativeLaws I) {a b c d t : 𝕜}
-    (hA : I.fnDefined .arctanh (c * t)⁻¹) (hct : c * t ≠ 0) (hB : linkedBase c d t ≠ 0) :
-    HasDerivAt (fun x => a + b * I.fn .arctanh (c * x)⁻¹) (b * c * d / linkedBase c d t) t := by
-  refine (((hasDerivAt_fun_comp (f := fun x => (c * x)⁻¹) (ic.hasDerivAt_arctanh _ hA)
-    (((hasDerivAt_id' t).const_mul c).fun_inv hct)).const_mul b).const_add a).congr_deriv ?_
-  have hlink : linkedBase c d t = d * (1 + -(c * t) ^ 2) := by unfold linkedBase; ring
-  have hd := left_ne_zero_of_mul (hlink ▸ hB)
-  have h0 := right_ne_zero_of_mul (hlink ▸ hB)
-  have hc := left_ne_zero_of_mul hct
-  have ht := right_ne_zero_of_mul hct
-  have hr : 1 + -((c * t)⁻¹) ^ 2 = -(1 + -(c * t) ^ 2) / (c * t) ^ 2 := by
-    field_simp
-    ring
-  rw [hlink, hr]
-  generalize 1 + -(c * t) ^ 2 = D at *
-  field_simp
 
 /-- Raise the inverse hyperbolic power using the common linked weight. -/
 def rubi07_03_04Rule079XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReductionWithNonzeroRaisingDivisor : CalculusRule :=
