@@ -2,10 +2,6 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedLocallyConstantFactor
 public import OSR.Toolkit.LinearCombinationNear
-public import OSR.FractionalPower.Toolkit
-import Mathlib.Data.String.Basic
-import OSR.Toolkit.ReductionFormula
-
 
 @[expose] public section
 noncomputable section

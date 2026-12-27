@@ -1,12 +1,9 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To022WithPowersOfLinear
-public import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsIntegerOrderTransferBetweenFactors
+public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules039To061WithPowersOfLinear
 public import OSR.Toolkit.LinearCombinationNear
-public import OSR.FractionalPower.Toolkit
-import Mathlib.Data.String.Basic
-import OSR.Toolkit.ReductionFormula
-
+import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsIntegerOrderTransferBetweenFactors
 
 @[expose] public section
 noncomputable section
