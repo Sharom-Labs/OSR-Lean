@@ -5,10 +5,10 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 @[expose] public section
 
 /-!
-# The two domains of roots and powers, compared
+# The two domains of roots, powers, and inverse functions, compared
 
 `HasValueOffCuts` holds wherever `DefinedWithPowers` does, and the two agree on an expression without roots and
-non-integer powers of constants (`Expr.hasNoConstantBases`).
+non-integer powers of constants, and without inverse functions of constants (`Expr.hasNoConstantBases`).
 -/
 
 namespace OSR.FractionalPower
@@ -29,10 +29,17 @@ def _root_.OSR.Expr.isIntegerTerm : Expr → Bool
   | .app2 .add a b | .app2 .sub a b | .app2 .mul a b => a.isIntegerTerm && b.isIntegerTerm
   | _ => false
 
-/-- Every radicand and every base of a non-integer power in the expression varies, or is a positive integer. -/
+/-- The inverse functions that have no value on their branch cuts if the argument varies.  (`ln` has one there.) -/
+def _root_.OSR.UnaryOperation.isUndefinedOnCut : UnaryOperation → Bool
+  | .arctan | .arctanh | .arcsin | .arccos | .arcsinh | .arccosh => true
+  | _ => false
+
+/-- Every radicand and every base of a non-integer power in the expression varies, or is a positive integer, and every
+argument of an inverse function other than `ln` varies. -/
 def _root_.OSR.Expr.hasNoConstantBases (varying : List String) : Expr → Bool
   | .var _ | .int _ | .const _ | .nil => true
-  | .app1 _ a | .head _ a | .fn _ a | .bind _ _ _ a => a.hasNoConstantBases varying
+  | .app1 o a => a.hasNoConstantBases varying && (!o.isUndefinedOnCut || a.variesWith varying)
+  | .head _ a | .fn _ a | .bind _ _ _ a => a.hasNoConstantBases varying
   | .app2 .root a b => a.hasNoConstantBases varying && b.hasNoConstantBases varying &&
       (a.variesWith varying || a.isPositiveInteger)
   | .app2 _ a b | .cons a b => a.hasNoConstantBases varying && b.hasNoConstantBases varying
@@ -55,13 +62,16 @@ section Values
 
 variable {I : FieldInterpretation α} {P : PowerExtension I} {V : PrincipalDomain α}
 
-/-- What relates the two domains of roots and powers. -/
+/-- What relates the two domains of roots, powers, and functions. -/
 structure PrincipalValueLaws (I : FieldInterpretation α) (P : PowerExtension I) (V : PrincipalDomain α) : Prop where
   root : ∀ u n, I.rootDefined u n → V.root u n
   pow : ∀ u p, P.powDefined u p → V.pow u p
   pow_int : ∀ u (k : ℤ), V.pow u k → P.powDefined u k
   root_of_pos : ∀ (k : ℤ) n, 0 < k → V.root k n → I.rootDefined k n
   pow_of_pos : ∀ (k : ℤ) p, 0 < k → P.powDefined k p
+  arctan : ∀ u, I.arctanDefined u → V.fn .arctan u
+  fn : ∀ o u, I.fnDefined o u → V.fn o u
+  fn_of_not_isUndefinedOnCut : ∀ o u, o.isUndefinedOnCut = false → V.fn o u → I.fnDefined o u
 
 theorem intCast_mem_slitPlane {k : ℤ} (h : 0 < k) : (k : ℂ) ∈ Complex.slitPlane :=
   Or.inl (by simpa using h)
@@ -72,10 +82,20 @@ theorem PrincipalValueLaws.complex : PrincipalValueLaws FieldInterpretation.comp
   pow_int _ k h := Or.inr ⟨h, k, rfl⟩
   root_of_pos _ _ hk h := ⟨h, Or.inl (intCast_mem_slitPlane hk)⟩
   pow_of_pos _ _ hk := Or.inl (intCast_mem_slitPlane hk)
+  arctan _ h := Complex.slitPlane_ne_zero h
+  fn o _ h := by
+    cases o <;> first
+      | exact h
+      | exact trivial
+      | exact ⟨Complex.slitPlane_ne_zero h.1, Complex.slitPlane_ne_zero h.2⟩
+      | exact h.elim
+  fn_of_not_isUndefinedOnCut o _ ho h := by
+    cases o <;> first | exact h | cases ho
 
 theorem PrincipalValueLaws.complexWithHeads (E : HeadInterpretation ℂ) :
     PrincipalValueLaws (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex :=
-  ⟨complex.root, complex.pow, complex.pow_int, complex.root_of_pos, complex.pow_of_pos⟩
+  ⟨complex.root, complex.pow, complex.pow_int, complex.root_of_pos, complex.pow_of_pos, complex.arctan, complex.fn,
+    complex.fn_of_not_isUndefinedOnCut⟩
 
 theorem exists_evalWithPowers_eq_intCast {env : String → α} : ∀ {e : Expr}, e.isIntegerTerm = true →
     ∃ k : ℤ, evalWithPowers I P env e = k
@@ -110,7 +130,11 @@ theorem hasValueOffCuts_of_definedWithPowers_and (L : PrincipalValueLaws I P V) 
   | var | int | const | nil => simp [DefinedWithPowers, HasValueOffCuts, DefinedArgumentsWithPowers, ArgumentsHaveValuesOffCuts]
   | app1 o a ih =>
     refine ⟨?_, by simp [DefinedArgumentsWithPowers]⟩
-    cases o <;> simp only [DefinedWithPowers, HasValueOffCuts] <;> first | exact ih.1 | exact And.imp_left ih.1
+    cases hv : a.variesWith varying <;> cases o <;> simp only [DefinedWithPowers, HasValueOffCuts, hv] <;> first
+      | exact ih.1
+      | exact And.imp_left ih.1
+      | exact And.imp ih.1 (L.arctan _)
+      | exact And.imp ih.1 (L.fn _ _)
   | app2 o a b iha ihb =>
     refine ⟨?_, by simp [DefinedArgumentsWithPowers]⟩
     cases o with
@@ -151,9 +175,18 @@ theorem definedWithPowers_of_hasValueOffCuts_and (L : PrincipalValueLaws I P V) 
   | var | int | const | nil => simp [DefinedWithPowers, HasValueOffCuts, DefinedArgumentsWithPowers, ArgumentsHaveValuesOffCuts]
   | app1 o a ih =>
     intro hb
+    simp only [Expr.hasNoConstantBases, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true'] at hb
+    obtain ⟨hb, ho⟩ := hb
     have ih := ih hb
     refine ⟨?_, by simp [ArgumentsHaveValuesOffCuts]⟩
-    cases o <;> simp only [DefinedWithPowers, HasValueOffCuts] <;> first | exact ih.1 | exact And.imp_left ih.1
+    cases hv : a.variesWith varying
+    · have ho := ho.resolve_right (by simp [hv])
+      cases o <;> simp only [DefinedWithPowers, HasValueOffCuts, hv] <;> first
+        | exact ih.1
+        | exact And.imp_left ih.1
+        | exact And.imp ih.1 (L.fn_of_not_isUndefinedOnCut _ _ ho)
+        | cases ho
+    · cases o <;> simp only [DefinedWithPowers, HasValueOffCuts, hv] <;> first | exact ih.1 | exact And.imp_left ih.1
   | app2 o a b iha ihb =>
     intro hb
     refine ⟨?_, by simp [ArgumentsHaveValuesOffCuts]⟩

@@ -5,12 +5,13 @@ public import OSR.HeadSemantics
 @[expose] public section
 
 /-!
-# The statement of a rule with principal values for roots of constants
+# The statement of a rule with principal values for roots and inverse functions of constants
 
 `CalculusRule.HoldsOffAllCuts` and `CalculusRule.HoldsOffAllCutsWithHeads` say nothing over ℂ where a
 radicand is a negative real, not even for a constant radicand.  `CalculusRule.HoldsForAllExponents` and
 `CalculusRule.HoldsForAllExponentsWithHeads` give the root of a constant its principal value at every number,
-as Mathlib and OpenMath do: `√(-4) = 2 i`.  Only a radicand that varies with the bound variable stays off its cut.
+as Mathlib and OpenMath do: `√(-4) = 2 i`.  The inverse functions of a constant have their principal values too.  Only a
+radicand or an argument that varies with the bound variable stays off its cut.
 
 `hasValueOffCuts_iff` (`PrincipalValues/VaryingPowers.lean`) says which points are left out, and
 `PrincipalValues/Transfer.lean` derives the new statement from the older one.
@@ -31,39 +32,65 @@ off the cut, and a constant radicand need not.
 
 `HasValueOffCuts I P V varying env e` says both: `e` has a value, and every radicand and every base of a
 non-integer power in `e` that mentions one of the variables `varying` is off its cut.  With `varying = []`
-it says only that `e` has a value; a condition on the parameters is read so. -/
+it says only that `e` has a value; a condition on the parameters is read so.
 
-/-- Where a root and a power have a value, for a constant base.  (`FieldInterpretation.rootDefined` and
-`PowerExtension.powDefined` say where they have a value and do not jump as the base varies.) -/
+The inverse functions are read in the same way.  For a constant `z` over ℂ:
+
+| Function | Has a value | No value, though the formula gives a number |
+|---|---|---|
+| `ln z` | `z ≠ 0` | `z = 0`: `Complex.log 0 = 0` |
+| `arctan z` | `z ≠ ± i` | `z = ± i`: `Complex.arctan z = 0` |
+| `arctanh z` | `z ≠ ± 1` | `z = ± 1`: `Complex.log 0 = 0` stands for one logarithm |
+| `arcsin z`, `arccos z`, `arcsinh z`, `arccosh z` | everywhere | |
+
+`ln` has these values for a varying argument too (`FieldInterpretation.lnDefined`).  Mathlib has complex functions for `ln`
+and `arctan`; the others are the usual formulas with its logarithm and power (`ComplexFunctions`).
+On the lower cut, `z = -i y` with `y > 1`, Mathlib's `arctan` has the real part `π / 2`, and `arctan (-z) = -arctan z` fails
+there (`PrincipalValues/InverseFunctionsOfConstants.lean`). -/
+
+/-- Where a root, a power, and a unary function have a value, for a constant base or argument.  (`FieldInterpretation.rootDefined`,
+`PowerExtension.powDefined`, and `FieldInterpretation.fnDefined` say where they have a value and do not jump as it varies.) -/
 structure PrincipalDomain (α : Type) where
   root : α → α → Prop
   pow : α → α → Prop
+  fn : UnaryOperation → α → Prop
 
 /-- Over ℂ the principal square root has a value at every number, and the principal power at every base
-other than 0. -/
+other than 0.  The inverse functions have a value everywhere, except `arctan` at `± i` and `arctanh` at `± 1`. -/
 def PrincipalDomain.complex : PrincipalDomain ℂ where
   root _ n := intValue? n = some 2
   pow u _ := u ≠ 0
+  fn
+    | .arctan, z => 1 + z ^ 2 ≠ 0
+    | .arctanh, z => 1 + z ≠ 0 ∧ 1 - z ≠ 0
+    | .arcsin, _ | .arccos, _ | .arcsinh, _ | .arccosh, _ => True
+    | o, z => FieldInterpretation.complex.fnDefined o z
 
 /-- `e` mentions one of the variables `varying`. -/
 def _root_.OSR.Expr.variesWith (varying : List String) (e : Expr) : Bool :=
   e.varList.any varying.contains
 
 mutual
-/-- `e` has a value, and its radicands that vary with `varying` are off their cuts. -/
+/-- `e` has a value, and its radicands and arguments that vary with `varying` are off their cuts. -/
 def HasValueOffCuts (I : FieldInterpretation α) (P : PowerExtension I) (V : PrincipalDomain α) (varying : List String) (env : String → α) :
     Expr → Prop
   | .var _ => True
   | .int _ => True
   | .const _ => True
   | .app1 .tan a => HasValueOffCuts I P V varying env a ∧ I.tanDefined (evalWithPowers I P env a)
-  | .app1 .arctan a => HasValueOffCuts I P V varying env a ∧ I.arctanDefined (evalWithPowers I P env a)
+  | .app1 .arctan a => HasValueOffCuts I P V varying env a ∧
+      (match a.variesWith varying with
+        | true => I.arctanDefined (evalWithPowers I P env a)
+        | false => V.fn .arctan (evalWithPowers I P env a))
   | .app1 .ln a => HasValueOffCuts I P V varying env a ∧ I.lnDefined (evalWithPowers I P env a)
   | .app1 .exp a => HasValueOffCuts I P V varying env a
   | .app1 .neg a => HasValueOffCuts I P V varying env a
   | .app1 .sin a => HasValueOffCuts I P V varying env a
   | .app1 .cos a => HasValueOffCuts I P V varying env a
-  | .app1 o a => HasValueOffCuts I P V varying env a ∧ I.fnDefined o (evalWithPowers I P env a)
+  | .app1 o a => HasValueOffCuts I P V varying env a ∧
+      (match a.variesWith varying with
+        | true => I.fnDefined o (evalWithPowers I P env a)
+        | false => V.fn o (evalWithPowers I P env a))
   | .app2 .div a b => HasValueOffCuts I P V varying env a ∧ HasValueOffCuts I P V varying env b ∧
       evalWithPowers I P env b ≠ 0
   | .app2 .root a b => HasValueOffCuts I P V varying env a ∧ HasValueOffCuts I P V varying env b ∧
@@ -200,8 +227,8 @@ def _root_.OSR.Calculus.CalculusRule.HoldsOnDomainOffBranchCuts {𝕜 : Type} [N
         evalWithPowers I P (Function.update env r.x v) e ≠ 0) ∧
   r.HoldsOnDomain I P D C (undefinedAtZerosOf (undefinedOnBranchCutsOf r.body es) r.excluded)
 
-/-- **The statement of a rule over ℂ, with the principal value of every root of a constant.**  A constant
-radicand may be any number, and a radicand that varies stays off its cut (`HasValueOffCuts`).  Over ℝ nothing
+/-- **The statement of a rule over ℂ, with the principal value of every root and inverse function of a constant.**
+A constant radicand or argument may be any number, and one that varies stays off its cut (`HasValueOffCuts`).  Over ℝ nothing
 changes: `√(-4)` has no value. -/
 def _root_.OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads (hs : List HeadSemantics) (r : CalculusRule) : Domain → Prop
   | .complex => AllHeadsHaveMeaning HeadSemantics.complex hs ∧
