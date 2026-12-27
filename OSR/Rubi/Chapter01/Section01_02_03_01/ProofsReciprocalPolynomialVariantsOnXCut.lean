@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.ReciprocalCutInstances
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_03_01.ProofsLocallyConstantFactor
 import OSR.Toolkit.IntegralPowerOrdersAtXCut
 import OSR.Toolkit.RetainedComplexCuts

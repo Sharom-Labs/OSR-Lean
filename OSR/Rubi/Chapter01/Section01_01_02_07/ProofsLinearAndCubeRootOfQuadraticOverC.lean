@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules038To067WithPowersOfLinear
+public import OSR.FractionalPower.PrincipalValues.Statement
 import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules053To067ByRewriting -- shake: keep (proof discovery)
@@ -229,7 +230,7 @@ theorem rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomi
     linarith
   have hA := (hasDerivAt_arctan_complex ht).continuousAt.comp hT
   have hG := (continuousAt_clog hv).comp hV
-  have hrest : ContinuousAt (fun v => -(S * 3 * (T v).arctan * ((K ^ 2)⁻¹)) + C * Complex.log (V v)) 0 := by
+  have hrest : ContinuousAt (fun v => -(S * 3 * ComplexFunctions.arctan (T v) * ((K ^ 2)⁻¹)) + C * Complex.log (V v)) 0 := by
     fun_prop
   have hscaled : ContinuousAt (fun v : ℂ => -C * Complex.log (-1 + v)) 0 := by
     convert hcont.sub hrest using 1

@@ -108,9 +108,13 @@ theorem rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerRe
 theorem rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder.heads rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder .complex := by
   let order : Expr := .app2 .mul (.int 4) (.var "p")
+  obtain ⟨⟨nC, nF⟩, nes, nex⟩ := CalculusRule.hasNoConstantArguments_iff.1
+    (show rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder.hasNoConstantArguments = true by decide)
   refine ⟨rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder_holds_off_all_cuts.1, fun E _ =>
-    ⟨fun h => absurd rfl h, ?_, holdsOnDomain_of_turned (ks := [order]) (by decide) ?_
-      fun δ h0 h1 => rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)⟩⟩
+    ⟨fun h => absurd rfl h, ?_, holdsOnDomain_of_complexRoots nC
+      (hasNoConstantArguments_undefinedAtZerosOf (hasNoConstantArguments_undefinedOnBranchCutsOf nF nes) nex)
+      (holdsOnDomain_of_turned (ks := [order]) (by decide) ?_
+        fun δ h0 h1 => rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1))⟩⟩
   · intro env _ t _ e he
     obtain rfl := List.mem_singleton.1 he
     exact (eventually_ne_zero_punctured t).mono fun v hv => ⟨trivial, by simpa [evalWithPowers, rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder,
@@ -118,7 +122,8 @@ theorem rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerRe
 
   · intro env hc _ e he
     obtain rfl := List.mem_singleton.1 he
-    exact exists_integer_of_int (hc (.int order) (List.mem_of_getLast? (l := rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder.conditions) rfl))
+    have hm := (List.mem_of_getLast? (l := rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder.conditions) rfl)
+    exact exists_integer_of_int ((conditionHoldsWithPrincipalValues_complexRoots_iff (nC (.int order) hm)).1 (hc (.int order) hm))
 
 /-- The printed leading monomial uses `4 * p`, not `p`, as its exponent of `x`. -/
 def rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder : CalculusRule := { rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReduction with
@@ -193,9 +198,13 @@ theorem rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerRed
 theorem rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder.heads rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder .complex := by
   let order : Expr := .app2 .mul (.int 4) (.var "p")
+  obtain ⟨⟨nC, nF⟩, nes, nex⟩ := CalculusRule.hasNoConstantArguments_iff.1
+    (show rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder.hasNoConstantArguments = true by decide)
   refine ⟨rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder_holds_off_all_cuts.1, fun E _ =>
-    ⟨fun h => absurd rfl h, ?_, holdsOnDomain_of_turned (ks := [order]) (by decide) ?_
-      fun δ h0 h1 => rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)⟩⟩
+    ⟨fun h => absurd rfl h, ?_, holdsOnDomain_of_complexRoots nC
+      (hasNoConstantArguments_undefinedAtZerosOf (hasNoConstantArguments_undefinedOnBranchCutsOf nF nes) nex)
+      (holdsOnDomain_of_turned (ks := [order]) (by decide) ?_
+        fun δ h0 h1 => rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1))⟩⟩
   · intro env _ t _ e he
     obtain rfl := List.mem_singleton.1 he
     exact (eventually_ne_zero_punctured t).mono fun v hv => ⟨trivial, by simpa [evalWithPowers, rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder,
@@ -203,7 +212,8 @@ theorem rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerRed
 
   · intro env hc _ e he
     obtain rfl := List.mem_singleton.1 he
-    exact exists_integer_of_int (hc (.int order) (List.mem_of_getLast? (l := rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder.conditions) rfl))
+    have hm := (List.mem_of_getLast? (l := rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder.conditions) rfl)
+    exact exists_integer_of_int ((conditionHoldsWithPrincipalValues_complexRoots_iff (nC (.int order) hm)).1 (hc (.int order) hm))
 
 private theorem half_ne_int_cast [CharZero 𝕜] : ¬ ∃ k : ℤ, (2 : 𝕜)⁻¹ = k := by
   rintro ⟨k, hk⟩

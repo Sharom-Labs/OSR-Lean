@@ -136,9 +136,12 @@ theorem rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
 
 theorem rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_complex :
   rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads .complex := by
+  obtain ⟨⟨nC, -⟩, -⟩ := CalculusRule.hasNoConstantArguments_iff.1
+    (show rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.hasNoConstantArguments = true by decide)
   refine ⟨rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_off_all_cuts.1, fun E _ => ⟨fun h => absurd rfl h, (fun _ _ _ _ _ h => by cases h), ?_⟩⟩
   refine holdsOnDomain_antiderivRec_of_integrand rfl (fun ρ => affineDomainBody_value ρ _) ?_
-    (holdsOnDomain_of_turned (ks := []) (by decide) (fun _ _ => integersFollow_nil) fun δ h0 h1 => ?_)
+    (holdsOnDomain_of_complexRoots nC (by decide)
+      (holdsOnDomain_of_turned (ks := []) (by decide) (fun _ _ => integersFollow_nil) fun δ h0 h1 => ?_))
   · intro env hc v hv
     have hg := hc (.or (.int (.var "m")) (.nint (.var "n")))
       (List.mem_of_getLast? (l := rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.conditions) rfl)
@@ -270,9 +273,12 @@ theorem rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
 
 theorem rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_complex :
   rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads .complex := by
+  obtain ⟨⟨nC, -⟩, -⟩ := CalculusRule.hasNoConstantArguments_iff.1
+    (show rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.hasNoConstantArguments = true by decide)
   refine ⟨rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_off_all_cuts.1, fun E _ => ⟨fun h => absurd rfl h, (fun _ _ _ _ _ h => by cases h), ?_⟩⟩
   refine holdsOnDomain_antiderivRec_of_integrand rfl (fun ρ => affineDomainBody_value ρ _) ?_
-    (holdsOnDomain_of_turned (ks := []) (by decide) (fun _ _ => integersFollow_nil) fun δ h0 h1 => ?_)
+    (holdsOnDomain_of_complexRoots nC (by decide)
+      (holdsOnDomain_of_turned (ks := []) (by decide) (fun _ _ => integersFollow_nil) fun δ h0 h1 => ?_))
   · intro env hc v hv
     have hg := hc (.or (.int (.var "m")) (.nint (.var "n")))
       (List.mem_of_getLast? (l := rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.conditions) rfl)
