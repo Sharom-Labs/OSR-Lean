@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_03.StatedSexticPower
-import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_03_03.ProofsSexticRealZero
 import OSR.Toolkit.LinearCombinationPolynomials
@@ -299,7 +299,7 @@ theorem sextic_sample_body (E : HeadInterpretation ℂ) (zero : Bool) :
 /-- At `P = Q = 1`, `p = -1`, and `Q6 = x³ + x⁶`, the source is defined near
 `x = 1`, but the printed constant uses a negative power of the zero constant coefficient. -/
 theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting_not_holds_complex :
-    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting.heads original .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting.heads original .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let S := sexticSampleHeads E true
@@ -307,12 +307,20 @@ theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting
   have hP := hE isPolynomial (by simp [rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting.heads]) _ rfl
   have hC := hE polynomialCoefficient (by simp [rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting.heads]) _ rfl
   have hX := hE polynomialDegree (by simp [rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting.heads]) _ rfl
-  apply not_reductionHoldsForAllExponents_of_result_not_defined ρ 1
-    (sextic_sample_guards true hP hC hX) (sextic_sample_body E true) _
-    (h.2 S (sextic_sample_admits E true _ hE))
-  intro Φ bad
   have hf : IsPolynomialFunction (sexticFn S "Q6") :=
     ⟨sexticSamplePoly true, fun _ => ⟨trivial, by simp [S, sexticFn, sexticSampleHeads]⟩⟩
+  have co (n : ℕ) : evalWithPowers (𝕀 S) (𝕡 S) ρ (sexticCoeff n) = (sexticSamplePoly true).coeff n := by
+    have := (sextic_coeff S hC hf n ρ).2
+    rwa [sextic_sample_q E true] at this
+  have hK : (original).ConstantsAreOffCuts S ρ := fun q hq => by
+    have : ∀ q ∈ (original).allConstantBases, q = sexticCoeff 0 ∨ q = sexticCoeff 3 := by decide
+    rcases this q hq with rfl | rfl
+    · exact .inr ((co 0).trans (by norm_num [sexticSamplePoly, coeff_monomial]))
+    · exact .inl ((co 3).symm ▸ by norm_num [sexticSamplePoly, coeff_monomial])
+  have k := (h.reduction_at ⟨rfl, rfl, rfl⟩ (sextic_sample_admits E true _ hE) ρ hK (sextic_sample_guards true hP hC hX) 1 (sextic_sample_body E true)).2
+  let Φ : String → ℂ → ℂ := fun _ v => v * evalWithPowers (𝕀 S) (𝕡 S) (Function.update ρ "x" 1) ((original).integrals.head!).2
+  have bad : DefinedWithPowers (𝕀 S) (𝕡 S) (assignmentWithIntegralValues ρ ["I1"] Φ "x" 1) (original).result :=
+    (k Φ (List.forall_mem_singleton.2 (((hasDerivAt_id' (1 : ℂ)).mul_const _).congr_deriv (one_mul _)))).1.self_of_nhds
   have hc := (sextic_coeff S hC hf 0 (assignmentWithIntegralValues ρ ["I1"] Φ "x" 1)).2
   rw [sextic_sample_q E true] at hc
   simp only [sexticCoeff, sexticSamplePoly, ite_true, coeff_add, coeff_monomial] at hc
