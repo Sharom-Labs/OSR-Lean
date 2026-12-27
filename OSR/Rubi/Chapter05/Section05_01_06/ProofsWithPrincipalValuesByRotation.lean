@@ -1,12 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_06.ProofsFresnelWithDefinedScales
-public import OSR.Rubi.Chapter05.Section05_01_06.ProofsRules009To022InClosedFormPart2
-import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.PrincipalValues.VaryingCuts
 import OSR.FractionalPower.WithExt
-
+import OSR.Rubi.Chapter05.Section05_01_06.ProofsRules009To022InClosedFormPart2
 
 @[expose] public section
 
