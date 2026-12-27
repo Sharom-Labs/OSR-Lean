@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules003To109AndUnreleasedRules090To091AndVersion4_16Rules007To066
+public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules037To048OfXPowerTimesQuadraticBinomialPowerOverQuartic
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

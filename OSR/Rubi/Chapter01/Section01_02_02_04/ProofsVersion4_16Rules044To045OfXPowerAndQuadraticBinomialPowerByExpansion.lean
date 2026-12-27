@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules003To109AndUnreleasedRules090To091AndVersion4_16Rules007To066
+public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedVersion4_16Rules044To066OfXPowerWithQuadraticBinomialAndQuartic
 import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules050To052OfXPowerAndQuadraticBinomialPowerByExpansion
 import OSR.Toolkit.General
 import OSR.Toolkit.WeakerConditions

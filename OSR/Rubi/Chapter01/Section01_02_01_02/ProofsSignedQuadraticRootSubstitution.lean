@@ -1,9 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To088AndUnreleasedRules129To137AndVersion4_16Rules001To128
+public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules084To128WithRootsOfQuadraticAndGeneralForms
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OSR.Toolkit.LocalSubstitution
-
 import OSR.Toolkit.SquareRootCalc
 import OSR.Toolkit.SubstitutionDomain
 
