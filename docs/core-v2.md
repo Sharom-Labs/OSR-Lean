@@ -268,6 +268,12 @@ restricts the use of the rule over that domain: a consumer that doesn't know it
 can't decide it, and so must not apply the rule. It also writes the findings `branch cut over R:` and
 `branch cut over C:`.
 
+Over ℂ a constant under a root or a power takes its principal value, as in Mathlib: `√(-4) = 2 i`. A base that varies
+with the variable has to stay off the cut, since the root jumps there. The exporter computes these exclusions from
+the integrand (`CalculusRule.cutConditions`) and prints them as `osr1#off_cut_complex(λx. e)`, with "p ∈ ℤ or" in front
+for a symbolic exponent `p`. Don't write them by hand. A rule that needs a constant `c` off the cut has the condition
+`.offCutComplex c` (`OSR/Heads/OffCutComplex.lean`), which is exported with the same symbol.
+
 The lemmas for proofs are in `OSR/Toolkit/BranchCuts.lean`. `branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear` proves
 part 2 over ℂ from "each listed expression occurs in the integrand and isn't
 locally constant". Most results have their cuts from `ln` and `arctan` only.

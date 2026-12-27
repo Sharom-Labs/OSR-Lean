@@ -486,6 +486,14 @@ def on_cut(e, env, real) -> bool:
     return v.real < 1e-9 and abs(v.imag) < 1e-9
 
 
+def says_off_cut_or(c):
+    """A disjunction with `osr1#off_cut_complex`: "p ∈ ℤ or off the cut" of a base with a symbolic exponent, which `F`
+    itself decides at the sample points, or a condition that a constant is off the cut."""
+    return c["applicant"]["name"] == "or" and any(
+        a.get("applicant", {}).get("name") == "off_cut_complex" or a.get("applicant") and says_off_cut_or(a)
+        for a in c["arguments"])
+
+
 def screen_rule(rule, real, rng, points=10):
     lam = rule["pattern"]["arguments"][0]
     x = lam["variables"][0]["name"]
@@ -497,7 +505,7 @@ def screen_rule(rule, real, rng, points=10):
             if c["applicant"]["name"] == "away_from_zeros"]
     conds = [parse_cond(c) for c in rule.get("conditions", [])
              if c["applicant"]["name"] not in ("away_from_zeros", "off_cut_real", "off_cut_real_thin",
-                                               "off_cut_complex")]
+                                               "off_cut_complex") and not says_off_cut_or(c)]
     # branch cuts: the rule claims nothing where one of these is 0 or a negative real number
     cuts = [parse(c["arguments"][0]["object"]) for c in rule.get("conditions", [])
             if c["applicant"]["name"] in (("off_cut_real", "off_cut_real_thin") if real else ("off_cut_complex",))]

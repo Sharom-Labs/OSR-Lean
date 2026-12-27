@@ -27,6 +27,7 @@ import OSR.MappingEvidence.EllipticIntegrals
 import OSR.MappingEvidence.Heads
 import OSR.MappingEvidence.InverseFunctions
 import OSR.MappingEvidence.MonomialBinomialDivision
+import OSR.MappingEvidence.OffCutComplex
 import OSR.MappingEvidence.SumDiff
 import OSR.Toolkit.RePolyLogLimit
 
@@ -275,6 +276,10 @@ def settledHeads : List SettledHead := [
     obligations := [propertyObligation "x has this property" ``MappingEvidence.not_eventually_eq_self] },
   { symbol := ⟨"osr1", "defined_near"⟩, convention := true, source := "for a function u of y and a function y of x: at every point near which u(y(x)) is defined, u is defined near the value of y.",
     obligations := [propertyObligation "every u that is defined everywhere has this property" ``MappingEvidence.definedNear_of_defined_everywhere] },
+  { symbol := Heads.offCutComplexSymbol, convention := true,
+    source := "over ℂ a function is defined and its values are neither 0 nor negative real numbers; over ℝ the condition says nothing.",
+    obligations := [propertyObligation "a constant c has this property over ℂ iff c ≠ 0 and c is not a negative real number" ``MappingEvidence.offCutComplex_const_iff,
+      propertyObligation "the condition holds over ℝ" ``MappingEvidence.offCutComplex_real] },
   { symbol := ⟨"osr1", "open_domain"⟩, convention := true, source := "a function is defined near every point where it is defined.",
     obligations := [propertyObligation "it implies osr1#defined_near for every y" ``MappingEvidence.definedNear_of_openDomain] },
   { symbol := ⟨"osr1", "rewrites"⟩, convention := true, source := "for two functions f and g: near every point near which f is defined, g is defined and has the same value.",

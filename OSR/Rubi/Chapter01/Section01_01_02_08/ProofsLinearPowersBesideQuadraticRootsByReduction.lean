@@ -20,7 +20,7 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 
 /-- `rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers` without the condition that `c` is off the cut for `d = 0`; with principal values it doesn't hold. -/
 def rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers.withoutOffCut : CalculusRule := { rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReduction with
-  id := "integration.rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers.withoutOffCut"
+  id := "integration.rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:178"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
     .defined (.pow (.var "c") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1)))))),
@@ -111,7 +111,7 @@ theorem rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialRe
 
 /-- `rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers` without the condition that `c` is off the cut for `d = 0`; with principal values it doesn't hold. -/
 def rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers.withoutOffCut : CalculusRule := { rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReduction with
-  id := "integration.rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers.withoutOffCut"
+  id := "integration.rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:186"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
     .defined (.pow (.var "c") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1)))))),

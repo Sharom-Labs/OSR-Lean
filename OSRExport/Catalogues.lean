@@ -90,11 +90,11 @@ def fractionalPowerSemanticsJson : Json := Json.mkObj [
   ("extends", jsonString formatVersion),
   ("symbol", jsonString powerSymbol.uri),
   ("real", jsonString "u^p is Real.rpow u p, defined where u > 0, or u ≠ 0 and p is an integer; where p is a closed expression with an integer value k, also as in v1 (k ≥ 0 or u ≠ 0)"),
-  ("complex", jsonString "u^p is the principal Complex.cpow u p, defined where u is in Complex.slitPlane, or u ≠ 0 and p is an integer; where p is a closed expression with an integer value k, also as in v1 (k ≥ 0 or u ≠ 0)"),
+  ("complex", jsonString "u^p is the principal Complex.cpow u p. A constant under a root or a power takes its principal value: √u is defined for every constant u, and u^p for every constant u ≠ 0. Where u varies with the bound variable, u is in Complex.slitPlane, or u ≠ 0 and p is an integer. Where p is a closed expression with an integer value k, also as in v1 (k ≥ 0 or u ≠ 0)"),
   ("other_symbols", jsonString "as in v1"),
-  ("statement", jsonString "OSR.Calculus.CalculusRule.HoldsForAllExponents: the v1 statement of the rule's shape with OSR.FractionalPower.evalWithPowers and DefinedWithPowers in place of OSR.eval and OSR.Defined"),
+  ("statement", jsonString "OSR.Calculus.CalculusRule.HoldsForAllExponents: the v1 statement of the rule's shape with OSR.FractionalPower.evalWithPowers in place of OSR.eval, and in place of OSR.Defined over R DefinedWithPowers, over C HasValueOffCuts"),
   ("v1_records", jsonString "unchanged; a record here is separate evidence for the same rule under the extension"),
-  ("reference", jsonString "OSR.FractionalPower in OpenSymbolicRules/Lean (OSR/FractionalPower/Semantics.lean)")]
+  ("reference", jsonString "OSR.FractionalPower in OpenSymbolicRules/Lean (OSR/FractionalPower/Semantics.lean and OSR/FractionalPower/PrincipalValues/Statement.lean)")]
 
 /-- The extension's file of `n` records, with the counts of `fractionalPowerStatusCounts` and `records` as its
 records. -/
