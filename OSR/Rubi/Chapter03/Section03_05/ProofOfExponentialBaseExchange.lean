@@ -15,14 +15,18 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-private theorem exchange_principal_bases (cs : List Condition) :
-    ({ rubi03_05Rule041ExpOfLogOfFunctionRewriting with conditions := cs } : CalculusRule).HoldsForAllExponents .complex := by
-  simp only [CalculusRule.HoldsForAllExponents, CalculusRule.HoldsOnDomain,
-    rubi03_05Rule041ExpOfLogOfFunctionRewriting]
+private theorem exchange_principal_bases (E : HeadInterpretation ℂ) (cs : List Condition) :
+    let I := FieldInterpretation.complex.withHeadInterpretation E
+    let P := PowerExtension.complexWithHeads E
+    let R := { rubi03_05Rule041ExpOfLogOfFunctionRewriting with conditions := cs }
+    R.HoldsOnDomain I P (HasValueOffCuts I P .complex R.varyingVariables)
+      (ConditionHoldsWithPrincipalValues I P .complex) R.body := by
+  simp only [CalculusRule.HoldsOnDomain, rubi03_05Rule041ExpOfLogOfFunctionRewriting]
   intro env _ t hF
   simp [HasValueOffCuts, variableToThePowerATimesLogarithm, aTimesLogarithmOfVariable,
     variableExpression, Expr.variesWith, Expr.varList, Expr.closed, FieldInterpretation.complex,
-    PowerExtension.complex, evalWithPowers, PrincipalDomain.complex, CalculusRule.varyingVariables,
+    FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, evalWithPowers,
+    PrincipalDomain.complex, CalculusRule.varyingVariables,
     CalculusRule.residualIntegralHoles, assignmentWithIntegralValues] at hF ⊢
   obtain ⟨hu, hf⟩ := hF
   refine ⟨⟨hf, hu⟩, fun Φ hΦ => ?_⟩
@@ -36,12 +40,16 @@ private theorem exchange_principal_bases (cs : List Condition) :
 /-- The original rule already holds on its principal complex domain. -/
 theorem rubi03_05Rule041ExpOfLogOfFunctionRewriting_holds_complex :
     rubi03_05Rule041ExpOfLogOfFunctionRewriting.HoldsForAllExponents .complex :=
-  exchange_principal_bases _
+  exchange_principal_bases HeadInterpretation.none _
 
 /-- The real-domain variant needs no extra guard over ℂ either. -/
 theorem rubi03_05Rule041ExpOfLogOfFunctionRewritingWhereDefined_holds_complex :
-    rubi03_05Rule041ExpOfLogOfFunctionRewritingWhereDefined.HoldsForAllExponents .complex :=
-  exchange_principal_bases _
+    rubi03_05Rule041ExpOfLogOfFunctionRewritingWhereDefined.HoldsForAllExponentsWithHeads
+      rubi03_05Rule041ExpOfLogOfFunctionRewritingWhereDefined.heads .complex := by
+  refine ⟨rubi03_05Rule041ExpOfLogOfFunctionRewritingWhereDefined_holds_off_all_cuts.1, fun E _ => ?_⟩
+  refine ⟨?_, ?_, exchange_principal_bases E _⟩
+  · exact fun hn => (hn rfl).elim
+  · exact fun _ _ _ _ _ hm => (List.not_mem_nil hm).elim
 
 def expLogBaseExchangeSample (s : String) : ℂ :=
   if s = "f" then -1 else if s = "u" then 2 else 1
