@@ -237,4 +237,10 @@ theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.off_a
 theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.off_all_cuts_real {r : CalculusRule}
     (h : r.HoldsWithPrincipalValues .real) : r.HoldsForAllExponents .real := h
 
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.not_of_off_all_cuts_real {r : CalculusRule} {hs : List HeadSemantics}
+    (h : ¬r.HoldsForAllExponentsWithHeads hs .real) : ¬r.HoldsWithPrincipalValuesWithHeads hs .real := h
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.not_of_off_all_cuts_real {r : CalculusRule}
+    (h : ¬r.HoldsForAllExponents .real) : ¬r.HoldsWithPrincipalValues .real := h
+
 end OSR.FractionalPower
