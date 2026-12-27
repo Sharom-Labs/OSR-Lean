@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules109To127WithPowersOfQuadraticBinomial
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads

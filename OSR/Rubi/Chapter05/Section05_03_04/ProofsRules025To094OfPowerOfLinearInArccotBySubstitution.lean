@@ -1,6 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules013To033WithPowersOfQuadraticBinomial
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules034To052WithPowersOfQuadraticBinomial
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules093To104WithPowersOfLinearInArccotOrArctan
 public import OSR.Toolkit.InverseTangentHalfPowers
 public import OSR.Toolkit.InverseTangentValues
 public import OSR.Toolkit.SubstitutionDomain
