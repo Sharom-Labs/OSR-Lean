@@ -1,13 +1,15 @@
 module
 
-public import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules006To013OfPowerOfLinearInLogOfXPowerByReduction
+public import OSR.Rubi.Chapter03.Section03_01_04.StatedRules001To032
+public import OSR.Rubi.Chapter03.Section03_01_04.StatedRules006To021
+public import OSR.Toolkit.MonomialLogCut
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules006To013OfPowerOfLinearInLogOfXPowerByReduction
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.FactorSlope
+import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.LogarithmParts
-import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.MonomialLogCut
 
 @[expose] public section
 noncomputable section
