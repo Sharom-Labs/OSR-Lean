@@ -1,9 +1,13 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules003To104
 public import OSR.Toolkit.ImaginaryVariable
+public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.ErrorIntegrals
 import OSR.Toolkit.ExponentialForm
 import OSR.Toolkit.ReductionFormula
 
@@ -199,16 +203,16 @@ theorem rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWritte
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.heads, rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReduction.heads]) rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors (by decide)
       (by decide) (rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
 
-open OSR.Calculus in
-/-- `rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisorsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.withConstantsOffCut with id := "integration.rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisorsWithConstantsOffCut" }
 
-/-- The heads of `rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisorsWithConstantsOffCut`. -/
-noncomputable def rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisorsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.heads
-
-theorem rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisorsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisorsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisorsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.heads] <;> decide) rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors_holds_off_all_cuts
+theorem rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors_holds_complex :
+    rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.HoldsForAllExponentsWithHeads rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide)
+    (by simp [AllHeadsHaveMeaning, rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.heads, Heads.imaginaryUnit]) (fun h => absurd rfl h) (.inl rfl)
+    fun E hE δ h0 h1 => by
+      have hi := imaginaryUnit_complex (by simp [rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.heads, rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReduction.heads]) hE
+      exact reductionHoldsForAllExponents_imaginary (z := "ι") (PowerDerivativeLaws.turned E δ) hi.1 hi.2 Complex.I_sq
+        rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors (by decide) (by decide)
+        (rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1) ⟨(EulerFormulaLaw.complexWithHeads E).exp_mul⟩)
 
 /-- Retain the factorization and the divisors in the printed recurrence. -/
 def rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors : CalculusRule := { rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReduction with
@@ -265,16 +269,16 @@ theorem rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWritte
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.heads, rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReduction.heads]) rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors (by decide)
       (by decide) (rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
 
-open OSR.Calculus in
-/-- `rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisorsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.withConstantsOffCut with id := "integration.rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisorsWithConstantsOffCut" }
 
-/-- The heads of `rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisorsWithConstantsOffCut`. -/
-noncomputable def rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisorsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.heads
-
-theorem rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisorsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisorsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisorsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.heads] <;> decide) rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors_holds_off_all_cuts
+theorem rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors_holds_complex :
+    rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.HoldsForAllExponentsWithHeads rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide)
+    (by simp [AllHeadsHaveMeaning, rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.heads, Heads.imaginaryUnit]) (fun h => absurd rfl h) (.inl rfl)
+    fun E hE δ h0 h1 => by
+      have hi := imaginaryUnit_complex (by simp [rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.heads, rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReduction.heads]) hE
+      exact reductionHoldsForAllExponents_imaginary (z := "ι") (PowerDerivativeLaws.turned E δ) hi.1 hi.2 Complex.I_sq
+        rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors (by decide) (by decide)
+        (rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1) ⟨(EulerFormulaLaw.complexWithHeads E).exp_mul⟩)
 
 /-- Retain the factorization and the divisors in the printed recurrence. -/
 def rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors : CalculusRule := { rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReduction with
@@ -336,16 +340,16 @@ theorem rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWritte
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.heads, rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReduction.heads]) rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors (by decide)
       (by decide) (rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
 
-open OSR.Calculus in
-/-- `rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisorsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.withConstantsOffCut with id := "integration.rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisorsWithConstantsOffCut" }
 
-/-- The heads of `rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisorsWithConstantsOffCut`. -/
-noncomputable def rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisorsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.heads
-
-theorem rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisorsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisorsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisorsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.heads] <;> decide) rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors_holds_off_all_cuts
+theorem rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors_holds_complex :
+    rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.HoldsForAllExponentsWithHeads rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide)
+    (by simp [AllHeadsHaveMeaning, rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.heads, Heads.imaginaryUnit]) (fun h => absurd rfl h) (.inl rfl)
+    fun E hE δ h0 h1 => by
+      have hi := imaginaryUnit_complex (by simp [rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors.heads, rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReduction.heads]) hE
+      exact reductionHoldsForAllExponents_imaginary (z := "ι") (PowerDerivativeLaws.turned E δ) hi.1 hi.2 Complex.I_sq
+        rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors (by decide) (by decide)
+        (rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1) ⟨(EulerFormulaLaw.complexWithHeads E).exp_mul⟩)
 
 /-- Retain the factorization and the divisors in the printed recurrence. -/
 def rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors : CalculusRule := { rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReduction with
@@ -407,15 +411,15 @@ theorem rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWritte
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.heads, rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReduction.heads]) rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors (by decide)
       (by decide) (rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
 
-open OSR.Calculus in
-/-- `rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisorsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.withConstantsOffCut with id := "integration.rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisorsWithConstantsOffCut" }
 
-/-- The heads of `rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisorsWithConstantsOffCut`. -/
-noncomputable def rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisorsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.heads
-
-theorem rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisorsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisorsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisorsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.heads] <;> decide) rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors_holds_off_all_cuts
+theorem rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors_holds_complex :
+    rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.HoldsForAllExponentsWithHeads rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide)
+    (by simp [AllHeadsHaveMeaning, rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.heads, Heads.imaginaryUnit]) (fun h => absurd rfl h) (.inl rfl)
+    fun E hE δ h0 h1 => by
+      have hi := imaginaryUnit_complex (by simp [rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors.heads, rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReduction.heads]) hE
+      exact reductionHoldsForAllExponents_imaginary (z := "ι") (PowerDerivativeLaws.turned E δ) hi.1 hi.2 Complex.I_sq
+        rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors (by decide) (by decide)
+        (rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1) ⟨(EulerFormulaLaw.complexWithHeads E).exp_mul⟩)
 
 end OSR.Rubi
