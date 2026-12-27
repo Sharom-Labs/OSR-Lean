@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter07.Section07_01_04.StatedRules007To031AndUnreleasedRules028To030
 import OSR.Toolkit.SharedIntegrals
 

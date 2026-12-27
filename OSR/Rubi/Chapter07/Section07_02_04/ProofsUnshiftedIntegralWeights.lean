@@ -1,9 +1,8 @@
 module
 
-public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter07.Section07_02_04.StatedRules010To051AndUnreleasedRules047To050
-import OSR.Toolkit.SharedIntegrals
 import OSR.FractionalPower.ComplexArccosh
+import OSR.Toolkit.SharedIntegrals
 
 /-! # Integration by parts with the unshifted weight -/
 
