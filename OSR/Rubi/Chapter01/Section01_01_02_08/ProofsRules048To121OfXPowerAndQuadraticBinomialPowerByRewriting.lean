@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To126
+public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules039To061WithPowersOfLinear
+public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules107To126WithSqrtOfQuadraticBinomialAndGeneralForms
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.ConstantFactor

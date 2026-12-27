@@ -3,8 +3,9 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 import Mathlib.Analysis.Complex.OpenMapping
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import OSR.FractionalPower.ComplexArccosh
 import OSR.FractionalPower.PrincipalValues.RootAsParameter
-import OSR.Toolkit.PowersOfSquares
+import OSR.Toolkit.ArctanByParts
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
@@ -13,7 +14,7 @@ import OSR.Toolkit.SubstitutionRule
 # Radicands that are analytic in the bound variable
 
 `Expr.isAnalyticIn x` holds for expressions of arithmetic, powers with constant exponent or constant base, and the
-functions without a branch cut.  Where such an expression has a value off its cuts, it is analytic in `x`
+functions that are analytic where they have a value (all but `ln`, which has one on its cut).  Where such an expression has a value off its cuts, it is analytic in `x`
 (`analyticAt_of_hasValueOffCuts`), and a radicand with a square root all around a point is off the cut there, or is `0`
 all around it (`mem_slitPlane_or_eventually_eq_zero`).
 -/
@@ -22,18 +23,21 @@ namespace OSR.FractionalPower
 
 open OSR OSR.Calculus OSR.Toolkit Filter Topology
 
-/-- The functions that are analytic wherever they have a value. -/
-def _root_.OSR.UnaryOperation.isMeromorphic : UnaryOperation → Bool
-  | .neg | .sin | .cos | .tan | .exp | .sinh | .cosh | .tanh | .coth | .sech | .csch | .cot | .sec | .csc => true
+/-- The functions that are analytic wherever they have a value; the inverse functions have none on their cuts. -/
+def _root_.OSR.UnaryOperation.isAnalyticWhereDefined : UnaryOperation → Bool
+  | .neg | .sin | .cos | .tan | .exp | .sinh | .cosh | .tanh | .coth | .sech | .csch | .cot | .sec | .csc
+  | .arctan | .arctanh | .arcsin | .arccos | .arcsinh | .arccosh => true
   | _ => false
 
 /-- The value is analytic in `x` where it exists off the cuts. -/
 def _root_.OSR.Expr.isAnalyticIn (x : String) : Expr → Bool
-  | .app1 o a => !a.varList.contains x || (o.isMeromorphic && a.isAnalyticIn x)
+  | .app1 o a => !a.varList.contains x || (o.isAnalyticWhereDefined && a.isAnalyticIn x)
   | .app2 .root a b => a.isAnalyticIn x && !b.varList.contains x
   | .app2 _ a b => a.isAnalyticIn x && b.isAnalyticIn x
   | .pow a p => a.isAnalyticIn x && p.isAnalyticIn x && (!a.varList.contains x || !p.varList.contains x)
-  | .head _ a | .fn _ a | .bind _ _ _ a => false && a.isAnalyticIn x
+  | .head s a => !(Expr.head s a).varList.contains x
+  | .fn f a => !(Expr.fn f a).varList.contains x
+  | .bind s y b a => !(Expr.bind s y b a).varList.contains x
   | .var _ | .int _ | .const _ | .nil | .cons _ _ => true
 
 theorem mem_slitPlane_or_eventually_eq_zero {f : ℂ → ℂ} {t : ℂ} (hf : AnalyticAt ℂ f t)
@@ -85,6 +89,35 @@ theorem analyticAt_cpow_const {f : ℂ → ℂ} {t p : ℂ} (hf : AnalyticAt ℂ
       simpa only [Int.cast_natCast, zpow_natCast] using hf.fun_pow n
   · exact hf.cpow analyticAt_const h
 
+/-- The inverse functions are analytic where they have a value, off their cuts. -/
+theorem analyticAt_inverse_function {o : UnaryOperation} {z : ℂ}
+    (ho : o = .arctanh ∨ o = .arcsin ∨ o = .arccos ∨ o = .arcsinh ∨ o = .arccosh) (h : FieldInterpretation.complex.fnDefined o z) :
+    AnalyticAt ℂ (FieldInterpretation.complex.fn o) z := by
+  have ic := InverseFunctionDerivativeLaws.complex
+  have root {w : ℂ} (hw : w ∈ Complex.slitPlane) : FieldInterpretation.complex.root w 2 ≠ 0 :=
+    ic.root_ne_zero ⟨(intValue?_eq_some_iff _ _).2 (by norm_num), .inl hw⟩ (Complex.slitPlane_ne_zero hw)
+  have key (hopen : IsOpen {w | FieldInterpretation.complex.fnDefined o w})
+      (hd : ∀ w, FieldInterpretation.complex.fnDefined o w → DifferentiableAt ℂ (FieldInterpretation.complex.fn o) w) :
+      AnalyticAt ℂ (FieldInterpretation.complex.fn o) z :=
+    DifferentiableOn.analyticAt (fun w hw => (hd w hw).differentiableWithinAt) (hopen.mem_nhds h)
+  rcases ho with rfl | rfl | rfl | rfl | rfl
+  · exact key ((Complex.isOpen_slitPlane.preimage (by fun_prop : Continuous fun w : ℂ => 1 + w)).inter
+      (Complex.isOpen_slitPlane.preimage (by fun_prop : Continuous fun w : ℂ => 1 - w))) fun w hw => (ic.arctanh w hw).differentiableAt
+  · exact key (Complex.isOpen_slitPlane.preimage (by fun_prop : Continuous fun w : ℂ => 1 - w ^ 2)) fun w hw =>
+      (ic.hasDerivAt_arcsin hw (root hw) rfl).differentiableAt
+  · exact key (Complex.isOpen_slitPlane.preimage (by fun_prop : Continuous fun w : ℂ => 1 - w ^ 2)) fun w hw =>
+      (ic.hasDerivAt_arccos hw (root hw) rfl).differentiableAt
+  · exact key (Complex.isOpen_slitPlane.preimage (by fun_prop : Continuous fun w : ℂ => w ^ 2 + 1)) fun w hw =>
+      (ic.arcsinh w hw).differentiableAt
+  · exact key (Complex.isOpen_slitPlane.preimage (by fun_prop : Continuous fun w : ℂ => w - 1)) fun w hw =>
+      (ArccoshDerivativeLaws.complex.arccosh w hw (by
+        rw [neg_add_eq_sub]; exact Complex.slitPlane_ne_zero hw)).differentiableAt
+
+theorem analyticAt_arctan {z : ℂ} (h : 1 + z ^ 2 ∈ Complex.slitPlane) : AnalyticAt ℂ Complex.arctan z :=
+  DifferentiableOn.analyticAt (s := {w : ℂ | 1 + w ^ 2 ∈ Complex.slitPlane})
+    (fun w hw => (hasDerivAt_arctan_comp_of_mem_slitPlane (hasDerivAt_id w) hw).differentiableAt.differentiableWithinAt)
+    ((Complex.isOpen_slitPlane.preimage (by fun_prop : Continuous fun w : ℂ => 1 + w ^ 2)).mem_nhds h)
+
 theorem analyticAt_of_hasValueOffCuts (hx : x ∈ V) (env : String → ℂ) (t : ℂ) (e : Expr) : e.isAnalyticIn x = true →
     (∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex V (Function.update env x v) e) →
       AnalyticAt ℂ (fun v => evalWithPowers J Q (Function.update env x v) e) t := by
@@ -102,7 +135,7 @@ theorem analyticAt_of_hasValueOffCuts (hx : x ∈ V) (env : String → ℂ) (t :
   | int n => intro _ _; exact const _ (by simp [Expr.varList])
   | const c => intro _ _; exact const _ (by simp [Expr.varList])
   | nil | cons => intro _ h; exact absurd h.self_of_nhds (by simp [HasValueOffCuts])
-  | head | fn | bind => intro h; simp [Expr.isAnalyticIn] at h
+  | head | fn | bind => intro h _; exact const _ (by simpa [Expr.isAnalyticIn] using h)
   | app1 o a ih =>
     intro h hd
     simp only [Expr.isAnalyticIn, Bool.or_eq_true, Bool.not_eq_true', List.contains_eq_mem, decide_eq_false_iff_not, Bool.and_eq_true] at h
@@ -110,7 +143,11 @@ theorem analyticAt_of_hasValueOffCuts (hx : x ∈ V) (env : String → ℂ) (t :
     · exact const _ h
     · have quotient {g k : ℂ → ℂ} (hg : AnalyticAt ℂ g t) (hk : AnalyticAt ℂ k t) (h0 : k t ≠ 0) :
           AnalyticAt ℂ (fun v => g v / k v) t := hg.div hk h0
-      cases o <;> simp only [UnaryOperation.isMeromorphic, Bool.false_eq_true] at ho <;> simp only [HasValueOffCuts] at hd
+      have inverse {g : ℂ → ℂ} (o : UnaryOperation) (ho : o = .arctanh ∨ o = .arcsin ∨ o = .arccos ∨ o = .arcsinh ∨ o = .arccosh)
+          (h : FieldInterpretation.complex.fnDefined o (g t)) (hg : AnalyticAt ℂ g t) :
+          AnalyticAt ℂ (fun v => FieldInterpretation.complex.fn o (g v)) t :=
+        AnalyticAt.comp (analyticAt_inverse_function ho h) hg
+      cases o <;> simp only [UnaryOperation.isAnalyticWhereDefined, Bool.false_eq_true] at ho <;> simp only [HasValueOffCuts] at hd
       · exact (ih h hd).neg
       · exact Complex.analyticAt_sin.comp (ih h hd)
       · exact Complex.analyticAt_cos.comp (ih h hd)
@@ -119,6 +156,12 @@ theorem analyticAt_of_hasValueOffCuts (hx : x ∈ V) (env : String → ℂ) (t :
         | (have hf := ih h (hd.mono fun _ h => h.1)
            have h0 := hd.self_of_nhds.2
            first
+             | exact AnalyticAt.comp (g := Complex.arctan) (analyticAt_arctan h0) hf
+             | exact inverse .arctanh (by simp) h0 hf
+             | exact inverse .arcsin (by simp) h0 hf
+             | exact inverse .arccos (by simp) h0 hf
+             | exact inverse .arcsinh (by simp) h0 hf
+             | exact inverse .arccosh (by simp) h0 hf
              | exact Complex.analyticAt_sinh.comp hf
              | exact Complex.analyticAt_cosh.comp hf
              | exact quotient (Complex.analyticAt_sin.comp hf) (Complex.analyticAt_cos.comp hf) h0

@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules001To100
+public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules032To079WithSinOrCosOfFunctionOrReciprocal
 public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules053To075ByRewriting -- shake: keep (proof discovery)
 

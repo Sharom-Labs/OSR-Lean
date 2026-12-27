@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To118
+public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Toolkit.General

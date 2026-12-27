@@ -1,9 +1,8 @@
 module
 
 public import OSR.FractionalPower.Semantics
-public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules001To053
+public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules018To033OfTwoPowersOfSinOrCos
 import OSR.Toolkit.LogarithmDerivatives
-import OSR.Toolkit.PowersOfSquares
 import OSR.Toolkit.RealRule
 
 @[expose] public section

@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(1, str(Path(__file__).resolve().parent.parent))
@@ -20,6 +21,7 @@ import implied  # noqa: E402
 import layout  # noqa: E402
 import rubi_readings  # noqa: E402
 import scratch  # noqa: E402
+import split_proofs  # noqa: E402
 import rule_names  # noqa: E402
 import state_rubi_rules  # noqa: E402
 import statement_content  # noqa: E402
@@ -434,9 +436,24 @@ class Claims(unittest.TestCase):
         self.assertEqual(claims.find_units("Claim Chapter01.Section01_01_01_03.ProofsRules061To066InClosedFormPart2"), ["Chapter01.Section01_01_01_03.ProofsRules061To066InClosedFormPart2"])
         self.assertEqual(claims.find_units("OSR/Rubi/Chapter07/Section07_03_03Version4_16/ProofsRule003.lean"), ["Chapter07.Section07_03_03Version4_16.ProofsRule003"])
         # A claim or pull request from before the renaming still names its unit.
-        self.assertEqual(claims.find_units("Claim C4.S4_7_4.Proofs1"), ["Chapter04.Section04_07_04.ProofsRules001To025"])
-        self.assertEqual(claims.find_units("OSR/Rubi/C4/S4_7_4/Proofs1.lean"), ["Chapter04.Section04_07_04.ProofsRules001To025"])
+        self.assertEqual(claims.find_units("Claim C5.S5_3_7.Proofs9"), ["Chapter05.Section05_03_07.ProofsRules049To051OfLinearPowerByReduction"])
+        self.assertEqual(claims.find_units("OSR/Rubi/C5/S5_3_7/Proofs9.lean"), ["Chapter05.Section05_03_07.ProofsRules049To051OfLinearPowerByReduction"])
         self.assertEqual(claims.find_units("C99.S9_9.Proofs1"), ["C99.S9_9.Proofs1"])
+
+    def test_old_name_of_a_split_file(self):
+        parts = ["Chapter01.Section01_01_01_02.ProofsRule001", "Chapter01.Section01_01_01_02.ProofsRule002"]
+        issues = [issue(1, "ann", "Claim C1.S1_1_1_2.Proofs1", 1)]
+        with mock.patch.object(claims, "old_files", lambda: {"C1.S1_1_1_2.Proofs1": parts}):
+            for open_in in ({parts[0]: 2, parts[1]: 3}, {}):   # several could be meant, or nothing is left to do
+                out, actions = claims.sync({}, issues, [], D(2027, 1, 1), set(), set(parts), open_in)
+                self.assertEqual(out, {})
+                self.assertTrue(actions[0].startswith("refuse #1") and all(f"{u} ({open_in.get(u, 0)} open)" in actions[0] for u in parts))
+            out, actions = claims.sync({}, issues, [], D(2027, 1, 1), set(), set(parts), {parts[0]: 2})
+            self.assertEqual(list(out), [parts[0]])
+            self.assertIn("only this one has open rules", actions[0])
+            # a claim that is there keeps its unit
+            held = {parts[1]: claims.Claim(parts[1], "ann", D(2027, 1, 1), 1)}
+            self.assertEqual(claims.sync(held, issues, [], D(2027, 1, 1), set(), set(parts), {parts[0]: 2}), (held, []))
 
     def test_new_variants(self):
         head = "\t".join(layout.COLUMNS) + "\n"
@@ -673,6 +690,19 @@ class CheckMine(unittest.TestCase):
         for m in ("OSR.Rubi.Chapter04.NoInstance", "OSR.Rubi.Chapter04.NoInstance.Section04_01"):
             self.assertEqual(check_mine.section_links({m: [stated]}), set())
         self.assertEqual(check_mine.section_links({"OSR.Toolkit.NoInstance": [stated]}), {("OSR.Toolkit.NoInstance", stated)})
+
+
+class SplitFiles(unittest.TestCase):
+    def test_rows_of_variants(self):
+        """A variant stated with its proofs has a row that names the file of the rule, also if both files are split."""
+        def rows(*stated: str) -> str:
+            return "".join(f"id{n}\t1.1\t{m}\tP\t{name}\tt\n" for n, (m, name) in enumerate(zip(stated, ("rule1", "rule1Variant", "rule2"))))
+        first = {"rule1": "Stated", "rule1Variant": "Proofs", "rule2": "Stated"}
+        declared = {"A": {"rule1"}, "B": {"rule2"}, "P": {"rule1Variant"}}
+        wrong = lambda *stated: split_proofs.misplaced(rows("Stated", "Stated", "Stated"), rows(*stated), first, declared)  # noqa: E731
+        self.assertEqual(wrong("A", "A", "B"), [])
+        self.assertEqual(wrong("A", "B", "B"), ["rule1Variant"])
+        self.assertEqual(wrong("A", "A", "A"), ["rule2"])
 
 
 class ConditionRanges(unittest.TestCase):

@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To126
+public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To022WithPowersOfLinear
 public import OSR.Toolkit.LocallyConstantFactor
 public import OSR.Toolkit.SquareRootCalc
 public import OSR.Toolkit.SubstitutionBoundaryTerm

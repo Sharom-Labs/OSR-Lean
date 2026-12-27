@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To118
+public import OSR.FractionalPower.Semantics
+public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules043To060WithPowersOfLinear
 import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsRules054To066OfLinearAndQuadraticPowerByReduction
 
 /-! # Transfer a linear numerator factor without order tests. -/

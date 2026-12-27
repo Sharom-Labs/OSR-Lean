@@ -227,4 +227,9 @@ theorem TrigLawsNearPoint.turned (h0 : 0 < δ) (h1 : δ < 1) :
 
 end
 
+/-- With the turned branch, a base with a power whose exponent is no integer has a square root. -/
+theorem root_defined_of_pow_defined_of_not_int_turned (E : HeadInterpretation ℂ) (δ : ℝ) (u p : ℂ)
+    (h : (PowerExtension.turned E δ).powDefined u p) (hp : ¬ ∃ k : ℤ, p = k) : (FieldInterpretation.turned E δ).rootDefined u 2 :=
+  ⟨(intValue?_eq_some_iff _ _).2 (by norm_num), .inl (h.resolve_right fun h => hp h.2)⟩
+
 end OSR.FractionalPower

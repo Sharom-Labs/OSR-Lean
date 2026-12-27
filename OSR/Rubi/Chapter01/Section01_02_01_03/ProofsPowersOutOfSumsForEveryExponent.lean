@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To118
+public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules025To042WithPowersOfLinearAndQuadratic
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.PowersOfFunctionsOutOfSums
 import OSR.Toolkit.PowersOfXOutOfSums

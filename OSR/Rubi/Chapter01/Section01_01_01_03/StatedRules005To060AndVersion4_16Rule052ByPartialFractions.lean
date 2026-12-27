@@ -1,10 +1,10 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Binomial
 public import OSR.Heads.Sum
-public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To081AndUnreleasedRules070To072AndVersion4_16Rules001To069
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules005To017AndVersion4_16Rules005To016
+public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules058To081AndUnreleasedRules070To072AndVersion4_16Rules001To004WithPowersOfLinear
+public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules030To069WithPowersOfLinear
 
 @[expose] public section
 

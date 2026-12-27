@@ -61,6 +61,9 @@ maintainer to take. It never posts anything. The rules are:
   to 3 after that.
 - A claim lapses if no pull request names its unit within 3 days, or if its
   pull request has no activity for 14 days.
+- If a claim uses the old name of a file that has been split since, it is
+  refused with a list of the parts and the open rules in each. If only one part
+  has open rules, the claim gets that one.
 - When a claim lapses or is released, its issue is closed and is never
   accepted again.
 

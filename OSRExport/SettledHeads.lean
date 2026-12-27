@@ -26,6 +26,7 @@ import OSR.Heads.Zeta
 import OSR.MappingEvidence.EllipticIntegrals
 import OSR.MappingEvidence.Heads
 import OSR.MappingEvidence.InverseFunctions
+import OSR.MappingEvidence.MonomialBinomialDivision
 import OSR.MappingEvidence.SumDiff
 import OSR.Toolkit.RePolyLogLimit
 
@@ -81,6 +82,12 @@ private def extensionAgreementObligation (n : Lean.Name) (note : String := "") :
 
 private def propertyObligation (cmp : String) (n : Lean.Name) (note : String := "") : Obligation :=
   { cmp, theoremName := n, note }
+
+private def monomialBinomialDomain : String :=
+  "Both heads have values over R and C when x, a and b have values, m is an integer, d is a natural number \
+  (including 0), and b is nonzero. For m < 0, x and a must also be nonzero, even if d = 0. For m >= 0, \
+  x = 0 and a = 0 are allowed: the sum then uses ordinary nonnegative powers, including 0^0 = 1. \
+  The heads do not divide by a + b x^d; that divisor must be nonzero only in the reconstruction identity."
 
 /-- The settled heads. -/
 def settledHeads : List SettledHead := [
@@ -210,6 +217,21 @@ def settledHeads : List SettledHead := [
     note := "It has a value wherever u and w have values and p is a natural number. It is undefined for every other p, such as -1 or 1/2.",
     obligations := [propertyObligation "binomial_sum(u, w, p) = Σ binomial(p, k) u^(p - k) w^k, k from 0 to p" ``MappingEvidence.binomialSumValue_natCast_eq_choose_sum "for a natural number p",
       propertyObligation "binomial_sum(u, w, p) = (u + w)^p" ``Heads.binomial_sum_value_natCast "for a natural number p"] },
+  { symbol := Heads.monomialQuotientSymbol, domains := [.real, .complex], convention := true,
+    source := "The Laurent quotient Q(x, a, b, m, d) for the monomial x^m and binomial a + b x^d. \
+      For d = 0, Q = 0. Otherwise write m = d n + j with 0 <= j < d, and put y = x^d and r = -a/b. \
+      Set S(N) = sum of y^i r^(N-1-i) for i = 0 through N-1, with the empty sum S(0) = 0. \
+      If n >= 0, Q = x^j S(n)/b. If n < 0, set k = -n and take Q = -x^j S(k)/(b (y r)^k).",
+    note := monomialBinomialDomain,
+    obligations := [propertyObligation "Q = 0 for d = 0; otherwise Q is the signed finite geometric sum" ``MappingEvidence.monomial_binomial_quotient_eq_sum,
+      propertyObligation "Q + R/(a + b x^d) = x^m/(a + b x^d)" ``MappingEvidence.monomial_binomial_heads_division "where the heads have values and a + b x^d is nonzero"] },
+  { symbol := Heads.monomialRemainderSymbol, domains := [.real, .complex], convention := true,
+    source := "The remainder R(x, a, b, m, d) for the monomial x^m and binomial a + b x^d. \
+      For d = 0, R = x^m. Otherwise write m = d n + j with 0 <= j < d and put r = -a/b. \
+      Then R = x^j r^n; for n < 0 the power r^n means 1/r^(-n). This is one term, not a sum of powers.",
+    note := monomialBinomialDomain,
+    obligations := [propertyObligation "R = x^m for d = 0; otherwise R = x^j (-a/b)^n" ``MappingEvidence.monomial_binomial_remainder_eq_power,
+      propertyObligation "Q + R/(a + b x^d) = x^m/(a + b x^d)" ``MappingEvidence.monomial_binomial_heads_division "where the heads have values and a + b x^d is nonzero"] },
   { symbol := ⟨"osr1", "multiple_angle_sum"⟩, convention := true,
     source := "a symbol of OSR, a power of a + b cos(z) as a sum of cosines of multiple angles. multiple_angle_sum(a, b, z, p) is the sum over j from 0 to p and k from 0 to j of binomial(p, j) * binomial(j, k) * a^(p - j) * b^j * 2^(-j) * cos((j - 2 k) z). Here z is the angle and p is the exponent; p must be a natural number, 0 included. The powers of a and b have natural numbers as exponents, and a power with the exponent 0 is 1, also for a = 0 or b = 0. With a = 0 and b = 1 it is the sum for cos(z)^p.",
     note := "It has a value wherever a, b, and z have values and p is a natural number. It is undefined for every other p, such as -1 or 1/2. For a sine, use sin(z) = cos(z - pi/2).",

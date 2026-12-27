@@ -1,12 +1,13 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules001To109
+public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules001To020OfTwoPowersOfLinearAndQuadraticPower
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
+import OSR.LinearCombinationOfIntegrals
 import OSR.Rubi.Chapter01.Section01_01_02_09.ProofsRules065To076OfQuadraticBinomialPowerAndTwoLinearPowers
-import OSR.SymDeriv
+import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules041To066OfTwoPowersOfLinearAndQuadraticPower
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
