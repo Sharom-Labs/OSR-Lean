@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules001To095
+public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules001To016WithPowersOfCosAndLinearInSin
 public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules011To097
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.IntegerPowerShift
