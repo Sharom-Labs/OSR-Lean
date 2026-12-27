@@ -6629,6 +6629,10 @@
 =6628	Integration by parts uses a defined ln(F) and divides by m+1. The nonzero affine scale follows from definedness. At a=d=f=x=1, F=1 and b=c=e=m=0 the rule applies; at m=-1 the input still exists but the divisor vanishes.
 =6629	The real derivative of ln(c x^n) does not require a nonzero inner order; c is already nonzero by definedness. The divisor is the written resonance difference, also multiplied by e for the weighted rule; b=c=d=n=p=e=x=1, a=1 and m=0 give a defined integrand and zero difference.
 =6630	Use the two exponentials of the original hyperbolic argument. No logarithm is distributed or differentiated, and both old weights remain inside their own powers. The rule therefore also covers zero logarithmic orders.
+=6631	Shift the existing weight by one without separating its powers. The formulas divide by d(m+1); d=x=c=1, m=-1, n=0, a=b=1 give a defined integrand and a zero divisor. The logarithm chart allows n=0 when c is off the cut.
+=6632	Use ln(d+e x), or ln|d+e x| over the reals, as the primitive of the affine reciprocal times e. This removes the artificial divisor d, and n may be zero. For d=0 and a=c=e=p=x=1, n=0 the variant applies; e=0 and d=1 leave a defined input but a zero divisor.
+=6633	Both nested logarithms supply their nonzero arguments. The factors n and p in integration by parts may vanish; for example d=2, c=x=1 and n=p=0.
+=6634	Both nested logarithms supply their nonzero arguments. The factors n and p in integration by parts may vanish; for example d=2, c=x=1 and n=p=0. For the weighted form m+1 is a true divisor: take e=x=1, d=2, c=1, n=p=0 and m=−1.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -22591,3 +22595,18 @@ integration.rubi06_07_08Rule017XPowerTimesPowerOfSinhOfLinearInLogOfXPowerReduct
 integration.rubi06_07_08Rule018XPowerTimesPowerOfCoshOfLinearInLogOfXPowerReductionWithRealResonanceDivisor	=6629
 integration.rubi06_07_08Rule029XPowerTimesPowerOfLinearInLogOfXPowerTimesSinhOfLinearInLogOfXPowerExpansionWithUnsplitLogarithms	=6630
 integration.rubi06_07_08Rule030XPowerTimesPowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionWithUnsplitLogarithms	=6630
+integration.rubi03_01_02Rule009XPowerTimesPowerOfLinearInLogSubstitutionWithoutRealOrderTest	If m is not an integer, x^m has a value only for x>0. Definedness of log(c x) then forces c>0, so the scaled power factors correctly; for integer m it factors at either sign. For example c=2, x=1 and m=1/2.
+integration.rubi03_01_02Rule009XPowerTimesPowerOfLinearInLogSubstitutionWithComplexScalingCondition	A positive real c does not wrap the argument of c x; integer weights factor for any nonzero c. For c=i and x near −1 above the real cut, arg(c)+arg(x)>π; m=1/2 then acquires a minus sign if one drops the scaling condition.
+integration.rubi03_01_02Rule008XPowerOverLogOfXPowerRewritingWithRealScalingCondition	Positive d or integer m ensures that x^m is defined when (d x)^m is. Without either condition take d=x=−1, c=2, n=2 and m=1/2: the source exists but the introduced x^m does not.
+integration.rubi03_01_02Rule008XPowerOverLogOfXPowerRewritingWithUnsplitPowerOffCut	The ratio of the original and normalized monomial powers has derivative zero off the cut of x. The logarithmic factor is unchanged and undifferentiated; m need not equal n−1. For example x=c=d=2, m=1/2 and n=0.
+integration.rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart	=6631
+integration.rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormWithLogarithmChart	=6631
+integration.rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReductionWithoutRealScaleConditions	The primitive of 1/(d+e x)^2 is (d x−e)/((d²+e²)(d+e x)); the sum of squares is nonzero by source definedness. This includes d=0 or e=0, for example d=0, a=c=e=p=x=1, n=0.
+integration.rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionWithAffineLogarithm	=6632
+integration.rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopyWithAffineLogarithm	=6632
+integration.rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionRealFormWithAffineLogarithm	=6632
+integration.rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopyRealFormWithAffineLogarithm	=6632
+integration.rubi03_05Rule003LogOfPowerOfLogOfXPowerReductionListCopyWithoutRealSelectionTests	=6633
+integration.rubi03_05Rule003LogOfPowerOfLogOfXPowerReductionWithoutRealSelectionTests	=6633
+integration.rubi03_05Rule005XPowerTimesLinearInLogOfPowerOfLogOfXPowerReductionListCopyWithoutRealSelectionTests	=6634
+integration.rubi03_05Rule005XPowerTimesLinearInLogOfPowerOfLogOfXPowerReductionWithoutRealSelectionTests	=6634
