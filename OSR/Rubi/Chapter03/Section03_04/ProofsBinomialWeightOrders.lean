@@ -107,7 +107,7 @@ private theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerRedu
 def rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder.heads : List HeadSemantics := []
 
 theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder_holds_real : rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder.HoldsForAllExponentsWithHeads rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder.heads .real :=
-  ⟨by simp [AllHeadsHaveMeaning], fun E _ =>
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder.heads], fun E _ =>
     rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder_holds_of_laws (InterpretationLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E) powDefined_pos_mul_real _
       (by intro env hc; simp only [rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder] at hc; read_rule at hc; exact hc)⟩
 
@@ -115,7 +115,7 @@ def rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLo
 
 theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrderOnMovingChart_holds_complex : rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrderOnMovingChart.HoldsForAllExponentsWithHeads rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrderOnMovingChart.heads .complex :=
   .of_off_all_cuts (by decide) <|
-    holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning])
+    holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrderOnMovingChart.heads])
       (fun _ _ => branchCutsAreThin_of_moves (by decide)) fun E _ =>
         rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) powDefined_pos_mul_complex _
           (by intro env hc; simp only [rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrderOnMovingChart] at hc; read_rule at hc; exact ⟨hc.1, hc.2.1⟩)
@@ -209,7 +209,7 @@ private theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerRedu
 def rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder.heads : List HeadSemantics := []
 
 theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder_holds_real : rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder.HoldsForAllExponentsWithHeads rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder.heads .real :=
-  ⟨by simp [AllHeadsHaveMeaning], fun E _ =>
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder.heads], fun E _ =>
     rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder_holds_of_laws (InterpretationLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E) powDefined_pos_mul_real _
       (by intro env hc; simp only [rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder] at hc; read_rule at hc; exact hc)⟩
 
@@ -217,7 +217,7 @@ def rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCop
 
 theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrderOnMovingChart_holds_complex : rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrderOnMovingChart.HoldsForAllExponentsWithHeads rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrderOnMovingChart.heads .complex :=
   .of_off_all_cuts (by decide) <|
-    holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning])
+    holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrderOnMovingChart.heads])
       (fun _ _ => branchCutsAreThin_of_moves (by decide)) fun E _ =>
         rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) powDefined_pos_mul_complex _
           (by intro env hc; simp only [rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrderOnMovingChart] at hc; read_rule at hc; exact ⟨hc.1, hc.2.1⟩)

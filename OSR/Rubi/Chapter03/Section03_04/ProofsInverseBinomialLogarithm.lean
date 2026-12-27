@@ -108,7 +108,7 @@ def rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAny
 
 theorem rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAnyOrder_holds_complex : rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAnyOrder.HoldsForAllExponentsWithHeads rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAnyOrder.heads .complex :=
   .of_off_all_cuts (by decide) <|
-    holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning])
+    holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAnyOrder.heads])
       (fun _ _ => branchCutsAreThin_of_moves (by decide)) fun E _ =>
         rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionWithWrittenDivisor_holds_of_laws _ _ (InterpretationLaws.complex_away_from_log_cut E).pow _
           (by intro env hc; simpa [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using hc _ (List.mem_cons_self ..))

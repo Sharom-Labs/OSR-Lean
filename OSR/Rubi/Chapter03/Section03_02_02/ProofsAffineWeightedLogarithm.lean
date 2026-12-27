@@ -106,7 +106,7 @@ def rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOf
 
 theorem rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionAtAnyWeightOrderOnMovingChart_holds_complex : rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionAtAnyWeightOrderOnMovingChart.HoldsForAllExponentsWithHeads rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionAtAnyWeightOrderOnMovingChart.heads .complex :=
   .of_off_all_cuts (by decide) <|
-    holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning])
+    holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionAtAnyWeightOrderOnMovingChart.heads])
       (fun E _ => branchCutsAreThin_of_moves (by decide)) fun E _ env hc =>
         rubi03_02_02Rule001LinearPowerTimesLinearTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionAtAnyWeightOrder_holds_of_laws _ _ (InterpretationLaws.complex_away_from_log_cut E).pow
           (LogDerivativeLaws.complex_away_from_log_cut E) env fun d hd =>

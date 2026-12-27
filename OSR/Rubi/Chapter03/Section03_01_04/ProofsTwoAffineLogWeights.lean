@@ -118,7 +118,7 @@ def rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionWi
 
 theorem rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionWithBalancedOrdersOnMovingChart_holds_complex : rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionWithBalancedOrdersOnMovingChart.HoldsForAllExponentsWithHeads rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionWithBalancedOrdersOnMovingChart.heads .complex :=
   .of_off_all_cuts (by decide) <|
-    holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning])
+    holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionWithBalancedOrdersOnMovingChart.heads])
       (fun _ _ => branchCutsAreThin_of_moves (by decide)) fun E _ =>
         two_affine_log_weights_holds_of_laws _ _ (InterpretationLaws.complex_away_from_log_cut E).pow _
           (by
