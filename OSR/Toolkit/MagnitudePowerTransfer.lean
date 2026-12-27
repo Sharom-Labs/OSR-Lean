@@ -120,4 +120,33 @@ theorem values {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : P
   rw [← eu, ← ez, S.addPow a, show I.fn .abs z = I.fn .abs u * I.fn .abs w by rw [eq, S.absMul], S.mulPow a c]
   ring
 
+abbrev base (a b : String) (y : Expr) := add (v a) (mul (v b) y)
+abbrev sqExpr (y : Expr) := Expr.pow y (.int 2)
+abbrev product (a b c d : String) (y : Expr) :=
+  add (mul (v a) (v c)) (mul (mul (v b) (v d)) (sqExpr y))
+abbrev monomial (a m : String) := Expr.pow (mul (v a) (v "x")) (v m)
+
+/-- Combine two equally powered factors on the magnitude of their product. -/
+def paired (u v z p : Expr) : Expr :=
+  mul (mul (.pow (phase u) p) (.pow (phase v) p)) (.pow (magnitude z) p)
+
+theorem paired_values {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+    (L : InterpretationLaws I P) (S : Laws I P)
+    {u v z p : 𝕜} (eq : z = u*v) (hu : P.powDefined u p) (hv : P.powDefined v p) :
+    let a := I.fn .abs u; let b := I.fn .abs v
+    a ≠ 0 ∧ b ≠ 0 ∧ P.powDefined (u*a⁻¹) p ∧ P.powDefined (v*b⁻¹) p ∧
+      P.powDefined (I.fn .abs z) p ∧
+      (P.pow (u*a⁻¹) p * P.pow (v*b⁻¹) p) * P.pow (I.fn .abs z) p = P.pow u p * P.pow v p := by
+  dsimp only
+  have u0 := L.pow.ne_zero _ _ hu
+  have v0 := L.pow.ne_zero _ _ hv
+  have a := S.pos u0
+  have b := S.pos v0
+  obtain ⟨du, eu⟩ := S.split hu
+  obtain ⟨dv, ev⟩ := S.split hv
+  refine ⟨L.pow.ne_zero _ _ (S.powPos (p := p) a), L.pow.ne_zero _ _ (S.powPos (p := p) b), du, dv,
+    S.powPos (S.pos (eq.symm ▸ mul_ne_zero u0 v0)), ?_⟩
+  rw [← eu, ← ev, eq, S.absMul, S.mulPow a b]
+  ring
+
 end OSR.Toolkit.MagnitudePowerTransfer
