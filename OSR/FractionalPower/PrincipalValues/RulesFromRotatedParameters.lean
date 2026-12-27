@@ -18,17 +18,23 @@ namespace OSR.FractionalPower
 
 open OSR OSR.Calculus OSR.Toolkit Filter Topology
 
+/-- The weights with those of the holes in the result, which are the weights of the residual integrals. -/
+def _root_.OSR.Calculus.CalculusRule.weightsWithHoles (r : CalculusRule) (ex : List String) (ω : List (String × Weight)) :
+    List (String × Weight) :=
+  r.integrals.map (fun i => (i.1, Weight.addMul ((i.2.weight? r.varyingVariables ex ((r.x, r.pointWeight ex ω i.1) :: ω)).getD []) 1
+    (r.pointWeight ex ω i.1))) ++ ω
+
 /-- The statement of the rule follows from the old one for rotated parameters; `by decide` proves it. -/
 def _root_.OSR.Calculus.CalculusRule.canUseRotatedParameters (r : CalculusRule) (ex : List String) (ω : List (String × Weight)) : Bool :=
   match r.body.weight? r.varyingVariables ex ω with
-  | some w => r.canBeRotated ex ω w r.restrictedBody
+  | some w => r.canBeRotated ex (r.weightsWithHoles ex ω) w r.restrictedBody
   | none => false
 
 /-- Each cut has weight 0, so it is where the old statement has it; `by decide` proves it. -/
 def _root_.OSR.Calculus.CalculusRule.cutsStay (r : CalculusRule) (ex : List String) (ω : List (String × Weight)) : Bool :=
   r.offCutComplex.isEmpty || match r.body.weight? r.varyingVariables ex ω with
-    | some w => r.body.canBeRotated true r.x r.residualIntegralHoles ex ω r.body.branchedParts w &&
-        r.bodyOffCuts.canBeRotated false r.x r.residualIntegralHoles ex ω r.body.branchedParts w
+    | some w => r.body.canBeRotated true r.x r.residualIntegralHoles ex (r.weightsWithHoles ex ω) r.body.branchedParts w &&
+        r.bodyOffCuts.canBeRotated false r.x r.residualIntegralHoles ex (r.weightsWithHoles ex ω) r.body.branchedParts w
     | none => false
 
 section
@@ -98,7 +104,7 @@ theorem holdsWithPrincipalValuesWithHeads_of_rotated {hs : List HeadSemantics} {
 /-- The same for a rule without heads, cuts, and excluded points. -/
 theorem holdsWithPrincipalValues_of_rotated {r : CalculusRule} (ex : List String) (ω : List (String × Weight))
     (h : r.HoldsForAllExponents .complex) (hr : (match r.body.weight? r.varyingVariables ex ω with
-      | some w => r.canBeRotated ex ω w r.body
+      | some w => r.canBeRotated ex (r.weightsWithHoles ex ω) w r.body
       | none => false) = true) : r.HoldsWithPrincipalValues .complex := by
   split at hr
   · exact holdsOnDomain_of_rotated (E := FieldInterpretation.complex.ext) hr h
