@@ -6701,6 +6701,8 @@
 =6700	The scaled binomial logarithm is on its slit chart. A moving argument has a nonzero derivative; a stationary argument is tested at its constant value. For example x=c=d=e=1 and n=p=1/2 give the positive nonzero argument sqrt(2). The remaining weight may be any locally defined positive function, for example a constant function with value 1, with exponent 1/2.
 =6701	The derivative uses only locally defined integer shifts. For example x=c=d=1, e=0 and n=p=1/2 give argument 1 and the written reciprocal of the binomial is defined. Take a=2, b=1, q=−1/2; no order test is necessary.
 =6702	The scaled binomial logarithm is on its slit chart. A moving argument has a nonzero derivative; a stationary argument is tested at its constant value. For example x=c=d=e=1 and n=p=1/2 give the positive nonzero argument sqrt(2). Take a=2, b=1, q=−1/2; no order test is necessary.
+=6703	Use the quartic itself as the common scale, replacing the square root in both residual terms consistently. The written coefficient powers must have values. For instance at x=2, a=c=e=1, d=−1, b=0 and m=p=1/3, the quartic is 17, the quadratic divisor is 3, and the coefficient bases are 1, 2 and 1 in both domains.
+=6704	Only n2=2n and the written resultant divisor remain. With x=f=a=c=d=e=1, b=0, n=1/3, n2=2/3 and m=q=1/2, the power bases are positive and the resultant is 2. The same-base identity x^(2n)=(x^n)^2 needs no integer order.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -23041,3 +23043,21 @@ integration.rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReductionListCopyWi
 integration.rubi03_04Rule018LinearPowerTimesLinearInLogOfBinomialPowerReductionWithWrittenDivisors	The derivative uses only locally defined integer shifts. For example x=c=d=1, e=0 and n=p=1/2 give argument 1 and the written reciprocal of the binomial is defined. Take a=b=f=g=1 and r=1/3; the only parameter divisor is g(r+1).
 integration.rubi03_04Rule018LinearPowerTimesLinearInLogOfBinomialPowerReductionWithBinomialLogChart	The scaled binomial logarithm is on its slit chart. A moving argument has a nonzero derivative; a stationary argument is tested at its constant value. For example x=c=d=e=1 and n=p=1/2 give the positive nonzero argument sqrt(2). Take a=b=f=g=1 and r=1/3; the only parameter divisor is g(r+1).
 integration.rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyWithBinomialLogChart	The scaled binomial logarithm is on its slit chart. A moving argument has a nonzero derivative; a stationary argument is tested at its constant value. For example x=c=d=e=1 and n=p=1/2 give the positive nonzero argument sqrt(2). The written divisor f(m+1) is nonzero for f=1, m=1/3; in general f≠0 follows from definedness of (f x)^m.
+integration.rubi01_02_02_04Rule063XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAnyCoefficientsWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule063XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionNondegenerateWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule064XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAnyCoefficientsWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule064XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionNondegenerateWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule067XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAnyCoefficientsWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule067XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionNondegenerateWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule068XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAnyCoefficientsWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule068XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionNondegenerateWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule071XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAnyCoefficientsWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule071XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionNondegenerateWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule072XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAnyCoefficientsWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule072XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionNondegenerateWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule075XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAnyCoefficientsWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule075XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionNondegenerateWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule076XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAnyCoefficientsWithQuarticScale	=6703
+integration.rubi01_02_02_04Rule076XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionNondegenerateWithQuarticScale	=6703
+integration.rubi01_02_03_04Rule059XPowerTimesBinomialPowerOverTrinomialExpansionNondegenerateForArbitraryDoubledOrder	=6704
+integration.rubi01_02_03_04Rule060XPowerTimesBinomialPowerOverBinomialExpansionNondegenerateForArbitraryDoubledOrder	=6704
