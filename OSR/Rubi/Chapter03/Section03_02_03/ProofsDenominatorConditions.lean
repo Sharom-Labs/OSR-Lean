@@ -140,6 +140,11 @@ def rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinear
 
 def rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyWithTwoMovingLogarithms.heads : List HeadSemantics := []
 
+private theorem double_log_chart_contains_divisors {c : Condition}
+    (hc : c ∈ rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyNondegenerateDenominatorConditions.conditions) : c ∈ rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyWithTwoMovingLogarithms.conditions := by
+  simp [rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyNondegenerateDenominatorConditions, rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyWithTwoMovingLogarithms] at hc ⊢
+  rcases hc with h | h <;> simp [h]
+
 theorem rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyWithTwoMovingLogarithms_holds_complex :
     rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyWithTwoMovingLogarithms.HoldsForAllExponentsWithHeads rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyWithTwoMovingLogarithms.heads .complex := .of_off_all_cuts (by decide) <|
   holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyWithTwoMovingLogarithms.heads])
@@ -149,8 +154,10 @@ theorem rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLi
       have hthin : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
           "x" ([.ne (.var "h") (.int 0), .ne (.var "n") (.int 0), .ne (.var "f") (.int 0)] ++ rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyWithTwoMovingLogarithms.conditions)
           rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyWithTwoMovingLogarithms.body rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyWithTwoMovingLogarithms.offCutComplex := branchCutsAreThin_of_moves (by decide)
-      have hbal := hc _ (List.mem_append_left _ (List.mem_cons_self .. : rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyNondegenerateDenominatorConditions.conditions[0] ∈ _))
-      have hdiv := hc _ (List.mem_append_left _ (List.mem_cons_of_mem _ (List.mem_cons_self ..) : rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyNondegenerateDenominatorConditions.conditions[1] ∈ _))
+      have hbal := hc rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyNondegenerateDenominatorConditions.conditions[0]
+        (double_log_chart_contains_divisors (by simp [rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyNondegenerateDenominatorConditions]))
+      have hdiv := hc rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyNondegenerateDenominatorConditions.conditions[1]
+        (double_log_chart_contains_divisors (by simp [rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyNondegenerateDenominatorConditions]))
       have heq : env "h" * env "j" - env "g" * env "k" = 0 := by
         simpa [rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyNondegenerateDenominatorConditions, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, sub_eq_add_neg] using hbal
       have hknt : env "k" * env "n" * env "t" * (env "m" + 1) ≠ 0 := by
@@ -183,7 +190,7 @@ theorem rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLi
         · exact hc c hm) t hF)
     fun E _ env hc => rubi03_02_03Rule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyNondegenerateDenominatorConditions_holds_of_laws _ _
       (InterpretationLaws.complex_away_from_log_cut E).pow (LogDerivativeLaws.complex_away_from_log_cut E) env
-      fun c hm => hc c (List.mem_append_left _ hm)
+      fun c hm => hc c (double_log_chart_contains_divisors hm)
 
 
 /-- The two arguments vary near `0` and the logarithm weight has negative fractional order. -/
