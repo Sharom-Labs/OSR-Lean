@@ -59,6 +59,8 @@ def rubi01_04_01Rule044CombinePairedMagnitudes : CalculusRule where
   description := "RUBI 1.1.3.4 #74: combine binomial magnitudes under an arbitrary weight"
   provenance := rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting.provenance
 
+def rubi01_04_01Rule044CombinePairedMagnitudes.heads : List HeadSemantics := []
+
 private theorem rubi01_04_01Rule044CombinePairedMagnitudes_holds_of_laws {𝕜 : Type} [RCLike 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (S : Laws I P) :
     let r := rubi01_04_01Rule044CombinePairedMagnitudes
@@ -74,8 +76,8 @@ private theorem rubi01_04_01Rule044CombinePairedMagnitudes_holds_of_laws {𝕜 :
   ring
 
 theorem rubi01_04_01Rule044CombinePairedMagnitudes_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads [] rubi01_04_01Rule044CombinePairedMagnitudes .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule044CombinePairedMagnitudes.heads rubi01_04_01Rule044CombinePairedMagnitudes .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule044CombinePairedMagnitudes.heads], fun E _ => ?_⟩
   exact rubi01_04_01Rule044CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.realWithHeads E) (realLaws E)
 
 example :
@@ -91,8 +93,8 @@ example :
     Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Real.one_rpow, Complex.one_cpow]
 
 theorem rubi01_04_01Rule044CombinePairedMagnitudes_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads [] rubi01_04_01Rule044CombinePairedMagnitudes .complex := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule044CombinePairedMagnitudes.heads rubi01_04_01Rule044CombinePairedMagnitudes .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule044CombinePairedMagnitudes.heads], fun E _ => ?_⟩
   exact rubi01_04_01Rule044CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.complexWithHeads E) (complexLaws E)
 
 example :
@@ -120,6 +122,8 @@ def rubi01_04_01Rule045CombinePairedMagnitudes : CalculusRule where
   description := "RUBI 1.1.3.4 #75: combine binomial magnitudes under an arbitrary weight"
   provenance := rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting.provenance
 
+def rubi01_04_01Rule045CombinePairedMagnitudes.heads : List HeadSemantics := []
+
 private theorem rubi01_04_01Rule045CombinePairedMagnitudes_holds_of_laws {𝕜 : Type} [RCLike 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (S : Laws I P) :
     let r := rubi01_04_01Rule045CombinePairedMagnitudes
@@ -135,8 +139,8 @@ private theorem rubi01_04_01Rule045CombinePairedMagnitudes_holds_of_laws {𝕜 :
   ring
 
 theorem rubi01_04_01Rule045CombinePairedMagnitudes_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads [] rubi01_04_01Rule045CombinePairedMagnitudes .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule045CombinePairedMagnitudes.heads rubi01_04_01Rule045CombinePairedMagnitudes .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule045CombinePairedMagnitudes.heads], fun E _ => ?_⟩
   exact rubi01_04_01Rule045CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.realWithHeads E) (realLaws E)
 
 example :
@@ -152,8 +156,8 @@ example :
     Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Real.one_rpow, Complex.one_cpow]
 
 theorem rubi01_04_01Rule045CombinePairedMagnitudes_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads [] rubi01_04_01Rule045CombinePairedMagnitudes .complex := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule045CombinePairedMagnitudes.heads rubi01_04_01Rule045CombinePairedMagnitudes .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule045CombinePairedMagnitudes.heads], fun E _ => ?_⟩
   exact rubi01_04_01Rule045CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.complexWithHeads E) (complexLaws E)
 
 example :
