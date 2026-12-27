@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.NestedMonomialPrimitive
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedLocallyConstantFactor
+public import OSR.Toolkit.NestedMonomialPrimitive
 import OSR.Toolkit.LogarithmParts
 
 @[expose] public noncomputable section
