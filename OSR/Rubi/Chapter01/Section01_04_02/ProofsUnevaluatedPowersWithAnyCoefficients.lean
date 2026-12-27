@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_04_02.StatedRule017
 public import OSR.Rubi.Chapter01.Section01_04_02.StatedRules013To016
 import OSR.Toolkit.SubstitutionRule
