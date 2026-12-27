@@ -1,8 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 public import OSR.Rubi.Chapter05.Section05_01_06.ProofsRule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.CutResultLaws
 import OSR.Toolkit.EllipticPiComplex

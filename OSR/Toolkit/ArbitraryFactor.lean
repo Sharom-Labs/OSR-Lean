@@ -1,7 +1,6 @@
 module
 
 public import OSR.Toolkit.ConstantsToFunctions
-public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.PredicateCongruence
 
 @[expose] public section

@@ -1,8 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRules001To065
 import Mathlib.Tactic.NormNum.RealSqrt
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_02_04.ProofsRules001To002OfTwoQuadraticBinomialPowers -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_01_02_04.ProofsRules003To005OfXPowerAndTwoQuadraticBinomialPowers -- shake: keep (proof discovery)

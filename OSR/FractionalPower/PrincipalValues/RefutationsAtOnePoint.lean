@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Refutations
-public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.PowersOfXOutOfSums
+import OSR.Toolkit.BranchCuts
 
 @[expose] public section
 

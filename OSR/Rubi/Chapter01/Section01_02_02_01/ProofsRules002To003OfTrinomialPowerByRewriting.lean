@@ -1,10 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Refutations
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsSqrtQuarticSubstitutionComplex -- shake: keep (export reads the proof through this layout module)
 public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.TrinomialProducts
 import OSR.Toolkit.WeakerConditions

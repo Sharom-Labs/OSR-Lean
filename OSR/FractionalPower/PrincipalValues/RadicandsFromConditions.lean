@@ -1,7 +1,7 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
-public import OSR.FractionalPower.PrincipalValues.RulesWithConstantsOffCuts
+public import OSR.FractionalPower.PrincipalValues.TurnedBranchTransfer
+import OSR.FractionalPower.PrincipalValues.ThinCuts
 import OSR.Toolkit.BranchCuts
 
 @[expose] public section

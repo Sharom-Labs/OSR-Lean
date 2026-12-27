@@ -1,9 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules002To081AndVersion4_16Rule071
 public import OSR.Toolkit.QuotientOfRoots
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.Toolkit.ArctanByParts
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.InverseTangentSubstitution

@@ -1,13 +1,12 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051
 public import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsQuarticExpansionWithoutOrder
-import all OSR.Rubi.Chapter01.Section01_01_03_01.ProofsQuarticExpansionWithoutOrder
+public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051 -- shake: keep
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.FractionalPower.PrincipalValues.TurnedQuarterPowers
+import all OSR.Rubi.Chapter01.Section01_01_03_01.ProofsQuarticExpansionWithoutOrder
 import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsRule014OneOverBinomialExpansion
-import OSR.Toolkit.BranchCutShapes
 
 @[expose] public section
 

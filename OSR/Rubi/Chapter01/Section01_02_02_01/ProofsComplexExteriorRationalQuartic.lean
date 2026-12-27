@@ -1,8 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Refutations
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules014To041
 public import OSR.Toolkit.EllipticScaledArcsine
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsExteriorWeightedQuarticRatio -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules014To041OfSqrtQuarticTrinomialInClosedForm -- shake: keep (proof discovery)

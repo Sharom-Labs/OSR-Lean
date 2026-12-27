@@ -1,9 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_04.StatedRules002To040
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowerOfPower
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.EulerShiftCovers

@@ -1,7 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_03_03.Lemmas.Provenance -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRule007TwoBinomialPowersReduction -- shake: keep (proof discovery)

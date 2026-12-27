@@ -1,8 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules062To085WithPowersOfLinearAndXAndQuadraticBinomial
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsRules079To084OfXAndLinearPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsRules088To093WithPowersOfLinearAndQuadraticBinomial -- shake: keep (proof discovery)

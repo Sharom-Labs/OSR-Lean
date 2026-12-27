@@ -1,8 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRule103
 public import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRule103XPowerTimesBinomialPowerClosedForm
 import OSR.Toolkit.BinomialClosedFormsOffCut

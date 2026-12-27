@@ -1,9 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
-public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersion4_16Rules074To075
-public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules002To112AndUnreleasedRules107To108
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedQuotientByRoot
+public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
+public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules002To112AndUnreleasedRules107To108
+public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersion4_16Rules074To075
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LocallyConstantFactor
 public import OSR.Toolkit.PowerIdentities

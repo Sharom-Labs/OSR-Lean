@@ -1,9 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
-public import OSR.FractionalPower.PrincipalValues.ConstantsOffCuts
 public import OSR.FractionalPower.PrincipalValues.RulesWithConstantsOffCuts
-public import OSR.Toolkit.LinearCombination
+public import OSR.Heads.OffCutComplex
+import OSR.Toolkit.ConditionWeakening
 
 @[expose] public section
 

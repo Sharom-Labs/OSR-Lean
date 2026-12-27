@@ -1,11 +1,11 @@
 module
 
 public import OSR.Heads.OffCutComplex
-public import OSR.Toolkit.ConditionWeakening
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules107To126WithSqrtOfQuadraticBinomialAndGeneralForms
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsLinearPowerHalfShift
+import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.PowerSplit
 
 @[expose] public section

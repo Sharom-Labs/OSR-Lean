@@ -1,7 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
+public import OSR.Heads.OffCutComplex
 public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules013To062AndUnreleasedRules055To060
+import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.SharedIntegrals

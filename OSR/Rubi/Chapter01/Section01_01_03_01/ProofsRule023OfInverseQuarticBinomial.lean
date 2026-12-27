@@ -1,8 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Refutations
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules023To026AndVersion4_16Rule022
 public import OSR.Toolkit.RuleApplicability
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsRules023To024AndVersion4_16Rule022OfSqrtQuarticBinomialInClosedForm -- shake: keep (proof discovery)
 import OSR.Toolkit.EllipticArctan

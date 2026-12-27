@@ -1,8 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Transfer
 public import OSR.Heads.OffCutComplex
 public import OSR.Toolkit.ConditionWeakening
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

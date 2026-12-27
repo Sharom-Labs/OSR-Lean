@@ -1,7 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Refutations
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules008To052
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules008To049InClosedForm -- shake: keep (proof discovery)
 import OSR.SymDeriv

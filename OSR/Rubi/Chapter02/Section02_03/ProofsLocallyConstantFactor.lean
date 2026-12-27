@@ -1,11 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 public import OSR.Rubi.Chapter02.Section02_03.StatedConstantFactor
 public import OSR.Rubi.Chapter02.Section02_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 import OSR.Toolkit.ReductionExponent
 
 @[expose] public section

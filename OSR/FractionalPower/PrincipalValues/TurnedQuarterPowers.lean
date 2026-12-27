@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.TurnedBranch
 public import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
 public import OSR.Toolkit.QuarticOrderExpansion
 import OSR.Toolkit.BranchCuts

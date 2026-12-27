@@ -1,9 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Refutations
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules034To106
 public import OSR.Toolkit.EllipticScaledArcsine
 public import OSR.Toolkit.RuleApplicability
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsExteriorEllipticERealForms -- shake: keep (proof discovery)
 import OSR.SymDeriv

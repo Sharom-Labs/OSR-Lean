@@ -1,11 +1,11 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansion
 public import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionPart2
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRule053
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
+import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansion
 
 @[expose] public section
 

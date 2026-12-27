@@ -1,12 +1,10 @@
 module
 
 public import OSR.Heads.OffCutComplex
-public import OSR.HeadSemantics
-public import OSR.Toolkit.RubiProvenance
 public import OSR.Toolkit.Statements
 import OSR.IntegrationFindings
+import OSR.LinearCombinationOfIntegrals
 import OSR.Rubi.Stated.Common
-import OSR.SymDeriv
 
 @[expose] public section
 noncomputable section

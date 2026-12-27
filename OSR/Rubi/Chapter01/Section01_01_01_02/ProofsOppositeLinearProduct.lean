@@ -1,10 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
+public import OSR.Heads.OffCutComplex
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.VariesQuadratic
 

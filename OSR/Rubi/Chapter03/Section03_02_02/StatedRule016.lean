@@ -1,8 +1,7 @@
 module
 
 public import OSR.Heads.OffCutComplex
-public import OSR.HeadSemantics
-public import OSR.Toolkit.RubiProvenance
+public import OSR.Toolkit.ExpressionAbbreviations
 import OSR.Rubi.Stated.Common
 
 @[expose] public section

@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.ConstantsOffCuts
-public import OSR.FractionalPower.PrincipalValues.RulesWithConstantsOffCuts
+import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 

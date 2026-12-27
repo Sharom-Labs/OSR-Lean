@@ -1,7 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Refutations
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)
 import OSR.Toolkit.EllipticRoot
 

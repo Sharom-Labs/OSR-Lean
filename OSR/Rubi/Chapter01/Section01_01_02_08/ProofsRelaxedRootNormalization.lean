@@ -1,8 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
+public import OSR.Heads.OffCutComplex
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedLocallyConstantFactor
 public import OSR.Toolkit.NoCommonDomain
+import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.ReciprocalOfLinear

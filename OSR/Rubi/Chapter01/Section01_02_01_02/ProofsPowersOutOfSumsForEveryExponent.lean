@@ -1,12 +1,12 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.Toolkit.CutResultSeveral
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.PowersOfFunctionsOutOfSums
-import OSR.Toolkit.PowersOfXOutOfSums
 
 /-!
 # Moving a power of `x` out of a power of `b x + c x²`, for every exponent

@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Refutations
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To022WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules059To083WithPowersOfLinear
@@ -8,6 +8,7 @@ public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.TrinomialProducts
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower

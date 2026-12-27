@@ -1,6 +1,5 @@
 module
 
-public import OSR.Heads.OffCutComplex
 public import OSR.Rubi.Chapter02.Section02_03.StatedLocallyConstantFactor
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules077To111AndUnreleasedRule090OfExpOfPowersOfLinearInLogAndGeneralForms
 

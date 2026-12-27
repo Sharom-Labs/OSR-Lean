@@ -1,8 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 public import OSR.Rubi.Chapter03.Section03_02_02.StatedRule016
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.LinearCombinationPowerFactor
 import OSR.Toolkit.LogarithmFactor

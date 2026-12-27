@@ -1,10 +1,10 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_02_02_07.ProofsPolynomialCoefficients
 public import OSR.Rubi.Chapter01.Section01_02_02_07.StatedRules001To048AndUnreleasedRules025To040AndVersion4_16Rules007To018
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
+import OSR.Rubi.Chapter01.Section01_02_02_07.ProofsPolynomialCoefficients
 
 @[expose] public section
 
