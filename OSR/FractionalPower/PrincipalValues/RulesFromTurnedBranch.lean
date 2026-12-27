@@ -45,7 +45,7 @@ theorem holdsOnDomainOffBranchCuts_of_turned {r : CalculusRule} (hr : r.canUseTu
     r.HoldsOnDomainOffBranchCuts J Q (HasValueOffCuts J Q .complex r.varyingVariables)
       (ConditionHoldsWithPrincipalValues J Q .complex) r.offCutComplex := by
   obtain ⟨hr, hx⟩ := Bool.and_eq_true_iff.1 hr
-  refine ⟨fun hne env hc t => cutsAreThin_of_parts (hthin hne) env hc t, fun env hc t hF e he => ?_, holdsOnDomain_of_turned hr h⟩
+  refine ⟨fun hne env hc t => cuts_are_thin_of_parts (hthin hne) env hc t, fun env hc t hF e he => ?_, holdsOnDomain_of_turned hr h⟩
   have hne : r.excluded ≠ [] := List.ne_nil_of_mem he
   simp only [Bool.or_eq_true, List.isEmpty_iff, hne, false_or, Bool.and_eq_true] at hx
   obtain ⟨hb, hx⟩ := hx

@@ -1,8 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.OffTurnedCut
 public import OSR.FractionalPower.PrincipalValues.AnalyticRadicands
-import OSR.FractionalPower.PrincipalValues.VaryingPowers
+public import OSR.FractionalPower.PrincipalValues.Laws
+public import OSR.FractionalPower.PrincipalValues.OffTurnedCut
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

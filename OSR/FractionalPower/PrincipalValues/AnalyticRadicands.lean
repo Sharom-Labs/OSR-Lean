@@ -1,12 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Laws
-import OSR.FractionalPower.PrincipalValues.RootAsParameter
-import OSR.Toolkit.SubstitutionRule
-import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.AnalyticPowerExpressions
+public import OSR.FractionalPower.PrincipalValues.Statement
 import Mathlib.Analysis.Complex.OpenMapping
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import OSR.FractionalPower.PrincipalValues.RootAsParameter
+import OSR.Toolkit.PowersOfSquares
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

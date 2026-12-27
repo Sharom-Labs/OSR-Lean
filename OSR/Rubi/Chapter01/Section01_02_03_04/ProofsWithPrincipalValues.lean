@@ -1,10 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
-import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
-import OSR.Toolkit.BranchCutShapes
-public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRules043To089AndUnreleasedRule119OfXPowerAndTrinomialByExpansion
-public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRules044To090AndUnreleasedRule120OfXPowerAndBinomialByExpansion
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules043To089AndUnreleasedRule119
+public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules044To090AndUnreleasedRule120
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRules043To089AndUnreleasedRule119OfXPowerAndTrinomialByExpansion
+import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRules044To090AndUnreleasedRule120OfXPowerAndBinomialByExpansion
 
 @[expose] public section
 

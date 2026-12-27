@@ -1,9 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
-import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
-import OSR.Toolkit.BranchCutShapes
-public import OSR.Rubi.Chapter04.Section04_03_02_01.ProofsIntegrandIdentities
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRule009AndUnreleasedRule057
+public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To021WithProductsOfPowerAndLinearInTan
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.Rubi.Chapter04.Section04_03_02_01.ProofsIntegrandIdentities
 
 @[expose] public section
 

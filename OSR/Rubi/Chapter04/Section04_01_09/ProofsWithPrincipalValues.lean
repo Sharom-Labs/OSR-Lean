@@ -1,9 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
-import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
-import OSR.Toolkit.BranchCutShapes
-public import OSR.Rubi.Chapter04.Section04_01_09.ProofsPartialFractions
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter04.Section04_01_09.StatedRules005To052
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.Rubi.Chapter04.Section04_01_09.ProofsPartialFractions
 
 @[expose] public section
 

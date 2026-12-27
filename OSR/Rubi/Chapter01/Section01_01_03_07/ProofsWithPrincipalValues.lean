@@ -1,9 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
-import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
-import OSR.Toolkit.BranchCutShapes
-public import OSR.Rubi.Chapter01.Section01_01_03_07.ProofsRule036QuadraticBinomialOverSqrtBinomialExpansion
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRule036
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.Rubi.Chapter01.Section01_01_03_07.ProofsRule036QuadraticBinomialOverSqrtBinomialExpansion
 
 @[expose] public section
 

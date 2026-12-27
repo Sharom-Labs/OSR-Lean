@@ -1,10 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
-import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
-import OSR.Toolkit.BranchCutShapes
-public import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules025To052ByExpansion
-public import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules026To054OfXSquared
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
+public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules025To052
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules025To052ByExpansion
+import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules026To054OfXSquared
 
 @[expose] public section
 

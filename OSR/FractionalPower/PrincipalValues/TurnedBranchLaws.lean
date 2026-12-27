@@ -3,9 +3,8 @@ module
 public import OSR.FractionalPower.PrincipalValues.TurnedBranch
 public import OSR.Toolkit.EllipticRoot
 public import OSR.Toolkit.ExponentialBase
-public import OSR.Toolkit.SquareRootCalc
 public import OSR.Toolkit.SignCalc
-import OSR.FractionalPower.PrincipalValues.OffTurnedCut
+public import OSR.Toolkit.SquareRootCalc
 import Mathlib.Analysis.Real.Pi.Bounds
 
 @[expose] public section
@@ -67,7 +66,7 @@ private theorem exists_real_of_lt {c : ℂ} (h : FieldInterpretation.complex.lt 
 
 private theorem two_is_integer : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by norm_num)
 
-private theorem offCut_real (h0 : 0 < δ) (h1 : δ < 1) {r : ℝ} (hr : 0 < r) : (r : ℂ) * turn δ ∈ Complex.slitPlane := by
+private theorem off_cut_real (h0 : 0 < δ) (h1 : δ < 1) {r : ℝ} (hr : 0 < r) : (r : ℂ) * turn δ ∈ Complex.slitPlane := by
   rw [mul_turn_mem_slitPlane_iff (Complex.ofReal_ne_zero.2 hr.ne'), turnedLog_ofReal h0 h1 hr, Complex.ofReal_im]
   linarith [Real.pi_pos]
 
@@ -94,7 +93,7 @@ theorem SquareRootLaws.turned (h0 : 0 < δ) (h1 : δ < 1) : SquareRootLaws (Fiel
     rw [turnedPower_eq_exp h, turnedPower_eq_exp h, ← Complex.exp_neg]
     congr 2; ring
   · obtain ⟨r, hr, rfl⟩ := exists_real_of_lt hc
-    refine ⟨⟨two_is_integer, .inl (offCut_real h0 h1 hr)⟩, ?_⟩
+    refine ⟨⟨two_is_integer, .inl (off_cut_real h0 h1 hr)⟩, ?_⟩
     change turnedPower δ (r : ℂ) 2⁻¹ ≠ 0
     rw [root_real h0 h1 hr]
     exact Complex.ofReal_ne_zero.2 (Real.sqrt_pos.2 hr).ne'
@@ -102,7 +101,7 @@ theorem SquareRootLaws.turned (h0 : 0 < δ) (h1 : δ < 1) : SquareRootLaws (Fiel
     have hp := Real.pi_pos
     refine ⟨⟨two_is_integer, .inl ?_⟩, ?_⟩
     · change ((Real.pi : ℂ) * (r : ℂ)) * turn δ ∈ _
-      rw [← Complex.ofReal_mul]; exact offCut_real h0 h1 (mul_pos hp hr)
+      rw [← Complex.ofReal_mul]; exact off_cut_real h0 h1 (mul_pos hp hr)
     · change turnedPower δ ((Real.pi : ℂ) * (r : ℂ)) 2⁻¹ = turnedPower δ (Real.pi : ℂ) 2⁻¹ * turnedPower δ (r : ℂ) 2⁻¹
       rw [← Complex.ofReal_mul, root_real h0 h1 (mul_pos hp hr), root_real h0 h1 hp, root_real h0 h1 hr, Real.sqrt_mul hp.le,
         Complex.ofReal_mul]

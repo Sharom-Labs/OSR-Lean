@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Transfer
+public import OSR.FractionalPower.PrincipalValues.Laws
 import OSR.Toolkit.BranchCuts
 
 @[expose] public section
@@ -9,7 +9,7 @@ import OSR.Toolkit.BranchCuts
 # Thin branch cuts when constants have principal values
 
 The listed cuts are thin because their expressions are not constant in `x`.  This has nothing to do with the roots of constants
-in the integrand, so they can be dropped: `cutsAreThin_of_parts` derives the first half of
+in the integrand, so they can be dropped: `cuts_are_thin_of_parts` derives the first half of
 `CalculusRule.HoldsOnDomainOffBranchCuts` from `BranchCutsAreThin` for the parts of the integrand that have no root of a
 constant (`CalculusRule.partsWithoutConstantBases`).  For most rules `branchCutsAreThin_of_moves (by decide)` proves that.
 -/
@@ -134,7 +134,7 @@ theorem hasValueOffCuts_undefinedOnBranchCutsOf {V : List String} {ρ : String �
     · exact .inl h2
 
 /-- **The cuts stay thin when constants have principal values.** -/
-theorem cutsAreThin_of_parts {r : CalculusRule} {es : List Expr}
+theorem cuts_are_thin_of_parts {r : CalculusRule} {es : List Expr}
     (h : BranchCutsAreThin J Q r.x r.conditionsWithoutConstantBases r.partsWithoutConstantBases es) (env : String → ℂ)
     (hc : ∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues J Q .complex env c) (t : ℂ)
     (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex r.varyingVariables (Function.update env r.x v) r.body) :

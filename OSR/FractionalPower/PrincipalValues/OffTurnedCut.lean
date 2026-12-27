@@ -1,7 +1,7 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.PrincipalValues.TurnedBranch
-public import OSR.FractionalPower.PrincipalValues.Laws
 
 @[expose] public section
 

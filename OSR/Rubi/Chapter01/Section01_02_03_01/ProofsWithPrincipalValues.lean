@@ -1,9 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
-import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
-import OSR.Toolkit.BranchCutShapes
-public import OSR.Rubi.Chapter01.Section01_02_03_01.ProofsRule007OneOverTrinomialExpansion
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedRule007
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.Rubi.Chapter01.Section01_02_03_01.ProofsRule007OneOverTrinomialExpansion
 
 @[expose] public section
 

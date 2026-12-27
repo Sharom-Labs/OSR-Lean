@@ -1,11 +1,13 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
-import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
-import OSR.Toolkit.BranchCutShapes
-public import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsRule032BinomialPowerOverTrinomialExpansion
-public import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsRules018To022OfBinomialByExpansion
-public import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsRules024To033OfBinomialByExpansion
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRule032
+public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To021WithPowersOfBinomial
+public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules024To033
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsRule032BinomialPowerOverTrinomialExpansion
+import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsRules018To022OfBinomialByExpansion
+import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsRules024To033OfBinomialByExpansion
 
 @[expose] public section
 

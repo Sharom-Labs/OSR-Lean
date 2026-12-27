@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.CoveredCuts
-import OSR.FractionalPower.PrincipalValues.RootAsParameter
 import OSR.FractionalPower.PrincipalValues.VaryingPowers
 
 @[expose] public section
@@ -131,7 +130,7 @@ theorem mem_slitPlane_or_eventually_eq_zero_of_isRadicandIn
   · cases h
 
 /-- What the check of a logarithm, root, or power gives. -/
-theorem eventually_isOff {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ)
+theorem eventually_is_off {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ)
     (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {q : Expr}
     (hq : q.isCoveredBy x holes F.branchedParts = true) :
     (∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ v in 𝓝 t, IsOffTurnedCut E δ (ρ v) q) ∧
@@ -241,10 +240,10 @@ theorem eventually_turned_eq {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHol
   rw [List.all_eq_true] at hc
   have h1 : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ v in 𝓝 t, ∀ q ∈ e.branchedParts, IsOffTurnedCut E δ (ρ v) q := by
     refine ((Set.Finite.eventually_all (List.finite_toSet e.branchedParts)).2 fun q hq =>
-      (eventually_isOff hρ hF (hc q hq)).1).mono fun δ h => ?_
+      (eventually_is_off hρ hF (hc q hq)).1).mono fun δ h => ?_
     exact (Set.Finite.eventually_all (List.finite_toSet e.branchedParts)).2 h
   have h2 : ∀ᶠ v in 𝓝 t, ∀ q ∈ e.branchedParts, IsOffPrincipalCut J Q (x :: holes) (ρ v) q :=
-    (Set.Finite.eventually_all (List.finite_toSet e.branchedParts)).2 fun q hq => (eventually_isOff hρ hF (hc q hq)).2
+    (Set.Finite.eventually_all (List.finite_toSet e.branchedParts)).2 fun q hq => (eventually_is_off hρ hF (hc q hq)).2
   filter_upwards [h1, self_mem_nhdsWithin] with δ h1 h0
   filter_upwards [h1, h2] with v h1 h2
   obtain ⟨a, b, -⟩ := turned_value_and_domain h0 (ρ v) e hb h1

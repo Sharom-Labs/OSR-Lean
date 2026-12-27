@@ -1,8 +1,8 @@
 module
 
 public import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.SubstitutionRule
 import Mathlib.Analysis.Real.Pi.Bounds
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 
