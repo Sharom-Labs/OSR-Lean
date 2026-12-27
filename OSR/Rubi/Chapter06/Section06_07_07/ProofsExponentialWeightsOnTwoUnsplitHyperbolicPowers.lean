@@ -1,9 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules037To044AndUnreleasedRules043To044
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules046To048
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
+import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 
@@ -126,15 +127,34 @@ theorem rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCo
   ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.heads], fun E _ =>
     rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
-open OSR.Calculus in
-/-- `rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBasesWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.withConstantsOffCut with id := "integration.rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBasesWithConstantsOffCut" }
 
-/-- The heads of `rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBasesWithConstantsOffCut`. -/
-noncomputable def rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBasesWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.heads
-
-theorem rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBasesWithConstantsOffCut_holds_complex : OSR.Rubi.rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBasesWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBasesWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.heads]) rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases_holds_off_all_cuts
+theorem rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases_holds_complex :
+    rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.HoldsForAllExponentsWithHeads rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.heads .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.heads], fun E _ => by
+    refine ⟨(fun h => absurd rfl h), ?_, ?_⟩
+    · intro _ _ _ _ e he
+      cases he
+    · intro env _ t hF
+      have L := InterpretationLaws.complexWithHeads E
+      have hd : ∀ v, HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.varyingVariables
+          (Function.update env "x" v) rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.body →
+          HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.varyingVariables
+            (Function.update env "x" v) (rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.integrals.head!).2 := by
+        intro v hv
+        simp [-neg_add_rev, rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases, rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewriting, CalculusRule.varyingVariables,
+          CalculusRule.residualIntegralHoles, HasValueOffCuts, Expr.variesWith, Expr.varList, evalWithPowers, L.pow.pow_neg_one, L.fn.sinh_def, L.fn.cosh_def,
+          fun u => (hyperbolic_values_from_exponentials L u).1,
+          fun u => (hyperbolic_values_from_exponentials L u).2] at hv ⊢
+        tauto
+      refine ⟨fun i hi => ?_, fun Φ hΦ => ?_⟩
+      · change i ∈ rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.integrals at hi
+        have hi' : i = rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.integrals.head! := by simpa [rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases] using hi
+        rw [hi']
+        exact hF.mono hd
+      · refine ⟨.of_forall fun _ => trivial, ?_⟩
+        have h := hΦ rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases.integrals.head! (by simp [rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases])
+        simpa [-neg_add_rev, rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases, rubi06_07_07Rule048ExpOfFunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewriting, evalWithPowers, L.pow.pow_neg_one, assignmentWithIntegralValues, undefinedAtZerosOf, undefinedOnBranchCutsOf,
+          fun u => (hyperbolic_values_from_exponentials L u).1,
+          fun u => (hyperbolic_values_from_exponentials L u).2] using h⟩
 
 end OSR.Rubi

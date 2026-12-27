@@ -1,10 +1,14 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules051To096WithHyperbolicFunctionsOfOtherArguments
 public import OSR.Toolkit.MiscellaneousHyperbolic
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
@@ -483,16 +487,13 @@ theorem rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting_holds
   exact Section06_07_09.ruleProductOfSinhPowersToDoubleAngle_holdsOffAllCuts FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex
 
-open OSR.Calculus in
-/-- `rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting.withConstantsOffCut with id := "integration.rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingWithConstantsOffCut" }
 
-/-- The heads of `rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingWithConstantsOffCut`. -/
-noncomputable def rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingWithConstantsOffCut_holds_complex : OSR.Rubi.rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewritingWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting_holds_off_all_cuts
+theorem rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting_holds_complex :
+    rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 =>
+    Section06_07_09.ruleProductOfSinhPowersToDoubleAngle_holdsOffAllCuts _ _
+      (PowerDerivativeLaws.turned _ δ) (InterpretationLaws.turned_of_pos _ h0 h1).fn
+      (PowerAlgebraLaws.turned _ (by linarith [Real.pi_gt_three]) (by linarith [Real.pi_gt_three]))
 
 omit [CharZero 𝕜] in
 /-- 6.7.9 #56: rewriting as another integral. -/
@@ -543,16 +544,13 @@ theorem rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting_holds
   exact Section06_07_09.ruleProductOfCoshPowersToDoubleAngle_holdsOffAllCuts FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
     PowerAlgebraLaws.complex
 
-open OSR.Calculus in
-/-- `rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting.withConstantsOffCut with id := "integration.rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingWithConstantsOffCut" }
 
-/-- The heads of `rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingWithConstantsOffCut`. -/
-noncomputable def rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingWithConstantsOffCut_holds_complex : OSR.Rubi.rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewritingWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting_holds_off_all_cuts
+theorem rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting_holds_complex :
+    rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 =>
+    Section06_07_09.ruleProductOfCoshPowersToDoubleAngle_holdsOffAllCuts _ _
+      (PowerDerivativeLaws.turned _ δ) (InterpretationLaws.turned_of_pos _ h0 h1).fn
+      (PowerAlgebraLaws.turned _ (by linarith [Real.pi_gt_three]) (by linarith [Real.pi_gt_three]))
 
 end
 
