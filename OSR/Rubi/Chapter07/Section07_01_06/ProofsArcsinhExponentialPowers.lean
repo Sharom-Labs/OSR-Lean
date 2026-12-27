@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter07.Section07_01_06.StatedRules019To021AndUnreleasedRule021
 import OSR.Rubi.Chapter07.InverseHyperbolicExpPowers
+import OSR.Toolkit.ExponentialInverseHyperbolic
 import OSR.Toolkit.LinearCombinationFunctions
 
 @[expose] public section

@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter07.Section07_05_02.StatedRules001To032
 import OSR.FractionalPower.ComplexArccosh
 import OSR.Rubi.Chapter07.InverseHyperbolicExpPowers
+import OSR.Toolkit.ExponentialInverseHyperbolic
 
 @[expose] public section
 
