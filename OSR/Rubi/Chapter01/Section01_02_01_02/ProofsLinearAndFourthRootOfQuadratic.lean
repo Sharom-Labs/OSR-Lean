@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To088AndUnreleasedRules129To137AndVersion4_16Rules001To128
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower -- shake: keep (proof discovery)
@@ -141,6 +142,27 @@ theorem rubi01_02_01_02Version4_16Rule068OneOverProductOfLinearAndFourthRootOfQu
   have s3 : 0 < √3 := by positivity
   refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
     (P := PowerExtension.complexWithHeads .none) (fun s => if s = "a" then -1 else if s = "c" then 2 else 1) (1 + ((√3 : ℝ) : ℂ)) (rubi01_02_01_02Version4_16Rule068OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_instance_complex .none).1 (rubi01_02_01_02Version4_16Rule068OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_instance_complex .none).2 fun h => ?_
+  dsimp only [rubi01_02_01_02Version4_16Rule068OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedForm] at h
+  read_rule at h
+  simp only [pr, pn, toInt, complexWithHeads_powDefined_fourth_iff, sq, sr, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff,
+    exists_int_eq_two_iff, inv_four_int_or_iff, Complex.cpow_neg_one, Complex.cpow_two, one_mul, or_self, true_and, true_or] at h
+  refine h.1.2.1.2.2 ?_
+  have e : ComplexFunctions.sqrt (-1 + -1 * 2 * (1 + ((√3 : ℝ) : ℂ)) ^ 2 * (-1)⁻¹) = ((2 + √3 : ℝ) : ℂ) := by
+    rw [show (-1 : ℂ) + -1 * 2 * (1 + ((√3 : ℝ) : ℂ)) ^ 2 * (-1)⁻¹ = (((2 + √3) ^ 2 : ℝ) : ℂ) by
+      rw [show (2 + √3) ^ 2 = -1 + 2 * (1 + √3) ^ 2 by linear_combination -h3]; push_cast; norm_num,
+      complex_sqrt_ofReal (by positivity), Real.sqrt_sq (by positivity)]
+  rw [e]
+  push_cast
+  norm_num
+  ring
+
+theorem rubi01_02_01_02Version4_16Rule068OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_02_01_02Version4_16Rule068OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).ln u = Complex.log u := fun _ => rfl
+  have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).lnDefined u ↔ u ≠ 0 := fun _ => .rfl
+  have h3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have s3 : 0 < √3 := by positivity
+  refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "a" then -1 else if s = "c" then 2 else 1) (by constants_off_cuts [rubi01_02_01_02Version4_16Rule068OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedForm]) (1 + ((√3 : ℝ) : ℂ)) (rubi01_02_01_02Version4_16Rule068OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_instance_complex .none).1 (rubi01_02_01_02Version4_16Rule068OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_instance_complex .none).2 fun h => ?_
   dsimp only [rubi01_02_01_02Version4_16Rule068OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedForm] at h
   read_rule at h
   simp only [pr, pn, toInt, complexWithHeads_powDefined_fourth_iff, sq, sr, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff,

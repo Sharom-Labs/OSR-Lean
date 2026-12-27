@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051
 public import OSR.Toolkit.RootsOfMonomialPowers
 import OSR.Toolkit.BranchCutListedExpressions
@@ -443,6 +444,29 @@ theorem rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariable_not_hold
       .inr ⟨L.alg.ne_zero _ _ h2, 1, by simp⟩
     exact ⟨⟨h1, h2⟩, h3⟩
 
+theorem rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariable_not_holds_with_principal_values : ¬rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariable.HoldsWithPrincipalValuesWithHeads rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariable.heads .complex := fun h => by
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have hD : DenominatorHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation E) := hE Heads.denominator (by simp [rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariable.heads]) _ rfl
+  refine new_variable_defined_at (x := "x") h ⟨rfl, rfl, rfl⟩ rfl rfl hE rfl rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariableSample (by constants_off_cuts [rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariable, rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariableSample, rubi01_01_03_01Rule054BinomialPowerSubstitution]) (-1) (fun k hk => ?_) ?_
+    (not_definedWithPowers_rootThroughDenominator hD (by simp [rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariable, rubi01_01_03_01Rule054BinomialPowerSubstitution, rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariableSample]) (by simp [rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariable, rubi01_01_03_01Rule054BinomialPowerSubstitution]))
+  · simp only [rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk
+    rcases hk with rfl | rfl | rfl
+    · exact ⟨trivial, 1 / 2, by simp [rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariableSample, evalWithPowers]⟩
+    · simp [rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariableSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.toInt?_eq]
+      exact fun k => two_inv_ne_int k
+    · simp [rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariableSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
+      exact complexWithHeads_zero_lt_one _
+  · have h1 : ContinuousAt (fun v : ℂ => v ^ 2) (-1) := by fun_prop
+    filter_upwards [isOpen_ne.mem_nhds (by norm_num : (-1 : ℂ) ≠ 0), h1.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.one_mem_slitPlane]))] with v v0 hv
+    have L := InterpretationLaws.complexWithHeads E
+    simp [rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariable, rubi01_01_03_01Rule054BinomialPowerSubstitution, rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariableSample, DefinedWithPowers, evalWithPowers]
+    have e2 : (PowerExtension.complexWithHeads E).pow v 2 = v ^ 2 := Complex.cpow_ofNat v 2
+    have h1 : (PowerExtension.complexWithHeads E).powDefined v 2 := .inr ⟨v0, 2, by norm_num⟩
+    have h2 : (PowerExtension.complexWithHeads E).powDefined ((PowerExtension.complexWithHeads E).pow v 2) 2⁻¹ := .inl (by rw [e2]; exact hv)
+    have h3 : (PowerExtension.complexWithHeads E).powDefined ((PowerExtension.complexWithHeads E).pow ((PowerExtension.complexWithHeads E).pow v 2) 2⁻¹) 1 :=
+      .inr ⟨L.alg.ne_zero _ _ h2, 1, by simp⟩
+    exact ⟨⟨h1, h2⟩, h3⟩
+
 /-- Over ℝ on `x > 0`: every `q`. For an even `q` the integrand also has a value for `x < 0`, where `x^(1/k)` has none. -/
 def rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariable : CalculusRule := { rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitution with
   id := rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitution.id ++ "PositiveVariable"
@@ -499,6 +523,29 @@ theorem rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariabl
   have hD : DenominatorHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation E) := hE Heads.denominator (by simp [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariable.heads]) _ rfl
   refine not_substitutionHoldsForAllExponents_of_variable_undefined rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariableSample (-1) (fun k hk => ?_) ?_
     (not_definedWithPowers_rootThroughDenominator hD (by simp [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariable, rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitution, rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariableSample]) (by simp [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariable, rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitution])) (substitutionHolds_of_admits_complex hE ⟨rfl, rfl, rfl⟩ h)
+  · simp only [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk
+    rcases hk with rfl | rfl | rfl
+    · exact ⟨trivial, 1 / 2, by simp [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariableSample, evalWithPowers]⟩
+    · simp [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariableSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.toInt?_eq]
+      exact fun k => two_inv_ne_int k
+    · simp [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariableSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
+      exact complexWithHeads_zero_lt_one _
+  · have h1 : ContinuousAt (fun v : ℂ => v ^ 2) (-1) := by fun_prop
+    filter_upwards [isOpen_ne.mem_nhds (by norm_num : (-1 : ℂ) ≠ 0), h1.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.one_mem_slitPlane]))] with v v0 hv
+    have L := InterpretationLaws.complexWithHeads E
+    simp [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariable, rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitution, rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariableSample, DefinedWithPowers, evalWithPowers]
+    have e2 : (PowerExtension.complexWithHeads E).pow v 2 = v ^ 2 := Complex.cpow_ofNat v 2
+    have h1 : (PowerExtension.complexWithHeads E).powDefined v 2 := .inr ⟨v0, 2, by norm_num⟩
+    have h2 : (PowerExtension.complexWithHeads E).powDefined ((PowerExtension.complexWithHeads E).pow v 2) 2⁻¹ := .inl (by rw [e2]; exact hv)
+    have h3 : (PowerExtension.complexWithHeads E).powDefined ((PowerExtension.complexWithHeads E).pow ((PowerExtension.complexWithHeads E).pow v 2) 2⁻¹) 1 :=
+      .inr ⟨L.alg.ne_zero _ _ h2, 1, by simp⟩
+    exact ⟨⟨h1, h2⟩, h3⟩
+
+theorem rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariable_not_holds_with_principal_values : ¬rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariable.HoldsWithPrincipalValuesWithHeads rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariable.heads .complex := fun h => by
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have hD : DenominatorHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation E) := hE Heads.denominator (by simp [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariable.heads]) _ rfl
+  refine new_variable_defined_at (x := "x") h ⟨rfl, rfl, rfl⟩ rfl rfl hE rfl rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariableSample (by constants_off_cuts [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariable, rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariableSample, rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitution]) (-1) (fun k hk => ?_) ?_
+    (not_definedWithPowers_rootThroughDenominator hD (by simp [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariable, rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitution, rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariableSample]) (by simp [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariable, rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitution]))
   · simp only [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk
     rcases hk with rfl | rfl | rfl
     · exact ⟨trivial, 1 / 2, by simp [rubi01_01_03_01UnreleasedRule065BinomialPowerSubstitutionPositiveVariableSample, evalWithPowers]⟩

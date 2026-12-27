@@ -102,16 +102,16 @@ theorem antiderivative_of_constants_off_cuts (hs : r.shape = .antideriv)
     hasValueOffCuts_of_definedWithPowers (PrincipalValueLaws.complexWithHeads E) _)).imp_left fun h =>
       h.mono fun v => definedWithPowers_of_constantsAreOffCuts hK (update_eq v) (List.mem_cons_self ..)
 
-/-- The older statement of a rule with new integrals, for these parameters. -/
-theorem reduction_of_constants_off_cuts (hs : r.shape = .antiderivRec)
-    (h : r.HoldsOnDomain J Q (HasValueOffCuts J Q .complex r.varyingVariables) (ConditionHoldsWithPrincipalValues J Q .complex) r.body)
+/-- The older statement of a rule with new integrals, for these parameters and an integrand `F`. -/
+theorem reduction_of_constants_off_cuts {F : Expr} (hs : r.shape = .antiderivRec)
+    (h : r.HoldsOnDomain J Q (HasValueOffCuts J Q .complex r.varyingVariables) (ConditionHoldsWithPrincipalValues J Q .complex) F)
     (hK : r.ConstantsAreOffCuts E env) (hc : ∀ c ∈ r.conditions, ConditionHoldsWithPowers J Q env c) (t : ℂ)
-    (hF : ∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (Function.update env r.x v) r.body) :
+    (hF : ∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (Function.update env r.x v) F) :
     (∀ i ∈ r.integrals, ∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (Function.update env r.x v) i.2) ∧
       ∀ Φ : String → ℂ → ℂ, (∀ i ∈ r.integrals, HasDerivAt (Φ i.1) (evalWithPowers J Q (Function.update env r.x t) i.2) t) →
         (∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (assignmentWithIntegralValues env (r.integrals.map (·.1)) Φ r.x v) r.result) ∧
           HasDerivAt (fun v => evalWithPowers J Q (assignmentWithIntegralValues env (r.integrals.map (·.1)) Φ r.x v) r.result)
-            (evalWithPowers J Q (Function.update env r.x t) r.body) t := by
+            (evalWithPowers J Q (Function.update env r.x t) F) t := by
   unfold CalculusRule.HoldsOnDomain at h
   simp only [hs] at h
   obtain ⟨h1, h2⟩ := h env (conditions_hold_with_principal_values hK hc) t (hF.mono fun _ =>

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRules001To065
 import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.FractionalPower.WithExt
@@ -183,6 +184,20 @@ theorem rubi01_01_02_04Rule014XOverProductOfFourthRootOfQuadraticBinomialAndQuad
   rw [e, Complex.ofReal_mem_slitPlane] at h
   linarith [one_le_two_mul_inv_sqrt_two]
 
+theorem rubi01_01_02_04Rule014XOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_02_04Rule014XOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "c" then 2 else 1) (by constants_off_cuts [rubi01_01_02_04Rule014XOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]) 0 (rubi01_01_02_04Rule014XOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_instance_complex .none).1 (rubi01_01_02_04Rule014XOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_instance_complex .none).2 fun h => ?_
+  dsimp only [rubi01_01_02_04Rule014XOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm] at h
+  read_rule at h
+  replace h := h.2.2.2.2
+  simp only [pr, sq, Complex.cpow_neg_one, Complex.cpow_two] at h
+  have e : 1 - (((1 : ℂ) ^ (4⁻¹ : ℂ)) ^ 2 + ComplexFunctions.sqrt (1 + 1 * 0 ^ 2)) * (ComplexFunctions.sqrt 2 * 1 ^ (4⁻¹ : ℂ) * (1 + 1 * 0 ^ 2) ^ (1 * 4⁻¹ : ℂ))⁻¹ =
+      ((1 - 2 * (√2)⁻¹ : ℝ) : ℂ) := by
+    rw [complex_sqrt_two_eq_ofReal_sqrt_two]
+    norm_num [ComplexFunctions.sqrt]
+  rw [e, Complex.ofReal_mem_slitPlane] at h
+  linarith [one_le_two_mul_inv_sqrt_two]
+
 /-- Keep the printed expression and leave out the cuts of its inverse functions. -/
 def rubi01_01_02_04Rule016XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate : CalculusRule := { rubi01_01_02_04Rule016XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm with
   id := rubi01_01_02_04Rule016XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm.id ++ "AwayFromBranchCutsNondegenerate"
@@ -305,6 +320,13 @@ theorem rubi01_01_02_04Rule016XSquaredOverProductOfQuadraticBinomialToThreeFourt
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
     (P := PowerExtension.complexWithHeads .none) (fun s => if s = "c" then 2 else 1) 0 (rubi01_01_02_04Rule016XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm_instance_complex .none).1 (rubi01_01_02_04Rule016XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm_instance_complex .none).2 fun h => ?_
+  dsimp only [rubi01_01_02_04Rule016XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm] at h
+  read_rule at h
+  simp only [pn, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, mul_zero, zero_mul, not_true_eq_false, or_self, and_false, false_and] at h
+
+theorem rubi01_01_02_04Rule016XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_02_04Rule016XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "c" then 2 else 1) (by constants_off_cuts [rubi01_01_02_04Rule016XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm]) 0 (rubi01_01_02_04Rule016XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm_instance_complex .none).1 (rubi01_01_02_04Rule016XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm_instance_complex .none).2 fun h => ?_
   dsimp only [rubi01_01_02_04Rule016XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm] at h
   read_rule at h
   simp only [pn, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, mul_zero, zero_mul, not_true_eq_false, or_self, and_false, false_and] at h
@@ -438,6 +460,24 @@ theorem rubi01_01_02_04Rule017XSquaredOverProductOfQuadraticBinomialToThreeFourt
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
     (P := PowerExtension.complexWithHeads .none) (fun s => if s = "a" then -1 else if s = "c" then -2 else 1) 2 (rubi01_01_02_04Rule017XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm_instance_complex .none).1 (rubi01_01_02_04Rule017XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm_instance_complex .none).2 fun h => ?_
+  dsimp only [rubi01_01_02_04Rule017XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm] at h
+  read_rule at h
+  replace h := h.2.2.2.2
+  simp only [pr, sq, Complex.cpow_neg_one, Complex.cpow_two] at h
+  have e : 1 - (-1 * 1 ^ 2 * (-1 : ℂ)⁻¹) ^ (4⁻¹ : ℂ) * 2 * (ComplexFunctions.sqrt 2 * (-1 + 1 * 2 ^ 2) ^ (1 * 4⁻¹ : ℂ))⁻¹ =
+      ((1 - 2 * (√2 * 3 ^ (4⁻¹ : ℝ))⁻¹ : ℝ) : ℂ) := by
+    have h3 : (-1 + 1 * 2 ^ 2 : ℂ) ^ (1 * 4⁻¹ : ℂ) = ((3 ^ (4⁻¹ : ℝ) : ℝ) : ℂ) := by
+      rw [Complex.ofReal_cpow (by norm_num)]
+      norm_num
+    rw [complex_sqrt_two_eq_ofReal_sqrt_two, h3]
+    norm_num
+  change _ - _ ∈ Complex.slitPlane at h
+  rw [e, Complex.ofReal_mem_slitPlane] at h
+  linarith [one_le_two_mul_inv_sqrt_two_mul_fourth_root]
+
+theorem rubi01_01_02_04Rule017XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_02_04Rule017XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "a" then -1 else if s = "c" then -2 else 1) (by constants_off_cuts [rubi01_01_02_04Rule017XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm]) 2 (rubi01_01_02_04Rule017XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm_instance_complex .none).1 (rubi01_01_02_04Rule017XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm_instance_complex .none).2 fun h => ?_
   dsimp only [rubi01_01_02_04Rule017XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedForm] at h
   read_rule at h
   replace h := h.2.2.2.2

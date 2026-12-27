@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 public import OSR.Rubi.Chapter03.Section03_04.StatedRules002To040
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowerOfPower
@@ -163,6 +164,32 @@ theorem rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution
     have h2 : (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined ((PowerExtension.complexWithHeads (functionsEqualOne ℂ)).pow Complex.I 2) (2⁻¹ + -1) := by simp only [h]
     exact not_powDefined_I_sq (L.pow.defined_of_eq_add_int 1 h2 (by norm_num))
 
+theorem rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable_not_holds_with_principal_values : ¬rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable.HoldsWithPrincipalValuesWithHeads rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable.heads .complex := fun h => by
+  have L := InterpretationLaws.complexWithHeads (functionsEqualOne ℂ)
+  refine new_integrand_defined_at (x := "x") (E := functionsEqualOne ℂ) h ⟨rfl, rfl, rfl⟩ rfl rfl (by simp [HeadInterpretation.Admits, rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable.heads]) rfl rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionSquareSample (by constants_off_cuts [rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable, rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionSquareSample, rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution]) Complex.I (fun k hk => ?_) ?_ (fun h => ?_)
+  · simp only [rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk
+    have l1 : (FieldInterpretation.complex.withHeadInterpretation (functionsEqualOne ℂ)).lt 0 1 := ⟨by simp, by simp, by simp⟩
+    rcases hk with rfl | rfl | rfl | rfl <;> norm_num [rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionSquareSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, l1]
+  · filter_upwards [isOpen_ne.mem_nhds Complex.I_ne_zero] with v hv
+    refine (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 ?_
+    simp only [rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable, rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution]
+    read_rule
+    have k : ∀ j : ℤ, (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined v j := fun j => .inr ⟨hv, j, rfl⟩
+    have k0 := k 0
+    have k1 := k 1
+    have k2 := k 2
+    have k5 : (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined 1 1 := .inr ⟨one_ne_zero, 1, by simp⟩
+    push_cast at k0 k1 k2
+    have k8 : ∀ z : ℂ, (FieldInterpretation.complex.withHeadInterpretation (functionsEqualOne ℂ)).lnDefined z ↔ z ≠ 0 := fun _ => Iff.rfl
+    have k9 : (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).pow 1 1 = 1 := show (1 : ℂ) ^ (1 : ℂ) = 1 from Complex.one_cpow 1
+    simp [rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionSquareSample, k0, k1, k2, k5, k8, k9]
+  · have h := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h
+    rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1] at h
+    read_rule at h
+    simp [rubi03_04Rule009XPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionSquareSample] at h
+    have h2 : (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined ((PowerExtension.complexWithHeads (functionsEqualOne ℂ)).pow Complex.I 2) (2⁻¹ + -1) := by simp only [h]
+    exact not_powDefined_I_sq (L.pow.defined_of_eq_add_int 1 h2 (by norm_num))
+
 /-- The rule for an integrand that may leave points out, where `y^s = x^(n s)` for `y = x^n` and the exponent `s` of the new integrand. -/
 theorem rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution_holds_of_power_of_power {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
     {cs : List Condition} {F' : Expr} (Q : (String → 𝕜) → Prop) (hF' : ∀ ρ, DefinedWithPowers I P ρ F' → TermIsDefined I P ρ rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution.body ∧ Q ρ)
@@ -280,6 +307,32 @@ def rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPow
 theorem rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable_not_holds_complex : ¬rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable.heads .complex := fun h => by
   have L := InterpretationLaws.complexWithHeads (functionsEqualOne ℂ)
   refine not_substitutionHoldsForAllExponents_of_new_integrand_undefined (x := "x") rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionSquareSample Complex.I (fun k hk => ?_) ?_ (fun h => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)
+  · simp only [rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk
+    have l1 : (FieldInterpretation.complex.withHeadInterpretation (functionsEqualOne ℂ)).lt 0 1 := ⟨by simp, by simp, by simp⟩
+    rcases hk with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num [rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionSquareSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, l1]
+  · filter_upwards [isOpen_ne.mem_nhds Complex.I_ne_zero] with v hv
+    refine (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 ?_
+    simp only [rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable, rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution]
+    read_rule
+    have k : ∀ j : ℤ, (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined v j := fun j => .inr ⟨hv, j, rfl⟩
+    have k0 := k 0
+    have k1 := k 1
+    have k2 := k 2
+    have k5 : (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined 1 1 := .inr ⟨one_ne_zero, 1, by simp⟩
+    push_cast at k0 k1 k2
+    have k8 : ∀ z : ℂ, (FieldInterpretation.complex.withHeadInterpretation (functionsEqualOne ℂ)).lnDefined z ↔ z ≠ 0 := fun _ => Iff.rfl
+    have k9 : (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).pow 1 1 = 1 := show (1 : ℂ) ^ (1 : ℂ) = 1 from Complex.one_cpow 1
+    simp [rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionSquareSample, k0, k1, k2, k5, k8, k9]
+  · have h := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h
+    rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1] at h
+    read_rule at h
+    simp [rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionSquareSample] at h
+    have h2 : (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined ((PowerExtension.complexWithHeads (functionsEqualOne ℂ)).pow Complex.I 2) (2⁻¹ + -1) := by simp only [h]
+    exact not_powDefined_I_sq (L.pow.defined_of_eq_add_int 1 h2 (by norm_num))
+
+theorem rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable_not_holds_with_principal_values : ¬rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable.HoldsWithPrincipalValuesWithHeads rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable.heads .complex := fun h => by
+  have L := InterpretationLaws.complexWithHeads (functionsEqualOne ℂ)
+  refine new_integrand_defined_at (x := "x") (E := functionsEqualOne ℂ) h ⟨rfl, rfl, rfl⟩ rfl rfl (by simp [HeadInterpretation.Admits, rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable.heads]) rfl rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionSquareSample (by constants_off_cuts [rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable, rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionSquareSample, rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitution]) Complex.I (fun k hk => ?_) ?_ (fun h => ?_)
   · simp only [rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk
     have l1 : (FieldInterpretation.complex.withHeadInterpretation (functionsEqualOne ℂ)).lt 0 1 := ⟨by simp, by simp, by simp⟩
     rcases hk with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num [rubi03_04Rule030XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfBinomialPowerSubstitutionSquareSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, l1]

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To088AndUnreleasedRules129To137AndVersion4_16Rules001To128
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_04.StatedRules001To041
@@ -164,6 +165,24 @@ theorem rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewritingNondege
   simp [rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewritingNondegenerate, rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewriting, DefinedWithPowers, evalWithPowers,
       PowerExtension.complex, FieldInterpretation.complex, Function.update, env] at hI
 
+theorem rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewritingNondegenerate_not_holds_with_principal_values :
+    ¬rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewritingNondegenerate.HoldsWithPrincipalValues .complex := by
+  intro h
+  let env : String → ℂ := fun s => if s = "a" ∨ s = "d" ∨ s = "g" then 1 else 0
+  have hcs : ∀ c ∈ rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewritingNondegenerate.conditions,
+      ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c := by
+    simp [rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewritingNondegenerate, rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      PowerExtension.complex, FieldInterpretation.complex, env]
+    exact ⟨⟨2, Toolkit.intValue_two_of_field, by norm_num⟩, 0, (intValue?_eq_some_iff _ _).2 (by simp)⟩
+  have hF : ∀ᶠ v in 𝓝 (1 : ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex
+      (Function.update env "x" v) rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewritingNondegenerate.body := by
+    simp [rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewritingNondegenerate, rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewriting, DefinedWithPowers, evalWithPowers,
+      PowerExtension.complex, FieldInterpretation.complex, Function.update, env]
+    filter_upwards with v using Or.inl ⟨2, Toolkit.intValue_two_of_field, by norm_num⟩
+  have hI := ((h.reduction_at rfl env (by constants_off_cuts [rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewritingNondegenerate, env, rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewriting]) hcs 1 hF).1 _ List.mem_cons_self).self_of_nhds
+  simp [rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewritingNondegenerate, rubi01_02_01_05Rule003LinearPowerTimesTwoQuadraticPowersRewriting, DefinedWithPowers, evalWithPowers,
+      PowerExtension.complex, FieldInterpretation.complex, Function.update, env] at hI
+
 /-- Release #4 with its nondegeneracy condition: at `a = d = g = 1`, all other constants `0`, the
 integrand is `1`, but the integral contains a power of `0`. -/
 theorem rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingNondegenerate_not_holds_real :
@@ -200,6 +219,24 @@ theorem rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomi
       PowerExtension.complex, FieldInterpretation.complex, Function.update, env]
     filter_upwards with v using Or.inl ⟨2, Toolkit.intValue_two_of_field, by norm_num⟩
   have hI := ((h env hcs 1 hF).1 _ List.mem_cons_self).self_of_nhds
+  simp [rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingNondegenerate, rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting, DefinedWithPowers, evalWithPowers,
+      PowerExtension.complex, FieldInterpretation.complex, Function.update, env] at hI
+
+theorem rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingNondegenerate_not_holds_with_principal_values :
+    ¬rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingNondegenerate.HoldsWithPrincipalValues .complex := by
+  intro h
+  let env : String → ℂ := fun s => if s = "a" ∨ s = "d" ∨ s = "g" then 1 else 0
+  have hcs : ∀ c ∈ rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingNondegenerate.conditions,
+      ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c := by
+    simp [rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingNondegenerate, rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      PowerExtension.complex, FieldInterpretation.complex, env]
+    exact ⟨⟨2, Toolkit.intValue_two_of_field, by norm_num⟩, 0, (intValue?_eq_some_iff _ _).2 (by simp)⟩
+  have hF : ∀ᶠ v in 𝓝 (1 : ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex
+      (Function.update env "x" v) rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingNondegenerate.body := by
+    simp [rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingNondegenerate, rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting, DefinedWithPowers, evalWithPowers,
+      PowerExtension.complex, FieldInterpretation.complex, Function.update, env]
+    filter_upwards with v using Or.inl ⟨2, Toolkit.intValue_two_of_field, by norm_num⟩
+  have hI := ((h.reduction_at rfl env (by constants_off_cuts [rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingNondegenerate, env, rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting]) hcs 1 hF).1 _ List.mem_cons_self).self_of_nhds
   simp [rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingNondegenerate, rubi01_02_01_05Rule004LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting, DefinedWithPowers, evalWithPowers,
       PowerExtension.complex, FieldInterpretation.complex, Function.update, env] at hI
 

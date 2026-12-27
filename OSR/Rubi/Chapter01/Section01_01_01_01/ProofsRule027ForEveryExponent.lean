@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To037AndVersion4_16Rules001To005
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowerVariable
@@ -140,6 +141,33 @@ def rubi01_01_01_01Rule027TwoXPowersSubstitutionSquareSample : String → ℂ :=
 theorem rubi01_01_01_01Rule027TwoXPowersSubstitutionPositiveVariable_not_holds_complex : ¬rubi01_01_01_01Rule027TwoXPowersSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule027TwoXPowersSubstitutionPositiveVariable.heads .complex := fun h => by
   have L := InterpretationLaws.complexWithHeads (functionsEqualOne ℂ)
   refine not_substitutionHoldsForAllExponents_of_new_integrand_undefined (x := "x") rubi01_01_01_01Rule027TwoXPowersSubstitutionSquareSample Complex.I (fun k hk => ?_) ?_ (fun h => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)
+  · simp only [rubi01_01_01_01Rule027TwoXPowersSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk
+    rcases hk with rfl | rfl | rfl <;> norm_num [rubi01_01_01_01Rule027TwoXPowersSubstitutionSquareSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
+    exact .inr ⟨by simp, by simp, by simp⟩
+  · filter_upwards [isOpen_ne.mem_nhds Complex.I_ne_zero] with v hv
+    refine (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 ?_
+    simp only [rubi01_01_01_01Rule027TwoXPowersSubstitutionPositiveVariable, rubi01_01_01_01Rule027TwoXPowersSubstitution]
+    read_rule
+    have k : ∀ j : ℤ, (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined v j := fun j => .inr ⟨hv, j, rfl⟩
+    have k0 := k 0
+    have k1 := k 1
+    have k2 := k 2
+    have k4 := k 4
+    have k5 : (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined 1 1 := .inr ⟨one_ne_zero, 1, by simp⟩
+    push_cast at k0 k1 k2 k4
+    have k6 : ∀ u : ℂ, u ≠ 0 → (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined u 1 := fun u hu => .inr ⟨hu, 1, by simp⟩
+    have k7 := k6 _ (L.alg.ne_zero _ _ k1)
+    have k8 := k6 _ (L.alg.ne_zero _ _ k2)
+    simp [rubi01_01_01_01Rule027TwoXPowersSubstitutionSquareSample, k0, k1, k2, k4, k5, k7, k8]
+  · have h := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h
+    rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1] at h
+    read_rule at h
+    simp [rubi01_01_01_01Rule027TwoXPowersSubstitutionSquareSample] at h
+    exact not_powDefined_I_sq h
+
+theorem rubi01_01_01_01Rule027TwoXPowersSubstitutionPositiveVariable_not_holds_with_principal_values : ¬rubi01_01_01_01Rule027TwoXPowersSubstitutionPositiveVariable.HoldsWithPrincipalValuesWithHeads rubi01_01_01_01Rule027TwoXPowersSubstitutionPositiveVariable.heads .complex := fun h => by
+  have L := InterpretationLaws.complexWithHeads (functionsEqualOne ℂ)
+  refine new_integrand_defined_at (x := "x") (E := functionsEqualOne ℂ) h ⟨rfl, rfl, rfl⟩ rfl rfl (by simp [HeadInterpretation.Admits, rubi01_01_01_01Rule027TwoXPowersSubstitutionPositiveVariable.heads]) rfl rubi01_01_01_01Rule027TwoXPowersSubstitutionSquareSample (by constants_off_cuts [rubi01_01_01_01Rule027TwoXPowersSubstitutionPositiveVariable, rubi01_01_01_01Rule027TwoXPowersSubstitutionSquareSample, rubi01_01_01_01Rule027TwoXPowersSubstitution]) Complex.I (fun k hk => ?_) ?_ (fun h => ?_)
   · simp only [rubi01_01_01_01Rule027TwoXPowersSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk
     rcases hk with rfl | rfl | rfl <;> norm_num [rubi01_01_01_01Rule027TwoXPowersSubstitutionSquareSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
     exact .inr ⟨by simp, by simp, by simp⟩

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRule039
 public import OSR.Toolkit.Hypergeometric2F1Calc
 import OSR.FractionalPower.WithExt
@@ -179,6 +180,30 @@ theorem rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumen
     have h1 : ((2 * k : ℤ) : ℂ) = ((1 : ℤ) : ℂ) := by push_cast; rw [← h]; norm_num
     exact absurd (Int.cast_injective h1) (by omega)
   refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (x := "x") rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOneSample (2 * Complex.I) ?_ ?_ ?_ (h.2 E hE)
+  · simp only [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne, List.forall_mem_cons]
+    norm_num [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOneSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.complexWithHeads, Complex.cpow_neg_one, half, intValue?_eq_some_iff]
+  · have c1 : ContinuousAt (fun v : ℂ => 1 + v ^ 2) (2 * Complex.I) := by fun_prop
+    filter_upwards [c1.eventually_ne (by rw [e2]; norm_num : (1 : ℂ) + (2 * Complex.I) ^ 2 ≠ 0),
+      continuousAt_id.eventually_ne (by simp : id (2 * Complex.I) ≠ 0)] with v h1 h2
+    have h2 : v ≠ 0 := h2
+    simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne, rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm, rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOneSample, DefinedWithPowers, evalWithPowers, K.pow_two]
+    exact ⟨.inr ⟨h2, 0, by simp⟩, .inr ⟨h1, -1, by simp⟩⟩
+  · refine rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts_result_undefined_on_cut K H _ 0 (by simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOneSample]) fun e he => ?_
+    obtain rfl := List.mem_singleton.1 he
+    simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOneSample, evalWithPowers, PowerExtension.complexWithHeads, two, e2, Complex.mem_slitPlane_iff]
+
+theorem rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne_not_holds_with_principal_values : ¬rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne.HoldsWithPrincipalValuesWithHeads rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne.heads .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have H := Hypergeometric2F1DerivativeLaws.complex (l := rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne.heads) (by simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne.heads]) hE
+  have two : ∀ u : ℂ, u ^ (2 : ℂ) = u ^ 2 := fun u => Complex.cpow_ofNat u 2
+  have e2 : (2 * Complex.I) ^ 2 = -4 := by rw [mul_pow, Complex.I_sq]; norm_num
+  have half : ∀ k : ℤ, ((2 : ℂ))⁻¹ ≠ k := fun k h => by
+    have h1 : ((2 * k : ℤ) : ℂ) = ((1 : ℤ) : ℂ) := by push_cast; rw [← h]; norm_num
+    exact absurd (Int.cast_injective h1) (by omega)
+  refine result_defined_at (x := "x") h ⟨rfl, rfl, rfl⟩ hE rfl rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOneSample (by constants_off_cuts [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne, rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOneSample, rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm]) (2 * Complex.I) ?_ ?_ ?_
   · simp only [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne, List.forall_mem_cons]
     norm_num [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOneSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
       PowerExtension.complexWithHeads, Complex.cpow_neg_one, half, intValue?_eq_some_iff]
