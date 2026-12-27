@@ -82,18 +82,18 @@ private theorem quadratic_root_log_argument (E : HeadInterpretation ℂ) (c d t 
   field_simp [hn', hD]
   linear_combination hs - hH
 
-private abbrev QInterp (E : HeadInterpretation ℂ) := FieldInterpretation.complex.withHeadInterpretation E
-private abbrev qroot (E : HeadInterpretation ℂ) (c d v : ℂ) := (QInterp E).root (c + d * v ^ 2) 2
-private abbrev sroot (E : HeadInterpretation ℂ) (b v : ℂ) := (QInterp E).root (b * v ^ 2) 2
+private abbrev qInterp (E : HeadInterpretation ℂ) := FieldInterpretation.complex.withHeadInterpretation E
+private abbrev qroot (E : HeadInterpretation ℂ) (c d v : ℂ) := (qInterp E).root (c + d * v ^ 2) 2
+private abbrev sroot (E : HeadInterpretation ℂ) (b v : ℂ) := (qInterp E).root (b * v ^ 2) 2
 
 private theorem quadratic_root_product_data (E : HeadInterpretation ℂ) {b v : ℂ}
-    (h : (QInterp E).rootDefined (b * v ^ 2) 2) (hn : sroot E b v ≠ 0) : b ≠ 0 ∧ v ≠ 0 := by
+    (h : (qInterp E).rootDefined (b * v ^ 2) 2) (hn : sroot E b v ≠ 0) : b ≠ 0 ∧ v ≠ 0 := by
   have hS := (SquareRootLaws.complex E).sq _ h
   have hq : b * v ^ 2 ≠ 0 := hS ▸ pow_ne_zero _ hn
   exact ⟨left_ne_zero_of_mul hq, fun hv => hq (by simp [hv])⟩
 
 private theorem homogeneous_root_ratio_near (E : HeadInterpretation ℂ) {b t : ℂ}
-    (h : ∀ᶠ v in 𝓝 t, (QInterp E).rootDefined (b * v ^ 2) 2 ∧ sroot E b v ≠ 0) :
+    (h : ∀ᶠ v in 𝓝 t, (qInterp E).rootDefined (b * v ^ 2) 2 ∧ sroot E b v ≠ 0) :
     ∀ᶠ v in 𝓝 t, sroot E b v / v = sroot E b t / t := by
   obtain ⟨hb, ht⟩ := quadratic_root_product_data E h.self_of_nhds.1 h.self_of_nhds.2
   let S := SquareRootLaws.complex E
@@ -105,9 +105,9 @@ private theorem homogeneous_root_ratio_near (E : HeadInterpretation ℂ) {b t : 
   exact eventually_const_of_sq (hS.continuousAt.div continuousAt_id ht) hb hs
 
 private theorem quadratic_root_product_factor (E : HeadInterpretation ℂ) {b c t : ℂ}
-    (h : ∀ᶠ v in 𝓝 t, (QInterp E).rootDefined (b * v ^ 2) 2 ∧ sroot E b v ≠ 0) :
-    HasDerivAt (fun v => v / (sroot E b v * (QInterp E).root c 2)) 0 t := by
-  let H := (QInterp E).root c 2
+    (h : ∀ᶠ v in 𝓝 t, (qInterp E).rootDefined (b * v ^ 2) 2 ∧ sroot E b v ≠ 0) :
+    HasDerivAt (fun v => v / (sroot E b v * (qInterp E).root c 2)) 0 t := by
+  let H := (qInterp E).root c 2
   have ht := (quadratic_root_product_data E h.self_of_nhds.1 h.self_of_nhds.2).2
   have hk := homogeneous_root_ratio_near E h
   refine (hasDerivAt_const t (((sroot E b t / t) * H)⁻¹)).congr_of_eventuallyEq ?_
@@ -119,12 +119,12 @@ private theorem quadratic_root_product_factor (E : HeadInterpretation ℂ) {b c 
 
 
 private theorem quadratic_root_constant_eq (E : HeadInterpretation ℂ) {c : ℂ} (hc : c ≠ 0) :
-    (QInterp E).exp ((QInterp E).ln c / 2) = (QInterp E).root c 2 := by
+    (qInterp E).exp ((qInterp E).ln c / 2) = (qInterp E).root c 2 := by
   change Complex.exp (Complex.log c / 2) = ComplexFunctions.sqrt c
   rw [ComplexFunctions.sqrt, Complex.cpow_def_of_ne_zero hc, div_eq_mul_inv]
 
 private theorem quadratic_root_constant_eq_mul (E : HeadInterpretation ℂ) {c : ℂ} (hc : c ≠ 0) :
-    (QInterp E).exp ((QInterp E).ln c * 2⁻¹) = (QInterp E).root c 2 :=
+    (qInterp E).exp ((qInterp E).ln c * 2⁻¹) = (qInterp E).root c 2 :=
   quadratic_root_constant_eq E hc
 
 set_option maxHeartbeats 800000 in
@@ -139,7 +139,7 @@ theorem rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormLogari
       K.pow_two, K.pow_neg_one, -eventually_and] at hc hF
     obtain ⟨ha, hc⟩ := hc
     simp only [ha, zero_add] at hF
-    let I := QInterp E
+    let I := qInterp E
     let R := qroot E (env "c") (env "d")
     let H := I.root (env "c") 2
     have hd : ∀ᶠ v in 𝓝 t, H ≠ 0 ∧ R v + H ≠ 0 ∧ HasDerivAt (fun w => w * (R w + H)⁻¹) (H / (R v * (R v + H))) v ∧ R v ≠ 0 := by
@@ -173,7 +173,7 @@ theorem rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormLogari
     simp [rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormLogarithm, rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
       K.pow_two, K.pow_neg_one, -eventually_and] at hc hF
     obtain ⟨ha, hc⟩ := hc
-    let I := QInterp E
+    let I := qInterp E
     let R := qroot E (env "c") (env "d")
     let S := sroot E (env "b")
     let H := I.root (env "c") 2
@@ -241,7 +241,7 @@ theorem rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormRecipr
     rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormReciprocal.HoldsForAllExponentsWithHeads
       rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormReciprocal.heads .complex := by
   refine ⟨by simp [rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormReciprocal.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
-  change AntiderivativeHoldsForAllExponents (QInterp E) (PowerExtension.complexWithHeads E) "x" _ _ _
+  change AntiderivativeHoldsForAllExponents (qInterp E) (PowerExtension.complexWithHeads E) "x" _ _ _
   intro env hc t hF
   have K := PowerDerivativeLaws.complexWithHeads E
   simp [rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormReciprocal,
@@ -251,7 +251,7 @@ theorem rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormRecipr
   simp only [hc.1, hc.2, zero_add] at hF ⊢
   let S := sroot E (env "b")
   let R := sroot E (env "d")
-  have hB : ∀ᶠ v in 𝓝 t, (QInterp E).rootDefined (env "b" * v ^ 2) 2 ∧ (QInterp E).rootDefined (env "d" * v ^ 2) 2 ∧ S v ≠ 0 ∧ R v ≠ 0 := by
+  have hB : ∀ᶠ v in 𝓝 t, (qInterp E).rootDefined (env "b" * v ^ 2) 2 ∧ (qInterp E).rootDefined (env "d" * v ^ 2) 2 ∧ S v ≠ 0 ∧ R v ≠ 0 := by
     filter_upwards [hF] with v hv
     exact ⟨hv.1.1, hv.1.2, mul_ne_zero_iff.mp (K.ne_zero_of_ne_zero_or_powDefined_neg_one (hv.2.imp_left (fun q => mul_ne_zero q.1 q.2)))⟩
   refine ⟨hB.mono (fun _ h => ⟨⟨h.1, h.2.1⟩, h.2.2⟩), ?_⟩
