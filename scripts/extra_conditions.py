@@ -140,6 +140,8 @@ def _text(x: dict) -> tuple[str, int]:
         return f"{text(u)} {what}" + (f" where {text(where)} has a value" if where else ""), SUM
     if h == "open_domain":
         return f"{text(args[0])} has a value near every x where it has one", SUM
+    if h == "off_cut_complex":
+        return f"{text(args[0])} is not in (-∞, 0]", SUM
     if h == "defined_near":
         u, g = (a.get("object", a) if a.get("kind") == "OMBIND" else a for a in args)
         name = text(u).split("(")[0]
