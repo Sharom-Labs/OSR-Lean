@@ -21,7 +21,8 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi03_01_03Rule001BinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut : CalculusRule :=
   { rubi03_01_03Rule001BinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart with
     id := "integration.rubi03_01_03Rule001BinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut"
-    conditions := [conditionalMonomialLogCut] }
+    legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:17"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
 
 noncomputable def rubi03_01_03Rule001BinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_03Rule001BinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads
 
@@ -38,7 +39,8 @@ theorem rubi03_01_03Rule001BinomialPowerTimesLinearInLogOfXPowerByPartsWithCondi
 def rubi03_01_03Rule019BinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut : CalculusRule :=
   { rubi03_01_03Rule019BinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart with
     id := "integration.rubi03_01_03Rule019BinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut"
-    conditions := [conditionalMonomialLogCut] }
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m:19"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
 
 noncomputable def rubi03_01_03Rule019BinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_03Rule019BinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads
 
@@ -55,7 +57,8 @@ theorem rubi03_01_03Rule019BinomialPowerTimesLinearInLogOfXPowerByPartsWithCondi
 def rubi03_01_03UnreleasedRule018BinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut : CalculusRule :=
   { rubi03_01_03UnreleasedRule018BinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart with
     id := "integration.rubi03_01_03UnreleasedRule018BinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut"
-    conditions := [conditionalMonomialLogCut] }
+    legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:18"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
 
 noncomputable def rubi03_01_03UnreleasedRule018BinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_03UnreleasedRule018BinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads
 
@@ -72,7 +75,8 @@ theorem rubi03_01_03UnreleasedRule018BinomialPowerTimesLinearInLogOfXPowerByPart
 def rubi03_01_03UnreleasedRule020BinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut : CalculusRule :=
   { rubi03_01_03UnreleasedRule020BinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart with
     id := "integration.rubi03_01_03UnreleasedRule020BinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut"
-    conditions := [conditionalMonomialLogCut] }
+    legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:20"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
 
 noncomputable def rubi03_01_03UnreleasedRule020BinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_03UnreleasedRule020BinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads
 
@@ -89,7 +93,8 @@ theorem rubi03_01_03UnreleasedRule020BinomialPowerTimesLinearInLogOfXPowerByPart
 def rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut : CalculusRule :=
   { rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart with
     id := "integration.rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut"
-    conditions := [conditionalMonomialLogCut] }
+    legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:23"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
 
 noncomputable def rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads
 
@@ -106,7 +111,8 @@ theorem rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPar
 def rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut : CalculusRule :=
   { rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart with
     id := "integration.rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut"
-    conditions := [conditionalMonomialLogCut] }
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m:3"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
 
 noncomputable def rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads
 
@@ -123,7 +129,8 @@ theorem rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPar
 def rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut : CalculusRule :=
   { rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart with
     id := "integration.rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut"
-    conditions := [conditionalMonomialLogCut] }
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m:16"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
 
 noncomputable def rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads
 
@@ -140,7 +147,8 @@ theorem rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByParts
 def rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut : CalculusRule :=
   { rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart with
     id := "integration.rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut"
-    conditions := [conditionalMonomialLogCut] }
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m:24"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
 
 noncomputable def rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart.heads
 
