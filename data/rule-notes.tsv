@@ -23642,3 +23642,4 @@ integration.rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductio
 integration.rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrderOnMovingChart	=6805	=6807
 integration.rubi03_01_04Rule001XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingWithMatchingOrders	=6808	=6809
 integration.rubi03_01_04Rule001XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerRewritingUWithMatchingOrders	=6808	=6809
+integration.rubi03_03Rule024XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerRewritingWithMatchingOrders	Equal orders suffice: for a nonintegral order, both source bases are positive over the reals. Equality is needed: at x=2 and a=c=d=f=g=p=q=1, with b=e=m=n=0, the source is 3/2 and the residual is 3.
