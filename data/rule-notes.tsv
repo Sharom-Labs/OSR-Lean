@@ -6583,19 +6583,43 @@
 =6582	conditions: No selection tests remain. Write v = w + k with arbitrary w(x) and constant k. The shift by one preserves the source power domain. The sine or cosine of k is a coefficient outside an integral: replacing k by π/4+x with w=π/4, n=1, at x=0 gives a nonzero derivative of that coefficient. The residual primitive can have value 1 there, giving an extra term in the derivative.
 =6583	range: the statement has no condition in place of RUBI's tests (IGtQ[m, 0]) and of the nonzero parameters of its pattern. No selection test remains. Multiplying the written denominator by the nonzero square of cosine or sine and applying the double-angle identity gives the denominator in the residual integral.
 =6584	range: the statement has no condition in place of RUBI's tests (IGtQ[m, 0]; NeQ[Add[a, b], 0]; NeQ[Add[a, c], 0]) and of the nonzero parameters of its pattern. No selection test remains. Multiplying the written denominator by the nonzero square of cosine or sine and applying the double-angle identity gives the denominator in the residual integral.
-=6585	Use y=u0+u1 x without splitting a power. Only u1≠0 remains: with a=b=c=d=u0=1, n=p=m=1/2, u1=0 and x=1, the original integrand exists but the inverse affine map and its Jacobian do not. At u1=1 the same inputs give an instance with nonintegral exponents.
-=6586	Use the denominator of the phase exponent n as the root degree, without the selection or coefficient tests. The rule applies with n=1/2, a=c=1, b=d=0, p=1/3, m=1/2 and x=4. At n=√2 the integrand still exists at the same point, but Denominator[n] has no value in either domain.
-=6587	For y=(e x)^(1/k) with k the denominator of m, recover x=y^k/e before taking x^n. This removes all tests on n and p (for example e=2, a=b=c=d=1, m=1/2, n=1/3, p=1/2, x=1). The rule uses a rational m so k exists: with m=√2 the integrand still exists at the same point, but Denominator[m] has no value in either domain. The written divisor e must be nonzero; the weight itself is never defined at e=0 under these power semantics.
-=6588	The substitution y=1/x uses nonzero x from the occurrence of x^n, not a sign or integer test on any exponent. This works with x=2, a=c=d=1, b=0, n=1/2, p=1/3 and m=−1/2.
-=6589	For y=1/x, keep (e/y)^m inside the new integral. The Jacobian is −1/y² and reciprocal powers transport x^n without a split of the scaled weight. This applies with e=−1, x=−2, n=−1, m=1/2, a=c=2, b=d=1, p=1/3, where the original weight exists but (1/x)^m is not a real power and lies on the complex cut.
-=6590	Shift the two original powers by two and use cosh²−sinh²=1. Nothing is factored across a branch cut. For example a=c=1, b=d=0, m=−1/2, n=1/3, p=−1/2 and x=1 satisfies the integrand domain but not the original order and integer tests.
-=6591	The identity is the product rule with the first subintegral as a primitive. In particular take a=c=1, b=d=0, m=−1/2, n=p=1/3 and x=1. The powers and both subintegrands exist without any selection test.
-=6592	Use the exponential expression for the original hyperbolic base before taking its unchanged power. The exponential weight is not split. All denominators of the new integrand are nonzero wherever the matching hyperbolic function is defined. This works with F=1, a=d=1, b=c=e=0, n=−1/2 and x=1.
-=6593	The identity is the product rule with the first subintegral as a primitive, and does not select how to integrate it. It works at F=1, a=d=f=1, b=c=e=0, m=n=1/2 and x=1. No coefficient or exponent test is needed.
-=6594	The shift from p to p+1 does not require p integral or p<-1. The coefficient divides by b n (p+1), so e=a=b=1, n=2, m=1, p=-1 and x=1 gives a defined input but a zero divisor. The exponent alignment m=n-1 is the derivative of x^n; the rule still splits (e x)^m, which is not universal in the complex domain: e=x=exp(3πi/4), m=1/2 gives principal square roots with opposite product and square-root-of-product values. The real-domain companion removes the redundant scale test.
-=6595	The monomial change of variable requires n nonzero and an integer inverse exponent in this global chart. For n=2 and x=-1, the square followed by its principal square root is 1, not x; the proposed Jacobian has the wrong sign (take a=2, b=0, c=d=1 and p=1/2, so the hyperbolic power is a nonzero constant). For n=-1 the substitution has an integer inverse, so positivity is not necessary. The power of the linear hyperbolic base is never split.
-=6596	Replace each hyperbolic base with its exponential identity, with the factor 1/2 inside the original power. The bases agree even across branch cuts, so no parameter-selection test is required. Constant nonzero arguments and fractional exponents give examples outside the original selector.
-=6597	On the real differentiability domain, noninteger m=n−1 forces x>0 from x^n and then e x>0 from (e x)^m, so e>0 already follows. Only the derivative alignment and divisor remain; p=−1 with e=a=b=1, x=1, n=2 and m=1 has a defined input but a zero divisor.
+=6585	Admit every outer order off the affine-base cut.
+=6586	The flattened power is defined on the whole source domain under the exponent guard.
+=6587	added: k/2 ∉ ℤ or k m ∈ ℤ, RUBI's rule can have no value without it
+=6588	Use the same root substitution at every rational order, including denominator one.
+=6589	range: the statement has RationalQ[n] in place of RUBI's tests (IGtQ[p, 1]; FractionQ[n]) and of the nonzero parameters of its pattern. At x=a=c=m=p=1 and b=n=0 the original excludes n=0 although the source is defined and the substitution is the identity. The nonintegrality test only prevents a rewriting loop. The denominator head still requires n to be rational.
+=6590	Lower the first affine exponent by two, with no integer or order selectors.
+=6591	range: the statement has NeQ[Add[Add[Add[m, n], p], 1], 0], NeQ[d, 0], and NeQ[f, 0] in place of RUBI's tests (GtQ[m, 1]; NeQ[Add[m, n, p, 1], 0]; IntegerQ[m]) and of the nonzero parameters of its pattern. At x=b=n=p=0, a=c=d=e=f=1, and m=1/3, the source and the recurrence are defined, but the integer or half-integer and m>1 tests exclude the point. The derivative uses only integer shifts of the original powers. The result divides by d f (m+n+p+1); setting d or f to zero or changing m to −1 gives a defined source but a zero denominator.
+=6592	Raise the first of three affine exponents, retaining only the denominators.
+=6593	range: the statement has NeQ[Add[m, 1], 0], NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0], and NeQ[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], 0] in place of RUBI's tests (ILtQ[m, -1]; Or[Or[IntegerQ[n], IntegersQ[Multiply[2, n], Multiply[2, p]]], ILtQ[Add[m, n, p, 3], 0]]) and of the nonzero parameters of its pattern. At x=n=p=0, m=1/3, a=b=d=f=1, c=2, e=3, the source and result are defined; the old order or integer tests exclude this point. The denominator is (m+1)(bc−ad)(be−af); changing m to −1, c to 1, or e to 1 gives a source value but a zero denominator. Only integer shifts of the powers are used, with no added branch cuts.
+=6594	added: b e - a f ≠ 0, RUBI's rule can have no value without it
+=6595	Lower the middle affine order on the balance m+n+p+2=0.
+=6596	range: the statement has EqQ[Add[Add[Add[m, n], p], 2], 0], NeQ[Add[m, 1], 0], and NeQ[Add[Multiply[b, e], Multiply[Multiply[-1, a], f]], 0] in place of RUBI's tests (EqQ[Add[m, n, p, 2], 0]; GtQ[n, 0]; Or[SumSimplerQ[m, 1], Not[SumSimplerQ[p, 1]]]; NeQ[m, -1]) and of the nonzero parameters of its pattern. At x=p=0, a=b=d=f=1, c=2, e=3, m=−7/4 and n=−1/4, the source and result exist with the required balance, but n>0 excludes the point. With m=n=p=0 instead, the derivative is 2 at x=0 while the source is 1, so the balance is needed. The denominator vanishes at m=−1 and n=−1, or at e=1.
+=6597	Use integer shifts of the three affine powers without selection tests.
+=6598	Use y=u0+u1 x without splitting a power. Only u1≠0 remains: with a=b=c=d=u0=1, n=p=m=1/2, u1=0 and x=1, the original integrand exists but the inverse affine map and its Jacobian do not. At u1=1 the same inputs give an instance with nonintegral exponents.
+=6599	Use the denominator of the phase exponent n as the root degree, without the selection or coefficient tests. The rule applies with n=1/2, a=c=1, b=d=0, p=1/3, m=1/2 and x=4. At n=√2 the integrand still exists at the same point, but Denominator[n] has no value in either domain.
+=6600	For y=(e x)^(1/k) with k the denominator of m, recover x=y^k/e before taking x^n. This removes all tests on n and p (for example e=2, a=b=c=d=1, m=1/2, n=1/3, p=1/2, x=1). The rule uses a rational m so k exists: with m=√2 the integrand still exists at the same point, but Denominator[m] has no value in either domain. The written divisor e must be nonzero; the weight itself is never defined at e=0 under these power semantics.
+=6601	The substitution y=1/x uses nonzero x from the occurrence of x^n, not a sign or integer test on any exponent. This works with x=2, a=c=d=1, b=0, n=1/2, p=1/3 and m=−1/2.
+=6602	For y=1/x, keep (e/y)^m inside the new integral. The Jacobian is −1/y² and reciprocal powers transport x^n without a split of the scaled weight. This applies with e=−1, x=−2, n=−1, m=1/2, a=c=2, b=d=1, p=1/3, where the original weight exists but (1/x)^m is not a real power and lies on the complex cut.
+=6603	Shift the two original powers by two and use cosh²−sinh²=1. Nothing is factored across a branch cut. For example a=c=1, b=d=0, m=−1/2, n=1/3, p=−1/2 and x=1 satisfies the integrand domain but not the original order and integer tests.
+=6604	The identity is the product rule with the first subintegral as a primitive. In particular take a=c=1, b=d=0, m=−1/2, n=p=1/3 and x=1. The powers and both subintegrands exist without any selection test.
+=6605	Use the exponential expression for the original hyperbolic base before taking its unchanged power. The exponential weight is not split. All denominators of the new integrand are nonzero wherever the matching hyperbolic function is defined. This works with F=1, a=d=1, b=c=e=0, n=−1/2 and x=1.
+=6606	The identity is the product rule with the first subintegral as a primitive, and does not select how to integrate it. It works at F=1, a=d=f=1, b=c=e=0, m=n=1/2 and x=1. No coefficient or exponent test is needed.
+=6607	The shift from p to p+1 does not require p integral or p<-1. The coefficient divides by b n (p+1), so e=a=b=1, n=2, m=1, p=-1 and x=1 gives a defined input but a zero divisor. The exponent alignment m=n-1 is the derivative of x^n; the rule still splits (e x)^m, which is not universal in the complex domain: e=x=exp(3πi/4), m=1/2 gives principal square roots with opposite product and square-root-of-product values. The real-domain companion removes the redundant scale test.
+=6608	The monomial change of variable requires n nonzero and an integer inverse exponent in this global chart. For n=2 and x=-1, the square followed by its principal square root is 1, not x; the proposed Jacobian has the wrong sign (take a=2, b=0, c=d=1 and p=1/2, so the hyperbolic power is a nonzero constant). For n=-1 the substitution has an integer inverse, so positivity is not necessary. The power of the linear hyperbolic base is never split.
+=6609	Replace each hyperbolic base with its exponential identity, with the factor 1/2 inside the original power. The bases agree even across branch cuts, so no parameter-selection test is required. Constant nonzero arguments and fractional exponents give examples outside the original selector.
+=6610	On the real differentiability domain, noninteger m=n−1 forces x>0 from x^n and then e x>0 from (e x)^m, so e>0 already follows. Only the derivative alignment and divisor remain; p=−1 with e=a=b=1, x=1, n=2 and m=1 has a defined input but a zero divisor.
+=6611	conditions: Keep e ≠ 0 for the affine change of variable. At x = a = c = d = f = g = h = F = 1, b = 2, m = n = 1 and e = 0 the integrand has a value but the printed substitution coefficient divides by zero. Substituting into the original affine base before raising it to m avoids the need to split a power of e; other domains are inherited from the source.
+=6612	conditions: No selection test remains. Divide both exponential terms by the same positive magnitude of the first exponential, and multiply back by its power inside the residual. Positivity of the scale preserves the power domain and the principal argument; u remains an arbitrary function of x.
+=6613	conditions: Keep e ≠ 0 and order ≠ 1, 2 for the written divisors, and require Log[F] to have a value. At x = 0 choose a = b = c = d = e = 1, F = 2 and order 3. Changing e to 0 or the order to either of 1, 2 leaves a defined source but a zero divisor. Over the reals at b = 0, F = −1 and the other values unchanged, the source has a value but Log[F] does not. The sum of squares multiplies the remaining integral, so it need not be nonzero.
+=6614	conditions: Keep only the written sum-of-squares divisor, including the defined logarithm. At x = 0 choose a = b = c = d = e = 1, F = 1 and order 0: the source is defined but the sum is zero. Over the reals at F = −1 and b = 0, a = c = d = e = 1 and order 1 the source has integer base power but the written Log[F] has no real value.
+=6615	conditions: Keep e ≠ 0 and order ≠ -1, -2 for the written divisors, and require Log[F] to have a value. At x = 0 choose a = b = c = d = e = 1, F = 2 and order 3. Changing e to 0 or the order to either of -1, -2 leaves a defined source but a zero divisor. Over the reals at b = 0, F = −1 and the other values unchanged, the source has a value but Log[F] does not. The sum of squares multiplies the remaining integral, so it need not be nonzero.
+=6616	conditions: No selection test remains. Integration by parts differentiates only the outer affine power. The exponential and the trigonometric power are carried unchanged into the first antiderivative; the second integrates that antiderivative against the lowered affine power.
+=6617	The shifted powers follow from definedness of the original powers. The only parameter test is the divisor b n (p+1). For a=b=c=1, d=0, n=1/2, x=1 and p=-1 the integrand exists but the divisor vanishes (also take m=1/2 in the weighted rules).
+=6618	Only the outer power is distributed, so n, its sign, and the sign of p are unrestricted. With a=2, b=1, x=-1, n=1, m=0 and p=1/2 the original binomial is 1 but the reversed base is −1; the real result is not defined. In the complex domain take x close to −1 with positive imaginary part: the two transported principal square roots multiply with the wrong sign.
+=6619	The derivative of x*(e*x)^m/(m+1) gives (e*x)^m without any split of the scale; the residual integrand uses x^n directly. The written divisor m+1 vanishes at m=−1 even when e=d=x=1, c=0, n=1/2 and the original integrand is defined.
+=6620	The half-angle formula needs f=g or f=−g respectively and m+n=0 for the sinh and cosh factors to cancel. Distribution uses m integral. For example in the complex domain at g=−1, u=1+i/2, m=1/2, n=−1/2, the original bases are off the cut but the coefficient g^n is not. The slope and weight are unchanged, and the nonzero base g follows from definedness.
+=6621	The test is on the actual difference e²n²−b²c²ln(F)², and tests existence of its logarithm. F=exp(1) and b=c=e=n=d=x=1 give a defined original integrand and a zero divisor. At F=1, b=c=0, e=n=1 the difference is nonzero, so the selection tests on the weight and on n do not belong.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -22417,72 +22441,72 @@ integration.rubi04_07_09Rule074LinearPowerTimesSecSquaredOverQuadraticBinomialIn
 integration.rubi04_07_09Rule075LinearPowerTimesSecSquaredOverSumOfSecAndTanRewritingWithoutSelectionTests	=6584
 integration.rubi04_07_09Rule076LinearPowerTimesCscSquaredOverQuadraticBinomialInCotRewritingWithoutSelectionTests	=6583
 integration.rubi04_07_09Rule077LinearPowerTimesCscSquaredOverSumOfCotAndCscRewritingWithoutSelectionTests	=6584
-integration.rubi06_01_12Rule013PowerOfLinearInSinhOfBinomialInLinearSubstitutionWithAffineDivisor	=6585
-integration.rubi06_01_12Rule014PowerOfLinearInCoshOfBinomialInLinearSubstitutionWithAffineDivisor	=6585
-integration.rubi06_01_12Rule067XPowerTimesPowerOfLinearInSinhOfBinomialInLinearSubstitutionWithAffineDivisor	=6585
-integration.rubi06_01_12Rule068XPowerTimesPowerOfLinearInCoshOfBinomialInLinearSubstitutionWithAffineDivisor	=6585
-integration.rubi06_01_12Rule007PowerOfLinearInSinhOfBinomialSubstitutionWithRationalRoot	=6586
-integration.rubi06_01_12Rule008PowerOfLinearInCoshOfBinomialSubstitutionWithRationalRoot	=6586
-integration.rubi06_01_12Rule041XPowerTimesPowerOfLinearInSinhOfBinomialSubstitutionWithScaledRoot	=6587
-integration.rubi06_01_12Rule042XPowerTimesPowerOfLinearInCoshOfBinomialSubstitutionWithScaledRoot	=6587
-integration.rubi06_01_12Rule055XPowerTimesPowerOfLinearInSinhOfBinomialSubstitutionWithRationalRoot	=6586
-integration.rubi06_01_12Rule056XPowerTimesPowerOfLinearInCoshOfBinomialSubstitutionWithRationalRoot	=6586
-integration.rubi06_01_12Rule005PowerOfLinearInSinhOfBinomialSubstitutionWithoutOrderTests	=6588
-integration.rubi06_01_12Rule006PowerOfLinearInCoshOfBinomialSubstitutionWithoutOrderTests	=6588
-integration.rubi06_01_12Rule049XPowerTimesPowerOfLinearInSinhOfBinomialSubstitutionWithoutOrderTests	=6588
-integration.rubi06_01_12Rule050XPowerTimesPowerOfLinearInCoshOfBinomialSubstitutionWithoutOrderTests	=6588
-integration.rubi06_01_12Rule053XPowerTimesPowerOfLinearInSinhOfBinomialSubstitutionWithUnsplitReciprocalWeight	=6589
-integration.rubi06_01_12Rule054XPowerTimesPowerOfLinearInCoshOfBinomialSubstitutionWithUnsplitReciprocalWeight	=6589
+integration.rubi06_01_12Rule013PowerOfLinearInSinhOfBinomialInLinearSubstitutionWithAffineDivisor	=6598
+integration.rubi06_01_12Rule014PowerOfLinearInCoshOfBinomialInLinearSubstitutionWithAffineDivisor	=6598
+integration.rubi06_01_12Rule067XPowerTimesPowerOfLinearInSinhOfBinomialInLinearSubstitutionWithAffineDivisor	=6598
+integration.rubi06_01_12Rule068XPowerTimesPowerOfLinearInCoshOfBinomialInLinearSubstitutionWithAffineDivisor	=6598
+integration.rubi06_01_12Rule007PowerOfLinearInSinhOfBinomialSubstitutionWithRationalRoot	=6599
+integration.rubi06_01_12Rule008PowerOfLinearInCoshOfBinomialSubstitutionWithRationalRoot	=6599
+integration.rubi06_01_12Rule041XPowerTimesPowerOfLinearInSinhOfBinomialSubstitutionWithScaledRoot	=6600
+integration.rubi06_01_12Rule042XPowerTimesPowerOfLinearInCoshOfBinomialSubstitutionWithScaledRoot	=6600
+integration.rubi06_01_12Rule055XPowerTimesPowerOfLinearInSinhOfBinomialSubstitutionWithRationalRoot	=6599
+integration.rubi06_01_12Rule056XPowerTimesPowerOfLinearInCoshOfBinomialSubstitutionWithRationalRoot	=6599
+integration.rubi06_01_12Rule005PowerOfLinearInSinhOfBinomialSubstitutionWithoutOrderTests	=6601
+integration.rubi06_01_12Rule006PowerOfLinearInCoshOfBinomialSubstitutionWithoutOrderTests	=6601
+integration.rubi06_01_12Rule049XPowerTimesPowerOfLinearInSinhOfBinomialSubstitutionWithoutOrderTests	=6601
+integration.rubi06_01_12Rule050XPowerTimesPowerOfLinearInCoshOfBinomialSubstitutionWithoutOrderTests	=6601
+integration.rubi06_01_12Rule053XPowerTimesPowerOfLinearInSinhOfBinomialSubstitutionWithUnsplitReciprocalWeight	=6602
+integration.rubi06_01_12Rule054XPowerTimesPowerOfLinearInCoshOfBinomialSubstitutionWithUnsplitReciprocalWeight	=6602
 integration.rubi06_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewritingWithAffineAlignment	The affine inputs agree if b c=a d and d≠0. The latter is the written divisor: take a=c=d=0, e=2, f=b=1, m=p=q=1/2, F the identity, G constantly 1, and x=1. The original integrand exists but b/d does not. Without the equality, a=2, b=c=d=1 and the other choices unchanged give unequal inputs to the identity function.
-integration.rubi06_07_06Rule004LinearPowerTimesSinhPowerTimesTanhPowerExpansionWithoutOrderTests	=6590
-integration.rubi06_07_06Rule005LinearPowerTimesCoshPowerTimesCothPowerExpansionWithoutOrderTests	=6590
-integration.rubi06_07_06Rule014LinearPowerTimesSechPowerTimesTanhPowerByPartsWithoutSelectionTests	=6591
-integration.rubi06_07_06Rule015LinearPowerTimesCschPowerTimesCothPowerByPartsWithoutSelectionTests	=6591
-integration.rubi06_07_06Rule017LinearPowerTimesCschPowerTimesSechPowerByPartsWithoutSelectionTests	=6591
-integration.rubi06_07_06UnreleasedRule026LinearPowerTimesSechPowerTimesTanhPowerByPartsWithoutSelectionTests	=6591
-integration.rubi06_07_06UnreleasedRule027LinearPowerTimesCschPowerTimesCothPowerByPartsWithoutSelectionTests	=6591
-integration.rubi06_07_06UnreleasedRule028LinearPowerTimesCschPowerTimesSechPowerByPartsWithoutSelectionTests	=6591
-integration.rubi06_07_07Rule009ExpTimesSinhPowerRewritingWithUnsplitExponentialBase	=6592
-integration.rubi06_07_07Rule010ExpTimesCoshPowerRewritingWithUnsplitExponentialBase	=6592
-integration.rubi06_07_07Rule011ExpTimesTanhPowerRewritingWithUnsplitExponentialBase	=6592
-integration.rubi06_07_07Rule012ExpTimesCothPowerRewritingWithUnsplitExponentialBase	=6592
-integration.rubi06_07_07Rule023ExpTimesSechPowerRewritingWithUnsplitExponentialBase	=6592
-integration.rubi06_07_07Rule024ExpTimesCschPowerRewritingWithUnsplitExponentialBase	=6592
-integration.rubi06_07_07Rule037XPowerTimesExpTimesSinhPowerByPartsWithoutSelectionTests	=6593
-integration.rubi06_07_07Rule038XPowerTimesExpTimesCoshPowerByPartsWithoutSelectionTests	=6593
-integration.rubi06_07_07UnreleasedRule043XPowerTimesExpTimesSinhPowerByPartsWithoutSelectionTests	=6593
-integration.rubi06_07_07UnreleasedRule044XPowerTimesExpTimesCoshPowerByPartsWithoutSelectionTests	=6593
-integration.rubi06_01_11Rule013XPowerTimesBinomialPowerTimesSinhReductionWithPowerShiftDivisor	=6594
-integration.rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionWithPowerShiftDivisor	=6594
-integration.rubi06_03_11Rule001PowerOfLinearInTanhOfBinomialSubstitutionWithIntegerInverseExponent	=6595
-integration.rubi06_03_11Rule002PowerOfLinearInCothOfBinomialSubstitutionWithIntegerInverseExponent	=6595
-integration.rubi06_05_11Rule001PowerOfLinearInSechOfBinomialSubstitutionWithIntegerInverseExponent	=6595
-integration.rubi06_05_11Rule002PowerOfLinearInCschOfBinomialSubstitutionWithIntegerInverseExponent	=6595
-integration.rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewritingWithUnsplitExponentialBases	=6596
-integration.rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewritingWithUnsplitExponentialBases	=6596
-integration.rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewritingWithUnsplitExponentialBases	=6596
-integration.rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewritingWithUnsplitExponentialBases	=6596
+integration.rubi06_07_06Rule004LinearPowerTimesSinhPowerTimesTanhPowerExpansionWithoutOrderTests	=6603
+integration.rubi06_07_06Rule005LinearPowerTimesCoshPowerTimesCothPowerExpansionWithoutOrderTests	=6603
+integration.rubi06_07_06Rule014LinearPowerTimesSechPowerTimesTanhPowerByPartsWithoutSelectionTests	=6604
+integration.rubi06_07_06Rule015LinearPowerTimesCschPowerTimesCothPowerByPartsWithoutSelectionTests	=6604
+integration.rubi06_07_06Rule017LinearPowerTimesCschPowerTimesSechPowerByPartsWithoutSelectionTests	=6604
+integration.rubi06_07_06UnreleasedRule026LinearPowerTimesSechPowerTimesTanhPowerByPartsWithoutSelectionTests	=6604
+integration.rubi06_07_06UnreleasedRule027LinearPowerTimesCschPowerTimesCothPowerByPartsWithoutSelectionTests	=6604
+integration.rubi06_07_06UnreleasedRule028LinearPowerTimesCschPowerTimesSechPowerByPartsWithoutSelectionTests	=6604
+integration.rubi06_07_07Rule009ExpTimesSinhPowerRewritingWithUnsplitExponentialBase	=6605
+integration.rubi06_07_07Rule010ExpTimesCoshPowerRewritingWithUnsplitExponentialBase	=6605
+integration.rubi06_07_07Rule011ExpTimesTanhPowerRewritingWithUnsplitExponentialBase	=6605
+integration.rubi06_07_07Rule012ExpTimesCothPowerRewritingWithUnsplitExponentialBase	=6605
+integration.rubi06_07_07Rule023ExpTimesSechPowerRewritingWithUnsplitExponentialBase	=6605
+integration.rubi06_07_07Rule024ExpTimesCschPowerRewritingWithUnsplitExponentialBase	=6605
+integration.rubi06_07_07Rule037XPowerTimesExpTimesSinhPowerByPartsWithoutSelectionTests	=6606
+integration.rubi06_07_07Rule038XPowerTimesExpTimesCoshPowerByPartsWithoutSelectionTests	=6606
+integration.rubi06_07_07UnreleasedRule043XPowerTimesExpTimesSinhPowerByPartsWithoutSelectionTests	=6606
+integration.rubi06_07_07UnreleasedRule044XPowerTimesExpTimesCoshPowerByPartsWithoutSelectionTests	=6606
+integration.rubi06_01_11Rule013XPowerTimesBinomialPowerTimesSinhReductionWithPowerShiftDivisor	=6607
+integration.rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionWithPowerShiftDivisor	=6607
+integration.rubi06_03_11Rule001PowerOfLinearInTanhOfBinomialSubstitutionWithIntegerInverseExponent	=6608
+integration.rubi06_03_11Rule002PowerOfLinearInCothOfBinomialSubstitutionWithIntegerInverseExponent	=6608
+integration.rubi06_05_11Rule001PowerOfLinearInSechOfBinomialSubstitutionWithIntegerInverseExponent	=6608
+integration.rubi06_05_11Rule002PowerOfLinearInCschOfBinomialSubstitutionWithIntegerInverseExponent	=6608
+integration.rubi06_07_06Rule003LinearPowerTimesSinhPowerTimesCoshPowerRewritingWithUnsplitExponentialBases	=6609
+integration.rubi06_07_06Rule025LinearPowerTimesTwoSinhPowersRewritingWithUnsplitExponentialBases	=6609
+integration.rubi06_07_06Rule026LinearPowerTimesTwoCoshPowersRewritingWithUnsplitExponentialBases	=6609
+integration.rubi06_07_06Rule027LinearPowerTimesSinhPowerTimesCoshPowerRewritingWithUnsplitExponentialBases	=6609
 integration.rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle	The only condition is f=+g, for cosh(u)+1. Without it, f=2, g=1, n=1, d=1, e=0 and F=1 give different constant integrands. The coefficient and the half-angle square stay inside the original power, so neither a sign nor an integer test on n is needed.
 integration.rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewritingWithUnsplitHalfAngle	The only condition is f=-g, for cosh(u)-1. Without it, f=2, g=1, n=1, d=1, e=0 and F=1 give different constant integrands. The coefficient and the half-angle square stay inside the original power, so neither a sign nor an integer test on n is needed.
-integration.rubi06_07_09Rule041TwoSinhPowersRewritingWithUnsplitExponentialBases	=6596
-integration.rubi06_07_09Rule042TwoCoshPowersRewritingWithUnsplitExponentialBases	=6596
-integration.rubi06_07_09Rule043SinhPowerTimesCoshPowerRewritingWithUnsplitExponentialBases	=6596
-integration.rubi06_07_09Rule044CoshPowerTimesSinhPowerRewritingWithUnsplitExponentialBases	=6596
-integration.rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases	=6596
-integration.rubi06_01_11Rule013XPowerTimesBinomialPowerTimesSinhReductionWithPowerShiftDivisorInRealDomain	=6597
-integration.rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionWithPowerShiftDivisorInRealDomain	=6597
-integration.rubi06_01_11Rule003BinomialPowerTimesSinhReductionWithRaisingDivisor	The shifted powers follow from definedness of the original powers. The only parameter test is the divisor b n (p+1). For a=b=c=1, d=0, n=1/2, x=1 and p=-1 the integrand exists but the divisor vanishes (also take m=1/2 in the weighted rules).
-integration.rubi06_01_11Rule004BinomialPowerTimesCoshReductionWithRaisingDivisor	The shifted powers follow from definedness of the original powers. The only parameter test is the divisor b n (p+1). For a=b=c=1, d=0, n=1/2, x=1 and p=-1 the integrand exists but the divisor vanishes (also take m=1/2 in the weighted rules).
-integration.rubi06_01_11Rule015XPowerTimesBinomialPowerTimesSinhReductionWithRaisingDivisor	The shifted powers follow from definedness of the original powers. The only parameter test is the divisor b n (p+1). For a=b=c=1, d=0, n=1/2, x=1 and p=-1 the integrand exists but the divisor vanishes (also take m=1/2 in the weighted rules).
-integration.rubi06_01_11Rule016XPowerTimesBinomialPowerTimesCoshReductionWithRaisingDivisor	The shifted powers follow from definedness of the original powers. The only parameter test is the divisor b n (p+1). For a=b=c=1, d=0, n=1/2, x=1 and p=-1 the integrand exists but the divisor vanishes (also take m=1/2 in the weighted rules).
-integration.rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewritingWithIntegerOuterPower	Only the outer power is distributed, so n, its sign, and the sign of p are unrestricted. With a=2, b=1, x=-1, n=1, m=0 and p=1/2 the original binomial is 1 but the reversed base is −1; the real result is not defined. In the complex domain take x close to −1 with positive imaginary part: the two transported principal square roots multiply with the wrong sign.
-integration.rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewritingWithIntegerOuterPower	Only the outer power is distributed, so n, its sign, and the sign of p are unrestricted. With a=2, b=1, x=-1, n=1, m=0 and p=1/2 the original binomial is 1 but the reversed base is −1; the real result is not defined. In the complex domain take x close to −1 with positive imaginary part: the two transported principal square roots multiply with the wrong sign.
-integration.rubi06_01_12Rule029XPowerTimesSinhOfBinomialReductionWithUnsplitScale	The derivative of x*(e*x)^m/(m+1) gives (e*x)^m without any split of the scale; the residual integrand uses x^n directly. The written divisor m+1 vanishes at m=−1 even when e=d=x=1, c=0, n=1/2 and the original integrand is defined.
-integration.rubi06_01_12Rule030XPowerTimesCoshOfBinomialReductionWithUnsplitScale	The derivative of x*(e*x)^m/(m+1) gives (e*x)^m without any split of the scale; the residual integrand uses x^n directly. The written divisor m+1 vanishes at m=−1 even when e=d=x=1, c=0, n=1/2 and the original integrand is defined.
+integration.rubi06_07_09Rule041TwoSinhPowersRewritingWithUnsplitExponentialBases	=6609
+integration.rubi06_07_09Rule042TwoCoshPowersRewritingWithUnsplitExponentialBases	=6609
+integration.rubi06_07_09Rule043SinhPowerTimesCoshPowerRewritingWithUnsplitExponentialBases	=6609
+integration.rubi06_07_09Rule044CoshPowerTimesSinhPowerRewritingWithUnsplitExponentialBases	=6609
+integration.rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingWithUnsplitExponentialBases	=6609
+integration.rubi06_01_11Rule013XPowerTimesBinomialPowerTimesSinhReductionWithPowerShiftDivisorInRealDomain	=6610
+integration.rubi06_01_11Rule014XPowerTimesBinomialPowerTimesCoshReductionWithPowerShiftDivisorInRealDomain	=6610
+integration.rubi06_01_11Rule003BinomialPowerTimesSinhReductionWithRaisingDivisor	=6617
+integration.rubi06_01_11Rule004BinomialPowerTimesCoshReductionWithRaisingDivisor	=6617
+integration.rubi06_01_11Rule015XPowerTimesBinomialPowerTimesSinhReductionWithRaisingDivisor	=6617
+integration.rubi06_01_11Rule016XPowerTimesBinomialPowerTimesCoshReductionWithRaisingDivisor	=6617
+integration.rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewritingWithIntegerOuterPower	=6618
+integration.rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewritingWithIntegerOuterPower	=6618
+integration.rubi06_01_12Rule029XPowerTimesSinhOfBinomialReductionWithUnsplitScale	=6619
+integration.rubi06_01_12Rule030XPowerTimesCoshOfBinomialReductionWithUnsplitScale	=6619
 integration.rubi06_07_06Rule016LinearPowerTimesCschPowerTimesSechPowerRewritingWithIntegerPower	The double-angle cosecant identity allows product powers after an integer exponent is fixed. The complex split is not global at fractional n: at u=1+3πi/4, the arguments of csch(u) and sech(u) sum to less than −π, so their principal square roots multiply to the negative of the square root of the product. The positive real scale needs no integer test.
 integration.rubi06_07_06Rule016LinearPowerTimesCschPowerTimesSechPowerRewritingWithPositiveRealScale	For real arguments sech(u)>0. Both it and 2 are positive scaling factors in sech(u)*csch(u)=2*csch(2u), so the original power need not be integral. For example c=a=1, b=d=0 and m=n=1/2 give a defined instance.
-integration.rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers	The half-angle formula needs f=g or f=−g respectively and m+n=0 for the sinh and cosh factors to cancel. Distribution uses m integral. For example in the complex domain at g=−1, u=1+i/2, m=1/2, n=−1/2, the original bases are off the cut but the coefficient g^n is not. The slope and weight are unchanged, and the nonzero base g follows from definedness.
-integration.rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers	The half-angle formula needs f=g or f=−g respectively and m+n=0 for the sinh and cosh factors to cancel. Distribution uses m integral. For example in the complex domain at g=−1, u=1+i/2, m=1/2, n=−1/2, the original bases are off the cut but the coefficient g^n is not. The slope and weight are unchanged, and the nonzero base g follows from definedness.
-integration.rubi06_07_07Rule013ExpTimesSechPowerReductionWithResonanceDivisor	The test is on the actual difference e²n²−b²c²ln(F)², and tests existence of its logarithm. F=exp(1) and b=c=e=n=d=x=1 give a defined original integrand and a zero divisor. At F=1, b=c=0, e=n=1 the difference is nonzero, so the selection tests on the weight and on n do not belong.
-integration.rubi06_07_07Rule014ExpTimesCschPowerReductionWithResonanceDivisor	The test is on the actual difference e²n²−b²c²ln(F)², and tests existence of its logarithm. F=exp(1) and b=c=e=n=d=x=1 give a defined original integrand and a zero divisor. At F=1, b=c=0, e=n=1 the difference is nonzero, so the selection tests on the weight and on n do not belong.
+integration.rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers	=6620
+integration.rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers	=6620
+integration.rubi06_07_07Rule013ExpTimesSechPowerReductionWithResonanceDivisor	=6621
+integration.rubi06_07_07Rule014ExpTimesCschPowerReductionWithResonanceDivisor	=6621
 integration.rubi06_07_07Rule007ExpTimesSinhPowerReductionWithDenominatorConditions	The reduction divides by e²(n+1)(n+2) and e(n+1), and uses ln(F). With F=e=1, a=b=c=d=x=1 and n=−1 or n=−2 the original integrand exists but a divisor is zero; with e=0 the same is true at n=1. The difference of squares is only a numerator and may vanish.
