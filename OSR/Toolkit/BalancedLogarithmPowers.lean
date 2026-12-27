@@ -15,7 +15,7 @@ section
 variable {K : Type} [NontriviallyNormedField K]
     {I : FieldInterpretation K} {P : PowerExtension I}
 
-theorem balancedLogReciprocal (L : InterpretationLaws I P)
+theorem balanced_log_reciprocal (L : InterpretationLaws I P)
     (negPow : ∀ u n, P.powDefined u (-n) → P.powDefined u n ∧ P.pow u (-n) = (P.pow u n)⁻¹)
     {u n mn : K} (h : n + mn = 0) (hd : P.powDefined u mn) :
     P.powDefined u n ∧ P.pow u n ≠ 0 ∧
@@ -27,14 +27,14 @@ theorem balancedLogReciprocal (L : InterpretationLaws I P)
 
 end
 
-theorem balancedLogRealReciprocal (u n : ℝ) (h : PowerExtension.real.powDefined u (-n)) :
+theorem balanced_log_real_reciprocal (u n : ℝ) (h : PowerExtension.real.powDefined u (-n)) :
     PowerExtension.real.powDefined u n ∧ PowerExtension.real.pow u (-n) = (PowerExtension.real.pow u n)⁻¹ := by
   rcases h with hu | ⟨hu, k, hk⟩
   · exact ⟨Or.inl hu, Real.rpow_neg hu.le n⟩
   · have hn : n = ((-k : ℤ) : ℝ) := by push_cast; linarith
     exact ⟨Or.inr ⟨hu, -k, hn⟩, by rw [show PowerExtension.real.pow u (-n) = u ^ (-n) from rfl, hk, show PowerExtension.real.pow u n = u ^ n from rfl, hn]; simp only [Real.rpow_intCast, zpow_neg, inv_inv]⟩
 
-theorem balancedLogComplexReciprocal (u n : ℂ) (h : PowerExtension.complex.powDefined u (-n)) :
+theorem balanced_log_complex_reciprocal (u n : ℂ) (h : PowerExtension.complex.powDefined u (-n)) :
     PowerExtension.complex.powDefined u n ∧ PowerExtension.complex.pow u (-n) = (PowerExtension.complex.pow u n)⁻¹ := by
   refine ⟨?_, Complex.cpow_neg u n⟩
   rcases h with hu | ⟨hu, k, hk⟩

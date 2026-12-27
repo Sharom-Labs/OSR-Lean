@@ -33,17 +33,17 @@ private theorem rubi03_02_01Rule023LinearPowerTimesPowerOfLinearInLogOfTwoLinear
   simp only [rubi03_02_01Rule023LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents, rubi03_02_01Rule023LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewriting] at hc hF ⊢
   read_rule at hc hF ⊢
   obtain ⟨hw, ⟨⟨hu, hv⟩, hlog⟩, hpow⟩ := hF
-  obtain ⟨hn, hi, he⟩ := balancedLogReciprocal L negPow hc hv
+  obtain ⟨hn, hi, he⟩ := balanced_log_reciprocal L negPow hc hv
   simp only [assignmentWithIntegrals, exprValue, String.reduceEq, ite_true, Function.update_self,
     Function.update_of_ne, ne_eq, not_false_eq_true, Int.reduceNeg, zpow_neg, zpow_one, Int.cast_one] at ⊢
   rw [he] at hlog hpow ⊢
   exact ⟨⟨hw, ⟨⟨hu, hn, hi⟩, hlog⟩, hpow⟩, rfl⟩
 
 theorem rubi03_02_01Rule023LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_holds_real : rubi03_02_01Rule023LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.HoldsForAllExponents .real :=
-  rubi03_02_01Rule023LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.real balancedLogRealReciprocal
+  rubi03_02_01Rule023LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.real balanced_log_real_reciprocal
 
 theorem rubi03_02_01Rule023LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_holds_complex : rubi03_02_01Rule023LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) <| rubi03_02_01Rule023LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.complex balancedLogComplexReciprocal
+  .of_off_all_cuts (by decide) <| rubi03_02_01Rule023LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.complex balanced_log_complex_reciprocal
 
 def rubi03_02_01Rule007PowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents : CalculusRule :=
   { rubi03_02_01Rule007PowerOfLinearInLogOfTwoLinearPowersRewriting with
@@ -59,17 +59,17 @@ private theorem rubi03_02_01Rule007PowerOfLinearInLogOfTwoLinearPowersRewritingW
   simp only [rubi03_02_01Rule007PowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents, rubi03_02_01Rule007PowerOfLinearInLogOfTwoLinearPowersRewriting] at hc hF ⊢
   read_rule at hc hF ⊢
   obtain ⟨⟨⟨hu, hv⟩, hlog⟩, hpow⟩ := hF
-  obtain ⟨hn, hi, he⟩ := balancedLogReciprocal L negPow hc hv
+  obtain ⟨hn, hi, he⟩ := balanced_log_reciprocal L negPow hc hv
   simp only [assignmentWithIntegrals, exprValue, String.reduceEq, ite_true, Function.update_self,
     Function.update_of_ne, ne_eq, not_false_eq_true, Int.reduceNeg, zpow_neg, zpow_one, Int.cast_one] at ⊢
   rw [he] at hlog hpow ⊢
   exact ⟨⟨⟨⟨hu, hn, hi⟩, hlog⟩, hpow⟩, rfl⟩
 
 theorem rubi03_02_01Rule007PowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_holds_real : rubi03_02_01Rule007PowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.HoldsForAllExponents .real :=
-  rubi03_02_01Rule007PowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.real balancedLogRealReciprocal
+  rubi03_02_01Rule007PowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.real balanced_log_real_reciprocal
 
 theorem rubi03_02_01Rule007PowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_holds_complex : rubi03_02_01Rule007PowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) <| rubi03_02_01Rule007PowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.complex balancedLogComplexReciprocal
+  .of_off_all_cuts (by decide) <| rubi03_02_01Rule007PowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.complex balanced_log_complex_reciprocal
 
 def rubi03_02_01Rule025LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents : CalculusRule :=
   { rubi03_02_01Rule025LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewriting with
@@ -85,17 +85,17 @@ private theorem rubi03_02_01Rule025LinearPowerTimesPowerOfLinearInLogOfTwoLinear
   simp only [rubi03_02_01Rule025LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents, rubi03_02_01Rule025LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewriting] at hc hF ⊢
   read_rule at hc hF ⊢
   obtain ⟨hw, ⟨⟨hu, hv⟩, hlog⟩, hpow⟩ := hF
-  obtain ⟨hn, hi, he⟩ := balancedLogReciprocal L negPow hc hv
+  obtain ⟨hn, hi, he⟩ := balanced_log_reciprocal L negPow hc hv
   simp only [assignmentWithIntegrals, exprValue, String.reduceEq, ite_true, Function.update_self,
     Function.update_of_ne, ne_eq, not_false_eq_true, Int.reduceNeg, zpow_neg, zpow_one, Int.cast_one] at ⊢
   rw [he] at hlog hpow ⊢
   exact ⟨⟨hw, ⟨⟨hu, hn, hi⟩, hlog⟩, hpow⟩, rfl⟩
 
 theorem rubi03_02_01Rule025LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_holds_real : rubi03_02_01Rule025LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.HoldsForAllExponents .real :=
-  rubi03_02_01Rule025LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.real balancedLogRealReciprocal
+  rubi03_02_01Rule025LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.real balanced_log_real_reciprocal
 
 theorem rubi03_02_01Rule025LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_holds_complex : rubi03_02_01Rule025LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) <| rubi03_02_01Rule025LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.complex balancedLogComplexReciprocal
+  .of_off_all_cuts (by decide) <| rubi03_02_01Rule025LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.complex balanced_log_complex_reciprocal
 
 theorem rubi03_02_01Rule023LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_instance_real :
     (∀ c ∈ rubi03_02_01Rule023LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real balancedLogSample c) ∧
