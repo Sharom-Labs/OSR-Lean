@@ -16,6 +16,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`AbsoluteSquares.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AbsoluteSquares.lean) | A power of a square over ℝ, with an absolute value. |
 | [`AcrossThinCuts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AcrossThinCuts.lean) | Extending an integration identity across thin complex cuts. |
 | [`AddedTerm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AddedTerm.lean) | A rule for `0 D + F` gives one for `F`: the term `D` carries what a cut leaves out. |
+| [`AffinePowerScaling.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AffinePowerScaling.lean) | Scaling an affine power, including a constant base. |
 | [`AffineQuadraticDegree.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AffineQuadraticDegree.lean) | Degree reduction for two affine powers times a quadratic power. |
 | [`AffineScaleInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AffineScaleInstances.lean) | Instances on the cut of a scaled affine base. |
 | [`AffineSineEndpointAppell.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AffineSineEndpointAppell.lean) |  |
@@ -54,6 +55,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`BinomialFractionSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialFractionSums.lean) | Partial fractions of `x^j / (a + b x^n)` with constants `r` and `s`. |
 | [`BinomialHypergeometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialHypergeometric.lean) | Complex binomial-power hypergeometric charts. |
 | [`BinomialPartialFractions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialPartialFractions.lean) | Partial fractions of `x^m / (a + b x^n)` with cosines. |
+| [`BinomialPowerDegree.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialPowerDegree.lean) | Degree balance for powers of binomials and trinomials. |
 | [`BinomialProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialProducts.lean) | Products of powers of `a + b x^n`: recurrences, proportional factors, and corrected rules. |
 | [`BinomialQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialQuotient.lean) | The substitution `y = x^n / (a + b x^n)` over ℂ. |
 | [`BoundedDegree.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BoundedDegree.lean) | Polynomials with a bounded degree. |
@@ -620,6 +622,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter01/Section01_02/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02/Lemmas.lean) | Section 1.2: points near -1, and powers of conjugate factors. |
 | [`Chapter01/Section01_02_01/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_01/Lemmas.lean) | Section 1.2.1: the derivative of a quadratic, and the quotient that substitutes for it. |
 | [`Chapter01/Section01_02_01_01/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_01_01/RuleLemmas.lean) | Section 1.2.1.1, about the statements of its rules: what a defined result of rule 1 implies. |
+| [`Chapter01/Section01_02_01_02/Lemmas/SourceSection.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_01_02/Lemmas/SourceSection.lean) | Section 1.2.1.2: the name of the list of RUBI rules that its rules come from. |
 | [`Chapter01/Section01_02_01_02/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_01_02/Lemmas.lean) | Section 1.2.1.2: raising the power of a quadratic, splitting its root, and order conditions. |
 | [`Chapter01/Section01_02_01_02/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_01_02/RuleLemmas.lean) | Section 1.2.1.2, about the statements of its rules: a quadratic that the conditions of rule 1 make constant, and the proofs of rule 13. |
 | [`Chapter01/Section01_02_01_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_01_03/Lemmas.lean) | Section 1.2.1.3: adding real exponents. |

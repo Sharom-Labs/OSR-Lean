@@ -1,6 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To088AndUnreleasedRules129To137AndVersion4_16Rules001To128
+public import OSR.HeadSemantics
+public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
+public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules027To058WithPowersOfLinear
 import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.SubstitutionDomain
