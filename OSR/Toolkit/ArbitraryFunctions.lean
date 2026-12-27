@@ -95,12 +95,10 @@ theorem conditionHoldsWithPowers_with_function_values_at_iff (s : α) (env : Str
     exact or_congr (ihc fun u hu => (h u hu).1) (ihd fun u hu => (h u hu).2)
   | pred s' y b a =>
     intro h
-    cases us with
-    | nil =>
-      have : withFunctionValuesAt I [] s env = env := by
-        funext n; simp [withFunctionValuesAt]
-      rw [this]
-    | cons u us => simp [conditionWithoutVariables, conditionWithoutVariable] at h
+    simp only [conditionWithoutVariables, conditionWithoutVariable, List.all_eq_true, Bool.and_eq_true] at h
+    exact conditionHoldsWithPowers_pred_congr
+      (fun n hn => ite_eq_right fun hu => without_variables_singleton.1 (h n hu).1 hn)
+      fun n hn => ite_eq_right fun hu => without_variables_singleton.1 (h n hu).2 hn
   | ne a b | gt a b | eq a b | ge a b =>
     intro h
     simp only [conditionWithoutVariables, conditionWithoutVariable, List.all_eq_true,

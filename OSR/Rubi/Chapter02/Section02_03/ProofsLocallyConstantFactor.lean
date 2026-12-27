@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 public import OSR.Rubi.Chapter02.Section02_03.StatedConstantFactor
 public import OSR.Rubi.Chapter02.Section02_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.ExponentialBase
@@ -131,7 +132,8 @@ theorem rubi02_03Rule103FunctionTimesExpPowerRewriting_holds_real : CalculusRule
   change _ * Real.exp (Real.log F * _) + _ = _
   ring
 
-theorem rubi02_03Rule103FunctionTimesExpPowerRewriting_branch_cuts_thin_complex (E : HeadInterpretation ℂ) : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
+theorem rubi02_03Rule103FunctionTimesExpPowerRewriting_branch_cuts_thin_complex (E : HeadInterpretation ℂ)
+    (hE : E.Admits HeadSemantics.complex rubi02_03Rule103FunctionTimesExpPowerRewriting.heads) : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
     rubi02_03Rule103FunctionTimesExpPowerRewriting.conditions rubi02_03Rule103FunctionTimesExpPowerRewriting.body rubi02_03Rule103FunctionTimesExpPowerRewriting.offCutComplex := by
   have B := ExponentialBaseLaws.complex E
   refine branchCutsAreThin_of_condition (.ne (.app2 .add (.var "w1") (.app2 .mul (.int (-1)) (.var "v1")))
@@ -169,20 +171,23 @@ theorem rubi02_03Rule103FunctionTimesExpPowerRewriting_branch_cuts_thin_complex 
       hc.2.2.1 (hF.mono fun v hv => by slope_values [rubi02_03Rule103FunctionTimesExpPowerRewriting] at hv; exact hv.1.2)
     have L := InterpretationLaws.complexWithHeads E
     have ic := hc.2.2.2.2.2.2
-    have h := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 (ic.resolve_left hn)
+    have h := off_cut_of_offCutComplex (hE OSR.Heads.offCutComplex (by simp [rubi02_03Rule103FunctionTimesExpPowerRewriting.heads]) _ rfl) (ic.resolve_left hn)
+    rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2, (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1] at h
     slope_values [rubi02_03Rule103FunctionTimesExpPowerRewriting] at h
     have hn' := not_not.1 hn
-    have hs := h.2.resolve_right fun h => hc.1 h.2
+    have hs := h.2
     refine ⟨by slope_values [rubi02_03Rule103FunctionTimesExpPowerRewriting]; exact (B1.2 _).1, ?_⟩
     slope_values [rubi02_03Rule103FunctionTimesExpPowerRewriting]
     convert hs using 4
     linear_combination v * hn'
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi02_03Rule103FunctionTimesExpPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule103FunctionTimesExpPowerRewriting.heads rubi02_03Rule103FunctionTimesExpPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi02_03Rule103FunctionTimesExpPowerRewriting.heads]) rubi02_03Rule103FunctionTimesExpPowerRewriting_branch_cuts_thin_complex (.inl rfl)
-    fun E => rubi02_03Rule103FunctionTimesExpPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E)
-      (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi02_03Rule103FunctionTimesExpPowerRewriting]))
+theorem rubi02_03Rule103FunctionTimesExpPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule103FunctionTimesExpPowerRewriting.heads rubi02_03Rule103FunctionTimesExpPowerRewriting .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule103FunctionTimesExpPowerRewriting.heads], fun E hE => ⟨rubi02_03Rule103FunctionTimesExpPowerRewriting_branch_cuts_thin_complex E hE, ?_⟩⟩
+  refine rubi02_03Rule103FunctionTimesExpPowerRewriting_holds_of_laws (F' := undefinedOnBranchCutsOf rubi02_03Rule103FunctionTimesExpPowerRewriting.body
+    rubi02_03Rule103FunctionTimesExpPowerRewriting.offCutComplex) (InterpretationLaws.complexWithHeads E) (.complex E) ?_
+  refine restrictedIntegrandHasValueAndPowers_complex E _ _ rubi02_03Rule103FunctionTimesExpPowerRewriting.offCutComplex [] _ ?_
+  simp [rubi02_03Rule103FunctionTimesExpPowerRewriting]
 
 theorem rubi02_03Rule104FunctionTimesExpPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
     (B : ExponentialBaseLaws I P) {F' : Expr}
@@ -270,7 +275,8 @@ theorem rubi02_03Rule104FunctionTimesExpPowerRewriting_holds_real : CalculusRule
   change _ * Real.exp (Real.log F * _) + _ = _
   ring
 
-theorem rubi02_03Rule104FunctionTimesExpPowerRewriting_branch_cuts_thin_complex (E : HeadInterpretation ℂ) : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
+theorem rubi02_03Rule104FunctionTimesExpPowerRewriting_branch_cuts_thin_complex (E : HeadInterpretation ℂ)
+    (hE : E.Admits HeadSemantics.complex rubi02_03Rule104FunctionTimesExpPowerRewriting.heads) : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
     rubi02_03Rule104FunctionTimesExpPowerRewriting.conditions rubi02_03Rule104FunctionTimesExpPowerRewriting.body rubi02_03Rule104FunctionTimesExpPowerRewriting.offCutComplex := by
   have B := ExponentialBaseLaws.complex E
   refine branchCutsAreThin_of_condition (.ne (.app2 .add (.app2 .mul (.app1 .ln (.var "G")) (.var "w1"))
@@ -308,10 +314,11 @@ theorem rubi02_03Rule104FunctionTimesExpPowerRewriting_branch_cuts_thin_complex 
       hc.2.2.1 (hF.mono fun v hv => by slope_values [rubi02_03Rule104FunctionTimesExpPowerRewriting] at hv; exact hv.1.2)
     have L := InterpretationLaws.complexWithHeads E
     have ic := hc.2.2.2.2.2.2.2
-    have h := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 (ic.resolve_left hn)
+    have h := off_cut_of_offCutComplex (hE OSR.Heads.offCutComplex (by simp [rubi02_03Rule104FunctionTimesExpPowerRewriting.heads]) _ rfl) (ic.resolve_left hn)
+    rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2, (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1] at h
     slope_values [rubi02_03Rule104FunctionTimesExpPowerRewriting] at h
     have hn' := not_and_not_right.1 hn ⟨B2.1, B1.1⟩
-    have hs := h.2.resolve_right fun h => hc.1 h.2
+    have hs := h.2
     refine ⟨by slope_values [rubi02_03Rule104FunctionTimesExpPowerRewriting]; exact ⟨B2.1, B1.1⟩, ?_⟩
     slope_values [rubi02_03Rule104FunctionTimesExpPowerRewriting]
     rw [(B1.2 _).2, (B2.2 _).2, ← L.fn.exp_neg, ← L.fn.exp_add] at hs
@@ -319,9 +326,11 @@ theorem rubi02_03Rule104FunctionTimesExpPowerRewriting_branch_cuts_thin_complex 
     linear_combination v * hn'
 
 /-- Off the branch cut of the new base, over ℂ. -/
-theorem rubi02_03Rule104FunctionTimesExpPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule104FunctionTimesExpPowerRewriting.heads rubi02_03Rule104FunctionTimesExpPowerRewriting .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi02_03Rule104FunctionTimesExpPowerRewriting.heads]) rubi02_03Rule104FunctionTimesExpPowerRewriting_branch_cuts_thin_complex (.inl rfl)
-    fun E => rubi02_03Rule104FunctionTimesExpPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (.complex E)
-      (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi02_03Rule104FunctionTimesExpPowerRewriting]))
+theorem rubi02_03Rule104FunctionTimesExpPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule104FunctionTimesExpPowerRewriting.heads rubi02_03Rule104FunctionTimesExpPowerRewriting .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule104FunctionTimesExpPowerRewriting.heads], fun E hE => ⟨rubi02_03Rule104FunctionTimesExpPowerRewriting_branch_cuts_thin_complex E hE, ?_⟩⟩
+  refine rubi02_03Rule104FunctionTimesExpPowerRewriting_holds_of_laws (F' := undefinedOnBranchCutsOf rubi02_03Rule104FunctionTimesExpPowerRewriting.body
+    rubi02_03Rule104FunctionTimesExpPowerRewriting.offCutComplex) (InterpretationLaws.complexWithHeads E) (.complex E) ?_
+  refine restrictedIntegrandHasValueAndPowers_complex E _ _ rubi02_03Rule104FunctionTimesExpPowerRewriting.offCutComplex [] _ ?_
+  simp [rubi02_03Rule104FunctionTimesExpPowerRewriting]
 
 end OSR.Rubi

@@ -36,6 +36,10 @@ def offCutComplexMeaningReal : HeadMeaning ℝ := .predicate fun _ _ => True
 noncomputable def offCutComplex : HeadSemantics :=
   { sym := offCutComplexSymbol, real := some offCutComplexMeaningReal, complex := some offCutComplexMeaning }
 
+@[simp] theorem offCutComplex_real_isSome : offCutComplex.real.isSome = true := rfl
+
+@[simp] theorem offCutComplex_complex_isSome : offCutComplex.complex.isSome = true := rfl
+
 end OSR.Heads
 
 /-- The condition that the constant term `c` is off the cut `(-∞, 0]` (`OSR.Heads.offCutComplex`). -/

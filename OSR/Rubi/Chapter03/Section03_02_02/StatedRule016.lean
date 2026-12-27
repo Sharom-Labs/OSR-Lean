@@ -1,5 +1,6 @@
 module
 
+public import OSR.Heads.OffCutComplex
 public import OSR.HeadSemantics
 public import OSR.Toolkit.RubiProvenance
 import OSR.Rubi.Stated.Common
@@ -26,14 +27,16 @@ def rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting
   integrals := [("I1", (.app2 .mul (.fn "w" (.args [(.var "x")])) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.app2 .mul (.var "e") (.app2 .mul (.pow (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))) (.var "n")) (.pow (.app2 .mul (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.var "x"))) (.var "n")) (.pow (.app2 .mul (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))) (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.var "x"))) (.int (-1)))) (.var "n"))) (.int (-1))))) (.pow (.app2 .mul (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))) (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.var "x"))) (.int (-1)))) (.var "n")))))) (.var "p"))))]
   independent := ["A", "B", "e", "u0", "u1", "n", "v0", "v1", "mn", "p"]
   conditions := [.eq (.app2 .add (.var "n") (.var "mn")) (.int 0),
-    .or (.ne (.app2 .add (.app2 .mul (.var "u1") (.var "v0")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "u0")) (.var "v1"))) (.int 0)) (.defined (.pow (.app2 .mul (.var "u1") (.pow (.var "v1") (.int (-1)))) (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))))]
+    .or (.ne (.app2 .add (.app2 .mul (.var "u1") (.var "v0")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "u0")) (.var "v1"))) (.int 0))
+      (.or (.offCutComplex (.app2 .mul (.var "u1") (.pow (.var "v1") (.int (-1)))))
+        (.offCutComplex (.app2 .mul (.var "u0") (.pow (.var "v0") (.int (-1))))))]
   offCutComplex := [(.app2 .mul (.app2 .add (.var "u0") (.app2 .mul (.var "u1") (.var "x"))) (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.var "x"))) (.int (-1))))]
   priority := 203590
   description := "RUBI 3.2.2 #15"
   provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:15" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#15"
 
 /-- The heads `rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting` uses, with their registered meanings. -/
-noncomputable def rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting.heads : List HeadSemantics := []
+noncomputable def rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
 
 end
 
