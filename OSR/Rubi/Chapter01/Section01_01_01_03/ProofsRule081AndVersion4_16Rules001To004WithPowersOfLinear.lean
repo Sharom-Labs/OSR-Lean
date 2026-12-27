@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01.Lemmas
-public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To081AndUnreleasedRules070To072AndVersion4_16Rules001To069
+public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules058To081AndUnreleasedRules070To072AndVersion4_16Rules001To004WithPowersOfLinear
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRules001To025
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals

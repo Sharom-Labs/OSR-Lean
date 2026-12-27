@@ -1,8 +1,8 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Rewrites
-public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules001To050AndVersion4_16Rules001To042
+public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules038To050AndVersion4_16Rules001To007WithPowersOfLinear
+public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedVersion4_16Rules025To042WithPowersOfLinear
 
 @[expose] public section
 

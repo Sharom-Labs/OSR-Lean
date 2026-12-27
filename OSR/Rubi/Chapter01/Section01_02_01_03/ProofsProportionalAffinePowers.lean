@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To118
+public import OSR.FractionalPower.Semantics
+public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.ProportionalAffinePowers
 import OSR.Toolkit.SubstitutionDomain
