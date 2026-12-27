@@ -1,7 +1,7 @@
 module
 
 public import OSR.Toolkit.ConstantsToFunctions
-public import OSR.Toolkit.BranchCuts
+public import OSR.Toolkit.PredicateCongruence
 
 @[expose] public section
 
@@ -50,7 +50,7 @@ def conditionWithoutVariable (u : String) : Condition → Bool
   | .ne a b | .gt a b | .eq a b | .ge a b => withoutVariables [u] a && withoutVariables [u] b
   | .int a | .nint a | .rat a | .nrat a | .defined a => withoutVariables [u] a
   | .or c d => conditionWithoutVariable u c && conditionWithoutVariable u d
-  | .pred _ _ _ _ => false
+  | .pred _ _ b a => withoutVariables [u] b && withoutVariables [u] a
 
 /-- The condition is `u ≠ 0`. -/
 def isNonzeroCondition (u : String) : Condition → Bool
@@ -136,6 +136,11 @@ theorem conditionHoldsWithPowers_update_iff (ρ : String → α) (a : α) :
   | .int e, h | .nint e, h | .rat e, h | .nrat e, h | .defined e, h => by
     obtain ⟨h₁, h₂⟩ := evalWithPowers_and_definedWithPowers_update (I := I) (P := P) (e := e) h ρ a
     simp only [ConditionHoldsWithPowers, ← h₁, ← h₂]
+  | .pred s x b e, h => by
+    simp only [conditionWithoutVariable, Bool.and_eq_true] at h
+    refine conditionHoldsWithPowers_pred_congr (fun n hn => ?_) fun n hn => ?_ <;> rw [Function.update_of_ne]
+    · exact fun hu => without_variables_singleton.1 h.1 (hu ▸ hn)
+    · exact fun hu => without_variables_singleton.1 h.2 (hu ▸ hn)
 
 /-- For `u = 1` the conditions with `u` hold, if they are `u ≠ 0`. -/
 theorem conditionHoldsWithPowers_update_one {cs : List Condition}

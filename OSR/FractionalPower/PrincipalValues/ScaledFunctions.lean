@@ -152,6 +152,8 @@ structure SameBodies (ρ ρ' : String → ℂ) (x : String) (e e' : Expr) : Prop
   somewhere : DefinedSomewhere J' ρ x e = DefinedSomewhere J ρ' x e'
   functionsWithPowers : evalBodiesAsFunctionsWithPowers J' Q' ρ x e = evalBodiesAsFunctionsWithPowers J Q ρ' x e'
   somewhereWithPowers : DefinedSomewhereWithPowers J' Q' ρ x e = DefinedSomewhereWithPowers J Q ρ' x e'
+  functionsOffCuts : evalBodiesOffCuts J' Q' .complex ρ x e = evalBodiesOffCuts J Q .complex ρ' x e'
+  somewhereOffCuts : HaveValuesSomewhereOffCuts J' Q' .complex ρ x e = HaveValuesSomewhereOffCuts J Q .complex ρ' x e'
 
 -- `rfl` closes the goals that `simp only` leaves in some of the cases.
 set_option linter.unusedTactic false in
@@ -215,7 +217,8 @@ theorem sameReading_and_sameBodies {L : List (String × String)} (e : Expr) : e.
            b1.arguments₁, b1.definedArguments₁]
     · have a2 := fun v => (iha h1 _ _ (hρ.update hx v)).1
       have b2 := b2 x hx
-      constructor <;> simp only [Expr.withFactors, evalBodies, evalBodiesAsFunctions, DefinedSomewhere, evalBodiesAsFunctionsWithPowers,
+      have a3 := fun v => (a2 v).hasValue [x] fun q hq h => hx q hq (List.mem_singleton.1 h)
+      constructor <;> simp only [evalBodiesOffCuts, HaveValuesSomewhereOffCuts, a3, b2.functionsOffCuts, b2.somewhereOffCuts, Expr.withFactors, evalBodies, evalBodiesAsFunctions, DefinedSomewhere, evalBodiesAsFunctionsWithPowers,
         DefinedSomewhereWithPowers, (a2 _).value, (a2 _).defined, (a2 _).value₁, (a2 _).defined₁, b2.bodies, b2.functions, b2.somewhere,
         b2.functionsWithPowers, b2.somewhereWithPowers]
   | head s a ih =>

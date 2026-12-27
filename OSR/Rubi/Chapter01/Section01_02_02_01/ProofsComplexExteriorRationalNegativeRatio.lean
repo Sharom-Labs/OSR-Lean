@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules014To041
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsComplexExteriorRationalQuartic -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules016To041OfSqrtQuarticTrinomialInClosedForm -- shake: keep (proof discovery)
@@ -284,6 +286,31 @@ theorem rubi01_02_02_01Rule016OneOverProductOfQuadraticBinomialAndSqrtQuarticBin
     FieldInterpretation.withHeadInterpretation, intValue?_two_complex, complex_sqrt_one, h2, h4,
     Complex.mem_slitPlane_iff] at bad
 
+theorem rubi01_02_02_01Rule016OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_not_holds_with_principal_values :
+    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_02_02_01Rule016OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.heads rubi01_02_02_01Rule016OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let t : ℂ := 2 * Complex.I
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have hc : ∀ c ∈ rubi01_02_02_01Rule016OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) exteriorNegativeRatioSample c := by
+    norm_num [rubi01_02_02_01Rule016OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm, exteriorNegativeRatioSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      K.pow_two, K.pow_neg_one, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]
+  have h2 : t ^ 2 = -4 := by dsimp [t]; rw [mul_pow, Complex.I_sq]; norm_num
+  have h4 : t ^ 4 = 16 := by rw [show t ^ 4 = (t ^ 2) ^ 2 by ring, h2]; norm_num
+  have ht : -1 + t ^ 4 ∈ Complex.slitPlane := by rw [h4]; exact Or.inl (by norm_num)
+  have hF : ∀ᶠ x in 𝓝 t, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) (Function.update exteriorNegativeRatioSample "x" x) rubi01_02_02_01Rule016OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.body := by
+    filter_upwards [exterior_negative_ratio_sample_body ht] with x hx
+    norm_num [rubi01_02_02_01Rule016OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm, exteriorNegativeRatioSample, DefinedWithPowers, evalWithPowers, K.pow_two, complex_pow4,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, intValue?_two_complex,
+      intValue?_neg_one_complex, hx.1, sub_eq_add_neg, neg_mul, hx.2, sqrt_ne_zero_of_mem_slitPlane hx.1]
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE exteriorNegativeRatioSample (by constants_off_cuts [rubi01_02_02_01Rule016OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm, exteriorNegativeRatioSample]) hc t hF).1.self_of_nhds
+  norm_num [rubi01_02_02_01Rule016OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm, exteriorNegativeRatioSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
+    evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
+    FieldInterpretation.withHeadInterpretation, intValue?_two_complex, complex_sqrt_one, h2, h4,
+    Complex.mem_slitPlane_iff] at bad
+
 theorem rubi01_02_02_01Rule016OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormAwayFromBranchCuts_applies_complex (E : HeadInterpretation ℂ) :
     ∃ env : String → ℂ,
       (∀ c ∈ rubi01_02_02_01Rule016OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormAwayFromBranchCuts.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
@@ -323,6 +350,31 @@ theorem rubi01_02_02_01Rule018XSquaredOverProductOfQuadraticBinomialAndSqrtQuart
       FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, intValue?_two_complex,
       intValue?_neg_one_complex, hx.1, sub_eq_add_neg, neg_mul, hx.2, sqrt_ne_zero_of_mem_slitPlane hx.1]
   have bad := (h.2 E hE exteriorNegativeRatioSample hc t hF).1.self_of_nhds
+  norm_num [rubi01_02_02_01Rule018XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm, exteriorNegativeRatioSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
+    evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
+    FieldInterpretation.withHeadInterpretation, intValue?_two_complex, complex_sqrt_one, h2, h4,
+    Complex.mem_slitPlane_iff] at bad
+
+theorem rubi01_02_02_01Rule018XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_not_holds_with_principal_values :
+    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_02_02_01Rule018XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.heads rubi01_02_02_01Rule018XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let t : ℂ := 2 * Complex.I
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have hc : ∀ c ∈ rubi01_02_02_01Rule018XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) exteriorNegativeRatioSample c := by
+    norm_num [rubi01_02_02_01Rule018XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm, exteriorNegativeRatioSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      K.pow_two, K.pow_neg_one, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]
+  have h2 : t ^ 2 = -4 := by dsimp [t]; rw [mul_pow, Complex.I_sq]; norm_num
+  have h4 : t ^ 4 = 16 := by rw [show t ^ 4 = (t ^ 2) ^ 2 by ring, h2]; norm_num
+  have ht : -1 + t ^ 4 ∈ Complex.slitPlane := by rw [h4]; exact Or.inl (by norm_num)
+  have hF : ∀ᶠ x in 𝓝 t, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) (Function.update exteriorNegativeRatioSample "x" x) rubi01_02_02_01Rule018XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm.body := by
+    filter_upwards [exterior_negative_ratio_sample_body ht] with x hx
+    norm_num [rubi01_02_02_01Rule018XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm, exteriorNegativeRatioSample, DefinedWithPowers, evalWithPowers, K.pow_two, complex_pow4,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, intValue?_two_complex,
+      intValue?_neg_one_complex, hx.1, sub_eq_add_neg, neg_mul, hx.2, sqrt_ne_zero_of_mem_slitPlane hx.1]
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE exteriorNegativeRatioSample (by constants_off_cuts [rubi01_02_02_01Rule018XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm, exteriorNegativeRatioSample]) hc t hF).1.self_of_nhds
   norm_num [rubi01_02_02_01Rule018XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm, exteriorNegativeRatioSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
     evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
     FieldInterpretation.withHeadInterpretation, intValue?_two_complex, complex_sqrt_one, h2, h4,

@@ -83,7 +83,7 @@ theorem rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting_hold
 theorem rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting.heads rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting.heads, Heads.isPolynomial], fun E _ => rubi01_01_01_05Rule004PolynomialTimesLinearPowerOverLinearRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
-theorem rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) :
+theorem rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P] :
     ReductionHoldsForAllExponents I P "x" rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting.conditions rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting.body rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting.result rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_01_01_05Rule001PolynomialTimesTwoLinearPowersRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,

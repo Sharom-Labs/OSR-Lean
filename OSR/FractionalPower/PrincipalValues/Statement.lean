@@ -92,9 +92,23 @@ def ArgumentsHaveValuesOffCuts (I : FieldInterpretation α) (P : PowerExtension 
   | _ => False
 end
 
+/-- The functions of `x` that a predicate is about: they have a value where `HasValueOffCuts` says so, so radicands
+with `x` stay off their cuts, and constant ones have a root at negative reals too. -/
+def evalBodiesOffCuts (I : FieldInterpretation α) (P : PowerExtension I) (V : PrincipalDomain α) (env : String → α) (x : String) :
+    Expr → List (PartialFunction α)
+  | .cons b bs => ⟨fun v => evalWithPowers I P (Function.update env x v) b,
+      fun v => HasValueOffCuts I P V [x] (Function.update env x v) b⟩ :: evalBodiesOffCuts I P V env x bs
+  | _ => []
+
+/-- Each of these functions has a value somewhere. -/
+def HaveValuesSomewhereOffCuts (I : FieldInterpretation α) (P : PowerExtension I) (V : PrincipalDomain α) (env : String → α) (x : String) :
+    Expr → Prop
+  | .nil => True
+  | .cons b bs => (∃ v, HasValueOffCuts I P V [x] (Function.update env x v) b) ∧ HaveValuesSomewhereOffCuts I P V env x bs
+  | _ => False
+
 /-- `ConditionHoldsWithPowers` with principal values: the terms of a condition are constants, so their
-roots have a value at negative reals too.  The functions that a predicate is about are read as in
-`ConditionHoldsWithPowers`. -/
+roots have a value at negative reals too. -/
 def ConditionHoldsWithPrincipalValues (I : FieldInterpretation α) (P : PowerExtension I) (V : PrincipalDomain α) (env : String → α) : Condition → Prop
   | .ne a b => HasValueOffCuts I P V [] env a ∧ HasValueOffCuts I P V [] env b ∧ evalWithPowers I P env a ≠ evalWithPowers I P env b
   | .gt a b => HasValueOffCuts I P V [] env a ∧ HasValueOffCuts I P V [] env b ∧ I.lt (evalWithPowers I P env b) (evalWithPowers I P env a)
@@ -107,8 +121,8 @@ def ConditionHoldsWithPrincipalValues (I : FieldInterpretation α) (P : PowerExt
   | .rat a => HasValueOffCuts I P V [] env a ∧ ∃ q : ℚ, evalWithPowers I P env a = (q : α)
   | .nrat a => HasValueOffCuts I P V [] env a ∧ ¬ ∃ q : ℚ, evalWithPowers I P env a = (q : α)
   | .defined a => HasValueOffCuts I P V [] env a
-  | .pred s x b a => ArgumentsHaveValuesOffCuts I P V [] env a ∧ DefinedSomewhereWithPowers I P env x b ∧
-      I.ext.pred s (evalBodiesAsFunctionsWithPowers I P env x b) (evalArgumentsWithPowers I P env a)
+  | .pred s x b a => ArgumentsHaveValuesOffCuts I P V [] env a ∧ HaveValuesSomewhereOffCuts I P V env x b ∧
+      I.ext.pred s (evalBodiesOffCuts I P V env x b) (evalArgumentsWithPowers I P env a)
 
 section StatementsWithDomain
 

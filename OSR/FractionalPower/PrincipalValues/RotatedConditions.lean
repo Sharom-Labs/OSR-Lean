@@ -40,7 +40,8 @@ def _root_.OSR.Condition.hasWeight (ex : List String) (ω : List (String × Weig
   | .gt a b | .ge a b => decide (a.weight? [] ex ω = some []) && decide (b.weight? [] ex ω = some [])
   | .int a | .nint a | .rat a | .nrat a => decide (a.weight? [] ex ω = some [])
   | .defined a => (a.weight? [] ex ω).isSome
-  | .pred _ y b a => decide (a.weight? [] ex ω = some []) && b.varList.all fun s => decide (weightOf ω s = [])
+  | .pred _ y b a => decide (a.weight? [] ex ω = some []) && b.hasNoConstantBases [y] &&
+      b.varList.all fun s => decide (weightOf ω s = [])
 
 /-- `e` has the weight `w`, and its roots and powers move off their cuts. -/
 def _root_.OSR.Expr.canBeRotated (strict : Bool) (cs : List Condition) (x : String) (holes ex : List String) (ω : List (String × Weight)) (parts : List Expr)
@@ -176,6 +177,9 @@ theorem conditionHoldsWithPowers_rotated (hδ : 0 < δ) : ∀ c : Condition, c.h
   | pred s y b a =>
     intro hc hq h
     obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 hc
+    obtain ⟨h1, h3⟩ := Bool.and_eq_true_iff.1 h1
+    obtain ⟨c1, c2⟩ := evalBodiesOffCuts_eq_of_hasNoConstantBases (PrincipalValueLaws.complexWithHeads E) env h3
+    simp only [ConditionHoldsWithPrincipalValues, c1, c2] at h
     obtain ⟨-, a2, -, a4⟩ := key (of_decide_eq_true h1) hq
     have hb : ∀ n ∈ b.varList, rotateParameters δ ω env env n = env n := fun n hn => by
       simp only [rotateParameters, Expr.exponentialBase?, of_decide_eq_true (List.all_eq_true.1 h2 n hn), hr0]

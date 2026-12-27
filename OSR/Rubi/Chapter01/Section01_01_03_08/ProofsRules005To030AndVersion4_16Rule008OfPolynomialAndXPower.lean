@@ -46,7 +46,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) :
+theorem rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P] :
     ReductionHoldsForAllExponents I P "x" rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting.conditions rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting.body rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting.result rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_01_03_08Rule030XPowerTimesPolynomialTimesTwoBinomialPowersRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,

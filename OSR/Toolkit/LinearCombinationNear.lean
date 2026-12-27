@@ -108,10 +108,6 @@ structure InterpretationLawsNearPoint (I : FieldInterpretation 𝕜) (P : PowerE
     P.powDefined e p ∧ P.powDefined u p ∧ P.pow (e * u) p = P.pow e p * P.pow u p
   scale_mul : ∀ e u p : 𝕜, ((∃ k : ℤ, p = k) ∨ I.lt 0 e) → e ≠ 0 → P.powDefined u p →
     P.powDefined (e * u) p
-  conj : ∀ u v α β p : 𝕜, ((∃ k : ℤ, p = k) ∨ (I.lt 0 α ∧ I.lt 0 β)) →
-    u * β + v * α = 2 * α * β →
-    (P.powDefined (u * v) p ↔ P.powDefined u p ∧ P.powDefined v p) ∧
-      (P.powDefined (u * v) p → P.pow (u * v) p = P.pow u p * P.pow v p)
   radicand : ∀ (f : 𝕜 → 𝕜) (f' t : 𝕜), HasStrictDerivAt f f' t →
     (∀ᶠ y in 𝓝 t, I.rootDefined (f y) 2) → (f t = 0 → f' ≠ 0) → f t ≠ 0
   root_lt : ∀ u, I.lt 0 u → I.lt 0 (I.root u 2)
@@ -119,6 +115,21 @@ structure InterpretationLawsNearPoint (I : FieldInterpretation 𝕜) (P : PowerE
   lt_inv : ∀ u, I.lt 0 u → I.lt 0 u⁻¹
   lt_neg : ∀ u, I.lt u 0 → I.lt 0 (-u)
   lt_nat : ∀ n : ℕ, n ≠ 0 → I.lt 0 (n : 𝕜)
+
+/-- The law for the power of a product `u v` with `u / α + v / β = 2` (`u = 1 + w` and `v = 1 - w`).  It needs a branch cut
+that is symmetric under conjugation, so it is not one of the laws of `InterpretationLawsNearPoint`: it is false when the
+cut is turned by an angle. -/
+class PowerOfConjugatesLaw (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop where
+  conj : ∀ u v α β p : 𝕜, ((∃ k : ℤ, p = k) ∨ (I.lt 0 α ∧ I.lt 0 β)) →
+    u * β + v * α = 2 * α * β →
+    (P.powDefined (u * v) p ↔ P.powDefined u p ∧ P.powDefined v p) ∧
+      (P.powDefined (u * v) p → P.pow (u * v) p = P.pow u p * P.pow v p)
+
+theorem InterpretationLawsNearPoint.conj (_ : InterpretationLawsNearPoint I P) [C : PowerOfConjugatesLaw I P] (u v α β p : 𝕜)
+    (h : (∃ k : ℤ, p = k) ∨ (I.lt 0 α ∧ I.lt 0 β)) (huv : u * β + v * α = 2 * α * β) :
+    (P.powDefined (u * v) p ↔ P.powDefined u p ∧ P.powDefined v p) ∧
+      (P.powDefined (u * v) p → P.pow (u * v) p = P.pow u p * P.pow v p) :=
+  C.conj u v α β p h huv
 
 theorem InterpretationLawsNearPoint.real : InterpretationLawsNearPoint FieldInterpretation.real PowerExtension.real where
   toInterpretationLaws := InterpretationLaws.real
@@ -136,32 +147,6 @@ theorem InterpretationLawsNearPoint.real : InterpretationLawsNearPoint FieldInte
       · exact Or.inr ⟨mul_ne_zero he hu.ne', k, hk⟩
       · exact Or.inl (mul_pos he' hu)
     · exact Or.inr ⟨mul_ne_zero he hu, k, hk⟩
-  conj u v α β p h huv := by
-    have int : ∀ k : ℤ, p = k → (PowerExtension.real.powDefined (u * v) p ↔
-        PowerExtension.real.powDefined u p ∧ PowerExtension.real.powDefined v p) ∧
-        (PowerExtension.real.powDefined (u * v) p →
-          PowerExtension.real.pow (u * v) p = PowerExtension.real.pow u p * PowerExtension.real.pow v p) := by
-      rintro k rfl
-      have hd : ∀ w : ℝ, PowerExtension.real.powDefined w (k : ℝ) ↔ w ≠ 0 := fun w =>
-        ⟨fun h => h.elim ne_of_gt fun h => h.1, fun h => Or.inr ⟨h, k, rfl⟩⟩
-      refine ⟨by rw [hd, hd, hd, mul_ne_zero_iff], fun _ => ?_⟩
-      change (u * v) ^ (k : ℝ) = u ^ (k : ℝ) * v ^ (k : ℝ)
-      simp only [Real.rpow_intCast, mul_zpow]
-    rcases h with ⟨k, hk⟩ | ⟨ha, hb⟩
-    · exact int k hk
-    · by_cases hp : ∃ k : ℤ, p = k
-      · exact int _ hp.choose_spec
-      · have hd : ∀ w : ℝ, PowerExtension.real.powDefined w p ↔ 0 < w := fun w =>
-          ⟨fun h => h.elim id fun ⟨_, k, hk⟩ => (hp ⟨k, hk⟩).elim, Or.inl⟩
-        have ha : 0 < α := ha
-        have hb : 0 < β := hb
-        have hs : 0 < u * v → 0 < u ∧ 0 < v := fun h => by
-          rcases mul_pos_iff.1 h with h | ⟨h1, h2⟩
-          · exact h
-          · nlinarith [mul_pos ha hb, mul_neg_of_neg_of_pos h1 hb, mul_neg_of_neg_of_pos h2 ha]
-        rw [hd, hd, hd]
-        exact ⟨⟨hs, fun h => mul_pos h.1 h.2⟩,
-          fun h => Real.mul_rpow (hs h).1.le (hs h).2.le⟩
   radicand f f' t hf hd hf' h0 := by
     refine hf' h0 (IsLocalMin.hasDerivAt_eq_zero ?_ hf.hasDerivAt)
     exact hd.mono fun y hy => h0 ▸ hy.2
@@ -250,6 +235,68 @@ theorem InterpretationLawsNearPoint.complex : InterpretationLawsNearPoint FieldI
       · obtain ⟨r, hr, rfl⟩ := complex_zero_lt_iff_exists_pos_real.1 he'
         exact Or.inl ((mul_mem_slitPlane hr u).2 hu)
     · exact Or.inr ⟨mul_ne_zero he hu, k, hk⟩
+  radicand f f' t hf hd hf' h0 := by
+    have hz : ∀ᶠ z in 𝓝 (0 : ℂ), z ∈ Complex.slitPlane ∨ z = 0 := by
+      have h1 := hf.map_nhds_eq (hf' h0)
+      rw [h0] at h1
+      rw [← h1]
+      exact Filter.eventually_map.2 (hd.mono fun y hy => hy.2)
+    obtain ⟨ε, hε, hz⟩ := Metric.eventually_nhds_iff.1 hz
+    have h1 := hz (y := ((-(ε / 2) : ℝ) : ℂ)) (by
+      rw [dist_zero_right, Complex.norm_real, Real.norm_eq_abs, abs_neg, abs_of_pos (by linarith)]
+      linarith)
+    rcases h1 with h1 | h1
+    · rw [Complex.ofReal_mem_slitPlane] at h1
+      linarith
+    · have : -(ε / 2) = 0 := by exact_mod_cast h1
+      linarith
+  root_lt u h := by
+    obtain ⟨r, hr, rfl⟩ := complex_zero_lt_iff_exists_pos_real.1 h
+    refine complex_zero_lt_iff_exists_pos_real.2 ⟨r ^ (2⁻¹ : ℝ), Real.rpow_pos_of_pos hr _, ?_⟩
+    rw [Complex.ofReal_cpow hr.le]
+    push_cast
+    rfl
+  lt_mul u v hu hv := by
+    obtain ⟨r, hr, rfl⟩ := complex_zero_lt_iff_exists_pos_real.1 hu
+    obtain ⟨s, hs, rfl⟩ := complex_zero_lt_iff_exists_pos_real.1 hv
+    exact complex_zero_lt_iff_exists_pos_real.2 ⟨r * s, mul_pos hr hs, by push_cast; rfl⟩
+  lt_inv u hu := by
+    obtain ⟨r, hr, rfl⟩ := complex_zero_lt_iff_exists_pos_real.1 hu
+    exact complex_zero_lt_iff_exists_pos_real.2 ⟨r⁻¹, inv_pos.2 hr, by push_cast; rfl⟩
+  lt_neg u hu := by
+    obtain ⟨h1, -, h2⟩ : u.im = 0 ∧ (0 : ℂ).im = 0 ∧ u.re < (0 : ℂ).re := hu
+    exact ⟨rfl, by simp [h1], by simpa using h2⟩
+  lt_nat n h := complex_zero_lt_iff_exists_pos_real.2 ⟨n, Nat.cast_pos.2 (Nat.pos_of_ne_zero h), by push_cast; rfl⟩
+
+instance PowerOfConjugatesLaw.real : PowerOfConjugatesLaw FieldInterpretation.real PowerExtension.real where
+  conj u v α β p h huv := by
+    have int : ∀ k : ℤ, p = k → (PowerExtension.real.powDefined (u * v) p ↔
+        PowerExtension.real.powDefined u p ∧ PowerExtension.real.powDefined v p) ∧
+        (PowerExtension.real.powDefined (u * v) p →
+          PowerExtension.real.pow (u * v) p = PowerExtension.real.pow u p * PowerExtension.real.pow v p) := by
+      rintro k rfl
+      have hd : ∀ w : ℝ, PowerExtension.real.powDefined w (k : ℝ) ↔ w ≠ 0 := fun w =>
+        ⟨fun h => h.elim ne_of_gt fun h => h.1, fun h => Or.inr ⟨h, k, rfl⟩⟩
+      refine ⟨by rw [hd, hd, hd, mul_ne_zero_iff], fun _ => ?_⟩
+      change (u * v) ^ (k : ℝ) = u ^ (k : ℝ) * v ^ (k : ℝ)
+      simp only [Real.rpow_intCast, mul_zpow]
+    rcases h with ⟨k, hk⟩ | ⟨ha, hb⟩
+    · exact int k hk
+    · by_cases hp : ∃ k : ℤ, p = k
+      · exact int _ hp.choose_spec
+      · have hd : ∀ w : ℝ, PowerExtension.real.powDefined w p ↔ 0 < w := fun w =>
+          ⟨fun h => h.elim id fun ⟨_, k, hk⟩ => (hp ⟨k, hk⟩).elim, Or.inl⟩
+        have ha : 0 < α := ha
+        have hb : 0 < β := hb
+        have hs : 0 < u * v → 0 < u ∧ 0 < v := fun h => by
+          rcases mul_pos_iff.1 h with h | ⟨h1, h2⟩
+          · exact h
+          · nlinarith [mul_pos ha hb, mul_neg_of_neg_of_pos h1 hb, mul_neg_of_neg_of_pos h2 ha]
+        rw [hd, hd, hd]
+        exact ⟨⟨hs, fun h => mul_pos h.1 h.2⟩,
+          fun h => Real.mul_rpow (hs h).1.le (hs h).2.le⟩
+
+instance PowerOfConjugatesLaw.complex : PowerOfConjugatesLaw FieldInterpretation.complex PowerExtension.complex where
   conj u v α β p h huv := by
     have int : ∀ k : ℤ, p = k → (PowerExtension.complex.powDefined (u * v) p ↔
         PowerExtension.complex.powDefined u p ∧ PowerExtension.complex.powDefined v p) ∧
@@ -295,49 +342,25 @@ theorem InterpretationLawsNearPoint.complex : InterpretationLawsNearPoint FieldI
     change (_ * _) ^ p = _ ^ p * _ ^ p
     rw [Complex.cpow_def_of_ne_zero (mul_ne_zero n1 n2), Complex.cpow_def_of_ne_zero n1,
       Complex.cpow_def_of_ne_zero n2, hl, add_mul, Complex.exp_add]
-  radicand f f' t hf hd hf' h0 := by
-    have hz : ∀ᶠ z in 𝓝 (0 : ℂ), z ∈ Complex.slitPlane ∨ z = 0 := by
-      have h1 := hf.map_nhds_eq (hf' h0)
-      rw [h0] at h1
-      rw [← h1]
-      exact Filter.eventually_map.2 (hd.mono fun y hy => hy.2)
-    obtain ⟨ε, hε, hz⟩ := Metric.eventually_nhds_iff.1 hz
-    have h1 := hz (y := ((-(ε / 2) : ℝ) : ℂ)) (by
-      rw [dist_zero_right, Complex.norm_real, Real.norm_eq_abs, abs_neg, abs_of_pos (by linarith)]
-      linarith)
-    rcases h1 with h1 | h1
-    · rw [Complex.ofReal_mem_slitPlane] at h1
-      linarith
-    · have : -(ε / 2) = 0 := by exact_mod_cast h1
-      linarith
-  root_lt u h := by
-    obtain ⟨r, hr, rfl⟩ := complex_zero_lt_iff_exists_pos_real.1 h
-    refine complex_zero_lt_iff_exists_pos_real.2 ⟨r ^ (2⁻¹ : ℝ), Real.rpow_pos_of_pos hr _, ?_⟩
-    rw [Complex.ofReal_cpow hr.le]
-    push_cast
-    rfl
-  lt_mul u v hu hv := by
-    obtain ⟨r, hr, rfl⟩ := complex_zero_lt_iff_exists_pos_real.1 hu
-    obtain ⟨s, hs, rfl⟩ := complex_zero_lt_iff_exists_pos_real.1 hv
-    exact complex_zero_lt_iff_exists_pos_real.2 ⟨r * s, mul_pos hr hs, by push_cast; rfl⟩
-  lt_inv u hu := by
-    obtain ⟨r, hr, rfl⟩ := complex_zero_lt_iff_exists_pos_real.1 hu
-    exact complex_zero_lt_iff_exists_pos_real.2 ⟨r⁻¹, inv_pos.2 hr, by push_cast; rfl⟩
-  lt_neg u hu := by
-    obtain ⟨h1, -, h2⟩ : u.im = 0 ∧ (0 : ℂ).im = 0 ∧ u.re < (0 : ℂ).re := hu
-    exact ⟨rfl, by simp [h1], by simpa using h2⟩
-  lt_nat n h := complex_zero_lt_iff_exists_pos_real.2 ⟨n, Nat.cast_pos.2 (Nat.pos_of_ne_zero h), by push_cast; rfl⟩
+
+instance PowerOfConjugatesLaw.realWithHeads (E : HeadInterpretation ℝ) :
+    PowerOfConjugatesLaw (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) :=
+  ⟨real.conj⟩
+
+instance PowerOfConjugatesLaw.complexWithHeads (E : HeadInterpretation ℂ) :
+    PowerOfConjugatesLaw (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) :=
+  ⟨complex.conj⟩
 
 theorem InterpretationLawsNearPoint.realWithHeads (E : HeadInterpretation ℝ) :
     InterpretationLawsNearPoint (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) :=
   let L := real
-  ⟨InterpretationLaws.realWithHeads E, L.scale, L.scale_mul, L.conj, L.radicand, L.root_lt, L.lt_mul, L.lt_inv,
+  ⟨InterpretationLaws.realWithHeads E, L.scale, L.scale_mul, L.radicand, L.root_lt, L.lt_mul, L.lt_inv,
     L.lt_neg, L.lt_nat⟩
 
 theorem InterpretationLawsNearPoint.complexWithHeads (E : HeadInterpretation ℂ) :
     InterpretationLawsNearPoint (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) :=
   let L := complex
-  ⟨InterpretationLaws.complexWithHeads E, L.scale, L.scale_mul, L.conj, L.radicand, L.root_lt, L.lt_mul, L.lt_inv,
+  ⟨InterpretationLaws.complexWithHeads E, L.scale, L.scale_mul, L.radicand, L.root_lt, L.lt_mul, L.lt_inv,
     L.lt_neg, L.lt_nat⟩
 
 theorem InterpretationLawsNearPoint.lt_ofNat (L : InterpretationLawsNearPoint I P) (n : ℕ) [n.AtLeastTwo] :
@@ -376,7 +399,7 @@ theorem InterpretationLawsNearPoint.root_mul_eq_root_mul_root [CharZero 𝕜] (L
     rw [← L.pow_half _ (mul_ne_zero he0 hu), h1.2.2, L.pow_half _ he0, L.pow_half _ hu]
 
 /-- `InterpretationLawsNearPoint.conj` for square roots. -/
-theorem InterpretationLawsNearPoint.root_mul_of_positive_weighted_sum [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) (u v α β : 𝕜) (hα : I.lt 0 α)
+theorem InterpretationLawsNearPoint.root_mul_of_positive_weighted_sum [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P] (u v α β : 𝕜) (hα : I.lt 0 α)
     (hβ : I.lt 0 β) (huv : u * β + v * α = 2 * α * β) :
     (I.rootDefined (u * v) 2 ↔ I.rootDefined u 2 ∧ I.rootDefined v 2) ∧
       (I.rootDefined (u * v) 2 → I.root (u * v) 2 = I.root u 2 * I.root v 2) := by
@@ -407,7 +430,7 @@ theorem InterpretationLawsNearPoint.root_mul_of_positive_weighted_sum [CharZero 
   · rw [← L.pow_half _ huv0, h2 (L.root_pow _ _ h huv0), L.pow_half _ hu, L.pow_half _ hv]
 
 /-- The square root of the square of a positive value. -/
-theorem InterpretationLawsNearPoint.root_mul_self [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) {r : 𝕜} (h : I.lt 0 r) :
+theorem InterpretationLawsNearPoint.root_mul_self [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P] {r : 𝕜} (h : I.lt 0 r) :
     I.root (r * r) 2 = r := by
   have h1 := (L.root_of_pos r h).1
   have h2 := L.root_mul_of_positive_weighted_sum r r r r h h (by ring)

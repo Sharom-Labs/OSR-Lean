@@ -157,7 +157,8 @@ theorem condition_withFactors {ρ ρ' : String → ℂ} (hρ : GivesFactors κ L
       simp only [Bool.not_eq_true', List.contains_eq_mem, decide_eq_false_iff_not] at h0
       exact h0 (List.mem_map.2 ⟨q, hq, he⟩)
     constructor <;> simp only [ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, Condition.withFactors, a1.arguments,
-      a1.definedArguments, a1.haveValues [] (by simp), b1.somewhereWithPowers, b1.functionsWithPowers] <;> rfl
+      a1.definedArguments, a1.haveValues [] (by simp), b1.somewhereWithPowers, b1.functionsWithPowers,
+      b1.somewhereOffCuts, b1.functionsOffCuts] <;> rfl
 
 /-- The statement for one assignment, for scaled functions and for the rule with factors. -/
 theorem holdsOffBranchCutsAt_withFactors {r : CalculusRule} (hr : r.canHaveFactors L = true) {ρ ρ' : String → ℂ} (hρ : GivesFactors κ L ρ ρ')

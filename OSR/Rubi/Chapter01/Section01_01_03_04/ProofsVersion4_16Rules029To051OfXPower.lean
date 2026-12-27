@@ -1,8 +1,11 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.IntegrationFindings
+import OSR.LinearCombinationOfIntegrals
 import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.IntegerLiterals
@@ -538,6 +541,45 @@ theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSq
     obtain rfl := List.mem_singleton.1 hi
     exact ((hasDerivAt_id' _).const_mul _).congr_deriv (mul_one _)
   have hG := ((h env hcs Complex.I hF).2 Φ hΦ).1.self_of_nhds
+  simp [rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, env, PowerExtension.complex,
+    FieldInterpretation.complex,
+    Function.update] at hG
+  exact hG.1.1.1.2.elim (by norm_num [Complex.mem_slitPlane_iff])
+    (Toolkit.not_intCast_of_not_dvd 3 2 (by norm_num) (by norm_num))
+
+theorem rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder_not_holds_with_principal_values :
+    ¬rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder.HoldsWithPrincipalValues .complex := by
+  intro h
+  let env : String → ℂ := fun s => if s = "a" then 1 else if s = "b" then 1 else if s = "e" then
+    Complex.I else if s = "n" then 1/2 else 0
+  have hcs : ∀ c ∈ rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder.conditions,
+      ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c := by
+    simp [rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, env, PowerExtension.complex,
+      FieldInterpretation.complex]
+    exact Or.inl (by simp [Complex.mem_slitPlane_iff])
+  have hF : ∀ᶠ v in 𝓝 (Complex.I : ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex
+    (Function.update env "x" v)
+      rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder.body := by
+    simp [rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder, DefinedWithPowers, evalWithPowers, env, PowerExtension.complex,
+      FieldInterpretation.complex, Function.update]
+    have h0 : ∀ᶠ x in 𝓝 Complex.I, x ∈ Complex.slitPlane :=
+      Complex.isOpen_slitPlane.mem_nhds (by simp [Complex.mem_slitPlane_iff])
+    have h1 : ∀ᶠ x in 𝓝 Complex.I, x ≠ 1 :=
+      eventually_ne_nhds fun h => by simpa using congrArg Complex.re h
+    refine ⟨⟨h0.mono fun x h => Or.inr ⟨Complex.slitPlane_ne_zero h, 0, by simp⟩,
+      h0.mono fun x h => Or.inl h, h1.mono fun x h => Or.inr ⟨fun h' => h ?_, 0, by simp⟩⟩,
+      h0.mono fun x h => Or.inl h, 2, (intValue?_eq_some_iff _ _).2 (by norm_num), by norm_num⟩
+    rw [← Complex.cpow_ofNat_inv_pow x 2, eq_neg_of_add_eq_zero_right h']
+    norm_num
+  obtain ⟨Φ, hΦ⟩ : ∃ Φ : String → ℂ → ℂ, ∀ i ∈ rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder.integrals,
+      HasDerivAt (Φ i.1) (evalWithPowers FieldInterpretation.complex PowerExtension.complex
+        (Function.update env "x" Complex.I) i.2) Complex.I := by
+    refine ⟨fun _ v => evalWithPowers FieldInterpretation.complex PowerExtension.complex (Function.update env "x" Complex.I)
+      ((rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder.integrals.map Prod.snd).headD (.int 0)) * v, fun i
+        hi => ?_⟩
+    obtain rfl := List.mem_singleton.1 hi
+    exact ((hasDerivAt_id' _).const_mul _).congr_deriv (mul_one _)
+  have hG := ((h.reduction_at rfl env (by constants_off_cuts [rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder, env]) hcs Complex.I hF).2 Φ hΦ).1.self_of_nhds
   simp [rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, env, PowerExtension.complex,
     FieldInterpretation.complex,
     Function.update] at hG

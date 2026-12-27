@@ -1,0 +1,34 @@
+module
+
+public import Mathlib.Data.Real.Basic
+public import OSR.Toolkit.RubiProvenance
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionPart2
+public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRule053
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
+import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansion
+
+@[expose] public section
+
+/-!
+# Rules of section 1.1.3.4 with principal values, from the laws near a point
+
+The proofs from the laws near a point hold for the turned branch too (`InterpretationLawsNearPoint.turned`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionAnyCoefficients_holds_with_principal_values :
+    rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionAnyCoefficients.HoldsWithPrincipalValuesWithHeads rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionAnyCoefficients.heads .complex :=
+  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionAnyCoefficients_holds_complex.1 (fun h => absurd rfl h) (.inl rfl)
+    fun E _ δ h0 h1 => rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionAnyCoefficients_holds_of_laws (InterpretationLawsNearPoint.turned E h0 h1)
+
+theorem rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionNondegenerate_holds_with_principal_values :
+    rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionNondegenerate.HoldsWithPrincipalValuesWithHeads rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionNondegenerate.heads .complex :=
+  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionNondegenerate_holds_complex.1 (fun h => absurd rfl h) (.inl rfl)
+    fun E _ δ h0 h1 => rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionNondegenerate_holds_of_laws (InterpretationLawsNearPoint.turned E h0 h1)
+
+end OSR.Rubi

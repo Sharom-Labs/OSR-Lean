@@ -1,8 +1,10 @@
 module
 
 public import OSR.HeadSemantics
+public import OSR.Heads.OffCutComplex
 public import OSR.Toolkit.Statements
 import OSR.IntegrationFindings
+import OSR.LinearCombinationOfIntegrals
 import OSR.Rubi.Stated.Common
 import OSR.SymbolicDerivative.IntervalBounds
 
@@ -95,14 +97,14 @@ def rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction : Ca
   integrals := [("I1", (.app2 .mul (.app2 .mul (.var "x") (.app2 .add (.app2 .mul (.var "b") (.var "d")) (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)) (.app2 .root (.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b", "c", "d"]
   conditions := [.eq (.app2 .mul (.pow (.var "b") (.int 2)) (.var "c")) (.int 1),
-    .or (.ne (.var "a") (.int 0)) (.defined (.app2 .root (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.int 2)))]
+    .or (.ne (.var "a") (.int 0)) (.offCutComplex (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")))]
   offCutComplex := [(.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))))]
   priority := 5428
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#36", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
 /-- The heads `rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction` uses, with their registered meanings. -/
-noncomputable def rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.heads : List HeadSemantics := []
+noncomputable def rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
 
 end
 
@@ -225,14 +227,14 @@ def rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction : Ca
   integrals := [("I1", (.app2 .mul (.app2 .mul (.var "x") (.app2 .add (.app2 .mul (.var "b") (.var "d")) (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)) (.app2 .root (.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2)))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b", "c", "d"]
   conditions := [.eq (.app2 .mul (.pow (.var "b") (.int 2)) (.var "c")) (.int 1),
-    .or (.ne (.var "a") (.int 0)) (.defined (.app2 .root (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.int 2)))]
+    .or (.ne (.var "a") (.int 0)) (.offCutComplex (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")))]
   offCutComplex := [(.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))))]
   priority := 9615
   description := "RUBI 5.1.6 #37"
   provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:37" "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#37"
 
 /-- The heads `rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction` uses, with their registered meanings. -/
-noncomputable def rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.heads : List HeadSemantics := []
+noncomputable def rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
 
 end
 

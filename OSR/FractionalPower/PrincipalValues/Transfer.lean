@@ -130,13 +130,21 @@ theorem hasNoConstantBases_undefinedAtZerosOf {varying : List String} {F : Expr}
     simp [undefinedAtZerosOf, Expr.hasNoConstantBases, h.1, hasNoConstantBases_undefinedAtZerosOf hF h.2]
 
 theorem conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers {V : PrincipalDomain 𝕜} (L : PrincipalValueLaws I P V)
-    {env : String → 𝕜} : ∀ {c : Condition}, ConditionHoldsWithPowers I P env c → ConditionHoldsWithPrincipalValues I P V env c
-  | .or _ _, h => h.imp (conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers L) (conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers L)
-  | .ne _ _, h | .gt _ _, h | .eq _ _, h | .ge _ _, h =>
+    {env : String → 𝕜} : ∀ {c : Condition}, c.hasNoConstantBases = true → ConditionHoldsWithPowers I P env c →
+      ConditionHoldsWithPrincipalValues I P V env c
+  | .or _ _, hb, h => by
+    simp only [Condition.hasNoConstantBases, Bool.and_eq_true] at hb
+    exact h.imp (conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers L hb.1)
+      (conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers L hb.2)
+  | .ne _ _, _, h | .gt _ _, _, h | .eq _ _, _, h | .ge _ _, _, h =>
     ⟨hasValueOffCuts_of_definedWithPowers L _ h.1, hasValueOffCuts_of_definedWithPowers L _ h.2.1, h.2.2⟩
-  | .int _, h | .nint _, h | .rat _, h | .nrat _, h => ⟨hasValueOffCuts_of_definedWithPowers L _ h.1, h.2⟩
-  | .defined _, h => hasValueOffCuts_of_definedWithPowers L _ h
-  | .pred _ _ _ a, h => ⟨(hasValueOffCuts_of_definedWithPowers_and L [] env a).2 h.1, h.2⟩
+  | .int _, _, h | .nint _, _, h | .rat _, _, h | .nrat _, _, h => ⟨hasValueOffCuts_of_definedWithPowers L _ h.1, h.2⟩
+  | .defined _, _, h => hasValueOffCuts_of_definedWithPowers L _ h
+  | .pred _ x b a, hb, h => by
+    simp only [Condition.hasNoConstantBases, Bool.and_eq_true] at hb
+    obtain ⟨h1, h2⟩ := evalBodiesOffCuts_eq_of_hasNoConstantBases L env hb.1
+    simp only [ConditionHoldsWithPrincipalValues, h1, h2]
+    exact ⟨(hasValueOffCuts_of_definedWithPowers_and L [] env a).2 h.1, h.2⟩
 
 /-- **The new statement from the old one.** -/
 theorem holdsWithPrincipalValuesWithHeads_of_holdsForAllExponentsWithHeads {r : CalculusRule} {hs : List HeadSemantics}
@@ -159,7 +167,7 @@ theorem holdsForAllExponentsWithHeads_of_holdsWithPrincipalValuesWithHeads {r : 
     (hb : r.hasNoConstantBasesAnywhere = true) (h : r.HoldsWithPrincipalValuesWithHeads hs .complex) :
     r.HoldsForAllExponentsWithHeads hs .complex := by
   simp only [CalculusRule.hasNoConstantBasesAnywhere, CalculusRule.hasNoConstantBases, Bool.and_eq_true] at hb
-  obtain ⟨⟨⟨⟨-, hF⟩, hes⟩, hex⟩, hG⟩ := hb
+  obtain ⟨⟨⟨⟨hC, hF⟩, hes⟩, hex⟩, hG⟩ := hb
   refine ⟨h.1, fun E hE => holdsOffBranchCutsWithPowers_iff.2 ?_⟩
   have L := PrincipalValueLaws.complexWithHeads E
   have hcut := hasNoConstantBases_undefinedOnBranchCutsOf hF hes
@@ -167,7 +175,7 @@ theorem holdsForAllExponentsWithHeads_of_holdsWithPrincipalValuesWithHeads {r : 
     (fun _ => ⟨definedWithPowers_of_hasValueOffCuts L hcut, hasValueOffCuts_of_definedWithPowers L _⟩)
     (fun _ => hasValueOffCuts_of_definedWithPowers L _)
     (fun e he _ => definedWithPowers_of_hasValueOffCuts L (List.all_eq_true.1 hex e he))
-    (fun _ _ _ => conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers L)
+    (fun c hm _ => conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers L (List.all_eq_true.1 hC c hm))
     (fun e he _ => definedWithPowers_of_hasValueOffCuts L (List.all_eq_true.1 hG e he)) (h.2 E hE)
 
 theorem holdsForAllExponents_complex_iff {r : CalculusRule} : r.HoldsForAllExponents .complex ↔
@@ -189,7 +197,50 @@ theorem holdsForAllExponents_of_holdsWithPrincipalValues {r : CalculusRule} (hb 
   simp only [CalculusRule.hasNoConstantBasesAnywhere, CalculusRule.hasNoConstantBases, Bool.and_eq_true] at hb
   have L := PrincipalValueLaws.complex
   exact holdsForAllExponents_complex_iff.2 (holdsOnDomain_mono (fun _ => hasValueOffCuts_of_definedWithPowers L _)
-    (fun _ _ _ => conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers L)
+    (fun c hm _ => conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers L (List.all_eq_true.1 hb.1.1.1.1 c hm))
     (fun e he _ => definedWithPowers_of_hasValueOffCuts L (List.all_eq_true.1 hb.2 e he)) h)
+
+/-! ## In front of a proof
+
+`.of_off_all_cuts (by decide)` turns a proof for constants off their cuts into one with principal values. -/
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.of_off_all_cuts {r : CalculusRule} {hs : List HeadSemantics}
+    (hb : r.hasNoConstantBases = true) (h : r.HoldsForAllExponentsWithHeads hs .complex) : r.HoldsWithPrincipalValuesWithHeads hs .complex :=
+  holdsWithPrincipalValuesWithHeads_of_holdsForAllExponentsWithHeads hb h
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.of_off_all_cuts {r : CalculusRule}
+    (hb : r.hasNoConstantBases = true) (h : r.HoldsForAllExponents .complex) : r.HoldsWithPrincipalValues .complex :=
+  holdsWithPrincipalValues_of_holdsForAllExponents hb h
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.not_of_off_all_cuts {r : CalculusRule} {hs : List HeadSemantics}
+    (hb : r.hasNoConstantBasesAnywhere = true) (h : ¬r.HoldsForAllExponentsWithHeads hs .complex) :
+    ¬r.HoldsWithPrincipalValuesWithHeads hs .complex :=
+  mt (holdsForAllExponentsWithHeads_of_holdsWithPrincipalValuesWithHeads hb) h
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.not_of_off_all_cuts {r : CalculusRule}
+    (hb : r.hasNoConstantBasesAnywhere = true) (h : ¬r.HoldsForAllExponents .complex) : ¬r.HoldsWithPrincipalValues .complex :=
+  mt (holdsForAllExponents_of_holdsWithPrincipalValues hb) h
+
+/-- Over ℝ the two statements are the same. -/
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.of_off_all_cuts_real {r : CalculusRule} {hs : List HeadSemantics}
+    (h : r.HoldsForAllExponentsWithHeads hs .real) : r.HoldsWithPrincipalValuesWithHeads hs .real := h
+
+/-- Over ℝ the two statements are the same. -/
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.of_off_all_cuts_real {r : CalculusRule}
+    (h : r.HoldsForAllExponents .real) : r.HoldsWithPrincipalValues .real := h
+
+/-- Over ℝ, back to the older statement, for the lemmas that take it. -/
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.off_all_cuts_real {r : CalculusRule} {hs : List HeadSemantics}
+    (h : r.HoldsWithPrincipalValuesWithHeads hs .real) : r.HoldsForAllExponentsWithHeads hs .real := h
+
+/-- Over ℝ, back to the older statement, for the lemmas that take it. -/
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.off_all_cuts_real {r : CalculusRule}
+    (h : r.HoldsWithPrincipalValues .real) : r.HoldsForAllExponents .real := h
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.not_of_off_all_cuts_real {r : CalculusRule} {hs : List HeadSemantics}
+    (h : ¬r.HoldsForAllExponentsWithHeads hs .real) : ¬r.HoldsWithPrincipalValuesWithHeads hs .real := h
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.not_of_off_all_cuts_real {r : CalculusRule}
+    (h : ¬r.HoldsForAllExponents .real) : ¬r.HoldsWithPrincipalValues .real := h
 
 end OSR.FractionalPower

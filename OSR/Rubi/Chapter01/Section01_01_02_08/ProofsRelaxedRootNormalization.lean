@@ -1,7 +1,9 @@
 module
 
+public import OSR.Heads.OffCutComplex
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedLocallyConstantFactor
 public import OSR.Toolkit.NoCommonDomain
+import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.ReciprocalOfLinear
@@ -16,28 +18,28 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter
 
-/-- The sign-flipped base may vary or be a constant off its cut. The equation linking coefficients is not used in the root ratio. -/
-def rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients : CalculusRule :=
+/-- `rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients`, with the condition in the older form: the power has a value off the cut only. -/
+def rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers : CalculusRule :=
   { rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting with
-    id := "integration.rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients"
+    id := "integration.rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers"
     conditions := [.or (.ne (.var "b") (.int 0))
       (.defined (.pow (.app2 .mul (.int (-1)) (.var "a")) (.app2 .mul (.int 3) (.pow (.int 4) (.int (-1))))))]
     description := "Root normalization with independent coefficients" }
 
-def rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.heads : List HeadSemantics := []
+def rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers.heads : List HeadSemantics := []
 
-private theorem rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
+private theorem rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
     Expr}
-    (hB : RestrictedIntegrandHasValueAndPowers I P rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.conditions rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.body F'
+    (hB : RestrictedIntegrandHasValueAndPowers I P rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers.conditions rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers.body F'
       [((.app2 .add (.app2 .mul (.int (-1)) (.var "a")) (.app2 .mul
         (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "x") (.int 2)))),
         (.app2 .mul (.int 3) (.pow (.int 4) (.int (-1)))))]) :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.conditions F' rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.result rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.integrals := by
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers.conditions F' rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers.result rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers.integrals := by
   refine L.rewriting_holds_of_equal_logarithmic_derivatives hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
   have hF := hN.self_of_nhds
   simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
     and_true] at hz
-  simp only [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting] at hc hF ⊢
+  simp only [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting] at hc hF ⊢
   slope_values [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting] at hc hF hz ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
   have hz0 := hz
@@ -62,13 +64,13 @@ private theorem rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialTo
   · simp only [mul_inv]
     linear_combination (x) * ((c + (d * x)))⁻¹ * h5
 
-private theorem rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients_cuts (E : HeadInterpretation ℂ) :
+private theorem rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers_cuts (E : HeadInterpretation ℂ) :
     BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
-      "x" rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.conditions rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.body rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.offCutComplex := by
+      "x" rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers.conditions rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers.body rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers.offCutComplex := by
   refine branchCutsAreThin_of_varying_or_slitPlane_bases fun env hc t _ e he => ?_
-  simp only [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting, List.mem_singleton] at he
+  simp only [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting, List.mem_singleton] at he
   subst e
-  simp only [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients] at hc
+  simp only [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers] at hc
   slope_values [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting] at hc
   have heq (w : ℂ) : exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env "x" w) (.app2 .add (.app2 .mul (.int (-1)) (.var "a")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "x") (.int 2)))) = (-1 : ℂ) * env "a" + (-1 * env "b") * w ^ 2 := by
     slope_values [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting]
@@ -89,9 +91,9 @@ private theorem rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialTo
       · exact .inr h
       · exact (hn j hj).elim
 
-theorem rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.heads rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.heads]) rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients_cuts (.inl rfl)
-    fun E => rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting]))
+theorem rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers.heads rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers .complex :=
+  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers.heads]) rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers_cuts (.inl rfl)
+    fun E => rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting]))
 
 private noncomputable def rootNormalizationSample086 : String → ℂ
   | "a" => Complex.I
@@ -105,25 +107,26 @@ private theorem root_normalization_086_applies_complex :
     let I := FieldInterpretation.complex.withHeadInterpretation E
     let P := PowerExtension.complexWithHeads E
     let env := rootNormalizationSample086
-    let r := rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients
+    let r := rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers
     (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P env c) ∧
       DefinedWithPowers I P env (undefinedOnBranchCutsOf r.body r.offCutComplex) ∧
       ¬ ConditionHoldsWithPowers I P env rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting.conditions.head! := by
   dsimp only
   rw [definedWithPowers_undefinedOnBranchCutsOf_complex]
-  simp only [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting, List.head!_cons,
+  simp only [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting, List.head!_cons,
     List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
   read_rule
   norm_num [rootNormalizationSample086, PowerExtension.complexWithHeads, Complex.slitPlane]
 
 /-- The sign flip admits no common real point, independently of the coefficient conditions. -/
-theorem rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients_no_common_real_domain : rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.NoCommonRealDomain rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.heads := by
+theorem rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients_no_common_real_domain_without_conditions :
+    CalculusRule.NoCommonRealDomain [] { rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers with conditions := [] } := by
   refine CalculusRule.noCommonRealDomain_of_not_resultAndIntegrandsDefinedAt fun E _ env _ v hF hO => ?_
   obtain ⟨w, hw, hR, -⟩ := hO
-  have ha : w "a" = env "a" := by rw [hw "a" (by simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting])]; simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting]
-  have hb : w "b" = env "b" := by rw [hw "b" (by simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting])]; simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting]
-  have hx : w "x" = v := by rw [hw "x" (by simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting])]; simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting]
-  simp only [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting] at hF hR
+  have ha : w "a" = env "a" := by rw [hw "a" (by simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting])]; simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting]
+  have hb : w "b" = env "b" := by rw [hw "b" (by simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting])]; simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting]
+  have hx : w "x" = v := by rw [hw "x" (by simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting])]; simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting]
+  simp only [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting] at hF hR
   simp only [DefinedWithPowers, evalWithPowers, ha, hb, hx, ↓evalWithPowers_pow_neg_one, ↓definedWithPowers_pow_neg_one_iff] at hF hR
   have h4 (k : ℤ) : (3 : ℝ) * 4⁻¹ ≠ k := fun h => by
     have h1 : 0 < k := by exact_mod_cast h ▸ (by norm_num : (0 : ℝ) < (3 : ℝ) * 4⁻¹)
@@ -131,5 +134,23 @@ theorem rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFou
     omega
   simp [FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, h4] at hF hR
   linarith [hF.1, hR.1]
+
+/-- The sign-flipped base may vary or be a constant off its cut. The equation linking coefficients is not used in the root ratio. -/
+def rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients : CalculusRule :=
+  { rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers with
+    id := "integration.rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients"
+    conditions := [.or (.ne (.var "b") (.int 0))
+      (.offCutComplex (.app2 .mul (.int (-1)) (.var "a")))] }
+
+noncomputable def rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
+
+theorem rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients_no_common_real_domain :
+    rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.NoCommonRealDomain rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.heads :=
+  .of_no_conditions (r := { rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers with conditions := [] }) rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients_no_common_real_domain_without_conditions rfl (by decide)
+
+theorem rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients_holds_complex :
+    rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_of_constants_off_cut (cs := rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers.conditions) (by decide) (by simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers.heads])
+    rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.withDefinedPowers_holds_complex
 
 end OSR.Rubi

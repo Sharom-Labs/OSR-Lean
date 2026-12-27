@@ -1,5 +1,7 @@
 module
 
+public import OSR.Toolkit.HalfPowerLaws
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To022WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules059To083WithPowersOfLinear
@@ -8,6 +10,7 @@ public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.QuadraticRuleCopies
 public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower
@@ -78,6 +81,21 @@ theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenera
     simp [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env]
     filter_upwards with v using Or.inl ⟨2, Toolkit.intValue_two_of_field, by norm_num⟩
   have hI := ((h env hcs (1) hF).1 _ List.mem_cons_self).self_of_nhds
+  simp [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env] at hI
+
+theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate_not_holds_with_principal_values : ¬rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate.HoldsWithPrincipalValues .complex :=
+  by
+  intro h
+  let env : String → ℂ := fun s => if s = "d" then 1 else if s = "a" then 1 else 0
+  have hcs : ∀ c ∈ rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env
+    c := by
+    simp [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env]
+    exact ⟨⟨2, Toolkit.intValue_two_of_field, by norm_num⟩, 0, (intValue?_eq_some_iff _ _).2 (by simp)⟩
+  have hF : ∀ᶠ v in 𝓝 (1 : ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex (Function.update env "x" v)
+      rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate.body := by
+    simp [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env]
+    filter_upwards with v using Or.inl ⟨2, Toolkit.intValue_two_of_field, by norm_num⟩
+  have hI := ((h.reduction_at rfl env (by constants_off_cuts [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env]) hcs (1) hF).1 _ List.mem_cons_self).self_of_nhds
   simp [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env] at hI
 
 end
@@ -806,7 +824,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi01_02_01_02Rule025LinearPowerTimesQuadraticPowerRewriting_holds_of_laws [CharZero 𝕜] (L : LogarithmLaws I P) :
+theorem rubi01_02_01_02Rule025LinearPowerTimesQuadraticPowerRewriting_holds_of_laws [CharZero 𝕜] (L : LogarithmLaws I P) [PowerOfConjugatesLaw I P] :
     ReductionHoldsForAllExponents I P "x" rubi01_02_01_02Rule025LinearPowerTimesQuadraticPowerRewriting.conditions rubi01_02_01_02Rule025LinearPowerTimesQuadraticPowerRewriting.body rubi01_02_01_02Rule025LinearPowerTimesQuadraticPowerRewriting.result rubi01_02_01_02Rule025LinearPowerTimesQuadraticPowerRewriting.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_02_01_02Rule025LinearPowerTimesQuadraticPowerRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,

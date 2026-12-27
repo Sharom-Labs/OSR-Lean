@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter05.Section05_01_06.ProofsRule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.CutResultLaws
 import OSR.Toolkit.EllipticPiComplex
@@ -23,6 +24,22 @@ With `y = a x² + b √(c + d x²)`, `B = b² d + a² x² + 2 a b √(c + d x²)
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- `rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction`, with the condition in the older form: the root has a value off the cut only. -/
+def rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers : CalculusRule :=
+  { rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction with
+    conditions := [.eq (.app2 .mul (.pow (.var "b") (.int 2)) (.var "c")) (.int 1),
+    .or (.ne (.var "a") (.int 0)) (.defined (.app2 .root (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.int 2)))] }
+
+def rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers.heads : List HeadSemantics := []
+
+/-- `rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction`, with the condition in the older form: the root has a value off the cut only. -/
+def rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers : CalculusRule :=
+  { rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction with
+    conditions := [.eq (.app2 .mul (.pow (.var "b") (.int 2)) (.var "c")) (.int 1),
+    .or (.ne (.var "a") (.int 0)) (.defined (.app2 .root (.app2 .mul (.pow (.var "b") (.int 2)) (.var "d")) (.int 2)))] }
+
+def rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers.heads : List HeadSemantics := []
 
 /-- `v² = k` holds at isolated points. -/
 theorem Section05_01_06.eventually_sq_ne (k t : ℂ) : ∀ᶠ v in 𝓝[≠] t, v ^ 2 ≠ k := by
@@ -132,15 +149,15 @@ theorem rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReductionR
     linear_combination (env "a" * (FieldInterpretation.complex.withHeadInterpretation E).root (env "c" + env "d" * v ^ 2) 2 - env "b" * env "d") * h
 
 /-- Off the branch cut of `√B`. -/
-theorem rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.heads rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.heads]) (fun E _ => rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReductionRealForm_branch_cuts_thin_complex
-    (fun env v h => by simp only [rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction] at h; read_rule at h; tauto) (fun env h => by
-      simp only [rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction] at h; read_rule at h; simp only [(PowerDerivativeLaws.complexWithHeads E).pow_two] at h; tauto)
-    fun env v h => Complex.slitPlane_ne_zero (by simp only [rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction] at h; read_rule at h; exact h.2))
+theorem rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers.heads rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers .complex := by
+  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers.heads]) (fun E _ => rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReductionRealForm_branch_cuts_thin_complex
+    (fun env v h => by simp only [rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers, rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction] at h; read_rule at h; tauto) (fun env h => by
+      simp only [rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers, rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction] at h; read_rule at h; simp only [(PowerDerivativeLaws.complexWithHeads E).pow_two] at h; tauto)
+    fun env v h => Complex.slitPlane_ne_zero (by simp only [rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers, rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction] at h; read_rule at h; exact h.2))
     fun E _ env hc t hF => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   have ic := inverseFunctionDerivativeLaws_complexAwayFromLogCut E
-  simp only [rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
+  simp only [rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers, rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢
   obtain ⟨hb, -⟩ := hc
   have ht := hF.self_of_nhds
@@ -187,15 +204,15 @@ theorem rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction_
   ring
 
 /-- Off the branch cut of `√B`. -/
-theorem rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.heads rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction .complex := by
-  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.heads]) (fun E _ => rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReductionRealForm_branch_cuts_thin_complex
-    (fun env v h => by simp only [rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction] at h; read_rule at h; tauto) (fun env h => by
-      simp only [rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction] at h; read_rule at h; simp only [(PowerDerivativeLaws.complexWithHeads E).pow_two] at h; tauto)
-    fun env v h => Complex.slitPlane_ne_zero (by simp only [rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction] at h; read_rule at h; exact ((InverseFunctionDerivativeLaws.complex_with_heads E).arccos_iff _).1 h.2))
+theorem rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers.heads rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers .complex := by
+  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_one_integral_near_point (n := "I1") (by decide) rfl (by simp [AllHeadsHaveMeaning, rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers.heads]) (fun E _ => rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReductionRealForm_branch_cuts_thin_complex
+    (fun env v h => by simp only [rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers, rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction] at h; read_rule at h; tauto) (fun env h => by
+      simp only [rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers, rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction] at h; read_rule at h; simp only [(PowerDerivativeLaws.complexWithHeads E).pow_two] at h; tauto)
+    fun env v h => Complex.slitPlane_ne_zero (by simp only [rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers, rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction] at h; read_rule at h; exact ((InverseFunctionDerivativeLaws.complex_with_heads E).arccos_iff _).1 h.2))
     fun E _ env hc t hF => ?_
   have L := InterpretationLaws.complex_away_from_log_cut E
   have ic := inverseFunctionDerivativeLaws_complexAwayFromLogCut E
-  simp only [rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
+  simp only [rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers, rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF ⊢
   read_rule at hc hF ⊢
   obtain ⟨hb, -⟩ := hc
   have ht := hF.self_of_nhds
@@ -240,5 +257,15 @@ theorem rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction_
   generalize (complexAwayFromLogCut E).root (env "c" + env "d" * t ^ 2) 2 = s at *
   field_simp
   ring
+
+theorem rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction_holds_complex :
+    rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.HoldsForAllExponentsWithHeads rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.heads .complex :=
+  holdsForAllExponentsWithHeads_of_constants_off_cut (cs := rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers.conditions) (by decide) (by simp [rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers.heads])
+    rubi05_01_06Rule036ArcsinOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers_holds_complex
+
+theorem rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction_holds_complex :
+    rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.HoldsForAllExponentsWithHeads rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.heads .complex :=
+  holdsForAllExponentsWithHeads_of_constants_off_cut (cs := rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers.conditions) (by decide) (by simp [rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers.heads])
+    rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction.withDefinedPowers_holds_complex
 
 end OSR.Rubi

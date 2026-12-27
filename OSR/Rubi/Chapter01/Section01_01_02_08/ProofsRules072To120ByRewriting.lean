@@ -13,7 +13,7 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi01_01_02_08Rule072XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) :
+theorem rubi01_01_02_08Rule072XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P] :
     ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule072XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients.conditions rubi01_01_02_08Rule072XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients.body
       rubi01_01_02_08Rule072XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients.result rubi01_01_02_08Rule072XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
@@ -80,7 +80,7 @@ theorem rubi01_01_02_08Rule072XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
 theorem rubi01_01_02_08Rule072XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingRealCoefficients_holds_real : rubi01_01_02_08Rule072XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingRealCoefficients.HoldsForAllExponents .real :=
   rubi01_01_02_08Rule072XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingRealCoefficients_holds_real_with_heads_aux
 
-theorem rubi01_01_02_08Rule120OneOverProductOfXAndSqrtLinearAndSqrtQuadraticBinomialRewritingAnyCoefficients_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) :
+theorem rubi01_01_02_08Rule120OneOverProductOfXAndSqrtLinearAndSqrtQuadraticBinomialRewritingAnyCoefficients_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P] :
     ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule120OneOverProductOfXAndSqrtLinearAndSqrtQuadraticBinomialRewritingAnyCoefficients.conditions rubi01_01_02_08Rule120OneOverProductOfXAndSqrtLinearAndSqrtQuadraticBinomialRewritingAnyCoefficients.body rubi01_01_02_08Rule120OneOverProductOfXAndSqrtLinearAndSqrtQuadraticBinomialRewritingAnyCoefficients.result rubi01_01_02_08Rule120OneOverProductOfXAndSqrtLinearAndSqrtQuadraticBinomialRewritingAnyCoefficients.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_01_02_08Rule120OneOverProductOfXAndSqrtLinearAndSqrtQuadraticBinomialRewritingAnyCoefficients, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, String.reduceEq, ne_eq,

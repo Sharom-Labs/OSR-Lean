@@ -1,8 +1,10 @@
 module
 
+public import OSR.Heads.OffCutComplex
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules107To126WithSqrtOfQuadraticBinomialAndGeneralForms
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsLinearPowerHalfShift
+import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.PowerSplit
 
 @[expose] public section
@@ -25,18 +27,19 @@ private theorem quadratic_ne_zero_at_nonzero_point [CharZero 𝕜]
     simpa [add_comm] using (((hasStrictDerivAt_pow 2 x).const_mul b).const_add a)
   exact L.radicand _ _ x hd h (fun _ => mul_ne_zero hb (mul_ne_zero two_ne_zero hx))
 
-def rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers : CalculusRule := { rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansion with
+/-- `rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers` without the condition that `c` is off the cut for `d = 0`; with principal values it doesn't hold. -/
+def rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut : CalculusRule := { rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansion with
   id := "integration.rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:176"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
     .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1))))),
     .or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0))] }
 
-theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P)
+theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P)
     (H : ∀ u p, P.powDefined u p → (¬∃ k : ℤ, p = k) → I.rootDefined u 2) :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.conditions rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.body rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.result rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.integrals := by
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.conditions rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.body rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.result rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.integrals := by
   refine L.linear_combination_holds_away_from_excluded [] (by decide) fun env hc x hN => ?_
-  simp only [rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers, rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansion, ExcludedExpressionsNonzero, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, zpow_neg_one, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq,
+  simp only [rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut, rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansion, ExcludedExpressionsNonzero, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, zpow_neg_one, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq,
     ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false,
     true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
@@ -79,32 +82,33 @@ theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansio
   subst eD1
   ring
 
-def rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads : List HeadSemantics := []
+def rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.heads : List HeadSemantics := []
 
-theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_real :
-    rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads .real :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads], fun E _ =>
-    rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)
+theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_real :
+    rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.heads], fun E _ =>
+    rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)
       root_defined_of_pow_defined_of_not_int_real⟩
 
-theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_complex :
-    rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads .complex :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads], fun E _ =>
-    rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)
+theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_complex :
+    rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.heads .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.heads], fun E _ =>
+    rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)
       root_defined_of_pow_defined_of_not_int_complex⟩
 
-def rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers : CalculusRule := { rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansion with
+/-- `rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers` without the condition that `c` is off the cut for `d = 0`; with principal values it doesn't hold. -/
+def rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut : CalculusRule := { rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansion with
   id := "integration.rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:177"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
     .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1))))),
     .or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0))] }
 
-theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P)
+theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P)
     (H : ∀ u p, P.powDefined u p → (¬∃ k : ℤ, p = k) → I.rootDefined u 2) :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.conditions rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.body rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.result rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.integrals := by
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.conditions rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.body rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.result rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.integrals := by
   refine L.linear_combination_holds_away_from_excluded [] (by decide) fun env hc x hN => ?_
-  simp only [rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers, rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansion, ExcludedExpressionsNonzero, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, zpow_neg_one, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq,
+  simp only [rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut, rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansion, ExcludedExpressionsNonzero, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, zpow_neg_one, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq,
     ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false,
     true_and, and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
@@ -148,31 +152,32 @@ theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansio
   subst eD1
   ring
 
-def rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads : List HeadSemantics := []
+def rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.heads : List HeadSemantics := []
 
-theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_real :
-    rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads .real :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads], fun E _ =>
-    rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)
+theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_real :
+    rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.heads], fun E _ =>
+    rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)
       root_defined_of_pow_defined_of_not_int_real⟩
 
-theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_complex :
-    rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads .complex :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads], fun E _ =>
-    rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)
+theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_complex :
+    rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.heads .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut.heads], fun E _ =>
+    rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)
       root_defined_of_pow_defined_of_not_int_complex⟩
 
-def rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers : CalculusRule := { rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion with
+/-- `rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers` without the condition that `c` is off the cut for `d = 0`; with principal values it doesn't hold. -/
+def rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut : CalculusRule := { rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion with
   id := "integration.rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:184"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
     .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1)))))] }
 
-theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P)
+theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P)
     (H : ∀ u p, P.powDefined u p → (¬∃ k : ℤ, p = k) → I.rootDefined u 2) :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.conditions rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.body rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.result rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.integrals := by
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.conditions rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.body rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.result rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
-  simp only [rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers, rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, zpow_neg_one, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq,
+  simp only [rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut, rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, zpow_neg_one, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq,
     ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false,
     true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
@@ -208,31 +213,32 @@ theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialE
   field_simp
   ring
 
-def rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads : List HeadSemantics := []
+def rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.heads : List HeadSemantics := []
 
-theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_real :
-    rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads .real :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads], fun E _ =>
-    rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_of_laws (InterpretationLaws.realWithHeads E)
+theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_real :
+    rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.heads], fun E _ =>
+    rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLaws.realWithHeads E)
       root_defined_of_pow_defined_of_not_int_real⟩
 
-theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_complex :
-    rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads .complex :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads], fun E _ =>
-    rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_of_laws (InterpretationLaws.complexWithHeads E)
+theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_complex :
+    rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.heads .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.heads], fun E _ =>
+    rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLaws.complexWithHeads E)
       root_defined_of_pow_defined_of_not_int_complex⟩
 
-def rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers : CalculusRule := { rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion with
+/-- `rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers` without the condition that `c` is off the cut for `d = 0`; with principal values it doesn't hold. -/
+def rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut : CalculusRule := { rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion with
   id := "integration.rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:185"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
     .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1)))))] }
 
-theorem rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P)
+theorem rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P)
     (H : ∀ u p, P.powDefined u p → (¬∃ k : ℤ, p = k) → I.rootDefined u 2) :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.conditions rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.body rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.result rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.integrals := by
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.conditions rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.body rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.result rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
-  simp only [rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers, rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, zpow_neg_one, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq,
+  simp only [rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut, rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, zpow_neg_one, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq,
     ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false,
     true_and, and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
@@ -272,18 +278,104 @@ theorem rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialE
   subst eD1
   ring
 
-def rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads : List HeadSemantics := []
+def rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.heads : List HeadSemantics := []
+
+theorem rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_real :
+    rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.heads], fun E _ =>
+    rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLaws.realWithHeads E)
+      root_defined_of_pow_defined_of_not_int_real⟩
+
+theorem rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_complex :
+    rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.heads .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut.heads], fun E _ =>
+    rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLaws.complexWithHeads E)
+      root_defined_of_pow_defined_of_not_int_complex⟩
+
+/-- For `d = 0` the root of `c + d x` in the new integral has no value at a `c` on the cut. -/
+def rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers : CalculusRule := { rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut with
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:176"
+  conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
+    .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1))))),
+    .or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0)),
+    .or (.ne (.var "d") (.int 0)) (.offCutComplex (.var "c"))] }
+
+noncomputable def rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
+
+theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_real :
+    rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads], fun E _ =>
+    (rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) root_defined_of_pow_defined_of_not_int_real).of_implied_conditions
+      (.of_subset fun _ => List.mem_append_left _)⟩
+
+theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_complex :
+    rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads], fun E _ =>
+    (rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex).of_implied_conditions
+      (.of_subset fun _ => List.mem_append_left _)⟩
+
+/-- For `d = 0` the root of `c + d x` in the new integral has no value at a `c` on the cut. -/
+def rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers : CalculusRule := { rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut with
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:177"
+  conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
+    .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1))))),
+    .or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0)),
+    .or (.ne (.var "d") (.int 0)) (.offCutComplex (.var "c"))] }
+
+noncomputable def rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
+
+theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_real :
+    rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads], fun E _ =>
+    (rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E) root_defined_of_pow_defined_of_not_int_real).of_implied_conditions
+      (.of_subset fun _ => List.mem_append_left _)⟩
+
+theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_complex :
+    rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads], fun E _ =>
+    (rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex).of_implied_conditions
+      (.of_subset fun _ => List.mem_append_left _)⟩
+
+/-- For `d = 0` the root of `c + d x` in the new integral has no value at a `c` on the cut. -/
+def rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers : CalculusRule := { rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut with
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:184"
+  conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
+    .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1))))),
+    .or (.ne (.var "d") (.int 0)) (.offCutComplex (.var "c"))] }
+
+noncomputable def rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
+
+theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_real :
+    rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads], fun E _ =>
+    (rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLaws.realWithHeads E) root_defined_of_pow_defined_of_not_int_real).of_implied_conditions
+      (.of_subset fun _ => List.mem_append_left _)⟩
+
+theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_complex :
+    rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads], fun E _ =>
+    (rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex).of_implied_conditions
+      (.of_subset fun _ => List.mem_append_left _)⟩
+
+/-- For `d = 0` the root of `c + d x` in the new integral has no value at a `c` on the cut. -/
+def rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers : CalculusRule := { rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut with
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:185"
+  conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
+    .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1))))),
+    .or (.ne (.var "d") (.int 0)) (.offCutComplex (.var "c"))] }
+
+noncomputable def rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
 
 theorem rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_real :
     rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads], fun E _ =>
-    rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_of_laws (InterpretationLaws.realWithHeads E)
-      root_defined_of_pow_defined_of_not_int_real⟩
+    (rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLaws.realWithHeads E) root_defined_of_pow_defined_of_not_int_real).of_implied_conditions
+      (.of_subset fun _ => List.mem_append_left _)⟩
 
 theorem rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_complex :
     rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads], fun E _ =>
-    rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_of_laws (InterpretationLaws.complexWithHeads E)
-      root_defined_of_pow_defined_of_not_int_complex⟩
+    (rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut_holds_of_laws (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex).of_implied_conditions
+      (.of_subset fun _ => List.mem_append_left _)⟩
 
 end OSR.Rubi

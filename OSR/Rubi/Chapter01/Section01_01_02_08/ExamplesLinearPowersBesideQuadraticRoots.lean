@@ -26,33 +26,33 @@ private theorem quarter_not_int : ¬ ∃ k : ℤ, (1 / 4 : ℝ) = k := by
   have h : (1 : ℤ) = 4 * k := by exact_mod_cast he
   omega
 
-example : RealSample (coefficients 0 1 1 1 (1 / 4) (1 / 4)) rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers := by
-  norm_num [RealSample, coefficients, rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers, rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansion,
+example : RealSample (coefficients 0 1 1 1 (1 / 4) (1 / 4)) rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut := by
+  norm_num [RealSample, coefficients, rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut, rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansion,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, PowerExtension.real,
     FieldInterpretation.real, intValue?_eq_some_iff, quarter_not_int]
 
-example : RealSample (coefficients 1 0 1 0 (1 / 4) 0) rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers := by
-  norm_num [RealSample, coefficients, rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers, rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansion,
+example : RealSample (coefficients 1 0 1 0 (1 / 4) 0) rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut := by
+  norm_num [RealSample, coefficients, rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut, rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansion,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, PowerExtension.real,
     FieldInterpretation.real, intValue?_eq_some_iff, quarter_not_int]
 
-example : RealSample (coefficients 0 1 1 1 (1 / 4) (1 / 4)) rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers := by
-  norm_num [RealSample, coefficients, rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers, rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReduction,
+example : RealSample (coefficients 0 1 1 1 (1 / 4) (1 / 4)) rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers.withoutOffCut := by
+  norm_num [RealSample, coefficients, rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers.withoutOffCut, rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReduction,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, PowerExtension.real,
     FieldInterpretation.real, intValue?_eq_some_iff, quarter_not_int]
 
-example : RealSample (coefficients 1 0 1 0 (1 / 4) 0) rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers := by
-  norm_num [RealSample, coefficients, rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers, rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion,
+example : RealSample (coefficients 1 0 1 0 (1 / 4) 0) rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut := by
+  norm_num [RealSample, coefficients, rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut, rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, PowerExtension.real,
     FieldInterpretation.real, intValue?_eq_some_iff, quarter_not_int]
 
-example : RealSample (coefficients 0 1 1 1 (1 / 4) (1 / 4)) rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers := by
-  norm_num [RealSample, coefficients, rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers, rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion,
+example : RealSample (coefficients 0 1 1 1 (1 / 4) (1 / 4)) rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut := by
+  norm_num [RealSample, coefficients, rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut, rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, PowerExtension.real,
     FieldInterpretation.real, intValue?_eq_some_iff, quarter_not_int]
 
-example : RealSample (coefficients 1 0 1 0 (1 / 4) 0) rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers := by
-  norm_num [RealSample, coefficients, rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers, rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReduction,
+example : RealSample (coefficients 1 0 1 0 (1 / 4) 0) rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers.withoutOffCut := by
+  norm_num [RealSample, coefficients, rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers.withoutOffCut, rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReduction,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, PowerExtension.real,
     FieldInterpretation.real, intValue?_eq_some_iff, quarter_not_int]
 

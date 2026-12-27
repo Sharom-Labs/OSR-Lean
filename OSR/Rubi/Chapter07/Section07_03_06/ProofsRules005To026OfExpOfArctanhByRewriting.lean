@@ -218,7 +218,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewritingCopyFrom07_03_03_holds_of_laws [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) :
+theorem rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewritingCopyFrom07_03_03_holds_of_laws [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) [PowerOfConjugatesLaw I P] :
     ReductionHoldsForAllExponents I P "x" rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewritingCopyFrom07_03_03.conditions rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewritingCopyFrom07_03_03.body rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewritingCopyFrom07_03_03.result rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewritingCopyFrom07_03_03.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewritingCopyFrom07_03_03, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed,
@@ -259,7 +259,7 @@ theorem rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewritingCopyFrom07_0
 
 theorem rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewritingCopyFrom07_03_03_holds_complex : rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewritingCopyFrom07_03_03.HoldsForAllExponents .complex := rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewritingCopyFrom07_03_03_holds_of_laws InverseFunctionLawsNearPoint.complex
 
-theorem rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewriting_holds_of_laws [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) :
+theorem rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewriting_holds_of_laws [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) [PowerOfConjugatesLaw I P] :
     ReductionHoldsForAllExponents I P "x" rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewriting.conditions rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewriting.body rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewriting.result rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewriting.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi07_03_06Rule006TwoLinearPowersTimesExpOfArctanhRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
@@ -398,7 +398,7 @@ theorem rubi07_03_06Rule020QuadraticBinomialPowerTimesExpOfArctanhRewriting_hold
 
 theorem rubi07_03_06Rule020QuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_complex : rubi07_03_06Rule020QuadraticBinomialPowerTimesExpOfArctanhRewriting.HoldsForAllExponents .complex := rubi07_03_06Rule020QuadraticBinomialPowerTimesExpOfArctanhRewriting_holds_of_laws InverseFunctionLawsNearPoint.complex
 
-theorem rubi07_03_06Rule005LinearPowerTimesExpOfArctanhRewriting_holds_of_laws [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) :
+theorem rubi07_03_06Rule005LinearPowerTimesExpOfArctanhRewriting_holds_of_laws [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) [PowerOfConjugatesLaw I P] :
     ReductionHoldsForAllExponents I P "x" rubi07_03_06Rule005LinearPowerTimesExpOfArctanhRewriting.conditions rubi07_03_06Rule005LinearPowerTimesExpOfArctanhRewriting.body rubi07_03_06Rule005LinearPowerTimesExpOfArctanhRewriting.result rubi07_03_06Rule005LinearPowerTimesExpOfArctanhRewriting.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi07_03_06Rule005LinearPowerTimesExpOfArctanhRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,

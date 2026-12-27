@@ -161,6 +161,9 @@ def value(e: dict, env: dict, real: bool, fractional: bool) -> complex:
 def holds(c: dict, env: dict, real: bool, fractional: bool) -> bool:
     f = op(c) if c.get("kind") == "OMA" else ""
     name, a = f.partition("#")[2], c.get("arguments", [])
+    if f == "osr1#off_cut_complex" and not real and a[0]["variables"][0]["name"] not in names(a[0]["object"], set()):
+        z = value(a[0]["object"], env, real, fractional)  # a condition that a constant is off the cut
+        return abs(z.imag) > EPS or z.real > EPS
     if f.startswith(("osr1#away", "osr1#off")):  # says at which points the rule claims nothing
         return True
     if name == "or":

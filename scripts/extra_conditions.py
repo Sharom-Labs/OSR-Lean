@@ -40,6 +40,26 @@ def head(x: dict) -> str:
     return a.get("name", "") if a.get("kind") == "OMS" else ""
 
 
+def variables(x) -> set[str]:
+    """The names of the variables in a term."""
+    if isinstance(x, list):
+        return set().union(*map(variables, x))
+    if not isinstance(x, dict):
+        return set()
+    return ({x["name"]} if x.get("kind") == "OMV" else set()).union(*map(variables, x.values()))
+
+
+def is_left_out(c: dict) -> bool:
+    """Whether `c` says at which points the rule claims nothing.  A symbolic exponent p gives "p ∈ ℤ or off the cut".
+    A condition that a constant is off the cut is one on the parameters."""
+    if head(c) == "or":
+        return any(is_left_out(a) for a in c["arguments"])
+    if head(c) != "off_cut_complex":
+        return head(c) in LEFT_OUT
+    f = c["arguments"][0]
+    return bool({v["name"] for v in f["variables"]} & variables(f["object"]))
+
+
 def key(x) -> str:
     return json.dumps(x, sort_keys=True)
 
@@ -86,7 +106,7 @@ def follows(c: dict, known: set[str]) -> bool:
 
 def extra_conditions(rule: dict, base: dict) -> list[dict]:
     known = {key(c) for c in base.get("conditions") or []}
-    return [c for c in rule.get("conditions") or [] if head(c) not in LEFT_OUT and not follows(c, known)]
+    return [c for c in rule.get("conditions") or [] if not is_left_out(c) and not follows(c, known)]
 
 
 def text(x: dict, level: int = 0) -> str:
@@ -120,6 +140,8 @@ def _text(x: dict) -> tuple[str, int]:
         return f"{text(u)} {what}" + (f" where {text(where)} has a value" if where else ""), SUM
     if h == "open_domain":
         return f"{text(args[0])} has a value near every x where it has one", SUM
+    if h == "off_cut_complex":
+        return f"{text(args[0])} is not in (-∞, 0]", SUM
     if h == "defined_near":
         u, g = (a.get("object", a) if a.get("kind") == "OMBIND" else a for a in args)
         name = text(u).split("(")[0]

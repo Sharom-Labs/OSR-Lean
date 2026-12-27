@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRule043
 public import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsRule043BinomialPowerClosedForm
 import OSR.Toolkit.BinomialClosedFormsOffCut
@@ -187,6 +189,32 @@ theorem rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOne_not_holds_
     have h1 : ((2 * k : ℤ) : ℂ) = ((1 : ℤ) : ℂ) := by push_cast; rw [← h]; norm_num
     exact absurd (Int.cast_injective h1) (by omega)
   refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (x := "x") rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOneSample (2 * Complex.I) ?_ ?_ ?_ (h.2 E hE)
+  · simp only [rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOne, List.forall_mem_cons]
+    norm_num [rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOneSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.complexWithHeads, Complex.cpow_neg_one, half, intValue?_eq_some_iff]
+  · have c1 : ContinuousAt (fun v : ℂ => 1 + v ^ 2) (2 * Complex.I) := by fun_prop
+    filter_upwards [c1.eventually_ne (by rw [e2]; norm_num : (1 : ℂ) + (2 * Complex.I) ^ 2 ≠ 0),
+      continuousAt_id.eventually_ne (by simp : id (2 * Complex.I) ≠ 0)] with v h1 h2
+    have h2 : v ≠ 0 := h2
+    simp [rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOne, rubi01_01_03_01Rule043BinomialPowerClosedForm, rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOneSample, DefinedWithPowers, evalWithPowers]
+    refine ⟨.inr ⟨h2, 2, by simp⟩, .inr ⟨?_, -1, by simp⟩⟩
+    change 1 + v ^ (2 : ℂ) ≠ 0
+    rwa [two]
+  · refine rubi01_01_03_01Rule043BinomialPowerClosedFormAwayFromBranchCuts_result_undefined_on_cut K H _ 0 (by simp [rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOneSample]) fun e he => ?_
+    obtain rfl := List.mem_singleton.1 he
+    simp [rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOneSample, evalWithPowers, PowerExtension.complexWithHeads, two, e2, Complex.mem_slitPlane_iff]
+
+theorem rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOne_not_holds_with_principal_values : ¬rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOne.HoldsWithPrincipalValuesWithHeads rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOne.heads .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have H := Hypergeometric2F1DerivativeLaws.complex (l := rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOne.heads) (by simp [rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOne.heads]) hE
+  have two : ∀ u : ℂ, u ^ (2 : ℂ) = u ^ 2 := fun u => Complex.cpow_ofNat u 2
+  have e2 : (2 * Complex.I) ^ 2 = -4 := by rw [mul_pow, Complex.I_sq]; norm_num
+  have half : ∀ k : ℤ, ((2 : ℂ))⁻¹ ≠ k := fun k h => by
+    have h1 : ((2 * k : ℤ) : ℂ) = ((1 : ℤ) : ℂ) := by push_cast; rw [← h]; norm_num
+    exact absurd (Int.cast_injective h1) (by omega)
+  refine result_defined_at (x := "x") h ⟨rfl, rfl, rfl⟩ hE rfl rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOneSample (by constants_off_cuts [rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOne, rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOneSample, rubi01_01_03_01Rule043BinomialPowerClosedForm]) (2 * Complex.I) ?_ ?_ ?_
   · simp only [rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOne, List.forall_mem_cons]
     norm_num [rubi01_01_03_01Rule043BinomialPowerClosedFormArgumentBelowOneSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
       PowerExtension.complexWithHeads, Complex.cpow_neg_one, half, intValue?_eq_some_iff]

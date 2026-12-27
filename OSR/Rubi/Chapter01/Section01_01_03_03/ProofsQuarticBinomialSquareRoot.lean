@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_03_03.Lemmas.Provenance -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRule007TwoBinomialPowersReduction -- shake: keep (proof discovery)
@@ -162,6 +164,20 @@ theorem rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_n
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
     (P := PowerExtension.complexWithHeads .none) (fun s => if s = "a" then -1 else 1) 2 (rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_instance_complex .none).1 (rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_instance_complex .none).2 fun h => ?_
+  dsimp only [rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm] at h
+  read_rule at h
+  replace h := h.2.2.2.2
+  simp only [pr, sq, Complex.cpow_neg_one, Complex.cpow_ofNat] at h
+  have e : 1 - (-1 * -1 * 1 : ℂ) ^ (4⁻¹ : ℂ) * 2 * (-1 + -1 * ((-1 * -1 * 1 : ℂ) ^ (4⁻¹ : ℂ)) ^ 2 * 2 ^ 2) * (-1 * ComplexFunctions.sqrt (-1 + 1 * 2 ^ 4))⁻¹ =
+      ((1 - 10 * (√15)⁻¹ : ℝ) : ℂ) := by
+    rw [show (-1 + 1 * 2 ^ 4 : ℂ) = ((15 : ℝ) : ℂ) by norm_num, complex_sqrt_ofReal (by norm_num)]
+    norm_num
+  rw [e, Complex.ofReal_mem_slitPlane] at h
+  linarith [one_le_quartic_square_root_argument]
+
+theorem rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "a" then -1 else 1) (by constants_off_cuts [rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm]) 2 (rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_instance_complex .none).1 (rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_instance_complex .none).2 fun h => ?_
   dsimp only [rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm] at h
   read_rule at h
   replace h := h.2.2.2.2

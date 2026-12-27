@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules064To065AndVersion4_16Rules056To057
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.Hypergeometric2F1Calc
@@ -56,6 +58,24 @@ theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_complex :
       intValue?_eq_some_iff, half_ne_intCast]
   have hF := coincident_affine_sample_defined E (-1) (-2)
   have bad := (h.2 E hE env hc 0 hF).1.self_of_nhds
+  have K := PowerDerivativeLaws.complexWithHeads E
+  norm_num [rubi01_01_01_03Rule064ThreeLinearPowersClosedForm, env, coincidentAffineSample, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+    K.pow_neg_one, intValue?_eq_some_iff, PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff] at bad
+
+theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_with_principal_values :
+    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_01_01_03Rule064ThreeLinearPowersClosedForm.heads rubi01_01_01_03Rule064ThreeLinearPowersClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let env := coincidentAffineSample (-1) (-2)
+  have hc : ∀ c ∈ rubi01_01_01_03Rule064ThreeLinearPowersClosedForm.conditions,
+      ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+        (PowerExtension.complexWithHeads E) env c := by
+    norm_num [rubi01_01_01_03Rule064ThreeLinearPowersClosedForm, env, coincidentAffineSample, ConditionHoldsWithPowers, DefinedWithPowers,
+      evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      intValue?_eq_some_iff, half_ne_intCast]
+  have hF := coincident_affine_sample_defined E (-1) (-2)
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE env (by constants_off_cuts [rubi01_01_01_03Rule064ThreeLinearPowersClosedForm, env, coincidentAffineSample]) hc 0 hF).1.self_of_nhds
   have K := PowerDerivativeLaws.complexWithHeads E
   norm_num [rubi01_01_01_03Rule064ThreeLinearPowersClosedForm, env, coincidentAffineSample, DefinedWithPowers, DefinedArgumentsWithPowers,
     evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,

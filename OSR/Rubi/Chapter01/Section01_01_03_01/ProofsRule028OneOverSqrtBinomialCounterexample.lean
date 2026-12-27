@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)
 import OSR.Toolkit.EllipticRoot
 
@@ -87,6 +89,42 @@ theorem rubi01_01_03_01Rule028OneOverSqrtBinomialClosedForm_not_holds_complex :
   have hzero : ¬ (PowerExtension.complexWithHeads E).powDefined 0 (-1) := fun hz =>
     (K.ne_zero_of_ne_zero_or_powDefined_neg_one (.inr hz)) rfl
   have bad := (h.2 E hE binomial28SampleComplex hc 0 hbody).1.self_of_nhds
+  norm_num [rubi01_01_03_01Rule028OneOverSqrtBinomialClosedForm, binomial28SampleComplex, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
+    evalArgumentsWithPowers, K.pow_neg_one, pN, K.pow_two, pQuarter, FieldInterpretation.complex,
+    FieldInterpretation.withHeadInterpretation, intValue?_two_complex, E, hzero] at bad
+
+theorem rubi01_01_03_01Rule028OneOverSqrtBinomialClosedForm_not_holds_with_principal_values :
+    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_01_03_01Rule028OneOverSqrtBinomialClosedForm.heads rubi01_01_03_01Rule028OneOverSqrtBinomialClosedForm .complex := by
+  intro h
+  obtain ⟨E₀, hE₀⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let E : HeadInterpretation ℂ := { E₀ with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
+  have hE : E.Admits HeadSemantics.complex rubi01_01_03_01Rule028OneOverSqrtBinomialClosedForm.heads := by
+    intro head hm m hv
+    have h₀ := hE₀ head hm m hv
+    cases m <;> exact h₀
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have pN (u : ℂ) : (PowerExtension.complexWithHeads E).pow u 6 = u ^ 6 := by
+    simpa using K.pow_int u 6
+  have pQuarter (u : ℂ) : (PowerExtension.complexWithHeads E).pow u 4 = u ^ 4 := by
+    simpa using K.pow_int u 4
+  have hnear : ∀ᶠ v : ℂ in 𝓝 0, 1 + v ^ 6 ∈ Complex.slitPlane :=
+    (show Continuous (fun v : ℂ => 1 + v ^ 6) by fun_prop).continuousAt.eventually
+      (Complex.isOpen_slitPlane.mem_nhds (Or.inl (by norm_num)))
+  have hbody : ∀ᶠ v in 𝓝 (0 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) (Function.update binomial28SampleComplex "x" v) rubi01_01_03_01Rule028OneOverSqrtBinomialClosedForm.body := by
+    filter_upwards [hnear] with v ha
+    have hn := sqrt_ne_zero_of_mem_slitPlane ha
+    norm_num [rubi01_01_03_01Rule028OneOverSqrtBinomialClosedForm, binomial28SampleComplex, DefinedWithPowers, evalWithPowers, K.pow_neg_one,
+      pN, K.pow_two, pQuarter, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      intValue?_two_complex, ha, hn, le_of_lt]
+  have hc : ∀ c ∈ rubi01_01_03_01Rule028OneOverSqrtBinomialClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) binomial28SampleComplex c := by
+    norm_num [rubi01_01_03_01Rule028OneOverSqrtBinomialClosedForm, binomial28SampleComplex, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
+      evalWithPowers, evalArgumentsWithPowers, K.pow_neg_one, K.pow_two, pQuarter, FieldInterpretation.complex,
+      FieldInterpretation.withHeadInterpretation, intValue?_two_complex, E]
+  have hzero : ¬ (PowerExtension.complexWithHeads E).powDefined 0 (-1) := fun hz =>
+    (K.ne_zero_of_ne_zero_or_powDefined_neg_one (.inr hz)) rfl
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE binomial28SampleComplex (by constants_off_cuts [rubi01_01_03_01Rule028OneOverSqrtBinomialClosedForm, binomial28SampleComplex]) hc 0 hbody).1.self_of_nhds
   norm_num [rubi01_01_03_01Rule028OneOverSqrtBinomialClosedForm, binomial28SampleComplex, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
     evalArgumentsWithPowers, K.pow_neg_one, pN, K.pow_two, pQuarter, FieldInterpretation.complex,
     FieldInterpretation.withHeadInterpretation, intValue?_two_complex, E, hzero] at bad

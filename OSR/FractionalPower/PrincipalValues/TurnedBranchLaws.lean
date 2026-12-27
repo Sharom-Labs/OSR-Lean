@@ -3,8 +3,11 @@ module
 public import OSR.FractionalPower.PrincipalValues.TurnedBranch
 public import OSR.Toolkit.EllipticRoot
 public import OSR.Toolkit.ExponentialBase
+public import OSR.Toolkit.LinearCombinationPolynomials
+public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.SignCalc
 public import OSR.Toolkit.SquareRootCalc
+public import OSR.Toolkit.TrigonometricRadicands
 import Mathlib.Analysis.Real.Pi.Bounds
 
 @[expose] public section
@@ -14,7 +17,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 The laws of square roots, elliptic radicands, and exponential bases hold for every small angle.  Laws that need a
 cut that is symmetric under conjugation do not: for `u = 1 + z` and `v = 1 - z` the principal power `(u v)^p` is `u^p v^p`,
-but not for the turned one (`InterpretationLawsNearPoint.conj`).
+but not for the turned one (`PowerOfConjugatesLaw`).
 -/
 
 namespace OSR.FractionalPower
@@ -184,6 +187,53 @@ theorem EllipticRadicandLaws.turned (h0 : 0 < δ) (h1 : δ < 1) :
   · have := root_real h0 h1 one_pos
     rw [Complex.ofReal_one, Real.sqrt_one, Complex.ofReal_one] at this
     exact this
+
+private theorem mul_mem_slitPlane {r : ℝ} (hr : 0 < r) (z : ℂ) : (r : ℂ) * z ∈ Complex.slitPlane ↔ z ∈ Complex.slitPlane := by
+  simp [Complex.mem_slitPlane_iff, hr, hr.ne']
+
+theorem InterpretationLawsNearPoint.turned (h0 : 0 < δ) (h1 : δ < 1) :
+    InterpretationLawsNearPoint (FieldInterpretation.turned E δ) (PowerExtension.turned E δ) := by
+  have L := InterpretationLaws.turned_of_pos E h0 h1
+  have N := InterpretationLawsNearPoint.complex
+  have R := EllipticRadicandLaws.turned E h0 h1
+  refine ⟨L, fun e u p h hu => ?_, fun e u p h he hu => ?_, fun f f' t hf hd hf' h2 => R.radicand_ne hf (hf' h2) hd h2, fun u hu => ?_,
+    N.lt_mul, N.lt_inv, N.lt_neg, N.lt_nat⟩
+  · have hd : (PowerExtension.turned E δ).powDefined u p := by
+      rcases hu with hu | ⟨hu, k, hk⟩
+      · rcases h with ⟨k, hk⟩ | he
+        · exact .inr ⟨right_ne_zero_of_mul (left_ne_zero_of_mul (Complex.slitPlane_ne_zero hu)), k, hk⟩
+        · obtain ⟨r, hr, rfl⟩ := exists_real_of_lt he
+          exact .inl ((mul_mem_slitPlane hr _).1 (by rwa [mul_assoc] at hu))
+      · exact .inr ⟨right_ne_zero_of_mul hu, k, hk⟩
+    exact ⟨(L.alg.mul_base e u p h hu hd).1, hd, (L.alg.mul_base e u p h hu hd).2⟩
+  · rcases hu with hu | ⟨hu, k, hk⟩
+    · rcases h with ⟨k, hk⟩ | he'
+      · exact .inr ⟨mul_ne_zero he (left_ne_zero_of_mul (Complex.slitPlane_ne_zero hu)), k, hk⟩
+      · obtain ⟨r, hr, rfl⟩ := exists_real_of_lt he'
+        exact .inl (by rw [mul_assoc]; exact (mul_mem_slitPlane hr _).2 hu)
+    · exact .inr ⟨mul_ne_zero he hu, k, hk⟩
+  · obtain ⟨r, hr, rfl⟩ := exists_real_of_lt hu
+    change FieldInterpretation.complex.lt 0 (turnedPower δ (r : ℂ) 2⁻¹)
+    rw [root_real h0 h1 hr]
+    exact ⟨by simp, by simp, by simpa using hr⟩
+
+theorem _root_.OSR.Toolkit.QuadraticRadicandNonzeroLaw.turned (h0 : 0 < δ) (h1 : δ < 1) :
+    OSR.Toolkit.QuadraticRadicandNonzeroLaw (FieldInterpretation.turned E δ) where
+  quadratic a b c t h hd := by
+    have hq : HasStrictDerivAt (fun v : ℂ => a + b * v + c * v ^ 2) (b + 2 * c * t) t := by
+      have := ((hasStrictDerivAt_id t).const_mul b).const_add a |>.add (((hasStrictDerivAt_id t).fun_pow 2).const_mul c)
+      exact this.congr_deriv (by simp; ring)
+    exact (InterpretationLawsNearPoint.turned (E := E) h0 h1).radicand _ _ t hq h fun h0 h2 =>
+      hd (by linear_combination (b + 2 * c * t) * h2 - 4 * c * h0)
+
+theorem PolynomialLawsNearPoint.turned (h0 : 0 < δ) (h1 : δ < 1) :
+    PolynomialLawsNearPoint (FieldInterpretation.turned E δ) (PowerExtension.turned E δ) :=
+  ⟨InterpretationLawsNearPoint.turned E h0 h1, (PolynomialLawsNearPoint.complexWithHeads E).lt_intCast,
+    fun _ _ _ hp h => h.elim .inl fun ⟨_, k, hk⟩ => (hp ⟨k, hk⟩).elim⟩
+
+theorem TrigLawsNearPoint.turned (h0 : 0 < δ) (h1 : δ < 1) :
+    TrigLawsNearPoint (FieldInterpretation.turned E δ) (PowerExtension.turned E δ) :=
+  ⟨InterpretationLawsNearPoint.turned E h0 h1, Complex.hasStrictDerivAt_sin, Complex.hasStrictDerivAt_cos⟩
 
 end
 

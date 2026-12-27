@@ -14,7 +14,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 uses the actual roots, not a sign chosen from the squared identity. -/
 theorem InterpretationLawsNearPoint.balanced_root_factors {𝕜 : Type} [RCLike 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I}
-    (N : InterpretationLawsNearPoint I P)
+    (N : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P]
     {r s u v w : 𝕜} (hr : I.lt 0 r) (hs : I.lt 0 s) (hw : I.rootDefined w 2)
     (hw0 : I.root w 2 ≠ 0) (hsum : u + v = 2 * r) (hprod : u * v = (s * s) * w) :
     I.rootDefined u 2 ∧ I.rootDefined v 2 ∧ I.root u 2 ≠ 0 ∧ I.root v 2 ≠ 0 ∧
@@ -36,7 +36,7 @@ theorem InterpretationLawsNearPoint.balanced_root_factors {𝕜 : Type} [RCLike 
 /-- Split the nonzero square root of an even quartic with positive discriminant and negative leading coefficient. -/
 theorem InterpretationLawsNearPoint.even_quartic_root_factors {𝕜 : Type} [RCLike 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I}
-    (N : InterpretationLawsNearPoint I P)
+    (N : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P]
     {a b c x : 𝕜} (hc : I.lt c 0) (hd : I.lt 0 (b ^ 2 + -1 * 4 * a * c))
     (hw : I.rootDefined (a + b * x ^ 2 + c * x ^ 4) 2)
     (hw0 : I.root (a + b * x ^ 2 + c * x ^ 4) 2 ≠ 0) :
@@ -58,7 +58,7 @@ theorem InterpretationLawsNearPoint.even_quartic_root_factors {𝕜 : Type} [RCL
 /-- The corresponding factorization when the middle coefficient vanishes. -/
 theorem InterpretationLawsNearPoint.even_quartic_binomial_root_factors {𝕜 : Type} [RCLike 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I}
-    (N : InterpretationLawsNearPoint I P)
+    (N : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P]
     {a c x : 𝕜} (ha : I.lt 0 a) (hc : I.lt c 0)
     (hw : I.rootDefined (a + c * x ^ 4) 2) (hw0 : I.root (a + c * x ^ 4) 2 ≠ 0) :
     let Δ := -1 * a * c

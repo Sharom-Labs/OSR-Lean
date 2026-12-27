@@ -1,7 +1,12 @@
 module
 
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.HalfPowerLaws
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_03_04.Lemmas.CubicSquareRootAwayFromBranchCuts
 import OSR.Toolkit.BranchCutListedExpressions
@@ -371,6 +376,31 @@ theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClo
   have h3 : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
   refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
     (P := PowerExtension.complexWithHeads .none) (fun s => if s = "a" then 4 else 1) 0 ?_ ?_ fun h => ?_
+  · dsimp only [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, one_mul, true_or, true_and, and_true]
+    norm_num
+  · dsimp only [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    read_rule
+    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+      or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, one_mul, true_or, true_and, and_true, or_self]
+    have c1 : ContinuousAt (fun v : ℂ => 1 + v ^ 3) 0 := by fun_prop
+    have c2 : ContinuousAt (fun v : ℂ => 4 + v ^ 3) 0 := by fun_prop
+    filter_upwards [c1.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.slitPlane])),
+      c2.eventually_ne (show (4 + 0 ^ 3 : ℂ) ≠ 0 from by norm_num)] with v h1 h2
+    exact ⟨.inl h1, mul_ne_zero h2 (fun h => Complex.slitPlane_ne_zero h1 ((complex_sqrt_eq_zero _).1 h))⟩
+  · dsimp only [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm] at h
+    read_rule at h
+    replace h := h.1.1.1.1.2.2
+    simp only [pr, sq] at h
+    change _ ∧ _ - _ ∈ Complex.slitPlane at h
+    norm_num [complex_sqrt_one] at h
+
+theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsWithPrincipalValues .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  have h3 : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
+  refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "a" then 4 else 1) (by constants_off_cuts [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]) 0 ?_ ?_ fun h => ?_
   · dsimp only [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
     simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     read_rule

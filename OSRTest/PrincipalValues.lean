@@ -71,35 +71,35 @@ open OSR.Rubi in
 /-- **False with the wider reading**: the condition `b ≠ 0 or (-a)^(1/4) is defined` says that `-a - b x²` is not
 constantly on the cut.  With `a = 1`, `b = 0` it is, no point is left, and the cut is not thin. -/
 theorem not_holds_with_principal_values :
-    ¬rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.HoldsWithPrincipalValuesWithHeads
-      rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.heads .complex := fun h => by
+    ¬rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.HoldsWithPrincipalValuesWithHeads
+      rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.heads .complex := fun h => by
   have hE : HeadInterpretation.Admits (Toolkit.functionsEqualOne ℂ) HeadSemantics.complex
-      rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.heads := fun _ h => by cases h
+      rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.heads := fun _ h => by cases h
   let env : String → ℂ := fun n => if n = "b" ∨ n = "d" then 0 else 1
   have ha : env "a" = 1 := by simp [env]
   have hb : env "b" = 0 := by simp [env]
   have hc : env "c" = 1 := by simp [env]
   have hd : env "d" = 0 := by simp [env]
-  have hv : rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.varyingVariables = ["x", "I1"] := by decide
+  have hv : rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.varyingVariables = ["x", "I1"] := by decide
   have half : ¬∃ k : ℤ, (2 : ℂ)⁻¹ = k := fun ⟨k, hk⟩ => by
     have : (1 : ℂ) = 2 * k := by rw [← hk]; norm_num
     norm_cast at this; omega
   have h1 := (h.2 _ hE).1 (by decide)
   rw [hv] at h1
-  have conditions : ∀ c ∈ rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.conditions,
+  have conditions : ∀ c ∈ rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.conditions,
       ConditionHoldsWithPrincipalValues _ (PowerExtension.complexWithHeads (Toolkit.functionsEqualOne ℂ)) .complex env c := fun c hm => by
-    simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, List.mem_singleton] at hm
+    simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, List.mem_singleton] at hm
     subst hm
     refine .inr ?_
     simp [ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, Expr.closed, Expr.variesWith, Expr.varList, ha, PrincipalDomain.complex]
   have integrand : ∀ v : ℂ, HasValueOffCuts _ (PowerExtension.complexWithHeads (Toolkit.functionsEqualOne ℂ)) .complex ["x", "I1"]
-      (Function.update env "x" v) rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.body := fun v => by
-    simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting,
+      (Function.update env "x" v) rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.body := fun v => by
+    simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting,
       HasValueOffCuts, evalWithPowers, Expr.closed, Expr.variesWith, Expr.varList, ha, hb, hc, hd]
     exact ⟨.inr (.inl (by simp)), .inl fun h => by simpa using (Complex.cpow_eq_zero_iff _ _).1 h⟩
   obtain ⟨s, hs⟩ := (h1 env conditions 0 (Eventually.of_forall integrand)).exists
   have h2 := hs.self_of_nhds
-  simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting, undefinedOnBranchCutsOf, HasValueOffCuts, evalWithPowers, Expr.closed] at h2
+  simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting, undefinedOnBranchCutsOf, HasValueOffCuts, evalWithPowers, Expr.closed] at h2
   have h3 := h2.2.2.2.2
   simp only [Expr.variesWith, Expr.varList, List.any_append, List.any_cons, List.any_nil] at h3
   simp [ha, hb, PowerExtension.complexWithHeads, PowerExtension.complex, Complex.slitPlane, half] at h3

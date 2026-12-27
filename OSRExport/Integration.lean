@@ -224,7 +224,7 @@ def rewriteRelevantRuleCode (r : Calculus.CalculusRule) : String :=
 def ruleArities (r : Calculus.CalculusRule) : MetaM (Std.HashMap (String × String) Nat) := do
   if r.headSymbols.isEmpty then return {}
   let j := Json.arr (#[r.patternOpenMathObject.toJson, r.replacementOpenMathObject.toJson] ++
-    ((r.conditions.map conditionJson) ++ r.excluded.map (awayFromZerosJson r.x) ++ offCutJson r false).toArray)
+    ((r.conditions.map conditionJson) ++ r.excluded.map (awayFromZerosJson r.x) ++ offCutJson r false (principalValues := true)).toArray)
   let std := standardForm j
   unless ofStandardForm std == j do
     throwError "{r.id}: the exported form of a sum or a derivative does not give the rule back"
@@ -234,7 +234,7 @@ def ruleArities (r : Calculus.CalculusRule) : MetaM (Std.HashMap (String × Stri
 are in the status part.  `thin` and `last`: `exportedSymbols`, `renderElement`. -/
 def ruleMembers (build : BuildInfo) (r : Calculus.CalculusRule) (thin last : Bool) : MetaM (List String) := do
   let e : Calculus.CalculusCatalogEntry := { rule := r, ruleDecl := .anonymous, proofs := [], findings := [] }
-  let some ms := OSRText.renderedMembersIfMultiline? 2 (if last then 2 else 1) (OSRText.constantApplicationsToSymbols (calculusRuleJson build e [] (thin := thin)))
+  let some ms := OSRText.renderedMembersIfMultiline? 2 (if last then 2 else 1) (OSRText.constantApplicationsToSymbols (calculusRuleJson build e [] (thin := thin) (principalValues := true)))
     | throwError "{r.id}: the object of the rule fits on one line"
   let text (p : String → Bool) := ",\n   ".intercalate ((ms.filter (p ·.1)).toList.map (·.2))
   return [text fun k => "findings" < k && k != "verification", text (· < "findings")]
@@ -244,7 +244,7 @@ def ruleMembers (build : BuildInfo) (r : Calculus.CalculusRule) (thin last : Boo
 last rule of the file (empty unless it is the last of its section). -/
 def ruleRecord (build : BuildInfo) (r : Calculus.CalculusRule) (last : Bool) : MetaM String := do
   let cut := !r.offCutReal.isEmpty
-  let syms (thin : Bool) := " ".intercalate ((exportedSymbols r thin).map (·.uri))
+  let syms (thin : Bool) := " ".intercalate ((exportedSymbols r thin (principalValues := true)).map (·.uri))
   let arities := (← ruleArities r).toList.map fun ((cd, name), n) => s!"{OpenMathSymbol.uri ⟨cd, name⟩} {n}"
   let part (thin last want : Bool) := if want then ruleMembers build r thin last else pure ["", ""]
   joinFields ([r.id, ruleIntegrandCode r, rewriteRelevantRuleCode r, syms false, syms true, "\n".intercalate (arities.mergeSort (· ≤ ·))] ++

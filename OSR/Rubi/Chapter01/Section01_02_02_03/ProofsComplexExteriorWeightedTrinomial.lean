@@ -1,8 +1,12 @@
 module
 
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.Toolkit.HalfPowerLaws
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules034To106
 public import OSR.Toolkit.EllipticExteriorScaledArcsine
 public import OSR.Toolkit.RuleApplicability
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsExteriorEllipticERealForms -- shake: keep (proof discovery)
 import OSR.SymbolicDerivative.ComplexInverseFunctions
@@ -267,6 +271,24 @@ theorem rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedFor
   have ht : -2 + ((2 : ℂ) * Complex.I) ^ 2 + ((2 : ℂ) * Complex.I) ^ 4 ∈ Complex.slitPlane := by
     rw [weighted_trinomial_sample_t_sq, weighted_trinomial_sample_t_four]; exact Or.inl (by norm_num)
   have bad := (h.2 E hE weightedTrinomialSample hc _ (weighted_trinomial_sample_body E ht)).1.self_of_nhds
+  norm_num [rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm, weightedTrinomialSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
+    evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
+    FieldInterpretation.withHeadInterpretation, intValue?_two_complex, intValue?_neg_one_complex,
+    weighted_trinomial_sample_sqrt_nine, weighted_trinomial_sample_t_sq, weighted_trinomial_sample_t_four, Complex.mem_slitPlane_iff] at bad
+
+theorem rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm_not_holds_with_principal_values :
+    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have hc : ∀ c ∈ rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) weightedTrinomialSample c := by
+    norm_num [rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm, weightedTrinomialSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      K.pow_two, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      weighted_trinomial_sample_sqrt_nine, intValue?_two_complex]
+  have ht : -2 + ((2 : ℂ) * Complex.I) ^ 2 + ((2 : ℂ) * Complex.I) ^ 4 ∈ Complex.slitPlane := by
+    rw [weighted_trinomial_sample_t_sq, weighted_trinomial_sample_t_four]; exact Or.inl (by norm_num)
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE weightedTrinomialSample (by constants_off_cuts [rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm, weightedTrinomialSample]) hc _ (weighted_trinomial_sample_body E ht)).1.self_of_nhds
   norm_num [rubi01_02_02_03Rule036QuadraticBinomialOverSqrtQuarticTrinomialClosedForm, weightedTrinomialSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
     evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
     FieldInterpretation.withHeadInterpretation, intValue?_two_complex, intValue?_neg_one_complex,

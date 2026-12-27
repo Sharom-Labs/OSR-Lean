@@ -94,4 +94,11 @@ theorem CalculusRule.NoCommonRealDomain.variant {hs : List HeadSemantics} {r r' 
   exact ⟨fun env h' => (h E hE).1 env fun c hm => h' c (hc hm),
     fun env h' => (h E hE).2 env fun c hm => h' c (hc hm)⟩
 
+/-- From the rule without conditions and heads to every rule with the same integral and the same result. -/
+theorem CalculusRule.NoCommonRealDomain.of_no_conditions {hs : List HeadSemantics} {r r' : CalculusRule}
+    (h : r.NoCommonRealDomain []) (hr : r.conditions = [])
+    (he : r'.x = r.x ∧ r'.body = r.body ∧ r'.result = r.result ∧ r'.integrals = r.integrals ∧
+      r'.substs = r.substs) : r'.NoCommonRealDomain hs :=
+  fun E _ => (h.variant he (by simp [hr])) E (by simp [HeadInterpretation.Admits])
+
 end OSR.Calculus

@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules001To022OfXPowerTimesPowersOfBinomialAndTrinomial
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowerVariable
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.EulerShiftCovers
@@ -177,6 +179,29 @@ theorem rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitutionPositiveV
     simp [rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitutionSquareSample] at h
     exact not_powDefined_I_sq h.1
 
+theorem rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitutionPositiveVariable_not_holds_with_principal_values : ¬rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitutionPositiveVariable.HoldsWithPrincipalValuesWithHeads rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitutionPositiveVariable.heads .complex := fun h => by
+  have L := InterpretationLaws.complexWithHeads (functionsEqualOne ℂ)
+  refine new_integrand_defined_at (x := "x") (E := functionsEqualOne ℂ) h ⟨rfl, rfl, rfl⟩ rfl rfl (by simp [HeadInterpretation.Admits, rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitutionPositiveVariable.heads]) rfl rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitutionSquareSample (by constants_off_cuts [rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitutionPositiveVariable, rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitutionSquareSample, rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitution]) Complex.I (fun k hk => ?_) ?_ (fun h => ?_)
+  · simp only [rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk
+    rcases hk with rfl | rfl | rfl | rfl | rfl <;> simp [rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitutionSquareSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
+    · norm_num
+    · exact complexWithHeads_zero_lt_one _
+  · filter_upwards [isOpen_ne.mem_nhds Complex.I_ne_zero] with v hv
+    refine (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 ?_
+    simp only [rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitutionPositiveVariable, rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitution]
+    read_rule
+    simp [rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitutionSquareSample]
+    have k : ∀ j : ℤ, (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined v j := fun j => .inr ⟨hv, j, rfl⟩
+    have k2 := k 2
+    have k3 : (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined (v ^ (2 : ℂ)) 1 := .inr ⟨fun h => hv ((Complex.cpow_eq_zero_iff _ _).1 h).1, 1, by simp⟩
+    push_cast at k2
+    exact ⟨⟨by simpa using k 0, k2, k3⟩, ⟨k2, by simpa using k 4⟩, .inl (by simp)⟩
+  · have h := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h
+    rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1] at h
+    read_rule at h
+    simp [rubi01_02_03_04Rule001TwoXPowersTimesTrinomialPowerSubstitutionSquareSample] at h
+    exact not_powDefined_I_sq h.1
+
 /-- The rule for an integrand that may leave points out, where every power of `y = x^n` splits. -/
 theorem rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitution_holds_of_power_variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
     {cs : List Condition} {F' : Expr} (Q : (String → 𝕜) → Prop) (hF' : ∀ ρ, DefinedWithPowers I P ρ F' → TermIsDefined I P ρ rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitution.body ∧ Q ρ)
@@ -304,6 +329,29 @@ def rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionSquareSample :
 theorem rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionPositiveVariable_not_holds_complex : ¬rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionPositiveVariable.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionPositiveVariable.heads .complex := fun h => by
   have L := InterpretationLaws.complexWithHeads (functionsEqualOne ℂ)
   refine not_substitutionHoldsForAllExponents_of_new_integrand_undefined (x := "x") rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionSquareSample Complex.I (fun k hk => ?_) ?_ (fun h => ?_) (substitutionHolds_of_nil_complex ⟨rfl, rfl, rfl⟩ h)
+  · simp only [rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk
+    rcases hk with rfl | rfl | rfl | rfl <;> simp [rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionSquareSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
+    · norm_num
+    · exact complexWithHeads_zero_lt_one _
+  · filter_upwards [isOpen_ne.mem_nhds Complex.I_ne_zero] with v hv
+    refine (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 ?_
+    simp only [rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionPositiveVariable, rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitution]
+    read_rule
+    simp [rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionSquareSample]
+    have k : ∀ j : ℤ, (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined v j := fun j => .inr ⟨hv, j, rfl⟩
+    have k2 := k 2
+    have k3 : (PowerExtension.complexWithHeads (functionsEqualOne ℂ)).powDefined (v ^ (2 : ℂ)) 1 := .inr ⟨fun h => hv ((Complex.cpow_eq_zero_iff _ _).1 h).1, 1, by simp⟩
+    push_cast at k2
+    exact ⟨⟨by simpa using k 0, k2, k3⟩, by simpa using k 4, .inl (by simp)⟩
+  · have h := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h
+    rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1] at h
+    read_rule at h
+    simp [rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionSquareSample] at h
+    exact not_powDefined_I_sq h.1
+
+theorem rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionPositiveVariable_not_holds_with_principal_values : ¬rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionPositiveVariable.HoldsWithPrincipalValuesWithHeads rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionPositiveVariable.heads .complex := fun h => by
+  have L := InterpretationLaws.complexWithHeads (functionsEqualOne ℂ)
+  refine new_integrand_defined_at (x := "x") (E := functionsEqualOne ℂ) h ⟨rfl, rfl, rfl⟩ rfl rfl (by simp [HeadInterpretation.Admits, rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionPositiveVariable.heads]) rfl rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionSquareSample (by constants_off_cuts [rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionPositiveVariable, rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionSquareSample, rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitution]) Complex.I (fun k hk => ?_) ?_ (fun h => ?_)
   · simp only [rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionPositiveVariable, List.mem_cons, List.not_mem_nil, or_false] at hk
     rcases hk with rfl | rfl | rfl | rfl <;> simp [rubi01_02_03_04Rule002TwoXPowersTimesBinomialPowerSubstitutionSquareSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
     · norm_num

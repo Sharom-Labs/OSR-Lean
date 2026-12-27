@@ -60,7 +60,7 @@ theorem InterpretationLaws.radicand_ne_zero_of_root_ne_zero {𝕜 : Type} [RCLik
   ⟨h.1, fun z => h.2 (by have := L.root_sq _ h.1; rw [z] at this ⊢; exact pow_eq_zero_iff two_ne_zero |>.1 this)⟩
 
 /-- `√(U V) = √U √V` for `U + V = 1`. -/
-theorem InterpretationLawsNearPoint.root_mul_of_add_eq_one {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (O : InterpretationLawsNearPoint I P) {U V : 𝕜}
+theorem InterpretationLawsNearPoint.root_mul_of_add_eq_one {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (O : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P] {U V : 𝕜}
     (h : I.rootDefined (U * V) 2) (h0 : U * V ≠ 0) (h1 : U + V = 1) :
     (I.rootDefined U 2 ∧ U ≠ 0) ∧ (I.rootDefined V 2 ∧ V ≠ 0) ∧ I.root (U * V) 2 = I.root U 2 * I.root V 2 := by
   have hh : I.lt 0 (2⁻¹ : 𝕜) := O.lt_inv _ (by simpa using O.lt_nat 2 two_ne_zero)
@@ -100,7 +100,7 @@ theorem InterpretationLawsNearPoint.sqrt_four_eq_two {𝕜 : Type} [RCLike 𝕜]
   rwa [show (2 : 𝕜) * 2 = 4 by norm_num] at h
 
 /-- `√(e U V) = √e √U √V` for `e > 0` and `U + V = 1`. -/
-theorem InterpretationLawsNearPoint.root_const_mul_mul_of_add_eq_one {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (O : InterpretationLawsNearPoint I P) {e U V : 𝕜} (he : I.lt 0 e)
+theorem InterpretationLawsNearPoint.root_const_mul_mul_of_add_eq_one {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (O : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P] {e U V : 𝕜} (he : I.lt 0 e)
     (h : I.rootDefined (e * (U * V)) 2) (h0 : U * V ≠ 0) (h1 : U + V = 1) :
     (I.rootDefined U 2 ∧ U ≠ 0) ∧ (I.rootDefined V 2 ∧ V ≠ 0) ∧ I.root (e * (U * V)) 2 = I.root e 2 * (I.root U 2 * I.root V 2) := by
   obtain ⟨h2, h3⟩ := O.root_mul_eq_root_mul_root _ _ he h

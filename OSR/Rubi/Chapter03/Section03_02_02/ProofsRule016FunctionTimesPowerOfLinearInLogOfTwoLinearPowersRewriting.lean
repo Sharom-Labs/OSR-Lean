@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter03.Section03_02_02.StatedRule016
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.LinearCombinationPowerFactor
 import OSR.Toolkit.LogarithmFactor
@@ -79,7 +80,8 @@ theorem rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewri
   · exact .inr ⟨mul_ne_zero ha (inv_ne_zero hb), k, hk⟩
 
 /-- Over ℂ the points where `u/v` is a negative real number are left out. -/
-theorem rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting_branch_cuts_thin_complex (E : HeadInterpretation ℂ) : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
+theorem rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting_branch_cuts_thin_complex (E : HeadInterpretation ℂ)
+    (hE : E.Admits HeadSemantics.complex rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting.heads) : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
     rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting.conditions rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting.body rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting.offCutComplex := by
   intro env hc t ht
   have h1 : ∀ᶠ v in 𝓝 t, env "v0" + env "v1" * v ≠ 0 := ht.mono fun v hv => by
@@ -90,20 +92,22 @@ theorem rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewri
     h1.mono fun v hv => by simp [DefinedWithPowers, evalWithPowers, hv]
   have h2 := hc _ (List.mem_cons_of_mem _ List.mem_cons_self)
   have h3 : env "u1" * env "v0" + -(env "u0" * env "v1") ≠ 0 ∨
-      env "u1" * (env "v1")⁻¹ ∈ Complex.slitPlane ∧ env "v1" ≠ 0 := by
-    simp [ConditionHoldsWithPowers, evalWithPowers, DefinedWithPowers, (InterpretationLaws.complexWithHeads E).pow.pow_neg_one] at h2
-    refine h2.imp id fun ⟨h5, h6⟩ => ?_
-    have h7 : ∀ k : ℤ, (2⁻¹ : ℂ) ≠ k := fun k hk => by
-      have : ((2 * k : ℤ) : ℂ) = (1 : ℤ) := by
-        push_cast
-        rw [← hk]
-        norm_num
-      have := Int.cast_injective this
-      omega
-    refine ⟨h6.elim (fun ⟨k, hk, _⟩ => (h7 k ((intValue?_eq_some_iff _ _).1 hk)).elim) fun h =>
-      h.elim id fun ⟨_, k, hk⟩ => (h7 k hk).elim, h5.elim id ((InterpretationLaws.complexWithHeads E).pow.ne_zero _ _)⟩
+      (env "u1" * (env "v1")⁻¹ ∈ Complex.slitPlane ∧ env "v1" ≠ 0 ∨ env "u0" * (env "v0")⁻¹ ∈ Complex.slitPlane ∧ env "v0" ≠ 0) := by
+    have key : ∀ u v : String, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+        env (.offCutComplex (.app2 .mul (.var u) (.pow (.var v) (.int (-1))))) → env u * (env v)⁻¹ ∈ Complex.slitPlane ∧ env v ≠ 0 := fun u v h => by
+      obtain ⟨-, h⟩ := off_cut_of_offCutComplex (hE OSR.Heads.offCutComplex (by simp [rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting.heads]) _ rfl) h
+      simp only [evalWithPowers, Int.cast_neg, Int.cast_one, (InterpretationLaws.complexWithHeads E).pow.pow_neg_one] at h
+      exact ⟨h, fun h0 => by simp [h0] at h⟩
+    refine h2.imp (fun h => ?_) (Or.imp (key _ _) (key _ _))
+    simpa [ConditionHoldsWithPowers, evalWithPowers, DefinedWithPowers] using h
   by_cases h4 : env "u1" * env "v0" + -(env "u0" * env "v1") = 0
-  · obtain ⟨h5, h6⟩ := h3.resolve_left (not_not.2 h4)
+  · have h5 : ∃ c ∈ Complex.slitPlane, ∀ v, env "v0" + env "v1" * v ≠ 0 →
+        (env "u0" + env "u1" * v) * (env "v0" + env "v1" * v)⁻¹ = c := by
+      rcases h3.resolve_left (not_not.2 h4) with ⟨h5, h6⟩ | ⟨h5, h6⟩ <;> refine ⟨_, h5, fun v h9 => ?_⟩ <;>
+        rw [← div_eq_mul_inv, ← div_eq_mul_inv, div_eq_div_iff h9 h6]
+      · linear_combination -h4
+      · linear_combination v * h4
+    obtain ⟨c, h5, h6⟩ := h5
     refine Filter.Eventually.frequently (eventually_eventually_nhds.2 ?_)
     filter_upwards [ht, hd, h1] with v h7 h8 h9
     refine (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).2 ⟨h7, fun e he => ?_⟩
@@ -111,9 +115,7 @@ theorem rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewri
     refine ⟨h8, ?_⟩
     simp only [evalWithPowers, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
       Function.update_self, Int.cast_neg, Int.cast_one, (InterpretationLaws.complexWithHeads E).pow.pow_neg_one]
-    convert h5 using 1
-    rw [← div_eq_mul_inv, ← div_eq_mul_inv, div_eq_div_iff h9 h6]
-    linear_combination -h4
+    rwa [h6 v h9]
   · have h5 : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
         [.ne (.app2 .add (.app2 .mul (.var "u1") (.var "v0")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "u0"))
           (.var "v1"))) (.int 0)] rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting.body rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting.offCutComplex := by
@@ -129,7 +131,7 @@ theorem rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewri
     exact h5 env (by simpa [ConditionHoldsWithPowers, evalWithPowers, DefinedWithPowers] using h4) t ht
 
 theorem rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting.heads rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting .complex := by
-  refine ⟨by simp [AllHeadsHaveMeaning, rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting.heads], fun E _ => ⟨rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting_branch_cuts_thin_complex E, reductionHoldsForAllExponents_of_equal_integrands (by decide)
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting.heads], fun E hE => ⟨rubi03_02_02Rule016FunctionTimesPowerOfLinearInLogOfTwoLinearPowersRewriting_branch_cuts_thin_complex E hE, reductionHoldsForAllExponents_of_equal_integrands (by decide)
     fun env hc v hF => ?_⟩⟩
   have h1 := hc _ List.mem_cons_self
   simp [ConditionHoldsWithPowers, evalWithPowers, DefinedWithPowers] at h1

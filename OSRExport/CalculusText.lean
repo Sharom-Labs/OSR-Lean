@@ -1,6 +1,7 @@
 import OSR.Calculus
 import OSR.Core.CalculusObject
 import OSR.Export
+import OSR.FractionalPower.PrincipalValues.CutConditions
 import OSR.Registry
 import OSRExport.StandardForm
 import OSRText.Json
@@ -63,17 +64,22 @@ def offCutRealThinSymbol : OpenMathSymbol := ⟨"osr1", "off_cut_real_thin"⟩
 /-- The symbol of the real exclusions; `thin` if there is a proof that they contain no interval. -/
 def offCutRealSymbolOf (thin : Bool) : OpenMathSymbol := if thin then offCutRealThinSymbol else offCutRealSymbol
 
-/-- The same for `CalculusRule.offCutComplex`: "over ℂ the rule claims nothing near points where `e` is `0`,
-a negative real number, or undefined". -/
-def offCutComplexSymbol : OpenMathSymbol := ⟨"osr1", "off_cut_complex"⟩
+/-- The same over ℂ: "the rule claims nothing near points where `e` is `0`, a negative real number, or undefined".  The
+expressions are those of `CalculusRule.offCutComplex` and, with principal values, the varying bases in the integrand
+(`CalculusRule.cutConditions`).  A rule can also have the condition itself, for a constant (`OSR.Heads.offCutComplex`). -/
+abbrev offCutComplexSymbol : OpenMathSymbol := Heads.offCutComplexSymbol
+
+/-- The conditions for the branch cuts that a rule leaves out over ℂ.  The v1 statement has no principal values, so there
+they are only the ones that the rule lists. -/
+def complexCutConditions (r : Calculus.CalculusRule) (principalValues : Bool) : List Condition :=
+  if principalValues then r.cutConditions else r.offCutComplex.map (.offCutComplex · r.x)
 
 /-- The symbols of an exported rule: its own, `osr1#away_from_zeros` if it leaves out points, and
 `osr1#off_cut_real` (or `osr1#off_cut_real_thin`) and `osr1#off_cut_complex` if it leaves out branch
 cuts, and `interval1#integer_interval` for the range of a sum. -/
-def exportedSymbols (r : Calculus.CalculusRule) (thin : Bool) : List OpenMathSymbol :=
-  OSRExport.standardSymbols r.symbols ++ (if r.excluded.isEmpty then [] else [awayFromZerosSymbol]) ++
-    (if r.offCutReal.isEmpty then [] else [offCutRealSymbolOf thin]) ++
-    if r.offCutComplex.isEmpty then [] else [offCutComplexSymbol]
+def exportedSymbols (r : Calculus.CalculusRule) (thin : Bool) (principalValues := false) : List OpenMathSymbol :=
+  (OSRExport.standardSymbols (r.symbols ++ (complexCutConditions r principalValues).flatMap Condition.symbols) ++ (if r.excluded.isEmpty then [] else [awayFromZerosSymbol]) ++
+    if r.offCutReal.isEmpty then [] else [offCutRealSymbolOf thin]).eraseDups
 
 /-- The entry of a symbol in the symbol table of a calculus set.  A reader rejects the whole file
 if a rule uses a symbol the table lacks, so `osr1#away_from_zeros` has an entry too. -/
@@ -93,16 +99,17 @@ def symbolTableEntry? (s : OpenMathSymbol) : Option SymbolEntry :=
   else if s == offCutComplexSymbol then
     some { symbol := s, arity := 1, interpretations := [],
            fragment := "a condition on the use over the complex numbers: near the point the function \
-             argument is defined and neither 0 nor a negative real number" }
+             argument is defined and neither 0 nor a negative real number; if the function is constant, this says \
+             that the constant is off the cut" }
   else if s == OSRExport.integerIntervalSymbol then
     some { symbol := s, arity := 2, interpretations := [],
            fragment := "the range of a sum: the integers k with a ≤ k ≤ b, as in the FMP of the CD; b may be a \
              rational number that is not an integer, and there is no such k if b < a" }
   else Registry.lookup s
 
-def offCutJson (r : Calculus.CalculusRule) (thin : Bool) : List Json :=
+def offCutJson (r : Calculus.CalculusRule) (thin : Bool) (principalValues := false) : List Json :=
   let on (s : OpenMathSymbol) (e : OSR.Expr) := Expr.openMathApplicationJson s [(Calculus.lambdaOpenMathObject r.x e).toJson]
-  r.offCutReal.map (on (offCutRealSymbolOf thin)) ++ r.offCutComplex.map (on offCutComplexSymbol)
+  r.offCutReal.map (on (offCutRealSymbolOf thin)) ++ (complexCutConditions r principalValues).map conditionJson
 
 def awayFromZerosJson (x : String) (e : OSR.Expr) : Json :=
   Expr.openMathApplicationJson awayFromZerosSymbol [(Calculus.lambdaOpenMathObject x e).toJson]
@@ -153,7 +160,7 @@ def branchCutFinding (r : Calculus.CalculusRule) (thin : Bool) : List String :=
         proof over ℂ also shows that they contain no open region."]
 
 def calculusRuleJson (b : BuildInfo) (e : Calculus.CalculusCatalogEntry) (vs : List Verification)
-    (vjson : Verification → Json := verificationJson b "OSR.Calculus") (thin := false) : Json :=
+    (vjson : Verification → Json := verificationJson b "OSR.Calculus") (thin := false) (principalValues := false) : Json :=
   let r := e.rule
   Json.mkObj ([
     ("id", jsonString r.id),
@@ -165,12 +172,12 @@ def calculusRuleJson (b : BuildInfo) (e : Calculus.CalculusCatalogEntry) (vs : L
     ("pattern", OSRExport.standardForm r.patternOpenMathObject.toJson),
     ("replacement", OSRExport.standardForm r.replacementOpenMathObject.toJson),
     ("conditions", OSRExport.standardForm (Json.arr (r.conditions.map conditionJson ++
-      r.excluded.map (awayFromZerosJson r.x) ++ offCutJson r thin).toArray)),
+      r.excluded.map (awayFromZerosJson r.x) ++ offCutJson r thin principalValues).toArray)),
     ("orientation", jsonString "forward"),
     ("applicability", jsonString "defined_pattern"),
     ("profiles", jsonStringArray ["default"]),
     ("priority", toJson r.priority),
-    ("symbols", jsonStringArray ((exportedSymbols r thin).map OpenMathSymbol.uri)),
+    ("symbols", jsonStringArray ((exportedSymbols r thin principalValues).map OpenMathSymbol.uri)),
     ("provenance", provenanceJson r.provenance),
     ("verification", Json.arr (vs.map vjson).toArray),
     ("findings", jsonStringArray e.findings)] ++

@@ -415,7 +415,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi01_02_02_01Rule033OneOverSqrtQuarticTrinomialRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) (R : RootMulLawWhenSumIsReal I) :
+theorem rubi01_02_02_01Rule033OneOverSqrtQuarticTrinomialRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P] (R : RootMulLawWhenSumIsReal I) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_02_01Rule033OneOverSqrtQuarticTrinomialRewriting.conditions rubi01_02_02_01Rule033OneOverSqrtQuarticTrinomialRewriting.body rubi01_02_02_01Rule033OneOverSqrtQuarticTrinomialRewriting.result rubi01_02_02_01Rule033OneOverSqrtQuarticTrinomialRewriting.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_02_02_01Rule033OneOverSqrtQuarticTrinomialRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, String.reduceEq, ne_eq,
