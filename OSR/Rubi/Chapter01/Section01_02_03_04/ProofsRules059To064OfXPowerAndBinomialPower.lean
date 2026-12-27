@@ -1,7 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules001To115AndUnreleasedRules119To120AndVersion4_16Rules011To084
+public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules055To064OfXPowerAndBinomialPowerOverBinomialOrTrinomial
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 noncomputable section

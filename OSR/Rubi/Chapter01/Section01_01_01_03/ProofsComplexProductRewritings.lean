@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Semantics
-public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To081AndUnreleasedRules070To072AndVersion4_16Rules001To069
+public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules058To081AndUnreleasedRules070To072AndVersion4_16Rules001To004WithPowersOfLinear
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRule081AndVersion4_16Rules001To004WithPowersOfLinear -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRules001To025 -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRules002To020WithPowersOfLinear -- shake: keep (the layout row also discovers the previous proofs here)
