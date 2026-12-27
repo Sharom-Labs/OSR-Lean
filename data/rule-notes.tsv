@@ -6696,6 +6696,11 @@
 =6695	conditions: At a = 3, b = d = f = 1, c = 2, m = n = 2, A = 2, B = 3, C = 5, e = π/6, x = 0, the source is defined. Setting f = 0 or taking m = −1 or a = 0 zeros a written divisor. Taking a = b = 1 independently zeros the written square-difference divisor.
 =6696	conditions: At a = 3, b = d = f = 1, c = 2, m = n = 2, A = 2, B = 3, C = 5, e = π/6, x = 0, the source is defined. Setting f = 0 or taking m = −1 zeros a written divisor.
 =6697	conditions: At a = 3, b = d = f = 1, c = 2, m = n = 2, A = 2, B = 3, C = 5, e = π/6, x = 0, the source is defined. Taking b = 0 leaves the source defined but zeros the written divisor. The formula uses polynomial splitting and an integer power shift.
+=6698	The derivative uses only locally defined integer shifts. For example x=c=d=1, e=0 and n=p=1/2 give argument 1 and the written reciprocal of the binomial is defined.
+=6699	The scaled binomial logarithm is on its slit chart. A moving argument has a nonzero derivative; a stationary argument is tested at its constant value. For example x=c=d=e=1 and n=p=1/2 give the positive nonzero argument sqrt(2).
+=6700	The scaled binomial logarithm is on its slit chart. A moving argument has a nonzero derivative; a stationary argument is tested at its constant value. For example x=c=d=e=1 and n=p=1/2 give the positive nonzero argument sqrt(2). The remaining weight may be any locally defined positive function, for example a constant function with value 1, with exponent 1/2.
+=6701	The derivative uses only locally defined integer shifts. For example x=c=d=1, e=0 and n=p=1/2 give argument 1 and the written reciprocal of the binomial is defined. Take a=2, b=1, q=−1/2; no order test is necessary.
+=6702	The scaled binomial logarithm is on its slit chart. A moving argument has a nonzero derivative; a stationary argument is tested at its constant value. For example x=c=d=e=1 and n=p=1/2 give the positive nonzero argument sqrt(2). Take a=2, b=1, q=−1/2; no order test is necessary.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -23021,3 +23026,18 @@ integration.rubi04_05_04_01Rule020PowerOfLinearInCscTimesQuadraticInCscReduction
 integration.rubi04_05_04_01Rule021PowerOfLinearInCscTimesQuadraticBinomialInCscReductionWithWrittenDivisors	=6695
 integration.rubi04_05_04_01Rule022PowerOfLinearInCscTimesQuadraticInCscExpansionWithWrittenDivisors	=6697
 integration.rubi04_05_04_01Rule023PowerOfLinearInCscTimesQuadraticBinomialInCscExpansionWithWrittenDivisors	=6697
+integration.rubi03_04Rule002LogOfBinomialPowerReductionWithWrittenDivisors	=6698
+integration.rubi03_04Rule002LogOfBinomialPowerReductionWithBinomialLogChart	=6699
+integration.rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyWithWrittenDivisors	The derivative uses only locally defined integer shifts. For example x=c=d=1, e=0 and n=p=1/2 give argument 1 and the written reciprocal of the binomial is defined. The written divisor f(m+1) is nonzero for f=1, m=1/3; in general f≠0 follows from definedness of (f x)^m.
+integration.rubi03_04Rule002LogOfBinomialPowerReductionListCopyWithWrittenDivisors	=6698
+integration.rubi03_04Rule002LogOfBinomialPowerReductionListCopyWithBinomialLogChart	=6699
+integration.rubi03_04Rule025LinearInLogOfBinomialPowerOverQuadraticBinomialByPartsWithBinomialLogChart	The scaled binomial logarithm is on its slit chart. A moving argument has a nonzero derivative; a stationary argument is tested at its constant value. For example x=c=d=e=1 and n=p=1/2 give the positive nonzero argument sqrt(2). With f=g=1 the quadratic denominator is 2 at x=1.
+integration.rubi03_04Rule038PowerOfFunctionOfXTimesLinearInLogOfBinomialPowerByPartsWithBinomialLogChart	=6700
+integration.rubi03_04UnreleasedRule039PowerOfFunctionOfXTimesLinearInLogOfBinomialPowerByPartsWithBinomialLogChart	=6700
+integration.rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReductionWithWrittenDivisors	=6701
+integration.rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReductionWithBinomialLogChart	=6702
+integration.rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReductionListCopyWithWrittenDivisors	=6701
+integration.rubi03_04Rule004PowerOfLinearInLogOfBinomialPowerReductionListCopyWithBinomialLogChart	=6702
+integration.rubi03_04Rule018LinearPowerTimesLinearInLogOfBinomialPowerReductionWithWrittenDivisors	The derivative uses only locally defined integer shifts. For example x=c=d=1, e=0 and n=p=1/2 give argument 1 and the written reciprocal of the binomial is defined. Take a=b=f=g=1 and r=1/3; the only parameter divisor is g(r+1).
+integration.rubi03_04Rule018LinearPowerTimesLinearInLogOfBinomialPowerReductionWithBinomialLogChart	The scaled binomial logarithm is on its slit chart. A moving argument has a nonzero derivative; a stationary argument is tested at its constant value. For example x=c=d=e=1 and n=p=1/2 give the positive nonzero argument sqrt(2). Take a=b=f=g=1 and r=1/3; the only parameter divisor is g(r+1).
+integration.rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyWithBinomialLogChart	The scaled binomial logarithm is on its slit chart. A moving argument has a nonzero derivative; a stationary argument is tested at its constant value. For example x=c=d=e=1 and n=p=1/2 give the positive nonzero argument sqrt(2). The written divisor f(m+1) is nonzero for f=1, m=1/3; in general f≠0 follows from definedness of (f x)^m.
