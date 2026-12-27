@@ -674,4 +674,136 @@ theorem rubi07_03_04Rule068XTimesQuadraticBinomialPowerTimesPowerOfLinearInArcco
 theorem rubi07_03_04Rule068XTimesQuadraticBinomialPowerTimesPowerOfLinearInArccothReductionCopyFrom07_03_01WithNonzeroQuadraticDivisor_holds_complex : rubi07_03_04Rule068XTimesQuadraticBinomialPowerTimesPowerOfLinearInArccothReductionCopyFrom07_03_01WithNonzeroQuadraticDivisor.HoldsForAllExponents .complex :=
   rubi07_03_04Rule068XTimesQuadraticBinomialPowerTimesPowerOfLinearInArccothReductionWithNonzeroQuadraticDivisor_holds_complex
 
+omit [CharZero 𝕜] in
+private theorem raising_with_pole_split (K : PowerDerivativeLaws I P)
+    {U Φ : 𝕜 → 𝕜} {b c d t p : 𝕜}
+    (hb : b ≠ 0) (hd : d ≠ 0) (hp : p + 1 ≠ 0) (ht : t ≠ 0)
+    (hB : linkedBase c d t ≠ 0) (hL : 1 + c * t ≠ 0)
+    (hU : P.powDefined (U t) p) (hU' : HasDerivAt U (b * c * d / linkedBase c d t) t)
+    (hΦ : HasDerivAt Φ (P.pow (U t) p * (t * (1 + c * t))⁻¹) t) :
+    HasDerivAt (fun x => P.pow (U x) (p + 1) * (b * d * (p + 1))⁻¹ + d⁻¹ * Φ x)
+      (P.pow (U t) p * (t * linkedBase c d t)⁻¹) t := by
+  have hV := K.hasDerivAt_comp_div
+    (K.defined_of_eq_add_int 1 hU (show p + 1 = p + ↑(1 : ℤ) by push_cast; ring)) hU'
+  refine ((hV.mul_const _).fun_add (hΦ.const_mul _)).congr_deriv ?_
+  rw [K.pow_eq_pow_mul_of_eq_add_nat (K.ne_zero _ _ hU) (p + 1) p 1 (by push_cast; ring), pow_one]
+  have hU0 := K.ne_zero _ _ hU
+  field_simp
+  unfold linkedBase
+  ring
+
+/-- Split the linked rational factor while raising the inverse hyperbolic power. -/
+def rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor : CalculusRule :=
+  { rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReduction with
+    id := "integration.rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor"
+    description := "Split the linked rational factor with only the nonzero power divisor"
+    conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
+      .ne (.app2 .mul (.var "b") (.app2 .add (.var "p") (.int 1))) (.int 0)] }
+
+omit [CharZero 𝕜] in
+private theorem rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor_holds_of_laws (K : PowerDerivativeLaws I P) (ic : InverseFunctionDerivativeLaws I) :
+    rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor.HoldsAwayFromExcludedPointsWithPowers I P := by
+  intro env hcs t hF
+  simp [rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor, rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReduction,
+    ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
+  simp only [K.pow_two, K.pow_neg_one, one_mul] at *
+  obtain ⟨⟨hA, hU⟩, hW⟩ := hF
+  obtain ⟨he, hb, hp⟩ := hcs
+  have he' : e = -(c ^ 2 * d) := by linear_combination he
+  subst e
+  have hlink (x : 𝕜) : linkedBase c d x = d * (1 - c * x) * (1 + c * x) := by unfold linkedBase; ring
+  have hWB : ∀ᶠ x in 𝓝 t, x * linkedBase c d x ≠ 0 := hW.mono fun x hx => K.ne_zero_of_ne_zero_or_powDefined_neg_one <| by
+    simpa only [linkedBase, not_or, mul_eq_zero] using hx
+  have hB := right_ne_zero_of_mul hWB.self_of_nhds
+  have ht := left_ne_zero_of_mul hWB.self_of_nhds
+  have hd := left_ne_zero_of_mul (left_ne_zero_of_mul (hlink t ▸ hB))
+  have hL := right_ne_zero_of_mul (hlink t ▸ hB)
+  have hUL := hWB.mono fun x hx => mul_ne_zero (left_ne_zero_of_mul hx)
+    (right_ne_zero_of_mul (hlink x ▸ right_ne_zero_of_mul hx))
+  have hU' := linked_direct_derivative (a := a) (b := b) ic hA.self_of_nhds hB
+  have hUp := hU.mono fun x hx =>
+    K.defined_of_eq_add_int 1 hx (show p + 1 = p + ↑(1 : ℤ) by push_cast; ring)
+  have hUL' := hUL.mono fun x hx => (Or.inl ⟨left_ne_zero_of_mul hx, right_ne_zero_of_mul hx⟩ :
+    (x ≠ 0 ∧ 1 + c * x ≠ 0) ∨ P.powDefined (x * (1 + c * x)) (-1))
+  refine ⟨by tauto, fun Φ hΦ => ⟨by tauto, ?_⟩⟩
+  simpa only [linkedBase] using raising_with_pole_split K hb hd hp ht hB hL hU.self_of_nhds hU' hΦ
+
+theorem rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor_holds_real : rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor.HoldsForAllExponents .real :=
+  rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor_holds_of_laws PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real
+
+theorem rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor_holds_complex : rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor.HoldsForAllExponents .complex :=
+  rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor_holds_of_laws PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
+
+/-- Use the same pole split for this source occurrence. -/
+def rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01WithNonzeroPowerDivisor : CalculusRule :=
+  { rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor with
+    id := "integration.rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01WithNonzeroPowerDivisor"
+    legacyId := rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01.legacyId
+    provenance := rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01.provenance }
+
+theorem rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01WithNonzeroPowerDivisor_holds_real : rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01WithNonzeroPowerDivisor.HoldsForAllExponents .real :=
+  rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor_holds_real
+
+theorem rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01WithNonzeroPowerDivisor_holds_complex : rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01WithNonzeroPowerDivisor.HoldsForAllExponents .complex :=
+  rubi07_03_04Rule061PowerOfLinearInArctanhOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor_holds_complex
+
+/-- Split the linked rational factor while raising the inverse hyperbolic power. -/
+def rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor : CalculusRule :=
+  { rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction with
+    id := "integration.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor"
+    description := "Split the linked rational factor with only the nonzero power divisor"
+    conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
+      .ne (.app2 .mul (.var "b") (.app2 .add (.var "p") (.int 1))) (.int 0)] }
+
+omit [CharZero 𝕜] in
+private theorem rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor_holds_of_laws (K : PowerDerivativeLaws I P) (ic : InverseFunctionDerivativeLaws I) :
+    rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor.HoldsAwayFromExcludedPointsWithPowers I P := by
+  intro env hcs t hF
+  simp [rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor, rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReduction,
+    ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
+  simp only [K.pow_two, K.pow_neg_one, one_mul] at *
+  obtain ⟨⟨⟨hArg, hA⟩, hU⟩, hW⟩ := hF
+  obtain ⟨he, hb, hp⟩ := hcs
+  have he' : e = -(c ^ 2 * d) := by linear_combination he
+  subst e
+  have hlink (x : 𝕜) : linkedBase c d x = d * (1 - c * x) * (1 + c * x) := by unfold linkedBase; ring
+  have hWB : ∀ᶠ x in 𝓝 t, x * linkedBase c d x ≠ 0 := hW.mono fun x hx => K.ne_zero_of_ne_zero_or_powDefined_neg_one <| by
+    simpa only [linkedBase, not_or, mul_eq_zero] using hx
+  have hB := right_ne_zero_of_mul hWB.self_of_nhds
+  have ht := left_ne_zero_of_mul hWB.self_of_nhds
+  have hd := left_ne_zero_of_mul (left_ne_zero_of_mul (hlink t ▸ hB))
+  have hL := right_ne_zero_of_mul (hlink t ▸ hB)
+  have hUL := hWB.mono fun x hx => mul_ne_zero (left_ne_zero_of_mul hx)
+    (right_ne_zero_of_mul (hlink x ▸ right_ne_zero_of_mul hx))
+  have hct : c * t ≠ 0 := K.ne_zero_of_ne_zero_or_powDefined_neg_one <| by
+    simpa [not_or, mul_eq_zero] using hArg.self_of_nhds
+  have hU' := linked_reciprocal_derivative (a := a) (b := b) ic hA.self_of_nhds hct hB
+  have hUp := hU.mono fun x hx =>
+    K.defined_of_eq_add_int 1 hx (show p + 1 = p + ↑(1 : ℤ) by push_cast; ring)
+  have hUL' := hUL.mono fun x hx => (Or.inl ⟨left_ne_zero_of_mul hx, right_ne_zero_of_mul hx⟩ :
+    (x ≠ 0 ∧ 1 + c * x ≠ 0) ∨ P.powDefined (x * (1 + c * x)) (-1))
+  refine ⟨by tauto, fun Φ hΦ => ⟨by tauto, ?_⟩⟩
+  simpa only [linkedBase] using raising_with_pole_split K hb hd hp ht hB hL hU.self_of_nhds hU' hΦ
+
+theorem rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor_holds_real : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor.HoldsForAllExponents .real :=
+  rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor_holds_of_laws PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real
+
+theorem rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor_holds_complex : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor.HoldsForAllExponents .complex :=
+  rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor_holds_of_laws PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
+
+/-- Use the same pole split for this source occurrence. -/
+def rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01WithNonzeroPowerDivisor : CalculusRule :=
+  { rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor with
+    id := "integration.rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01WithNonzeroPowerDivisor"
+    legacyId := rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01.legacyId
+    provenance := rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01.provenance }
+
+theorem rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01WithNonzeroPowerDivisor_holds_real : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01WithNonzeroPowerDivisor.HoldsForAllExponents .real :=
+  rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor_holds_real
+
+theorem rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01WithNonzeroPowerDivisor_holds_complex : rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionCopyFrom07_03_01WithNonzeroPowerDivisor.HoldsForAllExponents .complex :=
+  rubi07_03_04Rule062PowerOfLinearInArccothOverProductOfXAndQuadraticBinomialReductionWithNonzeroPowerDivisor_holds_complex
+
 end OSR.Rubi
