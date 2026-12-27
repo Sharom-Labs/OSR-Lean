@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules001To053
+public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules018To033OfTwoPowersOfSinOrCos
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals

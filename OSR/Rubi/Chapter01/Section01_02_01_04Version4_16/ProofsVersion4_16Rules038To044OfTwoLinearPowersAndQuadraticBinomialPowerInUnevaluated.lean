@@ -1,9 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules001To109
+public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules021To040OfTwoPowersOfLinearAndQuadraticPower
+public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules041To066OfTwoPowersOfLinearAndQuadraticPower
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.RealCounterexample
-import OSR.SymDeriv
+import OSR.LinearCombinationOfIntegrals
 
 @[expose] public section
 noncomputable section
