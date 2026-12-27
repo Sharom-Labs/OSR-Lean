@@ -70,26 +70,6 @@ theorem rubi01_02_03_04Rule037XPowerTimesBinomialTimesTrinomialPowerReductionSpl
   simp [rubi01_02_03_04Rule037XPowerTimesBinomialTimesTrinomialPowerReductionSplitNumerator, env] at hI
   exact hI.1.elim Section01.neg_one_not_mem_slitPlane (Section01.not_int_of_int_mul_eq_of_not_dvd (-3) 2 (by norm_num) (by norm_num))
 
-theorem rubi01_02_03_04Rule037XPowerTimesBinomialTimesTrinomialPowerReductionSplitNumerator_not_holds_with_principal_values : ¬rubi01_02_03_04Rule037XPowerTimesBinomialTimesTrinomialPowerReductionSplitNumerator.HoldsWithPrincipalValues .complex := by
-  intro h
-  let env : String → ℂ := fun s => if s = "f" then -1 else if s = "m" then -3/2 else if s = "b"
-    then 1 else if s = "n" then 1 else if s = "n2" then 2 else if s = "p" then 1 else 0
-  have hcs : ∀ c ∈ rubi01_02_03_04Rule037XPowerTimesBinomialTimesTrinomialPowerReductionSplitNumerator.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c := by
-    simp [rubi01_02_03_04Rule037XPowerTimesBinomialTimesTrinomialPowerReductionSplitNumerator, env]
-    exact ⟨⟨1, (intValue?_eq_some_iff _ _).2 (by simp)⟩, by norm_num, 1, (intValue?_eq_some_iff _ _).2 (by simp)⟩
-  have hF : ∀ᶠ v in 𝓝 (-1 : ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex (Function.update env "x" v)
-      rubi01_02_03_04Rule037XPowerTimesBinomialTimesTrinomialPowerReductionSplitNumerator.body := by
-    simp [rubi01_02_03_04Rule037XPowerTimesBinomialTimesTrinomialPowerReductionSplitNumerator, env]
-    have hne : ∀ᶠ x in 𝓝 (-1 : ℂ), x ≠ 0 := eventually_ne_nhds (by norm_num)
-    exact ⟨⟨Section01_02.eventually_neg_mem_slitPlane_near_neg_one.mono fun x hx => Or.inl hx, hne.mono fun x hx => Or.inr
-      ⟨hx, 1, by norm_num⟩⟩,
-      ⟨hne.mono fun x hx => Or.inr ⟨hx, 1, by norm_num⟩,
-        hne.mono fun x hx => Or.inr ⟨hx, 2, by norm_num⟩⟩,
-      hne.mono fun x hx => Or.inr ⟨hx, 1, by norm_num⟩⟩
-  have hI := ((h.reduction_at rfl env (by constants_off_cuts [rubi01_02_03_04Rule037XPowerTimesBinomialTimesTrinomialPowerReductionSplitNumerator, env]) hcs (-1) hF).1 _ List.mem_cons_self).self_of_nhds
-  simp [rubi01_02_03_04Rule037XPowerTimesBinomialTimesTrinomialPowerReductionSplitNumerator, env] at hI
-  exact hI.1.elim Section01.neg_one_not_mem_slitPlane (Section01.not_int_of_int_mul_eq_of_not_dvd (-3) 2 (by norm_num) (by norm_num))
-
 end
 
 section
