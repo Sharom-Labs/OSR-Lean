@@ -1,0 +1,26 @@
+module
+
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsWiderRules025To093OfXPowerAndBinomialPower
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+
+@[expose] public section
+
+/-! # Partial fractions with principal values of the constant square roots -/
+
+namespace OSR.Rubi
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_02_03_04Rule089XPowerTimesBinomialPowerOverTrinomialExpansionNondegenerateWithFewerSelectionTests_holds_with_principal_values :
+    rubi01_02_03_04Rule089XPowerTimesBinomialPowerOverTrinomialExpansionNondegenerateWithFewerSelectionTests.HoldsWithPrincipalValuesWithHeads rubi01_02_03_04Rule089XPowerTimesBinomialPowerOverTrinomialExpansionNondegenerateWithFewerSelectionTests.heads .complex :=
+  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi01_02_03_04Rule089XPowerTimesBinomialPowerOverTrinomialExpansionNondegenerateWithFewerSelectionTests_holds_complex.1
+    (fun h => absurd rfl h) (.inl rfl) fun E _ _ h0 h1 =>
+      rubi01_02_03_04Rule089XPowerTimesBinomialPowerOverTrinomialExpansionNondegenerateWithFewerSelectionTests_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)
+
+theorem rubi01_02_03_04Rule090XPowerTimesBinomialPowerOverBinomialExpansionNondegenerateWithFewerSelectionTests_holds_with_principal_values :
+    rubi01_02_03_04Rule090XPowerTimesBinomialPowerOverBinomialExpansionNondegenerateWithFewerSelectionTests.HoldsWithPrincipalValuesWithHeads rubi01_02_03_04Rule090XPowerTimesBinomialPowerOverBinomialExpansionNondegenerateWithFewerSelectionTests.heads .complex :=
+  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi01_02_03_04Rule090XPowerTimesBinomialPowerOverBinomialExpansionNondegenerateWithFewerSelectionTests_holds_complex.1
+    (fun h => absurd rfl h) (.inl rfl) fun E _ _ h0 h1 =>
+      rubi01_02_03_04Rule090XPowerTimesBinomialPowerOverBinomialExpansionNondegenerateWithFewerSelectionTests_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)
+
+end OSR.Rubi
