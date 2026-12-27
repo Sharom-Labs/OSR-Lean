@@ -2,7 +2,6 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules087To106WithPowersOfLinearAndQuadraticBinomial
 public import OSR.Toolkit.LinearCombination
-import Mathlib.Data.String.Basic
 
 @[expose] public section
 noncomputable section
