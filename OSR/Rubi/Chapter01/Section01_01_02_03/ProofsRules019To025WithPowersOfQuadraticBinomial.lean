@@ -250,7 +250,7 @@ theorem rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuad
 /-- 1.1.2.3 #25 fails over ℝ at `a = b = d = 1`, `c = -3`: the integrand is defined near `x = 0`, and the printed result
 divides by `x`. -/
 theorem rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_real : ¬rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsForAllExponents .real :=
-  cube_root_quadratic_arctanh_form_not_holds_real rfl rfl rfl rfl rfl
+  mt (·.off_all_cuts_real) (cube_root_quadratic_arctanh_form_not_holds_real rfl rfl rfl rfl rfl)
 
 /-- 1.1.2.3 #25 fails over ℂ at `a = b = d = 1`, `c = -3`: the integrand is defined near `x = 0`, and the printed result
 divides by `x`. -/

@@ -25,7 +25,7 @@ def rubi01_01_02_08Rule001XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewri
       .or (.int (.var "p")) (.gt (.var "a") (.int 0)),
       .or (.int (.var "p")) (.gt (.var "c") (.int 0)), .ne (.var "c") (.int 0), .ne (.var "d") (.int 0)] }
 
-theorem rubi01_01_02_08Rule001XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithFactorConditions_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) :
+theorem rubi01_01_02_08Rule001XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithFactorConditions_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P] :
     ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule001XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithFactorConditions.conditions rubi01_01_02_08Rule001XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithFactorConditions.body rubi01_01_02_08Rule001XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithFactorConditions.result rubi01_01_02_08Rule001XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithFactorConditions.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_01_02_08Rule001XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingWithFactorConditions, rubi01_01_02_08Rule001XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
