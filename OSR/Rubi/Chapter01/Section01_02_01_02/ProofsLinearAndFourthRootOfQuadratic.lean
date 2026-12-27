@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To088AndUnreleasedRules129To137AndVersion4_16Rules001To128
+public import OSR.HeadSemantics
+public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules059To083WithPowersOfLinear
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutListedExpressions
