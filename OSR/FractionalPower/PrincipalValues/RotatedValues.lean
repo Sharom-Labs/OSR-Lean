@@ -1,7 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.CoveredCuts
-public import OSR.FractionalPower.PrincipalValues.RotatedParameters
+public import OSR.FractionalPower.PrincipalValues.RotatedAssignments
 import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
@@ -16,122 +15,18 @@ open OSR OSR.Calculus OSR.Toolkit Filter Topology
 
 section
 
-variable (E : HeadInterpretation ℂ)
+variable {E : HeadInterpretation ℂ}
 
 local notation "J" => FieldInterpretation.complex.withHeadInterpretation E
 local notation "Q" => PowerExtension.complexWithHeads E
-
-/-- Every parameter `s` times `exp(-(δ W s) I)`. -/
-noncomputable def rotateParameters (δ : ℝ) (ω : List (String × Weight)) (σ ρ : String → ℂ) : String → ℂ :=
-  fun s => ρ s * rotation δ ((weightOf ω s).val σ)
-
-/-- The integer weight of a base. -/
-def _root_.OSR.Expr.integerWeight? (V ex : List String) (ω : List (String × Weight)) (a : Expr) : Option ℤ :=
-  (a.weight? V ex ω).bind Weight.integer?
-
-/-- The rotated base of a root or a power is off the cut (with `strict := false`, or it does not move), or the exponent is an integer. -/
-def RotatesOff (strict : Bool) (δ : ℝ) (V ex : List String) (ω : List (String × Weight)) (ρ : String → ℂ) : Expr → Prop
-  | .app2 .root a _ => ∀ n, a.integerWeight? V ex ω = some n →
-      (strict = false ∧ n = 0) ∨ RotatesOffCut δ n (evalWithPowers J Q ρ a)
-  | .pow a p => (∃ k : ℤ, evalWithPowers J Q ρ p = k) ∨ ∀ n, a.integerWeight? V ex ω = some n →
-      (strict = false ∧ n = 0) ∨ RotatesOffCut δ n (evalWithPowers J Q ρ a)
-  | _ => True
-
-/-- The base of a root or a power does not move, or it is off its cut if it varies. -/
-def IsOffOrStays (V ex : List String) (ω : List (String × Weight)) (ρ : String → ℂ) (q : Expr) : Prop :=
-  (match q with
-    | .app2 .root a _ | .pow a _ => a.integerWeight? V ex ω = some 0
-    | _ => False) ∨ IsOffPrincipalCut J Q V ρ q
-
-variable {E}
-
-theorem exists_eval_eq_of_exponent? {ex : List String} {σ ρ : String → ℂ} (hσ : ∀ s ∈ ex, ρ s = σ s) :
-    ∀ {p : Expr} {q : Weight × ℤ}, p.exponent? ex = some q → q.2 ≠ 0 ∧ evalWithPowers J Q ρ p = q.1.val σ / q.2 := by
-  intro p
-  induction p with
-  | int k => rintro q h; obtain rfl := Option.some.inj h; simp [Weight.val, evalWithPowers]
-  | var s =>
-    intro q h
-    simp only [Expr.exponent?] at h
-    split at h
-    · rename_i hs
-      obtain rfl := Option.some.inj h
-      simp [Weight.val, evalWithPowers, hσ s (by simpa using hs)]
-    · cases h
-  | app1 o a ih =>
-    intro q h
-    cases o <;> simp only [Expr.exponent?, reduceCtorEq] at h
-    obtain ⟨r, hr, rfl⟩ := Option.map_eq_some_iff.1 h
-    obtain ⟨h0, h1⟩ := ih hr
-    refine ⟨h0, ?_⟩
-    simp only [evalWithPowers, h1, Weight.val_addMul, Weight.val]; push_cast; ring
-  | app2 o a b iha ihb =>
-    intro q h
-    cases o with
-    | root => simp only [Expr.exponent?, reduceCtorEq] at h
-    | div =>
-      cases b with
-      | int k =>
-        simp only [Expr.exponent?] at h
-        split at h
-        · cases h
-        · rename_i hk
-          obtain ⟨r, hr, rfl⟩ := Option.map_eq_some_iff.1 h
-          obtain ⟨h0, h1⟩ := iha hr
-          refine ⟨mul_ne_zero h0 hk, ?_⟩
-          simp only [evalWithPowers, h1]; push_cast; rw [div_div]
-      | _ => simp only [Expr.exponent?, reduceCtorEq] at h
-    | _ =>
-      simp only [Expr.exponent?] at h
-      obtain ⟨r, hr, h⟩ := Option.bind_eq_some_iff.1 h
-      obtain ⟨s, hs, rfl⟩ := Option.map_eq_some_iff.1 h
-      obtain ⟨r0, r1⟩ := iha hr
-      obtain ⟨s0, s1⟩ := ihb hs
-      have r0' : (r.2 : ℂ) ≠ 0 := Int.cast_ne_zero.2 r0
-      have s0' : (s.2 : ℂ) ≠ 0 := Int.cast_ne_zero.2 s0
-      refine ⟨mul_ne_zero r0 s0, ?_⟩
-      simp only [evalWithPowers, r1, s1, Weight.val_addMul, Weight.val_mul, Weight.val]
-      push_cast
-      field_simp
-      try ring
-  | pow a p =>
-    intro q h
-    unfold Expr.exponent? at h
-    split at h
-    case h_8 he =>
-      obtain ⟨rfl, rfl⟩ := Expr.pow.inj he
-      split at h
-      · cases h
-      · rename_i hk
-        obtain rfl := Option.some.inj h
-        refine ⟨hk, ?_⟩
-        change ((_ : ℤ) : ℂ) ^ (((-1 : ℤ)) : ℂ) = _
-        rw [Complex.cpow_intCast]
-        simp [Weight.val]
-    all_goals first | cases h; done | (rename_i he; exact absurd he (by simp))
-  | _ => intro q h; simp only [Expr.exponent?, reduceCtorEq] at h
-
-theorem eval_of_isZeroTerm {ρ : String → ℂ} {e : Expr} (h : e.isZeroTerm = true) : evalWithPowers J Q ρ e = 0 := by
-  unfold Expr.isZeroTerm at h
-  split at h
-  · simp [evalWithPowers]
-  · simp [evalWithPowers]
-  · simp [evalWithPowers]
-  · cases h
-
-theorem eval_of_signedIntegerLiteral? {ρ : String → ℂ} {p : Expr} {k : ℤ} (h : p.signedIntegerLiteral? = some k) : evalWithPowers J Q ρ p = k := by
-  unfold Expr.signedIntegerLiteral? at h
-  split at h
-  · obtain rfl := Option.some.inj h; rfl
-  · obtain rfl := Option.some.inj h; simp [evalWithPowers]
-  · cases h
 
 variable {δ : ℝ} {V ex : List String} {ω : List (String × Weight)} {σ ρ : String → ℂ}
 
 local notation "ϱ" => rotateParameters δ ω σ ρ
 
 /-- The value for rotated parameters, and the two domains. -/
-theorem rotated_value_and_domain (hω : ∀ s ∈ ex, weightOf ω s = []) (hσ : ∀ s ∈ ex, ρ s = σ s) (e : Expr) : ∀ {w : Weight},
+theorem rotated_value_and_domain (hδ : 0 < δ)
+    (hV : ∀ s ∈ V, (Expr.var s).exponentialBase? ω = none) (hσ : ∀ s ∈ ex, ρ s = σ s) (e : Expr) : ∀ {w : Weight},
     e.weight? V ex ω = some w → (∀ q ∈ e.branchedParts, RotatesOff E false δ V ex ω ρ q) →
     (evalWithPowers J Q ϱ e = evalWithPowers J Q ρ e * rotation δ (w.val σ)) ∧
     (evalArgumentsWithPowers J Q ϱ e = evalArgumentsWithPowers J Q ρ e) ∧
@@ -145,8 +40,13 @@ theorem rotated_value_and_domain (hω : ∀ s ∈ ex, weightOf ω s = []) (hσ :
   induction e with
   | var s =>
     intro w hw _
+    simp only [Expr.weight?] at hw
+    split at hw
+    · cases hw
+    rename_i hs
+    simp only [Option.not_isSome_iff_eq_none] at hs
     obtain rfl := Option.some.inj hw
-    exact ⟨rfl, rfl, fun _ => ⟨fun _ => trivial, id⟩, fun _ => ⟨fun _ => trivial, id⟩⟩
+    exact ⟨by simp only [evalWithPowers, rotateParameters, hs], rfl, fun _ => ⟨fun _ => trivial, id⟩, fun _ => ⟨fun _ => trivial, id⟩⟩
   | int | const =>
     intro w hw _
     obtain rfl := Option.some.inj hw
@@ -176,7 +76,27 @@ theorem rotated_value_and_domain (hω : ∀ s ∈ ex, weightOf ω s = []) (hσ :
     · subst ho
       obtain ⟨a1, -, a3, a4⟩ := ih (by simpa only [Expr.weight?] using hw) hq
       exact ⟨by simp only [evalWithPowers, a1, neg_mul], rfl, fun h => ⟨(a3 h).1, id⟩, fun h => ⟨(a4 h).1, id⟩⟩
-    · have hw : (if a.weight? V ex ω = some [] then some [] else none) = some w := by cases o <;> first | exact hw | exact absurd rfl ho
+    · by_cases hl : ∃ k, o = .ln ∧ a.exponentialBase? ω = some k
+      · obtain ⟨k, rfl, hk⟩ := hl
+        simp only [Expr.weight?, hk] at hw
+        obtain rfl := Option.some.inj hw
+        obtain ⟨hk0, s, rfl⟩ := exists_of_exponentialBase? hk
+        have he : ϱ s = ρ s ^ rotation δ (-(k * Complex.I)) := by simp only [rotateParameters, hk]
+        have hz : ϱ s ≠ 0 ↔ ρ s ≠ 0 := by rw [he, Ne, Complex.cpow_eq_zero_iff]; simp [rotation_ne_zero]
+        refine ⟨?_, rfl, fun _ => ⟨fun h => ⟨trivial, hz.2 h.2⟩, id⟩, fun _ => ⟨fun h => ⟨trivial, hz.1 h.2⟩, id⟩⟩
+        change Complex.log (ϱ s) = Complex.log (ρ s) * _
+        have hval : Weight.val σ [([Weight.unit], -k)] = -(k * Complex.I) := by simp [Weight.val, Weight.atom]
+        rw [hval, he]
+        by_cases h0 : ρ s = 0
+        · rw [h0, Complex.zero_cpow (rotation_ne_zero _ _), Complex.log_zero, zero_mul]
+        · exact (log_cpow_rotation hδ hk0 h0).1
+      have hw : (if a.weight? V ex ω = some [] then some [] else none) = some w := by
+        cases o <;> first
+          | exact hw
+          | exact absurd rfl ho
+          | (cases hk : a.exponentialBase? ω with
+              | some k => exact absurd ⟨k, rfl, hk⟩ hl
+              | none => simpa only [Expr.weight?, hk] using hw)
       split at hw
       · rename_i ha
         obtain rfl := Option.some.inj hw
@@ -211,7 +131,7 @@ theorem rotated_value_and_domain (hω : ∀ s ∈ ex, weightOf ω s = []) (hσ :
       obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 h
       obtain ⟨⟨c1, c2⟩, c3, c4⟩ := evalWithPowers_and_definedWithPowers_congr J Q (Expr.bind s x b a) (ρ := ϱ) (ρ' := ρ) fun n hn => by
         have := of_decide_eq_true (List.all_eq_true.1 h2 n hn)
-        simp only [rotateParameters, this, hr0]
+        simp only [rotateParameters, Expr.exponentialBase?, this, hr0]
       have L := PrincipalValueLaws.complexWithHeads E
       exact ⟨by rw [hr0]; exact c1, c2, fun _ => ⟨fun h => c3.2 (definedWithPowers_of_hasValueOffCuts L h1 h), id⟩,
         fun _ => ⟨fun h => hasValueOffCuts_of_definedWithPowers L V (c3.1 h), id⟩⟩
@@ -328,7 +248,53 @@ theorem rotated_value_and_domain (hω : ∀ s ∈ ex, weightOf ω s = []) (hσ :
         simp only [evalWithPowers, a1, b1, div_eq_mul_inv, mul_inv]; ring
   | pow a p iha ihp =>
     intro w hw hq
-    simp only [Expr.weight?] at hw
+    cases hb : a.exponentialBase? ω with
+    | some k =>
+      simp only [Expr.weight?, hb] at hw
+      split at hw
+      swap
+      · cases hw
+      rename_i hp
+      obtain rfl := Option.some.inj hw
+      obtain ⟨hk0, s, rfl⟩ := exists_of_exponentialBase? hb
+      have he : ϱ s = ρ s ^ rotation δ (-(k * Complex.I)) := by simp only [rotateParameters, hb]
+      have hz : ϱ s ≠ 0 ↔ ρ s ≠ 0 := by rw [he, Ne, Complex.cpow_eq_zero_iff]; simp [rotation_ne_zero]
+      have mp : ∀ q ∈ p.branchedParts, q ∈ (Expr.pow (.var s) p).branchedParts := fun q h =>
+        List.mem_append_right _ (List.mem_append_right _ h)
+      obtain ⟨p1, -, p3, p4⟩ := ihp hp.2 fun q h => hq q (mp q h)
+      have hval : Weight.val σ [([Weight.unit], k)] = k * Complex.I := by simp [Weight.val, Weight.atom]
+      rw [hval] at p1
+      have hva : (Expr.var s).variesWith V = false := by
+        rw [Bool.eq_false_iff]
+        intro h
+        have : s ∈ V := by simpa [Expr.variesWith, Expr.varList] using h
+        exact absurd (hV s this) (by simp [hb])
+      refine ⟨?_, rfl, fun h => ⟨fun hd => ?_, id⟩, fun h => ⟨fun hd => ?_, id⟩⟩
+      · change ϱ s ^ evalWithPowers J Q ϱ p = ρ s ^ evalWithPowers J Q ρ p * _
+        rw [hr0, p1, he]
+        have hr : rotation δ (-(k * Complex.I)) * rotation δ (k * Complex.I) = 1 := by rw [← rotation_add, neg_add_cancel, rotation_zero]
+        by_cases h0 : ρ s = 0
+        · rw [h0, Complex.zero_cpow (rotation_ne_zero _ _)]
+          by_cases hp0 : evalWithPowers J Q ρ p = 0
+          · rw [hp0, zero_mul]
+          · rw [Complex.zero_cpow hp0, Complex.zero_cpow (mul_ne_zero hp0 (rotation_ne_zero _ _))]
+        · rw [Complex.cpow_def_of_ne_zero (he ▸ hz.2 h0), (log_cpow_rotation hδ hk0 h0).1, Complex.cpow_def_of_ne_zero h0]
+          congr 1
+          linear_combination Complex.log (ρ s) * evalWithPowers J Q ρ p * hr
+      · simp only [HasValueOffCuts, hva] at hd
+        refine ⟨trivial, (p3 fun q hq => h q (mp q hq)).1 hd.2.1, .inr (.inl ?_)⟩
+        rcases hd.2.2 with hc | hc
+        · exact absurd hc.1 (by simp [hp.1])
+        · change ϱ s ∈ Complex.slitPlane
+          rw [he]; exact (log_cpow_rotation hδ hk0 hc).2
+      · simp only [HasValueOffCuts, hva]
+        refine ⟨trivial, (p4 fun q hq => h q (mp q hq)).1 hd.2.1, .inr (hz.1 ?_)⟩
+        rcases hd.2.2 with hc | hc | hc
+        · exact absurd hc.1 (by simp [hp.1])
+        · exact Complex.slitPlane_ne_zero hc
+        · exact hc.1
+    | none =>
+    simp only [Expr.weight?, hb] at hw
     obtain ⟨u, hu, hw⟩ := Option.bind_eq_some_iff.1 hw
     have ma : ∀ q ∈ a.branchedParts, q ∈ (Expr.pow a p).branchedParts := fun q h =>
       List.mem_append_right _ (List.mem_append_left _ h)
@@ -395,7 +361,7 @@ theorem rotated_value_and_domain (hω : ∀ s ∈ ex, weightOf ω s = []) (hσ :
             exact ⟨0, rfl, by simp [Weight.val]⟩
           · obtain ⟨n, hn, hw⟩ := Option.bind_eq_some_iff.1 hw
             obtain ⟨q, hq, hw⟩ := Option.bind_eq_some_iff.1 hw
-            obtain ⟨q0, q1⟩ := exists_eval_eq_of_exponent? (E := E) hσ hq
+            obtain ⟨q0, q1⟩ := exists_eval_eq_of_exponent? (E := E) hσ _ hq
             exact ⟨n, hn, by rw [Weight.val_mulDiv? σ q0 hw, q1]⟩
         have hun : a.integerWeight? V ex ω = some n := by rw [Expr.integerWeight?, hu]; exact hn
         have hv := Weight.val_of_integer? σ hn

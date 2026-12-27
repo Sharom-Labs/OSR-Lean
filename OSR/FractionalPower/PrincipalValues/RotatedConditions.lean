@@ -20,7 +20,7 @@ def _root_.OSR.Expr.constantBaseMovesOff (cs : List Condition) (ex : List String
   | .app2 .root a _ => match a.integerWeight? [] ex ω with
     | none => false
     | some n => decide (0 < n) || a.isKnownOffCut cs
-  | .pow a p => p.isIntegerExponent cs [] || match a.integerWeight? [] ex ω with
+  | .pow a p => (a.exponentialBase? ω).isSome || p.isIntegerExponent cs [] || match a.integerWeight? [] ex ω with
     | none => false
     | some n => decide (0 < n) || a.isKnownOffCut cs
   | _ => true
@@ -31,7 +31,10 @@ def Weight.eq (u v : Weight) : Bool := decide (Weight.addMul u (-1) v = [])
 /-- The condition says the same for rotated parameters. -/
 def _root_.OSR.Condition.hasWeight (ex : List String) (ω : List (String × Weight)) : Condition → Bool
   | .or c d => c.hasWeight ex ω && d.hasWeight ex ω
-  | .ne a b | .eq a b => match a.weight? [] ex ω, b.weight? [] ex ω with
+  | .ne a b => match a.weight? [] ex ω, b.weight? [] ex ω with
+    | some u, some v => a.isZeroTerm || b.isZeroTerm || Weight.eq u v
+    | _, _ => (a.exponentialBase? ω).isSome && decide (b = .int 0 ∨ b = .int 1)
+  | .eq a b => match a.weight? [] ex ω, b.weight? [] ex ω with
     | some u, some v => a.isZeroTerm || b.isZeroTerm || Weight.eq u v
     | _, _ => false
   | .gt a b | .ge a b => decide (a.weight? [] ex ω = some []) && decide (b.weight? [] ex ω = some [])
@@ -44,7 +47,8 @@ def _root_.OSR.Expr.canBeRotated (strict : Bool) (cs : List Condition) (x : Stri
     (w : Weight) (e : Expr) : Bool :=
   (match e.weight? (x :: holes) ex ω with
     | some u => Weight.eq u w
-    | none => false) && e.branchedParts.all (Expr.movesOff strict cs x holes ex ω parts)
+    | none => false) && e.branchedParts.all (Expr.movesOff strict cs x holes ex ω parts) &&
+    (x :: holes).all fun s => ((Expr.var s).exponentialBase? ω).isNone
 
 /-- The substitution of the hole `n`, unless it is the bound variable. -/
 def _root_.OSR.Calculus.CalculusRule.substitutionOf? (r : CalculusRule) (n : String) : Option Expr :=
@@ -106,7 +110,7 @@ theorem rotatesOff_of_strict {V : List String} {ρ : String → ℂ} {q : Expr} 
 
 /-! ## Conditions -/
 
-theorem conditionHoldsWithPowers_rotated (hex : ∀ s ∈ ex, weightOf ω s = []) : ∀ c : Condition, c.hasWeight ex ω = true →
+theorem conditionHoldsWithPowers_rotated (hδ : 0 < δ) : ∀ c : Condition, c.hasWeight ex ω = true →
     (∀ q ∈ c.branchedParts, RotatesOff E true δ [] ex ω env q) → ConditionHoldsWithPrincipalValues J Q .complex env c →
       ConditionHoldsWithPowers J Q (rotateParameters δ ω env env) c := by
   have key : ∀ {a : Expr} {w : Weight}, a.weight? [] ex ω = some w → (∀ q ∈ a.branchedParts, RotatesOff E true δ [] ex ω env q) →
@@ -114,7 +118,7 @@ theorem conditionHoldsWithPowers_rotated (hex : ∀ s ∈ ex, weightOf ω s = []
       evalArgumentsWithPowers J Q (rotateParameters δ ω env env) a = evalArgumentsWithPowers J Q env a ∧
       (HasValueOffCuts J Q .complex [] env a → DefinedWithPowers J Q (rotateParameters δ ω env env) a) ∧
       (ArgumentsHaveValuesOffCuts J Q .complex [] env a → DefinedArgumentsWithPowers J Q (rotateParameters δ ω env env) a) := fun hw hq => by
-    obtain ⟨h1, h2, h3, -⟩ := rotated_value_and_domain (E := E) hex (fun _ _ => rfl) _ hw fun q h => rotatesOff_of_strict (hq q h)
+    obtain ⟨h1, h2, h3, -⟩ := rotated_value_and_domain (E := E) hδ (by simp) (fun _ _ => rfl) _ hw fun q h => rotatesOff_of_strict (hq q h)
     exact ⟨h1, h2, h3 hq⟩
   have hr0 : ∀ z : ℂ, z * rotation δ (Weight.val env []) = z := fun z => by simp [Weight.val, rotation_zero]
   intro c
@@ -139,7 +143,18 @@ theorem conditionHoldsWithPowers_rotated (hex : ∀ s ∈ ex, weightOf ω s = []
         first | exact h | exact fun h' => h h'.symm | exact h.symm
       · rw [Weight.val_eq_of_eq hc]
         first | rw [h] | exact fun h' => h (mul_right_cancel₀ (rotation_ne_zero _ _) h')
-    · cases hc
+    · first
+        | cases hc; done
+        | obtain ⟨hs, hb⟩ := Bool.and_eq_true_iff.1 hc
+          obtain ⟨k, hs⟩ := Option.isSome_iff_exists.1 hs
+          obtain ⟨hk, s, rfl⟩ := exists_of_exponentialBase? hs
+          have h := h.2.2
+          rcases of_decide_eq_true hb with rfl | rfl <;>
+            refine ⟨trivial, trivial, ?_⟩ <;>
+            simp only [evalWithPowers, rotateParameters, hs, Int.cast_zero, Int.cast_one] at h ⊢
+          · rw [Ne, Complex.cpow_eq_zero_iff]
+            exact fun h' => h h'.1
+          · exact cpow_rotation_ne_one hδ hk h
   | gt a b | ge a b =>
     intro hc hq h
     obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 hc
@@ -163,7 +178,7 @@ theorem conditionHoldsWithPowers_rotated (hex : ∀ s ∈ ex, weightOf ω s = []
     obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 hc
     obtain ⟨-, a2, -, a4⟩ := key (of_decide_eq_true h1) hq
     have hb : ∀ n ∈ b.varList, rotateParameters δ ω env env n = env n := fun n hn => by
-      simp only [rotateParameters, of_decide_eq_true (List.all_eq_true.1 h2 n hn), hr0]
+      simp only [rotateParameters, Expr.exponentialBase?, of_decide_eq_true (List.all_eq_true.1 h2 n hn), hr0]
     have bodies : ∀ b : Expr, (∀ n ∈ b.varList, rotateParameters δ ω env env n = env n) →
         evalBodiesAsFunctionsWithPowers J Q (rotateParameters δ ω env env) y b = evalBodiesAsFunctionsWithPowers J Q env y b ∧
         (DefinedSomewhereWithPowers J Q (rotateParameters δ ω env env) y b ↔ DefinedSomewhereWithPowers J Q env y b) := by
@@ -182,7 +197,7 @@ theorem conditionHoldsWithPowers_rotated (hex : ∀ s ∈ ex, weightOf ω s = []
     obtain ⟨b1, b2⟩ := bodies b hb
     exact ⟨a4 h.1, b2.2 h.2.1, by rw [b1, a2]; exact h.2.2⟩
 
-theorem eventually_conditions_rotated (hex : ∀ s ∈ ex, weightOf ω s = []) {cs : List Condition}
+theorem eventually_conditions_rotated {cs : List Condition}
     (hcs : (cs.all fun c => c.hasWeight ex ω && c.branchedParts.all (Expr.constantBaseMovesOff cs ex ω)) = true)
     (hc : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c) :
     ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ c ∈ cs, ConditionHoldsWithPowers J Q (rotateParameters δ ω env env) c := by
@@ -202,7 +217,10 @@ theorem eventually_conditions_rotated (hex : ∀ s ∈ ex, weightOf ω s = []) {
       · rename_i n hn
         exact (base _ n hq).mono fun δ h m hm => .inr (by rw [Option.some.inj (hm.symm.trans hn)]; exact h)
     · rcases Bool.or_eq_true_iff.1 hq with hk | hq
-      · exact .of_forall fun _ => .inl (exists_integer_of_isIntegerExponent hc hk)
+      · rcases Bool.or_eq_true_iff.1 hk with hk | hk
+        · obtain ⟨k, hk⟩ := Option.isSome_iff_exists.1 hk
+          exact .of_forall fun _ => .inr fun m hm => by simp [Expr.integerWeight?, weight?_of_exponentialBase? hk] at hm
+        exact .of_forall fun _ => .inl (exists_integer_of_isIntegerExponent hc hk)
       · split at hq
         · cases hq
         · rename_i n hn
@@ -219,7 +237,8 @@ theorem eventually_conditions_rotated (hex : ∀ s ∈ ex, weightOf ω s = []) {
     (Set.Finite.eventually_all (List.finite_toSet cs)).2 fun c hm =>
       (Set.Finite.eventually_all (List.finite_toSet c.branchedParts)).2 fun q hq =>
         part q (List.all_eq_true.1 (Bool.and_eq_true_iff.1 (hcs c hm)).2 q hq)
-  exact hall.mono fun δ h c hm => conditionHoldsWithPowers_rotated hex c (Bool.and_eq_true_iff.1 (hcs c hm)).1 (h c hm) (hc c hm)
+  filter_upwards [hall, self_mem_nhdsWithin] with δ h hδ c hm
+  exact conditionHoldsWithPowers_rotated hδ c (Bool.and_eq_true_iff.1 (hcs c hm)).1 (h c hm) (hc c hm)
 
 end
 
