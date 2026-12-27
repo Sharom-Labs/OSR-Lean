@@ -1,7 +1,11 @@
 import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To037AndVersion4_16Rules001To005
 import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
 import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules001To056AndVersion4_16Rules002To052
-import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To013OfTwoPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules014To031OfTwoPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules032To047OfTwoPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules048To061OfTwoPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules062To102WithHalfPowersOfLinearInSin
 import OSRExport.RuleIndex
 
 /-!
@@ -18,6 +22,8 @@ open Lean Meta OSR OSRExport
 elab "rules_of% " modules:ident+ : term => do
   let env ← getEnv
   let modules := modules.map (·.getId)
+  for m in modules do
+    unless env.header.moduleNames.contains m do throwError "{m} is not imported"
   let names := env.constants.fold (init := #[]) fun out n info =>
     if info.type.isConstOf ``Calculus.CalculusRule && !n.isInternal &&
       ((env.getModuleIdxFor? n).map fun i => modules.contains env.header.moduleNames[i.toNat]!) == some true
@@ -25,7 +31,12 @@ elab "rules_of% " modules:ident+ : term => do
   mkListLit (mkConst ``Calculus.CalculusRule) ((names.qsort (·.toString < ·.toString)).toList.map mkConst)
 
 def rules : List Calculus.CalculusRule := rules_of% OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To037AndVersion4_16Rules001To005 OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
-  OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules001To056AndVersion4_16Rules002To052 OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
+  OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules001To056AndVersion4_16Rules002To052
+  OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To013OfTwoPowersOfLinearInSin
+  OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules014To031OfTwoPowersOfLinearInSin
+  OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules032To047OfTwoPowersOfLinearInSin
+  OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules048To061OfTwoPowersOfLinearInSin
+  OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules062To102WithHalfPowersOfLinearInSin
 
 def seedsOf (r : Calculus.CalculusRule) : List Calculus.CalculusTerm :=
   let vars := r.body.vars.filter (· != r.x)

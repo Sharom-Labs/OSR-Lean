@@ -1,7 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To126
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules004To104
+public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules023To038WithPowersOfLinear
+public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules107To126WithSqrtOfQuadraticBinomialAndGeneralForms
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 
