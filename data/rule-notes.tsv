@@ -23002,3 +23002,4 @@ integration.rubi01_02_02_04Rule036XPowerTimesQuadraticBinomialTimesQuarticBinomi
 integration.rubi01_02_01_03Version4_16Rule034XSquaredTimesLinearTimesQuadraticBinomialPowerReductionWithFewerSelectionTests	=6696
 integration.rubi01_02_01_03Version4_16Rule059LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionWithFewerSelectionTests	=6696
 integration.rubi01_02_01_03Version4_16Rule061LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionWithFewerSelectionTests	=6696
+integration.rubi01_02_04_02Rule004XPowerOverSqrtOfXPowerSumRewritingUnsplitRoot	conditions: Extract x^q inside the square root, without distributing the principal root. The only parameter condition is r = 2 n − q. At x = −1, a = −2, b = m = q = 1, c = 0, n = 2, r = 3, the original integrand is defined but the Rubi parity test excludes the input.
