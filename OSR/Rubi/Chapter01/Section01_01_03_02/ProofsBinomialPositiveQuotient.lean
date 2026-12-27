@@ -19,7 +19,7 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-private def W : Expr := .app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))
+private def binomialBase : Expr := .app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))
 
 /-- Use `y = x^n/(a + b x^n)` for `a > 0` where `x` and the binomial are positive.
 The coordinate is unchanged, but the prefactor simplifies to `a^(p + (m + 1)/n)/n`. -/
@@ -73,9 +73,9 @@ theorem rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionPositiveBase_h
       (by decide) (fun ρ h => ?_) (fun ρ => ?_) fun env hc t ht => ?_
     · obtain ⟨h1, h2⟩ := (definedWithPowers_undefinedOnBranchCutsOf_real _ _).1 h
       have hx := (h2 (.var "x") (by simp)).2
-      have hW := (h2 W (by simp [W])).2
+      have hW := (h2 binomialBase (by simp [binomialBase])).2
       rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1] at hx hW
-      simp only [W] at hW
+      simp only [binomialBase] at hW
       read_rule at hx hW
       exact ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h1, hx, hW⟩
     · rw [evalWithPowers_undefinedOnBranchCutsOf, (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1]
