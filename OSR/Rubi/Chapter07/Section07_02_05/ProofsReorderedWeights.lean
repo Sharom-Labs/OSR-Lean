@@ -1,0 +1,40 @@
+module
+
+public import OSR.Rubi.Chapter07.Section07_02_05.StatedRules001To034
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.SubstitutionDomain
+
+/-! # Reorder the algebraic and inverse-angle weights without selection tests -/
+
+@[expose] public section
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+/-- The integrand is a permutation of the original factors. -/
+def rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests : CalculusRule :=
+  { rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewriting with
+    id := "integration.rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests"
+    conditions := []
+    description := "Reorder the original factors at arbitrary exponents" }
+
+private theorem rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests_holds_of_laws
+    {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
+    let r := rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests
+    ReductionHoldsForAllExponents I P "x" r.conditions r.body r.result r.integrals := by
+  refine L.same_integral (by decide) fun env _ x hF => ?_
+  simp only [rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests, rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewriting] at hF ⊢
+  read_rule at hF ⊢
+  exact ⟨by tauto, by ring⟩
+
+theorem rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests_holds_real :
+    rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests.HoldsForAllExponents .real :=
+  rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests_holds_of_laws .real
+
+theorem rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests_holds_complex :
+    rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests.HoldsForAllExponents .complex :=
+  rubi07_02_05Rule015ThreeLinearPowersTimesPowerOfLinearInArccoshRewritingWithoutSelectionTests_holds_of_laws .complex
+
+end OSR.Rubi
