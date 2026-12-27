@@ -15,7 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `holdsWithPrincipalValues_of_turned` derives that statement from a proof for every interpretation with the laws, by
   turning the branch cut of `ln`, roots, and powers by a small angle. 153 rules use it.
 - `holdsWithPrincipalValuesWithHeads_of_rotated` derives it from the old theorem alone, by multiplying the parameters of
-  the rule by numbers near 1. 290 more rules use it, 55 of them for every base of their exponentials.
+  the rule by numbers near 1. 305 more rules use it, 55 of them for every base of
+  their exponentials, and 15 whose cuts depend on roots of constants.
 
 ### Fixed
 

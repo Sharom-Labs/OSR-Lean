@@ -33,7 +33,9 @@ def _root_.OSR.Expr.isAnalyticIn (x : String) : Expr → Bool
   | .app2 .root a b => a.isAnalyticIn x && !b.varList.contains x
   | .app2 _ a b => a.isAnalyticIn x && b.isAnalyticIn x
   | .pow a p => a.isAnalyticIn x && p.isAnalyticIn x && (!a.varList.contains x || !p.varList.contains x)
-  | .head _ a | .fn _ a | .bind _ _ _ a => false && a.isAnalyticIn x
+  | .head s a => !(Expr.head s a).varList.contains x
+  | .fn f a => !(Expr.fn f a).varList.contains x
+  | .bind s y b a => !(Expr.bind s y b a).varList.contains x
   | .var _ | .int _ | .const _ | .nil | .cons _ _ => true
 
 theorem mem_slitPlane_or_eventually_eq_zero {f : ℂ → ℂ} {t : ℂ} (hf : AnalyticAt ℂ f t)
@@ -102,7 +104,7 @@ theorem analyticAt_of_hasValueOffCuts (hx : x ∈ V) (env : String → ℂ) (t :
   | int n => intro _ _; exact const _ (by simp [Expr.varList])
   | const c => intro _ _; exact const _ (by simp [Expr.varList])
   | nil | cons => intro _ h; exact absurd h.self_of_nhds (by simp [HasValueOffCuts])
-  | head | fn | bind => intro h; simp [Expr.isAnalyticIn] at h
+  | head | fn | bind => intro h _; exact const _ (by simpa [Expr.isAnalyticIn] using h)
   | app1 o a ih =>
     intro h hd
     simp only [Expr.isAnalyticIn, Bool.or_eq_true, Bool.not_eq_true', List.contains_eq_mem, decide_eq_false_iff_not, Bool.and_eq_true] at h

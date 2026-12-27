@@ -55,18 +55,18 @@ private def exponential (base result : Expr) : CalculusRule :=
   { rule [.ne (.var "F") (.int 1)] (.pow base (.app2 .mul a x))
       (.app2 .div (.pow base (.app2 .mul a x)) (.app2 .mul a result)) with independent := ["a", "F"] }
 
-private def F : Expr := .var "F"
+private def numberF : Expr := .var "F"
 
-example : (exponential F (.app1 .ln F)).canUseRotatedParameters [] [("F", [(["#e"], 1)]), ("a", [(["#i"], 1)])] = true := by decide
+example : (exponential numberF (.app1 .ln numberF)).canUseRotatedParameters [] [("F", [(["#e"], 1)]), ("a", [(["#i"], 1)])] = true := by decide
 
 /-- The coefficient has to change with the base. -/
-example : (exponential F (.app1 .ln F)).canUseRotatedParameters [] [("F", [(["#e"], 1)])] = false := by decide
+example : (exponential numberF (.app1 .ln numberF)).canUseRotatedParameters [] [("F", [(["#e"], 1)])] = false := by decide
 
 /-- The exponential grows with the inverse factor. -/
-example : (exponential F (.app1 .ln F)).canUseRotatedParameters [] [("F", [(["#e"], -1)]), ("a", [(["#i"], -1)])] = false := by decide
+example : (exponential numberF (.app1 .ln numberF)).canUseRotatedParameters [] [("F", [(["#e"], -1)]), ("a", [(["#i"], -1)])] = false := by decide
 
 /-- `F` outside of a logarithm and the base of an exponential has no weight. -/
-example : (exponential F F).canUseRotatedParameters [] [("F", [(["#e"], 1)]), ("a", [(["#i"], 1)])] = false := by decide
+example : (exponential numberF numberF).canUseRotatedParameters [] [("F", [(["#e"], 1)]), ("a", [(["#i"], 1)])] = false := by decide
 
 /-! ## What the conditions say -/
 

@@ -59,7 +59,7 @@ theorem eventually_rotated_eq {strict : Bool} {cs : List Condition}
     exact (b h1).1
   · cases hw
 
-theorem not_exponentialBase_of_canBeRotated {strict : Bool} {cs : List Condition} {parts : List Expr} {w : Weight} {e : Expr}
+theorem exponentialBase?_eq_none_of_canBeRotated {strict : Bool} {cs : List Condition} {parts : List Expr} {w : Weight} {e : Expr}
     (he : e.canBeRotated strict cs x holes ex ω parts w = true) : ∀ s ∈ x :: holes, (Expr.var s).exponentialBase? ω = none :=
   fun s hs => Option.isNone_iff_eq_none.1 (List.all_eq_true.1 (Bool.and_eq_true_iff.1 he).2 s hs)
 
@@ -115,7 +115,7 @@ theorem eventually_integral_rotated {cs : List Condition} (hC : ∀ c ∈ cs, Co
       Function.update (rotateParameters δ ω env env) x (u * rotation δ (v.val env)) := fun δ u => by
     funext s
     by_cases h : s = x
-    · subst h; simp [rotateParameters, hωx, not_exponentialBase_of_canBeRotated hw s (.head _)]
+    · subst h; simp [rotateParameters, hωx, exponentialBase?_eq_none_of_canBeRotated hw s (.head _)]
     · simp [rotateParameters, Expr.exponentialBase?, Function.update_of_ne h, hω s h]
   have := eventually_rotated_eq hC (ρ := fun u => Function.update env x u) (fun _ _ _ => rfl) (fun h => absurd h (by simp))
     (fun s hs => ⟨(hω s (hex s hs).2.1).trans (hex s hs).1, (hex s hs).2⟩) hF hw
@@ -162,7 +162,7 @@ theorem substitution_of_rotated {r : CalculusRule} {wF : Weight} (hsh : r.shape 
               (assignmentWithSubstitutedIntegralValuesWithPowers J Q env (r.integrals.map (·.1)) r.substs Φ r.x v) r.result)
             (evalWithPowers J Q (Function.update env r.x t) F) t := by
   have hu : ChangesOnlyHoles env r.x r.residualIntegralHoles fun v => Function.update env r.x v := fun _ _ _ => rfl
-  have h0 := not_exponentialBase_of_canBeRotated hbF
+  have h0 := exponentialBase?_eq_none_of_canBeRotated hbF
   -- the points where the antiderivatives are read
   have hpt : ∀ i ∈ r.integrals, ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ v in 𝓝 t,
       substitutedValueAtWithPowers J Q (rotateParameters δ ω env env) r.substs r.x i.1 (v * rotation δ ((weightOf ω r.x).val env)) =
@@ -267,7 +267,7 @@ theorem holdsOnDomain_of_rotated {r : CalculusRule} {wF : Weight} (hr : r.canBeR
   have hx : r.x ∉ r.residualIntegralHoles := by simpa using hx
   have hex : ∀ s ∈ ex, weightOf ω s = [] ∧ s ≠ r.x ∧ s ∉ r.residualIntegralHoles := fun s hm => by
     simpa [not_or] using List.all_eq_true.1 hex s hm
-  have h0 := not_exponentialBase_of_canBeRotated hbF
+  have h0 := exponentialBase?_eq_none_of_canBeRotated hbF
   have hu : ∀ env : String → ℂ, ChangesOnlyHoles env r.x r.residualIntegralHoles fun v => Function.update env r.x v :=
     fun _ _ _ _ => rfl
   have ha : ∀ (env : String → ℂ) (Φ : String → ℂ → ℂ), ChangesOnlyHoles env r.x r.residualIntegralHoles
