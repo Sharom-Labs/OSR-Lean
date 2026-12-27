@@ -1,8 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To126
+public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules062To085WithPowersOfLinearAndXAndQuadraticBinomial
 public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules039To061WithPowersOfLinear
+import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules087To106WithPowersOfLinearAndQuadraticBinomial
 import OSR.Toolkit.IntegerPowerProducts
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.WeakerConditions
