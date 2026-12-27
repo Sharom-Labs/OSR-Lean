@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersion4_16Rules074To075
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules019To022OfXPowerByReduction -- shake: keep (proof discovery)
@@ -113,7 +114,7 @@ theorem rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitutionAwayFromBr
 /-- The printed rule fails over ℂ at `n = m = p = 1/2`, `c = -3 + 4 i`, `a1 = 1`, `a2 = -1`, and `b1 = b2 = 2 (1 - 2 i)/5`, at `x = -3 + 4 i`:
 there `x^n = 1 + 2 i` and the bases of the integrand are 3 and 1, but `(c x)^n/c^n = -(1 + 2 i)`, and the residual integrand has the bases
 -1 and -3, on the cut of the square root. -/
-theorem rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution_not_holds_complex : ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution.heads rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <| by
+theorem rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution_not_holds_complex : ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution.heads rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have D := hE Heads.denominator (by simp [rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution.heads]) _ rfl
@@ -141,7 +142,10 @@ theorem rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution_not_holds
   have hPd : ∀ {a : ℂ} (b : ℂ), a ∈ Complex.slitPlane → (PowerExtension.complexWithHeads E).powDefined a b := fun _ h => .inl h
   have hb : 2 * (1 - 2 * Complex.I) / 5 * (1 + 2 * Complex.I) = 2 := by linear_combination (-8 / 5) * Complex.I_sq
   have w0 : 1 + 2 * Complex.I ≠ 0 := fun h => by simpa using congrArg Complex.re h
-  have bad := ((h.2 E hE env ?_ (-3 + 4 * Complex.I) ?_).1 _ (List.mem_singleton_self _)).2.self_of_nhds
+  have hK : rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution.ConstantsAreOffCuts E env := fun q hq => by
+    obtain rfl := (show ∀ q ∈ rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution.allConstantBases, q = .var "c" by decide) q hq
+    exact .inl (by rw [evalWithPowers, ec]; exact hx)
+  have bad := (h.substitution_at ⟨rfl, rfl, rfl⟩ hE env hK ?_ (-3 + 4 * Complex.I) ?_ _ (List.mem_singleton_self _)).2.self_of_nhds
   · have at0 : substitutedValueAtWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env
         rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution.substs "x" "I1" (-3 + 4 * Complex.I) = 3 - 4 * Complex.I := by
       simp only [substitutedValueAtWithPowers, rubi01_01_03_02Rule066XPowerTimesTwoBinomialPowersSubstitution, List.lookup]
