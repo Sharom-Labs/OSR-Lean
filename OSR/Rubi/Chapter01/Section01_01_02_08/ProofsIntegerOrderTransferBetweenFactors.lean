@@ -13,25 +13,17 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-/-- The factorization works for zero and positive integer orders as well as negative ones. -/
-def rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder : CalculusRule :=
-  { rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting with
-    id := "integration.rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder"
-    legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:121"
-    conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.pow (.var "c") (.int (2)))) (.app2 .mul (.var "a") (.pow (.var "d") (.int (2))))) (.int (0)), .int (.var "n"), .ne (.var "a") (.int 0)] }
-
-theorem rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder.conditions rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder.body rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder.result rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder.integrals := by
-  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
-  simp only [rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder, rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
-    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
-    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
-    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
-  generalize env "e" = e, env "m" = m, env "c" = c, env "d" = d, env "n" = n, env "a" = a,
-      env "b" = b, env "p" = p at *
-  obtain ⟨hrel, ⟨k, rfl⟩, ha⟩ := hc
-  obtain ⟨⟨hX, hL⟩, hQ⟩ := hF
+/-- An integer order can be transferred without changing the branch of the other power. -/
+theorem transfer_quadratic_integer_order [CharZero 𝕜] (L : InterpretationLaws I P)
+    {a b c d x p : 𝕜} (k : ℤ) (X : 𝕜)
+    (hrel : b * c ^ 2 + a * d ^ 2 = 0) (ha : a ≠ 0)
+    (hL : P.powDefined (c + d * x) k) (hQ : P.powDefined (a + b * x ^ 2) p) :
+    P.powDefined (a + b * x ^ 2) ((k : 𝕜) + p) ∧
+    P.powDefined (c + -1 * d * x) k ∧ P.pow (c + -1 * d * x) k ≠ 0 ∧
+    P.powDefined c (2 * (k : 𝕜)) ∧ P.powDefined a k ∧ P.pow a k ≠ 0 ∧
+    P.pow c (2 * (k : 𝕜)) * (P.pow a k)⁻¹ *
+      (X * P.pow (a + b * x ^ 2) ((k : 𝕜) + p) * (P.pow (c + -1 * d * x) k)⁻¹) =
+      X * P.pow (c + d * x) k * P.pow (a + b * x ^ 2) p := by
   have hl := L.pow.ne_zero _ _ hL
   have hq := L.pow.ne_zero _ _ hQ
   have hc : c ≠ 0 := by
@@ -61,14 +53,37 @@ theorem rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
   rw [show (c ^ (2 : ℕ)) ^ k = c ^ (2 * k) by
     rw [zpow_mul, zpow_ofNat]] at facK
   simp only [h1.2, h2.2, h3.2, h4.2, h5.2]
-  refine ⟨⟨⟨hX, h5.1⟩, h4.1, zpow_ne_zero _ hr⟩, ⟨h2.1, h3.1, zpow_ne_zero _ ha⟩, ?_⟩
+  refine ⟨h5.1, h4.1, zpow_ne_zero _ hr, h2.1, h3.1, zpow_ne_zero _ ha, ?_⟩
   have haK := zpow_ne_zero k ha
   have hrK := zpow_ne_zero k hr
   generalize a ^ k = A, (c + -1 * d * x) ^ k = R, (c + d * x) ^ k = B at *
   generalize (a + b * x ^ 2) ^ k = Q, c ^ (2 * k) = C at *
-  generalize P.pow (e * x) m = X, P.pow (a + b * x ^ 2) p = Y at *
+  generalize P.pow (a + b * x ^ 2) p = Y at *
   field_simp
   linear_combination X * Y * facK
+
+/-- The factorization works for zero and positive integer orders as well as negative ones. -/
+def rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder : CalculusRule :=
+  { rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting with
+    id := "integration.rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder"
+    legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:121"
+    conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.pow (.var "c") (.int (2)))) (.app2 .mul (.var "a") (.pow (.var "d") (.int (2))))) (.int (0)), .int (.var "n"), .ne (.var "a") (.int 0)] }
+
+theorem rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder.conditions rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder.body rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder.result rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder, rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "e" = e, env "m" = m, env "c" = c, env "d" = d, env "n" = n, env "a" = a,
+      env "b" = b, env "p" = p at *
+  obtain ⟨hrel, ⟨k, rfl⟩, ha⟩ := hc
+  obtain ⟨⟨hX, hL⟩, hQ⟩ := hF
+  obtain ⟨hQ', hR, hR0, hC, hA, hA0, hval⟩ :=
+    transfer_quadratic_integer_order L k (P.pow (e * x) m) hrel ha hL hQ
+  exact ⟨⟨⟨hX, hQ'⟩, hR, hR0⟩, ⟨hC, hA, hA0⟩, hval⟩
 
 
 theorem rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingAtAnyIntegerOrder_holds_real :
