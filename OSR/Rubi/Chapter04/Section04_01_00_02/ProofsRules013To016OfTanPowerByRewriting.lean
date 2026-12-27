@@ -58,6 +58,66 @@ theorem rubi04_01_00_02Rule016CotPowerTimesTanPowerRewriting_holds_real : rubi04
   rw [hq]
   ring
 
+/-- Both powers on the written tangent base are defined at integral `m` or matching scale signs. -/
+def rubi04_01_00_02Rule016CotPowerTimesTanPowerRewritingWithCompatiblePowerDomains : CalculusRule :=
+  { rubi04_01_00_02Rule016CotPowerTimesTanPowerRewriting with
+    id := "integration.rubi04_01_00_02Rule016CotPowerTimesTanPowerRewritingWithCompatiblePowerDomains"
+    legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.0.2 (a trg)^m (b tan)^n:14"
+    conditions := [.or (.int (.var "m")) (.gt (.app2 .mul (.var "a") (.var "b")) (.int 0))] }
+
+theorem rubi04_01_00_02Rule016CotPowerTimesTanPowerRewritingWithCompatiblePowerDomains_holds_real : rubi04_01_00_02Rule016CotPowerTimesTanPowerRewritingWithCompatiblePowerDomains.HoldsForAllExponents .real := by
+  have K := PowerDerivativeLaws.real
+  have A := PowerAlgebraLaws.real
+  have fc := TrigAndExpLaws.real
+  change ReductionHoldsForAllExponents FieldInterpretation.real PowerExtension.real "x" rubi04_01_00_02Rule016CotPowerTimesTanPowerRewritingWithCompatiblePowerDomains.conditions
+    rubi04_01_00_02Rule016CotPowerTimesTanPowerRewritingWithCompatiblePowerDomains.body rubi04_01_00_02Rule016CotPowerTimesTanPowerRewritingWithCompatiblePowerDomains.result
+      rubi04_01_00_02Rule016CotPowerTimesTanPowerRewritingWithCompatiblePowerDomains.integrals
+  intro env hcs t hF
+  simp [rubi04_01_00_02Rule016CotPowerTimesTanPowerRewritingWithCompatiblePowerDomains, rubi04_01_00_02Rule016CotPowerTimesTanPowerRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+  obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hF
+  have e1 : ∀ v, FieldInterpretation.real.fn .cot v = (FieldInterpretation.real.tan v)⁻¹ := fun v => by
+    rw [fc.tan_eq, fc.cot_eq, mul_inv, inv_inv, mul_comm]
+  have h5 : ∀ᶠ x in 𝓝 t, let z := b * FieldInterpretation.real.tan (e + f * x)
+      PowerExtension.real.powDefined z m ∧ PowerExtension.real.powDefined z (n + -m) := by
+    filter_upwards [h2, h4] with x hm' hn'
+    dsimp only
+    let u := FieldInterpretation.real.tan (e + f * x)
+    change PowerExtension.real.powDefined (b * u) n at hn'
+    have hbu := K.ne_zero _ _ hn'
+    by_cases hpos : 0 < b * u
+    · exact ⟨.inl hpos, .inl hpos⟩
+    have hi : ∃ j : ℤ, m = j := hcs.elim (fun ⟨k, hk⟩ => ⟨k, (FieldInterpretation.real.toInt?_eq _ _).1 hk⟩) fun hab => by
+      change 0 < a * b at hab
+      rw [e1] at hm'
+      change 0 < a * u⁻¹ ∨ a * u⁻¹ ≠ 0 ∧ ∃ j : ℤ, m = j at hm'
+      refine (hm'.resolve_left fun hau => hpos ?_).2
+      have hu := right_ne_zero_of_mul hbu
+      have he : (a * u⁻¹) * (b * u) = a * b := by field_simp
+      exact pos_of_mul_pos_left (by rwa [mul_comm, he]) hau.le
+    obtain ⟨k, hk⟩ := hi
+    exact ⟨hk ▸ K.int_defined _ _ hbu, K.defined_of_eq_add_int (-k) hn' (by simp [hk])⟩
+  refine ⟨⟨h3, h5.mono fun _ h => h.2⟩, fun Φ h => ⟨⟨⟨h1, h2⟩, h3, h5.mono fun _ h => h.1⟩, ?_⟩⟩
+  simp only [e1] at *
+  have c0 := fc.tan_ne _ h3.self_of_nhds
+  have ht : HasDerivAt (fun v => FieldInterpretation.real.tan (e + f * v))
+      ((FieldInterpretation.real.cos (e + f * t) ^ 2)⁻¹ * f) t := by
+    simp only [fc.tan_eq]
+    refine ((hasDerivAt_fun_comp (f := fun v => e + f * v) (fc.sin _)
+      (((hasDerivAt_id' t).const_mul f).const_add e)).fun_mul
+      ((hasDerivAt_fun_comp (f := fun v => e + f * v) (fc.cos _) (((hasDerivAt_id' t).const_mul f).const_add
+      e)).fun_inv c0)).congr_deriv ?_
+    have hs := fc.sq (e + f * t)
+    field_simp
+    linear_combination f * hs
+  have hp := Section04.hasDerivAt_real_pow_mul_pow_inv_zero (g := b) (h := a) ht (h5.self_of_nhds.1) h2.self_of_nhds
+  simp only [mul_comm (PowerExtension.real.pow (b * _) m)] at hp
+  refine Section04.hasDerivAt_mul_of_hasDerivAt_zero hp h ?_
+  have hq := (A.add _ _ _ (h5.self_of_nhds.1) (h5.self_of_nhds.2)).2
+  rw [show m + (n + -m) = n by ring] at hq
+  rw [hq]
+  ring
+
 end
 
 /-! Substitutions whose integrand is a monomial in two functions -/
