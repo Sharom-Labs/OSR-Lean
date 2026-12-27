@@ -5,7 +5,6 @@ public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedQuotientByRoot
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersion4_16Rules074To075
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.EulerShiftCovers
 import OSR.Toolkit.InverseTangentSubstitution

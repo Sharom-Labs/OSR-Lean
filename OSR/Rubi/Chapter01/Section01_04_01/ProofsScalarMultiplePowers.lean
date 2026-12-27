@@ -3,9 +3,9 @@ module
 public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Heads.Comparison
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules022To061
-import OSR.FractionalPower.PrincipalValues.Refutations
 import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Int
 import Lean.Meta.Tactic.Simp.BuiltinSimprocs.String
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.ConstantFactor
 import OSR.Toolkit.FactorOfArbitraryFunction

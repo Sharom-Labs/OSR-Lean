@@ -4,7 +4,6 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRule039
 public import OSR.Toolkit.ReciprocalAffineRule
 import OSR.FractionalPower.PrincipalValues.Refutations
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.QuarticRootFactors
