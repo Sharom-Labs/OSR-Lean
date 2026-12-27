@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.ReductionFormula
 public import OSR.FractionalPower.PrincipalValues.TurnedBranch
 public import OSR.Toolkit.EllipticRoot
 public import OSR.Toolkit.ExponentialBase
@@ -215,6 +216,15 @@ theorem InterpretationLawsNearPoint.turned (h0 : 0 < δ) (h1 : δ < 1) :
     change FieldInterpretation.complex.lt 0 (turnedPower δ (r : ℂ) 2⁻¹)
     rw [root_real h0 h1 hr]
     exact ⟨by simp, by simp, by simpa using hr⟩
+
+theorem _root_.OSR.Toolkit.QuadraticRadicandNonzeroLaw.turned (h0 : 0 < δ) (h1 : δ < 1) :
+    OSR.Toolkit.QuadraticRadicandNonzeroLaw (FieldInterpretation.turned E δ) where
+  quadratic a b c t h hd := by
+    have hq : HasStrictDerivAt (fun v : ℂ => a + b * v + c * v ^ 2) (b + 2 * c * t) t := by
+      have := ((hasStrictDerivAt_id t).const_mul b).const_add a |>.add (((hasStrictDerivAt_id t).fun_pow 2).const_mul c)
+      exact this.congr_deriv (by simp; ring)
+    exact (InterpretationLawsNearPoint.turned (E := E) h0 h1).radicand _ _ t hq h fun h0 h2 =>
+      hd (by linear_combination (b + 2 * c * t) * h2 - 4 * c * h0)
 
 theorem PolynomialLawsNearPoint.turned (h0 : 0 < δ) (h1 : δ < 1) :
     PolynomialLawsNearPoint (FieldInterpretation.turned E δ) (PowerExtension.turned E δ) :=
