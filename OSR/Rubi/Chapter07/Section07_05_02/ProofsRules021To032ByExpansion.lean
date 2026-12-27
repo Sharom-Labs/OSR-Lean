@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithEqualIntegrands
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_05_02.StatedRules001To032
 public import OSR.Toolkit.ExponentialInverseHyperbolic
@@ -394,7 +395,16 @@ theorem rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting_holds_real_with_heads
 theorem rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting.heads rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting.heads], fun E _ => rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (ExponentialOfInverseHyperbolicLaws.complexWithHeads E)⟩
 
-theorem rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting.heads rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting .complex := .of_off_all_cuts (by decide) rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting_holds_off_all_cuts
+/-- For every constant `u ≠ 0`, also with `1/u` on the cut of `arcsinh`. -/
+theorem rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting.heads rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting .complex := by
+  refine holdsForAllExponentsWithHeads_of_same_integrand ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting.heads]) fun E _ env hc v hF => ?_
+  have K := (InterpretationLaws.complexWithHeads E).pow
+  simp [rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+    HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, PrincipalDomain.complex, ConditionHoldsWithPrincipalValues] at hc hF ⊢
+  have h2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by simp)
+  have e := exp_mul_arcsinh_complex (env "u")⁻¹ (env "n")
+  simp only [K.pow_two, K.pow_neg_one, ← inv_pow] at hF ⊢
+  exact ⟨⟨⟨hF, pow_ne_zero 2 hF, h2⟩, e.1⟩, e.2⟩
 
 theorem rubi07_05_02Rule026XPowerTimesExpOfArccschOfXPowerExpansion_holds_real_with_heads : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule026XPowerTimesExpOfArccschOfXPowerExpansion.heads rubi07_05_02Rule026XPowerTimesExpOfArccschOfXPowerExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule026XPowerTimesExpOfArccschOfXPowerExpansion.heads], fun E _ => rubi07_05_02Rule026XPowerTimesExpOfArccschOfXPowerExpansion_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ExponentialOfInverseHyperbolicLaws.realWithHeads E)⟩
@@ -408,7 +418,16 @@ theorem rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting_holds_real
 theorem rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting.heads rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting.heads], fun E _ => rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (ExponentialOfInverseHyperbolicLaws.complexWithHeads E)⟩
 
-theorem rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting.heads rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting .complex := .of_off_all_cuts (by decide) rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting_holds_off_all_cuts
+/-- For every constant `u ≠ 0`, also with `1/u` on the cut of `arcsinh`. -/
+theorem rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting.heads rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting .complex := by
+  refine holdsForAllExponentsWithHeads_of_same_integrand ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting.heads]) fun E _ env hc v hF => ?_
+  have K := (InterpretationLaws.complexWithHeads E).pow
+  simp [rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+    HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, PrincipalDomain.complex, ConditionHoldsWithPrincipalValues] at hc hF ⊢
+  have h2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by simp)
+  have e := exp_mul_arcsinh_complex (env "u")⁻¹ (env "n")
+  simp only [K.pow_two, K.pow_neg_one, ← inv_pow] at hF ⊢
+  exact ⟨⟨hF.1, ⟨hF.2, pow_ne_zero 2 hF.2, h2⟩, e.1⟩, .inl e.2⟩
 
 theorem rubi07_05_02Rule030ExpOfArccschOverQuadraticBinomialExpansion_holds_real_with_heads : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule030ExpOfArccschOverQuadraticBinomialExpansion.heads rubi07_05_02Rule030ExpOfArccschOverQuadraticBinomialExpansion .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule030ExpOfArccschOverQuadraticBinomialExpansion.heads], fun E _ => rubi07_05_02Rule030ExpOfArccschOverQuadraticBinomialExpansion_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ExponentialOfInverseHyperbolicLaws.realWithHeads E)⟩
@@ -437,11 +456,81 @@ theorem rubi07_05_02Rule031XPowerTimesExpOfArcsechOverQuadraticBinomialExpansion
 theorem rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting.heads rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting.heads], fun E _ => rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting_holds_of_laws (.complexWithHeads E) (ArccoshDerivativeLaws.complex_with_heads E) (.complex E) (.complex E) (ExponentialOfInverseHyperbolicLaws.complexWithHeads E) (neg_one_add_ne_zero_of_arccosh_defined_complex E)⟩
 
-theorem rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting.heads rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting .complex := .of_off_all_cuts (by decide) rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting_holds_off_all_cuts
+/-- `rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting` for `u ≠ -1`: `arccosh(-1) = π i` has a value, but the result divides by `1 + u`. -/
+def rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingAwayFromMinusOne : CalculusRule := { rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting with
+  id := "integration.rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingAwayFromMinusOne"
+  conditions := [.int (.var "n"), .ne (.var "u") (.int (-1))] }
+
+/-- The heads `rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingAwayFromMinusOne` uses. -/
+noncomputable def rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingAwayFromMinusOne.heads : List HeadSemantics := []
+
+theorem rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingAwayFromMinusOne_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingAwayFromMinusOne.heads rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingAwayFromMinusOne .complex := by
+  refine holdsForAllExponentsWithHeads_of_same_integrand ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingAwayFromMinusOne.heads]) fun E _ env hc v hF => ?_
+  have K := (InterpretationLaws.complexWithHeads E).pow
+  simp [rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingAwayFromMinusOne, rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+    HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, PrincipalDomain.complex, ConditionHoldsWithPrincipalValues] at hc hF ⊢
+  have h2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by simp)
+  have h1 : 1 + env "u" ≠ 0 := fun h => hc.2 (by linear_combination h)
+  have e := exp_mul_arcsech_complex (env "n") hF h1
+  simp only [K.pow_neg_one]
+  exact ⟨⟨⟨hF, h1, h2⟩, e.1⟩, e.2⟩
+
+/-- At `u = -1` the integrand has a value, and the result divides by zero. -/
+theorem rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting_not_holds_complex : ¬CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting.heads rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have K := (InterpretationLaws.complexWithHeads E).pow
+  have h0 : (FieldInterpretation.complex.withHeadInterpretation E).toInt? (0 : ℂ) = some 0 :=
+    (FieldInterpretation.toInt?_eq _ _ _).2 (by simp)
+  have hp : ∀ v : ℂ, v ≠ 0 → (PowerExtension.complexWithHeads E).powDefined v 0 := fun v hv => by simpa using K.int_defined v 0 hv
+  have := ((h.2 E hE).2.2 (fun s => if s = "u" then -1 else 0)
+    (by simp [rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, h0]) 1
+    ((eventually_ne_nhds one_ne_zero).mono fun v hv => by
+      simp [rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+        HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, PrincipalDomain.complex, undefinedAtZerosOf,
+        undefinedOnBranchCutsOf, hp v hv])).1 _ (List.mem_singleton.2 rfl)
+  have := this.self_of_nhds
+  simp [rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+        HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, PrincipalDomain.complex] at this
 
 theorem rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting.heads rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting.heads], fun E _ => rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting_holds_of_laws (.complexWithHeads E) (ArccoshDerivativeLaws.complex_with_heads E) (.complex E) (.complex E) (ExponentialOfInverseHyperbolicLaws.complexWithHeads E) (neg_one_add_ne_zero_of_arccosh_defined_complex E)⟩
 
-theorem rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting.heads rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting .complex := .of_off_all_cuts (by decide) rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting_holds_off_all_cuts
+/-- `rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting` for `u ≠ -1`: `arccosh(-1) = π i` has a value, but the result divides by `1 + u`. -/
+def rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingAwayFromMinusOne : CalculusRule := { rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting with
+  id := "integration.rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingAwayFromMinusOne"
+  conditions := [.int (.var "n"), .ne (.var "u") (.int (-1))] }
+
+/-- The heads `rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingAwayFromMinusOne` uses. -/
+noncomputable def rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingAwayFromMinusOne.heads : List HeadSemantics := []
+
+theorem rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingAwayFromMinusOne_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingAwayFromMinusOne.heads rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingAwayFromMinusOne .complex := by
+  refine holdsForAllExponentsWithHeads_of_same_integrand ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingAwayFromMinusOne.heads]) fun E _ env hc v hF => ?_
+  have K := (InterpretationLaws.complexWithHeads E).pow
+  simp [rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingAwayFromMinusOne, rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+    HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, PrincipalDomain.complex, ConditionHoldsWithPrincipalValues] at hc hF ⊢
+  have h2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by simp)
+  have h1 : 1 + env "u" ≠ 0 := fun h => hc.2 (by linear_combination h)
+  have e := exp_mul_arcsech_complex (env "n") hF.2 h1
+  simp only [K.pow_neg_one]
+  exact ⟨⟨hF.1, ⟨hF.2, h1, h2⟩, e.1⟩, .inl e.2⟩
+
+/-- At `u = -1` the integrand has a value, and the result divides by zero. -/
+theorem rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting_not_holds_complex : ¬CalculusRule.HoldsForAllExponentsWithHeads rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting.heads rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have K := (InterpretationLaws.complexWithHeads E).pow
+  have h0 : (FieldInterpretation.complex.withHeadInterpretation E).toInt? (0 : ℂ) = some 0 :=
+    (FieldInterpretation.toInt?_eq _ _ _).2 (by simp)
+  have hp : ∀ v : ℂ, v ≠ 0 → (PowerExtension.complexWithHeads E).powDefined v 0 := fun v hv => by simpa using K.int_defined v 0 hv
+  have := ((h.2 E hE).2.2 (fun s => if s = "u" then -1 else 0)
+    (by simp [rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, h0]) 1
+    ((eventually_ne_nhds one_ne_zero).mono fun v hv => by
+      simp [rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+        HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, PrincipalDomain.complex, undefinedAtZerosOf,
+        undefinedOnBranchCutsOf, hp v hv])).1 _ (List.mem_singleton.2 rfl)
+  have := this.self_of_nhds
+  simp [rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+        HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, PrincipalDomain.complex] at this
 
 end OSR.Rubi

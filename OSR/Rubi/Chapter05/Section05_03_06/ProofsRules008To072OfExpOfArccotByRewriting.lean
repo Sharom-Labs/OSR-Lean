@@ -1,15 +1,19 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Heads.OffCutComplex
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules001To018OfExpOfArctanAndPowersOfQuadraticBinomial
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules043To056OfExpOfArccot
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules058To071OfExpOfArccotAndPowersOfQuadraticBinomial
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules072To077AndVersion4_16Rule033WithExpOfArccotOrArccothOfLinear
+import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
+import OSR.FractionalPower.PrincipalValues.InverseFunctionsOfConstants
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanByParts
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.BranchCutDirect
 import OSR.Toolkit.BranchCutSubstitution
+import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.ConjugatePowers
 import OSR.Toolkit.CutResultLaws
 import OSR.Toolkit.ErrorIntegrals
@@ -106,7 +110,7 @@ private theorem rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting_bra
     simpa using ((hasDerivAt_id' t).const_mul (env "b")).const_add (env "a") |>.const_mul (env "c")
 
 /-- Off the branch cut of the arctangent in the result. -/
-theorem rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting.heads rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting .complex := .of_off_all_cuts (by decide) <| by
+theorem rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting.heads rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting .complex := by
   refine holdsOffAllCutsWithHeads_awayFromBranchCuts_recurrence ⟨rfl, rfl, by simp [rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting]⟩ (by simp [AllHeadsHaveMeaning, rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting.heads, Heads.imaginaryUnit])
     (fun E _ => rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting_branch_cuts_thin_complex E) fun E hE env hc t hF => ?_
   have L := InterpretationLaws.complexWithHeads E
@@ -133,6 +137,66 @@ theorem rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting_holds_compl
   simp only [hk, X, Y, L.pow.pow_int]
   refine ⟨fun _ => 0, fun _ => (-1) ^ k, 0, fun v z => by ring, hasDerivAt_const _ _, hasDerivAt_const _ _, ⟨hu, hB⟩, ⟨hi', .inr dk⟩, ?_⟩
   exact (Section05_03_06.exp_arctan_reciprocal hw a2 b2 k)
+
+/-- `rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting` with the cut in its second condition: for `b = 0` it is not enough that `arctan(c a)` has a
+value, because for `c a = 2 i` the cut that the rule leaves out is the whole plane. -/
+def rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewritingConstantOffCut : CalculusRule := { rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting with
+  id := "integration.rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewritingConstantOffCut"
+  conditions := [.int (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
+    .or (.ne (.var "b") (.int 0)) (.offCutComplex (.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "a")) (.int 2))))] }
+
+/-- The heads `rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewritingConstantOffCut` uses, with their registered meanings. -/
+noncomputable def rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewritingConstantOffCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting.heads
+
+theorem rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewritingConstantOffCut_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewritingConstantOffCut.heads rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewritingConstantOffCut .complex := .of_off_all_cuts (by decide) <| by
+  have h := rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting_holds_off_all_cuts
+  refine .complex_of_implied_conditions (cs := rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting.conditions) (fun E hE env hc => ?_)
+    ⟨⟨by simpa [rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewritingConstantOffCut.heads, rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting.heads, Heads.offCutComplex, Heads.offCutComplexSymbol, Heads.imaginaryUnit] using h.1.1,
+      fun g hg => (List.mem_cons.1 hg).elim (fun e => e ▸ rfl) (h.1.2 g)⟩, fun E hE => h.2 E fun g hg => hE g (List.mem_cons_of_mem _ hg)⟩
+  have h1 := hc _ (List.mem_cons_self ..)
+  have h2 := hc _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))
+  refine List.forall_mem_cons.2 ⟨h1, List.forall_mem_cons.2 ⟨h2.imp_right fun h2 => ?_, by simp⟩⟩
+  have h3 := (off_cut_of_offCutComplex (hE Heads.offCutComplex (List.mem_cons_self ..) _ rfl) h2).2
+  simp only [evalWithPowers, (InterpretationLaws.complexWithHeads E).pow.pow_two, Int.cast_one, Int.cast_ofNat] at h3
+  exact ⟨⟨trivial, trivial⟩, h3⟩
+
+/-- For `b = 0` and `c a = 2 i` the integrand and the conditions have a value, but the cut that is left out is everything. -/
+theorem rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting_not_holds_complex : ¬CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting.heads rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting .complex := by
+  intro h
+  obtain ⟨E', hE'⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let E : HeadInterpretation ℂ := { E' with fnDefined := fun _ _ => True }
+  have hE : E.Admits HeadSemantics.complex rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting.heads := hE'
+  have K := (InterpretationLaws.complexWithHeads E).pow
+  obtain ⟨-, hi⟩ := imaginaryUnit_complex (l := rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting.heads) (by simp [rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting.heads]) hE
+  have h0 : (FieldInterpretation.complex.withHeadInterpretation E).toInt? (0 : ℂ) = some 0 :=
+    (FieldInterpretation.toInt?_eq _ _ _).2 (by simp)
+  have h2 : (2 * Complex.I) ^ 2 = -4 := by rw [mul_pow, Complex.I_sq]; norm_num
+  let env : String → ℂ := fun s => if s = "a" then 2 * Complex.I else if s = "c" then 1 else 0
+  have := (h.2 E hE).1 (by simp [rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting]) env (List.forall_mem_cons.2 ⟨?_, List.forall_mem_cons.2 ⟨.inr ?_, by simp⟩⟩) 0 (.of_forall fun v => ?_)
+  · obtain ⟨s, hs⟩ := this.exists
+    have := hs.self_of_nhds
+    simp [rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting, undefinedOnBranchCutsOf, HasValueOffCuts, evalWithPowers, env, Expr.variesWith, Expr.varList, Expr.closed,
+      CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, PrincipalDomain.complex, ArgumentsHaveValuesOffCuts] at this
+    have half : ∀ n : ℤ, (2⁻¹ : ℂ) ≠ n := fun n h => by
+      have h1 : (1 : ℂ) = ((2 * n : ℤ) : ℂ) := by push_cast; rw [← h]; norm_num
+      have h1 : (1 : ℤ) = 2 * n := by exact_mod_cast h1
+      omega
+    rcases this.2 with ⟨n, hn, -⟩ | h3
+    · exact half n ((FieldInterpretation.toInt?_eq _ _ _).1 hn)
+    · rw [K.pow_two, h2] at h3
+      rcases h3 with h3 | ⟨-, n, hn⟩
+      · norm_num [Complex.slitPlane] at h3
+      · exact half n hn
+  all_goals
+    simp [rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, env, Expr.variesWith, Expr.varList, Expr.closed,
+      CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, PrincipalDomain.complex, ArgumentsHaveValuesOffCuts, h0]
+  · exact hi
+  · rw [h2]; norm_num
+  · refine ⟨trivial, ?_⟩
+    rw [K.pow_neg_one]
+    change 1 + ((2 * Complex.I)⁻¹) ^ 2 ∈ Complex.slitPlane
+    rw [inv_pow, h2]
+    exact .inl (by norm_num)
 
 /-- `rubi05_03_06Rule008FunctionTimesBinomialPowerTimesExpOfArctanhRewriting` with `arctan` for `arctanh` in the integrand and `(-1)^(i n/2)` for `(-1)^(n/2)` in the result. -/
 def rubi05_03_06Rule008FunctionTimesBinomialPowerTimesExpOfArctanhRewritingCorrected : CalculusRule := {rubi05_03_06Rule008FunctionTimesBinomialPowerTimesExpOfArctanhRewriting with
