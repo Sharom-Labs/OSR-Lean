@@ -64,6 +64,8 @@ theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_off_all_cuts
     evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
     K.pow_neg_one, intValue?_eq_some_iff, PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff] at bad
 
+/-- With `a = b = c = d = f = m = 1`, `e = 3`, `n = (-1)`, `p = (-2)` and `x = 0`,
+all three bases of the integrand are positive, but `b c - a d = 0` in the result. -/
 theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_complex :
     ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule064ThreeLinearPowersClosedForm.heads rubi01_01_01_03Rule064ThreeLinearPowersClosedForm .complex := by
   intro h
@@ -102,6 +104,8 @@ theorem rubi01_01_01_03Rule065ThreeLinearPowersClosedForm_not_holds_off_all_cuts
     evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
     K.pow_neg_one, intValue?_eq_some_iff, PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff] at bad
 
+/-- With `a = b = c = d = f = m = 1`, `e = 3`, `n = (1 / 2)`, `p = (-7 / 2)` and `x = 0`,
+all three bases of the integrand are positive, but `b c - a d = 0` in the result. -/
 theorem rubi01_01_01_03Rule065ThreeLinearPowersClosedForm_not_holds_complex :
     ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule065ThreeLinearPowersClosedForm.heads rubi01_01_01_03Rule065ThreeLinearPowersClosedForm .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) rubi01_01_01_03Rule065ThreeLinearPowersClosedForm_not_holds_off_all_cuts
 
