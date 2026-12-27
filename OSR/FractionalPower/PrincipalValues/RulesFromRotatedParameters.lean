@@ -60,10 +60,10 @@ theorem cuts_are_thin_of_rotated {r : CalculusRule} {w wF : Weight} {F : Expr} (
   have hex : ∀ s ∈ ex, weightOf ω s = [] ∧ s ≠ r.x ∧ s ∉ r.residualIntegralHoles := fun s hm => by
     simpa [not_or] using List.all_eq_true.1 hex s hm
   have hu : ChangesOnlyHoles env r.x r.residualIntegralHoles fun v => Function.update env r.x v := fun _ _ _ => rfl
-  obtain ⟨δ, hC', hF', hG'⟩ := ((eventually_conditions_rotated (fun s hm => (hex s hm).1) hc hC).and
+  obtain ⟨δ, hC', hF', hG'⟩ := ((eventually_conditions_rotated hc hC).and
     ((eventually_rotated_eq hC hu (fun _ => rfl) hex hd hF).and
       (eventually_rotated_eq hC hu (fun h => absurd h (by simp)) hex hd hb))).exists
-  simp only [rotateParameters_update] at hF' hG'
+  simp only [rotateParameters_update (not_exponentialBase_of_canBeRotated hF _ (.head _))] at hF' hG'
   have hr := rotation_ne_zero δ ((weightOf ω r.x).val env)
   have h1 := h _ hC' (t * rotation δ ((weightOf ω r.x).val env)) ((eventually_nhds_mul_iff hr).2
     (by filter_upwards [hd, hF'] with v h h' using h'.2.1 trivial h))

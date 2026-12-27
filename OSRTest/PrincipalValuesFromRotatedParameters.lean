@@ -1,9 +1,10 @@
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsLinearPowersBesideQuadraticRootsByExpansion
+import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsLinearPowersBesideQuadraticRootsByReduction
 
 /-!
-Rotated parameters: what the check accepts and refuses, what it reads from the conditions, and a rule that is true in the old
-statement but not with principal values.
+Rotated parameters: what the check accepts and refuses, what it reads from the conditions, and six rules that are true
+in the old statement but not with principal values.
 -/
 
 namespace OSRTest.PrincipalValuesFromRotatedParameters
@@ -62,40 +63,61 @@ example : a.isPositiveIn [.gt (.app2 .mul a (.pow b (.int 2))) (.int 0)] = false
 /-- `a b/b` is 0 for `b = 0`. -/
 example : (ratio (.app2 .mul a b) b).isPositiveIn [.gt a (.int 0)] = false := by decide
 
-/-! ## A rule that needs another condition
+/-! ## Six rules that need another condition
 
-Rule 122 of section 1.1.2.8 has the condition `n ∉ ℤ` or `d = 0`, and that `c ^ (n + 1/2)` is defined.  In the old statement the second
-one keeps `c` off the cut.  With principal values it says nothing for `c = -1`, `d = 0`, and the integrand of the residual integral has
-`√(c + d x)`, which has no value there. -/
+Rules 114 to 116 and 122 to 124 of section 1.1.2.8 have the condition `n ∉ ℤ` or `d = 0`, and that a half-integer power of `c` is
+defined.  In the old statement the second one keeps `c` off the cut.  With principal values it says nothing for `c = -1`, `d = 0`, and the
+integrand of the residual integral has `√(c + d x)`, which has no value there. -/
 
-theorem rule122_not_holds_with_principal_values :
-    ¬ rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.HoldsWithPrincipalValuesWithHeads
-      rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads .complex := by
-  intro h
-  let env : String → ℂ := fun s => if s = "a" then 1 else if s = "c" then -1 else 0
-  have h1 := (h.2 FieldInterpretation.complex.ext (by
-    simp [HeadInterpretation.Admits, rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads])).2.2
-  have two : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by norm_num)
-  have h2 := h1 env (by
-    intro c hc
-    simp only [rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers, List.mem_cons,
-      List.not_mem_nil, or_false] at hc
-    rcases hc with rfl | rfl
-    · exact .inr ⟨trivial, trivial, by simp [evalWithPowers, env]⟩
-    · simp [ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, env, Expr.variesWith, Expr.varList, Expr.closed,
-        PrincipalDomain.complex]) 1 (by
-    filter_upwards [eventually_ne_nhds one_ne_zero] with v hv
-    simp [rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers,
-      rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion, undefinedAtZerosOf, undefinedOnBranchCutsOf,
-      HasValueOffCuts, evalWithPowers, env, hv, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables]
-    refine ⟨.inr ⟨by norm_num, 0, by simp⟩, ⟨two, .inl Complex.one_mem_slitPlane⟩, .inl ?_⟩
-    change ¬ (1 : ℂ) ^ (2⁻¹ : ℂ) = 0
-    simp)
-  have h3 := (h2.1 _ (List.mem_cons_self ..)).self_of_nhds
-  -- the value of `√(c + d x)` at 1
-  have h4 : FieldInterpretation.complex.rootDefined (-1 + 0 * 1) 2 := h3.2.1.1.2.2.2
-  rcases h4.2 with h | h
+/-- `a = e = 1`, `c = -1`, and 0 for the other parameters. -/
+private def sample : String → ℂ := fun s => if s = "a" ∨ s = "e" then 1 else if s = "c" then -1 else 0
+
+private theorem root_not_defined : ¬ FieldInterpretation.complex.rootDefined (-1 + 0 * 1) 2 := by
+  rintro ⟨-, h | h⟩
   · norm_num [Complex.mem_slitPlane_iff] at h
   · norm_num at h
+
+/-- Refute the rule `r`, which is `s` with other conditions, at the point 1 for the parameters `sample`; `h` proves that the root is defined
+from the value of the first residual integrand. -/
+local macro "refute" r:ident s:ident h:term : tactic => `(tactic| (
+  intro hr
+  have h1 := (hr.2 FieldInterpretation.complex.ext (by simp [HeadInterpretation.Admits, $(Lean.mkIdent (r.getId ++ `heads)):ident])).2.2
+  have two : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by norm_num)
+  have one : FieldInterpretation.complex.root 1 2 ≠ 0 := by change (1 : ℂ) ^ (2⁻¹ : ℂ) ≠ 0; simp
+  have hdef : ∀ u : ℂ, u ≠ 0 → (PowerExtension.complexWithHeads FieldInterpretation.complex.ext).powDefined u 0 :=
+    fun u hu => .inr ⟨hu, 0, by simp⟩
+  have h2 := h1 sample (by
+    simp [$r:ident, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, sample, Expr.variesWith, Expr.varList, Expr.closed,
+      PrincipalDomain.complex]) 1 (by
+    filter_upwards [eventually_ne_nhds one_ne_zero] with v hv
+    simp [$r:ident, $s:ident, undefinedAtZerosOf, undefinedOnBranchCutsOf, HasValueOffCuts, evalWithPowers, sample, hv, Expr.variesWith,
+      Expr.varList, CalculusRule.varyingVariables, hdef, PrincipalDomain.complex]
+    first | done | exact ⟨⟨two, .inl Complex.one_mem_slitPlane⟩, .inl one⟩ | exact ⟨two, .inl Complex.one_mem_slitPlane⟩)
+  have h3 := (h2.1 _ (List.mem_cons_self ..)).self_of_nhds
+  exact root_not_defined ($h h3)))
+
+theorem rule114_not_holds_with_principal_values :
+    ¬ rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.HoldsWithPrincipalValuesWithHeads rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads .complex := by
+  refute rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansion (fun h => h.2.1.1.2.2.2)
+
+theorem rule115_not_holds_with_principal_values :
+    ¬ rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.HoldsWithPrincipalValuesWithHeads rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.heads .complex := by
+  refute rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansion (fun h => h.2.1.1.2.2.2)
+
+theorem rule116_not_holds_with_principal_values :
+    ¬ rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers.HoldsWithPrincipalValuesWithHeads rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers.heads .complex := by
+  refute rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReduction (fun h => h.1.2.1.1.2.2)
+
+theorem rule122_not_holds_with_principal_values :
+    ¬ rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.HoldsWithPrincipalValuesWithHeads rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads .complex := by
+  refute rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion (fun h => h.2.1.1.2.2.2)
+
+theorem rule123_not_holds_with_principal_values :
+    ¬ rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.HoldsWithPrincipalValuesWithHeads rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.heads .complex := by
+  refute rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansion (fun h => h.2.1.1.2.2.2)
+
+theorem rule124_not_holds_with_principal_values :
+    ¬ rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers.HoldsWithPrincipalValuesWithHeads rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers.heads .complex := by
+  refute rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReduction (fun h => h.1.2.1.1.2.2)
 
 end OSRTest.PrincipalValuesFromRotatedParameters

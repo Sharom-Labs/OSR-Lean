@@ -24,10 +24,16 @@ abbrev Weight := List (List String × ℤ)
 
 namespace Weight
 
+/-- The name of `i` in a weight: with the weight `k i` a parameter is multiplied by the positive number `exp(δ k)`. -/
+def unit : String := "#i"
+
+/-- The value of a name in a weight. -/
+noncomputable def atom (σ : String → ℂ) (s : String) : ℂ := if s = unit then Complex.I else σ s
+
 /-- The value of a weight. -/
 noncomputable def val (σ : String → ℂ) : Weight → ℂ
   | [] => 0
-  | (m, c) :: w => c * (m.map σ).prod + val σ w
+  | (m, c) :: w => c * (m.map (atom σ)).prod + val σ w
 
 /-- Add `c m`. -/
 def insert (m : List String) (c : ℤ) : Weight → Weight
@@ -57,14 +63,14 @@ def mulDiv? (n d : ℤ) : Weight → Option Weight
 
 variable (σ : String → ℂ)
 
-theorem val_insert (m : List String) (c : ℤ) (w : Weight) : (insert m c w).val σ = c * (m.map σ).prod + w.val σ := by
+theorem val_insert (m : List String) (c : ℤ) (w : Weight) : (insert m c w).val σ = c * (m.map (atom σ)).prod + w.val σ := by
   induction w with
   | nil => unfold insert; split <;> simp_all [val]
   | cons q w ih =>
     unfold insert
     split_ifs with h h0
     · have : (c : ℂ) + q.2 = 0 := by exact_mod_cast h0
-      subst h; simp only [val]; linear_combination -(q.1.map σ).prod * this
+      subst h; simp only [val]; linear_combination -(q.1.map (atom σ)).prod * this
     · subst h; simp only [val]; push_cast; ring
     · simp only [val, ih]; ring
 
@@ -78,7 +84,7 @@ theorem val_mul (u v : Weight) : (mul u v).val σ = u.val σ * v.val σ := by
   | nil => simp [mul, val]
   | cons q v ih =>
     have h : ∀ (u : Weight) (r : Weight), ((u.map fun p => (p.1 ++ q.1, p.2 * q.2)).foldr (fun p r => insert p.1 p.2 r) r).val σ =
-        u.val σ * (q.2 * (q.1.map σ).prod) + r.val σ := fun u r => by
+        u.val σ * (q.2 * (q.1.map (atom σ)).prod) + r.val σ := fun u r => by
       induction u with
       | nil => simp [val]
       | cons p u ih => simp only [List.map_cons, List.foldr_cons, val_insert, ih, val, List.map_append, List.prod_append]; push_cast; ring
@@ -106,7 +112,7 @@ end Weight
 /-- An exponent as a weight and its denominator, in the exponents `ex`. -/
 def _root_.OSR.Expr.exponent? (ex : List String) : Expr → Option (Weight × ℤ)
   | .int k => some ([([], k)], 1)
-  | .var s => if ex.contains s then some ([([s], 1)], 1) else none
+  | .var s => if ex.contains s && s != Weight.unit then some ([([s], 1)], 1) else none
   | .app1 .neg a => a.exponent? ex |>.map fun p => (Weight.addMul [] (-1) p.1, p.2)
   | .app2 .add a b => a.exponent? ex |>.bind fun p => b.exponent? ex |>.map fun q =>
       (Weight.addMul (Weight.addMul [] q.2 p.1) p.2 q.1, p.2 * q.2)
@@ -131,25 +137,56 @@ def _root_.OSR.Expr.signedIntegerLiteral? : Expr → Option ℤ
 /-- The weight of a parameter. -/
 def weightOf (ω : List (String × Weight)) (s : String) : Weight := (ω.lookup s).getD []
 
+/-- `F` is the base of exponentials `F ^ u`, marked with the weight `k e`: its logarithm is multiplied by `exp(-δ k)`, which takes `F` off
+the cut, and the exponents have the weight `k i`. -/
+def _root_.OSR.Expr.exponentialBase? (ω : List (String × Weight)) : Expr → Option ℤ
+  | .var s => match weightOf ω s with
+    | [(["#e"], k)] => if 0 < k then some k else none
+    | _ => none
+  | _ => none
+
 /-- The weight of an expression, if the terms of every sum have the same weight. -/
 def _root_.OSR.Expr.weight? (V ex : List String) (ω : List (String × Weight)) : Expr → Option Weight
-  | .var s => some (weightOf ω s)
+  | .var s => if ((Expr.var s).exponentialBase? ω).isSome then none else some (weightOf ω s)
   | .int _ | .const _ | .nil => some []
   | .cons a b => if a.weight? V ex ω = some [] ∧ b.weight? V ex ω = some [] then some [] else none
   | .app1 .neg a => a.weight? V ex ω
+  | .app1 .ln a => match a.exponentialBase? ω with
+    | some k => some [([Weight.unit], -k)]
+    | none => if a.weight? V ex ω = some [] then some [] else none
   | .app1 _ a | .head _ a | .fn _ a => if a.weight? V ex ω = some [] then some [] else none
   | .app2 .add a b | .app2 .sub a b => a.weight? V ex ω |>.bind fun u => b.weight? V ex ω |>.bind fun v =>
       if b.isZeroTerm then some u else if a.isZeroTerm then some v else if Weight.addMul u (-1) v = [] then some u else none
   | .app2 .mul a b => a.weight? V ex ω |>.bind fun u => b.weight? V ex ω |>.map fun v => Weight.addMul u 1 v
   | .app2 .div a b => a.weight? V ex ω |>.bind fun u => b.weight? V ex ω |>.map fun v => Weight.addMul u (-1) v
   | .app2 .root a b => if b = .int 2 then a.weight? V ex ω |>.bind fun u => u.integer?.bind fun n => Weight.mulDiv? n 2 [([], 1)] else none
-  | .pow a p => a.weight? V ex ω |>.bind fun u =>
+  | .pow a p => match a.exponentialBase? ω with
+    | some k => if p.closed = false ∧ p.weight? V ex ω = some [([Weight.unit], k)] then some [] else none
+    | none => a.weight? V ex ω |>.bind fun u =>
       match p.signedIntegerLiteral? with
       | some k => some (Weight.addMul [] k u)
       | none => if p.weight? V ex ω = some [] then
           (if u = [] then some [] else u.integer?.bind fun n => p.exponent? ex |>.bind fun q => Weight.mulDiv? n q.2 q.1) else none
   | .bind s x b a => if (Expr.bind s x b a).hasNoConstantBases V && (Expr.bind s x b a).varList.all fun s => weightOf ω s = []
       then some [] else none
+
+theorem exists_of_exponentialBase? {ω : List (String × Weight)} {a : Expr} {k : ℤ} (h : a.exponentialBase? ω = some k) :
+    0 < k ∧ ∃ s, a = .var s := by
+  unfold Expr.exponentialBase? at h
+  split at h
+  · split at h
+    · split at h
+      · rename_i hk
+        obtain rfl := Option.some.inj h
+        exact ⟨hk, _, rfl⟩
+      · cases h
+    · cases h
+  · cases h
+
+theorem weight?_of_exponentialBase? {V ex : List String} {ω : List (String × Weight)} {a : Expr} {k : ℤ}
+    (h : a.exponentialBase? ω = some k) : a.weight? V ex ω = none := by
+  obtain ⟨-, s, rfl⟩ := exists_of_exponentialBase? h
+  simp [Expr.weight?, h]
 
 /-! ## The rotation -/
 
@@ -190,6 +227,30 @@ private theorem log_mul_rotation {u : ℂ} {n : ℤ} (hu : u ≠ 0) (h : Rotates
 
 theorem mul_rotation_mem_slitPlane {u : ℂ} {n : ℤ} (hu : u ≠ 0) (h : RotatesOffCut δ n u) : u * rotation δ n ∈ Complex.slitPlane :=
   (log_mul_rotation hu h).2
+
+/-- `exp(-δ k)`, for the logarithm of a base of exponentials. -/
+theorem rotation_neg_unit (δ : ℝ) (k : ℤ) : rotation δ (-(k * Complex.I)) = (Real.exp (-(δ * k)) : ℝ) := by
+  rw [rotation, Complex.ofReal_exp]
+  congr 1
+  push_cast
+  linear_combination (δ : ℂ) * k * Complex.I_mul_I
+
+/-- The logarithm of `F ^ exp(-δ k)`, which is off the cut. -/
+theorem log_cpow_rotation {k : ℤ} (hδ : 0 < δ) (hk : 0 < k) {u : ℂ} (hu : u ≠ 0) :
+    Complex.log (u ^ rotation δ (-(k * Complex.I))) = Complex.log u * rotation δ (-(k * Complex.I)) ∧
+      u ^ rotation δ (-(k * Complex.I)) ∈ Complex.slitPlane := by
+  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+  have h0 := Real.exp_pos (-(δ * k))
+  have h1 : Real.exp (-(δ * k)) < 1 := Real.exp_lt_one_iff.2 (by have := mul_pos hδ hk'; linarith)
+  have him : (Complex.log u * rotation δ (-(k * Complex.I))).im = u.arg * Real.exp (-(δ * k)) := by
+    rw [rotation_neg_unit, Complex.im_mul_ofReal, Complex.log_im]
+  have hlo : -Real.pi < u.arg * Real.exp (-(δ * k)) := by nlinarith [Complex.neg_pi_lt_arg u, Real.pi_pos]
+  have hhi : u.arg * Real.exp (-(δ * k)) < Real.pi := by nlinarith [Complex.arg_le_pi u, Real.pi_pos]
+  have hl : Complex.log (u ^ rotation δ (-(k * Complex.I))) = Complex.log u * rotation δ (-(k * Complex.I)) := by
+    rw [Complex.cpow_def_of_ne_zero hu, Complex.log_exp (by rw [him]; exact hlo) (by rw [him]; exact hhi.le)]
+  refine ⟨hl, Complex.mem_slitPlane_iff_arg.2 ⟨?_, ?_⟩⟩
+  · rw [← Complex.log_im, hl, him]; exact hhi.ne
+  · rw [Complex.cpow_def_of_ne_zero hu]; exact Complex.exp_ne_zero _
 
 theorem mul_rotation_cpow {u : ℂ} {n : ℤ} (hu : u ≠ 0) (h : RotatesOffCut δ n u) (p : ℂ) :
     (u * rotation δ n) ^ p = u ^ p * rotation δ (n * p) := by

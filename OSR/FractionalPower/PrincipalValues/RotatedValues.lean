@@ -21,9 +21,11 @@ variable (E : HeadInterpretation ℂ)
 local notation "J" => FieldInterpretation.complex.withHeadInterpretation E
 local notation "Q" => PowerExtension.complexWithHeads E
 
-/-- Every parameter `s` times `exp(-(δ W s) I)`. -/
+/-- Every parameter `s` times `exp(-(δ W s) I)`, and the bases of exponentials to the power `exp(-δ k)`. -/
 noncomputable def rotateParameters (δ : ℝ) (ω : List (String × Weight)) (σ ρ : String → ℂ) : String → ℂ :=
-  fun s => ρ s * rotation δ ((weightOf ω s).val σ)
+  fun s => match (Expr.var s).exponentialBase? ω with
+    | some k => ρ s ^ rotation δ (-(k * Complex.I))
+    | none => ρ s * rotation δ ((weightOf ω s).val σ)
 
 /-- The integer weight of a base. -/
 def _root_.OSR.Expr.integerWeight? (V ex : List String) (ω : List (String × Weight)) (a : Expr) : Option ℤ :=
@@ -56,7 +58,8 @@ theorem exists_eval_eq_of_exponent? {ex : List String} {σ ρ : String → ℂ} 
     split at h
     · rename_i hs
       obtain rfl := Option.some.inj h
-      simp [Weight.val, evalWithPowers, hσ s (by simpa using hs)]
+      simp only [Bool.and_eq_true, bne_iff_ne, List.contains_iff_mem] at hs
+      simp [Weight.val, Weight.atom, evalWithPowers, hσ s hs.1, hs.2]
     · cases h
   | app1 o a ih =>
     intro q h
@@ -131,7 +134,8 @@ variable {δ : ℝ} {V ex : List String} {ω : List (String × Weight)} {σ ρ :
 local notation "ϱ" => rotateParameters δ ω σ ρ
 
 /-- The value for rotated parameters, and the two domains. -/
-theorem rotated_value_and_domain (hω : ∀ s ∈ ex, weightOf ω s = []) (hσ : ∀ s ∈ ex, ρ s = σ s) (e : Expr) : ∀ {w : Weight},
+theorem rotated_value_and_domain (hδ : 0 < δ)
+    (hV : ∀ s ∈ V, (Expr.var s).exponentialBase? ω = none) (hσ : ∀ s ∈ ex, ρ s = σ s) (e : Expr) : ∀ {w : Weight},
     e.weight? V ex ω = some w → (∀ q ∈ e.branchedParts, RotatesOff E false δ V ex ω ρ q) →
     (evalWithPowers J Q ϱ e = evalWithPowers J Q ρ e * rotation δ (w.val σ)) ∧
     (evalArgumentsWithPowers J Q ϱ e = evalArgumentsWithPowers J Q ρ e) ∧
@@ -145,8 +149,13 @@ theorem rotated_value_and_domain (hω : ∀ s ∈ ex, weightOf ω s = []) (hσ :
   induction e with
   | var s =>
     intro w hw _
+    simp only [Expr.weight?] at hw
+    split at hw
+    · cases hw
+    rename_i hs
+    simp only [Option.not_isSome_iff_eq_none] at hs
     obtain rfl := Option.some.inj hw
-    exact ⟨rfl, rfl, fun _ => ⟨fun _ => trivial, id⟩, fun _ => ⟨fun _ => trivial, id⟩⟩
+    exact ⟨by simp only [evalWithPowers, rotateParameters, hs], rfl, fun _ => ⟨fun _ => trivial, id⟩, fun _ => ⟨fun _ => trivial, id⟩⟩
   | int | const =>
     intro w hw _
     obtain rfl := Option.some.inj hw
@@ -176,7 +185,27 @@ theorem rotated_value_and_domain (hω : ∀ s ∈ ex, weightOf ω s = []) (hσ :
     · subst ho
       obtain ⟨a1, -, a3, a4⟩ := ih (by simpa only [Expr.weight?] using hw) hq
       exact ⟨by simp only [evalWithPowers, a1, neg_mul], rfl, fun h => ⟨(a3 h).1, id⟩, fun h => ⟨(a4 h).1, id⟩⟩
-    · have hw : (if a.weight? V ex ω = some [] then some [] else none) = some w := by cases o <;> first | exact hw | exact absurd rfl ho
+    · by_cases hl : ∃ k, o = .ln ∧ a.exponentialBase? ω = some k
+      · obtain ⟨k, rfl, hk⟩ := hl
+        simp only [Expr.weight?, hk] at hw
+        obtain rfl := Option.some.inj hw
+        obtain ⟨hk0, s, rfl⟩ := exists_of_exponentialBase? hk
+        have he : ϱ s = ρ s ^ rotation δ (-(k * Complex.I)) := by simp only [rotateParameters, hk]
+        have hz : ϱ s ≠ 0 ↔ ρ s ≠ 0 := by rw [he, Ne, Complex.cpow_eq_zero_iff]; simp [rotation_ne_zero]
+        refine ⟨?_, rfl, fun _ => ⟨fun h => ⟨trivial, hz.2 h.2⟩, id⟩, fun _ => ⟨fun h => ⟨trivial, hz.1 h.2⟩, id⟩⟩
+        change Complex.log (ϱ s) = Complex.log (ρ s) * _
+        have hval : Weight.val σ [([Weight.unit], -k)] = -(k * Complex.I) := by simp [Weight.val, Weight.atom]
+        rw [hval, he]
+        by_cases h0 : ρ s = 0
+        · rw [h0, Complex.zero_cpow (rotation_ne_zero _ _), Complex.log_zero, zero_mul]
+        · exact (log_cpow_rotation hδ hk0 h0).1
+      have hw : (if a.weight? V ex ω = some [] then some [] else none) = some w := by
+        cases o <;> first
+          | exact hw
+          | exact absurd rfl ho
+          | (cases hk : a.exponentialBase? ω with
+              | some k => exact absurd ⟨k, rfl, hk⟩ hl
+              | none => simpa only [Expr.weight?, hk] using hw)
       split at hw
       · rename_i ha
         obtain rfl := Option.some.inj hw
@@ -211,7 +240,7 @@ theorem rotated_value_and_domain (hω : ∀ s ∈ ex, weightOf ω s = []) (hσ :
       obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 h
       obtain ⟨⟨c1, c2⟩, c3, c4⟩ := evalWithPowers_and_definedWithPowers_congr J Q (Expr.bind s x b a) (ρ := ϱ) (ρ' := ρ) fun n hn => by
         have := of_decide_eq_true (List.all_eq_true.1 h2 n hn)
-        simp only [rotateParameters, this, hr0]
+        simp only [rotateParameters, Expr.exponentialBase?, this, hr0]
       have L := PrincipalValueLaws.complexWithHeads E
       exact ⟨by rw [hr0]; exact c1, c2, fun _ => ⟨fun h => c3.2 (definedWithPowers_of_hasValueOffCuts L h1 h), id⟩,
         fun _ => ⟨fun h => hasValueOffCuts_of_definedWithPowers L V (c3.1 h), id⟩⟩
@@ -328,7 +357,53 @@ theorem rotated_value_and_domain (hω : ∀ s ∈ ex, weightOf ω s = []) (hσ :
         simp only [evalWithPowers, a1, b1, div_eq_mul_inv, mul_inv]; ring
   | pow a p iha ihp =>
     intro w hw hq
-    simp only [Expr.weight?] at hw
+    cases hb : a.exponentialBase? ω with
+    | some k =>
+      simp only [Expr.weight?, hb] at hw
+      split at hw
+      swap
+      · cases hw
+      rename_i hp
+      obtain rfl := Option.some.inj hw
+      obtain ⟨hk0, s, rfl⟩ := exists_of_exponentialBase? hb
+      have he : ϱ s = ρ s ^ rotation δ (-(k * Complex.I)) := by simp only [rotateParameters, hb]
+      have hz : ϱ s ≠ 0 ↔ ρ s ≠ 0 := by rw [he, Ne, Complex.cpow_eq_zero_iff]; simp [rotation_ne_zero]
+      have mp : ∀ q ∈ p.branchedParts, q ∈ (Expr.pow (.var s) p).branchedParts := fun q h =>
+        List.mem_append_right _ (List.mem_append_right _ h)
+      obtain ⟨p1, -, p3, p4⟩ := ihp hp.2 fun q h => hq q (mp q h)
+      have hval : Weight.val σ [([Weight.unit], k)] = k * Complex.I := by simp [Weight.val, Weight.atom]
+      rw [hval] at p1
+      have hva : (Expr.var s).variesWith V = false := by
+        rw [Bool.eq_false_iff]
+        intro h
+        have : s ∈ V := by simpa [Expr.variesWith, Expr.varList] using h
+        exact absurd (hV s this) (by simp [hb])
+      refine ⟨?_, rfl, fun h => ⟨fun hd => ?_, id⟩, fun h => ⟨fun hd => ?_, id⟩⟩
+      · change ϱ s ^ evalWithPowers J Q ϱ p = ρ s ^ evalWithPowers J Q ρ p * _
+        rw [hr0, p1, he]
+        have hr : rotation δ (-(k * Complex.I)) * rotation δ (k * Complex.I) = 1 := by rw [← rotation_add, neg_add_cancel, rotation_zero]
+        by_cases h0 : ρ s = 0
+        · rw [h0, Complex.zero_cpow (rotation_ne_zero _ _)]
+          by_cases hp0 : evalWithPowers J Q ρ p = 0
+          · rw [hp0, zero_mul]
+          · rw [Complex.zero_cpow hp0, Complex.zero_cpow (mul_ne_zero hp0 (rotation_ne_zero _ _))]
+        · rw [Complex.cpow_def_of_ne_zero (he ▸ hz.2 h0), (log_cpow_rotation hδ hk0 h0).1, Complex.cpow_def_of_ne_zero h0]
+          congr 1
+          linear_combination Complex.log (ρ s) * evalWithPowers J Q ρ p * hr
+      · simp only [HasValueOffCuts, hva] at hd
+        refine ⟨trivial, (p3 fun q hq => h q (mp q hq)).1 hd.2.1, .inr (.inl ?_)⟩
+        rcases hd.2.2 with hc | hc
+        · exact absurd hc.1 (by simp [hp.1])
+        · change ϱ s ∈ Complex.slitPlane
+          rw [he]; exact (log_cpow_rotation hδ hk0 hc).2
+      · simp only [HasValueOffCuts, hva]
+        refine ⟨trivial, (p4 fun q hq => h q (mp q hq)).1 hd.2.1, .inr (hz.1 ?_)⟩
+        rcases hd.2.2 with hc | hc | hc
+        · exact absurd hc.1 (by simp [hp.1])
+        · exact Complex.slitPlane_ne_zero hc
+        · exact hc.1
+    | none =>
+    simp only [Expr.weight?, hb] at hw
     obtain ⟨u, hu, hw⟩ := Option.bind_eq_some_iff.1 hw
     have ma : ∀ q ∈ a.branchedParts, q ∈ (Expr.pow a p).branchedParts := fun q h =>
       List.mem_append_right _ (List.mem_append_left _ h)

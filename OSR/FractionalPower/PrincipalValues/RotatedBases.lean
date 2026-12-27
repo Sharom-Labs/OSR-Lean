@@ -45,7 +45,7 @@ def _root_.OSR.Expr.isIntegerExponent (cs : List Condition) (varying : List Stri
 def _root_.OSR.Expr.movesOff (strict : Bool) (cs : List Condition) (x : String) (holes ex : List String) (ω : List (String × Weight))
     (parts : List Expr) : Expr → Bool
   | .app2 .root a b => (Expr.app2 .root a b).baseMovesOff strict cs x holes ex ω parts a
-  | .pow a p => p.isIntegerExponent cs (x :: holes) || (Expr.pow a p).baseMovesOff strict cs x holes ex ω parts a
+  | .pow a p => ((a.exponentialBase? ω).isSome && !a.variesWith (x :: holes)) || p.isIntegerExponent cs (x :: holes) || (Expr.pow a p).baseMovesOff strict cs x holes ex ω parts a
   | _ => true
 
 section
@@ -205,7 +205,12 @@ theorem eventually_rotates_off {strict : Bool} {cs : List Condition} (hC : ∀ c
           exact ⟨(const a n hv h).mono fun _ h => h.mono fun _ h m hm => .inr (huniq hm ▸ h), .of_forall fun _ => .inr (.inl hv)⟩
   · rename_i a p
     rcases Bool.or_eq_true_iff.1 hq with hk | hq
-    · have hk := exists_integer_of_changesOnlyHoles hC hρ hk
+    · rcases Bool.or_eq_true_iff.1 hk with hk | hk
+      · simp only [Bool.and_eq_true, Bool.not_eq_true'] at hk
+        obtain ⟨k, hb⟩ := Option.isSome_iff_exists.1 hk.1
+        exact ⟨.of_forall fun _ => .of_forall fun _ => .inr fun m hm => by simp [Expr.integerWeight?, weight?_of_exponentialBase? hb] at hm,
+          .of_forall fun _ => .inr (.inl hk.2)⟩
+      have hk := exists_integer_of_changesOnlyHoles hC hρ hk
       exact ⟨.of_forall fun _ => .of_forall fun v => .inl (hk v), .of_forall fun v => .inr (.inr (.inr (hk v)))⟩
     unfold Expr.baseMovesOff at hq
     split at hq
