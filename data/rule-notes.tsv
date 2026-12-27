@@ -23476,3 +23476,5 @@ integration.rubi04_03_02_01Rule051TwoPowersOfLinearInTanReductionWithWrittenDivi
 integration.rubi04_03_02_01Rule055PowerOfLinearInTanOverLinearInTanExpansionWithWrittenDivisors	conditions: At x = 0 with angle π/6, take all coefficients to be 1 and both powers to have exponent 2. Over ℂ, c = 1 and d = i still gives a defined source quotient at the same angle, but c²+d² in the written divisor becomes zero.
 integration.rubi04_03_02_01Rule057PowerOfLinearInTanTimesPowerOfOneOverTanRewritingWithWrittenDivisors	=6726
 integration.rubi04_03_02_01Rule058PowerOfLinearInCotTimesPowerOfOneOverCotRewritingWithWrittenDivisors	=6726
+integration.rubi01_02_02_02Rule003XPowerTimesQuarticPowerReductionWithFewerSelectionTests	conditions: All variables equal to 1 give a defined input and satisfy the stated divisors, while RUBI requires p not to be an integer.
+integration.rubi01_02_02_03Version4_16Rule032QuarticTrinomialPowerOverQuadraticBinomialExpansionWithFewerSelectionTests	conditions: At p = −1/2 with all other variables equal to 1, the input is defined and the original test p + 1/2 > 0 fails.
