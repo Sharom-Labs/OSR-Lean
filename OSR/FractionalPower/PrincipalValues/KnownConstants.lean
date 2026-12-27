@@ -45,7 +45,7 @@ def insertFactor (a : Expr) (k : ℤ) : List (Expr × ℤ) → List (Expr × ℤ
 def mulFactors (j : ℤ) (m l : List (Expr × ℤ)) : List (Expr × ℤ) := m.foldr (fun q r => insertFactor q.1 (j * q.2) r) l
 
 /-- The sign (`true` for +) and the factors of a product, without the size of its number. -/
-def _root_.OSR.Expr.factors : Expr → Option (Bool × List (Expr × ℤ))
+def _root_.OSR.Expr.signedFactors : Expr → Option (Bool × List (Expr × ℤ))
   | .int k => if k = 0 then none else some (decide (0 < k), [])
   | .app1 .neg a => a.factors.map fun m => (!m.1, m.2)
   | .app2 .mul a b => a.factors.bind fun m => b.factors.map fun n => (m.1 == n.1, mulFactors 1 n.2 m.2)
@@ -205,7 +205,7 @@ theorem exists_eq_mul_factorsVal : ∀ (a : Expr) {m : Bool × List (Expr × ℤ
   induction a with
   | int k =>
     intro m h _
-    simp only [Expr.factors] at h
+    simp only [Expr.signedFactors] at h
     split at h
     · cases h
     · rename_i hk
@@ -248,7 +248,7 @@ theorem exists_eq_mul_factorsVal : ∀ (a : Expr) {m : Bool × List (Expr × ℤ
     all_goals exact atom h
   | pow a p iha _ =>
     intro m h hm
-    unfold Expr.factors at h
+    unfold Expr.signedFactors at h
     split at h
     case h_5 he =>
       obtain ⟨rfl, rfl⟩ := Expr.pow.inj he
@@ -300,7 +300,7 @@ theorem factorsAreNonzero_of_ne_zero : ∀ (a : Expr) {m : Bool × List (Expr ×
   induction a with
   | int k =>
     intro m h _ q hq
-    simp only [Expr.factors] at h
+    simp only [Expr.signedFactors] at h
     split at h
     · cases h
     · obtain rfl := Option.some.inj h; cases hq
@@ -327,7 +327,7 @@ theorem factorsAreNonzero_of_ne_zero : ∀ (a : Expr) {m : Bool × List (Expr ×
     all_goals exact atom h h0
   | pow a p iha _ =>
     intro m h h0
-    unfold Expr.factors at h
+    unfold Expr.signedFactors at h
     split at h
     case h_5 he =>
       obtain ⟨rfl, rfl⟩ := Expr.pow.inj he

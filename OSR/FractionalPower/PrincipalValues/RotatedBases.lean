@@ -40,7 +40,7 @@ def _root_.OSR.Expr.baseMovesOff (strict : Bool) (cs : List Condition) (x : Stri
 
 /-- The exponent is an integer, by its form or by a condition. -/
 def _root_.OSR.Expr.isIntegerExponent (cs : List Condition) (varying : List String) (p : Expr) : Bool :=
-  p.integerLiteral?.isSome || (!p.variesWith varying && p.isIntegerIf (integersIn cs))
+  p.signedIntegerLiteral?.isSome || (!p.variesWith varying && p.isIntegerIf (integersIn cs))
 
 /-- `Expr.baseMovesOff` for the base of `q`, unless the exponent is an integer. -/
 def _root_.OSR.Expr.movesOff (strict : Bool) (cs : List Condition) (x : String) (holes ex : List String) (ω : List (String × Weight))
@@ -104,7 +104,7 @@ theorem exists_integer_of_isIntegerExponent {cs : List Condition} (hC : ∀ c �
     {V : List String} {p : Expr} (h : p.isIntegerExponent cs V = true) : ∃ k : ℤ, evalWithPowers J Q env p = k := by
   rcases Bool.or_eq_true_iff.1 h with h | h
   · obtain ⟨k, hk⟩ := Option.isSome_iff_exists.1 h
-    exact ⟨k, eval_of_integerLiteral? hk⟩
+    exact ⟨k, eval_of_signedIntegerLiteral? hk⟩
   · exact integer_of_isIntegerIf (integer_of_mem_integersIn hC) p (Bool.and_eq_true_iff.1 h).2
 
 theorem exists_integer_of_changesOnlyHoles {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c)
@@ -112,7 +112,7 @@ theorem exists_integer_of_changesOnlyHoles {cs : List Condition} (hC : ∀ c ∈
     ∃ k : ℤ, evalWithPowers J Q (ρ v) p = k := by
   rcases Bool.or_eq_true_iff.1 h with h' | h'
   · obtain ⟨k, hk⟩ := Option.isSome_iff_exists.1 h'
-    exact ⟨k, eval_of_integerLiteral? hk⟩
+    exact ⟨k, eval_of_signedIntegerLiteral? hk⟩
   · simp only [Bool.and_eq_true, Bool.not_eq_true'] at h'
     rw [eval_eq_of_not_variesWith hρ h'.1]
     exact exists_integer_of_isIntegerExponent hC h

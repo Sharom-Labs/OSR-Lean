@@ -1,0 +1,25 @@
+module
+
+public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules075To077WithPowersOfCosAndSinAndLinearInSinBySubstitution
+
+@[expose] public section
+
+/-!
+# Rules of section 4.1.2.2 with principal values, by rotating the parameters
+
+Each theorem follows from the old theorem of the rule for rotated parameters
+(`holdsWithPrincipalValuesWithHeads_of_rotated`).  The first list has the variables of the exponents, the second the weights.
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi04_01_02_02Rule077SqrtSinOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroDiscriminantRoot_holds_with_principal_values :
+    rubi04_01_02_02Rule077SqrtSinOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroDiscriminantRoot.HoldsWithPrincipalValues .complex :=
+  holdsWithPrincipalValues_of_rotated []
+    [("a", [([], 2)]), ("b", [([], 2)])]
+    rubi04_01_02_02Rule077SqrtSinOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroDiscriminantRoot_holds_complex (by decide)
+
+end OSR.Rubi

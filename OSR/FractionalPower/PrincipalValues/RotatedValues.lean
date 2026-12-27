@@ -117,8 +117,8 @@ theorem eval_of_isZeroTerm {ρ : String → ℂ} {e : Expr} (h : e.isZeroTerm = 
   · simp [evalWithPowers]
   · cases h
 
-theorem eval_of_integerLiteral? {ρ : String → ℂ} {p : Expr} {k : ℤ} (h : p.integerLiteral? = some k) : evalWithPowers J Q ρ p = k := by
-  unfold Expr.integerLiteral? at h
+theorem eval_of_signedIntegerLiteral? {ρ : String → ℂ} {p : Expr} {k : ℤ} (h : p.signedIntegerLiteral? = some k) : evalWithPowers J Q ρ p = k := by
+  unfold Expr.signedIntegerLiteral? at h
   split at h
   · obtain rfl := Option.some.inj h; rfl
   · obtain rfl := Option.some.inj h; simp [evalWithPowers]
@@ -363,12 +363,12 @@ theorem rotated_value_and_domain (hω : ∀ s ∈ ex, weightOf ω s = []) (hσ :
         split
         · exact hpd h0
         · exact h0
-    cases hk : p.integerLiteral? with
+    cases hk : p.signedIntegerLiteral? with
     | some k =>
       rw [hk] at hw
       obtain rfl := Option.some.inj hw
-      refine int k (eval_of_integerLiteral? hk) (eval_of_integerLiteral? hk) (by simp [Weight.val_addMul, Weight.val]) ?_
-      unfold Expr.integerLiteral? at hk
+      refine int k (eval_of_signedIntegerLiteral? hk) (eval_of_signedIntegerLiteral? hk) (by simp [Weight.val_addMul, Weight.val]) ?_
+      unfold Expr.signedIntegerLiteral? at hk
       split at hk
       · exact Iff.rfl
       · exact Iff.rfl
@@ -383,7 +383,7 @@ theorem rotated_value_and_domain (hω : ∀ s ∈ ex, weightOf ω s = []) (hσ :
         have hself : Expr.pow a p ∈ (Expr.pow a p).branchedParts := by
           refine List.mem_append_left _ ?_
           split
-          · rename_i h; cases p <;> simp [Expr.isIntegerLiteral, Expr.integerLiteral?] at h hk
+          · rename_i h; cases p <;> simp [Expr.isIntegerLiteral, Expr.signedIntegerLiteral?] at h hk
           · exact List.mem_singleton_self _
         obtain ⟨n, hn, hwn⟩ : ∃ n, u.integer? = some n ∧ w.val σ = n * evalWithPowers J Q ρ p := by
           split at hw
