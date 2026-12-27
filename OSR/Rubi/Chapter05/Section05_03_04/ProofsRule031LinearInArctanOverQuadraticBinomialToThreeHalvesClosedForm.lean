@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules013To033WithPowersOfQuadraticBinomial
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.ReciprocalQuadratic

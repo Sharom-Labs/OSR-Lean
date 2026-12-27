@@ -1,9 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules128To149WithLogarithmsAndGeneralForms
 import OSR.Toolkit.InverseHyperbolicTangent
 import OSR.Toolkit.LogarithmDerivatives
-import OSR.Toolkit.PowersOfSquares
 import OSR.Toolkit.RealRule
 
 @[expose] public section

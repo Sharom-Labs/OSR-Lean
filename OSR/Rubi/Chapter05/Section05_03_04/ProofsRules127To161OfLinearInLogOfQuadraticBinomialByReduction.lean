@@ -1,11 +1,11 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules121To161WithLogarithmsAndGeneralForms
 public import OSR.Toolkit.LinearCombination
-import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules113To114AndUnreleasedRules154To155OfXPowerAndQuadraticBinomialPowerByParts
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules003To010AndUnreleasedRules150To151OfXPowerAndLinearPowerByParts
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules057To062ByReduction
+import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules113To114AndUnreleasedRules154To155OfXPowerAndQuadraticBinomialPowerByParts
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.CutThinQuadratic
 import OSR.Toolkit.InverseTangentSubstitution

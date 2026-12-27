@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules121To161WithLogarithmsAndGeneralForms
 public import OSR.Toolkit.ArctanSum
 public import OSR.Toolkit.CutResultLaws
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules019To020InClosedForm

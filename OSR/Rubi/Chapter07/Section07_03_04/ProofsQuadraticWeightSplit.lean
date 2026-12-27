@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules083To096WithPowersOfLinearInArccothOrArctanh
 import OSR.Toolkit.LinearCombination
 
 /-! # Splitting one quadratic factor off an inverse-angle weight -/
