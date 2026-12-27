@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(1, str(Path(__file__).resolve().parent.parent))
@@ -438,6 +439,21 @@ class Claims(unittest.TestCase):
         self.assertEqual(claims.find_units("Claim C5.S5_3_7.Proofs9"), ["Chapter05.Section05_03_07.ProofsRules049To051OfLinearPowerByReduction"])
         self.assertEqual(claims.find_units("OSR/Rubi/C5/S5_3_7/Proofs9.lean"), ["Chapter05.Section05_03_07.ProofsRules049To051OfLinearPowerByReduction"])
         self.assertEqual(claims.find_units("C99.S9_9.Proofs1"), ["C99.S9_9.Proofs1"])
+
+    def test_old_name_of_a_split_file(self):
+        parts = ["Chapter01.Section01_01_01_02.ProofsRule001", "Chapter01.Section01_01_01_02.ProofsRule002"]
+        issues = [issue(1, "ann", "Claim C1.S1_1_1_2.Proofs1", 1)]
+        with mock.patch.object(claims, "old_files", lambda: {"C1.S1_1_1_2.Proofs1": parts}):
+            for open_in in ({parts[0]: 2, parts[1]: 3}, {}):   # several could be meant, or nothing is left to do
+                out, actions = claims.sync({}, issues, [], D(2027, 1, 1), set(), set(parts), open_in)
+                self.assertEqual(out, {})
+                self.assertTrue(actions[0].startswith("refuse #1") and all(f"{u} ({open_in.get(u, 0)} open)" in actions[0] for u in parts))
+            out, actions = claims.sync({}, issues, [], D(2027, 1, 1), set(), set(parts), {parts[0]: 2})
+            self.assertEqual(list(out), [parts[0]])
+            self.assertIn("only this one has open rules", actions[0])
+            # a claim that is there keeps its unit
+            held = {parts[1]: claims.Claim(parts[1], "ann", D(2027, 1, 1), 1)}
+            self.assertEqual(claims.sync(held, issues, [], D(2027, 1, 1), set(), set(parts), {parts[0]: 2}), (held, []))
 
     def test_new_variants(self):
         head = "\t".join(layout.COLUMNS) + "\n"
