@@ -250,7 +250,7 @@ private def exponentSampleHeads (E : HeadInterpretation ℂ) : HeadInterpretatio
   { E with fn := fun name args => if name = "u" then args.headD 0 else 1
            fnDefined := fun _ _ => True }
 
-private theorem exponentSampleHeads_admits {E : HeadInterpretation ℂ} {hs : List HeadSemantics}
+private theorem admits_exponentSampleHeads {E : HeadInterpretation ℂ} {hs : List HeadSemantics}
     (hE : E.Admits HeadSemantics.complex hs) : (exponentSampleHeads E).Admits HeadSemantics.complex hs :=
   fun k hk m hm => by cases m <;> exact hE k hk _ hm
 
@@ -270,7 +270,7 @@ theorem rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctio
         .complex ["x"] (Function.update exponentSampleEnv "x" t)
         rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm.body := by
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm_holds_complex.1
-  have hE := exponentSampleHeads_admits hE
+  have hE := admits_exponentSampleHeads hE
   have hD := derivativeHeadHasItsMeaning_complex (by simp [rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctionClosedForm.heads]) hE
   have hdv (f : ℂ → ℂ) (t : ℂ) : E.bind ⟨"calculus1", "diff"⟩ [f] [t] = deriv f t := hD.val f t
   have hdd (f : PartialFunction ℂ) (t : ℂ) : E.bindDefined ⟨"calculus1", "diff"⟩ [f] [t] ↔
@@ -284,11 +284,11 @@ theorem rubi02_03Rule106ExpOfFunctionTimesSumOfFunctionAndDerivativeTimesFunctio
     hD.val, hD.dom, exponentSampleEnv, exponentSampleHeads, FieldInterpretation.withHeadInterpretation, hdv, hdd, FieldInterpretation.complex, log_negative_two_ne_zero]
   exact ⟨⟨-1, by norm_num [intValue?_eq_some_iff]⟩, Or.inl ⟨-1, by norm_num [intValue?_eq_some_iff]⟩⟩
 
-private theorem samplePolynomialConstant (c : ℂ) :
+private theorem sample_polynomial_constant (c : ℂ) :
     Heads.IsPolynomialFunction ⟨fun _ => c, fun _ => True⟩ :=
   ⟨Polynomial.C c, by simp⟩
 
-private theorem samplePolynomialOfFunction (c : ℂ) :
+private theorem sample_polynomial_of_function (c : ℂ) :
     Heads.polynomialOfFunction (fun _ => c) = Polynomial.C c :=
   Heads.polynomialOfFunction_eq (by simp)
 
@@ -302,7 +302,7 @@ theorem rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosed
         .complex ["x"] (Function.update exponentSampleEnv "x" t)
         rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.body := by
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm_holds_complex.1
-  have hE := exponentSampleHeads_admits hE
+  have hE := admits_exponentSampleHeads hE
   have hD := derivativeHeadHasItsMeaning_complex (by simp [rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads]) hE
   have hP := (hE Heads.isPolynomial (by simp [rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads]) _ rfl)
   have hC := (hE Heads.polynomialCoefficient (by simp [rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm.heads]) _ rfl)
@@ -334,7 +334,7 @@ theorem rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosed
         have he := h.choose_spec
         exact congrArg some (by exact_mod_cast he)
       · exact False.elim (by rename_i h; exact h ⟨0, by simp⟩)
-    simp [hp, samplePolynomialConstant, samplePolynomialOfFunction, hn, log_negative_two_ne_zero]
+    simp [hp, sample_polynomial_constant, sample_polynomial_of_function, hn, log_negative_two_ne_zero]
   · simp [rubi02_03Rule107ExpOfPolynomialTimesPolynomialPowerTimesPolynomialClosedForm,
       HasValueOffCuts, ArgumentsHaveValuesOffCuts, Expr.variesWith, Expr.varList, PrincipalDomain.complex,
       evalWithPowers, evalArgumentsWithPowers, Expr.closed, exponentSampleEnv, exponentSampleHeads,
