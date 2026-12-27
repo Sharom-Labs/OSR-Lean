@@ -120,6 +120,105 @@ theorem reduction_of_constants_off_cuts (hs : r.shape = .antiderivRec)
       (List.mem_cons_of_mem _ (List.mem_append_left _ (List.mem_map_of_mem hi))),
     fun Φ hΦ => (h2 Φ hΦ).imp_left fun h => h.mono fun v => definedWithPowers_of_constantsAreOffCuts hK (assignment_eq Φ v) (List.mem_cons_self ..)⟩
 
+/-- The first claim of a rule with a substitution, in the older reading and for these parameters. -/
+theorem substitution_of_constants_off_cuts (hs : r.shape = .antiderivSubst)
+    (h : r.HoldsOnDomain J Q (HasValueOffCuts J Q .complex r.varyingVariables) (ConditionHoldsWithPrincipalValues J Q .complex) r.body)
+    (hK : r.ConstantsAreOffCuts E env) (hc : ∀ c ∈ r.conditions, ConditionHoldsWithPowers J Q env c) (t : ℂ)
+    (hF : ∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (Function.update env r.x v) r.body) :
+    ∀ i ∈ r.integrals, (∀ᶠ v in 𝓝 t, ∀ g, r.substs.lookup i.1 = some g → DefinedWithPowers J Q (Function.update env r.x v) g) ∧
+      ∀ᶠ u in 𝓝 (substitutedValueAtWithPowers J Q env r.substs r.x i.1 t), DefinedWithPowers J Q (Function.update env r.x u) i.2 := by
+  unfold CalculusRule.HoldsOnDomain at h
+  simp only [hs] at h
+  obtain ⟨h1, -⟩ := h env (conditions_hold_with_principal_values hK hc) t (hF.mono fun _ =>
+    hasValueOffCuts_of_definedWithPowers (PrincipalValueLaws.complexWithHeads E) _)
+  exact fun i hi => ⟨(h1 i hi).1.mono fun v hv g hg => definedWithPowers_of_constantsAreOffCuts hK (update_eq v)
+      (List.mem_cons_of_mem _ (List.mem_append_right _ (mem_of_lookup_eq_some hg))) (hv g hg),
+    (h1 i hi).2.mono fun v => definedWithPowers_of_constantsAreOffCuts hK (update_eq v)
+      (List.mem_cons_of_mem _ (List.mem_append_left _ (List.mem_map_of_mem hi)))⟩
+
 end
+
+/-! ## The same from the statement of a rule without cuts and excluded points -/
+
+section
+
+variable {r : CalculusRule} {hs : List HeadSemantics} {E : HeadInterpretation ℂ} {env : String → ℂ}
+
+local notation "J" => FieldInterpretation.complex.withHeadInterpretation E
+local notation "Q" => PowerExtension.complexWithHeads E
+
+theorem holdsOnDomain_body_of_holdsWithPrincipalValuesWithHeads (h : r.HoldsWithPrincipalValuesWithHeads hs .complex)
+    (he : r.excluded = [] ∧ r.offCutComplex = []) (hE : E.Admits HeadSemantics.complex hs) :
+    r.HoldsOnDomain J Q (HasValueOffCuts J Q .complex r.varyingVariables) (ConditionHoldsWithPrincipalValues J Q .complex) r.body := by
+  have := (h.2 E hE).2.2
+  rwa [he.1, he.2] at this
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.antiderivative_at (h : r.HoldsWithPrincipalValuesWithHeads hs .complex)
+    (hr : r.shape = .antideriv ∧ r.excluded = [] ∧ r.offCutComplex = []) (hE : E.Admits HeadSemantics.complex hs) (env : String → ℂ)
+    (hK : r.ConstantsAreOffCuts E env) (hc : ∀ c ∈ r.conditions, ConditionHoldsWithPowers J Q env c) (t : ℂ)
+    (hF : ∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (Function.update env r.x v) r.body) :
+    (∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (Function.update env r.x v) r.result) ∧
+      HasDerivAt (fun v => evalWithPowers J Q (Function.update env r.x v) r.result) (evalWithPowers J Q (Function.update env r.x t) r.body) t :=
+  antiderivative_of_constants_off_cuts hr.1 (holdsOnDomain_body_of_holdsWithPrincipalValuesWithHeads h hr.2 hE) hK hc t hF
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.reduction_at (h : r.HoldsWithPrincipalValuesWithHeads hs .complex)
+    (hr : r.shape = .antiderivRec ∧ r.excluded = [] ∧ r.offCutComplex = []) (hE : E.Admits HeadSemantics.complex hs) (env : String → ℂ)
+    (hK : r.ConstantsAreOffCuts E env) (hc : ∀ c ∈ r.conditions, ConditionHoldsWithPowers J Q env c) (t : ℂ)
+    (hF : ∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (Function.update env r.x v) r.body) :
+    (∀ i ∈ r.integrals, ∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (Function.update env r.x v) i.2) ∧
+      ∀ Φ : String → ℂ → ℂ, (∀ i ∈ r.integrals, HasDerivAt (Φ i.1) (evalWithPowers J Q (Function.update env r.x t) i.2) t) →
+        (∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (assignmentWithIntegralValues env (r.integrals.map (·.1)) Φ r.x v) r.result) ∧
+          HasDerivAt (fun v => evalWithPowers J Q (assignmentWithIntegralValues env (r.integrals.map (·.1)) Φ r.x v) r.result)
+            (evalWithPowers J Q (Function.update env r.x t) r.body) t :=
+  reduction_of_constants_off_cuts hr.1 (holdsOnDomain_body_of_holdsWithPrincipalValuesWithHeads h hr.2 hE) hK hc t hF
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.substitution_at (h : r.HoldsWithPrincipalValuesWithHeads hs .complex)
+    (hr : r.shape = .antiderivSubst ∧ r.excluded = [] ∧ r.offCutComplex = []) (hE : E.Admits HeadSemantics.complex hs) (env : String → ℂ)
+    (hK : r.ConstantsAreOffCuts E env) (hc : ∀ c ∈ r.conditions, ConditionHoldsWithPowers J Q env c) (t : ℂ)
+    (hF : ∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (Function.update env r.x v) r.body) :
+    ∀ i ∈ r.integrals, (∀ᶠ v in 𝓝 t, ∀ g, r.substs.lookup i.1 = some g → DefinedWithPowers J Q (Function.update env r.x v) g) ∧
+      ∀ᶠ u in 𝓝 (substitutedValueAtWithPowers J Q env r.substs r.x i.1 t), DefinedWithPowers J Q (Function.update env r.x u) i.2 :=
+  substitution_of_constants_off_cuts hr.1 (holdsOnDomain_body_of_holdsWithPrincipalValuesWithHeads h hr.2 hE) hK hc t hF
+
+end
+
+section
+
+variable {r : CalculusRule}
+
+local notation "J" => FieldInterpretation.complex
+local notation "Q" => PowerExtension.complex
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.antiderivative_at (h : r.HoldsWithPrincipalValues .complex)
+    (hr : r.shape = .antideriv) (env : String → ℂ)
+    (hK : r.ConstantsAreOffCuts .none env) (hc : ∀ c ∈ r.conditions, ConditionHoldsWithPowers J Q env c) (t : ℂ)
+    (hF : ∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (Function.update env r.x v) r.body) :
+    (∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (Function.update env r.x v) r.result) ∧
+      HasDerivAt (fun v => evalWithPowers J Q (Function.update env r.x v) r.result) (evalWithPowers J Q (Function.update env r.x t) r.body) t :=
+  antiderivative_of_constants_off_cuts (E := .none) hr h hK hc t hF
+
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.reduction_at (h : r.HoldsWithPrincipalValues .complex)
+    (hr : r.shape = .antiderivRec) (env : String → ℂ)
+    (hK : r.ConstantsAreOffCuts .none env) (hc : ∀ c ∈ r.conditions, ConditionHoldsWithPowers J Q env c) (t : ℂ)
+    (hF : ∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (Function.update env r.x v) r.body) :
+    (∀ i ∈ r.integrals, ∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (Function.update env r.x v) i.2) ∧
+      ∀ Φ : String → ℂ → ℂ, (∀ i ∈ r.integrals, HasDerivAt (Φ i.1) (evalWithPowers J Q (Function.update env r.x t) i.2) t) →
+        (∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (assignmentWithIntegralValues env (r.integrals.map (·.1)) Φ r.x v) r.result) ∧
+          HasDerivAt (fun v => evalWithPowers J Q (assignmentWithIntegralValues env (r.integrals.map (·.1)) Φ r.x v) r.result)
+            (evalWithPowers J Q (Function.update env r.x t) r.body) t :=
+  reduction_of_constants_off_cuts (E := .none) hr h hK hc t hF
+
+end
+
+/-- `constants_off_cuts [rule, sample]` proves `rule.ConstantsAreOffCuts E sample` for a sample with numbers: it lists the constant
+bases of the rule and computes them. -/
+macro "constants_off_cuts" "[" ls:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
+  `(tactic| (
+    simp [CalculusRule.ConstantsAreOffCuts, CalculusRule.allConstantBases, CalculusRule.constantBases, CalculusRule.claimedExpressions,
+      Expr.constantBases, Condition.constantBases, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+      CalculusRule.residualIntegralHoles, Expr.isPositiveInteger, Expr.isIntegerTerm, $ls,*]
+    try norm_num [evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complex,
+      PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff, Complex.cpow_neg_one, Complex.cpow_ofNat, Complex.div_re, Complex.div_im,
+      Complex.inv_re, Complex.inv_im, Complex.normSq_apply, pow_succ, Complex.mul_re, Complex.mul_im, $ls,*]))
 
 end OSR.FractionalPower
