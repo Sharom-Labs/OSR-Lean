@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules057To067WithPowersOfLinearInArccothOrArctanh
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style

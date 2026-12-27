@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsExplicitQuadraticPartialFractions
+public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules049To060OfXPowerTimesQuadraticBinomialPowerOverQuartic
 public import OSR.Toolkit.GeometricDivisionExpressions
 import OSR.Toolkit.ExpandedFactors
 import OSR.Toolkit.IntegerLiterals

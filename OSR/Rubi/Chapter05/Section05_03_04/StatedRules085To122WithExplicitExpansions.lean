@@ -1,9 +1,9 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Binomial
 public import OSR.Heads.Sum
-public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules080To090OfXPower
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules121To161WithLogarithmsAndGeneralForms
 
 @[expose] public section
 
