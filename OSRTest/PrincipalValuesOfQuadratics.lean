@@ -1,4 +1,5 @@
 import OSR.FractionalPower.PrincipalValues.RootAsParameter
+import OSR.Rubi.Chapter01.Section01_02_01_01.ProofsWithPrincipalValues
 import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules007To012AndUnreleasedRule015
 import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.LinearCombinationRoots
@@ -6,8 +7,9 @@ import OSR.Toolkit.LinearCombinationRoots
 /-!
 # Rules with roots of constants, with principal values
 
-Section 1.2.1.1, rules 7 and 12: `√(b² - 4 a c)` for every discriminant.  The proofs are the older ones with a
-parameter `s`, `s² = b² - 4 a c`, in place of the root.
+Section 1.2.1.1, rules 7 and 12: `√(b² - 4 a c)` for every discriminant.  Rule 7 is the theorem of the library.  The proof of
+rule 12 is the older one with a parameter `s`, `s² = b² - 4 a c`, in place of the root
+(`holdsWithPrincipalValuesWithHeads_of_root_as_parameter`).
 -/
 
 noncomputable section
@@ -22,61 +24,10 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 /-- `b² - 4 a c` -/
 private def disc : Expr := .app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))
 
-theorem rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients_parameter_holds [CharZero 𝕜] (L : InterpretationLaws I P) :
-    ReductionHoldsForAllExponents I P "x" (rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.withRootAsParameter disc "s").conditions (rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.withRootAsParameter disc "s").body (rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.withRootAsParameter disc "s").result (rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.withRootAsParameter disc "s").integrals := by
-  refine L.linear_combination_holds_of_defined_condition (by decide) fun env hc hv x hF => ?_
-  simp only [rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients, disc, CalculusRule.withRootAsParameter, CalculusRule.mapExpressions, Expr.replaceConstant, Condition.replaceConstant, List.map_cons, List.map_nil, reduceCtorEq, Expr.app2.injEq, Expr.pow.injEq, and_false, false_and, and_self, AllConditionsHold, ConditionHolds, DefinednessConditionsHold, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, String.reduceEq, ne_eq,
-    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
-    and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
-    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
-    OfNat.ofNat_ne_zero] at hc hv hF ⊢
-  generalize env "s" = s, env "a" = a, env "b" = b, env "c" = c at *
-  obtain ⟨Hs, H1, H2, H3, -⟩ := hc
-  have Hr : s ^ 2 = b ^ 2 + -1 * 4 * a * c := by rw [sq]; exact Hs
-  have hn1 : 4 * c * (a + b * x + c * x ^ 2) ≠ 0 := by
-    rw [show 4 * c * (a + b * x + c * x ^ 2) = 4 * c * (a + b * x + c * x ^ 2) by ring]
-    exact mul_ne_zero (mul_ne_zero (by norm_num) (H3)) (hF)
-  have hn2 : b + 2 * c * x - s ≠ 0 := fun h => hn1 (by
-    linear_combination (b + 2 * c * x + s) * h + 1
-        * Hr)
-  have hn3 : b + 2 * c * x + s ≠ 0 := fun h => hn1 (by
-    linear_combination (b + 2 * c * x - s) * h + 1
-        * Hr)
-  have hn4 : (b * 2⁻¹ + -1 * s * 2⁻¹ + c * x) * (b
-      * 2⁻¹ + s * 2⁻¹ + c * x) ≠ 0 := by
-    rw [show (b * 2⁻¹ + -1 * s * 2⁻¹ + c * x) * (b
-        * 2⁻¹ + s * 2⁻¹ + c * x) = (1 / 4) * (b + 2 * c
-        * x - s) * (b + 2 * c * x + s) by ring]
-    exact mul_ne_zero (mul_ne_zero (by norm_num) (hn2)) (hn3)
-  refine ⟨hn4, ?_⟩
-  have hn5 : b * 2⁻¹ + -1 * s * 2⁻¹ + c * x ≠ 0 := by
-    rw [show b * 2⁻¹ + -1 * s * 2⁻¹ + c * x = (1 / 2) * (b + 2
-        * c * x - s) by ring]
-    exact mul_ne_zero (by norm_num) (hn2)
-  have hn6 : b * 2⁻¹ + s * 2⁻¹ + c * x ≠ 0 := by
-    rw [show b * 2⁻¹ + s * 2⁻¹ + c * x = (1 / 2) * (b + 2 * c
-        * x + s) by ring]
-    exact mul_ne_zero (by norm_num) (hn3)
-  have hs1 := Hr
-  obtain ⟨X1, rfl⟩ : ∃ y, y = s := ⟨s, rfl⟩
-  have hd_hs1 : ((-1) * 4 * c) ≠ 0 := by simp only [ne_eq, mul_eq_zero, neg_eq_zero,
-      OfNat.ofNat_ne_zero, one_ne_zero, not_false_eq_true, or_self, *]
-  obtain rfl : a = (-b ^ 2 + X1 ^ 2) / ((-1) * 4
-      * c) := (eq_div_iff hd_hs1).2 (by linear_combination -hs1)
-  generalize eD1 : b * 2⁻¹ + -1 * X1 * 2⁻¹ + c * x = D1 at *
-  generalize eD2 : b * 2⁻¹ + X1 * 2⁻¹ + c * x = D2 at *
-  generalize eD3 : (-b ^ 2 + X1 ^ 2) / ((-1) * 4 * c) + b * x + c * x ^ 2 = D3 at *
-  field_simp
-  subst eD1 eD2 eD3
-  field_simp
-  ring
-
-/-- Any discriminant, also a negative one. -/
-theorem rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients_holds_with_principal_values :
-    rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.HoldsWithPrincipalValuesWithHeads rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.heads .complex :=
-  holdsWithPrincipalValuesWithHeads_of_root_as_parameter disc "s" (by decide)
-    (fun _ _ _ => by simp [disc, HasValueOffCuts, Expr.closed, evalWithPowers])
-    ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.heads], fun E _ => rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients_parameter_holds (InterpretationLaws.complexWithHeads E)⟩
+/-- Any discriminant, also a negative one: the theorem of the library. -/
+example : rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.HoldsWithPrincipalValuesWithHeads
+    rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients.heads .complex :=
+  rubi01_02_01_01Rule007OneOverQuadraticRewritingAnyCoefficients_holds_with_principal_values
 
 theorem rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_parameter_holds [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" (rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.withRootAsParameter disc "s").conditions (rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.withRootAsParameter disc "s").body (rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.withRootAsParameter disc "s").result (rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.withRootAsParameter disc "s").integrals := by
@@ -146,7 +97,7 @@ theorem rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_parameter_h
   ring
 
 /-- Any discriminant, also a negative one. -/
-theorem rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients_holds_with_principal_values :
+example :
     rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.HoldsWithPrincipalValuesWithHeads rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients.heads .complex :=
   holdsWithPrincipalValuesWithHeads_of_root_as_parameter disc "s" (by decide)
     (fun _ _ _ => by simp [disc, HasValueOffCuts, Expr.closed, evalWithPowers])
