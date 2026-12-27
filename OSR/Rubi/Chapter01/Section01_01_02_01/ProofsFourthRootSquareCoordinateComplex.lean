@@ -22,7 +22,8 @@ def rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySqua
     result := .app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.app2 .root (.pow (.var "x") (.int 2)) (.int 2)))
       (.pow (.app2 .mul (.var "b") (.var "x")) (.int (-1)))) (.var "I1")
     offCutComplex := [.pow (.var "x") (.int 2)]
-    excluded := [] }
+    excluded := []
+    conditions := [.ne (.var "b") (.int 0)] }
 
 noncomputable def rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut.heads : List HeadSemantics := []
 
@@ -82,7 +83,8 @@ def rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySq
     result := .app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.app2 .root (.pow (.var "x") (.int 2)) (.int 2)))
       (.pow (.app2 .mul (.var "b") (.var "x")) (.int (-1)))) (.var "I1")
     offCutComplex := [.pow (.var "x") (.int 2)]
-    excluded := [] }
+    excluded := []
+    conditions := [.ne (.var "b") (.int 0)] }
 
 noncomputable def rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut.heads : List HeadSemantics := []
 
@@ -141,14 +143,14 @@ example :
     let env : String → ℂ := fun k => if k = "a" then 0 else 1
     AllConditionsHold .complex .complex env rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut.conditions ∧
     TermIsDefined .complex .complex env rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut.body ∧ env "x" ^ (2 : ℕ) ∈ Complex.slitPlane := by
-  norm_num [rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut, rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitution, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue, Expr.closed,
+  norm_num [rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinateAwayFromCut, rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitutionBySquareCoordinate, rubi01_01_02_01Rule022OneOverFourthRootOfQuadraticBinomialSubstitution, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue, Expr.closed,
     FieldInterpretation.complex, PowerExtension.complex, Complex.mem_slitPlane_iff]
 
 example :
     let env : String → ℂ := fun k => if k = "a" then 0 else 1
     AllConditionsHold .complex .complex env rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut.conditions ∧
     TermIsDefined .complex .complex env rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut.body ∧ env "x" ^ (2 : ℕ) ∈ Complex.slitPlane := by
-  norm_num [rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut, rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitution, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue, Expr.closed,
+  norm_num [rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinateAwayFromCut, rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitutionBySquareCoordinate, rubi01_01_02_01Rule026OneOverQuadraticBinomialToThreeFourthsSubstitution, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue, Expr.closed,
     FieldInterpretation.complex, PowerExtension.complex, Complex.mem_slitPlane_iff]
 
 end OSR.Rubi
