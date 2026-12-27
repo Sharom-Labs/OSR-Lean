@@ -159,13 +159,20 @@ theorem rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotie
   intro c h
   simp only [rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitutionAtAnyLogOrder, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact hc _ (List.mem_of_getElem? (i := 0) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 1) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 2) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 3) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 4) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 11) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 12) rfl)
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 0) (by decide))
+    simpa [rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, mul_assoc] using h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 1) (by decide))
+    simpa [rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, mul_assoc] using h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 2) (by decide))
+    simpa [rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, mul_assoc] using h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 3) (by decide))
+    exact h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 4) (by decide))
+    exact h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 11) (by decide))
+    exact h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 12) (by decide))
+    exact h
 
 theorem rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution_holds_real : rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.HoldsForAllExponents .real := rubi03_02_02Rule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution_holds_of_laws InterpretationLaws.real
 
@@ -179,11 +186,16 @@ theorem rubi03_02_02Rule008TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotie
   intro c h
   simp only [rubi03_02_02Rule008TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitutionAtAnyLogOrder, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl | rfl | rfl | rfl | rfl
-  · exact hc _ (List.mem_of_getElem? (i := 0) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 1) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 2) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 5) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 13) rfl)
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_02Rule008TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 0) (by decide))
+    simpa [rubi03_02_02Rule008TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, mul_assoc] using h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_02Rule008TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 1) (by decide))
+    exact h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_02Rule008TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 2) (by decide))
+    exact h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_02Rule008TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 5) (by decide))
+    simpa [rubi03_02_02Rule008TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, mul_assoc] using h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_02Rule008TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 13) (by decide))
+    exact h
 
 theorem rubi03_02_02Rule008TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution_holds_real : rubi03_02_02Rule008TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.HoldsForAllExponents .real := rubi03_02_02Rule008TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution_holds_of_laws InterpretationLaws.real
 

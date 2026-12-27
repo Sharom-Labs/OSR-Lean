@@ -33,10 +33,14 @@ theorem rubi03_02_01Rule016LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOf
   intro c h
   simp only [rubi03_02_01Rule016LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitutionAtAnyLogOrder, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl | rfl | rfl | rfl
-  · exact hc _ (List.mem_of_getElem? (i := 0) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 1) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 3) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 9) rfl)
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_01Rule016LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 0) (by decide))
+    simpa [rubi03_02_01Rule016LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, mul_assoc] using h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_01Rule016LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 1) (by decide))
+    exact h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_01Rule016LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 3) (by decide))
+    simpa [rubi03_02_01Rule016LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, mul_assoc] using h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_01Rule016LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 9) (by decide))
+    exact h
 
 theorem rubi03_02_01Rule016LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution_holds_real : rubi03_02_01Rule016LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.HoldsForAllExponents .real := rubi03_02_01Rule016LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution_holds_of_laws InterpretationLaws.real
 
@@ -50,10 +54,14 @@ theorem rubi03_02_01Rule018LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOf
   intro c h
   simp only [rubi03_02_01Rule018LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitutionAtAnyLogOrder, List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl | rfl | rfl | rfl
-  · exact hc _ (List.mem_of_getElem? (i := 0) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 1) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 3) rfl)
-  · exact hc _ (List.mem_of_getElem? (i := 10) rfl)
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_01Rule018LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 0) (by decide))
+    simpa [rubi03_02_01Rule018LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, mul_assoc] using h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_01Rule018LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 1) (by decide))
+    exact h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_01Rule018LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 3) (by decide))
+    simpa [rubi03_02_01Rule018LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, mul_assoc] using h
+  · have h := hc _ (List.getElem_mem (l := rubi03_02_01Rule018LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.conditions) (n := 10) (by decide))
+    exact h
 
 theorem rubi03_02_01Rule018LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution_holds_real : rubi03_02_01Rule018LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution.HoldsForAllExponents .real := rubi03_02_01Rule018LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution_holds_of_laws InterpretationLaws.real
 
