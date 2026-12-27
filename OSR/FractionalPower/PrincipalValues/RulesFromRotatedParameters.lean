@@ -33,8 +33,8 @@ def _root_.OSR.Calculus.CalculusRule.canUseRotatedParameters (r : CalculusRule) 
 /-- Each cut has weight 0, so it is where the old statement has it; `by decide` proves it. -/
 def _root_.OSR.Calculus.CalculusRule.cutsStay (r : CalculusRule) (ex : List String) (ω : List (String × Weight)) : Bool :=
   r.offCutComplex.isEmpty || match r.body.weight? r.varyingVariables ex ω with
-    | some w => r.body.canBeRotated true r.x r.residualIntegralHoles ex (r.weightsWithHoles ex ω) r.body.branchedParts w &&
-        r.bodyOffCuts.canBeRotated false r.x r.residualIntegralHoles ex (r.weightsWithHoles ex ω) r.body.branchedParts w
+    | some w => r.body.canBeRotated true r.conditions r.x r.residualIntegralHoles ex (r.weightsWithHoles ex ω) r.body.branchedParts w &&
+        r.bodyOffCuts.canBeRotated false r.conditions r.x r.residualIntegralHoles ex (r.weightsWithHoles ex ω) r.body.branchedParts w
     | none => false
 
 section
@@ -46,8 +46,8 @@ local notation "Q" => PowerExtension.complexWithHeads E
 
 /-- The cuts stay thin when their expressions have weight 0. -/
 theorem cuts_are_thin_of_rotated {r : CalculusRule} {w wF : Weight} {F : Expr} (hr : r.canBeRotated ex ω wF F = true)
-    (hF : r.body.canBeRotated true r.x r.residualIntegralHoles ex ω r.body.branchedParts w = true)
-    (hb : r.bodyOffCuts.canBeRotated false r.x r.residualIntegralHoles ex ω r.body.branchedParts w = true)
+    (hF : r.body.canBeRotated true r.conditions r.x r.residualIntegralHoles ex ω r.body.branchedParts w = true)
+    (hb : r.bodyOffCuts.canBeRotated false r.conditions r.x r.residualIntegralHoles ex ω r.body.branchedParts w = true)
     (h : ∀ env : String → ℂ, (∀ c ∈ r.conditions, ConditionHoldsWithPowers J Q env c) → ∀ t : ℂ,
       (∀ᶠ v in 𝓝 t, DefinedWithPowers J Q (Function.update env r.x v) r.body) →
         ∃ᶠ s in 𝓝 t, ∀ᶠ v in 𝓝 s, DefinedWithPowers J Q (Function.update env r.x v) r.bodyOffCuts) (env : String → ℂ)
@@ -60,8 +60,8 @@ theorem cuts_are_thin_of_rotated {r : CalculusRule} {w wF : Weight} {F : Expr} (
     simpa [not_or] using List.all_eq_true.1 hex s hm
   have hu : ChangesOnlyHoles env r.x r.residualIntegralHoles fun v => Function.update env r.x v := fun _ _ _ => rfl
   obtain ⟨δ, hC', hF', hG'⟩ := ((eventually_conditions_rotated (fun s hm => (hex s hm).1) hc hC).and
-    ((eventually_rotated_eq hu (fun _ => rfl) hex hd hF).and
-      (eventually_rotated_eq hu (fun h => absurd h (by simp)) hex hd hb))).exists
+    ((eventually_rotated_eq hC hu (fun _ => rfl) hex hd hF).and
+      (eventually_rotated_eq hC hu (fun h => absurd h (by simp)) hex hd hb))).exists
   simp only [rotateParameters_update] at hF' hG'
   have hr := rotation_ne_zero δ ((weightOf ω r.x).val env)
   have h1 := h _ hC' (t * rotation δ ((weightOf ω r.x).val env)) ((eventually_nhds_mul_iff hr).2

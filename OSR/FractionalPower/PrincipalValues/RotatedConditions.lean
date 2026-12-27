@@ -15,14 +15,14 @@ namespace OSR.FractionalPower
 
 open OSR OSR.Calculus OSR.Toolkit Filter Topology
 
-/-- The base of a root or power without a variable has a positive integer weight, or it is a positive number. -/
-def _root_.OSR.Expr.constantBaseMovesOff (ex : List String) (ω : List (String × Weight)) : Expr → Bool
+/-- The base of a root or power without a variable has a positive integer weight, or the conditions `cs` keep it off the cut. -/
+def _root_.OSR.Expr.constantBaseMovesOff (cs : List Condition) (ex : List String) (ω : List (String × Weight)) : Expr → Bool
   | .app2 .root a _ => match a.integerWeight? [] ex ω with
     | none => false
-    | some n => decide (0 < n) || a.isPositiveNumber
-  | .pow a p => p.integerLiteral?.isSome || match a.integerWeight? [] ex ω with
+    | some n => decide (0 < n) || a.isKnownOffCut cs
+  | .pow a p => p.isIntegerExponent cs [] || match a.integerWeight? [] ex ω with
     | none => false
-    | some n => decide (0 < n) || a.isPositiveNumber
+    | some n => decide (0 < n) || a.isKnownOffCut cs
   | _ => true
 
 /-- The weights are the same. -/
@@ -40,11 +40,11 @@ def _root_.OSR.Condition.hasWeight (ex : List String) (ω : List (String × Weig
   | .pred _ y b a => decide (a.weight? [] ex ω = some []) && b.varList.all fun s => decide (weightOf ω s = [])
 
 /-- `e` has the weight `w`, and its roots and powers move off their cuts. -/
-def _root_.OSR.Expr.canBeRotated (strict : Bool) (x : String) (holes ex : List String) (ω : List (String × Weight)) (parts : List Expr)
+def _root_.OSR.Expr.canBeRotated (strict : Bool) (cs : List Condition) (x : String) (holes ex : List String) (ω : List (String × Weight)) (parts : List Expr)
     (w : Weight) (e : Expr) : Bool :=
   (match e.weight? (x :: holes) ex ω with
     | some u => Weight.eq u w
-    | none => false) && e.branchedParts.all (Expr.movesOff strict x holes ex ω parts)
+    | none => false) && e.branchedParts.all (Expr.movesOff strict cs x holes ex ω parts)
 
 /-- The substitution of the hole `n`, unless it is the bound variable. -/
 def _root_.OSR.Calculus.CalculusRule.substitutionOf? (r : CalculusRule) (n : String) : Option Expr :=
@@ -63,10 +63,10 @@ the point after a substitution. -/
 def _root_.OSR.Calculus.CalculusRule.integralCanBeRotated (r : CalculusRule) (ex : List String) (ω : List (String × Weight))
     (parts : List Expr) (i : String × Expr) : Bool :=
   (match r.substitutionOf? i.1 with
-    | some g => g.canBeRotated false r.x r.residualIntegralHoles ex ω parts (r.pointWeight ex ω i.1)
+    | some g => g.canBeRotated false r.conditions r.x r.residualIntegralHoles ex ω parts (r.pointWeight ex ω i.1)
     | none => true) &&
   match i.2.weight? (r.x :: r.residualIntegralHoles) ex ((r.x, r.pointWeight ex ω i.1) :: ω) with
-  | some w => i.2.canBeRotated false r.x r.residualIntegralHoles ex ((r.x, r.pointWeight ex ω i.1) :: ω)
+  | some w => i.2.canBeRotated false r.conditions r.x r.residualIntegralHoles ex ((r.x, r.pointWeight ex ω i.1) :: ω)
       (if (r.substitutionOf? i.1).isSome then [] else parts) w &&
       Weight.eq (Weight.addMul w 1 (r.pointWeight ex ω i.1)) (weightOf ω i.1)
   | none => false
@@ -78,9 +78,9 @@ def _root_.OSR.Calculus.CalculusRule.canBeRotated (r : CalculusRule) (ex : List 
     | .antideriv | .antiderivRec | .antiderivSubst => true
     | _ => false) && !r.residualIntegralHoles.contains r.x &&
   ex.all (fun s => decide (weightOf ω s = []) && !(r.x :: r.residualIntegralHoles).contains s) &&
-  r.conditions.all (fun c => c.hasWeight ex ω && c.branchedParts.all (Expr.constantBaseMovesOff ex ω)) &&
-  F.canBeRotated true r.x r.residualIntegralHoles ex ω F.branchedParts wF &&
-  r.result.canBeRotated false r.x r.residualIntegralHoles ex ω F.branchedParts (Weight.addMul wF 1 (weightOf ω r.x)) &&
+  r.conditions.all (fun c => c.hasWeight ex ω && c.branchedParts.all (Expr.constantBaseMovesOff r.conditions ex ω)) &&
+  F.canBeRotated true r.conditions r.x r.residualIntegralHoles ex ω F.branchedParts wF &&
+  r.result.canBeRotated false r.conditions r.x r.residualIntegralHoles ex ω F.branchedParts (Weight.addMul wF 1 (weightOf ω r.x)) &&
   r.integrals.all (r.integralCanBeRotated ex ω F.branchedParts)
 
 theorem Weight.val_eq_of_eq {u v : Weight} (h : Weight.eq u v = true) (σ : String → ℂ) : u.val σ = v.val σ := by
@@ -183,18 +183,18 @@ theorem conditionHoldsWithPowers_rotated (hex : ∀ s ∈ ex, weightOf ω s = []
     exact ⟨a4 h.1, b2.2 h.2.1, by rw [b1, a2]; exact h.2.2⟩
 
 theorem eventually_conditions_rotated (hex : ∀ s ∈ ex, weightOf ω s = []) {cs : List Condition}
-    (hcs : (cs.all fun c => c.hasWeight ex ω && c.branchedParts.all (Expr.constantBaseMovesOff ex ω)) = true)
+    (hcs : (cs.all fun c => c.hasWeight ex ω && c.branchedParts.all (Expr.constantBaseMovesOff cs ex ω)) = true)
     (hc : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c) :
     ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ c ∈ cs, ConditionHoldsWithPowers J Q (rotateParameters δ ω env env) c := by
-  have base : ∀ (a : Expr) (n : ℤ), (decide (0 < n) || a.isPositiveNumber) = true →
+  have base : ∀ (a : Expr) (n : ℤ), (decide (0 < n) || a.isKnownOffCut cs) = true →
       ∀ᶠ δ in 𝓝[>] (0 : ℝ), RotatesOffCut δ n (evalWithPowers J Q env a) := fun a n h => by
     rcases Bool.or_eq_true_iff.1 h with h | h
     · exact eventually_rotatesOffCut_of_pos (of_decide_eq_true h) _
-    · obtain ⟨r, hr, e⟩ := exists_pos_of_isPositiveNumber (E := E) (ρ := env) h
-      rw [e]
-      exact (eventually_rotatesOffCut_of_mem_slitPlane n (t := 0) (f := fun _ => (r : ℂ)) continuousAt_const
-        (Complex.ofReal_mem_slitPlane.2 hr)).mono fun _ h => h.self_of_nhds
-  have part : ∀ q : Expr, q.constantBaseMovesOff ex ω = true → ∀ᶠ δ in 𝓝[>] (0 : ℝ), RotatesOff E true δ [] ex ω env q := fun q hq => by
+    · rcases eq_zero_or_mem_slitPlane_of_isKnownOffCut hc h with h | h
+      · exact .of_forall fun _ => .inl h
+      · exact (eventually_rotatesOffCut_of_mem_slitPlane n (t := 0) (f := fun _ => evalWithPowers J Q env a) continuousAt_const h).mono
+          fun _ h => h.self_of_nhds
+  have part : ∀ q : Expr, q.constantBaseMovesOff cs ex ω = true → ∀ᶠ δ in 𝓝[>] (0 : ℝ), RotatesOff E true δ [] ex ω env q := fun q hq => by
     unfold Expr.constantBaseMovesOff at hq
     split at hq
     · split at hq
@@ -202,8 +202,7 @@ theorem eventually_conditions_rotated (hex : ∀ s ∈ ex, weightOf ω s = []) {
       · rename_i n hn
         exact (base _ n hq).mono fun δ h m hm => .inr (by rw [Option.some.inj (hm.symm.trans hn)]; exact h)
     · rcases Bool.or_eq_true_iff.1 hq with hk | hq
-      · obtain ⟨k, hk⟩ := Option.isSome_iff_exists.1 hk
-        exact .of_forall fun _ => .inl ⟨k, eval_of_integerLiteral? hk⟩
+      · exact .of_forall fun _ => .inl (exists_integer_of_isIntegerExponent hc hk)
       · split at hq
         · cases hq
         · rename_i n hn

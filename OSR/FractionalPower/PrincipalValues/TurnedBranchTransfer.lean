@@ -129,16 +129,16 @@ theorem mem_slitPlane_or_eventually_eq_zero_of_isRadicandIn
     exact absurd ⟨n, (FieldInterpretation.toInt?_eq _ _ _).1 h⟩ hn
   · cases h
 
-/-- The exponent `p` is an integer, or the powers of `a` in the integrand keep `a` off the cut. -/
-theorem integer_or_off_of_isIntegerIf
-    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {a p : Expr}
-    (hv : a.variesWith (x :: holes) = true) (ha : a.isAnalyticIn x = true)
-    (hi : p.isIntegerIf (a.exponentsIn (x :: holes) F.branchedParts) = true) :
-    (∃ k : ℤ, evalWithPowers J Q env p = k) ∨ AnalyticAt ℂ (fun v => evalWithPowers J Q (Function.update env x v) a) t ∧
+/-- The exponents of `a` in the integrand are integers, or the powers of `a` keep it off the cut. -/
+theorem integer_exponents_or_off
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {a : Expr}
+    (hv : a.variesWith (x :: holes) = true) (ha : a.isAnalyticIn x = true) :
+    (∀ e ∈ a.exponentsIn (x :: holes) F.branchedParts, ∃ k : ℤ, evalWithPowers J Q env e = k) ∨
+      AnalyticAt ℂ (fun v => evalWithPowers J Q (Function.update env x v) a) t ∧
       (evalWithPowers J Q (Function.update env x t) a ∈ Complex.slitPlane ∨
         ∀ᶠ v in 𝓝 t, evalWithPowers J Q (Function.update env x v) a = 0) := by
   by_cases hall : ∀ e ∈ a.exponentsIn (x :: holes) F.branchedParts, ∃ k : ℤ, evalWithPowers J Q env e = k
-  · exact .inl (integer_of_isIntegerIf hall p hi)
+  · exact .inl hall
   · refine .inr ?_
     push Not at hall
     obtain ⟨e, he, hn⟩ := hall
@@ -163,6 +163,16 @@ theorem integer_or_off_of_isIntegerIf
         exact ⟨analyticAt_of_hasValueOffCuts E (List.mem_cons_self ..) env t b ha (hs.mono fun _ h => h.1), .inl hs.self_of_nhds.2⟩
       · cases hqe
     · cases hqe
+
+/-- The exponent `p` is an integer, or the powers of `a` in the integrand keep `a` off the cut. -/
+theorem integer_or_off_of_isIntegerIf
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {a p : Expr}
+    (hv : a.variesWith (x :: holes) = true) (ha : a.isAnalyticIn x = true)
+    (hi : p.isIntegerIf (a.exponentsIn (x :: holes) F.branchedParts) = true) :
+    (∃ k : ℤ, evalWithPowers J Q env p = k) ∨ AnalyticAt ℂ (fun v => evalWithPowers J Q (Function.update env x v) a) t ∧
+      (evalWithPowers J Q (Function.update env x t) a ∈ Complex.slitPlane ∨
+        ∀ᶠ v in 𝓝 t, evalWithPowers J Q (Function.update env x v) a = 0) :=
+  (integer_exponents_or_off hF hv ha).imp_left fun h => integer_of_isIntegerIf h p hi
 
 /-- What the check of a logarithm, root, or power gives. -/
 theorem eventually_is_off {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ)
