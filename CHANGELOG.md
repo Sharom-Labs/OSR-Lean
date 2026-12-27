@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `CalculusRule.HoldsWithPrincipalValues` and `CalculusRule.HoldsWithPrincipalValuesWithHeads` state a rule with the
   principal value for the root of every constant over ℂ, so `√(-4) = 2 i`. Theorems derive them from the existing
   statements. No exported rule changes.
+- `holdsWithPrincipalValues_of_turned` derives that statement from a proof for every interpretation with the laws, by
+  turning the branch cut of `ln`, roots, and powers by a small angle. 153 rules use it.
 
 ### Fixed
 

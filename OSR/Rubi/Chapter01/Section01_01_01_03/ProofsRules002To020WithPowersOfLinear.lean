@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Semantics
-public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To081AndUnreleasedRules070To072AndVersion4_16Rules001To069
+public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To024WithPowersOfLinear
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRule081AndVersion4_16Rules001To004WithPowersOfLinear
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRules001To025
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rule009LinearSquaredTimesTwoLinearPowersClosedForm

@@ -3,7 +3,8 @@ module
 public import OSR.FractionalPower.Toolkit
 public import OSR.Toolkit.ExpressionAbbreviations
 import OSR.IntegrationFindings
-import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules001To050AndVersion4_16Rules001To042
+import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules038To050AndVersion4_16Rules001To007WithPowersOfLinear
+import OSR.Rubi.Chapter01.Section01_01_01_04.StatedVersion4_16Rules008To024WithPowersOfLinear
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 

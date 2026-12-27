@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules001To050AndVersion4_16Rules001To042
+public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedVersion4_16Rules008To024WithPowersOfLinear
 import OSR.Toolkit.General
 
 @[expose] public section

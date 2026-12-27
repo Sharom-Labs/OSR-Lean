@@ -1,9 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To118
+public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules025To042WithPowersOfLinearAndQuadratic
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.TrinomialProducts
+public import OSR.Toolkit.RuleApplicability
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.IntegrationFindings

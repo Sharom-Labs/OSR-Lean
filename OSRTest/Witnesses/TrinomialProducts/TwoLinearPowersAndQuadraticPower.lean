@@ -1,6 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsRules002To004OfTwoLinearPowersAndQuadraticPowerByRewriting
+public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules025To042WithPowersOfLinearAndQuadratic
+public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules063To092WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.ProofsVersion4_16Rule032LinearPowerTimesLinearTimesQuadraticPowerReduction
 public import OSR.Toolkit.RuleApplicability
 import Mathlib.Data.String.Basic
