@@ -1,13 +1,9 @@
 module
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsUnreleasedRules119To120AndVersion4_16Rules081To084OfXPowerAndBinomialPower
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules112To115AndUnreleasedRules119To120AndVersion4_16Rules011To084OfXPowerWithGeneralForms
-public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 

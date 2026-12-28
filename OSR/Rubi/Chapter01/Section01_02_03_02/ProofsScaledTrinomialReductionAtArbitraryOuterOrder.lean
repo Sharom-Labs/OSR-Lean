@@ -1,18 +1,19 @@
 module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules005To041AndVersion4_16Rule006
-public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.AffineSubstitution
-import OSR.Toolkit.LinearCombinationRoots
-import OSR.Toolkit.PowerSuccSubstitution
-public import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules032To041AndVersion4_16Rule006OfXPower
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 
-/-! # Weighted trinomial reduction at arbitrary outer order -/
+/-!
+# Weighted trinomial reduction at arbitrary outer order
+
+Only the exponent shift by one is used for the trinomial power. Its
+base comes from the source integrand, so the outer exponent need not
+be integral or lie in the original order interval.
+-/
 
 noncomputable section
 

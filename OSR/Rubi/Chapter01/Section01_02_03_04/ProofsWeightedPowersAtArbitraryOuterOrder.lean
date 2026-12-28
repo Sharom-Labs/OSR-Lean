@@ -1,18 +1,7 @@
 module
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRules025To093OfXPowerAndBinomialPower
-public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules003To114AndVersion4_16Rules079To080
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.RootSubstitution
+import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.FractionalPower.WithExt
-import OSR.Toolkit.FactorSlope
-import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.LinearCombinationRoots
-import OSR.Toolkit.PowerSuccSubstitution
-import OSR.Toolkit.RootLeaves
-import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

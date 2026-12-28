@@ -1,22 +1,9 @@
 module
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRule013XPowerTimesTrinomialPowerReduction
-public import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules019To020OfXPowerByReduction
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules005To041AndVersion4_16Rule006
-public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
-import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.IntegrationFindings
-import OSR.SymbolicDerivative.OneIntegral
-import OSR.SymbolicDerivative.RealLaws
-import OSR.Toolkit.Algebraic
-import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.Syntax
-import OSR.Toolkit.TrinomialSupport
-import OSR.Toolkit.WeakerConditions
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 

@@ -1,13 +1,8 @@
 module
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRules043To089AndUnreleasedRule119OfXPowerAndTrinomialByExpansion
-public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRules044To090AndUnreleasedRule120OfXPowerAndBinomialByExpansion
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules043To089AndUnreleasedRule119
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules044To090AndUnreleasedRule120
-public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 

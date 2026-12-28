@@ -1,29 +1,22 @@
 module
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRule033XPowerTimesBinomialTimesTrinomialPowerReduction
-public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules027To038OfXPowerTimesBinomialTimesPower
-public import OSR.SymbolicDerivative.Laws
-import Mathlib.Data.String.Basic
-import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.IntegrationFindings
-import OSR.Rubi.Chapter01.Section01.Lemmas
-import OSR.Rubi.Chapter01.Section01_02.Lemmas
-import OSR.SymbolicDerivative.ComplexLaws
-import OSR.SymbolicDerivative.OneIntegral
-import OSR.SymbolicDerivative.RealLaws
-import OSR.SymbolicDerivative.TwoIntegrals
-import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.Syntax
 import OSR.Toolkit.TrinomialDerivatives
-import OSR.Toolkit.TrinomialSupport
-import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 
-/-! # Weighted power reductions at the constant coefficient -/
+/-!
+# Weighted trinomial reduction at the discriminant
+
+The two monomial exponents are related by `n2 = 2*n`, so the trinomial
+is a quadratic in `x^n`. Integer shifts of the outer orders are valid
+on the same bases as in the integrand; they do not need order selectors.
+
+The recurrence as written divides by `a`, `n`, `p + 1`, and the
+quadratic discriminant. These nonzero guards remain, even at points
+where the integrand would have a value without them.
+-/
 
 noncomputable section
 

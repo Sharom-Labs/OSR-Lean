@@ -1,19 +1,18 @@
 module
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter01.Section01_02_03_02.Lemmas.Provenance
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules005To041AndVersion4_16Rule006
-import OSR.Decide
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.WeakerConditions
-public import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRule022XPowerOverTrinomialReduction
 
 @[expose] public section
 
-/-! # Scaled reciprocal trinomial reduction with written divisors -/
+/-!
+# Scaled reciprocal trinomial reduction with written divisors
+
+The recursive integrand lowers the order of `d*x` by `2*n`. For integral
+`n` this is an integer shift on the source base. The two coefficients
+divide by `c` and by `c*(m - 2*n + 1)`.
+-/
 
 noncomputable section
 

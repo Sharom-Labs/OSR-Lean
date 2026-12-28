@@ -1,24 +1,9 @@
 module
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter01.Section01_02_03_04.Lemmas.Provenance
-public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRule035XPowerTimesBinomialTimesTrinomialPowerReduction
-public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRule036XPowerTimesBinomialTimesBinomialPowerReduction
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules027To038OfXPowerTimesBinomialTimesPower
-import Mathlib.Data.String.Basic
-import Mathlib.Tactic.Linter.Style
-import OSR.Decide
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.IntegrationFindings
-import OSR.SymbolicDerivative.OneIntegral
-import OSR.SymbolicDerivative.RealLaws
-import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.Syntax
 import OSR.Toolkit.TrinomialDerivatives
-import OSR.Toolkit.TrinomialSupport
-import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 

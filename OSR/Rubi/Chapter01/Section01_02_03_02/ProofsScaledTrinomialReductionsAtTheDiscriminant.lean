@@ -1,12 +1,9 @@
 module
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules015To016OfXPowerAndTrinomialPowerByReduction
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules005To041AndVersion4_16Rule006
-public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 

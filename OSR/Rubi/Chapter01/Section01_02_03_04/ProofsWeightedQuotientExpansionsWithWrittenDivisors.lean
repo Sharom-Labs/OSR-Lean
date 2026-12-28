@@ -1,20 +1,8 @@
 module
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_02_03_04.Lemmas.ProvenanceOfExpansions
 public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRules065To066OfXPowerAndBinomialByExpansion
 public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRules067To068OfXPowerAndBinomialByExpansion
-public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules065To103OfXPowerWithFurtherReductions
-public import OSR.Toolkit.LinearCombination
-import Mathlib.Data.String.Basic
-import Mathlib.Tactic.Linter.Style
-import OSR.Decide
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Rubi.Stated.Common
-import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerLiterals -- shake: keep (Lean needs it here; no declaration says why)
-import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 
