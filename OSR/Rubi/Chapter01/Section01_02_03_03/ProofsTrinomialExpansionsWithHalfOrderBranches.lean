@@ -88,19 +88,21 @@ private theorem rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrde
   field_simp
   ring
 
-theorem rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_real : rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch.HoldsForAllExponents .real :=
-  rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_of_laws InterpretationLaws.real NonintegerPowerImpliesAllPowers.real
+theorem rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_real : rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch.heads], fun E _ =>
+    rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_of_laws (InterpretationLaws.realWithHeads E) NonintegerPowerImpliesAllPowers.real⟩
 
-theorem rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_complex : rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch.HoldsForAllExponents .complex :=
-  holdsForAllExponents_of_turned_of_integers [(.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))] (by decide)
-    (fun env hc hi e he => by
+theorem rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_complex : rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned_of_integers [(.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))] (by decide)
+    (fun E env hc hi e he => by
       have hj := exists_integer_of_int ((hc _ (.tail _ (.tail _ (.head _)))).resolve_right
         (fun h => h.2 ((hi (.var "n") (mem_of_isOneOf (by decide))).imp
           fun _ hk => (intValue?_eq_some_iff _ _).2 hk)))
       obtain rfl := List.mem_singleton.1 he
       exact hj)
-    fun δ h0 h1 =>
-    rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+    (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch.heads])
+    (fun h => absurd rfl h) (.inl rfl) fun E _ δ h0 h1 =>
+    rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)
       (fun _ h hn => h.elim .inl fun h => (hn h.2).elim)
 
 /-- Use the written half-order power on its domain and retain the polynomial balance. -/
@@ -114,6 +116,9 @@ def rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch : Ca
       .ne (.var "e") (.int 0),
       .ne (.var "c") (.int 0),
       .ne (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int (-2)) (.var "d")) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "c") (.int (-1))))) (.int 2)) (.int 0)] }
+
+/-- No extra heads are used. -/
+noncomputable def rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch.heads : List OSR.HeadSemantics := []
 
 private theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_of_laws (L : InterpretationLaws I P)
     (A : NonintegerPowerImpliesAllPowers P) :
@@ -158,19 +163,21 @@ private theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrde
   field_simp
   ring
 
-theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_real : rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch.HoldsForAllExponents .real :=
-  rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_of_laws InterpretationLaws.real NonintegerPowerImpliesAllPowers.real
+theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_real : rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch.heads], fun E _ =>
+    rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_of_laws (InterpretationLaws.realWithHeads E) NonintegerPowerImpliesAllPowers.real⟩
 
-theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_complex : rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch.HoldsForAllExponents .complex :=
-  holdsForAllExponents_of_turned_of_integers [(.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))] (by decide)
-    (fun env hc hi e he => by
+theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_complex : rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned_of_integers [(.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))] (by decide)
+    (fun E env hc hi e he => by
       have hj := exists_integer_of_int ((hc _ (.tail _ (.tail _ (.head _)))).resolve_right
         (fun h => h.2 ((hi (.var "n") (mem_of_isOneOf (by decide))).imp
           fun _ hk => (intValue?_eq_some_iff _ _).2 hk)))
       obtain rfl := List.mem_singleton.1 he
       exact hj)
-    fun δ h0 h1 =>
-    rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+    (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch.heads])
+    (fun h => absurd rfl h) (.inl rfl) fun E _ δ h0 h1 =>
+    rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrderBranch_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)
       (fun _ h hn => h.elim .inl fun h => (hn h.2).elim)
 
 end OSR.Rubi
