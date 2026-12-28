@@ -1,8 +1,14 @@
 module
 
+public import Mathlib.Data.String.Basic
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_09.StatedRules011To042
 public import OSR.Toolkit.PositiveFactor
 import Mathlib.Analysis.Real.Pi.Bounds
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section
@@ -82,6 +88,16 @@ theorem rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionWithWri
       (S.off "p" (by decide)))) (.pow K (.pow K (.add_square S K ⟨trivial, Int.cast_one⟩ q1) (.add
       (.mul (S.hasIntegerValue_variable (m := "n") hn (by decide)) (S.hasIntegerValue_variable (m := "p") hp (by decide))) (.lit 1)))
       (.lit (-1)))) (by ring) (by ring) (by ring) (by ring)
+
+theorem rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionWithWrittenScale_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionWithWrittenScale.heads rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionWithWrittenScale .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionWithWrittenScale.heads], fun E _ =>
+    rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionWithWrittenScale_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
+      (Toolkit.PowerAlgebraLaws.real_with_heads E) (PositiveFactor.realWithHeads E)⟩
+
+theorem rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionWithWrittenScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionWithWrittenScale.heads rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionWithWrittenScale .complex := .of_off_all_cuts (by decide) <|
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionWithWrittenScale.heads], fun E _ =>
+    rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionWithWrittenScale_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
+      (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PositiveFactor.complexWithHeads E)⟩
 
 theorem rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionWithWrittenScale_instance_real :
     let r := rubi04_01_09Rule031TanPowerTimesPowerOfTrinomialInSinSubstitutionWithWrittenScale
@@ -189,6 +205,16 @@ theorem rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionWithWri
       (S.off "p" (by decide)))) (.pow K (.pow K (.add_square S K ⟨trivial, Int.cast_one⟩ q1) (.add
       (.mul (S.hasIntegerValue_variable (m := "n") hn (by decide)) (S.hasIntegerValue_variable (m := "p") hp (by decide))) (.lit 1)))
       (.lit (-1)))) (by ring) (by ring) (by ring) (by ring)
+
+theorem rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionWithWrittenScale_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionWithWrittenScale.heads rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionWithWrittenScale .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionWithWrittenScale.heads], fun E _ =>
+    rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionWithWrittenScale_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
+      (Toolkit.PowerAlgebraLaws.real_with_heads E) (PositiveFactor.realWithHeads E)⟩
+
+theorem rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionWithWrittenScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionWithWrittenScale.heads rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionWithWrittenScale .complex := .of_off_all_cuts (by decide) <|
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionWithWrittenScale.heads], fun E _ =>
+    rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionWithWrittenScale_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
+      (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PositiveFactor.complexWithHeads E)⟩
 
 theorem rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionWithWrittenScale_instance_real :
     let r := rubi04_01_09Rule032CotPowerTimesPowerOfTrinomialInCosSubstitutionWithWrittenScale
