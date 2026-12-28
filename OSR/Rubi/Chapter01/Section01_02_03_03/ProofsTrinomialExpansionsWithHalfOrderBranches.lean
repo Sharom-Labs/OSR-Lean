@@ -15,7 +15,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 variable {𝕜 : Type} [RCLike 𝕜]
   {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-private theorem halfPolePowers (L : InterpretationLaws I P) (A : NonintegerPowerImpliesAllPowers P)
+private theorem half_pole_powers (L : InterpretationLaws I P) (A : NonintegerPowerImpliesAllPowers P)
     {x n : 𝕜} (hx : P.powDefined x n)
     (hn : (∃ k : ℤ, n * 2⁻¹ = k) ∨ ¬ ∃ k : ℤ, n = k) :
     P.powDefined x (n * 2⁻¹) ∧ P.pow x n = P.pow x (n * 2⁻¹) ^ 2 ∧
@@ -56,7 +56,7 @@ private theorem rubi01_02_03_03Rule023BinomialOverTrinomialExpansionWithHalfOrde
     env "n" = n, env "n2" = n2 at *
   obtain ⟨rfl, hb, hn, he, hc, hr⟩ := hh
   obtain ⟨hx, -, hN⟩ := hF
-  obtain ⟨hy, p1, p2⟩ := halfPolePowers L A hx hn
+  obtain ⟨hy, p1, p2⟩ := half_pole_powers L A hx hn
   rw [p1, p2] at hN ⊢
   obtain ⟨⟨-, -⟩, hd⟩ := hr
   have pinv (u : 𝕜) : P.pow u (-1) = u⁻¹ := by simpa using L.pow.pow_int u (-1)
@@ -128,7 +128,7 @@ private theorem rubi01_02_03_03Rule025BinomialOverTrinomialExpansionWithHalfOrde
     env "n" = n, env "n2" = n2 at *
   obtain ⟨rfl, hb, hn, he, hc, hr⟩ := hh
   obtain ⟨hx, -, hN⟩ := hF
-  obtain ⟨hy, p1, p2⟩ := halfPolePowers L A hx hn
+  obtain ⟨hy, p1, p2⟩ := half_pole_powers L A hx hn
   rw [p1, p2] at hN ⊢
   obtain ⟨⟨⟨-, -⟩, hd⟩, hr⟩ := hr
   have r2 := L.root_sq _ hd
