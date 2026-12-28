@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_04_02.ProofsLeadingMonomialPrimitive
 import OSR.FractionalPower.PrincipalValues.Transfer
 

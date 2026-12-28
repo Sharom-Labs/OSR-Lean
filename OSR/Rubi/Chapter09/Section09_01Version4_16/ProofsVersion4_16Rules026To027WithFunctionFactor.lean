@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter09.Section09_01Version4_16.ProofsVersion4_16Rules009To027ByRewriting
 public import OSR.Rubi.Chapter09.Section09_01Version4_16.ProofsVersion4_16Rule027FunctionTimesTrinomialPowerRewriting
+public import OSR.Rubi.Chapter09.Section09_01Version4_16.ProofsVersion4_16Rules009To027ByRewriting
 public import OSR.Rubi.Chapter09.Section09_01Version4_16.StatedVersion4_16Rules026To027WithFunctionFactor
 public import OSR.Toolkit.ArbitraryFactor
 public import OSR.Toolkit.WithoutHeads

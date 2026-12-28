@@ -1,7 +1,7 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter02.Section02_03.ProofsRules078To102
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 
 @[expose] public section
 noncomputable section
@@ -18,7 +18,7 @@ def rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor
   id := "integration.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor"
   conditions := [.ne (.pow (.var "F") (.app2 .mul (.var "n") (.var "v"))) (.int 0)] }
 
-theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor_holds_of_laws [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) :
+theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor.conditions rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor.body rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor.result rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor, rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingNondegenerate, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed,
@@ -30,19 +30,15 @@ theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDiv
   obtain ⟨h1, h2⟩ := hF
   exact ⟨h3, ⟨⟨h1, h2⟩, h3, h4⟩, by field_simp⟩
 
-theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor_holds_real : rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor.HoldsForAllExponents .real := rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor_holds_of_laws InverseFunctionLawsNearPoint.real
+theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor_holds_real : rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor.HoldsForAllExponents .real := rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor_holds_of_laws InterpretationLaws.real
 
-theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor_holds_off_all_cuts : rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor.HoldsOffAllCuts .complex := rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor_holds_of_laws InverseFunctionLawsNearPoint.complex
+theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor_holds_off_all_cuts : rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor.HoldsOffAllCuts .complex := rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor_holds_of_laws InterpretationLaws.complex
 
-open OSR.Calculus in
-/-- `rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisorWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor.withConstantsOffCut with id := "integration.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisorWithConstantsOffCut" }
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-/-- The heads of `rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisorWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisorWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisorWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisorWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisorWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor_holds_off_all_cuts
+theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor_holds_complex :
+    rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 =>
+    rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingWithDefinedDivisor_holds_of_laws (InterpretationLaws.turned_of_pos FieldInterpretation.complex.ext h0 h1)
 
 end OSR.Rubi

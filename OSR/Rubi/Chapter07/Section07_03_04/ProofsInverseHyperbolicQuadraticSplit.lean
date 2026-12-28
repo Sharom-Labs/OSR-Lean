@@ -6,7 +6,6 @@ public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerPowerShift
 
-
 @[expose] public section
 noncomputable section
 

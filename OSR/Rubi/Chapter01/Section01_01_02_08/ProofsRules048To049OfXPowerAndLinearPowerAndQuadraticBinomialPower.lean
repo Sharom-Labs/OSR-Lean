@@ -5,7 +5,6 @@ public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules039To061WithPower
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Refutations
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules062To085WithPowersOfLinearAndXAndQuadraticBinomial
 import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules087To106WithPowersOfLinearAndQuadraticBinomial
 import OSR.Toolkit.ReductionFormula

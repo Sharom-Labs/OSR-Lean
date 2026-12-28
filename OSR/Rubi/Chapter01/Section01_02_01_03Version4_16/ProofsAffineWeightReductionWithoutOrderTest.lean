@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.ProofsVersion4_16Rule032LinearPowerTimesLinearTimesQuadraticPowerReduction
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.QuadraticToolkit

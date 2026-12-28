@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsComplexSquareRootRewritings
 public import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsLinearAndFourthRootOfQuadratic
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRule101

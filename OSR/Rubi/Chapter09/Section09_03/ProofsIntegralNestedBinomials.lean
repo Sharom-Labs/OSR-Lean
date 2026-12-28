@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.ProofsIntegralOuterFunctionPower
 public import OSR.Rubi.Chapter09.Section09_03.ProofsRules044To065ByRewriting
 import OSR.FractionalPower.PrincipalValues.Transfer

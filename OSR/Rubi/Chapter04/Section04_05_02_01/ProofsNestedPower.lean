@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedRules001To048
 public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedNestedPower
+public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedRules001To048
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.MonomialPower
 import Mathlib.Data.String.Basic

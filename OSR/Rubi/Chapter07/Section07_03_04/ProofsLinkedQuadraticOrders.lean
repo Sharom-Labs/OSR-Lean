@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules068To075WithPowersOfXAndQuadraticBinomialByReduction
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules076To082OfXPowerAndQuadraticBinomialPowerByReduction
 import OSR.FractionalPower.Functions

@@ -12,6 +12,8 @@ import OSR.Rubi.Chapter03.Section03_02_01.ProofsRule018LinearPowerTimesPowerOfLi
 import OSR.Rubi.Chapter03.Section03_02_01.ProofsRules002To007OfPowerOfLinearInLogOfTwoLinearPowers -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_02_01.ProofsRules014To015OfLinearPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_02_01.ProofsRules019To025OfLinearPower -- shake: keep (proof discovery)
+import OSR.Toolkit.PowerWeight
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

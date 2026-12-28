@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_03_04_02.StatedRules001To023
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals

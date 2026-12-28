@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_02.ProofsRule005PowerOfLinearInArctanhOfXPowerOverXSubstitution
 import OSR.FractionalPower.PrincipalValues.Transfer
 

@@ -49,7 +49,7 @@ theorem hasDerivAt_fourth_root_quadratic_pos {W : ℂ → ℂ} {a b c d q W' t :
     (d0 : d ≠ 0) (hc : b * c = 2 * a * d) (J0 : c + d * t ^ 2 ≠ 0)
     (h1 : 1 + 1 * ((b + q ^ 2 * W t ^ 2) * (q ^ 3 * t * W t)⁻¹) ^ 2 ∈ Complex.slitPlane)
     (h2 : 1 + -1 * ((b - q ^ 2 * W t ^ 2) * (q ^ 3 * t * W t)⁻¹) ^ 2 ∈ Complex.slitPlane) :
-    HasDerivAt (fun v => -b * (2 * a * d * q)⁻¹ * Complex.arctan ((b + q ^ 2 * W v ^ 2) * (q ^ 3 * v * W v)⁻¹) +
+    HasDerivAt (fun v => -b * (2 * a * d * q)⁻¹ * ComplexFunctions.arctan ((b + q ^ 2 * W v ^ 2) * (q ^ 3 * v * W v)⁻¹) +
       -b * (2 * a * d * q)⁻¹ * ComplexFunctions.arctanh ((b - q ^ 2 * W v ^ 2) * (q ^ 3 * v * W v)⁻¹)) (W t * (c + d * t ^ 2))⁻¹ t := by
   have a0 : a ≠ 0 := fun h => pow_ne_zero 2 b0 (by rw [← hq, h, mul_zero])
   have D0 : q ^ 3 * t * W t ≠ 0 := mul_ne_zero (mul_ne_zero (pow_ne_zero 3 q0) t0) W0
@@ -110,7 +110,7 @@ theorem hasDerivAt_fourth_root_quadratic_neg {W : ℂ → ℂ} {a b c d q r W' t
     (hW4 : W t ^ 4 = a + b * t ^ 2) (hq : q ^ 4 * a = -b ^ 2) (b0 : b ≠ 0) (q0 : q ≠ 0) (W0 : W t ≠ 0) (hr : r ^ 2 = 2)
     (d0 : d ≠ 0) (hc : b * c = 2 * a * d) (J0 : c + d * t ^ 2 ≠ 0)
     (h1 : 1 + 1 * (q * t * (r * W t)⁻¹) ^ 2 ∈ Complex.slitPlane) (h2 : 1 + -1 * (q * t * (r * W t)⁻¹) ^ 2 ∈ Complex.slitPlane) :
-    HasDerivAt (fun v => b * (2 * r * a * d * q)⁻¹ * Complex.arctan (q * v * (r * W v)⁻¹) +
+    HasDerivAt (fun v => b * (2 * r * a * d * q)⁻¹ * ComplexFunctions.arctan (q * v * (r * W v)⁻¹) +
       b * (2 * r * a * d * q)⁻¹ * ComplexFunctions.arctanh (q * v * (r * W v)⁻¹)) (W t * (c + d * t ^ 2))⁻¹ t := by
   have a0 : a ≠ 0 := fun h => pow_ne_zero 2 b0 (by rw [← neg_neg (b ^ 2), ← hq, h, mul_zero, neg_zero])
   have r0 : r ≠ 0 := fun h => by norm_num [h] at hr

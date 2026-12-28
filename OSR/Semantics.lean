@@ -1,6 +1,7 @@
 module
 
 public import OSR.Interp
+import OSR.ComplexArctan
 import OSR.LogicOps
 
 @[expose] public section
@@ -284,16 +285,16 @@ open OSR.Semantics
         justification := "Inverse of tan restricted to (-π/2, π/2), as in CMP 2.",
         obligations := [
           { cmp := "x in (-(pi/2),(pi/2)) implies arctan(tan x) = x", theoremName := ``Real.arctan_tan },
-          { cmp := "(real/complex agreement)", theoremName := ``Complex.ofReal_arctan,
+          { cmp := "(real/complex agreement)", theoremName := ``ComplexFunctions.ofReal_arctan,
             note := "not a CMP; relates the real and complex interpretations" }] },
-      { domain := .complex, leanConst := ``Complex.arctan, assurance := .formallyRelated,
+      { domain := .complex, leanConst := ``ComplexFunctions.arctan, assurance := .formallyRelated,
         definedness := "off the branch cuts: 1 + z² not in (-∞, 0] (Lean assigns values there)",
-        justification := "Principal inverse tangent. The function is Mathlib's Complex.arctan; only where it counts as having a value is OSR's choice: off the branch cuts (z = i y, |y| ≥ 1), as for the other inverse functions. Off the cuts it is the function of CMP 1 and of DLMF 4.23.26 (OSR.MappingEvidence.arctan_eq_log_div). On them, for |y| > 1, Mathlib's value is that of CMP 1 plus π (OSR.MappingEvidence.arctan_log_formula_eq_sub_pi_on_cut), and DLMF 4.23.27 gives two values, so OSR gives none.",
+        justification := "Principal inverse tangent, -i arctanh(i z) (DLMF 4.23.26, OSR.ComplexFunctions.arctan). It is odd, and equal to Mathlib's Complex.arctan except on the lower cut z = -i y, y > 1, where Mathlib's value is greater by π (OSR.ComplexFunctions.arctan_eq_sub_pi_on_lower_cut). Off the cuts (z = i y, |y| ≥ 1) and on the lower cut it is the function of CMP 1 (OSR.MappingEvidence.arctan_eq_log_div, arctan_eq_log_div_on_lower_cut); on the upper cut the value of CMP 1 is smaller by π (OSR.MappingEvidence.arctan_log_formula_eq_sub_pi_on_upper_cut). A varying argument has to stay off the cuts, where the function jumps.",
         obligations := [
           { cmp := "arctan z = (i/2) * ln((1 - i z)/(1 + i z))", theoremName := `OSR.MappingEvidence.arctan_eq_log_div,
             note := "wherever it has a value" },
           { cmp := "x in (-(pi/2),(pi/2)) implies arctan(tan x) = x", theoremName := `OSR.MappingEvidence.arctan_tan_ofReal },
-          { cmp := "(real/complex agreement)", theoremName := ``Complex.ofReal_arctan, note := "not a CMP; relates the real and complex interpretations" }] }] },
+          { cmp := "(real/complex agreement)", theoremName := ``ComplexFunctions.ofReal_arctan, note := "not a CMP; relates the real and complex interpretations" }] }] },
   { symbol := ⟨"transc1", "exp"⟩, arity := 1,
     interpretations := [
       { domain := .real, leanConst := ``Real.exp, assurance := .formallyRelated,

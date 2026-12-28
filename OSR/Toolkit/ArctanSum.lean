@@ -28,9 +28,9 @@ theorem ArctanAddArctanInvLaw.realWithHeads (E : HeadInterpretation ℝ) : Arcta
 theorem ArctanAddArctanInvLaw.complex_away_from_log_cut (E : HeadInterpretation ℂ) : ArctanAddArctanInvLaw (complexAwayFromLogCut E) := fun z h0 h1 h2 => by
   obtain ⟨a1, a2⟩ := arctan_logarithm_argument_mem_slitPlane h1
   obtain ⟨b1, b2⟩ := arctan_logarithm_argument_mem_slitPlane h2
-  change 2 * (Complex.arctan z + Complex.arctan z⁻¹) = (Real.pi : ℂ) ∨
-    2 * (Complex.arctan z + Complex.arctan z⁻¹) = -(Real.pi : ℂ)
-  simp only [Complex.arctan]
+  change 2 * (ComplexFunctions.arctan z + ComplexFunctions.arctan z⁻¹) = (Real.pi : ℂ) ∨
+    2 * (ComplexFunctions.arctan z + ComplexFunctions.arctan z⁻¹) = -(Real.pi : ℂ)
+  rw [ComplexFunctions.arctan_eq_half_log h1, ComplexFunctions.arctan_eq_half_log h2]
   generalize hA : (1 + z * Complex.I) / (1 - z * Complex.I) = A at *
   generalize hB : (1 + z⁻¹ * Complex.I) / (1 - z⁻¹ * Complex.I) = B at *
   have hAB : A * B = -1 := by

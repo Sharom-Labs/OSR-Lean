@@ -135,7 +135,7 @@ theorem rubi01_02_02_02Rule037XSquaredOverSqrtQuarticTrinomialClosedFormAwayFrom
     · simp only [FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, hv, hVA, hm]
       rw [hU, ← hfac]
       generalize ComplexFunctions.sqrt (A x) = w, ComplexFunctions.sqrt (V x) = z
-      generalize Heads.complexEllipticE (Complex.arctan (q * x)) (1 - r / q ^ 2) = ell
+      generalize Heads.complexEllipticE (ComplexFunctions.arctan (q * x)) (1 - r / q ^ 2) = ell
       have hsq : b + s = 2 * a * q ^ 2 := by rw [hq2]; field_simp [ha]
       rw [hsq, hcf]
       field_simp [ha, hq0, hr0]
@@ -259,7 +259,7 @@ theorem rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedFormAwayFrom
     · simp only [FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, hv, hVA, ← hm]
       rw [hU, ← hfac]
       generalize ComplexFunctions.sqrt (A x) = w, ComplexFunctions.sqrt (V x) = z
-      generalize Heads.complexEllipticE (Complex.arctan (q * x)) (1 - r / q ^ 2) = ell
+      generalize Heads.complexEllipticE (ComplexFunctions.arctan (q * x)) (1 - r / q ^ 2) = ell
       have hsq : b + -s = 2 * a * q ^ 2 := by rw [hq2]; field_simp [ha]
       rw [hsq, hcf]
       field_simp [ha, hq0, hr0]

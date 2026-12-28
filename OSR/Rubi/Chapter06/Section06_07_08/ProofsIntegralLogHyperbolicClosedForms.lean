@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules003To004InClosedForm
 public import OSR.Toolkit.IntegralCutPointInstances
 import OSR.FractionalPower.PrincipalValues.Transfer

@@ -1,9 +1,5 @@
 module
 
-public import Mathlib.Data.Int.Notation
-public import Mathlib.Data.Real.Basic
-public import OSR.Toolkit.RubiProvenance
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsLinearPowersBesideQuadraticRootsByExpansion
 public import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsLinearPowersBesideQuadraticRootsByReduction
 import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts

@@ -5,7 +5,6 @@ public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules023To026AndVersio
 public import OSR.Toolkit.EllipticScaledArcsine
 public import OSR.Toolkit.RuleApplicability
 import OSR.FractionalPower.PrincipalValues.Refutations
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsRules025To026OfSqrtQuarticBinomialInClosedForm -- shake: keep (proof discovery)
 import OSR.Toolkit.ComplexSquareRoots

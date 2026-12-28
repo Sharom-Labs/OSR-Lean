@@ -1,7 +1,6 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsSqrtQuarticSubstitutionComplex -- shake: keep (export reads the proof through this layout module)
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.WeightedRecurrence
 import OSR.FractionalPower.PrincipalValues.Transfer

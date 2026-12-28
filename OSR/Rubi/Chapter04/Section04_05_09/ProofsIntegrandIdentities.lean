@@ -3,13 +3,13 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_09.StatedRules001To022
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_05_09.Lemmas.DoubledExponents -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_09.ProofsRule001PowerOfTrinomialInSecRewriting -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_09.ProofsRule002PowerOfTrinomialInCscRewriting -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_09.ProofsRule011SecPowerTimesPowerOfTrinomialInSecRewriting -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_09.ProofsRule012CscPowerTimesPowerOfTrinomialInCscRewriting -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_09.ProofsRules021To022WithPowersOfLinearInCscOrSecAndQuadraticInCscOrSecByRewriting -- shake: keep (proof discovery)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

@@ -4,7 +4,6 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_01.StatedRule009WithExplicitExpansions
 public import OSR.Toolkit.PowersAsBinomialSums
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
-import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 

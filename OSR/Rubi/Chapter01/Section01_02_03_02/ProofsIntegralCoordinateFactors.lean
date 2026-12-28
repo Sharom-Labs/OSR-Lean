@@ -4,7 +4,6 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCoordinateInstances
 import Mathlib.Data.String.Basic
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsLocallyConstantFactor
 import OSR.Toolkit.IntegralCoordinateCut
 import OSR.Toolkit.IntegralCutPointInstances

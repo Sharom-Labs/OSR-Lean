@@ -5,14 +5,12 @@ public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersio
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowerVariable
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.EulerShiftCovers
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.PositivePoints
-import OSR.Toolkit.QuotientByRootOverBinomial
 import OSR.Toolkit.RootsOfMonomials
 import OSR.Toolkit.SubstitutionDomain
 

@@ -609,9 +609,9 @@ private theorem hasDerivAt_elliptic_double_arctan_div_quadratic_sq {a b c d q m 
     let A := fun x : ℂ => a + b * x ^ 2 + c * x ^ 4
     let U := fun x : ℂ => 1 + (q * x) ^ 2
     let V := fun x : ℂ => A x / (a * U x ^ 2)
-    Heads.ComplexEllipticEDomain (2 * Complex.arctan (q * t)) m ∧
+    Heads.ComplexEllipticEDomain (2 * ComplexFunctions.arctan (q * t)) m ∧
       HasDerivAt (fun x => (a / (2 * d ^ 2 * q)) * ((U x * ComplexFunctions.sqrt (V x) *
-        (ComplexFunctions.sqrt (A x))⁻¹) * Heads.complexEllipticE (2 * Complex.arctan (q * x)) m))
+        (ComplexFunctions.sqrt (A x))⁻¹) * Heads.complexEllipticE (2 * ComplexFunctions.arctan (q * x)) m))
         (ComplexFunctions.sqrt (A t) / (d * U t) ^ 2) t := by
   let A := fun x : ℂ => a + b * x ^ 2 + c * x ^ 4
   let U := fun x : ℂ => 1 + (q * x) ^ 2
@@ -726,7 +726,7 @@ theorem rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredCl
       rw [show e ^ 2 * A x * (((d + e * x ^ 2) ^ 2)⁻¹ * c⁻¹) = V x by
         simpa only [mul_inv, mul_comm c⁻¹] using hV x hx.2, hQ]
       generalize ComplexFunctions.sqrt (V x) = z, ComplexFunctions.sqrt (A x) = w
-      generalize Heads.complexEllipticE (2 * Complex.arctan (q * x)) m = ell
+      generalize Heads.complexEllipticE (2 * ComplexFunctions.arctan (q * x)) m = ell
       rw [he2]
       field_simp [ha, hc0, hd0, hq0]
       dsimp [U]

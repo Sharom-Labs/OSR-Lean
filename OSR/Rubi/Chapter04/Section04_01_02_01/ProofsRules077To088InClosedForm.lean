@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules083To088
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules073To081
+public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules083To088
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.Elliptic

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules001To006OfXPower
 public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules007To008OfXPowerAndTwoQuadraticBinomialPowersAndQuadraticBinomialByReduction
 import Mathlib.Data.String.Basic

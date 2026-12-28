@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_01.ProofsRule001TanPowerReduction
 public import OSR.Rubi.Chapter04.Section04_03_01_01.ProofsRules002To005OfTanPower
 import OSR.FractionalPower.PrincipalValues.Transfer

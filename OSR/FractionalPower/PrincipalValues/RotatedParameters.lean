@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Laws
-import OSR.Toolkit.PowersOfSquares
+import OSR.Toolkit.QuadraticBinomialReductionCopies
 
 @[expose] public section
 

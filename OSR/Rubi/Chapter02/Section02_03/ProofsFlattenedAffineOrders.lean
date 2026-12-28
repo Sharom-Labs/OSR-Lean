@@ -2,13 +2,13 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules022To106AndUnreleasedRule107AndVersion4_16Rules004To030
+public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter02.Section02_03.ProofsRules059To091AndUnreleasedRule107OfExpOfSquareOfLinearInLogOfLinearPowerByRewriting
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.FlattenedAffinePowerDomain
 import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 

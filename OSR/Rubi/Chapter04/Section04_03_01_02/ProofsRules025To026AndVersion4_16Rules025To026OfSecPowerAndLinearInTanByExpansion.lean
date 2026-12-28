@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules022To026WithPowersOfSecAndLinearInTan
 public import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules028To034AndVersion4_16Rules022To026OfSecPower
 public import OSR.Toolkit.LinearCombination

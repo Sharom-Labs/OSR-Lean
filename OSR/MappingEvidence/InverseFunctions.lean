@@ -1,6 +1,6 @@
 module
 
-public import OSR.Interp
+public import OSR.ComplexArctan
 import OSR.Semantics
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.EllipticPiComplex
@@ -143,56 +143,6 @@ theorem arcsinh_eq_arcsin_I_mul {z : ℂ} (h : z ^ 2 + 1 ∈ slitPlane) :
 
 /-! ### `arctanh` -/
 
-/-- The logarithm of a quotient whose terms have arguments less than `π` apart. -/
-theorem log_div_of_abs_arg_sub_lt_pi {u v : ℂ} (hu : u ≠ 0) (hv : v ≠ 0) (h1 : v.arg ≠ Real.pi)
-    (h2 : |u.arg - v.arg| < Real.pi) : log (u / v) = log u - log v := by
-  obtain ⟨h3, h4⟩ := abs_lt.1 h2
-  rw [div_eq_mul_inv, (Complex.log_mul_eq_add_log_iff hu (inv_ne_zero hv)).2, Complex.log_inv _ h1,
-    sub_eq_add_neg]
-  rw [Complex.arg_inv, ite_eq_right h1]
-  constructor <;> linarith
-
-/-- `1 + z` and `1 - z` are not on opposite rays from `0`, unless `z` is on a cut. -/
-theorem abs_argument_one_add_sub_argument_one_sub_lt_pi {z : ℂ} (h1 : 1 + z ∈ slitPlane) (h2 : 1 - z ∈ slitPlane) :
-    |(1 + z).arg - (1 - z).arg| < Real.pi := by
-  -- `(1 + z) + (1 - z) = 2` is on the ray between them
-  have n1 := slitPlane_ne_zero h1
-  have n2 := slitPlane_ne_zero h2
-  have p1 := Complex.arg_mem_Ioc (1 + z)
-  have p2 := Complex.arg_mem_Ioc (1 - z)
-  have q1 := (Complex.mem_slitPlane_iff_arg.1 h1).1
-  have q2 := (Complex.mem_slitPlane_iff_arg.1 h2).1
-  obtain ⟨a, ha⟩ : ∃ a, a = (1 + z).arg := ⟨_, rfl⟩
-  obtain ⟨b, hb⟩ : ∃ b, b = (1 - z).arg := ⟨_, rfl⟩
-  have r1 : 0 < ‖1 + z‖ := norm_pos_iff.2 n1
-  have r2 : 0 < ‖1 - z‖ := norm_pos_iff.2 n2
-  have hs1 : ‖1 + z‖ * Real.sin a = z.im := by rw [ha, Complex.norm_mul_sin_arg]; simp
-  have hs2 : ‖1 - z‖ * Real.sin b = -z.im := by rw [hb, Complex.norm_mul_sin_arg]; simp
-  have hc1 : ‖1 + z‖ * Real.cos a = 1 + z.re := by rw [ha, Complex.norm_mul_cos_arg]; simp
-  have hc2 : ‖1 - z‖ * Real.cos b = 1 - z.re := by rw [hb, Complex.norm_mul_cos_arg]; simp
-  have hs : ‖1 + z‖ * ‖1 - z‖ * Real.sin (a - b) = 2 * z.im := by
-    rw [Real.sin_sub]
-    linear_combination ‖1 - z‖ * Real.cos b * hs1 - ‖1 + z‖ * Real.cos a * hs2 + z.im * hc2 + z.im * hc1
-  rw [← ha] at p1 q1 ⊢
-  rw [← hb] at p2 q2 ⊢
-  have p1' := lt_of_le_of_ne p1.2 q1
-  have p2' := lt_of_le_of_ne p2.2 q2
-  by_contra hc
-  rcases le_abs.1 (not_lt.1 hc) with hc | hc
-  · -- `a > 0 > b`, so `z.im > 0`, but the sine of `a - b` is not positive
-    have ha0 : 0 < a := by linarith [p2.1]
-    have h3 := Real.sin_pos_of_pos_of_lt_pi ha0 p1'
-    have h4 : Real.sin (a - b) ≤ 0 := by
-      rw [← Real.sin_sub_two_pi]
-      exact Real.sin_nonpos_of_nonpos_of_neg_pi_le (by linarith [p2.1]) (by linarith)
-    nlinarith [mul_pos r1 h3, mul_nonneg (mul_pos r1 r2).le (neg_nonneg.2 h4)]
-  · have hb0 : 0 < b := by linarith [p1.1]
-    have h3 := Real.sin_pos_of_pos_of_lt_pi hb0 p2'
-    have h4 : 0 ≤ Real.sin (a - b) := by
-      rw [← Real.sin_add_two_pi]
-      exact Real.sin_nonneg_of_nonneg_of_le_pi (by linarith [p1.1]) (by linarith)
-    nlinarith [mul_pos r2 h3, mul_nonneg (mul_pos r1 r2).le h4]
-
 /-- Off the cuts the two logarithms of the definition are one (DLMF 4.37.24). -/
 theorem arctanh_eq_half_log_div {z : ℂ} (h1 : 1 + z ∈ slitPlane) (h2 : 1 - z ∈ slitPlane) :
     ComplexFunctions.arctanh z = 1 / 2 * log ((1 + z) / (1 - z)) := by
@@ -212,14 +162,10 @@ theorem arctanh_ofReal {x : ℝ} (h1 : -1 < x) (h2 : x < 1) :
   push_cast [Complex.ofReal_log h]
   rfl
 
-theorem arctanh_eq_arctan_I_mul {z : ℂ} (h1 : 1 + z ∈ slitPlane) (h2 : 1 - z ∈ slitPlane) :
-    ComplexFunctions.arctanh z = -I * Complex.arctan (I * z) := by
-  have e1 : 1 + I * z * I = 1 - z := by linear_combination z * I_sq
-  have e2 : 1 - I * z * I = 1 + z := by linear_combination (-z) * I_sq
-  have hn : log ((1 - z) / (1 + z)) = log (1 - z) - log (1 + z) :=
-    log_div_of_abs_arg_sub_lt_pi (slitPlane_ne_zero h2) (slitPlane_ne_zero h1)
-      (Complex.mem_slitPlane_iff_arg.1 h1).1 (by rw [abs_sub_comm]; exact abs_argument_one_add_sub_argument_one_sub_lt_pi h1 h2)
-  rw [Complex.arctan, e1, e2, hn, ComplexFunctions.arctanh]
+/-- CMP 2 holds everywhere. -/
+theorem arctanh_eq_arctan_I_mul (z : ℂ) : ComplexFunctions.arctanh z = -I * ComplexFunctions.arctan (I * z) := by
+  rw [ComplexFunctions.arctan, show I * (I * z) = -z by linear_combination z * I_sq, ComplexFunctions.arctanh,
+    ComplexFunctions.arctanh, sub_neg_eq_add, ← sub_eq_add_neg]
   linear_combination (-(1 / 2) * (log (1 - z) - log (1 + z))) * I_sq
 
 /-! ### `arccosh` -/
@@ -266,36 +212,40 @@ theorem arccosh_ne_I_mul_pi_sub_arccos {z a c : ℂ} (h0 : z ≠ 0) (ha : Comple
 
 /-! ### `arctan` -/
 
-/-- Off the cuts Mathlib's function is the one of CMP 1. -/
+/-- Off the cuts the value is that of CMP 1. -/
 theorem arctan_eq_log_div {z : ℂ} (h : 1 + z ^ 2 ∈ slitPlane) :
-    Complex.arctan z = I / 2 * log ((1 - I * z) / (1 + I * z)) := by
-  have hm := (Toolkit.arctan_logarithm_argument_mem_slitPlane h).2
-  have e : (1 - I * z) / (1 + I * z) = ((1 + z * I) / (1 - z * I))⁻¹ := by
-    rw [inv_div, mul_comm I z]
-  rw [e, Complex.log_inv _ (Complex.mem_slitPlane_iff_arg.1 hm).1, Complex.arctan]
+    ComplexFunctions.arctan z = I / 2 * log ((1 - I * z) / (1 + I * z)) := by
+  obtain ⟨h1, h2⟩ := one_add_and_one_sub_mem_slitPlane (one_add_sq_mem_slitPlane_iff.1 h)
+  rw [log_div_of_abs_arg_sub_lt_pi (slitPlane_ne_zero h2) (slitPlane_ne_zero h1) (Complex.mem_slitPlane_iff_arg.1 h1).1
+    (by rw [abs_sub_comm]; exact abs_argument_one_add_sub_argument_one_sub_lt_pi h1 h2), ComplexFunctions.arctan_eq_logs]
   ring
 
-/-- On both cuts, `z = i y` with `|y| > 1`, the value of CMP 1 is Mathlib's minus `π`. -/
-theorem arctan_log_formula_eq_sub_pi_on_cut {y : ℝ} (h : 1 < |y|) :
-    I / 2 * log ((1 - I * (y * I)) / (1 + I * (y * I))) = Complex.arctan (y * I) - Real.pi := by
-  obtain ⟨r, hr⟩ : ∃ r, r = (1 - y) / (1 + y) := ⟨_, rfl⟩
-  have hy : r < 0 := by
-    rw [hr]
-    rcases lt_abs.1 h with h | h
-    · exact div_neg_of_neg_of_pos (by linarith) (by linarith)
-    · exact div_neg_of_pos_of_neg (by linarith) (by linarith)
-  have e1 : (1 + (y * I) * I) / (1 - (y * I) * I) = (r : ℂ) := by
-    rw [hr, mul_assoc, I_mul_I]; push_cast; ring
-  have e2 : (1 - I * (y * I)) / (1 + I * (y * I)) = ((r⁻¹ : ℝ) : ℂ) := by
-    rw [mul_comm I, ← inv_div, e1, Complex.ofReal_inv]
+/-- On the upper cut, `z = i y` with `y > 1`, the value of CMP 1 is the principal value minus `π`. -/
+theorem arctan_log_formula_eq_sub_pi_on_upper_cut {y : ℝ} (h : 1 < y) :
+    I / 2 * log ((1 - I * (y * I)) / (1 + I * (y * I))) = ComplexFunctions.arctan (y * I) - Real.pi := by
+  have e1 : 1 + I * (y * I) = ((1 - y : ℝ) : ℂ) := by push_cast; linear_combination (y : ℂ) * I_sq
+  have e2 : 1 - I * (y * I) = ((1 + y : ℝ) : ℂ) := by push_cast; linear_combination (-y : ℂ) * I_sq
   have l : ∀ s : ℝ, s < 0 → log (s : ℂ) = (Real.log s : ℂ) + Real.pi * I := fun s hs => by
     rw [Complex.log, Complex.arg_ofReal_of_neg hs, Complex.norm_real, Real.norm_eq_abs, Real.log_abs]
-  rw [e2, Complex.arctan, e1, l _ (inv_neg''.2 hy), l _ hy, Real.log_inv]
+  rw [ComplexFunctions.arctan_eq_logs, e1, e2, ← Complex.ofReal_div, l _ (div_neg_of_pos_of_neg (by linarith) (by linarith)),
+    l (1 - y) (by linarith), ← Complex.ofReal_log (x := 1 + y) (by linarith), Real.log_div (by linarith) (by linarith)]
   push_cast
   linear_combination (Real.pi : ℂ) * I_sq
 
+/-- On the lower cut, `z = -i y` with `y > 1`, the value of CMP 1 is the principal value. -/
+theorem arctan_eq_log_div_on_lower_cut {y : ℝ} (h : 1 < y) :
+    ComplexFunctions.arctan (-(y * I)) = I / 2 * log ((1 - I * (-(y * I))) / (1 + I * (-(y * I)))) := by
+  have e1 : 1 + I * (-(y * I)) = ((1 + y : ℝ) : ℂ) := by push_cast; linear_combination (-y : ℂ) * I_sq
+  have e2 : 1 - I * (-(y * I)) = ((1 - y : ℝ) : ℂ) := by push_cast; linear_combination (y : ℂ) * I_sq
+  have l : ∀ s : ℝ, s < 0 → log (s : ℂ) = (Real.log s : ℂ) + Real.pi * I := fun s hs => by
+    rw [Complex.log, Complex.arg_ofReal_of_neg hs, Complex.norm_real, Real.norm_eq_abs, Real.log_abs]
+  rw [ComplexFunctions.arctan_eq_logs, e1, e2, ← Complex.ofReal_div, l _ (div_neg_of_neg_of_pos (by linarith) (by linarith)),
+    l (1 - y) (by linarith), ← Complex.ofReal_log (x := 1 + y) (by linarith), Real.log_div (by linarith) (by linarith)]
+  push_cast
+  ring
+
 theorem arctan_tan_ofReal {x : ℝ} (h1 : -(Real.pi / 2) < x) (h2 : x < Real.pi / 2) :
-    Complex.arctan (Complex.tan x) = x := by
-  rw [← Complex.ofReal_tan, ← Complex.ofReal_arctan, Real.arctan_tan h1 h2]
+    ComplexFunctions.arctan (Complex.tan x) = x := by
+  rw [← Complex.ofReal_tan, ← ComplexFunctions.ofReal_arctan, Real.arctan_tan h1 h2]
 
 end OSR.MappingEvidence

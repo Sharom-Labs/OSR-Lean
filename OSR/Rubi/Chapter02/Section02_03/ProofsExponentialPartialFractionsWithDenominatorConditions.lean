@@ -1,7 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules072To097
+public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 
 @[expose] public section
 noncomputable section
@@ -80,17 +82,6 @@ theorem rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorCondit
 
 theorem rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditions_holds_off_all_cuts : rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditions.HoldsOffAllCuts .complex := rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
-open OSR.Calculus in
-/-- `rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditions`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditions.withConstantsOffCut with id := "integration.rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut" }
-
-/-- The heads of `rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditions_holds_off_all_cuts
-
 /-- Split the quadratic denominator without tests on the numerator or exponent. -/
 def rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditions : CalculusRule := { rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionAnyCoefficients with
   id := "integration.rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditions"
@@ -159,17 +150,6 @@ theorem rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominat
 
 theorem rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditions_holds_off_all_cuts : rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditions.HoldsOffAllCuts .complex := rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
-open OSR.Calculus in
-/-- `rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditions`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditions.withConstantsOffCut with id := "integration.rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut" }
-
-/-- The heads of `rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditions_holds_off_all_cuts
-
 /-- Split the quadratic denominator without tests on the numerator or exponent. -/
 def rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditions : CalculusRule := { rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionAnyCoefficients with
   id := "integration.rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditions"
@@ -237,15 +217,21 @@ theorem rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithD
 
 theorem rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditions_holds_off_all_cuts : rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditions.HoldsOffAllCuts .complex := rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
-open OSR.Calculus in
-/-- `rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditions`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditions.withConstantsOffCut with id := "integration.rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut" }
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-/-- The heads of `rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
+theorem rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditions_holds_complex :
+    rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditions.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 =>
+    rubi02_03Rule072LinearPowerOverLinearInExpExpansionWithDenominatorConditions_holds_of_laws (InterpretationLaws.turned_of_pos FieldInterpretation.complex.ext h0 h1)
 
-theorem rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditionsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditions_holds_off_all_cuts
+theorem rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditions_holds_complex :
+    rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditions.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 =>
+    rubi02_03Rule073LinearPowerTimesExpOverLinearInExpExpansionWithDenominatorConditions_holds_of_laws (InterpretationLaws.turned_of_pos FieldInterpretation.complex.ext h0 h1)
+
+theorem rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditions_holds_complex :
+    rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditions.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 =>
+    rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionWithDenominatorConditions_holds_of_laws (InterpretationLaws.turned_of_pos FieldInterpretation.complex.ext h0 h1)
 
 end OSR.Rubi

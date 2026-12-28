@@ -107,17 +107,17 @@ def IntegersFollow (E : HeadInterpretation ℂ) (x : String) (holes : List Strin
 
 /-- A radicand of the integrand is off the cut at `t`, or 0 all around it. -/
 theorem mem_slitPlane_or_eventually_eq_zero_of_isRadicandIn
-    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {a : Expr}
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complexRoots (x :: holes) (Function.update env x v) F) {a : Expr}
     (ha : a.isAnalyticIn x = true) (hv : a.variesWith (x :: holes) = true) (h : a.isRadicandIn F.branchedParts = true) :
     AnalyticAt ℂ (fun v => evalWithPowers J Q (Function.update env x v) a) t ∧
       (evalWithPowers J Q (Function.update env x t) a ∈ Complex.slitPlane ∨
         ∀ᶠ v in 𝓝 t, evalWithPowers J Q (Function.update env x v) a = 0) := by
   obtain ⟨q, hq, h⟩ := List.any_eq_true.1 h
   have hQ := hF.mono fun v hd => (hasValueOffCuts_of_mem_branchedParts F hq).1 hd
-  suffices hs : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) a ∧
+  suffices hs : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complexRoots (x :: holes) (Function.update env x v) a ∧
       (evalWithPowers J Q (Function.update env x v) a ∈ Complex.slitPlane ∨
         evalWithPowers J Q (Function.update env x v) a = 0) by
-    have hA := analyticAt_of_hasValueOffCuts E (List.mem_cons_self ..) env t a ha (hs.mono fun _ h => h.1)
+    have hA := analyticAt_of_hasValueOffCuts E (List.mem_cons_self ..) env t a ha (hs.mono fun _ h => hasValueOffCuts_of_complexRoots h.1)
     exact ⟨hA, mem_slitPlane_or_eventually_eq_zero hA (hs.mono fun _ h => h.2)⟩
   refine hQ.mono fun v hd => ?_
   split at h
@@ -136,7 +136,7 @@ theorem mem_slitPlane_or_eventually_eq_zero_of_isRadicandIn
 
 /-- The exponents of `a` in the integrand are integers, or the powers of `a` keep it off the cut. -/
 theorem integer_exponents_or_off
-    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {a : Expr}
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complexRoots (x :: holes) (Function.update env x v) F) {a : Expr}
     (hv : a.variesWith (x :: holes) = true) (ha : a.isAnalyticIn x = true) :
     (∀ e ∈ a.exponentsIn (x :: holes) F.branchedParts, ∃ k : ℤ, evalWithPowers J Q env e = k) ∨
       AnalyticAt ℂ (fun v => evalWithPowers J Q (Function.update env x v) a) t ∧
@@ -155,7 +155,7 @@ theorem integer_exponents_or_off
       · rename_i hb
         obtain ⟨rfl, hpv⟩ := hb
         obtain rfl := Option.some.inj hqe
-        have hs : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) b ∧
+        have hs : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complexRoots (x :: holes) (Function.update env x v) b ∧
             evalWithPowers J Q (Function.update env x v) b ∈ Complex.slitPlane := hF.mono fun v hd => by
           have hd := (hasValueOffCuts_of_mem_branchedParts F hq).1 hd
           have hc : evalWithPowers J Q (Function.update env x v) p' = evalWithPowers J Q env p' :=
@@ -165,7 +165,7 @@ theorem integer_exponents_or_off
           · obtain ⟨-, n, h, -⟩ := h
             exact absurd ((FieldInterpretation.toInt?_eq _ _ _).1 h) (hn n)
           · exact h.2.elim fun k hk => hn k hk
-        exact ⟨analyticAt_of_hasValueOffCuts E (List.mem_cons_self ..) env t b ha (hs.mono fun _ h => h.1), .inl hs.self_of_nhds.2⟩
+        exact ⟨analyticAt_of_hasValueOffCuts E (List.mem_cons_self ..) env t b ha (hs.mono fun _ h => hasValueOffCuts_of_complexRoots h.1), .inl hs.self_of_nhds.2⟩
       · cases hqe
     · cases hqe
 
@@ -173,7 +173,7 @@ theorem integersFollow_nil : IntegersFollow E x holes F [] env := fun _ _ h => b
 
 /-- The exponent `p` is an integer, or the powers of `a` in the integrand keep `a` off the cut. -/
 theorem integer_or_off_of_isIntegerIf
-    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {a p : Expr}
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complexRoots (x :: holes) (Function.update env x v) F) {a p : Expr}
     (hv : a.variesWith (x :: holes) = true) (ha : a.isAnalyticIn x = true)
     (hks : IntegersFollow E x holes F ks env)
     (hi : p.isIntegerIf (a.exponentsIn (x :: holes) F.branchedParts ++ if a = .var x then ks else []) = true) :
@@ -190,7 +190,7 @@ theorem integer_or_off_of_isIntegerIf
 
 /-- What the check of a logarithm, root, or power gives. -/
 theorem eventually_is_off {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ)
-    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {q : Expr}
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complexRoots (x :: holes) (Function.update env x v) F) {q : Expr}
     (hks : IntegersFollow E x holes F ks env) (hq : q.isCoveredBy x holes F.branchedParts ks = true) :
     (∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ v in 𝓝 t, IsOffTurnedCut E δ (ρ v) q) ∧
       ∀ᶠ v in 𝓝 t, IsOffPrincipalCut J Q (x :: holes) (ρ v) q := by
@@ -267,11 +267,11 @@ theorem eventually_is_off {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles 
 /-- For every small angle, the turned branch gives `e` its principal value near `t`, on the same domain, and `e` has a value
 off the cuts where it has one. -/
 theorem eventually_turned_eq {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ)
-    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {e : Expr}
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complexRoots (x :: holes) (Function.update env x v) F) {e : Expr}
     (hks : IntegersFollow E x holes F ks env) (he : e.canBeTurned x holes F ks = true) :
     ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ v in 𝓝 t,
       evalWithPowers _ (PowerExtension.turned E δ) (ρ v) e = evalWithPowers J Q (ρ v) e ∧
-      (DefinedWithPowers _ (PowerExtension.turned E δ) (ρ v) e ↔ HasValueOffCuts J Q .complex (x :: holes) (ρ v) e) := by
+      (DefinedWithPowers _ (PowerExtension.turned E δ) (ρ v) e ↔ HasValueOffCuts J Q .complexRoots (x :: holes) (ρ v) e) := by
   obtain ⟨hb, hc⟩ := Bool.and_eq_true_iff.1 he
   rw [List.all_eq_true] at hc
   have h1 : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ v in 𝓝 t, ∀ q ∈ e.branchedParts, IsOffTurnedCut E δ (ρ v) q := by
@@ -284,7 +284,7 @@ theorem eventually_turned_eq {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHol
   filter_upwards [h1, h2] with v h1 h2
   obtain ⟨a, b, -⟩ := turned_value_and_domain h0 (ρ v) e hb h1
   exact ⟨a, b.trans ⟨(hasValueOffCuts_of_isOffPrincipalCut e h2).1,
-    fun h => ((hasValueOffCuts_iff (PrincipalValueLaws.complexWithHeads E)).1 h).1⟩⟩
+    fun h => ((hasValueOffCuts_iff (PrincipalValueLaws.complexRootsWithHeads E)).1 h).1⟩⟩
 
 theorem bodies_turned {δ : ℝ} (h0 : 0 < δ) (ρ : String → ℂ) (y : String) : ∀ b : Expr, b.bodiesHaveNoLogOrRoot = true →
     b.branchedParts = [] →
@@ -297,9 +297,8 @@ theorem bodies_turned {δ : ℝ} (h0 : 0 < δ) (ρ : String → ℂ) (y : String
     have hc : ∀ σ : String → ℂ, evalWithPowers _ (PowerExtension.turned E δ) σ b = evalWithPowers J Q σ b ∧
         (DefinedWithPowers _ (PowerExtension.turned E δ) σ b ↔ DefinedWithPowers J Q σ b) := fun σ => by
       obtain ⟨h1, h2, -⟩ := turned_value_and_domain (E := E) h0 σ b hb1 (by simp [hp1])
-      exact ⟨h1, h2.trans ⟨fun h => definedWithPowers_of_hasValueOffCuts (PrincipalValueLaws.complexWithHeads E)
-        (hasNoConstantBases_of_branchedParts_eq_nil b hp1) h,
-        hasValueOffCuts_of_definedWithPowers (PrincipalValueLaws.complexWithHeads E) _⟩⟩
+      exact ⟨h1, h2.trans ⟨fun h => (definedWithPowers_of_branchedParts_eq_nil b hp1).1 h,
+        hasValueOffCuts_of_definedWithPowers (PrincipalValueLaws.complexRootsWithHeads E) _⟩⟩
     simp only [evalBodiesAsFunctionsWithPowers, DefinedSomewhereWithPowers, i1, i2, fun σ => (hc σ).1, fun σ => (hc σ).2, and_self]
   | .var _, _, _ | .int _, _, _ | .const _, _, _ | .app1 _ _, _, _ | .app2 _ _ _, _, _ | .pow _ _, _, _ | .nil, _, _
   | .head _ _, _, _ | .fn _ _, _, _ | .bind _ _ _ _, _, _ => by
@@ -307,7 +306,7 @@ theorem bodies_turned {δ : ℝ} (h0 : 0 < δ) (ρ : String → ℂ) (y : String
 
 /-- A condition that holds with principal values holds for the turned branch. -/
 theorem conditionHoldsWithPowers_turned {δ : ℝ} (h0 : 0 < δ) : ∀ {c : Condition}, c.canBeTurned = true →
-    (∀ q ∈ c.branchedParts, IsOffTurnedCut E δ env q) → ConditionHoldsWithPrincipalValues J Q .complex env c →
+    (∀ q ∈ c.branchedParts, IsOffTurnedCut E δ env q) → ConditionHoldsWithPrincipalValues J Q .complexRoots env c →
       ConditionHoldsWithPowers _ (PowerExtension.turned E δ) env c
   | .or _ _, hc, hq, h => by
     obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 hc
@@ -327,14 +326,15 @@ theorem conditionHoldsWithPowers_turned {δ : ℝ} (h0 : 0 < δ) : ∀ {c : Cond
     simp only [Condition.canBeTurned, Bool.and_eq_true, List.isEmpty_iff] at hc
     obtain ⟨-, -, a3, a4⟩ := turned_value_and_domain h0 env a hc.1.1 hq
     obtain ⟨b1, b2⟩ := bodies_turned (E := E) h0 env y b hc.1.2 hc.2
-    obtain ⟨c1, c2⟩ := evalBodiesOffCuts_eq_of_hasNoConstantBases (PrincipalValueLaws.complexWithHeads E) env (x := y)
-      (hasNoConstantBases_of_branchedParts_eq_nil b hc.2)
+    obtain ⟨c1, c2⟩ := evalBodiesOffCuts_eq (I := J) (P := Q) (V := .complexRoots) (env := env) (env' := env) (x := y) (b := b)
+      fun e he _ => ⟨rfl, (definedWithPowers_of_branchedParts_eq_nil e (branchedParts_eq_nil_of_mem_elements hc.2 he)).1,
+        hasValueOffCuts_of_definedWithPowers (PrincipalValueLaws.complexRootsWithHeads E) _⟩
     simp only [ConditionHoldsWithPrincipalValues, c1, c2] at h
     simp only [ConditionHoldsWithPowers, a3, a4, b1, b2]
     exact h
 
 theorem eventually_conditions_turned {cs : List Condition} (hc : cs.all Condition.canBeTurned = true)
-    (h : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c) :
+    (h : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complexRoots env c) :
     ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ c ∈ cs, ConditionHoldsWithPowers _ (PowerExtension.turned E δ) env c := by
   have key : ∀ q : Expr, ∀ᶠ δ in 𝓝[>] (0 : ℝ), IsOffTurnedCut E δ env q := fun q => by
     unfold IsOffTurnedCut
@@ -351,10 +351,10 @@ theorem eventually_conditions_turned {cs : List Condition} (hc : cs.all Conditio
 
 /-- **Principal values from a proof for the turned branches.** -/
 theorem holdsOnDomain_of_turned {r : CalculusRule} {F : Expr} {ks : List Expr} (hr : r.canBeTurned F ks = true)
-    (hks : ∀ env, (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues J Q .complex env c) → IntegersFollow E r.x r.residualIntegralHoles F ks env)
+    (hks : ∀ env, (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues J Q .complexRoots env c) → IntegersFollow E r.x r.residualIntegralHoles F ks env)
     (h : ∀ δ : ℝ, 0 < δ → δ < 1 → r.HoldsForIntegrandWithPowers _ (PowerExtension.turned E δ) F) :
-    r.HoldsOnDomain J Q (HasValueOffCuts J Q .complex r.varyingVariables)
-      (ConditionHoldsWithPrincipalValues J Q .complex) F := by
+    r.HoldsOnDomain J Q (HasValueOffCuts J Q .complexRoots r.varyingVariables)
+      (ConditionHoldsWithPrincipalValues J Q .complexRoots) F := by
   simp only [CalculusRule.canBeTurned, Bool.and_eq_true, Bool.not_eq_true'] at hr
   obtain ⟨⟨⟨⟨⟨hs, hx⟩, hc⟩, hbF⟩, hbG⟩, hbI⟩ := hr
   have hx : r.x ∉ r.residualIntegralHoles := by simpa using hx
@@ -389,7 +389,7 @@ theorem holdsOnDomain_of_turned {r : CalculusRule} {F : Expr} {ks : List Expr} (
     have hI : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ i ∈ r.integrals, ∀ᶠ v in 𝓝 t,
         evalWithPowers _ (PowerExtension.turned E δ) (Function.update env r.x v) i.2 = evalWithPowers J Q (Function.update env r.x v) i.2 ∧
         (DefinedWithPowers _ (PowerExtension.turned E δ) (Function.update env r.x v) i.2 ↔
-          HasValueOffCuts J Q .complex (r.x :: r.residualIntegralHoles) (Function.update env r.x v) i.2) :=
+          HasValueOffCuts J Q .complexRoots (r.x :: r.residualIntegralHoles) (Function.update env r.x v) i.2) :=
       (Set.Finite.eventually_all (List.finite_toSet r.integrals)).2 fun i hi => eventually_turned_eq (hu env) hF (hks env hC) (hbI i hi)
     refine ⟨?_, fun Φ hΦ => ?_⟩
     · obtain ⟨δ, ⟨h0, h1⟩, hC', hF', hI'⟩ := (small.and ((eventually_conditions_turned hc hC).and

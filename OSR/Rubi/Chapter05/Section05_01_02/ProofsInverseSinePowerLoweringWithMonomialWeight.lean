@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_02.ProofsRule006XPowerTimesPowerOfLinearInArccosReduction
 public import OSR.Rubi.Chapter05.Section05_01_02.ProofsRules004To005WithPowersOfX
 import OSR.FractionalPower.PrincipalValues.Transfer

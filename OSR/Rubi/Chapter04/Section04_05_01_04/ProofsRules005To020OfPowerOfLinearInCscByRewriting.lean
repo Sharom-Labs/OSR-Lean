@@ -1,10 +1,9 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_05_01_04.ProofsRules004To007WithPowersOfCotAndLinearInCsc -- shake: keep (proof discovery)
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_04.ProofsRules012To014WithPowersOfCotAndLinearInCscByExpansion
-import OSR.FractionalPower.PrincipalValues.Transfer
 public import OSR.Rubi.Chapter04.Section04_05_01_04.ProofsRules015To020WithPowersOfCotAndLinearInCsc -- shake: keep (proof discovery)
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 noncomputable section

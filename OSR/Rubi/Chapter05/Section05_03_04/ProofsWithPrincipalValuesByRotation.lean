@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.ProofsSquaredQuadraticPartialFractionsWithoutSelection
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules115To116 -- shake: keep
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters

@@ -1,5 +1,7 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.RulesWithEqualIntegrands
+
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_05_02.StatedRules001To032
 import OSR.FractionalPower.ComplexArccosh
@@ -46,9 +48,14 @@ theorem rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent_holds
   rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.real ArccoshDerivativeLaws.real
     (ExponentialOfInverseHyperbolicLaws.realWithHeads _) fun z n _ => real_exp_pow_unrestricted (Real.arcosh z) n
 
-theorem rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
-  rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.complex ArccoshDerivativeLaws.complex
-    (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) exp_arccosh_pow_unrestricted_complex
+/-- For every constant `u ≠ 0`, also with `1/u` on the cut of `arccosh`. -/
+theorem rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex := by
+  refine holdsForAllExponents_of_same_integrand ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ fun env _ v hF => ?_
+  simp [rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent, rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+    HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, PrincipalDomain.complex] at hF ⊢
+  have h2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by simp)
+  have e := exp_mul_arccosh_complex (PowerExtension.complex.pow (env "u") (-1)) (env "n")
+  exact ⟨⟨⟨hF, h2⟩, e.1⟩, e.2⟩
 
 /-- Rewrite the exponential as a radical power without testing the exponent for integrality. -/
 def rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent : CalculusRule :=
@@ -81,9 +88,15 @@ theorem rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent_holds
   rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real
     (ExponentialOfInverseHyperbolicLaws.realWithHeads _) fun z n _ => real_exp_pow_unrestricted (Real.arsinh z) n
 
-theorem rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
-  rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
-    (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) exp_arcsinh_pow_unrestricted_complex
+/-- For every constant `u ≠ 0`, also with `1/u` on the cut of `arcsinh`. -/
+theorem rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex := by
+  refine holdsForAllExponents_of_same_integrand ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ fun env _ v hF => ?_
+  simp [rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent, rubi07_05_02Rule023ExpOfArccschOfFunctionRewriting, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+    HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, PrincipalDomain.complex] at hF ⊢
+  have h2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by simp)
+  have e := exp_mul_arcsinh_complex (PowerExtension.complex.pow (env "u") (-1)) (env "n")
+  simp only [PowerDerivativeLaws.complex.pow_two] at hF ⊢
+  exact ⟨⟨⟨hF, h2⟩, e.1⟩, e.2⟩
 
 /-- Rewrite the exponential as a radical power without testing the exponent for integrality. -/
 def rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent : CalculusRule :=
@@ -116,9 +129,14 @@ theorem rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExp
   rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.real ArccoshDerivativeLaws.real
     (ExponentialOfInverseHyperbolicLaws.realWithHeads _) fun z n _ => real_exp_pow_unrestricted (Real.arcosh z) n
 
-theorem rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
-  rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.complex ArccoshDerivativeLaws.complex
-    (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) exp_arccosh_pow_unrestricted_complex
+/-- For every constant `u ≠ 0`, also with `1/u` on the cut of `arccosh`. -/
+theorem rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex := by
+  refine holdsForAllExponents_of_same_integrand ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ fun env _ v hF => ?_
+  simp [rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent, rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+    HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, PrincipalDomain.complex] at hF ⊢
+  have h2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by simp)
+  have e := exp_mul_arccosh_complex (PowerExtension.complex.pow (env "u") (-1)) (env "n")
+  exact ⟨⟨hF.1, ⟨hF.2, h2⟩, e.1⟩, .inl e.2⟩
 
 /-- Rewrite the exponential as a radical power without testing the exponent for integrality. -/
 def rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent : CalculusRule :=
@@ -151,8 +169,14 @@ theorem rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExp
   rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real
     (ExponentialOfInverseHyperbolicLaws.realWithHeads _) fun z n _ => real_exp_pow_unrestricted (Real.arsinh z) n
 
-theorem rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
-  rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
-    (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) exp_arcsinh_pow_unrestricted_complex
+/-- For every constant `u ≠ 0`, also with `1/u` on the cut of `arcsinh`. -/
+theorem rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex := by
+  refine holdsForAllExponents_of_same_integrand ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ fun env _ v hF => ?_
+  simp [rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent, rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewriting, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+    HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, PrincipalDomain.complex] at hF ⊢
+  have h2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by simp)
+  have e := exp_mul_arcsinh_complex (PowerExtension.complex.pow (env "u") (-1)) (env "n")
+  simp only [PowerDerivativeLaws.complex.pow_two] at hF ⊢
+  exact ⟨⟨hF.1, ⟨hF.2, h2⟩, e.1⟩, .inl e.2⟩
 
 end OSR.Rubi

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.CoveredCuts
 public import OSR.FractionalPower.PrincipalValues.FactorsOfConstants
 
 @[expose] public section
@@ -134,7 +135,7 @@ theorem integer_of_mem_integerConsequences (e : Expr) : (∃ k : ℤ, evalWithPo
     obtain rfl := List.mem_singleton.1 hc
     exact h
 
-theorem integer_of_mem_integersIn (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex ρ c) :
+theorem integer_of_mem_integersIn {V : PrincipalDomain ℂ} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q V ρ c) :
     ∀ e ∈ integersIn cs, ∃ k : ℤ, evalWithPowers J Q ρ e = k := fun e he => by
   obtain ⟨c, hc, h⟩ := List.mem_flatMap.1 he
   split at h
@@ -142,7 +143,7 @@ theorem integer_of_mem_integersIn (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipa
     exact integer_of_mem_integerConsequences _ ⟨k, (FieldInterpretation.toInt?_eq _ _ _).1 hk⟩ e h
   · cases h
 
-theorem not_integer_of_mem_nonIntegersIn (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex ρ c) :
+theorem not_integer_of_mem_nonIntegersIn {V : PrincipalDomain ℂ} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q V ρ c) :
     ∀ e ∈ nonIntegersIn cs, ¬ ∃ k : ℤ, evalWithPowers J Q ρ e = k := fun e he => by
   obtain ⟨c, hc, h⟩ := List.mem_filterMap.1 he
   split at h
@@ -150,7 +151,7 @@ theorem not_integer_of_mem_nonIntegersIn (hC : ∀ c ∈ cs, ConditionHoldsWithP
     exact fun ⟨k, hk⟩ => (hC _ hc).2 ⟨k, (FieldInterpretation.toInt?_eq _ _ _).2 hk⟩
   · cases h
 
-theorem hasSign_of_mem_signsIn (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex ρ c) :
+theorem hasSign_of_mem_signsIn {V : PrincipalDomain ℂ} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q V ρ c) :
     ∀ q ∈ signsIn cs, HasSign q.1 (evalWithPowers J Q ρ q.2) := fun q hq => by
   have h0 : evalWithPowers J Q ρ (.int 0) = 0 := by simp [evalWithPowers]
   obtain ⟨c, hc, h⟩ := List.mem_filterMap.1 hq
@@ -186,7 +187,7 @@ theorem exists_pos_of_isPositiveNumber : ∀ {a : Expr}, a.isPositiveNumber = tr
     rw [e1, Complex.cpow_intCast]; push_cast; rfl
 
 /-- A base known to be off the cut is 0 or off the cut. -/
-theorem eq_zero_or_mem_slitPlane_of_isKnownOffCut (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex ρ c) {a : Expr}
+theorem eq_zero_or_mem_slitPlane_of_isKnownOffCut {V : PrincipalDomain ℂ} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q V ρ c) {a : Expr}
     (h : a.isKnownOffCut cs = true) : evalWithPowers J Q ρ a = 0 ∨ evalWithPowers J Q ρ a ∈ Complex.slitPlane := by
   simp only [Expr.isKnownOffCut, Bool.or_eq_true] at h
   rcases h with (h | h) | h

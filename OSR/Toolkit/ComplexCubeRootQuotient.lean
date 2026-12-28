@@ -116,7 +116,7 @@ theorem hasDerivAt_complex_cube_root_quotient {U V : ℂ → ℂ} {t b d q k s :
     (ha : 1 + ((1 + 2 * (q * U t ^ (3⁻¹ : ℂ) * (V t ^ (3⁻¹ : ℂ))⁻¹)) * s⁻¹) ^ 2 ∈ Complex.slitPlane)
     (hl : k * (q * U t ^ (3⁻¹ : ℂ) * (V t ^ (3⁻¹ : ℂ))⁻¹ - 1) ∈ Complex.slitPlane) :
     let Y : ℂ → ℂ := fun x => q * U x ^ (3⁻¹ : ℂ) * (V x ^ (3⁻¹ : ℂ))⁻¹
-    HasDerivAt (fun x => q * d⁻¹ * (-s * Complex.arctan ((1 + 2 * Y x) * s⁻¹) -
+    HasDerivAt (fun x => q * d⁻¹ * (-s * ComplexFunctions.arctan ((1 + 2 * Y x) * s⁻¹) -
       (3 * 2⁻¹) * Complex.log (k * (Y x - 1))) - q * (2 * d)⁻¹ * Complex.log (V x))
       ((U t ^ (3⁻¹ : ℂ) * (V t ^ (3⁻¹ : ℂ)) ^ 2)⁻¹) t := by
   let E : HeadInterpretation ℂ := HeadInterpretation.none

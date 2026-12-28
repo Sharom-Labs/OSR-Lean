@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.LinearCombinationFunctions

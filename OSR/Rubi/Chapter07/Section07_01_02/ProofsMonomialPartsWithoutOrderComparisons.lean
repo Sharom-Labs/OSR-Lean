@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_02.ProofsRule002XPowerTimesPowerOfLinearInArcsinhReduction
 public import OSR.Rubi.Chapter07.Section07_01_02.ProofsRule005XPowerTimesPowerOfLinearInArcsinhReduction
 import OSR.FractionalPower.PrincipalValues.Transfer

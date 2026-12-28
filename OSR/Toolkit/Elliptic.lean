@@ -442,7 +442,7 @@ private theorem abs_re_arcsin_lt_pi_div_two {y : ℂ} (h : 1 - y ^ 2 ∈ Complex
 
 private theorem arctan_off_cut_and_cos_arctan {y : ℂ} (h : 1 + y ^ 2 ∈ Complex.slitPlane) :
     (y.re ≠ 0 ∨ (-1 < y.im ∧ y.im < 1)) ∧
-      Complex.cos (Complex.arctan y) = (ComplexFunctions.sqrt (1 + y ^ 2))⁻¹ := by
+      Complex.cos (ComplexFunctions.arctan y) = (ComplexFunctions.sqrt (1 + y ^ 2))⁻¹ := by
   have hd : y.re ≠ 0 ∨ (-1 < y.im ∧ y.im < 1) := by
     by_contra hc
     push Not at hc
@@ -459,23 +459,23 @@ private theorem arctan_off_cut_and_cos_arctan {y : ℂ} (h : 1 + y ^ 2 ∈ Compl
   have hI : y ≠ Complex.I := by rintro rfl; simp at h0
   have hI' : y ≠ -Complex.I := by rintro rfl; simp at h0
   have hs := (OSR.arctan_log_mem_slitPlane_iff y).2 hd
-  have hre : (Complex.arctan y).re = Complex.arg ((1 + y * Complex.I) / (1 - y * Complex.I)) / 2 := by
-    rw [Complex.arctan, ← Complex.log_im]
+  have hre : (ComplexFunctions.arctan y).re = Complex.arg ((1 + y * Complex.I) / (1 - y * Complex.I)) / 2 := by
+    rw [ComplexFunctions.arctan_eq_half_log h, ← Complex.log_im]
     simp; ring
   have h1 := Complex.neg_pi_lt_arg ((1 + y * Complex.I) / (1 - y * Complex.I))
   have h2 := lt_of_le_of_ne (Complex.arg_le_pi _) (Complex.mem_slitPlane_iff_arg.1 hs).1
-  have hc : 0 < (Complex.cos (Complex.arctan y)).re :=
+  have hc : 0 < (Complex.cos (ComplexFunctions.arctan y)).re :=
     complex_cos_re_pos_of_real_cos_pos (Real.cos_pos_of_mem_Ioo ⟨by rw [hre]; linarith, by rw [hre]; linarith⟩)
-  have hc0 : Complex.cos (Complex.arctan y) ≠ 0 := fun h => by simp [h] at hc
-  have ht := Complex.tan_arctan hI hI'
+  have hc0 : Complex.cos (ComplexFunctions.arctan y) ≠ 0 := fun h => by simp [h] at hc
+  have ht := ComplexFunctions.tan_arctan hI hI'
   rw [Complex.tan_eq_sin_div_cos, div_eq_iff hc0] at ht
-  rw [complex_functions_sqrt_eq_of_sq_eq (w := (Complex.cos (Complex.arctan y))⁻¹) ?_ ?_, inv_inv]
+  rw [complex_functions_sqrt_eq_of_sq_eq (w := (Complex.cos (ComplexFunctions.arctan y))⁻¹) ?_ ?_, inv_inv]
   · rw [Complex.inv_re]
     exact div_pos hc (Complex.normSq_pos.2 hc0)
   · rw [inv_pow]
     refine inv_eq_of_mul_eq_one_right ?_
-    linear_combination Complex.sin_sq_add_cos_sq (Complex.arctan y) -
-      (Complex.sin (Complex.arctan y) + y * Complex.cos (Complex.arctan y)) * ht
+    linear_combination Complex.sin_sq_add_cos_sq (ComplexFunctions.arctan y) -
+      (Complex.sin (ComplexFunctions.arctan y) + y * Complex.cos (ComplexFunctions.arctan y)) * ht
 
 theorem EllipticIntegralDerivativeLaws.complex (E : HeadInterpretation ℂ) : EllipticIntegralDerivativeLaws (FieldInterpretation.complex.withHeadInterpretation E)
     Heads.complexEllipticF Heads.complexEllipticE Heads.ComplexEllipticFDomain
@@ -524,7 +524,7 @@ theorem EllipticIntegralDerivativeLaws.complex (E : HeadInterpretation ℂ) : El
       InverseFunctionValueLaws.complex.cos_arcsin y (mem_slitPlane_of_rootDefined h h0)]
     exact Or.inl (re_sqrt_pos_of_mem_slitPlane (mem_slitPlane_of_rootDefined h h0))
   · have hs := mem_slitPlane_of_rootDefined h h0
-    change 1 - 2 * Complex.sin (2⁻¹ * Complex.arctan y) ^ 2 ∈ _
+    change 1 - 2 * Complex.sin (2⁻¹ * ComplexFunctions.arctan y) ^ 2 ∈ _
     rw [hcos, (arctan_off_cut_and_cos_arctan hs).2]
     refine Or.inl ?_
     rw [Complex.inv_re]

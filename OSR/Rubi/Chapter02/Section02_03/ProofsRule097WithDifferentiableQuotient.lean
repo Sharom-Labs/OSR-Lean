@@ -1,11 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRule097WithDifferentiableQuotient
-public import OSR.Toolkit.BasePowers
-public import OSR.Toolkit.FactorOfArbitraryFunction
-public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.ReadsDerivative
+import OSR.Toolkit.FactorOfArbitraryFunction
+import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.Toolkit.ReadsDerivative
 
 @[expose] public section
 
@@ -95,15 +94,79 @@ theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiable
   change A * B⁻¹ * (u * B) = u * A
   linear_combination A * u * inv_mul_cancel₀ (show B ≠ 0 from k2)
 
-open OSR.Calculus in
-/-- `rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.withConstantsOffCut with id := "integration.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut" }
+theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables_holds_complex :
+    rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.HoldsForAllExponentsWithHeads
+      rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.heads .complex := by
+  refine ⟨rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables_holds_off_all_cuts.1,
+    fun E hE => ⟨fun h => absurd rfl h, ⟨fun _ _ _ _ _ h => False.elim (List.not_mem_nil h), ?_⟩⟩⟩
+  have dd := differentiableHeadHasItsMeaning_complex (E := E) (l :=
+    rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.heads)
+    (by simp [rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.heads]) hE
+  intro env hc t hF
+  have hd := (hc _ (List.mem_cons_of_mem _ List.mem_cons_self)).2.2
+  simp [rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables,
+    rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewriting, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+    HasValueOffCuts, ArgumentsHaveValuesOffCuts, evalBodiesOffCuts, evalWithPowers, evalArgumentsWithPowers,
+    Expr.args, Expr.variesWith, Expr.varList, Expr.closed, FieldInterpretation.withHeadInterpretation, Function.update,
+    PrincipalDomain.complex, undefinedOnBranchCutsOf, undefinedAtZerosOf, PowerExtension.complexWithHeads,
+    PowerExtension.complex, assignmentWithIntegralValues, -eventually_and, -eventually_const, -mul_eq_zero, -Complex.cpow_eq_zero_iff] at hF hd ⊢
+  generalize env "a" = a, env "F" = F, env "n" = n at *
+  let V := fun w : ℂ => E.fn "v" [w]
+  let U := fun w : ℂ => E.fn "u" [w]
+  let A := fun w => (a * F ^ V w) ^ n
+  let B := fun w => F ^ (n * V w)
+  have hFn := hF.self_of_nhds.2.1.2
+  have hB (w : ℂ) : B w ≠ 0 := by
+    dsimp [B]
+    rw [Complex.cpow_def_of_ne_zero hFn]
+    exact Complex.exp_ne_zero _
+  have hA := hF.self_of_nhds.2.2
+  have ha := left_ne_zero_of_mul (hA.elim Complex.slitPlane_ne_zero And.left)
+  have hD : HasDerivAt (fun w => A w * (B w)⁻¹) 0 t := by
+    refine hasDerivAt_zero_of_countable (Set.countable_range _)
+      (hF.eventually_nhds.mono fun w h => ?_)
+      (.of_forall fun w => Section02_03.cpow_mul_inv_cpow_mul_mem_range (v := V w) ha hFn)
+    have hp := (dd _).1 hd w (h.mono fun z hz => ?_)
+    · simpa [A, B, V, Complex.cpow_neg, Complex.cpow_one] using hp
+    · exact ⟨hz.2, ⟨hz.2.1.1, hFn⟩, Or.inl (hB z)⟩
+  refine ⟨?_, ?_⟩
+  · exact hF.mono fun w hw => ⟨hw.1, hw.2.1.1, hFn⟩
+  · intro Φ hΦ
+    refine ⟨hF.mono (fun w hw => ?_), ?_⟩
+    · exact ⟨hw.2, ⟨hw.2.1.1, hFn⟩, Or.inl (hB w)⟩
+    · have H := hD.mul hΦ
+      simp only [zero_mul, zero_add] at H
+      rw [show A t * (B t)⁻¹ * (U t * B t) = U t * A t by
+        linear_combination A t * U t * inv_mul_cancel₀ (hB t)] at H
+      simp only [Complex.cpow_neg, Complex.cpow_one]
+      exact H
 
-/-- The heads of `rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.heads
-
-theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariablesWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.heads] <;> decide) rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables_holds_off_all_cuts
+/-- A negative exponential base works even when the defining power of the base has a noninteger exponent. -/
+theorem exponential_quotient_principal_instance :
+    let r := rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables
+    ∃ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex [Heads.differentiable] ∧
+      let env : String → ℂ := fun k => if k = "F" then -2 else if k = "n" then 1/2 else 1
+      (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E)
+        (PowerExtension.complexWithHeads E) .complex env c) ∧
+      HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+        .complex r.varyingVariables env r.body := by
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _
+    rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables_holds_complex.1
+  let E' : HeadInterpretation ℂ := { E with fn := fun _ _ => 0, fnDefined := fun _ _ => True }
+  have h : E'.Admits HeadSemantics.complex
+      rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.heads :=
+    fun k hk m hm => by cases m <;> exact hE k hk _ hm
+  have dd := differentiableHeadHasItsMeaning_complex (E := E') (l :=
+    rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.heads)
+    (by simp [rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.heads]) h
+  refine ⟨E', h, ?_⟩
+  norm_num [rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables,
+    rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewriting, CalculusRule.varyingVariables,
+    CalculusRule.residualIntegralHoles, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
+    ArgumentsHaveValuesOffCuts, HaveValuesSomewhereOffCuts, evalBodiesOffCuts, evalWithPowers,
+    evalArgumentsWithPowers, Expr.args, Expr.variesWith, Expr.varList, Expr.closed,
+    FieldInterpretation.withHeadInterpretation, Function.update, PrincipalDomain.complex, E',
+    PowerExtension.complexWithHeads, PowerExtension.complex, Complex.slitPlane]
+  exact (dd _).2 fun _ _ => differentiableAt_const _
 
 end OSR.Rubi

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule013QuadraticBinomialPowerTimesLinearInArctanhReduction
 public import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule015QuadraticBinomialPowerTimesPowerOfLinearInArctanhReduction
 public import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule030PowerOfLinearInArccothOverQuadraticBinomialSquaredReduction

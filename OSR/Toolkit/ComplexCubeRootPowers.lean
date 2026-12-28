@@ -63,7 +63,7 @@ theorem cube_root_readings_away_from_cuts (E : HeadInterpretation ℂ) :
       (∀ u : ℂ, (complexAwayFromLogCut E).toInt? u = intValue? u) ∧
       (∀ u : ℂ, (complexAwayFromLogCut E).root u 2 = ComplexFunctions.sqrt u) ∧
       (complexAwayFromLogCut E).rootDefined 3 2 ∧
-      (∀ u : ℂ, (complexAwayFromLogCut E).arctan u = Complex.arctan u) ∧
+      (∀ u : ℂ, (complexAwayFromLogCut E).arctan u = ComplexFunctions.arctan u) ∧
       (∀ u : ℂ, (complexAwayFromLogCut E).arctanDefined u ↔ 1 + u ^ 2 ∈ Complex.slitPlane) ∧
       (∀ u : ℂ, (complexAwayFromLogCut E).ln u = Complex.log u) ∧
       (∀ u : ℂ, (complexAwayFromLogCut E).lnDefined u ↔ u ∈ Complex.slitPlane) ∧

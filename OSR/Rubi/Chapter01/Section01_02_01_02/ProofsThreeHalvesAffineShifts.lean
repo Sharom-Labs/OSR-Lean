@@ -1,8 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
+public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
@@ -103,17 +105,6 @@ theorem rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefi
   ⟨by simp [rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBases.heads, AllHeadsHaveMeaning],
     fun E _ => rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBases_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
-open OSR.Calculus in
-/-- `rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBases`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBasesWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBases.withConstantsOffCut with id := "integration.rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBasesWithConstantsOffCut" }
-
-/-- The heads of `rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBasesWithConstantsOffCut`. -/
-noncomputable def rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBasesWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBases.heads
-
-theorem rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBasesWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBasesWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBasesWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBases.heads]) rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBases_holds_off_all_cuts
-
 private noncomputable def sample (k : String) : ℝ :=
   if k = "a" then -2 else if k = "b" then -1 else if k = "m" then 3 / 2 else
   if k = "x" then 3 else 1
@@ -127,4 +118,13 @@ example : (∀ c ∈ rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalves
     intValue?_eq_some_iff]
 
 end
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBases_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBases.heads rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBases .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBases_holds_off_all_cuts.1
+    (fun h => absurd rfl h) (.inl rfl) fun E _ δ h0 h1 =>
+      rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionDefinedShiftBases_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)
+
 end OSR.Rubi

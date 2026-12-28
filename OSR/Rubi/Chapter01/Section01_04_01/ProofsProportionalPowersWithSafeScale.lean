@@ -1,8 +1,12 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.FractionalPower.PrincipalValues.TurnedBranch
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To076
 public import OSR.Toolkit.ReductionScale
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
+import OSR.Toolkit.PositiveFactor
 import OSR.Toolkit.PowerSplit
 
 @[expose] public section
@@ -65,17 +69,6 @@ theorem rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWith
 theorem rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale_holds_off_all_cuts : rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale.HoldsOffAllCuts .complex :=
   rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale_holds_of_laws InterpretationLaws.complex PositiveScaleLaws.complex inv_pos_complex
 
-open OSR.Calculus in
-/-- `rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScaleWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale.withConstantsOffCut with id := "integration.rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScaleWithConstantsOffCut" }
-
-/-- The heads of `rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScaleWithConstantsOffCut`. -/
-noncomputable def rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScaleWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScaleWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScaleWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScaleWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale_holds_off_all_cuts
-
 /-- Join a power with a power of its scaled base, permitting arbitrary orders for a positive scale. -/
 def rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale : CalculusRule := { rubi01_04_01Rule034TwoFunctionPowersRewriting with
   id := "integration.rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale"
@@ -108,15 +101,40 @@ theorem rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale_holds_real : 
 theorem rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale_holds_off_all_cuts : rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale.HoldsOffAllCuts .complex :=
   rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale_holds_of_laws InterpretationLaws.complex PositiveScaleLaws.complex
 
-open OSR.Calculus in
-/-- `rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScaleWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale.withConstantsOffCut with id := "integration.rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScaleWithConstantsOffCut" }
+/-- Multiplication by a positive scale keeps the argument of a power on the same turned branch. -/
+theorem positiveScaleLaws_turned (E : HeadInterpretation ℂ) {δ : ℝ} (h0 : 0 < δ) (h1 : δ < 1) :
+    PositiveScaleLaws (FieldInterpretation.turned E δ) (PowerExtension.turned E δ) where
+  scale c u p hc cn hu := by
+    rcases hu with hu | ⟨un, k, hk⟩
+    · rcases hc with ⟨k, hk⟩ | hc
+      · exact .inr ⟨mul_ne_zero cn (left_ne_zero_of_mul (Complex.slitPlane_ne_zero hu)), k, hk⟩
+      · obtain ⟨r, hr, rfl⟩ := exists_real_of_pos hc
+        exact .inl (by rw [mul_assoc, Complex.mem_slitPlane_iff_arg] at ⊢; exact
+          ⟨by rw [Complex.arg_real_mul _ hr]; exact (Complex.mem_slitPlane_iff_arg.1 hu).1,
+            mul_ne_zero cn (Complex.slitPlane_ne_zero hu)⟩)
+    · exact .inr ⟨mul_ne_zero cn un, k, hk⟩
+  root d u hd hu := by
+    obtain ⟨r, hr, rfl⟩ := exists_real_of_pos hd
+    refine ((EllipticRadicandLaws.turned (E := E) h0 h1).mul (r : ℂ) u hd ?_).2
+    refine ⟨hu.1, hu.2.imp ?_ (fun hz => by rw [hz, mul_zero])⟩
+    intro hs
+    rw [mul_assoc, Complex.mem_slitPlane_iff_arg, Complex.arg_real_mul _ hr]
+    exact ⟨(Complex.mem_slitPlane_iff_arg.1 hs).1,
+      mul_ne_zero (Complex.ofReal_ne_zero.2 hr.ne') (Complex.slitPlane_ne_zero hs)⟩
+  neg_mul_pos := PositiveScaleLaws.complex.neg_mul_pos
 
-/-- The heads of `rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScaleWithConstantsOffCut`. -/
-noncomputable def rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScaleWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
+open OSR OSR.Calculus OSR.FractionalPower
 
-theorem rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScaleWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScaleWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScaleWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale_holds_off_all_cuts
+theorem rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale_holds_complex :
+    rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 =>
+    rubi01_04_01Rule012FunctionTimesTwoPowersOfLinearInFunctionRewritingWithSafeScale_holds_of_laws (InterpretationLaws.turned_of_pos FieldInterpretation.complex.ext h0 h1)
+      (positiveScaleLaws_turned _ h0 h1) inv_pos_complex
+
+theorem rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale_holds_complex :
+    rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 =>
+    rubi01_04_01Rule034TwoFunctionPowersRewritingWithSafeScale_holds_of_laws (InterpretationLaws.turned_of_pos FieldInterpretation.complex.ext h0 h1)
+      (positiveScaleLaws_turned _ h0 h1)
 
 end OSR.Rubi

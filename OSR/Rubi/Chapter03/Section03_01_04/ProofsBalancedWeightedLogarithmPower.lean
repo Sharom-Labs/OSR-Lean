@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter03.Section03_01_04.ProofsWeightedLogBinomialOrders
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutLogarithm

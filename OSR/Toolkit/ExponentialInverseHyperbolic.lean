@@ -133,4 +133,88 @@ theorem ExponentialOfInverseHyperbolicLaws.hasDerivAt_exp_arccosh_inv (X : Expon
   field_simp
   ring
 
+/-! ## At every complex number, on the cuts too -/
+
+/-- `exp (n arccosh z) = (z + √(z - 1) √(z + 1)) ^ n` for the principal values. -/
+theorem exp_mul_arccosh_complex (z n : ℂ) :
+    z + ComplexFunctions.sqrt (-1 + z) * ComplexFunctions.sqrt (1 + z) ≠ 0 ∧
+      Complex.exp (n * ComplexFunctions.arccosh z) = (z + ComplexFunctions.sqrt (-1 + z) * ComplexFunctions.sqrt (1 + z)) ^ n := by
+  have e : Complex.exp (ComplexFunctions.arccosh z) = _ := (ComplexArccosh.exp_arccosh z).1
+  have e' : z + ComplexFunctions.sqrt (-1 + z) * ComplexFunctions.sqrt (1 + z) = Complex.exp (ComplexFunctions.arccosh z) := by
+    rw [e, add_comm (-1) z, add_comm 1 z, sub_eq_add_neg]
+  have h0 := e' ▸ Complex.exp_ne_zero _
+  refine ⟨h0, ?_⟩
+  rw [Complex.cpow_def_of_ne_zero h0, mul_comm n, add_comm (-1) z, add_comm 1 z, ← sub_eq_add_neg]
+  rfl
+
+/-- `exp (n arcsinh z) = (z + √(1 + z²)) ^ n` for the principal values. -/
+theorem exp_mul_arcsinh_complex (z n : ℂ) :
+    z + ComplexFunctions.sqrt (1 + z ^ 2) ≠ 0 ∧
+      Complex.exp (n * ComplexFunctions.arcsinh z) = (z + ComplexFunctions.sqrt (1 + z ^ 2)) ^ n := by
+  have h0 : z + ComplexFunctions.sqrt (1 + z ^ 2) ≠ 0 := fun h => by
+    have : (z + ComplexFunctions.sqrt (1 + z ^ 2)) * (-z + ComplexFunctions.sqrt (1 + z ^ 2)) = 1 := by
+      linear_combination complex_sqrt_sq (1 + z ^ 2)
+    rw [h, zero_mul] at this
+    exact zero_ne_one this
+  refine ⟨h0, ?_⟩
+  rw [Complex.cpow_def_of_ne_zero h0, mul_comm n, add_comm 1 (z ^ 2)]
+  rfl
+
+/-- `√(a/b) = √a/√b` if `b` lies to the right of `a` on a horizontal line, also on the cut. -/
+theorem complex_sqrt_div_of_im_eq {a b : ℂ} (hb : b ≠ 0) (hi : a.im = b.im) (hr : a.re < b.re) :
+    ComplexFunctions.sqrt (a * b⁻¹) = ComplexFunctions.sqrt a * (ComplexFunctions.sqrt b)⁻¹ := by
+  unfold ComplexFunctions.sqrt
+  rcases eq_or_ne a 0 with rfl | ha
+  · simp
+  have hd : -Real.pi < a.arg - b.arg ∧ a.arg - b.arg ≤ Real.pi := by
+    have a1 := Complex.neg_pi_lt_arg a
+    have a2 := Complex.arg_le_pi a
+    have b1 := Complex.neg_pi_lt_arg b
+    have b2 := Complex.arg_le_pi b
+    rcases lt_trichotomy a.im 0 with h | h | h
+    · have a3 := Complex.arg_neg_iff.2 h
+      have b3 := Complex.arg_neg_iff.2 (hi ▸ h)
+      constructor <;> linarith
+    · have hb' : b.im = 0 := hi ▸ h
+      rcases lt_or_ge a.re 0 with h' | h'
+      · have a3 : a.arg = Real.pi := Complex.arg_eq_pi_iff.2 ⟨h', h⟩
+        have b3 := Complex.arg_nonneg_iff.2 hb'.ge
+        constructor <;> linarith
+      · have a3 : a.arg = 0 := Complex.arg_eq_zero_iff.2 ⟨h', h⟩
+        have b3 : b.arg = 0 := Complex.arg_eq_zero_iff.2 ⟨h'.trans hr.le, hb'⟩
+        constructor <;> linarith [Real.pi_pos]
+    · have a3 := Complex.arg_nonneg_iff.2 h.le
+      have b3 := Complex.arg_nonneg_iff.2 (hi ▸ h).le
+      have b4 : b.arg ≠ Real.pi := fun k => (hi ▸ h).ne' (Complex.arg_eq_pi_iff.1 k).2
+      have b5 := lt_of_le_of_ne b2 b4
+      constructor <;> linarith
+  have hl : Complex.log (a * b⁻¹) = Complex.log a - Complex.log b := by
+    rw [← Complex.log_exp (x := Complex.log a - Complex.log b) (by simpa [Complex.log_im] using hd.1) (by simpa [Complex.log_im] using hd.2),
+      Complex.exp_sub, Complex.exp_log ha, Complex.exp_log hb, div_eq_mul_inv]
+  rw [Complex.cpow_def_of_ne_zero (mul_ne_zero ha (inv_ne_zero hb)), Complex.cpow_def_of_ne_zero ha, Complex.cpow_def_of_ne_zero hb, hl,
+    ← Complex.exp_neg, ← Complex.exp_add]
+  ring_nf
+
+/-- `exp (n arcsech u)` with `√((1 - u)/(1 + u))`, for every `u` where the result has no division by zero. -/
+theorem exp_mul_arcsech_complex {u : ℂ} (n : ℂ) (h0 : u ≠ 0) (h1 : 1 + u ≠ 0) :
+    u⁻¹ + ComplexFunctions.sqrt ((1 + -u) * (1 + u)⁻¹) + u⁻¹ * ComplexFunctions.sqrt ((1 + -u) * (1 + u)⁻¹) ≠ 0 ∧
+      Complex.exp (n * ComplexFunctions.arccosh u⁻¹) =
+        (u⁻¹ + ComplexFunctions.sqrt ((1 + -u) * (1 + u)⁻¹) + u⁻¹ * ComplexFunctions.sqrt ((1 + -u) * (1 + u)⁻¹)) ^ n := by
+  have hb : 1 + u⁻¹ ≠ 0 := fun h => h1 (by field_simp at h; linear_combination h)
+  have e1 : (1 + -u) * (1 + u)⁻¹ = (-1 + u⁻¹) * (1 + u⁻¹)⁻¹ := by
+    have : u + 1 ≠ 0 := by rwa [add_comm]
+    field_simp
+    ring
+  have hq : ComplexFunctions.sqrt (1 + u⁻¹) ≠ 0 := fun h => hb (by rw [← complex_sqrt_sq (1 + u⁻¹), h]; simp)
+  have e2 : u⁻¹ + ComplexFunctions.sqrt ((1 + -u) * (1 + u)⁻¹) + u⁻¹ * ComplexFunctions.sqrt ((1 + -u) * (1 + u)⁻¹) =
+      u⁻¹ + ComplexFunctions.sqrt (-1 + u⁻¹) * ComplexFunctions.sqrt (1 + u⁻¹) := by
+    rw [e1, complex_sqrt_div_of_im_eq hb (by simp) (by simp)]
+    have := complex_sqrt_sq (1 + u⁻¹)
+    generalize ComplexFunctions.sqrt (1 + u⁻¹) = q, ComplexFunctions.sqrt (-1 + u⁻¹) = p at *
+    field_simp
+    field_simp at this
+    linear_combination -p * this
+  rw [e2]
+  exact exp_mul_arccosh_complex _ n
+
 end OSR.Toolkit

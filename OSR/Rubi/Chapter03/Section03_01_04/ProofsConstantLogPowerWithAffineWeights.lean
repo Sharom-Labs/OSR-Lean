@@ -1,8 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_04.ProofsBalancedWeightedLogarithmPower
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LogarithmParts
 
 @[expose] public section

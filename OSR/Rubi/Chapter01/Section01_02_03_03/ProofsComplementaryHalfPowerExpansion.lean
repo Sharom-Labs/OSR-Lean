@@ -1,7 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To021WithPowersOfBinomial
+public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
 import OSR.Toolkit.HalfPowerPositiveRange
 import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.RealPowers
@@ -93,16 +97,12 @@ theorem rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut_holds
     (fun E => branchCutsAreThin_x E _ _) (.inl rfl) fun E => ?_
   exact rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
 
-open OSR.Calculus in
-/-- `rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCutWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut.withConstantsOffCut with id := "integration.rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCutWithConstantsOffCut" }
-
-/-- The heads of `rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCutWithConstantsOffCut`. -/
-noncomputable def rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCutWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut.heads
-
-theorem rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCutWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCutWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCutWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut.heads]) rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut_holds_off_all_cuts
+theorem rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut_holds_complex :
+    rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut_holds_off_all_cuts.1
+    (fun _ E => branchCutsAreThin_x E _ _) (.inl rfl) fun E _ δ h0 h1 =>
+      rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.turned_of_pos E h0 h1)
+        (root_defined_of_pow_defined_of_not_int_turned E δ)
 
 /-- RUBI 1.2.3.3 #61: the real expansion on the positive half-line. -/
 def rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument : CalculusRule :=

@@ -4,7 +4,6 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRule039
 public import OSR.Toolkit.Hypergeometric2F1Calc
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_02_02.ProofsRule039XPowerTimesQuadraticBinomialPowerClosedForm
 import OSR.Toolkit.BinomialClosedFormsOffCut

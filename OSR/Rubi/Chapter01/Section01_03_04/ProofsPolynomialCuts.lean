@@ -2,10 +2,11 @@ module
 
 public import OSR.FractionalPower.LiteralPowers
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_03_04.StatedRules017To021
 public import OSR.Rubi.Chapter01.Section01_03_04.StatedPolynomialAbsoluteValues
+public import OSR.Rubi.Chapter01.Section01_03_04.StatedRules017To021
 public import OSR.Toolkit.CutResultLaws
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.WithExt
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LinearCombinationPolynomials
@@ -14,7 +15,6 @@ import OSR.Toolkit.PolynomialDerivative
 import OSR.Toolkit.PolynomialFactors
 import OSR.Toolkit.PolynomialReduction
 import OSR.Toolkit.ReductionTwoIntegrals
-import OSR.FractionalPower.WithExt
 
 @[expose] public section
 noncomputable section

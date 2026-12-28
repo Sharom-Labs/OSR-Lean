@@ -9,7 +9,6 @@ import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.SubstitutionDomain
-public import OSR.FractionalPower.PrincipalValues.Statement
 
 @[expose] public section
 noncomputable section

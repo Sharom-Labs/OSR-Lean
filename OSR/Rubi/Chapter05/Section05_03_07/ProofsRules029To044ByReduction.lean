@@ -51,7 +51,7 @@ theorem rubi05_03_07Rule029ArctanOfLinearInTanReduction_holds_complex : Calculus
   obtain ⟨⟨_, hq⟩, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.tan hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).tan = Complex.tan := rfl
   simp only [k1, k2, k3] at hT hs ⊢
   obtain ⟨n1, hA⟩ := R.hasDerivAt_arctan_one_fraction hs (κ := Complex.I * env "b") (p := env "c" + Complex.I * env "d") (q := env "c") hq (by ring) (by ring) (by ring)
@@ -90,7 +90,7 @@ theorem rubi05_03_07Rule030ArccotOfLinearInTanReduction_holds_complex : Calculus
   obtain ⟨⟨_, hq⟩, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.tan hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).tan = Complex.tan := rfl
   simp only [k1, k2, k3] at hT hs w0 ⊢
   obtain ⟨n1, hA⟩ := R.hasDerivAt_arccot_one_fraction w0 hs (κ := Complex.I * env "b") (p := env "c" + Complex.I * env "d") (q := env "c") hq (by ring) (by ring) (by ring)
@@ -129,7 +129,7 @@ theorem rubi05_03_07Rule031ArctanOfLinearInCotReduction_holds_complex : Calculus
   obtain ⟨⟨_, hq⟩, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.cot hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).fn .cot = Complex.cot := rfl
   simp only [k1, k2, k3] at hT hs ⊢
   obtain ⟨n1, hA⟩ := R.hasDerivAt_arctan_one_fraction hs (κ := Complex.I * env "b") (p := env "c" + -1 * Complex.I * env "d") (q := -1 * env "c") hq (by ring) (by ring) (by ring)
@@ -168,7 +168,7 @@ theorem rubi05_03_07Rule032ArccotOfLinearInCotReduction_holds_complex : Calculus
   obtain ⟨⟨_, hq⟩, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.cot hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).fn .cot = Complex.cot := rfl
   simp only [k1, k2, k3] at hT hs w0 ⊢
   obtain ⟨n1, hA⟩ := R.hasDerivAt_arccot_one_fraction w0 hs (κ := Complex.I * env "b") (p := env "c" + -1 * Complex.I * env "d") (q := -1 * env "c") hq (by ring) (by ring) (by ring)
@@ -205,7 +205,7 @@ theorem rubi05_03_07Rule033ArctanOfLinearInTanReduction_holds_complex : Calculus
   obtain ⟨d0, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.tan hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).tan = Complex.tan := rfl
   simp only [k1, k2, k3] at hT hs ⊢
   obtain ⟨n1, n2, hA⟩ := R.arctan hs (κ := env "b")
@@ -247,7 +247,7 @@ theorem rubi05_03_07Rule034ArccotOfLinearInTanReduction_holds_complex : Calculus
   obtain ⟨d0, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.tan hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).tan = Complex.tan := rfl
   simp only [k1, k2, k3] at hT hs w0 ⊢
   obtain ⟨n1, n2, hA⟩ := R.hasDerivAt_arccot_two_fractions w0 hs (κ := env "b")
@@ -289,7 +289,7 @@ theorem rubi05_03_07Rule035ArctanOfLinearInCotReduction_holds_complex : Calculus
   obtain ⟨d0, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.cot hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).fn .cot = Complex.cot := rfl
   simp only [k1, k2, k3] at hT hs ⊢
   obtain ⟨n1, n2, hA⟩ := R.arctan hs (κ := env "b")
@@ -331,7 +331,7 @@ theorem rubi05_03_07Rule036ArccotOfLinearInCotReduction_holds_complex : Calculus
   obtain ⟨d0, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.cot hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).fn .cot = Complex.cot := rfl
   simp only [k1, k2, k3] at hT hs w0 ⊢
   obtain ⟨n1, n2, hA⟩ := R.hasDerivAt_arccot_two_fractions w0 hs (κ := env "b")
@@ -375,7 +375,7 @@ theorem rubi05_03_07Rule037LinearPowerTimesArctanOfLinearInTanReduction_holds_co
   obtain ⟨m1, f0, ⟨_, hq⟩, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.tan hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).tan = Complex.tan := rfl
   simp only [k1, k2, k3] at hT hs ⊢
   obtain ⟨n1, hA⟩ := R.hasDerivAt_arctan_one_fraction hs (κ := Complex.I * env "b") (p := env "c" + Complex.I * env "d") (q := env "c") hq (by ring) (by ring) (by ring)
@@ -418,7 +418,7 @@ theorem rubi05_03_07Rule038LinearPowerTimesArccotOfLinearInTanReduction_holds_co
   obtain ⟨m1, f0, ⟨_, hq⟩, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.tan hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).tan = Complex.tan := rfl
   simp only [k1, k2, k3] at hT hs w0 ⊢
   obtain ⟨n1, hA⟩ := R.hasDerivAt_arccot_one_fraction w0 hs (κ := Complex.I * env "b") (p := env "c" + Complex.I * env "d") (q := env "c") hq (by ring) (by ring) (by ring)
@@ -461,7 +461,7 @@ theorem rubi05_03_07Rule039LinearPowerTimesArctanOfLinearInCotReduction_holds_co
   obtain ⟨m1, f0, ⟨_, hq⟩, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.cot hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).fn .cot = Complex.cot := rfl
   simp only [k1, k2, k3] at hT hs ⊢
   obtain ⟨n1, hA⟩ := R.hasDerivAt_arctan_one_fraction hs (κ := Complex.I * env "b") (p := env "c" + -1 * Complex.I * env "d") (q := -1 * env "c") hq (by ring) (by ring) (by ring)
@@ -504,7 +504,7 @@ theorem rubi05_03_07Rule040LinearPowerTimesArccotOfLinearInCotReduction_holds_co
   obtain ⟨m1, f0, ⟨_, hq⟩, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.cot hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).fn .cot = Complex.cot := rfl
   simp only [k1, k2, k3] at hT hs w0 ⊢
   obtain ⟨n1, hA⟩ := R.hasDerivAt_arccot_one_fraction w0 hs (κ := Complex.I * env "b") (p := env "c" + -1 * Complex.I * env "d") (q := -1 * env "c") hq (by ring) (by ring) (by ring)
@@ -545,7 +545,7 @@ theorem rubi05_03_07Rule041LinearPowerTimesArctanOfLinearInTanReduction_holds_co
   obtain ⟨m1, f0, d0, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.tan hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).tan = Complex.tan := rfl
   simp only [k1, k2, k3] at hT hs ⊢
   obtain ⟨n1, n2, hA⟩ := R.arctan hs (κ := env "b")
@@ -591,7 +591,7 @@ theorem rubi05_03_07Rule042LinearPowerTimesArccotOfLinearInTanReduction_holds_co
   obtain ⟨m1, f0, d0, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.tan hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).tan = Complex.tan := rfl
   simp only [k1, k2, k3] at hT hs w0 ⊢
   obtain ⟨n1, n2, hA⟩ := R.hasDerivAt_arccot_two_fractions w0 hs (κ := env "b")
@@ -637,7 +637,7 @@ theorem rubi05_03_07Rule043LinearPowerTimesArctanOfLinearInCotReduction_holds_co
   obtain ⟨m1, f0, d0, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.cot hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).fn .cot = Complex.cot := rfl
   simp only [k1, k2, k3] at hT hs ⊢
   obtain ⟨n1, n2, hA⟩ := R.arctan hs (κ := env "b")
@@ -683,7 +683,7 @@ theorem rubi05_03_07Rule044LinearPowerTimesArccotOfLinearInCotReduction_holds_co
   obtain ⟨m1, f0, d0, b0⟩ := hc
   have R := ExponentialRatioInArctanByParts.cot hT
   have k1 : (complexAwayFromLogCut E).exp = Complex.exp := rfl
-  have k2 : (complexAwayFromLogCut E).arctan = Complex.arctan := rfl
+  have k2 : (complexAwayFromLogCut E).arctan = ComplexFunctions.arctan := rfl
   have k3 : (complexAwayFromLogCut E).fn .cot = Complex.cot := rfl
   simp only [k1, k2, k3] at hT hs w0 ⊢
   obtain ⟨n1, n2, hA⟩ := R.hasDerivAt_arccot_two_fractions w0 hs (κ := env "b")

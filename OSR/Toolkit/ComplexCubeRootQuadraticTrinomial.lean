@@ -81,7 +81,7 @@ theorem hasDerivAt_complex_linear_cube_root_trinomial {a b c d e k s t ε : ℂ}
     (h1 : 1 + (s⁻¹ + ε * 2 * (c * d + -1 * b * e + -1 * c * e * t) * (s * k * (a + b * t + c * t ^ 2) ^ (3⁻¹ : ℂ))⁻¹) ^ 2 ∈ Complex.slitPlane)
     (h2 : d + e * t ∈ Complex.slitPlane)
     (h3 : c * d + -1 * b * e + -1 * c * e * t + -ε * k * (a + b * t + c * t ^ 2) ^ (3⁻¹ : ℂ) ∈ Complex.slitPlane) :
-    HasDerivAt (fun v => -1 * s * c * e * Complex.arctan (s⁻¹ + ε * 2 * (c * d + -1 * b * e + -1 * c * e * v) * (s * k * (a + b * v + c * v ^ 2) ^ (3⁻¹ : ℂ))⁻¹) * (k ^ 2)⁻¹ +
+    HasDerivAt (fun v => -1 * s * c * e * ComplexFunctions.arctan (s⁻¹ + ε * 2 * (c * d + -1 * b * e + -1 * c * e * v) * (s * k * (a + b * v + c * v ^ 2) ^ (3⁻¹ : ℂ))⁻¹) * (k ^ 2)⁻¹ +
         -1 * 3 * c * e * Complex.log (d + e * v) * (2 * k ^ 2)⁻¹ +
         3 * c * e * Complex.log (c * d + -1 * b * e + -1 * c * e * v + -ε * k * (a + b * v + c * v ^ 2) ^ (3⁻¹ : ℂ)) * (2 * k ^ 2)⁻¹)
       (((d + e * t) * (a + b * t + c * t ^ 2) ^ (3⁻¹ : ℂ))⁻¹) t := by
@@ -221,7 +221,7 @@ theorem not_hasDerivAt_complex_linear_cube_root_trinomial {a b c d e k s t ε D 
     (h1 : s⁻¹ + ε * 2 * (c * d + -1 * b * e + -1 * c * e * t) * (s * k * (a + b * t + c * t ^ 2) ^ (3⁻¹ : ℂ))⁻¹ = u)
     (h3 : c * d + -1 * b * e + -1 * c * e * t + -ε * k * (a + b * t + c * t ^ 2) ^ (3⁻¹ : ℂ) = m) (m0 : 0 < m)
     (hre : (d + e * t).re < 0) (him : (d + e * t).im = 0) :
-    ¬HasDerivAt (fun v => -1 * s * c * e * Complex.arctan (s⁻¹ + ε * 2 * (c * d + -1 * b * e + -1 * c * e * v) * (s * k * (a + b * v + c * v ^ 2) ^ (3⁻¹ : ℂ))⁻¹) * (k ^ 2)⁻¹ +
+    ¬HasDerivAt (fun v => -1 * s * c * e * ComplexFunctions.arctan (s⁻¹ + ε * 2 * (c * d + -1 * b * e + -1 * c * e * v) * (s * k * (a + b * v + c * v ^ 2) ^ (3⁻¹ : ℂ))⁻¹) * (k ^ 2)⁻¹ +
         -1 * 3 * c * e * Complex.log (d + e * v) * (2 * k ^ 2)⁻¹ +
         3 * c * e * Complex.log (c * d + -1 * b * e + -1 * c * e * v + -ε * k * (a + b * v + c * v ^ 2) ^ (3⁻¹ : ℂ)) * (2 * k ^ 2)⁻¹) D t := by
   obtain ⟨-, w0, W', hW, -⟩ := complex_cube_root_of_quadratic_trinomial hu

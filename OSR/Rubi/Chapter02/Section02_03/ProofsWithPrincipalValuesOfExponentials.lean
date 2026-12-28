@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.ProofsIntegralCrossTermsOfLogSquares
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules002To066AndVersion4_16Rules002To005WithExplicitExpansions

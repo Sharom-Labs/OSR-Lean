@@ -3,8 +3,8 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_05_02.StatedRules001To016
 public import OSR.Toolkit.LinearCombination
-import OSR.Rubi.Chapter05.Section05_05_02.ProofsRules001To016 -- shake: keep (proof discovery)
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter05.Section05_05_02.ProofsRules001To016 -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain
 

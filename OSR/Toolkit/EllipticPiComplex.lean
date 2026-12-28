@@ -230,15 +230,15 @@ theorem abs_arcsin_re_lt_pi_div_two {y : ℂ} (h : 1 - y ^ 2 ∈ Complex.slitPla
   exact ((EllipticIntegralDerivativeLaws.complex .none).dom_arcsin y 1 h1.1 h1.2 h2.1 h2.2).2 rfl
 
 theorem hasDerivAt_arctan_and_cos_arctan_complex {y : ℂ} (h : 1 + y ^ 2 ∈ Complex.slitPlane) :
-    HasDerivAt Complex.arctan (1 + y ^ 2)⁻¹ y ∧
-      Complex.cos (Complex.arctan y) = (ComplexFunctions.sqrt (1 + y ^ 2))⁻¹ := by
+    HasDerivAt ComplexFunctions.arctan (1 + y ^ 2)⁻¹ y ∧
+      Complex.cos (ComplexFunctions.arctan y) = (ComplexFunctions.sqrt (1 + y ^ 2))⁻¹ := by
   have h1 := squareRootDefinedAndNonzero_complex_iff_mem_slitPlane (E := .none).2 h
   refine ⟨((EllipticIntegralDerivativeLaws.complex .none).arctan y h1.1 h1.2).2,
     Eq.trans ?_ ((EllipticIntegralDerivativeLaws.complex .none).half_arctan y h1.1 h1.2)⟩
-  have h2 := Complex.cos_two_mul (2⁻¹ * Complex.arctan y)
-  rw [show 2 * (2⁻¹ * Complex.arctan y) = Complex.arctan y by ring] at h2
-  change _ = 1 - 2 * Complex.sin (2⁻¹ * Complex.arctan y) ^ 2
-  linear_combination h2 + 2 * Complex.sin_sq_add_cos_sq (2⁻¹ * Complex.arctan y)
+  have h2 := Complex.cos_two_mul (2⁻¹ * ComplexFunctions.arctan y)
+  rw [show 2 * (2⁻¹ * ComplexFunctions.arctan y) = ComplexFunctions.arctan y by ring] at h2
+  change _ = 1 - 2 * Complex.sin (2⁻¹ * ComplexFunctions.arctan y) ^ 2
+  linear_combination h2 + 2 * Complex.sin_sq_add_cos_sq (2⁻¹ * ComplexFunctions.arctan y)
 
 /-- The amplitude `arcsin w`. -/
 theorem hasDerivAt_ellipticPi_arcsin_complex (h : ∀ᶠ v in 𝓝 t, 1 - w v ^ 2 ∈ Complex.slitPlane ∧
@@ -257,24 +257,24 @@ theorem hasDerivAt_ellipticPi_arcsin_complex (h : ∀ᶠ v in 𝓝 t, 1 - w v ^ 
     ((InverseFunctionDerivativeLaws.complex.arcsin _ h0 (Complex.slitPlane_ne_zero h0)).comp t hw) ?_ ?_⟩ <;> rw [hs t h0]
 
 theorem sin_arctan_sq_and_abs_re_lt_complex {y : ℂ} (h : 1 + y ^ 2 ∈ Complex.slitPlane) :
-    Complex.sin (Complex.arctan y) ^ 2 = y ^ 2 / (1 + y ^ 2) ∧
-      |(Complex.arctan y).re| < Real.pi / 2 := by
+    Complex.sin (ComplexFunctions.arctan y) ^ 2 = y ^ 2 / (1 + y ^ 2) ∧
+      |(ComplexFunctions.arctan y).re| < Real.pi / 2 := by
   have h1 := (hasDerivAt_arctan_and_cos_arctan_complex h).2
   have h0 := Complex.slitPlane_ne_zero h
   have hq : ComplexFunctions.sqrt (1 + y ^ 2) ^ 2 = 1 + y ^ 2 := by simp [ComplexFunctions.sqrt]
   refine ⟨?_, ?_⟩
-  · have h2 := Complex.sin_sq_add_cos_sq (Complex.arctan y)
+  · have h2 := Complex.sin_sq_add_cos_sq (ComplexFunctions.arctan y)
     rw [h1, inv_pow, hq] at h2
     rw [eq_div_iff h0]
     field_simp at h2
     linear_combination h2
-  · have hre : (Complex.arctan y).re = Complex.arg ((1 + y * Complex.I) / (1 - y * Complex.I)) / 2 := by
-      rw [Complex.arctan, show ∀ z : ℂ, -Complex.I / 2 * z = -Complex.I * z / 2 from fun z => by ring]
+  · have hre : (ComplexFunctions.arctan y).re = Complex.arg ((1 + y * Complex.I) / (1 - y * Complex.I)) / 2 := by
+      rw [ComplexFunctions.arctan_eq_half_log h, show ∀ z : ℂ, -Complex.I / 2 * z = -Complex.I * z / 2 from fun z => by ring]
       simp [Complex.log_im]
     have h2 := Complex.neg_pi_lt_arg ((1 + y * Complex.I) / (1 - y * Complex.I))
     have h3 := Complex.arg_le_pi ((1 + y * Complex.I) / (1 - y * Complex.I))
     refine abs_lt.2 ⟨by linarith, lt_of_le_of_ne (by linarith) fun h4 => ?_⟩
-    have h5 : 0 < (Complex.cos (Complex.arctan y)).re := by
+    have h5 : 0 < (Complex.cos (ComplexFunctions.arctan y)).re := by
       rw [h1, Complex.inv_re]
       have := re_sqrt_pos_of_mem_slitPlane h
       exact div_pos this (Complex.normSq_pos.2 fun h => by simp [h] at this)
@@ -288,12 +288,12 @@ theorem hasDerivAt_ellipticPi_arctan_complex {M N : ℂ → ℂ} (h : ∀ᶠ v i
     (hM : ∀ v, 1 + w v ^ 2 ≠ 0 → M v = 1 - m * (w v ^ 2 / (1 + w v ^ 2)))
     (hN : ∀ v, 1 + w v ^ 2 ≠ 0 → N v = 1 - n * (w v ^ 2 / (1 + w v ^ 2)))
     (hw : HasDerivAt w w' t) :
-    (∀ᶠ v in 𝓝 t, ComplexEllipticPiDomain n (Complex.arctan (w v)) m) ∧
-      HasDerivAt (fun v => complexEllipticPi n (Complex.arctan (w v)) m)
+    (∀ᶠ v in 𝓝 t, ComplexEllipticPiDomain n (ComplexFunctions.arctan (w v)) m) ∧
+      HasDerivAt (fun v => complexEllipticPi n (ComplexFunctions.arctan (w v)) m)
         ((N t * ComplexFunctions.sqrt (M t))⁻¹ * ((1 + w t ^ 2)⁻¹ * w')) t := by
   have hs := fun v (hv : 1 + w v ^ 2 ∈ Complex.slitPlane) => (sin_arctan_sq_and_abs_re_lt_complex hv).1
   have h1 := fun v (hv : 1 + w v ^ 2 ∈ Complex.slitPlane) => Complex.slitPlane_ne_zero hv
-  have hd : ∀ᶠ v in 𝓝 t, ComplexEllipticPiDomain n (Complex.arctan (w v)) m := h.mono fun v hv =>
+  have hd : ∀ᶠ v in 𝓝 t, ComplexEllipticPiDomain n (ComplexFunctions.arctan (w v)) m := h.mono fun v hv =>
     ⟨by rw [hs v hv.1, ← hM v (h1 v hv.1)]; exact hv.2.1,
       by rw [hs v hv.1, ← hN v (h1 v hv.1)]; exact hv.2.2, fun _ => (sin_arctan_sq_and_abs_re_lt_complex hv.1).2⟩
   have h0 := h.self_of_nhds.1

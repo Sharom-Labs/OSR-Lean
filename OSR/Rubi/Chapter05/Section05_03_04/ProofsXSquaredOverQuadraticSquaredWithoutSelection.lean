@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter05.Section05_03_04.ProofsRule073XSquaredTimesPowerOfLinearInArctanOverQuadraticBinomialSquaredReduction
 public import OSR.Rubi.Chapter05.Section05_03_04.ProofsRule074XSquaredTimesPowerOfLinearInArccotOverQuadraticBinomialSquaredReduction

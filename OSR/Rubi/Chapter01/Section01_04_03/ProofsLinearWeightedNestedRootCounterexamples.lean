@@ -1,9 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules001To027ByExpansion
 import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_04_03.ProofsLinearWeightedNestedRoot
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.IntegerLiterals

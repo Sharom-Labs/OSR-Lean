@@ -4,8 +4,8 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.ImaginaryUnit
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRule035
 public import OSR.Toolkit.RuleApplicability
-import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.Elliptic
 import OSR.Toolkit.EllipticOcticComplex

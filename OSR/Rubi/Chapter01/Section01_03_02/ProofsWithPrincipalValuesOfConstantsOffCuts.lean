@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_02.ProofsCenteredQuarticCharts
 public import OSR.Rubi.Chapter01.Section01_03_02.ProofsPalindromicQuarticCharts
 import OSR.FractionalPower.PrincipalValues.OrderConditions

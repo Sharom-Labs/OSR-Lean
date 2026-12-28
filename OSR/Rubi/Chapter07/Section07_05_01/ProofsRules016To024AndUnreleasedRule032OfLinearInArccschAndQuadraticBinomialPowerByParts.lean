@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_05_01.ProofsRule016QuadraticBinomialPowerTimesLinearInArccschByParts
 public import OSR.Rubi.Chapter07.Section07_05_01.StatedRules001To036
 public import OSR.Toolkit.BranchCuts

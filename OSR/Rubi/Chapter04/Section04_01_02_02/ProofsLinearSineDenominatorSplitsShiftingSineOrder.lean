@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules025To080WithPowersOfCosOrSinOrSecAndLinearInSinOrTanByExpansion
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric

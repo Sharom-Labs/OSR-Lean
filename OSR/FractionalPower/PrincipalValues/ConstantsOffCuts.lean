@@ -18,10 +18,12 @@ namespace OSR.FractionalPower
 open OSR OSR.Calculus Filter Topology
 
 /-- The constant radicands and the constant bases of powers, without positive integers and integer powers: where they are off the cut
-or 0, the old and the new domain agree. -/
+or 0, the old and the new domain agree.  An inverse function of a constant other than `ln` puts `-1` in the list, which is on the
+cut: the lemmas with this list do not cover it, and `CalculusRule.keepsConstants` does. -/
 def _root_.OSR.Expr.constantBases (varying : List String) : Expr → List Expr
   | .var _ | .int _ | .const _ | .nil => []
-  | .app1 _ a | .head _ a | .fn _ a | .bind _ _ _ a => a.constantBases varying
+  | .app1 o a => (if o.isUndefinedOnCut && !a.variesWith varying then [.int (-1)] else []) ++ a.constantBases varying
+  | .head _ a | .fn _ a | .bind _ _ _ a => a.constantBases varying
   | .app2 .root a b => (if a.variesWith varying || a.isPositiveInteger then [] else [a]) ++
       (a.constantBases varying ++ b.constantBases varying)
   | .app2 _ a b | .cons a b => a.constantBases varying ++ b.constantBases varying
@@ -56,9 +58,20 @@ theorem definedWithPowers_of_constantBases {varying : List String} {ρ : String 
   | var | int | const | nil => simp [DefinedWithPowers, HasValueOffCuts, DefinedArgumentsWithPowers, ArgumentsHaveValuesOffCuts]
   | app1 o a ih =>
     intro h
-    have ha := (ih h).1
+    have ha := (ih fun q hq => h q (List.mem_append_right _ hq)).1
     refine ⟨?_, by simp [ArgumentsHaveValuesOffCuts]⟩
-    cases o <;> simp only [HasValueOffCuts, DefinedWithPowers] <;> first | exact ha | exact And.imp_left ha
+    by_cases hc : (o.isUndefinedOnCut && !a.variesWith varying) = true
+    · have h1 := h (.int (-1)) (List.mem_append_left _ (by simp [hc]))
+      simp [evalWithPowers, Complex.mem_slitPlane_iff] at h1
+      exact absurd h1 (by norm_num)
+    · cases hv : a.variesWith varying
+      · have ho : o.isUndefinedOnCut = false := by simpa [hv] using hc
+        cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, hv] <;> first
+          | exact ha
+          | exact And.imp_left ha
+          | exact And.imp ha (L.fn_of_not_isUndefinedOnCut _ _ ho)
+          | cases ho
+      · cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, hv] <;> first | exact ha | exact And.imp_left ha
   | app2 o a b iha ihb =>
     intro h
     have h' : ∀ q ∈ a.constantBases varying ++ b.constantBases varying,
@@ -142,7 +155,12 @@ theorem mem_constantBases_undefinedAtZerosOf {varying : List String} {F q : Expr
 theorem variesWith_of_mem_constantBases {varying : List String} {q : Expr} :
     ∀ e : Expr, q ∈ e.constantBases varying → q.variesWith varying = false
   | .var _, h | .int _, h | .const _, h | .nil, h => by cases h
-  | .app1 _ a, h | .head _ a, h | .fn _ a, h | .bind _ _ _ a, h => variesWith_of_mem_constantBases a h
+  | .app1 _ a, h => (List.mem_append.1 h).elim (fun h => by
+      split at h
+      · obtain rfl := List.mem_singleton.1 h
+        simp [Expr.variesWith, Expr.varList]
+      · cases h) (variesWith_of_mem_constantBases a)
+  | .head _ a, h | .fn _ a, h | .bind _ _ _ a, h => variesWith_of_mem_constantBases a h
   | .app2 o a b, h => by
     have key : q ∈ a.constantBases varying ++ b.constantBases varying → q.variesWith varying = false := fun h =>
       (List.mem_append.1 h).elim (variesWith_of_mem_constantBases a) (variesWith_of_mem_constantBases b)

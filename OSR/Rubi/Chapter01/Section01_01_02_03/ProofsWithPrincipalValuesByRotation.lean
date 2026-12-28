@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsEllipticEWithComplexQuadraticSlopes
 public import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules019To025WithPowersOfQuadraticBinomial
 public import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules033To050ByExpansion

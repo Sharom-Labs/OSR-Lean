@@ -4,8 +4,8 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_07.StatedRules004To024
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter04.Section04_03_07.ProofsRules004To024OfPowerOfBinomialInTanInUnevaluated -- shake: keep (proof discovery)
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter04.Section04_03_07.ProofsRules004To024OfPowerOfBinomialInTanInUnevaluated -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

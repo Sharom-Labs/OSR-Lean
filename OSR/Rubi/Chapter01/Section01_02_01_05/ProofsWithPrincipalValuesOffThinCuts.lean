@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules051To058WithPowersOfLinear
 import OSR.FractionalPower.PrincipalValues.VaryingCuts
 

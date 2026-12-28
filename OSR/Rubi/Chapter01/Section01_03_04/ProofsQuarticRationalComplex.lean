@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_04.ProofsQuarticTrinomialRationalReal
 import OSR.FractionalPower.LiteralPowers
 import OSR.FractionalPower.WithExt

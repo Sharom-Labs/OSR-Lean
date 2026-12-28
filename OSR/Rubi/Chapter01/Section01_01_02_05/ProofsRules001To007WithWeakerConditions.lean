@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_05.ProofsRules001To007WithPowersOfQuadraticBinomial
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer

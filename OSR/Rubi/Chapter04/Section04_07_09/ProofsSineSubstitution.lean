@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules032To079WithSinOrCosOfFunctionOrReciprocal
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule026LinearPowerTimesSinPowerTimesCosPowerOverLinearInCosExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule027LinearPowerTimesCosPowerTimesTanPowerOverLinearInSinExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule028LinearPowerTimesSinPowerTimesCotPowerOverLinearInCosExpansion -- shake: keep (proof discovery)
@@ -12,7 +13,6 @@ import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule047PowerOfSinOfOneOverLinear
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule048PowerOfCosOfOneOverLinearSubstitution -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules031To032OfLinearPowerByExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules049To050WithPowersOfCosOrSinOfQuotientOfLinearByLinearBySubstitution -- shake: keep (proof discovery)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocallyConstantSubstitution
 
 @[expose] public section

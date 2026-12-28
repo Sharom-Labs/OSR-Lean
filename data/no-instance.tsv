@@ -183,13 +183,11 @@ integration.rubi07_01_06Rule011PowerOfLinearInArcsinhOfQuadraticBinomialReductio
 integration.rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedForm	real	The conditions say c^2 = -1, and a real square is not negative.
 integration.rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormNondegenerate	real	The conditions say c^2 = -1, and a real square is not negative.
 integration.rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical	real	The conditions say c^2 = -1, and a real square is not negative.
-integration.rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut	real	The conditions say c^2 = -1, and a real square is not negative.
 integration.rubi07_01_06Rule008OneOverSqrtOfLinearInArcsinhOfQuadraticBinomialClosedForm	real	The conditions say c^2 = -1, and a real square is not negative.
 integration.rubi07_01_06Rule008OneOverSqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormNondegenerate	real	The conditions say c^2 = -1, and a real square is not negative.
 integration.rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedForm	real	The conditions say c^2 = -1, and a real square is not negative.
 integration.rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormNondegenerate	real	The conditions say c^2 = -1, and a real square is not negative.
 integration.rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical	real	The conditions say c^2 = -1, and a real square is not negative.
-integration.rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadicalWithConstantsOffCut	real	The conditions say c^2 = -1, and a real square is not negative.
 integration.rubi07_01_06Rule007OneOverLinearInArcsinhOfQuadraticBinomialClosedForm	real	The conditions say c^2 = -1, and a real square is not negative.
 integration.rubi07_01_06Rule010OneOverSquareOfLinearInArcsinhOfQuadraticBinomialClosedForm	real	The conditions say c^2 = -1, and a real square is not negative.
 integration.rubi07_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccothAndLinearInArctanhClosedForm	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.

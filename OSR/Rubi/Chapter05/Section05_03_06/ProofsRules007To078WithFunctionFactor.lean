@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter05.Section05_03_06.ProofsRules032To042ByRewriting
 public import OSR.Rubi.Chapter05.Section05_03_06.ProofsReciprocalPowers
+public import OSR.Rubi.Chapter05.Section05_03_06.ProofsRules032To042ByRewriting
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078WithFunctionFactor
 public import OSR.Toolkit.ArbitraryFactor
 public import OSR.Toolkit.NoInstance

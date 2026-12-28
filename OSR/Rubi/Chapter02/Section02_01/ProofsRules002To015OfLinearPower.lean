@@ -7,7 +7,6 @@ public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Decide
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.ReductionExponent

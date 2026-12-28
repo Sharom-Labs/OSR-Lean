@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_04_01.ProofsRule003SinPowerTimesQuadraticBinomialInSinReduction
 public import OSR.Rubi.Chapter04.Section04_01_04_01.ProofsRule010PowerOfLinearInSinTimesQuadraticInSinReduction
 public import OSR.Rubi.Chapter04.Section04_01_04_01.ProofsRule011PowerOfLinearInSinTimesQuadraticBinomialInSinReduction

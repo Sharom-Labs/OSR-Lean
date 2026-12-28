@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_05.StatedRules001To018
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_03_05.Lemmas.BinomialFactorReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_01_03_05.Lemmas.ComplexIntegerExponents -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRule005TwoBinomialPowersTimesBinomialReduction -- shake: keep (proof discovery)
@@ -13,7 +14,6 @@ import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRule012ThreeBinomialPowersExp
 import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRules001To004WithPowersOfBinomial -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRules010To011WithPowersOfBinomialByExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRules014To018OfThreeBinomialPowers -- shake: keep (proof discovery)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

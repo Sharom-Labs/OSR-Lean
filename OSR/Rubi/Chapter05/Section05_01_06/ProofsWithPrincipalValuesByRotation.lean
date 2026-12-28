@@ -52,7 +52,8 @@ private theorem fresnel_of_reciprocal_scale {r : CalculusRule} {hs : List HeadSe
       .ne (.app2 .root (.var "b") (.int 2)) (.int 0)])
     (hr : (reciprocalScale r).canUseRotatedParameters [] fresnelWeights = true)
     (hcut : (reciprocalScale r).cutsStay [] fresnelWeights = true)
-    (hx : r.excluded = [.var r.x]) (h : r.HoldsOffAllCutsWithHeads hs .complex) :
+    (hx : r.excluded = [.var r.x]) (h : r.HoldsOffAllCutsWithHeads hs .complex)
+    (hn : (reciprocalScale r).hasNoConstantArguments = true := by decide) :
     r.HoldsForAllExponentsWithHeads hs .complex := by
   have old : (reciprocalScale r).HoldsOffAllCutsWithHeads hs .complex := by
     refine ⟨h.1, fun E hE => ?_⟩
@@ -70,7 +71,7 @@ private theorem fresnel_of_reciprocal_scale {r : CalculusRule} {hs : List HeadSe
     refine ⟨fun hn env hcs => h1 hn env (hc env hcs), fun env hcs => h2 env (hc env hcs), ?_⟩
     simp only [CalculusRule.HoldsOnDomain, reciprocalScale, shape] at h3 ⊢
     exact fun env hcs => h3 env (hc env hcs)
-  have h' := holdsForAllExponentsWithHeads_of_rotated [] fresnelWeights old hr (.inl hcut) (.inr hx)
+  have h' := holdsForAllExponentsWithHeads_of_rotated [] fresnelWeights old hr (.inl hcut) (.inr hx) hn
   refine ⟨h'.1, fun E hE => ?_⟩
   obtain ⟨h1, h2, h3⟩ := h'.2 E hE
   have hc (env : String → ℂ) (hcs : ∀ c ∈ r.conditions,

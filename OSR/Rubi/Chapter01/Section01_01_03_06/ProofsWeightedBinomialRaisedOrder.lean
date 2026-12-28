@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_06.ProofsRule017XPowerTimesTwoBinomialPowersTimesBinomialReduction
 public import OSR.Toolkit.ReductionScale
 import Mathlib.Data.String.Basic

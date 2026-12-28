@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_02.ProofsRule002WithLinearPower
 public import OSR.Rubi.Chapter03.Section03_02_02.ProofsRules009To015OfTwoLinearPowers
 public import OSR.Toolkit.ZeroOrderLogarithm

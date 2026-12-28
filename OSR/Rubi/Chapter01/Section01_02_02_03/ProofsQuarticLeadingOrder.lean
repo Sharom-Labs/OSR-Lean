@@ -1,10 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules001To027OfQuadraticBinomialPowerTimesOrOverQuartic
+public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.PolynomialReduction
 import OSR.Toolkit.ReductionScale
@@ -28,6 +29,11 @@ private theorem shift_leading_term [CharZero 𝕜] (L : InterpretationLaws I P)
     {x t e : 𝕜} (h : P.powDefined x t) (k : ℤ) (he : e = t + (k : 𝕜)) :
     P.powDefined x e ∧ P.pow x e = P.pow x t * x ^ k :=
   L.shift (v := x) 1 k h (by simp) (by simpa using he) (by simp)
+
+private theorem eventually_ne_zero_punctured (t : ℂ) : ∀ᶠ v in 𝓝[≠] t, v ≠ 0 := by
+  by_cases ht : t = 0
+  · exact ht ▸ self_mem_nhdsWithin
+  · exact nhdsWithin_le_nhds (eventually_ne_nhds ht)
 
 /-- The printed leading monomial uses `4 * p`, not `p`, as its exponent of `x`. -/
 def rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder : CalculusRule := { rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReduction with
@@ -99,16 +105,25 @@ theorem rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerRe
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => ⟨excludedPointsAreIsolated_x _ _, rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩⟩
 
-open OSR.Calculus in
-/-- `rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrderWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder.withConstantsOffCut with id := "integration.rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrderWithConstantsOffCut" }
+theorem rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder.heads rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder .complex := by
+  let order : Expr := .app2 .mul (.int 4) (.var "p")
+  obtain ⟨⟨nC, nF⟩, nes, nex⟩ := CalculusRule.hasNoConstantArguments_iff.1
+    (show rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder.hasNoConstantArguments = true by decide)
+  refine ⟨rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder_holds_off_all_cuts.1, fun E _ =>
+    ⟨fun h => absurd rfl h, ?_, holdsOnDomain_of_complexRoots nC
+      (hasNoConstantArguments_undefinedAtZerosOf (hasNoConstantArguments_undefinedOnBranchCutsOf nF nes) nex)
+      (holdsOnDomain_of_turned (ks := [order]) (by decide) ?_
+        fun δ h0 h1 => rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1))⟩⟩
+  · intro env _ t _ e he
+    obtain rfl := List.mem_singleton.1 he
+    exact (eventually_ne_zero_punctured t).mono fun v hv => ⟨trivial, by simpa [evalWithPowers, rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder,
+      rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReduction] using hv⟩
 
-/-- The heads of `rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrderWithConstantsOffCut`. -/
-noncomputable def rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrderWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder.heads
-
-theorem rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrderWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrderWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrderWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder.heads, rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReduction.heads]) rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder_holds_off_all_cuts
+  · intro env hc _ e he
+    obtain rfl := List.mem_singleton.1 he
+    have hm := (List.mem_of_getLast? (l := rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionIntegralLeadingOrder.conditions) rfl)
+    exact exists_integer_of_int ((conditionHoldsWithPrincipalValues_complexRoots_iff (nC (.int order) hm)).1 (hc (.int order) hm))
 
 /-- The printed leading monomial uses `4 * p`, not `p`, as its exponent of `x`. -/
 def rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder : CalculusRule := { rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReduction with
@@ -180,16 +195,31 @@ theorem rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerRed
       Heads.polynomialCoefficient, Heads.polynomialDegree],
     fun E hE => ⟨excludedPointsAreIsolated_x _ _, rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩⟩
 
-open OSR.Calculus in
-/-- `rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrderWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder.withConstantsOffCut with id := "integration.rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrderWithConstantsOffCut" }
+theorem rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder.heads rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder .complex := by
+  let order : Expr := .app2 .mul (.int 4) (.var "p")
+  obtain ⟨⟨nC, nF⟩, nes, nex⟩ := CalculusRule.hasNoConstantArguments_iff.1
+    (show rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder.hasNoConstantArguments = true by decide)
+  refine ⟨rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder_holds_off_all_cuts.1, fun E _ =>
+    ⟨fun h => absurd rfl h, ?_, holdsOnDomain_of_complexRoots nC
+      (hasNoConstantArguments_undefinedAtZerosOf (hasNoConstantArguments_undefinedOnBranchCutsOf nF nes) nex)
+      (holdsOnDomain_of_turned (ks := [order]) (by decide) ?_
+        fun δ h0 h1 => rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1))⟩⟩
+  · intro env _ t _ e he
+    obtain rfl := List.mem_singleton.1 he
+    exact (eventually_ne_zero_punctured t).mono fun v hv => ⟨trivial, by simpa [evalWithPowers, rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder,
+      rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReduction] using hv⟩
 
-/-- The heads of `rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrderWithConstantsOffCut`. -/
-noncomputable def rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrderWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder.heads
+  · intro env hc _ e he
+    obtain rfl := List.mem_singleton.1 he
+    have hm := (List.mem_of_getLast? (l := rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder.conditions) rfl)
+    exact exists_integer_of_int ((conditionHoldsWithPrincipalValues_complexRoots_iff (nC (.int order) hm)).1 (hc (.int order) hm))
 
-theorem rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrderWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrderWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrderWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder.heads, rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReduction.heads]) rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionIntegralLeadingOrder_holds_off_all_cuts
+private theorem half_ne_int_cast [CharZero 𝕜] : ¬ ∃ k : ℤ, (2 : 𝕜)⁻¹ = k := by
+  rintro ⟨k, hk⟩
+  have h' : (2 : 𝕜) * k = 1 := by rw [← hk]; norm_num
+  have h'' : 2 * k = 1 := by exact_mod_cast h'
+  omega
 
 /-- The printed leading monomial is defined off the cut of `x` for any exponent. -/
 def rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut : CalculusRule := { rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReduction with
@@ -202,16 +232,19 @@ def rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReduct
 
 noncomputable def rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.heads : List HeadSemantics := rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReduction.heads
 
-theorem rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut_holds_of_laws (E : HeadInterpretation ℂ)
- :
-    ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.conditions (undefinedAtZerosOf (undefinedOnBranchCutsOf rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.body rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.offCutComplex) rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.excluded) rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.result rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.integrals := by
-  have L := InterpretationLaws.complexWithHeads E
-  let P := PowerExtension.complexWithHeads E
+theorem rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P)
+    (H : ∀ x p, P.powDefined x 2⁻¹ → P.powDefined x p) :
+    ReductionHoldsForAllExponents I P "x" rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.conditions (undefinedAtZerosOf (undefinedOnBranchCutsOf rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.body rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.offCutComplex) rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.excluded) rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.result rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.integrals := by
   refine L.reduction_holds (derivative% rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut) rfl (by decide) fun env hc x hF => ?_
   have hd0 := (definedWithPowers_excludedExpressionsNonzero _ _ _ _ _).1
     ((L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 hF)
-  obtain ⟨hF, hcut⟩ := termIsDefined_and_mem_slitPlane_of_undefinedOnBranchCutsOf E rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReduction.body (.var "x") _ hd0.1
-  have hx : x ≠ 0 := Complex.slitPlane_ne_zero hcut
+  have hh := hd0.1.2.2.2.2
+  simp only [evalWithPowers, Function.update_self, Int.cast_one, Int.cast_ofNat, div_eq_mul_inv, one_mul] at hh
+  have hp : P.powDefined x 2⁻¹ := hh.resolve_left fun ⟨_, k, hk, _⟩ =>
+    half_ne_int_cast ⟨k, (I.toInt?_eq _ _).1 hk⟩
+  have hx : x ≠ 0 := L.pow.ne_zero _ _ hp
+  have hF := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1
+    (show DefinedWithPowers I P _ rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.body from hd0.1.1)
   simp only [rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut, rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
     DefinedArgumentsWithPowers, conditionHoldsWithPowers_pred, evalBodies, evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers, eval, evalArguments, Defined, DefinedArguments,
     DefinedSomewhere, DefinedSomewhereWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
@@ -226,16 +259,16 @@ theorem rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerRe
   generalize env "d" = d, env "e" = e, env "q" = q, env "a" = a, env "b" = b, env "c" = c, env "p" = p at *
   obtain ⟨c1, c2, hc⟩ := hc
   obtain ⟨hd, hQ⟩ := hF
-  have hbase : P.powDefined x (4 * p) := Or.inl hcut
+  have hbase : P.powDefined x (4 * p) := H x _ hp
   let u := d + e * x ^ 2
   let t := 4 * p
   have s1 : P.powDefined x (t + -1 * 1) ∧ P.pow x (t + -1 * 1) = P.pow x t * x⁻¹ := by
-    simpa using shift_leading_term L hbase (-1) (show t + -1 * 1 = t + ((-1 : ℤ) : ℂ) by simp)
+    simpa using shift_leading_term L hbase (-1) (show t + -1 * 1 = t + ((-1 : ℤ) : 𝕜) by simp)
   have s2 : P.powDefined x (t + -1 * 2) ∧ P.pow x (t + -1 * 2) = P.pow x t * (x ^ 2)⁻¹ := by
-    simpa [zpow_neg] using shift_leading_term L hbase (-2) (show t + -1 * 2 = t + ((-2 : ℤ) : ℂ) by simp)
+    simpa [zpow_neg] using shift_leading_term L hbase (-2) (show t + -1 * 2 = t + ((-2 : ℤ) : 𝕜) by simp)
   have s1' : t + -1 * 1 + -1 = t + -1 * 2 := by ring
   change P.powDefined u q at hd
-  have hq1 : P.powDefined u (q + 1) ∧ P.pow u (q + 1) = P.pow u q * u := L.shift (v := u) (e := q + 1) (r := P.pow u q * u) 1 1 hd rfl (by ring) (by simp [P])
+  have hq1 : P.powDefined u (q + 1) ∧ P.pow u (q + 1) = P.pow u q * u := L.shift (v := u) (e := q + 1) (r := P.pow u q * u) 1 1 hd rfl (by ring) (by simp)
   have hq0 : q + 1 + -1 = q := by ring
   have hu : u ≠ 0 := L.pow.ne_zero _ _ hd
   change P.powDefined x t at hbase
@@ -244,7 +277,6 @@ theorem rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerRe
   change P.powDefined (a + b * x ^ 2 + c * x ^ 4) p at hQ
   have hden := mul_ne_zero c1 c2
   simp only [show d + e * x ^ 2 = u from rfl, show 4 * p = t from rfl] at ⊢
-  dsimp only [P] at s1 s2 hbase hq1 hd hQ hc
   simp only [s1', s1, s2, hbase, hq1, hq0, hx, hd, hQ, hc, hden, hu, c1, c2, neg_eq_zero,
     inv_eq_zero, ne_eq, not_false_eq_true, mul_ne_zero_iff, and_true, true_and, pow_ne_zero]
   generalize P.pow u q = U
@@ -262,23 +294,25 @@ theorem rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerRe
     CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.heads rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut .complex := by
   refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.heads, rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReduction.heads]) ?_ (.inr rfl)
-    rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut_holds_of_laws
+    (fun E => rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut_holds_of_laws (InterpretationLaws.complexWithHeads E)
+      (fun x p h => .inl (h.resolve_right fun h => half_ne_int_cast h.2)))
   intro E
   refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
   obtain rfl := List.mem_singleton.1 he
   simp only [DefinedWithPowers, exprValue, Function.update_self]
   exact ⟨.of_forall fun _ => trivial, HasNonzeroDerivativeNear.var t⟩
 
-open OSR.Calculus in
-/-- `rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCutWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.withConstantsOffCut with id := "integration.rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCutWithConstantsOffCut" }
-
-/-- The heads of `rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCutWithConstantsOffCut`. -/
-noncomputable def rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCutWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.heads
-
-theorem rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCutWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCutWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCutWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.heads, rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReduction.heads]) rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut_holds_off_all_cuts
+theorem rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut.heads rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut .complex := by
+  refine holdsForAllExponentsWithHeads_of_turned (by decide) rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut_holds_off_all_cuts.1
+    ?_ (.inr rfl) fun E _ δ h0 h1 =>
+      rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionLeadingOrderOffCut_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)
+        (fun x p h => .inl (h.resolve_right fun h => half_ne_int_cast h.2))
+  intro _ E
+  refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
+  obtain rfl := List.mem_singleton.1 he
+  simp only [DefinedWithPowers, exprValue, Function.update_self]
+  exact ⟨.of_forall fun _ => trivial, HasNonzeroDerivativeNear.var t⟩
 
 /-- The printed leading monomial is defined off the cut of `x` for any exponent. -/
 def rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut : CalculusRule := { rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReduction with
@@ -291,16 +325,19 @@ def rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReducti
 
 noncomputable def rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.heads : List HeadSemantics := rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReduction.heads
 
-theorem rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut_holds_of_laws (E : HeadInterpretation ℂ)
- :
-    ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.conditions (undefinedAtZerosOf (undefinedOnBranchCutsOf rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.body rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.offCutComplex) rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.excluded) rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.result rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.integrals := by
-  have L := InterpretationLaws.complexWithHeads E
-  let P := PowerExtension.complexWithHeads E
+theorem rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P)
+    (H : ∀ x p, P.powDefined x 2⁻¹ → P.powDefined x p) :
+    ReductionHoldsForAllExponents I P "x" rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.conditions (undefinedAtZerosOf (undefinedOnBranchCutsOf rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.body rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.offCutComplex) rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.excluded) rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.result rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.integrals := by
   refine L.reduction_holds (derivative% rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut) rfl (by decide) fun env hc x hF => ?_
   have hd0 := (definedWithPowers_excludedExpressionsNonzero _ _ _ _ _).1
     ((L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 hF)
-  obtain ⟨hF, hcut⟩ := termIsDefined_and_mem_slitPlane_of_undefinedOnBranchCutsOf E rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReduction.body (.var "x") _ hd0.1
-  have hx : x ≠ 0 := Complex.slitPlane_ne_zero hcut
+  have hh := hd0.1.2.2.2.2
+  simp only [evalWithPowers, Function.update_self, Int.cast_one, Int.cast_ofNat, div_eq_mul_inv, one_mul] at hh
+  have hp : P.powDefined x 2⁻¹ := hh.resolve_left fun ⟨_, k, hk, _⟩ =>
+    half_ne_int_cast ⟨k, (I.toInt?_eq _ _).1 hk⟩
+  have hx : x ≠ 0 := L.pow.ne_zero _ _ hp
+  have hF := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1
+    (show DefinedWithPowers I P _ rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.body from hd0.1.1)
   simp only [rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut, rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
     DefinedArgumentsWithPowers, conditionHoldsWithPowers_pred, evalBodies, evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers, eval, evalArguments, Defined, DefinedArguments,
     DefinedSomewhere, DefinedSomewhereWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
@@ -315,16 +352,16 @@ theorem rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerRed
   generalize env "d" = d, env "e" = e, env "q" = q, env "a" = a, env "c" = c, env "p" = p at *
   obtain ⟨c1, c2, hc⟩ := hc
   obtain ⟨hd, hQ⟩ := hF
-  have hbase : P.powDefined x (4 * p) := Or.inl hcut
+  have hbase : P.powDefined x (4 * p) := H x _ hp
   let u := d + e * x ^ 2
   let t := 4 * p
   have s1 : P.powDefined x (t + -1 * 1) ∧ P.pow x (t + -1 * 1) = P.pow x t * x⁻¹ := by
-    simpa using shift_leading_term L hbase (-1) (show t + -1 * 1 = t + ((-1 : ℤ) : ℂ) by simp)
+    simpa using shift_leading_term L hbase (-1) (show t + -1 * 1 = t + ((-1 : ℤ) : 𝕜) by simp)
   have s2 : P.powDefined x (t + -1 * 2) ∧ P.pow x (t + -1 * 2) = P.pow x t * (x ^ 2)⁻¹ := by
-    simpa [zpow_neg] using shift_leading_term L hbase (-2) (show t + -1 * 2 = t + ((-2 : ℤ) : ℂ) by simp)
+    simpa [zpow_neg] using shift_leading_term L hbase (-2) (show t + -1 * 2 = t + ((-2 : ℤ) : 𝕜) by simp)
   have s1' : t + -1 * 1 + -1 = t + -1 * 2 := by ring
   change P.powDefined u q at hd
-  have hq1 : P.powDefined u (q + 1) ∧ P.pow u (q + 1) = P.pow u q * u := L.shift (v := u) (e := q + 1) (r := P.pow u q * u) 1 1 hd rfl (by ring) (by simp [P])
+  have hq1 : P.powDefined u (q + 1) ∧ P.pow u (q + 1) = P.pow u q * u := L.shift (v := u) (e := q + 1) (r := P.pow u q * u) 1 1 hd rfl (by ring) (by simp)
   have hq0 : q + 1 + -1 = q := by ring
   have hu : u ≠ 0 := L.pow.ne_zero _ _ hd
   change P.powDefined x t at hbase
@@ -333,7 +370,6 @@ theorem rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerRed
   change P.powDefined (a + c * x ^ 4) p at hQ
   have hden := mul_ne_zero c1 c2
   simp only [show d + e * x ^ 2 = u from rfl, show 4 * p = t from rfl] at ⊢
-  dsimp only [P] at s1 s2 hbase hq1 hd hQ hc
   simp only [s1', s1, s2, hbase, hq1, hq0, hx, hd, hQ, hc, hden, hu, c1, c2, neg_eq_zero,
     inv_eq_zero, ne_eq, not_false_eq_true, mul_ne_zero_iff, and_true, true_and, pow_ne_zero]
   generalize P.pow u q = U
@@ -351,22 +387,24 @@ theorem rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerRed
     CalculusRule.HoldsOffAllCutsWithHeads rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.heads rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut .complex := by
   refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.heads, rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReduction.heads]) ?_ (.inr rfl)
-    rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut_holds_of_laws
+    (fun E => rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut_holds_of_laws (InterpretationLaws.complexWithHeads E)
+      (fun x p h => .inl (h.resolve_right fun h => half_ne_int_cast h.2)))
   intro E
   refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
   obtain rfl := List.mem_singleton.1 he
   simp only [DefinedWithPowers, exprValue, Function.update_self]
   exact ⟨.of_forall fun _ => trivial, HasNonzeroDerivativeNear.var t⟩
 
-open OSR.Calculus in
-/-- `rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCutWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.withConstantsOffCut with id := "integration.rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCutWithConstantsOffCut" }
-
-/-- The heads of `rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCutWithConstantsOffCut`. -/
-noncomputable def rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCutWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.heads
-
-theorem rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCutWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCutWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCutWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.heads, rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReduction.heads]) rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut_holds_off_all_cuts
+theorem rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut.heads rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut .complex := by
+  refine holdsForAllExponentsWithHeads_of_turned (by decide) rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut_holds_off_all_cuts.1
+    ?_ (.inr rfl) fun E _ δ h0 h1 =>
+      rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionLeadingOrderOffCut_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)
+        (fun x p h => .inl (h.resolve_right fun h => half_ne_int_cast h.2))
+  intro _ E
+  refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
+  obtain rfl := List.mem_singleton.1 he
+  simp only [DefinedWithPowers, exprValue, Function.update_self]
+  exact ⟨.of_forall fun _ => trivial, HasNonzeroDerivativeNear.var t⟩
 
 end OSR.Rubi

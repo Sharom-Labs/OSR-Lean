@@ -12,6 +12,7 @@ import OSR.Rubi.Chapter03.Section03_02_02.ProofsRule003TwoLinearPowersTimesPower
 import OSR.Rubi.Chapter03.Section03_02_02.ProofsRule008TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_02_02.ProofsRules009To015OfTwoLinearPowers -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_02_02.ProofsRules018To019OfQuadraticPowerByRewriting -- shake: keep (proof discovery)
+import OSR.Toolkit.PowerWeight
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRule023PowerOfLinearInCosAndSinOverSinReduction
 public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRule035PowerOfLinearInCosAndSinOverSinReduction
 public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRule036PowerOfLinearInCosAndSinOverCosReduction

@@ -1,9 +1,9 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRule025
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules002To081AndVersion4_16Rule071
-public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRule025
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules053To076
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedSymbolicExponents
 public import OSR.Toolkit.LinearCombinationNear

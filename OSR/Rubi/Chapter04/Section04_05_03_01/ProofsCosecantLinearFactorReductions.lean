@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRule001TwoFactorsOfLinearInCscTimesCscPowerReduction
 public import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRule007CscTimesPowerOfLinearInCscTimesLinearInCscReduction
 public import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRule008CscTimesPowerOfLinearInCscTimesLinearInCscReduction

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_04.ProofsRule006CosPowerTimesSinPowerRewriting
 public import OSR.Rubi.Chapter04.Section04_07_04.ProofsRule007TwoSinPowersRewriting
 public import OSR.Rubi.Chapter04.Section04_07_04.ProofsRule033CosPowerTimesTwoSinPowersRewriting

@@ -1,7 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules007To012AndUnreleasedRule015
+import Mathlib.Data.String.Basic
 import OSR.Toolkit.DefinedCondition
 
 @[expose] public noncomputable section
@@ -68,28 +69,61 @@ theorem rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder_holds_off_all
       rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.heads .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.heads],
     fun E _ => quadratic_factorization_int (InterpretationLaws.complexWithHeads E)⟩
-
-open OSR.Calculus in
-/-- `rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-@[expose]
-def rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrderWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.withConstantsOffCut with id := "integration.rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrderWithConstantsOffCut" }
-
-/-- The heads of `rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrderWithConstantsOffCut`. -/
-@[expose]
-noncomputable def rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrderWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.heads
-
-theorem rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrderWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrderWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrderWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.heads]) rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder_holds_off_all_cuts
-
-def quadraticFactorizationSample (k : String) : ℂ := if k = "c" ∨ k = "x" then 1 else 0
-
-theorem rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder_instance :
-    let r := rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder
-    (∀ c ∈ r.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex quadraticFactorizationSample c) ∧
-    DefinedWithPowers FieldInterpretation.complex PowerExtension.complex quadraticFactorizationSample r.body := by
-  norm_num [rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder, rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients,
-    quadraticFactorizationSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, Expr.closed,
-    FieldInterpretation.complex, PowerExtension.complex, intValue?_eq_some_iff]
-
-end OSR.Rubi
+open Filter Topology in
+theorem rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder_holds_complex :
+    rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder.heads .complex := by
+  refine ⟨rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder_holds_off_all_cuts.1, fun E _ =>
+    ⟨fun h => absurd rfl h, (fun _ _ _ _ _ h => by cases h), ?_⟩⟩
+  intro env hc t hF
+  have hk := hc (.int (.var "p")) (by exact List.mem_cons_self) |>.2
+  obtain ⟨k, hk⟩ := hk
+  have hk : env "p" = (k : ℂ) := (intValue?_eq_some_iff _ _).1 hk
+  have hc0 := hc (.ne (.var "c") (.int 0)) (List.mem_cons_of_mem _ (List.mem_cons_self ..)) |>.2.2
+  have hc0 : env "c" ≠ 0 := by simpa [evalWithPowers] using hc0
+  let a := env "a"; let b := env "b"; let c := env "c"
+  let r := ComplexFunctions.sqrt (b ^ 2 + -1 * 4 * a * c)
+  let q (x : ℂ) := a + b * x + c * x ^ 2
+  let u (x : ℂ) := b * 2⁻¹ + -1 * r * 2⁻¹ + c * x
+  let v (x : ℂ) := b * 2⁻¹ + r * 2⁻¹ + c * x
+  have hs : r ^ 2 = b ^ 2 + -1 * 4 * a * c := by simp [r, ComplexFunctions.sqrt]
+  have he (x : ℂ) : u x * v x = c * q x := by
+    dsimp only [u, v, q]
+    linear_combination -(1 / 4 : ℂ) * hs
+  have hq : ∀ᶠ x in 𝓝 t, q x ≠ 0 := hF.mono fun x hx => by
+    have hx' := hx.2.2
+    simp only [rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder, rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients, undefinedAtZerosOf, undefinedOnBranchCutsOf, HasValueOffCuts, evalWithPowers, Expr.closed, hk,
+      Function.update_self, Function.update_of_ne (by decide : "p" ≠ "x"),
+      Function.update_of_ne (by decide : "a" ≠ "x"), Function.update_of_ne (by decide : "b" ≠ "x"),
+      Function.update_of_ne (by decide : "c" ≠ "x"), false_and, false_or,
+      PowerExtension.complexWithHeads, Complex.cpow_natCast, Int.cast_ofNat] at hx'
+    simp [Expr.variesWith, Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles] at hx'
+    have hd : q x ∈ Complex.slitPlane ∨ q x ≠ 0 := hx'
+    exact hd.elim Complex.slitPlane_ne_zero id
+  have huv : ∀ᶠ x in 𝓝 t, u x ≠ 0 ∧ v x ≠ 0 := hq.mono fun x hx =>
+    mul_ne_zero_iff.1 (he x ▸ (show c * q x ≠ 0 from mul_ne_zero hc0 hx))
+  refine ⟨?_, ?_⟩
+  · intro i hi
+    obtain rfl := List.mem_singleton.1 hi
+    filter_upwards [huv] with x hx
+    simp [rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder, rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients, HasValueOffCuts,
+      evalWithPowers, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+      PrincipalDomain.complex, PowerExtension.complexWithHeads, intValue?_eq_some_iff, hk, hx.1, hx.2, u, v, c, a, b, r]
+    exact ⟨.inr (by simpa [u, r, a, b, c, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      Complex.cpow_neg_one] using hx.1), .inr (by simpa [v, r, a, b, c, FieldInterpretation.complex,
+        FieldInterpretation.withHeadInterpretation, Complex.cpow_neg_one] using hx.2)⟩
+  · intro Φ hΦ
+    have h := hΦ _ (List.mem_singleton.2 rfl)
+    refine ⟨Eventually.of_forall fun x => ?_, ?_⟩
+    · simp [rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder, rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients, HasValueOffCuts,
+        evalWithPowers, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+        PrincipalDomain.complex, PowerExtension.complexWithHeads, intValue?_eq_some_iff, hk, hc0,
+        assignmentWithIntegralValues, Complex.cpow_intCast, zpow_ne_zero]
+    · have h : HasDerivAt (Φ "I1") (u t ^ (k : ℂ) * v t ^ (k : ℂ)) t := by
+        simpa [evalWithPowers, rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder, rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+          PowerExtension.complexWithHeads, Complex.cpow_neg_one, Complex.cpow_natCast, hk, u, v, a, b, c, r] using h
+      have h' := h.const_mul ((c ^ k)⁻¹)
+      rw [Complex.cpow_intCast, Complex.cpow_intCast, ← mul_zpow, he, mul_zpow, ← mul_assoc,
+        inv_mul_cancel₀ (zpow_ne_zero _ hc0), one_mul] at h'
+      simpa [rubi01_02_01_01Rule012QuadraticPowerRewritingIntegralOrder, rubi01_02_01_01Rule012QuadraticPowerRewritingAnyCoefficients, undefinedAtZerosOf, undefinedOnBranchCutsOf,
+        evalWithPowers, assignmentWithIntegralValues, PowerExtension.complexWithHeads, hk, q, c, a, b,
+        Complex.cpow_intCast, Complex.cpow_natCast, Complex.cpow_neg_one] using h'

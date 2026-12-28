@@ -22,7 +22,7 @@ open OSR OSR.Calculus OSR.Toolkit Filter Topology
 def _root_.OSR.Expr.partsWithoutConstantBases (varying : List String) : Expr → List Expr
   | .nil => []
   | .cons a b => a.partsWithoutConstantBases varying ++ b.partsWithoutConstantBases varying
-  | .app1 o a => if a.hasNoConstantBases varying then [.app1 o a] else a.partsWithoutConstantBases varying
+  | .app1 o a => if (Expr.app1 o a).hasNoConstantBases varying then [.app1 o a] else a.partsWithoutConstantBases varying
   | .app2 o a b => if (Expr.app2 o a b).hasNoConstantBases varying then [.app2 o a b] else
       a.partsWithoutConstantBases varying ++ b.partsWithoutConstantBases varying
   | .pow a p => if (Expr.pow a p).hasNoConstantBases varying then [.pow a p] else
@@ -69,7 +69,7 @@ theorem definedWithPowers_partsWithoutConstantBases (L : PrincipalValueLaws I P 
     split at hq
     · rename_i hb
       obtain rfl := List.mem_singleton.1 hq
-      exact definedWithPowers_of_hasValueOffCuts L (e := .app1 o a) hb h
+      exact definedWithPowers_of_hasValueOffCuts L hb h
     · exact ih.1 (by cases o <;> simp only [HasValueOffCuts] at h <;> first | exact h | exact h.1) q hq
   | app2 o a b iha ihb =>
     refine ⟨fun h q hq => ?_, fun h => by simp [ArgumentsHaveValuesOffCuts] at h⟩

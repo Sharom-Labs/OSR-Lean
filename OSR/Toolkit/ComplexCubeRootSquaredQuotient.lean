@@ -91,7 +91,7 @@ theorem hasDerivAt_complex_cube_root_squared_linear_quotient {a b c d e f p s t 
     (hA : 1 + ((1 + 2 * (p * ((c + d * t) ^ (3⁻¹ : ℂ)) ^ 2 * ((e + f * t) ^ (3⁻¹ : ℂ))⁻¹)) * s⁻¹) ^ 2 ∈ Complex.slitPlane)
     (hL : p * ((c + d * t) ^ (3⁻¹ : ℂ)) ^ 2 - (e + f * t) ^ (3⁻¹ : ℂ) ∈ Complex.slitPlane) :
     HasDerivAt (fun x => (2 * p * (b * c - a * d))⁻¹ * -Complex.log (a + b * x) + (2 * p * (b * c - a * d))⁻¹ *
-          (-s * Complex.arctan ((1 + 2 * (p * ((c + d * x) ^ (3⁻¹ : ℂ)) ^ 2 * ((e + f * x) ^ (3⁻¹ : ℂ))⁻¹)) * s⁻¹)) +
+          (-s * ComplexFunctions.arctan ((1 + 2 * (p * ((c + d * x) ^ (3⁻¹ : ℂ)) ^ 2 * ((e + f * x) ^ (3⁻¹ : ℂ))⁻¹)) * s⁻¹)) +
         3 * (4 * p * (b * c - a * d))⁻¹ * Complex.log (p * ((c + d * x) ^ (3⁻¹ : ℂ)) ^ 2 - (e + f * x) ^ (3⁻¹ : ℂ)))
       (((a + b * t) * (c + d * t) ^ (3⁻¹ : ℂ) * (e + f * t) ^ (3⁻¹ : ℂ))⁻¹) t := by
   have lin (z m : ℂ) : HasDerivAt (fun x => z + m * x) m t := by

@@ -1,9 +1,12 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.TrigonometricRadicands
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.RotatedTransfer
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.LocallyConstantOffCut
 import OSR.Toolkit.LocallyConstantSlope
@@ -117,16 +120,32 @@ theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate
 theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.heads rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.heads], fun E _ => ⟨rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate_excluded_points_isolated (InterpretationLaws.complexWithHeads E), rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate_holds_of_laws (InterpretationLaws.complexWithHeads E) (TrigLawsNearPoint.complexWithHeads E)⟩⟩
 
-open OSR.Calculus in
-/-- `rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.withConstantsOffCut with id := "integration.rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugateWithConstantsOffCut" }
-
-/-- The heads of `rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugateWithConstantsOffCut`. -/
-noncomputable def rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.heads
-
-theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugateWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.heads]) rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate_holds_off_all_cuts
+/-- Rotate the two coefficients together; their constant discriminant then approaches its principal value. -/
+theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate_holds_complex :
+    rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.heads .complex := by
+  have old := rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate_holds_off_all_cuts
+  obtain ⟨⟨nC, nF⟩, nes, nex⟩ := CalculusRule.hasNoConstantArguments_iff.1
+    (show rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.hasNoConstantArguments = true by decide)
+  have hr : rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.canUseRotatedParameters []
+      [("a", [([], 1)]), ("b", [([], 1)])] = true := by decide
+  unfold CalculusRule.canUseRotatedParameters at hr
+  split at hr
+  · refine ⟨old.1, fun E hE => ?_⟩
+    obtain ⟨-, -, h⟩ := holdsOffBranchCutsWithPowers_iff.1 (old.2 E hE)
+    refine ⟨fun hn => absurd rfl hn, fun env hc t _ e he => ?_,
+      holdsOnDomain_of_complexRoots nC
+        (hasNoConstantArguments_undefinedAtZerosOf (hasNoConstantArguments_undefinedOnBranchCutsOf nF nes) nex)
+        (holdsOnDomain_of_rotated hr (holdsForIntegrandWithPowers_iff.2 h))⟩
+    have hf : env "f" ≠ 0 := by
+      simpa [evalWithPowers] using (hc _ (List.mem_of_getElem? (i := 2) rfl)).2.2
+    have hb : env "b" ≠ 0 := by
+      simpa [evalWithPowers] using (hc _ (List.mem_of_getElem? (i := 4) rfl)).2.2
+    obtain rfl := List.mem_singleton.1 he
+    have L := InterpretationLaws.complexWithHeads E
+    refine (L.fn.eventually_add_mul_sin_linear_ne_zero (env "a") (env "e")
+      (b := -1 * env "b") (f := env "f") (mul_ne_zero (by norm_num) hb) hf t).mono fun v hv => ?_
+    exact ⟨by simp [HasValueOffCuts], by simpa [evalWithPowers, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate] using hv⟩
+  · cases hr
 
 /-- RUBI 4.1.1.2 #39, where a - b sin(e + f x) is not 0 -/
 def rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate : CalculusRule where
@@ -223,16 +242,32 @@ theorem rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionN
 theorem rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate.heads rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate.heads], fun E _ => ⟨rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate_excluded_points_isolated (InterpretationLaws.complexWithHeads E), rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate_holds_of_laws (InterpretationLaws.complexWithHeads E) (TrigLawsNearPoint.complexWithHeads E)⟩⟩
 
-open OSR.Calculus in
-/-- `rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate.withConstantsOffCut with id := "integration.rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugateWithConstantsOffCut" }
-
-/-- The heads of `rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugateWithConstantsOffCut`. -/
-noncomputable def rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate.heads
-
-theorem rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugateWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate.heads]) rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate_holds_off_all_cuts
+/-- Rotate the two coefficients together; their constant discriminant then approaches its principal value. -/
+theorem rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate_holds_complex :
+    rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate.heads .complex := by
+  have old := rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate_holds_off_all_cuts
+  obtain ⟨⟨nC, nF⟩, nes, nex⟩ := CalculusRule.hasNoConstantArguments_iff.1
+    (show rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate.hasNoConstantArguments = true by decide)
+  have hr : rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate.canUseRotatedParameters []
+      [("a", [([], 1)]), ("b", [([], 1)])] = true := by decide
+  unfold CalculusRule.canUseRotatedParameters at hr
+  split at hr
+  · refine ⟨old.1, fun E hE => ?_⟩
+    obtain ⟨-, -, h⟩ := holdsOffBranchCutsWithPowers_iff.1 (old.2 E hE)
+    refine ⟨fun hn => absurd rfl hn, fun env hc t _ e he => ?_,
+      holdsOnDomain_of_complexRoots nC
+        (hasNoConstantArguments_undefinedAtZerosOf (hasNoConstantArguments_undefinedOnBranchCutsOf nF nes) nex)
+        (holdsOnDomain_of_rotated hr (holdsForIntegrandWithPowers_iff.2 h))⟩
+    have hf : env "f" ≠ 0 := by
+      simpa [evalWithPowers] using (hc _ (List.mem_of_getElem? (i := 2) rfl)).2.2
+    have hb : env "b" ≠ 0 := by
+      simpa [evalWithPowers] using (hc _ (List.mem_of_getElem? (i := 4) rfl)).2.2
+    obtain rfl := List.mem_singleton.1 he
+    have L := InterpretationLaws.complexWithHeads E
+    refine (L.fn.eventually_add_mul_sin_linear_ne_zero (env "a") (env "e")
+      (b := -1 * env "b") (f := env "f") (mul_ne_zero (by norm_num) hb) hf t).mono fun v hv => ?_
+    exact ⟨by simp [HasValueOffCuts], by simpa [evalWithPowers, rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate] using hv⟩
+  · cases hr
 
 end OSR.Rubi
 

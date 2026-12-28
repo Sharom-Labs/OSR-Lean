@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_02.ProofsQuarticLogarithmReal
 public import OSR.Toolkit.QuarticLogarithmComplex
 import OSR.FractionalPower.LiteralPowers

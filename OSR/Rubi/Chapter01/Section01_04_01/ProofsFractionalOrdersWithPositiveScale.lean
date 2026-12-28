@@ -1,8 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To076
 public import OSR.Toolkit.ReductionScale
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
+import OSR.Rubi.Chapter01.Section01_04_01.ProofsProportionalPowersWithSafeScale
 import OSR.Toolkit.PowerSplit
 
 @[expose] public section
@@ -83,17 +86,6 @@ theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveSc
   rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveScale_holds_of_laws InterpretationLaws.complex PositiveScaleLaws.complex
     inv_pos_complex root_defined_of_pow_defined_of_not_int_complex
 
-open OSR.Calculus in
-/-- `rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveScale`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveScaleWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveScale.withConstantsOffCut with id := "integration.rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveScaleWithConstantsOffCut" }
-
-/-- The heads of `rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveScaleWithConstantsOffCut`. -/
-noncomputable def rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveScaleWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveScaleWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveScaleWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveScaleWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveScale_holds_off_all_cuts
-
 /-- The original result with a positive scale, without requiring an integral sum of orders. -/
 def rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScale : CalculusRule := { rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting with
   id := "integration.rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScale"
@@ -134,15 +126,20 @@ theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveSc
   rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScale_holds_of_laws InterpretationLaws.complex PositiveScaleLaws.complex
     inv_pos_complex root_defined_of_pow_defined_of_not_int_complex
 
-open OSR.Calculus in
-/-- `rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScale`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScaleWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScale.withConstantsOffCut with id := "integration.rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScaleWithConstantsOffCut" }
+open OSR OSR.Calculus OSR.FractionalPower
 
-/-- The heads of `rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScaleWithConstantsOffCut`. -/
-noncomputable def rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScaleWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
+theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveScale_holds_complex :
+    rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveScale.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 =>
+    rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingWithPositiveScale_holds_of_laws (InterpretationLaws.turned_of_pos FieldInterpretation.complex.ext h0 h1)
+      (positiveScaleLaws_turned _ h0 h1) inv_pos_complex
+      (root_defined_of_pow_defined_of_not_int_turned _ δ)
 
-theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScaleWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScaleWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScaleWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScale_holds_off_all_cuts
+theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScale_holds_complex :
+    rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScale.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 =>
+    rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingWithPositiveScale_holds_of_laws (InterpretationLaws.turned_of_pos FieldInterpretation.complex.ext h0 h1)
+      (positiveScaleLaws_turned _ h0 h1) inv_pos_complex
+      (root_defined_of_pow_defined_of_not_int_turned _ δ)
 
 end OSR.Rubi

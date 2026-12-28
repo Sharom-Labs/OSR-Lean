@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.FractionalPower.PrincipalValues.InverseFunctionsOfConstants
 public import OSR.FractionalPower.PrincipalValues.TurnedBranch
 
 @[expose] public section
@@ -10,7 +10,8 @@ public import OSR.FractionalPower.PrincipalValues.TurnedBranch
 
 `Expr.branchedParts` lists the logarithms, roots, and powers in an expression.  If none of their arguments lies between
 the negative reals and the turned cut (`IsOffTurnedCut`), then the turned branch gives the expression its principal value,
-and it is defined exactly where the principal value exists (`evalWithPowers_turned`, `definedWithPowers_turned_iff`).
+and it is defined exactly where the principal value exists (`turned_value_and_domain`).  The inverse functions are not turned, so this
+is about `PrincipalDomain.complexRoots`: their constant arguments stay off the cuts too.
 -/
 
 namespace OSR.FractionalPower
@@ -157,9 +158,9 @@ theorem eval_turned (e : Expr) : e.hasNoLogOrRoot = true →
 theorem turned_value_and_domain (h0 : 0 < δ) (ρ : String → ℂ) (e : Expr) : e.bodiesHaveNoLogOrRoot = true →
     (∀ q ∈ e.branchedParts, IsOffTurnedCut E δ ρ q) →
     evalWithPowers _ (PowerExtension.turned E δ) ρ e = evalWithPowers J Q ρ e ∧
-    (DefinedWithPowers _ (PowerExtension.turned E δ) ρ e ↔ HasValueOffCuts J Q .complex [] ρ e) ∧
+    (DefinedWithPowers _ (PowerExtension.turned E δ) ρ e ↔ HasValueOffCuts J Q .complexRoots [] ρ e) ∧
     evalArgumentsWithPowers _ (PowerExtension.turned E δ) ρ e = evalArgumentsWithPowers J Q ρ e ∧
-    (DefinedArgumentsWithPowers _ (PowerExtension.turned E δ) ρ e ↔ ArgumentsHaveValuesOffCuts J Q .complex [] ρ e) := by
+    (DefinedArgumentsWithPowers _ (PowerExtension.turned E δ) ρ e ↔ ArgumentsHaveValuesOffCuts J Q .complexRoots [] ρ e) := by
   have hv : ∀ a : Expr, a.variesWith [] = false := fun a => by simp [Expr.variesWith]
   induction e with
   | var | int | nil =>
@@ -181,7 +182,7 @@ theorem turned_value_and_domain (h0 : 0 < δ) (ρ : String → ℂ) (e : Expr) :
         simp only [evalWithPowers, h1]
         exact turnedLog_eq_log_of_offTurnedCut h0 (hq _ (List.mem_cons_self ..))
       · cases o <;> first | exact absurd rfl ho | (simp only [evalWithPowers, h1] <;> rfl)
-    · cases o <;> simp only [DefinedWithPowers, HasValueOffCuts, h1, h2] <;> rfl
+    · cases o <;> simp only [DefinedWithPowers, HasValueOffCuts, h1, h2, hv] <;> rfl
   | app2 o a b iha ihb =>
     intro hb hq
     obtain ⟨hba, hbb⟩ := Bool.and_eq_true_iff.1 hb

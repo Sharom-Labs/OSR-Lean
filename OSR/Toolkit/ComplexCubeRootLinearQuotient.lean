@@ -55,7 +55,7 @@ theorem hasDerivAt_complex_cube_root_linear_quotient {a b c d e f q s t : ℂ}
     (hA : 1 + ((1 + 2 * (q * (a + b * t) ^ (3⁻¹ : ℂ) * ((c + d * t) ^ (3⁻¹ : ℂ))⁻¹)) * s⁻¹) ^ 2 ∈ Complex.slitPlane)
     (hL : q * (a + b * t) ^ (3⁻¹ : ℂ) - (c + d * t) ^ (3⁻¹ : ℂ) ∈ Complex.slitPlane) :
     HasDerivAt (fun x => q * (d * e - c * f)⁻¹ *
-          (-s * Complex.arctan ((1 + 2 * (q * (a + b * x) ^ (3⁻¹ : ℂ) * ((c + d * x) ^ (3⁻¹ : ℂ))⁻¹)) * s⁻¹)) +
+          (-s * ComplexFunctions.arctan ((1 + 2 * (q * (a + b * x) ^ (3⁻¹ : ℂ) * ((c + d * x) ^ (3⁻¹ : ℂ))⁻¹)) * s⁻¹)) +
         q * (2 * (d * e - c * f))⁻¹ * Complex.log (e + f * x) +
         -(3 * q * (2 * (d * e - c * f))⁻¹ * Complex.log (q * (a + b * x) ^ (3⁻¹ : ℂ) - (c + d * x) ^ (3⁻¹ : ℂ))))
       (((a + b * t) ^ (3⁻¹ : ℂ) * ((c + d * t) ^ (3⁻¹ : ℂ)) ^ 2 * (e + f * t))⁻¹) t := by

@@ -1,5 +1,6 @@
 module
 
+public import OSR.ComplexArctan
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.ExponentialBase
@@ -477,21 +478,8 @@ theorem arctan_logarithm_argument_mem_slitPlane {z : ℂ} (h : 1 + z ^ 2 ∈ Com
   exact absurd h (not_lt.2 (mul_nonpos_of_nonpos_of_nonneg hn.1 (sq_nonneg _)))
 
 theorem hasDerivAt_arctan_complex {z : ℂ} (h : 1 + z ^ 2 ∈ Complex.slitPlane) :
-    HasDerivAt Complex.arctan (1 + z ^ 2)⁻¹ z := by
-  obtain ⟨h1, h2⟩ := arctan_logarithm_argument_mem_slitPlane h
-  have h3 : 1 + z * Complex.I ≠ 0 := fun h0 => Complex.slitPlane_ne_zero h2 (by rw [h0, zero_div])
-  have hm : HasDerivAt (fun w : ℂ => w * Complex.I) Complex.I z := by
-    simpa using (hasDerivAt_id z).mul_const Complex.I
-  refine ((((hm.const_add 1).fun_div (hm.const_sub 1) h1).clog h2).const_mul
-    (-Complex.I / 2)).congr_deriv ?_
-  have hf : 1 + z ^ 2 = (1 + z * Complex.I) * (1 - z * Complex.I) := by
-    linear_combination z ^ 2 * Complex.I_sq
-  rw [hf, show Complex.I * (1 - z * Complex.I) - (1 + z * Complex.I) * -Complex.I = 2 * Complex.I by
-    ring]
-  generalize 1 + z * Complex.I = A at *
-  generalize 1 - z * Complex.I = B at *
-  rw [show -Complex.I / 2 * (2 * Complex.I / B ^ 2 / (A / B)) = -(Complex.I * Complex.I) / (A * B) by
-    field_simp, Complex.I_mul_I, neg_neg, one_div]
+    HasDerivAt ComplexFunctions.arctan (1 + z ^ 2)⁻¹ z := by
+  simpa using (hasStrictDerivAt_complex_arctan (one_add_sq_mem_slitPlane_iff.1 h)).hasDerivAt
 
 theorem ArctanDerivativeLaws.complex_away_from_log_cut (E : HeadInterpretation ℂ) : ArctanDerivativeLaws (complexAwayFromLogCut E) where
   ne _ h := Complex.slitPlane_ne_zero h

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_02.ProofsRules006To007OfXPowerAndPowerOfLinearInArcsinh
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules068To069OfCosPowerAndSinPowerAndLinearInSinByExpansion
 public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules070To072OfCosPowerAndSinPowerAndLinearInSinByExpansion
 import OSR.FractionalPower.PrincipalValues.Transfer
