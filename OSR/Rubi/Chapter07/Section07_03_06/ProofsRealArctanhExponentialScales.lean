@@ -63,7 +63,7 @@ theorem rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewritingWithP
   have hF := hN.self_of_nhds
   simp only [rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewritingWithPossiblyConstantQuadratic] at hc hF ⊢
   slope_values [rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewriting] at hc hF ⊢
-  obtain ⟨⟨_, j, hj⟩, hbalance⟩ := hc
+  obtain ⟨⟨_, j, hj⟩, -, hbalance⟩ := hc
   have hA : I.fnDefined .arctanh (env "a" * x) := hF.2
   have hU : P.powDefined (env "c" + env "d" * x^2) (env "p") := hF.1
   have hv := real_arctanh_normalized_pos hA
@@ -110,7 +110,7 @@ theorem rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRew
   have hF := hN.self_of_nhds
   simp only [rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingWithPossiblyConstantQuadratic] at hc hF ⊢
   slope_values [rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting] at hc hF ⊢
-  obtain ⟨⟨_, j, hj⟩, hbalance⟩ := hc
+  obtain ⟨⟨_, j, hj⟩, -, hbalance⟩ := hc
   have hA : I.fnDefined .arctanh (env "a" * x) := hF.2
   have hU : P.powDefined (env "c" + env "d" * x^2) (env "p") := hF.1.2
   have hv := real_arctanh_normalized_pos hA
@@ -157,7 +157,7 @@ theorem rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhR
   have hF := hN.self_of_nhds
   simp only [rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingWithPossiblyConstantQuadratic] at hc hF ⊢
   slope_values [rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting] at hc hF ⊢
-  obtain ⟨⟨_, j, hj⟩, hbalance⟩ := hc
+  obtain ⟨⟨_, j, hj⟩, -, hbalance⟩ := hc
   have hA : I.fnDefined .arctanh (env "a" * x) := hF.2
   have hU : P.powDefined (env "c" + env "d" * x^2) (env "p") := hF.1.2
   have hv := real_arctanh_normalized_pos hA
@@ -202,7 +202,7 @@ theorem rubi07_03_06Rule034FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhR
   slope_values [rubi07_03_06Rule034FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting] at hc hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "n" = n, env "p" = p at *
   generalize I.ext.fn "k" [p] = K1 at *
-  obtain ⟨q1, q2⟩ := hc
+  obtain ⟨q1, -, q2⟩ := hc
   obtain ⟨k0, j, hj⟩ := q1
   subst hj
   obtain ⟨⟨u0, hT⟩, hA⟩ := hF
