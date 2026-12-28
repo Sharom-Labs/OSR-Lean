@@ -19,7 +19,9 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- Normalization keeps the sign of the constant square scale. -/
-def rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain : CalculusRule := { rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrected with
+def
+  rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain : CalculusRule := {
+  rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrected with
   id := "integration.rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p:7"
   conditions := [.eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
@@ -30,10 +32,16 @@ def rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCo
 
 def rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain.heads : List HeadSemantics := []
 
-theorem rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain.heads rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain.heads], fun E _ => ?_⟩
+theorem
+  rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain_holds_real :
+  CalculusRule.HoldsForAllExponentsWithHeads
+  rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain.heads
+  rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning,
+    rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.realWithHeads E).reduction_holds_of_factor_values (by decide) fun env hc t _ => ?_
-  simp only [rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain, rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrected, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+  simp only [rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain,
+    rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrected, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
     DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
