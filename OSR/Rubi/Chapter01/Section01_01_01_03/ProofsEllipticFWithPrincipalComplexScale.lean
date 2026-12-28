@@ -32,6 +32,9 @@ def rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNond
     .ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0)] }
 
+/-- The same EllipticF meaning as in the original rule. -/
+def rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.heads : List HeadSemantics := rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads
+
 
 /-- The printed formula over ℂ without a sign constraint on the stationary root. -/
 def rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale : CalculusRule :=
@@ -42,6 +45,9 @@ def rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNond
     .gt (.var "e") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0)] }
+
+/-- The same EllipticF meaning as in the original rule. -/
+def rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.heads : List HeadSemantics := rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads
 
 
 /-- The printed formula over ℂ without a sign constraint on the stationary root. -/
@@ -54,6 +60,9 @@ def rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClo
     .ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0)] }
 
+/-- The same EllipticF meaning as in the original rule. -/
+def rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.heads : List HeadSemantics := rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads
+
 
 /-- The printed formula over ℂ without a sign constraint on the stationary root. -/
 def rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale : CalculusRule :=
@@ -64,6 +73,9 @@ def rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClo
     .gt (.var "e") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0)] }
+
+/-- The same EllipticF meaning as in the original rule. -/
+def rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.heads : List HeadSemantics := rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads
 
 
 section
@@ -119,7 +131,7 @@ private theorem scaleParam_holds_of_laws (K : PowerDerivativeLaws I P) (R : Elli
 end
 
 theorem rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale_holds_complex :
-    rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads .complex := by
+    rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.heads .complex := by
   refine holdsForAllExponentsWithHeads_of_root_as_parameter scale "Q" (by decide) ?_ ?_
   · intro E env hc
     simp [rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers] at hc
@@ -139,7 +151,7 @@ theorem rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedForm
     (intValue?_eq_some_iff (2 : ℂ) 2).2 rfl, complex_sqrt_one, complex_sqrt_eq_zero, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale_holds_complex :
-    rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads .complex := by
+    rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.heads .complex := by
   exact rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale_holds_complex
 
 theorem rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale_instance_complex :
@@ -151,7 +163,7 @@ theorem rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedForm
     (intValue?_eq_some_iff (2 : ℂ) 2).2 rfl, complex_sqrt_one, complex_sqrt_eq_zero, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale_holds_complex :
-    rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads .complex := by
+    rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.heads .complex := by
   exact rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale_holds_complex
 
 theorem rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale_instance_complex :
@@ -163,7 +175,7 @@ theorem rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinea
     (intValue?_eq_some_iff (2 : ℂ) 2).2 rfl, complex_sqrt_one, complex_sqrt_eq_zero, Complex.mem_slitPlane_iff]
 
 theorem rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale_holds_complex :
-    rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads .complex := by
+    rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale.heads .complex := by
   exact rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale_holds_complex
 
 theorem rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale_instance_complex :

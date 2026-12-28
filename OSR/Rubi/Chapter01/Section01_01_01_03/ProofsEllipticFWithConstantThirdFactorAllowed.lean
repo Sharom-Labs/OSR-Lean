@@ -30,6 +30,9 @@ def rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNond
     .ne (.var "d") (.int 0),
     .gt (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "d") (.int (-1)))) (.int 0)] }
 
+/-- The same EllipticF meaning as in the original rule. -/
+def rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed.heads : List HeadSemantics := rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads
+
 /-- The printed formula without a nonzero test on the third slope. -/
 def rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed : CalculusRule :=
   { rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate with
@@ -40,6 +43,9 @@ def rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNond
     .ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
     .gt (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "d") (.int (-1)))) (.int 0)] }
+
+/-- The same EllipticF meaning as in the original rule. -/
+def rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed.heads : List HeadSemantics := rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads
 
 /-- The printed formula without a nonzero test on the third slope. -/
 def rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed : CalculusRule :=
@@ -52,6 +58,9 @@ def rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClo
     .ne (.var "d") (.int 0),
     .gt (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "d") (.int (-1)))) (.int 0)] }
 
+/-- The same EllipticF meaning as in the original rule. -/
+def rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed.heads : List HeadSemantics := rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads
+
 /-- The printed formula without a nonzero test on the third slope. -/
 def rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed : CalculusRule :=
   { rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate with
@@ -62,6 +71,9 @@ def rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClo
     .ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
     .gt (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "d") (.int (-1)))) (.int 0)] }
+
+/-- The same EllipticF meaning as in the original rule. -/
+def rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed.heads : List HeadSemantics := rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads
 
 section
 
@@ -112,7 +124,7 @@ theorem rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedForm
 
 end
 
-theorem rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed .real :=
+theorem rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed.heads rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed .real :=
   ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (EllipticRadicandLaws.real E)
     (EllipticIntegralDerivativeLaws.real E) (EllipticFHeadHasItsMeaning.real hE) InverseFunctionDerivativeLaws.real.root⟩
 
@@ -124,7 +136,7 @@ theorem rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedForm
     Function.update, FieldInterpretation.real, PowerExtension.real, (intValue?_eq_some_iff (2 : ℝ) 2).2 rfl]
 
 theorem rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed_holds_real :
-    (rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed).HoldsForAllExponentsWithHeads rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads .real :=
+    (rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed).HoldsForAllExponentsWithHeads rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed.heads .real :=
   rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed_holds_real
 
 theorem rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed_instance_real :
@@ -135,7 +147,7 @@ theorem rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedForm
     Function.update, FieldInterpretation.real, PowerExtension.real, (intValue?_eq_some_iff (2 : ℝ) 2).2 rfl]
 
 theorem rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed_holds_real :
-    (rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed).HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads .real :=
+    (rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed).HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed.heads .real :=
   rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed_holds_real
 
 theorem rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed_instance_real :
@@ -146,7 +158,7 @@ theorem rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinea
     Function.update, FieldInterpretation.real, PowerExtension.real, (intValue?_eq_some_iff (2 : ℝ) 2).2 rfl]
 
 theorem rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed_holds_real :
-    (rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed).HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerate.heads .real :=
+    (rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed).HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed.heads .real :=
   rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed_holds_real
 
 theorem rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormNondegenerateWithConstantThirdFactorAllowed_instance_real :
