@@ -33,14 +33,14 @@ private theorem rubi01_01_03_06Rule010XPowerTimesThreeBinomialPowersSubstitution
       rubi01_01_03_06Rule010XPowerTimesThreeBinomialPowersSubstitutionWithRationalDenominator.integrals rubi01_01_03_06Rule010XPowerTimesThreeBinomialPowersSubstitutionWithRationalDenominator.substs :=
   substitutionHoldsForAllExponents_root K A D (.inr (.inl ⟨"g", by decide, by decide, fun _ hc => env_ne_zero_of_condition_ne_zero
   (hc _ (List.mem_of_getElem? (i := 2) rfl)), rfl, rfl⟩)) (by decide) (fun _ hc => (hc _
-  (List.mem_of_getElem? (i := 1) rfl)).2)
+  (List.mem_of_getElem? (i := 0) rfl)).2)
     fun env hc q v y w r => .mul_right (.mul_right (.mul_right (.root_pow K r) (.pow (.app2 _ (.var
     rfl) (.mul_pow_integer_parameter_of_scaled_root_substitution K r (env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))) (hc _
-    (List.mem_of_getElem? (i := 0) rfl)))) (.var rfl) (by decide))) (.pow (.app2 _ (.var rfl)
+    (List.mem_of_getElem? (i := 1) rfl)))) (.var rfl) (by decide))) (.pow (.app2 _ (.var rfl)
     (.mul_pow_integer_parameter_of_scaled_root_substitution K r (env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))) (hc _
-    (List.mem_of_getElem? (i := 0) rfl)))) (.var rfl) (by decide))) (.pow (.app2 _ (.var rfl)
+    (List.mem_of_getElem? (i := 1) rfl)))) (.var rfl) (by decide))) (.pow (.app2 _ (.var rfl)
     (.mul_pow_integer_parameter_of_scaled_root_substitution K r (env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))) (hc _
-    (List.mem_of_getElem? (i := 0) rfl)))) (.var rfl) (by decide))
+    (List.mem_of_getElem? (i := 1) rfl)))) (.var rfl) (by decide))
 
 theorem rubi01_01_03_06Rule010XPowerTimesThreeBinomialPowersSubstitutionWithRationalDenominator_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule010XPowerTimesThreeBinomialPowersSubstitutionWithRationalDenominator.heads rubi01_01_03_06Rule010XPowerTimesThreeBinomialPowersSubstitutionWithRationalDenominator .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_06Rule010XPowerTimesThreeBinomialPowersSubstitutionWithRationalDenominator.heads, rubi01_01_03_06Rule010XPowerTimesThreeBinomialPowersSubstitution.heads, Heads.denominator], fun E hE => rubi01_01_03_06Rule010XPowerTimesThreeBinomialPowersSubstitutionWithRationalDenominator_holds_of_laws (PowerDerivativeLaws.realWithHeads E)
