@@ -3,9 +3,8 @@ public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRule037XPowerTimesBino
 public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRule038XPowerTimesBinomialTimesBinomialPowerReduction
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals -- shake: keep (Lean needs it here; no declaration says why)
-import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.TrinomialDerivatives
 import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.TrinomialDerivatives
 
 @[expose] public section
 

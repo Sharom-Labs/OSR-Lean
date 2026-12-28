@@ -1,13 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule011XPowerTimesBinomialPowerTimesBinomialReduction
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.ReductionScale
-
-public import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule011XPowerTimesBinomialPowerTimesBinomialReduction
 import OSR.Toolkit.ProportionalFactors
+import OSR.Toolkit.ReductionScale
 
 @[expose] public section
 
