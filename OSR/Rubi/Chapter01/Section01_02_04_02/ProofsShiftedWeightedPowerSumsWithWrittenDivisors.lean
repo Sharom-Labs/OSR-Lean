@@ -108,7 +108,7 @@ private theorem rubi01_02_04_02Rule009XPowerTimesPowerOfXPowerSumReductionWithWr
   have hp2 := L.pow_eq_of_two_exponent_integer_shift (v := x) (e := 2 * n + -1 * q)
     (r := (P.pow x q)⁻¹ * P.pow x n ^ 2) (-1) 2 0 H11 H12 rfl (by push_cast; ring) (by simp)
   have hp3 := L.pow_eq_of_two_exponent_integer_shift (v := x) (e := m + -1 * n + q + 1)
-    (r := P.pow x m * P.pow x q * ((P.pow x n)⁻¹ * x)) 1 (-1) 1 hmq.1 H12 rfl (by push_cast; ring) (by rw [hmq.2]; simp)
+    (r := P.pow x m * P.pow x q * ((P.pow x n)⁻¹ * x)) 1 (-1) 1 hmq.1 H12 rfl (by push_cast; ring) (by rw [hmq.2]; simp; ring)
   have hp4 := L.pow_eq_of_two_exponent_integer_shift (v := x) (e := n + -1 * q)
     (r := (P.pow x q)⁻¹ * P.pow x n) (-1) 1 0 H11 H12 rfl (by push_cast; ring) (by simp)
   have hp5 := L.pow_eq_of_two_exponent_integer_shift (v := x) (e := m + -1 * n + q + 1 + -1)
