@@ -449,6 +449,30 @@ theorem rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitution
 theorem rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitution .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitution_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex
 
+/-- An affine coordinate change needs only the integral monomial order and nonzero slope. -/
+def rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope : CalculusRule :=
+  { rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitution with
+    id := "integration.rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope"
+    legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:67"
+    conditions := [.int (.var "m"),
+      .ne (.var "v1") (.int 0)] }
+
+private theorem rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
+    (_A : PowerAlgebraLaws I P) : SubstitutionHoldsForAllExponents I P rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope.x rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope.conditions rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope.body rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope.result
+      rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope.integrals rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope.substs :=
+  substitutionHoldsForAllExponents_affine_pow K "v0" "v1" "m" (fun _ hc => env_ne_zero_of_condition_ne_zero (hc _
+  (List.mem_of_getElem? (i := 1) rfl))) (fun _ hc => hc _ (List.mem_of_getElem? (i := 0) rfl))
+    fun env hc hb v => .mul_right (.mul_right (.var_pow_of_affine_substitution K hb (hc _ (List.mem_of_getElem? (i := 0)
+    rfl))) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.pow .of_linear_substitution (.var rfl) (by
+    decide)))) (.var rfl) (by decide))) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl) (.pow
+    .of_linear_substitution (.var rfl) (by decide)))) (.var rfl) (by decide))
+
+theorem rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope_holds_real : CalculusRule.HoldsForAllExponents rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope .real :=
+  rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope_holds_of_laws PowerDerivativeLaws.real PowerAlgebraLaws.real
+
+theorem rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope_holds_complex : CalculusRule.HoldsForAllExponents rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_03_04Rule077XPowerTimesTwoPowersOfBinomialInLinearSubstitutionWithNonzeroSlope_holds_of_laws PowerDerivativeLaws.complex PowerAlgebraLaws.complex
+
 end
 
 /-! Rules whose substitution is `y = x ^ (m + 1)`. -/

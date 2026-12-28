@@ -2,10 +2,11 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To021WithPowersOfBinomial
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPowersOfBinomial
+import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.TrinomialToolkit
 import OSR.IntegrationFindings
-import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 
@@ -275,5 +276,89 @@ example :
   norm_num [rubi01_02_03_03Rule035BinomialTimesBinomialPowerReductionWithWrittenDivisors, rubi01_02_03_03Rule035BinomialTimesBinomialPowerReduction,
     AllConditionsHold, ConditionHolds, TermIsDefined, exprValue, FieldInterpretation.real,
     PowerExtension.real, Real.rpow_natCast, String.reduceEq, List.cons_append, List.nil_append]
+
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+/-- Preserve the balance and require only nonzero divisors of the recurrence. -/
+def rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors : CalculusRule :=
+  { rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReduction with
+    id := "integration.rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors"
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:7"
+    conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+      .eq (.app2 .add (.app2 .mul (.var "n") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 1))) (.int 1)) (.int 0),
+      .ne (.var "n") (.int 1),
+      .ne (.var "b") (.int 0),
+      .ne (.var "c") (.int 0)] }
+
+private theorem rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors.conditions rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors.body rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors.result rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors.integrals := by
+  refine L.reduction_holds (derivative% rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors, rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsDifferentiableTerm] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "n" = n, env "b" = b, env "c" = c, env "n2" = n2,
+      env "p" = p at *
+  obtain ⟨rfl, hq1, hn, H4, H5⟩ := hc
+  have H3 : n ≠ 0 := by rintro rfl; simpa using hq1
+  have hn1 : 2 * n ≠ 0 := by
+    rw [show 2 * n = 2 * n by ring]
+    exact mul_ne_zero (by norm_num) (H3)
+  obtain rfl : p = (-n - 1) / (2 * n) := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  obtain ⟨H6, ⟨H7, H8⟩, H9⟩ := hF
+  have hp1 := L.shift (v := x) (e := 2 * n) (r := P.pow x n ^ 2) 2 0 H6 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, mul_one])
+  have hp2 := L.shift (v := x) (e := 2 * n * ((-n - 1) / (2 * n) + 1)) (r := P.pow x n
+      * x⁻¹) 1 (-1) H6 rfl
+      (by push_cast; field_simp; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H6 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := x) (e := 2 * n + -1) (r := P.pow x n ^ 2 * x⁻¹) 2 (-1) H6 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp5 := L.shift (v := x) (e := 2 * n * ((-n - 1) / (2 * n) + 1) + -1) (r := P.pow x n
+      * (x ^ 2)⁻¹) 1 (-2) H6 rfl
+      (by push_cast; field_simp; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp6 := L.shift (v := x) (e := -1 * n) (r := (P.pow x n)⁻¹) (-1) 0 H6 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2] at H9 ⊢
+  have hp7 := L.shift (v := b * P.pow x n + c * P.pow x n ^ 2) (e := (-n - 1) / (2
+      * n) + 1) (r := P.pow (b * P.pow x n + c * P.pow x n ^ 2) ((-n - 1) / (2 * n)) * (b
+      * P.pow x n + c * P.pow x n ^ 2)) 1 1 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp8 := L.shift (v := b * P.pow x n + c * P.pow x n ^ 2) (e := (-n - 1) / (2
+      * n) + 1 + -1) (r := P.pow (b * P.pow x n + c * P.pow x n ^ 2) ((-n - 1) / (2
+      * n))) 1 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp7.2, hp8.2]
+  have hn2 : n - 1 ≠ 0 := sub_ne_zero.mpr hn
+  have hx1 : x ≠ 0 := (L.pow.ne_zero _ _ H6)
+  have hn3 : b * c * n * ((-n - 1) / (2 * n) + 1) * (P.pow x n * x⁻¹) ≠ 0 := by
+    rw [show b * c * n * ((-n - 1) / (2 * n) + 1) * (P.pow x n * x⁻¹) = ((n - 1) * P.pow x n * b
+        * c) / (2 * x) by (generalize P.pow x n = X1 at *; field_simp; ring)]
+    exact div_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (hn2) ((L.pow_ne H6))) (H4)) (H5))
+        (mul_ne_zero (by norm_num) ((L.pow.ne_zero _ _ H6)))
+  refine ⟨⟨hp6.1, ⟨H6, hp1.1⟩, hp7.1⟩, ⟨⟨⟨⟨H6, hp1.1⟩, hp7.1⟩, hp2.1, hn3⟩, H5⟩, ?_⟩
+  have hx2 : P.pow x n ≠ 0 := (L.pow_ne H6)
+  have hn4 : (-n - 1) / (2 * n) + 1 ≠ 0 := by
+    rw [show (-n - 1) / (2 * n) + 1 = ((n - 1)) / (2 * n) by (field_simp; ring)]
+    exact div_ne_zero (hn2) (mul_ne_zero (by norm_num) (H3))
+  generalize P.pow x n = X1 at *
+  generalize P.pow (b * X1 + c * X1 ^ 2) ((-n - 1) / (2 * n)) = X2 at *
+  generalize eD1 : (-n - 1) / (2 * n) + 1 = D1 at *
+  field_simp
+  subst eD1
+  field_simp
+  ring
+
+theorem rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors_holds_real : rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors.HoldsForAllExponents .real := rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors_holds_of_laws InterpretationLaws.real
+
+theorem rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors_holds_complex : rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_03_03Rule007BinomialTimesPowerOfXPowerSumReductionWithBalanceAndWrittenDivisors_holds_of_laws InterpretationLaws.complex
+
+end
 
 end OSR.Rubi

@@ -1,0 +1,232 @@
+module
+
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_01_04_02.StatedRules001To018
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.ReductionScale
+
+@[expose] public section
+noncomputable section
+
+/-! # Two-degree binomial recurrences with their written divisors -/
+
+namespace OSR.Rubi
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+/-- The recurrence uses the displayed divisors and the indicated exponent shift. -/
+def rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors : CalculusRule :=
+  { rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReduction with
+    id := "integration.rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors"
+    legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.2 (c x)^m (a x^j+b x^n)^p:16"
+    conditions := [.int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
+      .ne (.var "n") (.var "j"),
+      .eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "j") (.var "p"))) (.int 1)) (.int 0),
+      .or (.int (.var "j")) (.gt (.var "c") (.int 0))] }
+
+private theorem rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (S : PositiveScaleLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors.conditions rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors.body rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors.result rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors.integrals := by
+  refine L.reduction_holds (derivative% rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors, rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero, IsDifferentiableTerm] at hc hF ⊢
+  generalize env "c" = c, env "m" = m, env "a" = a, env "j" = j, env "b" = b, env "n" = n,
+      env "p" = p at *
+  obtain ⟨⟨k1, hi1⟩, H1, hq1, Ho1⟩ := hc
+  obtain rfl : p = (k1 : 𝕜) - 1 / 2 := by linear_combination hi1
+  obtain rfl : m = ((-1) * 2 * j * (k1 : 𝕜) + j - 2) / 2 := by linear_combination hq1
+  obtain ⟨H9, ⟨H10, H11⟩, H12⟩ := hF
+  have H2 : c ≠ 0 := left_ne_zero_of_mul (L.pow.ne_zero _ _ H9)
+  have hp1 := L.shift (v := c * x) (e := (((-1) * 2 * j
+      * (k1 : 𝕜) + j - 2) / 2) + 1) (r := P.pow (c * x) (((-1) * 2 * j * (k1 : 𝕜) + j - 2) / 2)
+      * (c * x)) 1 1 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hsd1 := S.scale (c) (x) _ Ho1 H2 H10
+  have hsc1 := L.alg.mul_base _ _ _ Ho1 hsd1 H10
+  have hp2 := L.shift (v := c * x) (e := (((-1) * 2 * j
+      * (k1 : 𝕜) + j - 2) / 2) + 1 + -1) (r := P.pow (c * x) (((-1) * 2 * j
+      * (k1 : 𝕜) + j - 2) / 2)) 1 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp3 := L.shift (v := x) (e := j + -1) (r := P.pow x j * x⁻¹) 1 (-1) H10 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H11 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp5 := L.pow_eq_of_two_exponent_integer_shift (v := c * x) (e := (((-1) * 2 * j
+      * (k1 : 𝕜) + j - 2) / 2) + j) (r := P.pow (c * x) (((-1) * 2 * j * (k1 : 𝕜) + j - 2) / 2)
+      * (P.pow c j * P.pow x j)) 1 1 0 H9 hsd1
+      rfl (by push_cast; ring) (by rw [hsc1.2]; simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2]
+  have hr1 := L.root_of_half _ _ k1 H12 (by ring)
+  have hn1 : P.pow x j * a + P.pow x n
+      * b ≠ 0 := fun h => (L.pow.ne_zero _ _ H12) (by linear_combination h)
+  have hz1 : (P.pow x j * a + P.pow x n * b) ^ (k1 - 1) = (P.pow x j * a + P.pow x n * b) ^ k1
+      * (P.pow x j * a + P.pow x n
+      * b)⁻¹ := zpow_eq_of_exponent_shift (n := k1) hn1 1 (-1) (by ring) (by simp only [zpow_neg, zpow_ofNat,
+      pow_one])
+  have hb1 : (a * P.pow x j + b * P.pow x n) ^ (k1 - 1) = (P.pow x j * a + P.pow x n * b) ^ k1
+      * (P.pow x j * a + P.pow x n * b)⁻¹ := by
+    rw [show a * P.pow x j + b * P.pow x n = (P.pow x j * a + P.pow x n * b) by ring, hz1]
+  have hp6 := L.pow_eq_of_half_integer_exponent (v := a * P.pow x j + b
+      * P.pow x n) (e := (k1 : 𝕜) - 1 / 2) (r := I.root (a * P.pow x j + b * P.pow x n) 2
+      * ((P.pow x j * a + P.pow x n * b) ^ k1 * (P.pow x j * a + P.pow x n * b)⁻¹)) (k1 - 1) H12
+      (by push_cast; ring) (by rw [hb1])
+  have hz2 : (P.pow x j * a + P.pow x n * b) ^ (k1 - 2) = (P.pow x j * a + P.pow x n * b) ^ k1
+      * ((P.pow x j * a + P.pow x n
+      * b) ^ 2)⁻¹ := zpow_eq_of_exponent_shift (n := k1) hn1 1 (-2) (by ring) (by simp only [zpow_neg, zpow_ofNat,
+      pow_one])
+  have hb2 : (a * P.pow x j + b * P.pow x n) ^ (k1 - 2) = (P.pow x j * a + P.pow x n * b) ^ k1
+      * ((P.pow x j * a + P.pow x n * b) ^ 2)⁻¹ := by
+    rw [show a * P.pow x j + b * P.pow x n = (P.pow x j * a + P.pow x n * b) by ring, hz2]
+  have hp7 := L.pow_eq_of_half_integer_exponent (v := a * P.pow x j + b
+      * P.pow x n) (e := (k1 : 𝕜) - 1 / 2 + -1) (r := I.root (a * P.pow x j + b * P.pow x n) 2
+      * ((P.pow x j * a + P.pow x n * b) ^ k1 * ((P.pow x j * a + P.pow x n
+      * b) ^ 2)⁻¹)) (k1 - 2) (L.root_pow _ _ hr1 (L.pow.ne_zero _ _ H12))
+      (by push_cast; ring) (by rw [hb2])
+  have hp8 := L.pow_eq_of_half_integer_exponent (v := a * P.pow x j + b * P.pow x n) (e := (k1 : 𝕜) - 1 / 2 + -1
+      * 1) (r := I.root (a * P.pow x j + b * P.pow x n) 2 * ((P.pow x j * a + P.pow x n * b) ^ k1
+      * ((P.pow x j * a + P.pow x n
+      * b) ^ 2)⁻¹)) (k1 - 2) (L.root_pow _ _ hr1 (L.pow.ne_zero _ _ H12))
+      (by push_cast; ring) (by rw [hb2])
+  simp only [hp6.2, hp7.2, hp8.2]
+  have hn2 : 2 * (k1 : 𝕜) - 1 ≠ 0 := by exact_mod_cast (by omega : 2 * k1 - 1 ≠ 0)
+  have hn3 : j - n ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination -1 * h)
+  have hn4 : c * ((k1 : 𝕜) - 1 / 2) * (n + -1 * j) ≠ 0 := by
+    rw [show c * ((k1 : 𝕜) - 1 / 2) * (n + -1 * j) = (-1 / 2) * (2 * (k1 : 𝕜) - 1) * c
+        * (j - n) by (field_simp; ring)]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (hn2)) (H2)) (hn3)
+  refine ⟨⟨hp5.1, ⟨H10, H11⟩, hp8.1⟩, ⟨⟨⟨hp1.1, ⟨H10, H11⟩, hp6.1⟩, hn4⟩, hsc1.1,
+      (L.pow_ne hsc1.1)⟩, ?_⟩
+  have hx1 : P.pow c j ≠ 0 := (L.pow_ne hsc1.1)
+  have hx2 : x ≠ 0 := (L.pow.ne_zero _ _ H10)
+  have hn5 : P.pow x j * a + P.pow x n * b ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hn6 : n + -1 * j ≠ 0 := fun h => hn3 (by linear_combination -h)
+  generalize P.pow x j = X1 at *
+  generalize P.pow x n = X2 at *
+  generalize P.pow (c * x) (((-1) * 2 * j * (k1 : 𝕜) + j - 2) / 2) = X3 at *
+  generalize P.pow c j = X4 at *
+  generalize I.root (a * X1 + b * X2) 2 = X5 at *
+  generalize (X1 * a + X2 * b) ^ k1 = X6 at *
+  generalize eD1 : X1 * a + X2 * b = D1 at *
+  generalize eD2 : (k1 : 𝕜) - 1 / 2 = D2 at *
+  generalize eD3 : n + -1 * j = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  field_simp
+  ring
+
+theorem rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors_holds_real : rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors.HoldsForAllExponents .real := rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real .real
+
+theorem rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors_holds_complex : rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_04_02Rule016XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex .complex
+
+/-- The recurrence uses the displayed divisors and the indicated exponent shift. -/
+def rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors : CalculusRule :=
+  { rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReduction with
+    id := "integration.rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors"
+    legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.2 (c x)^m (a x^j+b x^n)^p:18"
+    conditions := [.int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
+      .ne (.var "n") (.var "j"),
+      .eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "j") (.var "p"))) (.int 1)) (.int 0),
+      .or (.int (.var "j")) (.gt (.var "c") (.int 0)),
+      .ne (.var "a") (.int 0)] }
+
+private theorem rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (S : PositiveScaleLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors.conditions rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors.body rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors.result rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors.integrals := by
+  refine L.reduction_holds (derivative% rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors, rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero, IsDifferentiableTerm] at hc hF ⊢
+  generalize env "c" = c, env "m" = m, env "a" = a, env "j" = j, env "b" = b, env "n" = n,
+      env "p" = p at *
+  obtain ⟨⟨k1, hi1⟩, H1, hq1, Ho2, H4⟩ := hc
+  obtain rfl : p = (k1 : 𝕜) - 1 / 2 := by linear_combination hi1
+  obtain rfl : m = ((-1) * 2 * j * (k1 : 𝕜) + j - 2) / 2 := by linear_combination hq1
+  obtain ⟨H9, ⟨H10, H11⟩, H12⟩ := hF
+  have H2 : c ≠ 0 := left_ne_zero_of_mul (L.pow.ne_zero _ _ H9)
+  have hsd1 := S.scale (c) (x) _ Ho2 H2 H10
+  have hsc1 := L.alg.mul_base _ _ _ Ho2 hsd1 H10
+  have hp1 := L.shift (v := c) (e := j + -1 * 1) (r := P.pow c j * c⁻¹) 1 (-1) hsc1.1 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp2 := L.pow_eq_of_two_exponent_integer_shift (v := c * x) (e := (((-1) * 2 * j * (k1 : 𝕜) + j - 2) / 2) + -1
+      * j + 1) (r := P.pow (c * x) (((-1) * 2 * j * (k1 : 𝕜) + j - 2) / 2) * (P.pow c j
+      * P.pow x j)⁻¹ * (c * x)) 1 (-1) 1 H9 hsd1
+      rfl (by push_cast; ring) (by rw [hsc1.2]; simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp3 := L.pow_eq_of_two_exponent_integer_shift (v := c * x) (e := (((-1) * 2 * j * (k1 : 𝕜) + j - 2) / 2) + -1
+      * j + 1 + -1) (r := P.pow (c * x) (((-1) * 2 * j * (k1 : 𝕜) + j - 2) / 2) * (P.pow c j
+      * P.pow x j)⁻¹) 1 (-1) 0 H9 hsd1
+      rfl (by push_cast; ring) (by rw [hsc1.2]; simp only [zpow_neg, zpow_ofNat, pow_zero, pow_one,
+          mul_one])
+  have hp4 := L.shift (v := x) (e := j + -1) (r := P.pow x j * x⁻¹) 1 (-1) H10 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp5 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H11 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp6 := L.pow_eq_of_two_exponent_integer_shift (v := c * x) (e := (((-1) * 2 * j * (k1 : 𝕜) + j - 2) / 2) + -1
+      * j) (r := P.pow (c * x) (((-1) * 2 * j * (k1 : 𝕜) + j - 2) / 2) * (P.pow c j
+      * P.pow x j)⁻¹) 1 (-1) 0 H9 hsd1
+      rfl (by push_cast; ring) (by rw [hsc1.2]; simp only [zpow_neg, zpow_ofNat, pow_zero, pow_one,
+          mul_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2]
+  have hr1 := L.root_of_half _ _ k1 H12 (by ring)
+  have hn1 : P.pow x j * a + P.pow x n
+      * b ≠ 0 := fun h => (L.pow.ne_zero _ _ H12) (by linear_combination h)
+  have hz1 : (P.pow x j * a + P.pow x n * b) ^ (k1 - 1) = (P.pow x j * a + P.pow x n * b) ^ k1
+      * (P.pow x j * a + P.pow x n
+      * b)⁻¹ := zpow_eq_of_exponent_shift (n := k1) hn1 1 (-1) (by ring) (by simp only [zpow_neg, zpow_ofNat,
+      pow_one])
+  have hb1 : (a * P.pow x j + b * P.pow x n) ^ (k1 - 1) = (P.pow x j * a + P.pow x n * b) ^ k1
+      * (P.pow x j * a + P.pow x n * b)⁻¹ := by
+    rw [show a * P.pow x j + b * P.pow x n = (P.pow x j * a + P.pow x n * b) by ring, hz1]
+  have hp7 := L.pow_eq_of_half_integer_exponent (v := a * P.pow x j + b
+      * P.pow x n) (e := (k1 : 𝕜) - 1 / 2) (r := I.root (a * P.pow x j + b * P.pow x n) 2
+      * ((P.pow x j * a + P.pow x n * b) ^ k1 * (P.pow x j * a + P.pow x n * b)⁻¹)) (k1 - 1) H12
+      (by push_cast; ring) (by rw [hb1])
+  have hb2 : (a * P.pow x j + b * P.pow x n) ^ k1 = (P.pow x j * a + P.pow x n * b) ^ k1 := by
+    rw [show a * P.pow x j + b * P.pow x n = (P.pow x j * a + P.pow x n * b) by ring, ]
+  have hp8 := L.pow_eq_of_half_integer_exponent (v := a * P.pow x j + b
+      * P.pow x n) (e := (k1 : 𝕜) - 1 / 2 + 1) (r := I.root (a * P.pow x j + b * P.pow x n) 2
+      * (P.pow x j * a + P.pow x n * b) ^ k1) k1 (L.root_pow _ _ hr1 (L.pow.ne_zero _ _ H12))
+      (by ring) (by rw [hb2])
+  have hp9 := L.pow_eq_of_half_integer_exponent (v := a * P.pow x j + b
+      * P.pow x n) (e := (k1 : 𝕜) - 1 / 2 + 1 + -1) (r := I.root (a * P.pow x j + b
+      * P.pow x n) 2 * ((P.pow x j * a + P.pow x n * b) ^ k1 * (P.pow x j * a + P.pow x n
+      * b)⁻¹)) (k1 - 1) (L.root_pow _ _ hr1 (L.pow.ne_zero _ _ H12))
+      (by push_cast; ring) (by rw [hb1])
+  simp only [hp7.2, hp8.2, hp9.2]
+  have hn2 : 2 * (k1 : 𝕜) + 1 ≠ 0 := by exact_mod_cast (by omega : 2 * k1 + 1 ≠ 0)
+  have hn3 : j - n ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination -1 * h)
+  have hn4 : a * (n + -1 * j) * ((k1 : 𝕜) - 1 / 2 + 1) ≠ 0 := by
+    rw [show a * (n + -1 * j) * ((k1 : 𝕜) - 1 / 2 + 1) = (-1 / 2) * (2 * (k1 : 𝕜) + 1) * a
+        * (j - n) by (field_simp; ring)]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (hn2)) (H4)) (hn3)
+  refine ⟨⟨hp6.1, ⟨H10, H11⟩, hp8.1⟩, ⟨⟨⟨⟨hp1.1, hp2.1⟩, ⟨H10, H11⟩, hp8.1⟩, hn4⟩, hsc1.1, hn4⟩, ?_⟩
+  have hx1 : P.pow c j ≠ 0 := (L.pow_ne hsc1.1)
+  have hx2 : P.pow x j ≠ 0 := (L.pow_ne H10)
+  have hx3 : x ≠ 0 := (L.pow.ne_zero _ _ H10)
+  have hn5 : P.pow x j * a + P.pow x n * b ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hn6 : n + -1 * j ≠ 0 := fun h => hn3 (by linear_combination -h)
+  have hn7 : (k1 : 𝕜) - 1 / 2 + 1 ≠ 0 := by
+    rw [show (k1 : 𝕜) - 1 / 2 + 1 = (1 / 2) * (2 * (k1 : 𝕜) + 1) by (field_simp; ring)]
+    exact mul_ne_zero (by norm_num) (hn2)
+  generalize P.pow x j = X1 at *
+  generalize P.pow x n = X2 at *
+  generalize P.pow (c * x) (((-1) * 2 * j * (k1 : 𝕜) + j - 2) / 2) = X3 at *
+  generalize P.pow c j = X4 at *
+  generalize I.root (a * X1 + b * X2) 2 = X5 at *
+  generalize (X1 * a + X2 * b) ^ k1 = X6 at *
+  generalize eD1 : X1 * a + X2 * b = D1 at *
+  generalize eD2 : n + -1 * j = D2 at *
+  generalize eD3 : (k1 : 𝕜) - 1 / 2 + 1 = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  field_simp
+  ring
+
+theorem rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors_holds_real : rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors.HoldsForAllExponents .real := rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.real .real
+
+theorem rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors_holds_complex : rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_01_04_02Rule018XPowerTimesPowerOfXPowerSumReductionWithWrittenDivisors_holds_of_laws InterpretationLaws.complex .complex
+
+end OSR.Rubi
