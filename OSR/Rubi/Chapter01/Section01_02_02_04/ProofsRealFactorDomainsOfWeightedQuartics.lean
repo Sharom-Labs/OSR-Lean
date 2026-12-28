@@ -1,15 +1,9 @@
 module
 
-public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules105To109AndUnreleasedRules090To091AndVersion4_16Rules007To043OfXPowerTimesPowersOfQuadraticBinomialAndQuartic
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.IntegrationFindings
-import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.TrinomialDerivatives
-import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

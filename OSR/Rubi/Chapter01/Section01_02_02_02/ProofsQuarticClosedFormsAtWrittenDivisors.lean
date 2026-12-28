@@ -1,30 +1,9 @@
 module
 
-public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnreleasedRules024To027AndVersion4_16Rules001To015
-public import OSR.Toolkit.ReductionFormula
-import Mathlib.Tactic.Linter.Style
-import OSR.Decide
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.FractionalPower.RealCounterexample
-import OSR.IntegrationFindings
-import OSR.Rubi.Chapter01.Section01.Lemmas
-import OSR.Rubi.Chapter01.Section01_02_02_02.Lemmas
-import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules014To016OfQuarticTrinomialPower
-import OSR.Toolkit.AddedTerm
-import OSR.Toolkit.DefinedCondition
-import OSR.Toolkit.FactorSlope
-import OSR.Toolkit.FractionalRoots
-import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.LinearCombinationRoots
-import OSR.Toolkit.QuadraticRadicands
-import OSR.Toolkit.QuarticRootFactors
-import OSR.Toolkit.QuarticRuleCopies
-import OSR.Toolkit.RealPowerValues
-import OSR.Toolkit.RootQuotient
-import OSR.Toolkit.SubstitutionDomain
-import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

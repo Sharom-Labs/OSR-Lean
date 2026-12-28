@@ -3,13 +3,8 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantExcluded
-public import OSR.Toolkit.PowerIdentities
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.LocallyConstantMonomials
-import OSR.Toolkit.LocallyConstantQuotients
-import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.LocallyConstantSquares
 
 @[expose] public section
@@ -284,10 +279,28 @@ theorem rubi01_02_02_04Rule102XPowerOverProductOfSqrtQuadraticBinomialAndSqrtQua
   simp only [rubi01_02_02_04Rule102XPowerOverProductOfSqrtQuadraticBinomialAndSqrtQuarticBinomialRewritingWithVaryingNormalizedRadicals, rubi01_02_02_04Rule102XPowerOverProductOfSqrtQuadraticBinomialAndSqrtQuarticBinomialRewriting, List.mem_cons, List.not_mem_nil, or_false] at he
   rcases he with rfl | rfl
   · exact hasNonzeroDerivativeNear_of_varying_base _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by
-      written_values [rubi01_02_02_04Rule102XPowerOverProductOfSqrtQuadraticBinomialAndSqrtQuarticBinomialRewritingWithVaryingNormalizedRadicals, rubi01_02_02_04Rule102XPowerOverProductOfSqrtQuadraticBinomialAndSqrtQuarticBinomialRewriting]
+      simp (config := {decide := true}) only [rubi01_02_02_04Rule102XPowerOverProductOfSqrtQuadraticBinomialAndSqrtQuarticBinomialRewritingWithVaryingNormalizedRadicals, rubi01_02_02_04Rule102XPowerOverProductOfSqrtQuadraticBinomialAndSqrtQuarticBinomialRewriting, AllConditionsHold, ConditionHolds, ExpressionHasLogarithmicDerivative, AtomicFactorHasLogarithmicDerivative, isConstantCoefficient,
+        Expr.varList, List.all_cons, List.all_nil, List.all_append, IsDifferentiableTerm, IsDifferentiableExponentialTerm, exponentsAreFreeOfVariable,
+        List.cons_append, List.nil_append, bne_self_eq_false, List.contains_nil, Bool.not_false,
+        Bool.and_true, Bool.and_false, Bool.false_and, ite_true, ite_false, TermIsDefined, exprValue, Expr.closed,
+        Expr.args, evalWithPowers, evalArgumentsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, exprValue_sumOmittingZero, exprValue_productOmittingOne, exprValue_powerOmittingTrivialExponent,
+        Function.update_self, Function.update_of_ne, ne_eq, String.reduceEq, String.reduceBNe,
+        not_false_eq_true, Bool.false_eq_true, Bool.true_and, false_and, false_or, true_and, and_true,
+        Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_ofNat, zpow_neg_one, zpow_ofNat,
+        Int.reduceLT, Int.reduceSub, zpow_one, zero_add, mul_zero, mul_one, IsEmpty.forall_iff,
+        implies_true, forall_const, OfNat.ofNat_ne_zero, one_ne_zero]
       simp_all)
   · exact hasNonzeroDerivativeNear_of_varying_base _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by
-      written_values [rubi01_02_02_04Rule102XPowerOverProductOfSqrtQuadraticBinomialAndSqrtQuarticBinomialRewritingWithVaryingNormalizedRadicals, rubi01_02_02_04Rule102XPowerOverProductOfSqrtQuadraticBinomialAndSqrtQuarticBinomialRewriting]
+      simp (config := {decide := true}) only [rubi01_02_02_04Rule102XPowerOverProductOfSqrtQuadraticBinomialAndSqrtQuarticBinomialRewritingWithVaryingNormalizedRadicals, rubi01_02_02_04Rule102XPowerOverProductOfSqrtQuadraticBinomialAndSqrtQuarticBinomialRewriting, AllConditionsHold, ConditionHolds, ExpressionHasLogarithmicDerivative, AtomicFactorHasLogarithmicDerivative, isConstantCoefficient,
+        Expr.varList, List.all_cons, List.all_nil, List.all_append, IsDifferentiableTerm, IsDifferentiableExponentialTerm, exponentsAreFreeOfVariable,
+        List.cons_append, List.nil_append, bne_self_eq_false, List.contains_nil, Bool.not_false,
+        Bool.and_true, Bool.and_false, Bool.false_and, ite_true, ite_false, TermIsDefined, exprValue, Expr.closed,
+        Expr.args, evalWithPowers, evalArgumentsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, exprValue_sumOmittingZero, exprValue_productOmittingOne, exprValue_powerOmittingTrivialExponent,
+        Function.update_self, Function.update_of_ne, ne_eq, String.reduceEq, String.reduceBNe,
+        not_false_eq_true, Bool.false_eq_true, Bool.true_and, false_and, false_or, true_and, and_true,
+        Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_ofNat, zpow_neg_one, zpow_ofNat,
+        Int.reduceLT, Int.reduceSub, zpow_one, zero_add, mul_zero, mul_one, IsEmpty.forall_iff,
+        implies_true, forall_const, OfNat.ofNat_ne_zero, one_ne_zero]
       simp_all)
 
 theorem rubi01_02_02_04Rule102XPowerOverProductOfSqrtQuadraticBinomialAndSqrtQuarticBinomialRewritingWithVaryingNormalizedRadicals_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_04Rule102XPowerOverProductOfSqrtQuadraticBinomialAndSqrtQuarticBinomialRewritingWithVaryingNormalizedRadicals.heads rubi01_02_02_04Rule102XPowerOverProductOfSqrtQuadraticBinomialAndSqrtQuarticBinomialRewritingWithVaryingNormalizedRadicals .complex := .of_off_all_cuts (by decide) <|

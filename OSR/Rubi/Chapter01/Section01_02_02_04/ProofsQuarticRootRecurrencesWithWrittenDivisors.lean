@@ -2,10 +2,10 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules085To100OfXPowerOverQuadraticBinomialAndSqrtQuartic
-public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.WeakerConditions
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

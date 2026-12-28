@@ -3,7 +3,6 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules032To033AndUnreleasedRule027
 public import OSR.Toolkit.LinearCombination
-
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 
 @[expose] public section
