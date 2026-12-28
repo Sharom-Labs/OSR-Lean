@@ -4,12 +4,10 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules002To056
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules022To059
 public import OSR.Toolkit.LocallyConstantScale
-import OSR.Toolkit.Algebraic
-import OSR.Toolkit.LocallyConstantOffCut
 import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.Algebraic
 import OSR.Toolkit.LinearCombinationNear
-import OSR.Toolkit.ReductionFormula
-import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public noncomputable section
 

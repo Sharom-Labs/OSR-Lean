@@ -2,10 +2,10 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules002To056
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.ReductionFormula
-import OSR.FractionalPower.PrincipalValues.Transfer
-import Mathlib.Data.String.Basic
 
 @[expose] public noncomputable section
 

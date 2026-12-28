@@ -6,10 +6,6 @@ public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRules028To067
 public import OSR.Toolkit.LocallyConstantScale
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.LocallyConstantOffCut
-import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.LinearCombinationNear
-import OSR.Toolkit.ReductionFormula
-import Mathlib.Data.String.Basic
 
 @[expose] public noncomputable section
 
