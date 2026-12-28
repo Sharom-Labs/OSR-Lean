@@ -32,7 +32,7 @@ theorem rubi01_02_01_02Rule045LinearPowerTimesQuadraticPowerRewritingWithDefined
     ite_true, ite_false, true_and, and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
     Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hv hF ⊢
-  generalize env "d" = d, env "e" = e, env "m" = m, 
+  generalize env "d" = d, env "e" = e, env "m" = m,
       env "a" = a, env "b" = b, env "c" = c, env "p" = p at *
   obtain ⟨⟨k, rfl⟩, hc, -⟩ := hc
   have hroot : I.rootDefined (b ^ 2 + -1 * 4 * a * c) 2 := by tauto

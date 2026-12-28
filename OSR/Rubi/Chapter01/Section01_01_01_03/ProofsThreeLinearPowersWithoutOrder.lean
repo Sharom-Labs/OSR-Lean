@@ -144,6 +144,29 @@ theorem rubi01_01_01_03Rule064ThreeLinearPowersClosedFormWithoutOrder_instance :
   have : (-1 : ℤ) = 2 * k := by exact_mod_cast h'
   omega
 
+/-- The 4.16 formula with the same condition range as its release counterpart. -/
+def rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormWithoutOrder : CalculusRule := { rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormNondegenerate with
+  id := rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm.id ++ "WithoutOrder"
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p:56"
+  conditions := [.eq (.app2 .add (.app2 .add (.app2 .add (.var "m") (.var "n")) (.var "p")) (.int 2)) (.int 0),
+    .int (.var "n"),
+    .nint (.var "m"),
+    .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.var "a") (.var "d")))) (.int 0),
+    .ne (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.int (-1)) (.app2 .mul (.var "a") (.var "f")))) (.int 0),
+    .ge (.app2 .mul (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.int (-1)) (.app2 .mul (.var "c") (.var "f")))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.var "a") (.var "d")))) (.int (-1)))) (.int 0)] }
+
+/-- The original 4.16 hypergeometric head. -/
+def rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormWithoutOrder.heads : List HeadSemantics := rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormNondegenerate.heads
+
+theorem rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormWithoutOrder_holds_real :
+    rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormWithoutOrder.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormWithoutOrder.heads .real :=
+  rubi01_01_01_03Rule064ThreeLinearPowersClosedFormWithoutOrder_holds_real
+
+theorem rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormWithoutOrder_instance_real :
+    let env : String → ℝ := fun k => if k = "x" ∨ k = "n" then 0 else if k = "m" then -1/2 else if k = "p" then -3/2 else if k = "c" then 2 else if k = "e" then 3 else 1
+    AllConditionsHold .real .real env rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormWithoutOrder.conditions ∧ TermIsDefined .real .real env rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormWithoutOrder.body :=
+  rubi01_01_01_03Rule064ThreeLinearPowersClosedFormWithoutOrder_instance
+
 /-- In the complex chart, the integer exponent can also have either sign or be zero. -/
 def rubi01_01_01_03Rule064ThreeLinearPowersClosedFormWithoutOrderComplex : CalculusRule := { rubi01_01_01_03Rule064ThreeLinearPowersClosedForm with
   id := "integration.rubi01_01_01_03Rule064ThreeLinearPowersClosedFormWithoutOrderComplex"
