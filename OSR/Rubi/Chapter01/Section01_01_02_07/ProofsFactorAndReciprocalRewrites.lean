@@ -177,7 +177,7 @@ private theorem complex_reciprocal_power (E : HeadInterpretation ℂ) (u q : ℂ
     exact ⟨.inr ⟨inv_ne_zero hu, -k, rfl⟩, rfl⟩
 
 theorem rubi01_01_02_07Rule056LinearPowerTimesQuadraticBinomialPowerRewritingAtIsolatedZeros_holds_real :
-    rubi01_01_02_07Rule056LinearPowerTimesQuadraticBinomialPowerRewritingAtIsolatedZeros.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule056LinearPowerTimesQuadraticBinomialPowerRewritingAtIsolatedZeros.heads .real := 
+    rubi01_01_02_07Rule056LinearPowerTimesQuadraticBinomialPowerRewritingAtIsolatedZeros.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule056LinearPowerTimesQuadraticBinomialPowerRewritingAtIsolatedZeros.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule056LinearPowerTimesQuadraticBinomialPowerRewritingAtIsolatedZeros.heads], fun E _ =>
     let L := InterpretationLaws.realWithHeads E
     ⟨isolated L, (rubi01_01_02_07Rule056LinearPowerTimesQuadraticBinomialPowerRewritingAtIsolatedZeros_holds_of_laws L (real_reciprocal_power E)).holds_away_from_excluded_expression _⟩⟩
