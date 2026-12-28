@@ -1,13 +1,9 @@
 module
 
+public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
 import OSR.FractionalPower.PrincipalValues.Transfer
-public import OSR.FractionalPower.Functions
-
-public import OSR.FractionalPower.Toolkit
-
-import OSR.Toolkit.IntegerPowers
 
 @[expose] public noncomputable section
 

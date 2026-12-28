@@ -4,11 +4,9 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_07.StatedRules003To029
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
-
-import OSR.Toolkit.PowerIdentities
 import OSR.Toolkit.ReciprocalTrigCutInstances
 import OSR.Toolkit.SubstitutionRule
-import OSR.Toolkit.TrigCarry
+import OSR.Toolkit.TrigUnknown
 
 @[expose] public section
 noncomputable section
