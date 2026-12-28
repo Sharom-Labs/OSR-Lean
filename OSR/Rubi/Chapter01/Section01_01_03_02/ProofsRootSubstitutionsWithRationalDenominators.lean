@@ -24,8 +24,8 @@ def rubi01_01_03_02Rule065XPowerTimesBinomialPowerSubstitutionWithRationalDenomi
   { rubi01_01_03_02Rule065XPowerTimesBinomialPowerSubstitution with
     id := "integration.rubi01_01_03_02Rule065XPowerTimesBinomialPowerSubstitutionWithRationalDenominator"
     legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p:100"
-    conditions := [.int (.var "n"),
-    .rat (.var "m"),
+    conditions := [.rat (.var "m"),
+    .int (.var "n"),
     .ne (.var "c") (.int 0)] }
 
 noncomputable def rubi01_01_03_02Rule065XPowerTimesBinomialPowerSubstitutionWithRationalDenominator.heads : List HeadSemantics := [Heads.denominator]
@@ -36,9 +36,9 @@ private theorem rubi01_01_03_02Rule065XPowerTimesBinomialPowerSubstitutionWithRa
       rubi01_01_03_02Rule065XPowerTimesBinomialPowerSubstitutionWithRationalDenominator.integrals rubi01_01_03_02Rule065XPowerTimesBinomialPowerSubstitutionWithRationalDenominator.substs :=
   substitutionHoldsForAllExponents_root K A D (.inr (.inl ⟨"c", by decide, by decide, fun _ hc => env_ne_zero_of_condition_ne_zero
   (hc _ (List.mem_of_getElem? (i := 2) rfl)), rfl, rfl⟩)) (by decide) (fun _ hc => (hc _
-  (List.mem_of_getElem? (i := 1) rfl)).2)
+  (List.mem_of_getElem? (i := 0) rfl)).2)
     fun env hc q v y w r => .mul_right (.root_pow K r) (.pow (.app2 _ (.var rfl) (.mul_pow_integer_parameter_of_scaled_root_substitution K r
-    (env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))) (hc _ (List.mem_of_getElem? (i := 0)
+    (env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))) (hc _ (List.mem_of_getElem? (i := 1)
     rfl)))) (.var rfl) (by decide))
 
 theorem rubi01_01_03_02Rule065XPowerTimesBinomialPowerSubstitutionWithRationalDenominator_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule065XPowerTimesBinomialPowerSubstitutionWithRationalDenominator.heads rubi01_01_03_02Rule065XPowerTimesBinomialPowerSubstitutionWithRationalDenominator .real :=
@@ -59,7 +59,7 @@ example :
       ¬ AllConditionsHold .real .real env rubi01_01_03_02Rule065XPowerTimesBinomialPowerSubstitution.conditions := by
   norm_num [rubi01_01_03_02Rule065XPowerTimesBinomialPowerSubstitutionWithRationalDenominator, rubi01_01_03_02Rule065XPowerTimesBinomialPowerSubstitution, AllConditionsHold, ConditionHolds,
     TermIsDefined, exprValue, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real, PowerExtension.real, Real.rpow_intCast, String.reduceEq]
-  exact ⟨⟨(1 : ℤ), by norm_num⟩, ⟨(1 : ℚ), by norm_num⟩⟩
+  exact ⟨⟨(1 : ℚ), by norm_num⟩, ⟨(1 : ℤ), by norm_num⟩⟩
 
 
 /-- Keep the conditions for the written root substitution, without the order selectors. -/
