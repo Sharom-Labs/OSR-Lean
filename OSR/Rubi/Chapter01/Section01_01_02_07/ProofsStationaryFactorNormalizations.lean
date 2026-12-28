@@ -4,10 +4,8 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRule027
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules024To048
 public import OSR.Toolkit.LocallyConstantScale
-public import OSR.Toolkit.LinearCombinationNear
-import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
-import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.LinearCombinationNear
 import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public noncomputable section
