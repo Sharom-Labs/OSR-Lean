@@ -6885,6 +6885,8 @@
 =6884	range: the statement has EqQ[Add[Add[m, Multiply[-1, n]], Multiply[-1, 1]], 0] in place of RUBI's tests (EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[m, Multiply[-1, n], Multiply[-1, 1]], 0]; Not[RationalQ[p]]; Not[IGtQ[m, 0]]; NeQ[Add[m, n, p, 2], 0]) and of the nonzero parameters of its pattern. The written expansion uses just the shift m=n+1. The denominator f is nonzero wherever the source exists.
 =6885	range: the statement has IntegerQ[Add[Add[m, n], 1]], NeQ[f, 0], and NeQ[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], 0] in place of RUBI's tests (IGtQ[Add[m, n, 1], 0]; Or[Or[LtQ[m, 0], SumSimplerQ[m, 1]], Not[Or[LtQ[n, 0], SumSimplerQ[n, 1]]]]) and of the nonzero parameters of its pattern. The identity works for a negative, zero or positive integer combined order. The written powers require f and cf−de to be nonzero for negative orders.
 =6886	added: c f - d e ≠ 0, RUBI's rule can have no value without it
+=6887	range: the statement has NeQ[d, 0], NeQ[Add[Multiply[d, e], Multiply[-1, Multiply[c, f]]], 0], and NeQ[Add[n, 1], 0] in place of RUBI's tests (Or[LtQ[n, -1], And[And[EqQ[Add[n, p, 3], 0], NeQ[n, -1]], Or[SumSimplerQ[n, 1], Not[SumSimplerQ[p, 1]]]]]) and of the nonzero parameters of its pattern. The written divisor is d²(de−cf)(n+1); no order selector is required.
+=6888	added: d e - c f ≠ 0, RUBI's rule has no value without it
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -23837,8 +23839,10 @@ integration.rubi01_01_01_03Rule014LinearPowerOverTwoLinearsReductionWithWrittenD
 integration.rubi01_01_01_03Rule015LinearPowerOverTwoLinearsReductionWithWrittenDivisors	=6882	=6883
 integration.rubi01_01_01_03Version4_16Rule013LinearPowerOverTwoLinearsReductionWithWrittenDivisors	=6881
 integration.rubi01_01_01_03Version4_16Rule014LinearPowerOverTwoLinearsReductionWithWrittenDivisors	=6882	=6883
-integration.rubi01_01_01_03Rule019LinearSquaredTimesTwoLinearPowersReductionWithWrittenDivisors	range: the statement has NeQ[d, 0], NeQ[Add[Multiply[d, e], Multiply[-1, Multiply[c, f]]], 0], and NeQ[Add[n, 1], 0] in place of RUBI's tests (Or[LtQ[n, -1], And[And[EqQ[Add[n, p, 3], 0], NeQ[n, -1]], Or[SumSimplerQ[n, 1], Not[SumSimplerQ[p, 1]]]]]) and of the nonzero parameters of its pattern. The written divisor is d²(de−cf)(n+1); no order selector is required.	added: d e - c f ≠ 0, RUBI's rule has no value without it
+integration.rubi01_01_01_03Rule019LinearSquaredTimesTwoLinearPowersReductionWithWrittenDivisors	=6887	=6888
 integration.rubi01_01_01_03Rule011TwoLinearPowersTimesXPowerExpansionAtOrderDifferenceOne	=6884
 integration.rubi01_01_01_03Version4_16Rule010TwoLinearPowersTimesXPowerExpansionAtOrderDifferenceOne	=6884
 integration.rubi01_01_01_03Rule066TwoLinearPowersOverLinearExpansionAtAnyIntegerShift	=6885	=6886
 integration.rubi01_01_01_03Version4_16Rule058TwoLinearPowersOverLinearExpansionAtAnyIntegerShift	=6885	=6886
+integration.rubi01_01_01_03Version4_16Rule018LinearSquaredTimesTwoLinearPowersReductionWithWrittenDivisors	=6887	=6888
+integration.rubi01_01_01_03Rule013LinearPowerOverTwoLinearsExpansionWithWrittenDivisors	range: the statement has NeQ[Add[Multiply[b, c], Multiply[-1, Multiply[a, d]]], 0] in place of RUBI's tests (LtQ[0, p, 1]) and of the nonzero parameters of its pattern. The written determinant bc−ad must be nonzero; the order p is unrestricted.	=4536
