@@ -8,7 +8,24 @@ import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 1.2.2.3: proofs of the rules with wider conditions -/
+/-! # Partial fractions for a quartic binomial denominator
+
+The scalar divisor is twice the stationary root `s = sqrt(-a*c)`.
+Requiring the root to have a value and `s ≠ 0` also implies `c ≠ 0`,
+without an independent coefficient selector. Since `s² = -a*c`,
+
+    (s - c*x²)*(s + c*x²) = -c*(a + c*x⁴).
+
+The right-hand side cannot vanish at a source point. Thus the two rewritten
+denominators are nonzero wherever the source denominator is nonzero.
+The power of `d + e*x²` is exactly the original power in both summands;
+there is no sign decision or exponent addition to justify for that weight.
+
+The real proof requires the stationary root to be real. The complex proof
+uses its stationary principal value, not a domain test for a varying
+function. Once the denominators are justified, adding the fractions is
+a field identity over either field.
+-/
 
 namespace OSR.Rubi
 

@@ -11,8 +11,16 @@ noncomputable section
 
 /-! # Quartic partial fractions at the written divisor
 
-The linear combination uses an actual scalar denominator, not the two resultants
-that select the rule. The constant discriminant radical is a principal value.
+The linear combination uses the actual printed scalar denominator
+`2*a*e - d*(b+s)`, with `s = sqrt(b²-4*a*c)`, rather than the resultants
+that select the rule. In particular `s = 0` is allowed when that scalar is
+nonzero. The two varying factors already occur in the original denominator:
+its nonzero product implies that both `d+e*x²` and the square root of the
+source quartic are nonzero. The rule does not factor that varying radical.
+The stationary discriminant radical instead uses its principal value in
+the complex chart, including when its radicand is negative.
+Thus no separate square-root sign test on the coefficient discriminant
+is needed there.
 -/
 
 namespace OSR.Rubi

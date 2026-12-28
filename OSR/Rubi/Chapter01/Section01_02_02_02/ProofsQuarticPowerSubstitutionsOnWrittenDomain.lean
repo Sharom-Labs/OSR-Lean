@@ -12,7 +12,22 @@ import OSR.Toolkit.LawsWithHeads
 @[expose] public section
 noncomputable section
 
-/-! # Square and denominator-root substitutions of quartic powers -/
+/-! # Square and denominator-root substitutions of quartic powers
+
+The two rules change the monomial coordinate; the quartic does not introduce
+a separate selection test on the new order. For the denominator-root
+substitution the written `Denominator[m]` has a meaning only at rational
+`m`. The nonzero affine scale `d` is needed for the inverse coordinate in
+the residual integrand, independently of that rationality test.
+
+For the square substitution, the written inner monomial uses `(m-1)/2`.
+An odd integral `m` makes this half-shift integral, so evaluation at `x²`
+loses no sign needed by the original monomial at negative `x`. For example,
+at `x=-1` and `m=3` the inner monomial has exponent 1, and multiplication by
+the derivative of the square (and the written factor `1/2`) restores the
+sign. The same exponent identity gives the complex proof without choosing
+an additional square-root branch.
+-/
 
 namespace OSR.Rubi
 

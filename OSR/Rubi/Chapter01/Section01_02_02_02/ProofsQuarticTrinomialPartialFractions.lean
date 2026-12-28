@@ -8,7 +8,15 @@ import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 @[expose] public section
 noncomputable section
 
-/-! # Rubi section 1.2.2.2: proofs of the rules with wider conditions -/
+/-! # Partial fractions for a quartic trinomial denominator
+
+The stationary discriminant root `s` satisfies `s² = b² - 4*a*c`.
+The product of the two written factors `b/2 ± s/2 + c*x²` is `c*Q`,
+where `Q` is the source quartic. Since `c ≠ 0` is retained and `Q` is a
+source denominator, each residual denominator is nonzero. The power of
+`d*x` changes by the integer shift `-2`; its definition on the source
+already gives the nonzero base needed for that shift.
+-/
 
 namespace OSR.Rubi
 

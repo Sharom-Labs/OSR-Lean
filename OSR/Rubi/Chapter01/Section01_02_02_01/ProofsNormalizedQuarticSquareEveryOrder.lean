@@ -8,7 +8,29 @@ import OSR.Toolkit.RealRootSigns
 
 @[expose] public section
 
-/-! # A normalized quartic square at every real source order -/
+/-! # A normalized quartic square at every real source order
+
+For `Q = a + b*x² + c*x⁴`, the balance `b² = 4*a*c` and the written divisor
+`b ≠ 0` give
+
+    Q = a*W²,   W = 1 + 2*c*x²/b.
+
+In particular `a ≠ 0` follows from the balance; there is no separate test
+on the constant coefficient. A source point has `Q ≠ 0`, so `W ≠ 0` there
+and the absolute value in the printed residual power is strictly positive.
+
+If `Q > 0`, the identity forces `a > 0` and the positive-base power laws
+apply at every real order. Otherwise the source-domain test already makes
+`p` integral, allowing a negative `a`. The written `k(p)` is an integer,
+so in this case `p-k(p)` is also integral. Consequently both power orders
+use the same square identity without a positivity test on `a`.
+
+The common factor is `a^p`. The proof checks this against the original
+printed quotient, whose numerator uses `a^k(p)*Q^(p-k(p))`, rather than
+replacing an ill-defined denominator with a simplification. This is why
+zeroes of `W` are excluded by the source instead of being assigned a value
+by cancelling the quotient.
+-/
 
 namespace OSR.Rubi
 

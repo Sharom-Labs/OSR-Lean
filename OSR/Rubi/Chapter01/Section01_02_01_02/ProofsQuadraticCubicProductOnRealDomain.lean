@@ -8,7 +8,21 @@ import OSR.Toolkit.RealRule
 @[expose] public section
 noncomputable section
 
-/-! # Combining an affine and a quadratic base into a cubic -/
+/-! # Combining an affine and a quadratic base into a cubic
+
+Let `U = d + e*x` and `Q = a + b*x + c*x²`. The two balances cancel the
+coefficients of `x` and `x²` in `U*Q`, leaving `a*d + c*e*x³`.
+Neither balance is a discriminant test. The proof works with the cubic as
+printed; it does not normalize by a coefficient that can vanish.
+
+The new integrand has the order `m-p` on `U` and the order `p` on `U*Q`.
+The outside quotient uses the same product at the shifted order `p-k(p)`.
+If `p` is integral, requiring integral `k(p)` keeps the shifted order
+integral, so negative source bases are allowed. Otherwise the rule uses
+a noninteger source order on `U` to force that base positive, and the
+source power on `Q` forces it positive as well. The quotient then equals
+one throughout the source domain.
+-/
 
 namespace OSR.Rubi
 

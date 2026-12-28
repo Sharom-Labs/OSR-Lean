@@ -8,7 +8,20 @@ import OSR.Toolkit.RealPowerValues
 @[expose] public section
 noncomputable section
 
-/-! # Real factor domains for the product of affine factors -/
+/-! # Real factor domains for the product of affine factors
+
+The normalized factors are `U = d + e*x` and `V = a/d + c*x/e`.
+The coefficient balance gives `Q = U*V`; it is the only equation used to
+match the source quadratic. The displayed occurrences of `a/d` and `c/e`
+retain their nonzero scalar divisors.
+
+If `p` is an integer, both factors are nonzero wherever the source exists,
+and integer-power multiplication is valid. Otherwise the source requires
+`Q > 0`; nonintegral `m` also gives `U > 0` directly. If `m` is integral, write
+`V = (c/e²)*U + (a/d - c*d/e²)`. A nonpositive slope and nonnegative intercept
+make `V` nonnegative when `U ≤ 0`, contradicting `U*V > 0`. Thus in either
+nonintegral case both split factors are positive.
+-/
 
 namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology

@@ -9,7 +9,16 @@ import OSR.Toolkit.RealRootSigns
 
 @[expose] public section
 
-/-! # Absolute-value charts for scaled quartic squares -/
+/-! # Absolute-value charts for scaled quartic squares
+
+The discriminant balance writes `Q = (b/2 + c*x²)²/c` with precisely the
+printed divisor `c`. If `Q > 0`, this already implies `c > 0`; otherwise
+source definedness forces integral `p`. In the latter case integral
+`k(p)` also makes the shifted order integral. The absolute value of
+`b/2 + c*x²` is positive throughout the source domain, so the written
+quotient can be evaluated before cancellation. The monomial and the
+other binomial power pass through unchanged.
+-/
 
 namespace OSR.Rubi
 
