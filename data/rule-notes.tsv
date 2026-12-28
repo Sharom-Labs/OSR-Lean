@@ -23884,3 +23884,4 @@ integration.rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegener
 integration.rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts	=6896
 integration.rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts	=6897	=6888
 integration.rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts	=6897	=6888
+integration.rubi01_01_01_03Version4_16Rule036SqrtLinearOverProductOfSqrtXAndSqrtLinearClosedFormWithConstantNumeratorAllowed	range: the statement has GtQ[c, 0], GtQ[e, 0], NeQ[Rt[Multiply[-1, b, Power[d, -1]], 2], 0], NeQ[b, 0], and NeQ[d, 0] in place of RUBI's tests (NeQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0]; GtQ[c, 0]; GtQ[e, 0]; Not[LtQ[Multiply[-1, b, Power[d, -1]], 0]]) and of the nonzero parameters of its pattern. The numerator may be constant, and the printed elliptic parameter does not divide by the determinant.
