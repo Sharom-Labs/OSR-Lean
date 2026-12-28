@@ -1,21 +1,12 @@
 module
 
-public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules005To076
-public import OSR.Toolkit.ImaginaryVariable
-public import OSR.Toolkit.MonomialPower
+public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.RootSubstitution
-import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.FactorReduction
-import OSR.Toolkit.HeadFree
-import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.RealRule
-import OSR.Toolkit.ReductionScale
-import OSR.Toolkit.RootLeaves
-import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.ReciprocalRootSubstitution
 
 @[expose] public section
 noncomputable section
@@ -26,34 +17,39 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-/-- Keep the rational weight used by the denominator head, the integer order inside the
-phase, and the scale in the written denominator. -/
+/-- Keep the rational weight used by the denominator head, the written scale, and the integer-or-positive-scale
+choice for splitting the phase power. -/
 def rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight : CalculusRule := { rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitution with
   id := "integration.rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight"
   legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:85"
-  conditions := [.int (.var "n"), .rat (.var "m"), .ne (.var "e") (.int 0)] }
+  conditions := [.or (.int (.var "n")) (.gt (.var "e") (.int 0)),
+    .rat (.var "m"), .ne (.var "e") (.int 0)] }
 
 noncomputable def rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.heads := rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitution.heads
 
 theorem rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
-    (A : PowerAlgebraLaws I P) (D : DenominatorHeadHasItsMeaning I) :
+    (O : InterpretationLawsNearPoint I P) (L : PowersOfNaturalRootsLaw P)
+    (D : DenominatorHeadHasItsMeaning I) :
     SubstitutionHoldsForAllExponents I P rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.x rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.conditions rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.body rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.result
       rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.integrals rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.substs :=
-  substitutionHoldsForAllExponents_root K A D (.inr (.inl ⟨"e", by decide, by decide, fun _ hc => env_ne_zero_of_condition_ne_zero
+  substitutionHoldsForAllExponents_root K O.alg D (.inr (.inl ⟨"e", by decide, by decide, fun _ hc => env_ne_zero_of_condition_ne_zero
   (hc _ (List.mem_of_getElem? (i := 2) rfl)), rfl, rfl⟩)) (by decide) (fun _ hc => (hc _
   (List.mem_of_getElem? (i := 1) rfl)).2)
-    fun env hc q v y w r => .mul_right (.root_pow K r) (.pow (.app2 _ (.var rfl) (.app2 _ (.var
-    rfl) (.app1 _ (.app2 _ (.var rfl) (.mul_pow_integer_parameter_of_scaled_root_substitution K r (env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem?
-    (i := 2) rfl))) (hc _ (List.mem_of_getElem? (i := 0) rfl))))))) (.var rfl) (by decide))
+    fun env hc q v y w r => by
+      have h0 := env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
+      have hn := exists_int_eq_or_pos_of_condition (hc _ (List.mem_of_getElem? (i := 0) rfl))
+      exact .mul_right (.root_pow K r) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl)
+        (.app1 _ (.app2 _ (.var rfl) (EqualValues.mul_pow_of_scaled_root_substitution_of_int_or_pos
+          O L r h0 hn ⟨trivial, rfl⟩ r.evalWithPowers_denominator_mul_variable))))) (.var rfl) (by decide))
 
 theorem rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.heads rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.heads, rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitution.heads, Heads.denominator], fun E hE => rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight_holds_of_laws (PowerDerivativeLaws.realWithHeads E)
-    (Toolkit.PowerAlgebraLaws.real_with_heads E)
+    (InterpretationLawsNearPoint.realWithHeads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.heads, rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitution.heads]) _ rfl)⟩
 
 theorem rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.heads rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.heads, rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitution.heads, Heads.denominator], fun E hE => rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
-    (Toolkit.PowerAlgebraLaws.complex_with_heads E)
+    (InterpretationLawsNearPoint.complexWithHeads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.heads, rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitution.heads]) _ rfl)⟩
 
 
@@ -83,34 +79,39 @@ theorem rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWi
     PowerExtension.complex, intValue?_eq_some_iff, Complex.one_mem_slitPlane]
   exact ⟨0, by norm_num⟩
 
-/-- Keep the rational weight used by the denominator head, the integer order inside the
-phase, and the scale in the written denominator. -/
+/-- Keep the rational weight used by the denominator head, the written scale, and the integer-or-positive-scale
+choice for splitting the phase power. -/
 def rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight : CalculusRule := { rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitution with
   id := "integration.rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight"
   legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:86"
-  conditions := [.int (.var "n"), .rat (.var "m"), .ne (.var "e") (.int 0)] }
+  conditions := [.or (.int (.var "n")) (.gt (.var "e") (.int 0)),
+    .rat (.var "m"), .ne (.var "e") (.int 0)] }
 
 noncomputable def rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.heads := rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitution.heads
 
 theorem rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
-    (A : PowerAlgebraLaws I P) (D : DenominatorHeadHasItsMeaning I) :
+    (O : InterpretationLawsNearPoint I P) (L : PowersOfNaturalRootsLaw P)
+    (D : DenominatorHeadHasItsMeaning I) :
     SubstitutionHoldsForAllExponents I P rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.x rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.conditions rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.body rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.result
       rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.integrals rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.substs :=
-  substitutionHoldsForAllExponents_root K A D (.inr (.inl ⟨"e", by decide, by decide, fun _ hc => env_ne_zero_of_condition_ne_zero
+  substitutionHoldsForAllExponents_root K O.alg D (.inr (.inl ⟨"e", by decide, by decide, fun _ hc => env_ne_zero_of_condition_ne_zero
   (hc _ (List.mem_of_getElem? (i := 2) rfl)), rfl, rfl⟩)) (by decide) (fun _ hc => (hc _
   (List.mem_of_getElem? (i := 1) rfl)).2)
-    fun env hc q v y w r => .mul_right (.root_pow K r) (.pow (.app2 _ (.var rfl) (.app2 _ (.var
-    rfl) (.app1 _ (.app2 _ (.var rfl) (.mul_pow_integer_parameter_of_scaled_root_substitution K r (env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem?
-    (i := 2) rfl))) (hc _ (List.mem_of_getElem? (i := 0) rfl))))))) (.var rfl) (by decide))
+    fun env hc q v y w r => by
+      have h0 := env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
+      have hn := exists_int_eq_or_pos_of_condition (hc _ (List.mem_of_getElem? (i := 0) rfl))
+      exact .mul_right (.root_pow K r) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl)
+        (.app1 _ (.app2 _ (.var rfl) (EqualValues.mul_pow_of_scaled_root_substitution_of_int_or_pos
+          O L r h0 hn ⟨trivial, rfl⟩ r.evalWithPowers_denominator_mul_variable))))) (.var rfl) (by decide))
 
 theorem rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.heads rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.heads, rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitution.heads, Heads.denominator], fun E hE => rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight_holds_of_laws (PowerDerivativeLaws.realWithHeads E)
-    (Toolkit.PowerAlgebraLaws.real_with_heads E)
+    (InterpretationLawsNearPoint.realWithHeads E) (PowersOfNaturalRootsLaw.realWithHeads E)
     (hE Heads.denominator (by simp [rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.heads, rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitution.heads]) _ rfl)⟩
 
 theorem rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.heads rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.heads, rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitution.heads, Heads.denominator], fun E hE => rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
-    (Toolkit.PowerAlgebraLaws.complex_with_heads E)
+    (InterpretationLawsNearPoint.complexWithHeads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.heads, rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitution.heads]) _ rfl)⟩
 
 

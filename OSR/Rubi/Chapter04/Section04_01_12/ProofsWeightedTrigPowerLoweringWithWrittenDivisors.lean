@@ -2,12 +2,8 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule047XPowerTimesPowerOfSinOfBinomialReduction
 public import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule048XPowerTimesPowerOfCosOfBinomialReduction
-public import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule057XPowerTimesPowerOfSinOfBinomialReduction
-public import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule058XPowerTimesPowerOfCosOfBinomialReduction
-public import OSR.FractionalPower.PrincipalValues.Statement
 import Mathlib.Analysis.Real.Pi.Bounds
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section
