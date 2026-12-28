@@ -20,6 +20,7 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
 def rubi07_03_01Version4_16Rule002PowerOfLinearInArccothReductionAtAnyOrder : CalculusRule :=
   { rubi07_03_01Version4_16Rule002PowerOfLinearInArccothReduction with
     id := "integration.rubi07_03_01Version4_16Rule002PowerOfLinearInArccothReductionAtAnyOrder"
+    legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p:2"
     conditions := [] }
 
 private theorem rubi07_03_01Version4_16Rule002PowerOfLinearInArccothReductionAtAnyOrder_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
@@ -80,6 +81,7 @@ theorem rubi07_03_01Version4_16Rule002PowerOfLinearInArccothReductionAtAnyOrder_
 def rubi07_03_01Version4_16Rule007XPowerTimesPowerOfLinearInArctanhReductionAtAnyOrder : CalculusRule :=
   { rubi07_03_01Version4_16Rule007XPowerTimesPowerOfLinearInArctanhReduction with
     id := "integration.rubi07_03_01Version4_16Rule007XPowerTimesPowerOfLinearInArctanhReductionAtAnyOrder"
+    legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p:7"
     conditions := [.ne (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int 0)] }
 
 private theorem rubi07_03_01Version4_16Rule007XPowerTimesPowerOfLinearInArctanhReductionAtAnyOrder_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
@@ -153,6 +155,7 @@ theorem rubi07_03_01Version4_16Rule007XPowerTimesPowerOfLinearInArctanhReduction
 def rubi07_03_01Version4_16Rule008XPowerTimesPowerOfLinearInArccothReductionAtAnyOrder : CalculusRule :=
   { rubi07_03_01Version4_16Rule008XPowerTimesPowerOfLinearInArccothReduction with
     id := "integration.rubi07_03_01Version4_16Rule008XPowerTimesPowerOfLinearInArccothReductionAtAnyOrder"
+    legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.1 u (a+b arctanh(c x^n))^p:8"
     conditions := [.ne (.app2 .mul (.var "d") (.app2 .add (.var "m") (.int 1))) (.int 0)] }
 
 private theorem rubi07_03_01Version4_16Rule008XPowerTimesPowerOfLinearInArccothReductionAtAnyOrder_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)

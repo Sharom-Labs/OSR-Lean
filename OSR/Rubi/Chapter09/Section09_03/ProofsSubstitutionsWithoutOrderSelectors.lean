@@ -38,6 +38,7 @@ private theorem real_product_power {E : HeadInterpretation ℝ} {v w p : ℝ}
 def rubi09_03Rule029SumOfFunctionAndDerivativeTimesPowerOfLinearInFunctionSubstitutionAtAnyRealOrder : CalculusRule :=
   { rubi09_03Rule029SumOfFunctionAndDerivativeTimesPowerOfLinearInFunctionSubstitution with
     id := "integration.rubi09_03Rule029SumOfFunctionAndDerivativeTimesPowerOfLinearInFunctionSubstitutionAtAnyRealOrder"
+    legacyId := some "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:26"
     conditions := [] }
 
 noncomputable def rubi09_03Rule029SumOfFunctionAndDerivativeTimesPowerOfLinearInFunctionSubstitutionAtAnyRealOrder.heads : List HeadSemantics := [Heads.derivative]
@@ -83,6 +84,7 @@ theorem rubi09_03Rule029SumOfFunctionAndDerivativeTimesPowerOfLinearInFunctionSu
 def rubi09_03Rule055XPowerTimesFunctionSubstitutionAtAnyRationalOrder : CalculusRule :=
   { rubi09_03Rule055XPowerTimesFunctionSubstitution with
     id := "integration.rubi09_03Rule055XPowerTimesFunctionSubstitutionAtAnyRationalOrder"
+    legacyId := some "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:51"
     conditions := [.rat (.var "m")] }
 
 noncomputable def rubi09_03Rule055XPowerTimesFunctionSubstitutionAtAnyRationalOrder.heads : List HeadSemantics := [Heads.denominator]

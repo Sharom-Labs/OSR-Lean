@@ -57,7 +57,9 @@ private theorem abs_factor_for_real_shift {E : HeadInterpretation ℝ} {a m n q 
 def rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingAbsoluteValueFormWithRealShift : CalculusRule :=
   { rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingAbsoluteValueForm with
     id := "integration.rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingAbsoluteValueFormWithRealShift"
-    conditions := [.nint (.var "p"), .defined (.fn "k" (.args [.var "p"]))] }
+    legacyId := some "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:9"
+    conditions := [.nint (.var "p"),
+    .defined (.fn "k" (.args [(.var "p")]))] }
 
 noncomputable def rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingAbsoluteValueFormWithRealShift.heads : List HeadSemantics := []
 
@@ -100,7 +102,9 @@ theorem rubi09_03Rule040FunctionTimesPowerOfThreeFunctionPowersRewritingAbsolute
 def rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingAbsoluteValueFormWithRealShift : CalculusRule :=
   { rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingAbsoluteValueForm with
     id := "integration.rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingAbsoluteValueFormWithRealShift"
-    conditions := [.nint (.var "p"), .defined (.fn "k" (.args [.var "p"]))] }
+    legacyId := some "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:10"
+    conditions := [.nint (.var "p"),
+    .defined (.fn "k" (.args [(.var "p")]))] }
 
 noncomputable def rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingAbsoluteValueFormWithRealShift.heads : List HeadSemantics := []
 
@@ -140,7 +144,9 @@ theorem rubi09_03Rule041FunctionTimesPowerOfTwoFunctionPowersRewritingAbsoluteVa
 def rubi09_03Rule042FunctionTimesFunctionPowerRewritingAbsoluteValueFormWithRealShift : CalculusRule :=
   { rubi09_03Rule042FunctionTimesFunctionPowerRewritingAbsoluteValueForm with
     id := "integration.rubi09_03Rule042FunctionTimesFunctionPowerRewritingAbsoluteValueFormWithRealShift"
-    conditions := [.nint (.var "p"), .defined (.fn "k" (.args [.var "p"]))] }
+    legacyId := some "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:11"
+    conditions := [.nint (.var "p"),
+    .defined (.fn "k" (.args [(.var "p")]))] }
 
 noncomputable def rubi09_03Rule042FunctionTimesFunctionPowerRewritingAbsoluteValueFormWithRealShift.heads : List HeadSemantics := []
 
@@ -178,7 +184,10 @@ theorem rubi09_03Rule042FunctionTimesFunctionPowerRewritingAbsoluteValueFormWith
 def rubi09_03Rule043FunctionTimesBinomialPowerRewritingAbsoluteValueFormWithRealShift : CalculusRule :=
   { rubi09_03Rule043FunctionTimesBinomialPowerRewritingAbsoluteValueForm with
     id := "integration.rubi09_03Rule043FunctionTimesBinomialPowerRewritingAbsoluteValueFormWithRealShift"
-    conditions := [.nint (.var "p"), .defined (.fn "k" (.args [.var "p"])), .ne (.var "b") (.int 0)] }
+    legacyId := some "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:12"
+    conditions := [.nint (.var "p"),
+    .defined (.fn "k" (.args [(.var "p")])),
+    .ne (.var "b") (.int 0)] }
 
 noncomputable def rubi09_03Rule043FunctionTimesBinomialPowerRewritingAbsoluteValueFormWithRealShift.heads : List HeadSemantics := []
 
@@ -229,7 +238,9 @@ theorem rubi09_03Rule043FunctionTimesBinomialPowerRewritingAbsoluteValueFormWith
 def rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingAbsoluteValueFormWithRealShift : CalculusRule :=
   { rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingAbsoluteValueForm with
     id := "integration.rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingAbsoluteValueFormWithRealShift"
-    conditions := [.nint (.var "p"), .defined (.fn "k" (.args [.var "p"]))] }
+    legacyId := some "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:13"
+    conditions := [.nint (.var "p"),
+    .defined (.fn "k" (.args [(.var "p")]))] }
 
 noncomputable def rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingAbsoluteValueFormWithRealShift.heads : List HeadSemantics := []
 
@@ -271,7 +282,9 @@ theorem rubi09_03Rule044FunctionTimesPowerOfBinomialInBinomialRewritingAbsoluteV
 def rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingAbsoluteValueFormWithRealShift : CalculusRule :=
   { rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingAbsoluteValueForm with
     id := "integration.rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingAbsoluteValueFormWithRealShift"
-    conditions := [.nint (.var "p"), .defined (.fn "k" (.args [.var "p"]))] }
+    legacyId := some "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:14"
+    conditions := [.nint (.var "p"),
+    .defined (.fn "k" (.args [(.var "p")]))] }
 
 noncomputable def rubi09_03Rule045FunctionTimesPowerOfLinearInProductOfXAndBinomialRewritingAbsoluteValueFormWithRealShift.heads : List HeadSemantics := []
 

@@ -33,6 +33,7 @@ private theorem conjugate_power (L : InterpretationLaws I P) {S T C X : K} (k : 
 def rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewritingNondegenerateAtAnyIntegerOrder : CalculusRule :=
   { rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewritingNondegenerate with
     id := "integration.rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewritingNondegenerateAtAnyIntegerOrder"
+    legacyId := some "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:5"
     conditions := [.int (.var "m"),
       .eq (.app2 .add (.app2 .mul (.var "b") (.pow (.var "e") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.var "f") (.int 2)))) (.int 0),
       .ne (.app2 .add (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.int 0)] }
@@ -72,6 +73,7 @@ theorem rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewritingNondegenerateAt
 def rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewritingNondegenerateAtAnyIntegerOrder : CalculusRule :=
   { rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewritingNondegenerate with
     id := "integration.rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewritingNondegenerateAtAnyIntegerOrder"
+    legacyId := some "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:6"
     conditions := [.int (.var "m"),
       .eq (.app2 .add (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.int 0),
       .ne (.app2 .add (.app2 .mul (.var "b") (.pow (.var "e") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.var "f") (.int 2)))) (.int 0)] }
