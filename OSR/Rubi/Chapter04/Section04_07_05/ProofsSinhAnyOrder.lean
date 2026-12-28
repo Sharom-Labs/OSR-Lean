@@ -19,7 +19,7 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-private theorem realSinhCofactor {E : HeadInterpretation ℝ}
+private theorem real_sinh_cofactor {E : HeadInterpretation ℝ}
     {env : String → ℝ} {x N : String} {φ δe κe R p : Expr} {a k δ κ q : ℝ}
     {G : ℝ → ℝ} {o₂ : UnaryOperation}
     (fr : TrigSubstitutionFrame (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
@@ -79,7 +79,7 @@ private theorem rubi04_07_05Rule049FunctionOfSinhTimesCoshPowerSubstitutionAtAny
   have fr := TrigSubstitutionFrame.of_scaled_linear_argument (a := "a") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ ⟨by decide, by
     decide⟩ hc0 hb0 hδ s (.mul s (.inv K (.mul (.var (m := "b") (by decide) (by decide)) (.var (m
     := "c") (by decide) (by decide))) (mul_ne_zero hb0 hc0)))
-  refine ⟨_, _, _, _, fr, realSinhCofactor (x := "x") (G := Real.cosh) (q := (env "n" - 1) / 2) fr ?_ (fun F hF => by simpa only [one_mul] using s.quadratic K (z := 1) (by simp) F hF) ?_ (by decide) (by field_simp) ?_⟩
+  refine ⟨_, _, _, _, fr, real_sinh_cofactor (x := "x") (G := Real.cosh) (q := (env "n" - 1) / 2) fr ?_ (fun F hF => by simpa only [one_mul] using s.quadratic K (z := 1) (by simp) F hF) ?_ (by decide) (by field_simp) ?_⟩
   · intro v
     rw [show evalWithPowers _ _ _ (.app1 _ _) =
       (FieldInterpretation.real.withHeadInterpretation E).fn _ (evalWithPowers _ _ _ _) from rfl]
@@ -123,7 +123,7 @@ private theorem rubi04_07_05Rule050FunctionOfSinhTimesSechPowerSubstitutionAtAny
   have fr := TrigSubstitutionFrame.of_scaled_linear_argument (a := "a") ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ ⟨by decide, by
     decide⟩ hc0 hb0 hδ s (.mul s (.inv K (.mul (.var (m := "b") (by decide) (by decide)) (.var (m
     := "c") (by decide) (by decide))) (mul_ne_zero hb0 hc0)))
-  refine ⟨_, _, _, _, fr, realSinhCofactor (x := "x") (G := fun u => (Real.cosh u)⁻¹) (q := (-env "n" - 1) / 2) fr ?_ (fun F hF => by simpa only [one_mul] using s.quadratic K (z := 1) (by simp) F hF) ?_ (by decide) (by field_simp) ?_⟩
+  refine ⟨_, _, _, _, fr, real_sinh_cofactor (x := "x") (G := fun u => (Real.cosh u)⁻¹) (q := (-env "n" - 1) / 2) fr ?_ (fun F hF => by simpa only [one_mul] using s.quadratic K (z := 1) (by simp) F hF) ?_ (by decide) (by field_simp) ?_⟩
   · intro v
     rw [show evalWithPowers _ _ _ (.app1 _ _) =
       (FieldInterpretation.real.withHeadInterpretation E).fn _ (evalWithPowers _ _ _ _) from rfl]
