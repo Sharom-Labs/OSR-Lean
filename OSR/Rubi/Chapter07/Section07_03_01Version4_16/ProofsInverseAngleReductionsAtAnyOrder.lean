@@ -2,10 +2,9 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_01Version4_16.StatedVersion4_16Rules001To177
+import OSR.FractionalPower.Functions
 import OSR.FractionalPower.InverseFunctions
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.IntegerPowerSteps
-import OSR.Toolkit.ReductionFormula
 
 @[expose] public noncomputable section
 

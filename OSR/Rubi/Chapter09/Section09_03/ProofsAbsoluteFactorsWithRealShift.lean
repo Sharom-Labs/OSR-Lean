@@ -4,11 +4,10 @@ public import OSR.Rubi.Chapter09.Section09_03.ProofsRules040To042ByRewriting
 public import OSR.Rubi.Chapter09.Section09_03.ProofsRules043To049ByRewriting
 public import OSR.Rubi.Chapter09.Section09_03.ProofsRules044To065ByRewriting
 import OSR.Toolkit.DefinedCondition
-import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.LogAbs
-import OSR.Toolkit.SubstitutionPowers
 import OSR.Toolkit.LogarithmicDerivative
 import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public noncomputable section
 

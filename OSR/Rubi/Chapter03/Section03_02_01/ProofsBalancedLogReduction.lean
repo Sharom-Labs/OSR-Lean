@@ -4,12 +4,9 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_01.StatedRules001To025
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.PowerWeight
-import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.ReductionFormula
-import OSR.Toolkit.OffLogLaws
 
 @[expose] public noncomputable section
 

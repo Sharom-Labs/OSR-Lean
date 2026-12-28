@@ -7,9 +7,7 @@ public import OSR.Toolkit.ReadsDerivative
 public import OSR.Toolkit.RootSubstitution
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.LiteralSubstitution
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.SubstitutionPowers
 
