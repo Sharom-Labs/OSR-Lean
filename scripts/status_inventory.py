@@ -804,7 +804,8 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                 elif any(r.get("ext") and r.get(d) == "b" for r in counted) and row[d] == "u":
                     row[d] = "b"
                 if row[d] in ("p", "pv") and variant_only(counted, extra, d):
-                    row[d] = "pd"
+                    # The proof off the cut covers more parameters, but must not hide what the other one needs.
+                    in_domain[d] = [r for r in counted if r.get(d) != "pd"]
                 if row[d] in ("i", "iv") and all("cu" in r for r in counted if r.get(d) == row[d]):
                     row[d] = "cu"
             row["g"] = {d: found for d in "RC" if row[d] in ("p", "pv") and (
