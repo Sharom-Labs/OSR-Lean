@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_04_02.StatedRules001To014WithPowersOfLinearInSin
-public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ComplexSquareRoots
@@ -52,14 +52,14 @@ theorem rubi04_01_04_02Rule010PowerOfLinearInSinTimesQuadraticBinomialInSinOverS
       (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
   simp only [hp1.2, hp2.2, and_true]
   have hn3 : b * f * (2 * m + 3) * I.root (-(a * d) / b + d * I.sin (e + f * x)) 2 ≠ 0 := by
-    rw [show b * f * (2 * m + 3) * I.root (-(a * d) / b + d * I.sin (e + f * x)) 2 = b * f * I.root (-(a * d) / b + d * I.sin (e + f * x)) 2 * (2 * m + 3) by (field_simp <;> ring)]
+    rw [show b * f * (2 * m + 3) * I.root (-(a * d) / b + d * I.sin (e + f * x)) 2 = b * f * I.root (-(a * d) / b + d * I.sin (e + f * x)) 2 * (2 * m + 3) by ring]
     exact mul_ne_zero (mul_ne_zero (mul_ne_zero (H1) (H2)) (H8)) (hn2)
   refine ⟨⟨H6, H7, H8⟩, ⟨⟨hp1.1, H7, hn3⟩, fun _ => hn1⟩, ?_⟩
   refine eq_of_eq_add_mul_sub ((-(P.pow (a + b * I.sin (e + f * x)) m * C * (2 * a * m + 3 * a - 2 * b * m * I.sin (e + f * x) - b * I.sin (e + f * x)))) / (I.root (-(a * d) / b + d * I.sin (e + f * x)) 2 * (2 * m + 3) * (a - b * I.sin (e + f * x)))) (L.fn.cos_sq_eq (e + f * x)) ?_
   refine eq_of_eq_add_mul_sub ((2 * P.pow (a + b * I.sin (e + f * x)) m * C * I.sin (e + f * x)) / (b * I.root (-(a * d) / b + d * I.sin (e + f * x)) 2 * (2 * m + 3) * (a - b * I.sin (e + f * x)))) hq2 ?_
   have hn4 : 2 * m + 3 ≠ 0 := fun h => hn2 (by linear_combination h)
   have hn5 : a - b * I.sin (e + f * x) ≠ 0 := fun h => hn1 (by
-    rw [show -(a * d) / b + d * I.sin (e + f * x) = (a - b * I.sin (e + f * x)) * (-d / b) by (generalize I.sin (e + f * x) = X1 at *; field_simp <;> ring), h, zero_mul])
+    rw [show -(a * d) / b + d * I.sin (e + f * x) = (a - b * I.sin (e + f * x)) * (-d / b) by (generalize I.sin (e + f * x) = s at *; field_simp; ring), h, zero_mul])
   have hn6 : a - b * I.sin (e + f * x) ≠ 0 := fun h => hn5 (by linear_combination h)
   generalize I.sin (e + f * x) = X1 at *
   generalize P.pow (a + b * X1) m = X2 at *
@@ -133,14 +133,14 @@ theorem rubi04_01_04_02Rule009PowerOfLinearInSinTimesQuadraticInSinOverSqrtOfLin
       (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
   simp only [hp1.2, hp2.2, and_true]
   have hn3 : b * f * (2 * m + 3) * I.root (-(a * d) / b + d * I.sin (e + f * x)) 2 ≠ 0 := by
-    rw [show b * f * (2 * m + 3) * I.root (-(a * d) / b + d * I.sin (e + f * x)) 2 = b * f * I.root (-(a * d) / b + d * I.sin (e + f * x)) 2 * (2 * m + 3) by (field_simp <;> ring)]
+    rw [show b * f * (2 * m + 3) * I.root (-(a * d) / b + d * I.sin (e + f * x)) 2 = b * f * I.root (-(a * d) / b + d * I.sin (e + f * x)) 2 * (2 * m + 3) by ring]
     exact mul_ne_zero (mul_ne_zero (mul_ne_zero (H1) (H2)) (H9)) (hn2)
   refine ⟨⟨H7, H8, H9⟩, ⟨⟨hp1.1, H8, hn3⟩, fun _ => hn1⟩, ?_⟩
   refine eq_of_eq_add_mul_sub ((-(P.pow (a + b * I.sin (e + f * x)) m * C * (2 * a * m + 3 * a - 2 * b * m * I.sin (e + f * x) - b * I.sin (e + f * x)))) / (I.root (-(a * d) / b + d * I.sin (e + f * x)) 2 * (2 * m + 3) * (a - b * I.sin (e + f * x)))) (L.fn.cos_sq_eq (e + f * x)) ?_
   refine eq_of_eq_add_mul_sub ((2 * P.pow (a + b * I.sin (e + f * x)) m * C * I.sin (e + f * x)) / (b * I.root (-(a * d) / b + d * I.sin (e + f * x)) 2 * (2 * m + 3) * (a - b * I.sin (e + f * x)))) hq2 ?_
   have hn4 : 2 * m + 3 ≠ 0 := fun h => hn2 (by linear_combination h)
   have hn5 : a - b * I.sin (e + f * x) ≠ 0 := fun h => hn1 (by
-    rw [show -(a * d) / b + d * I.sin (e + f * x) = (a - b * I.sin (e + f * x)) * (-d / b) by (generalize I.sin (e + f * x) = X1 at *; field_simp <;> ring), h, zero_mul])
+    rw [show -(a * d) / b + d * I.sin (e + f * x) = (a - b * I.sin (e + f * x)) * (-d / b) by (generalize I.sin (e + f * x) = s at *; field_simp; ring), h, zero_mul])
   have hn6 : a - b * I.sin (e + f * x) ≠ 0 := fun h => hn5 (by linear_combination h)
   generalize I.sin (e + f * x) = X1 at *
   generalize P.pow (a + b * X1) m = X2 at *
