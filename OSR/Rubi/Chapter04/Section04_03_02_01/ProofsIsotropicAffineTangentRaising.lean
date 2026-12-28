@@ -5,7 +5,6 @@ public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules022To042WithTwoPo
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Rubi.Chapter04.Section04_03_03_01.StatedRules001To031 -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
