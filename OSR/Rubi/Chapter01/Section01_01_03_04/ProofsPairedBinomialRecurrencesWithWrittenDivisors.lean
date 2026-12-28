@@ -6,6 +6,9 @@ import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionScale
 
+public import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule011XPowerTimesBinomialPowerTimesBinomialReduction
+import OSR.Toolkit.ProportionalFactors
+
 @[expose] public section
 
 /-! # Paired binomial recurrences with written divisors -/
@@ -265,5 +268,78 @@ example :
   norm_num [rubi01_01_03_04Rule024XPowerTimesBinomialPowerTimesBinomialSquaredReductionWithWrittenDivisors, rubi01_01_03_04Rule024XPowerTimesBinomialPowerTimesBinomialSquaredReduction, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue,
     FieldInterpretation.real, PowerExtension.real, Real.rpow_intCast, String.reduceEq]
   exact ⟨(-1 : ℤ), by norm_num⟩
+
+/-- The balanced recurrence retains its exponent relation, scale branch, and divisors. -/
+def rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors : CalculusRule :=
+  { rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerate with
+    id := "integration.rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors"
+    conditions := [.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1)) (.int 0),
+    .or (.int (.var "n")) (.gt (.var "e") (.int 0)),
+    .ne (.var "a") (.int 0),
+    .ne (.app2 .add (.var "m") (.int 1)) (.int 0)] }
+
+section
+variable [CharZero 𝕜]
+
+private theorem rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    (scale : ∀ e x m n : 𝕜, I.lt 0 e → P.powDefined x n → P.powDefined (e * x) m →
+      P.powDefined e n ∧ P.pow e n ≠ 0 ∧ P.powDefined (e * x) (m + n) ∧
+        P.pow (e * x) (m + n) = P.pow (e * x) m * (P.pow e n * P.pow x n)) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors.conditions
+      rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors.body
+      rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors.result rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors.integrals := by
+  intro env hcs t hF
+  simp [rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors, rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m, env
+    "n" = n, env "p" = p at *
+  simp only [K.pow_neg_one] at *
+  obtain ⟨hrel, hor, ha, hm⟩ := hcs
+  obtain ⟨⟨hX, hN, hA⟩, -⟩ := hF
+  have hX0 := K.ne_zero _ _ hX.self_of_nhds
+  have he0 := left_ne_zero_of_mul hX0
+  have ht := right_ne_zero_of_mul hX0
+  have hA0 := K.ne_zero _ _ hA.self_of_nhds
+  have hXi := hX.mono fun x hx => K.defined_add_int (1) hx
+  push_cast at hXi
+  have hAi := hA.mono fun x hx => K.defined_add_int (1) hx
+  push_cast at hAi
+  have hs (x : 𝕜) (h₁ : P.powDefined x n) (h₂ : P.powDefined (e * x) m) :=
+    hor.elim (fun ⟨k, hk⟩ => Toolkit.scaled_pow_add_eq_mul K he0 ((I.toInt?_eq _ _).1 hk) h₁ h₂)
+      fun h => scale e x m n h h₁ h₂
+  have hXn := (hN.and hX).mono fun x hx => (hs x hx.1 hx.2).2.2.1
+  obtain ⟨hen, hen0, -, hXn1⟩ := hs t hN.self_of_nhds hX.self_of_nhds
+  refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
+  have h := (((K.hasDerivAt_const_mul_pow_div hXi.self_of_nhds).mul
+    (K.hasDerivAt_binomial_pow_div hN.self_of_nhds hAi.self_of_nhds)).const_mul
+      (c * (a * e * (m + 1))⁻¹)).add
+    (h1.const_mul (d * (P.pow e n)⁻¹))
+  convert h using 1
+  · funext v; simp only [Pi.add_apply, Pi.mul_apply]; ring
+  rw [hXn1, K.pow_add_one m hX0, K.pow_add_one p hA0]
+  generalize P.pow (e * t) m = X
+  generalize P.pow e n = en at *
+  generalize P.pow (a + b * P.pow t n) p = U
+  generalize P.pow t n = y at *
+  generalize hzA : a + b * y = Az at hA0 ⊢
+  field_simp
+  rw [← hzA]
+  linear_combination (-X * U * b * c * y) * hrel
+
+theorem rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors_holds_real : rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors.HoldsForAllExponents .real :=
+  rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section01_01_03_04.real_scaled_pow_add
+
+theorem rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors_holds_complex : rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section01_01_03_04.complex_scaled_pow_add
+
+end
+
+/-- Proportional binomials still have a defined source at x = 1. -/
+example :
+    let env : String → ℝ := fun key => if key = "n" then -1 else 1
+    AllConditionsHold .real .real env rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors.conditions ∧
+      TermIsDefined .real .real env rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors.body ∧
+      ¬ AllConditionsHold .real .real env rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerate.conditions := by
+  norm_num [rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors, rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerate, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue,
+    FieldInterpretation.real, PowerExtension.real, Real.rpow_intCast, String.reduceEq]
 
 end OSR.Rubi
