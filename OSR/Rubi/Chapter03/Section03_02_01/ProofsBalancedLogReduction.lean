@@ -146,6 +146,72 @@ theorem rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction
           simp [rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnMovingChart, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue] at hc
           exact ⟨hc.1, hc.2.1, hc.2.2.1⟩)
 
+def rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnStationaryChart : CalculusRule :=
+  { rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrders with
+    id := "integration.rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnStationaryChart"
+    legacyId := some "rubi:3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p:14"
+    conditions := [.eq (.app2 .add (.var "n") (.var "mn")) (.int 0), .ne (.var "m") (.int (-1)),
+      .ne (.var "g") (.int 0), .eq (.app2 .mul (.var "n") (.app2 .add
+        (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.var "a") (.var "d"))))) (.int 0)] }
+
+private theorem stationary_balanced_log_reduction : rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnStationaryChart.HoldsOffAllCuts .complex := by
+  let D := PowerDerivativeLaws.complex
+  let L := InterpretationLaws.complex
+  intro env hc t hF
+  simp [rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnStationaryChart, rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrders, rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction, ConditionHoldsWithPowers,
+    DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hc hF ⊢
+  generalize env "f" = f, env "g" = g, env "m" = m, env "A" = A, env "B" = B, env "e" = e,
+      env "a" = a, env "b" = b, env "n" = n, env "c" = c, env "d" = d, env "mn" = mn at *
+  obtain ⟨hs, hm, hg, hstat⟩ := hc
+  have hstat' : n * (b*c-a*d) = 0 := by simpa [sub_eq_add_neg] using hstat
+  obtain rfl : mn = -n := by linear_combination hs
+  obtain ⟨hM, ⟨hU, hV⟩, hlog⟩ := hF
+  have hp1 := L.shift (v := f + g * t) (e := m + 1) (r := PowerExtension.complex.pow (f + g * t) m * (f + g * t)) 1 1
+      hM.self_of_nhds rfl (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hg' : g * (m+1) ≠ 0 := mul_ne_zero hg (by intro h; apply hm; linear_combination h)
+  have hden := hU.and hV |>.mono fun x ⟨hu, hv⟩ => And.intro (D.ne_zero _ _ hu) (D.ne_zero _ _ hv)
+  refine ⟨⟨hM.mono (fun x h => D.defined_of_eq_add_int 1 h (by push_cast; ring)), hden.mono (fun _ h => Or.inl h)⟩, fun Φ hΦ => ⟨?_, ?_⟩⟩
+  · have hshift := hV.mono fun x h => L.shift (v := c+d*x) (e := n)
+        (r := (PowerExtension.complex.pow (c+d*x) (-n))⁻¹) (-1) 0 h rfl
+        (by push_cast; ring) (by simp only [zpow_neg_one, zpow_zero, mul_one])
+    refine ⟨⟨hM.mono (fun x h => D.defined_of_eq_add_int 1 h (by push_cast; ring)),
+      ⟨hU, hshift.mono (fun _ h => h.1), hshift.mono (fun _ h => Or.inl (L.pow_ne h.1))⟩, ?_⟩,
+      Or.inl ⟨hg, right_ne_zero_of_mul hg'⟩⟩
+    filter_upwards [hshift, hlog] with v hshift hlog
+    rw [show PowerExtension.complex.pow (PowerExtension.complex.pow (c + d*v) n) (-1) =
+        PowerExtension.complex.pow (c + d*v) (-n) by
+      simp only [PowerExtension.complex, Complex.cpow_neg_one] at hshift ⊢
+      rw [hshift.2, inv_inv]]
+    exact hlog
+  · have harg : ∀ᶠ v in 𝓝 t, HasDerivAt (fun v => e * Complex.cpow (a + b*v) n * Complex.cpow (c + d*v) (-n)) 0 v := by
+      filter_upwards [hU, hV] with v hU hV
+      apply (balanced_log_argument_derivative D hU hV).congr_deriv
+      rw [mul_assoc _ n, hstat', mul_zero, zero_mul, zero_mul]
+    have hconst := eventually_const_of_hasDerivAt_zero harg
+    have hw := D.hasDerivAt_comp_div (f := fun v => f+g*v) hp1.1
+      (show HasDerivAt (fun v => f + g*v) g t from by simpa using ((hasDerivAt_id' t).const_mul g).const_add f)
+    let C := A + B * Complex.log (e * (a+b*t)^n * (c+d*t)^(-n))
+    have hz : B * n * (b*c + -(a*d)) = 0 := by simpa [sub_eq_add_neg, mul_assoc] using congrArg (B * ·) hstat'
+    have hd := (hw.mul_const C).mul_const (g * (m+1))⁻¹
+    refine (hd.congr_deriv ?_).congr_of_eventuallyEq ?_
+    · dsimp [C]
+      rw [hp1.2]
+      simp only [FieldInterpretation.complex, PowerExtension.complex]
+      have ht := D.ne_zero _ _ hM.self_of_nhds
+      field_simp [ht, hg, right_ne_zero_of_mul hg']
+    · filter_upwards [hconst, hV] with v hc hv
+      have hi := L.shift (v := c+d*v) (e := n)
+        (r := (PowerExtension.complex.pow (c+d*v) (-n))⁻¹) (-1) 0 hv rfl
+        (by push_cast; ring) (by simp only [zpow_neg_one, zpow_zero, mul_one])
+      dsimp [C]
+      rw [hz, zero_mul, zero_mul, neg_zero, add_zero]
+      simp only [FieldInterpretation.complex, PowerExtension.complex, Complex.cpow_neg_one] at hi ⊢
+      rw [hi.2, inv_inv]
+      exact congrArg (fun z => (f+g*v)^(m+1) * (A+B*Complex.log z) * (g*(m+1))⁻¹) hc
+
+theorem rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnStationaryChart_holds_complex : rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnStationaryChart.HoldsForAllExponents .complex :=
+  .of_off_all_cuts (by decide) stationary_balanced_log_reduction
+
 /-- At x=1 the argument is x and the old order test forbids m=−2. -/
 def balancedLogReductionSample {K : Type} [Field K] (s : String) : K :=
   if s = "m" then -2 else if s = "mn" then -1 else if s = "a" ∨ s = "d" then 0 else 1
@@ -174,5 +240,23 @@ theorem rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction
     filter_upwards [hX, hY] with v hv hY
     norm_num [rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnMovingChart, rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrders, rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction, balancedLogReductionSample,
       DefinedWithPowers, HasValueOffCuts, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex, Complex.cpow_one, Complex.one_cpow, Complex.slitPlane_ne_zero hv, PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList, undefinedOnBranchCutsOf, hv, hY]
+
+/-- A stationary test point with logarithm argument −1, on the principal cut. -/
+def stationaryBalancedLogReductionSample (s : String) : ℂ :=
+  if s = "n" ∨ s = "mn" then 0 else if s = "e" then -1 else balancedLogReductionSample s
+
+theorem rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnStationaryChart_instance_complex :
+    (∀ c ∈ rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnStationaryChart.conditions, ConditionHoldsWithPrincipalValues .complex .complex .complex stationaryBalancedLogReductionSample c) ∧
+    ∀ᶠ v : ℂ in 𝓝 1, HasValueOffCuts .complex .complex .complex rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnStationaryChart.varyingVariables (Function.update stationaryBalancedLogReductionSample "x" v) (undefinedOnBranchCutsOf rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnStationaryChart.body rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnStationaryChart.offCutComplex) := by
+  refine ⟨?_, ?_⟩
+  · norm_num [rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnStationaryChart, rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrders, stationaryBalancedLogReductionSample, balancedLogReductionSample, ConditionHoldsWithPowers,
+      ConditionHoldsWithPrincipalValues, DefinedWithPowers, HasValueOffCuts, evalWithPowers]
+  · have hX : ∀ᶠ v : ℂ in 𝓝 1, v ∈ Complex.slitPlane := Complex.isOpen_slitPlane.mem_nhds (by simp)
+    have hY : ∀ᶠ v : ℂ in 𝓝 1, 1+v ∈ Complex.slitPlane :=
+      (show ContinuousAt (fun v : ℂ => 1+v) 1 by fun_prop).eventually_mem
+        (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+    filter_upwards [hX, hY] with v hv hY
+    norm_num [rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrdersOnStationaryChart, rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReductionWithBalancedOrders, rubi03_02_01Rule015LinearPowerTimesLinearInLogOfTwoLinearPowersReduction, stationaryBalancedLogReductionSample, balancedLogReductionSample,
+      DefinedWithPowers, HasValueOffCuts, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex, Complex.cpow_zero, Complex.one_cpow, Complex.slitPlane_ne_zero hv, PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList, undefinedOnBranchCutsOf, hv, hY]
 
 end OSR.Rubi
