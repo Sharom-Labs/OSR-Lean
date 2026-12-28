@@ -4,9 +4,8 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules001To026WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules027To054OfLinear
-import OSR.FractionalPower.PrincipalValues.Transfer
-
 public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules055To082WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BracketMoves
 
 @[expose] public section

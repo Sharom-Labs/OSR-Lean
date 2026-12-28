@@ -1,25 +1,12 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules025To042WithPowersOfLinearAndQuadratic
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.RuleApplicability
 import Mathlib.Data.String.Basic
-import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.IntegrationFindings
-import OSR.SymbolicDerivative.IntervalBounds
-import OSR.Toolkit.Algebraic
-import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.MonomialDerivatives
-import OSR.Toolkit.PolynomialDerivatives
-import OSR.Toolkit.WeakerConditions
-import OSR.Toolkit.WeightedRecurrence
-
-
-public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
 
 @[expose] public section
 noncomputable section

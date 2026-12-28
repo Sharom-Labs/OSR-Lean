@@ -3,14 +3,12 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules002To027
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules013To115
-public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.RootSubstitution
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.RootLeaves
 
 @[expose] public section
@@ -95,10 +93,11 @@ theorem rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingWithDef
   rw [mul_assoc _ (A ^ k) (B ^ k), hk]
   field_simp [zpow_ne_zero k hc]
 
-theorem rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingWithDefinedDiscriminant_holds_real : rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingWithDefinedDiscriminant.HoldsForAllExponents .real :=
-  rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingWithDefinedDiscriminant_holds_of_laws InterpretationLaws.real
-
 noncomputable def rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingWithDefinedDiscriminant.heads : List HeadSemantics := []
+
+theorem rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingWithDefinedDiscriminant_holds_real : rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingWithDefinedDiscriminant.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingWithDefinedDiscriminant.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingWithDefinedDiscriminant.heads],
+    fun E _ => rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingWithDefinedDiscriminant_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 private theorem rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingWithDefinedDiscriminant_holds_off_all_cuts :
     rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingWithDefinedDiscriminant.HoldsOffAllCutsWithHeads rubi01_02_01_03Rule027TwoLinearPowersTimesQuadraticPowerRewritingWithDefinedDiscriminant.heads .complex :=

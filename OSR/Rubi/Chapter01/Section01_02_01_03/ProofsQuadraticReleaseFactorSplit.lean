@@ -2,13 +2,11 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules063To092WithPowersOfLinearAndQuadratic
-public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.QuadraticPowers
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.Rubi.Chapter01.Section01_02_01_03.Lemmas
+import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.OppositeArguments
-
 
 @[expose] public section
 noncomputable section

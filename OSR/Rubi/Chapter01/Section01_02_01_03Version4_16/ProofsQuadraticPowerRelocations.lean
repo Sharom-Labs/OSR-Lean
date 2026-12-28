@@ -1,13 +1,10 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.Lemmas.Provenance
 public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules001To026WithPowersOfLinear
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.FractionalPower.QuadraticToolkit
 import OSR.Toolkit.IntegerLiterals -- shake: keep (Lean needs it here; no declaration says why)
-import OSR.Toolkit.IntegerPowers
 
 @[expose] public section
 noncomputable section
