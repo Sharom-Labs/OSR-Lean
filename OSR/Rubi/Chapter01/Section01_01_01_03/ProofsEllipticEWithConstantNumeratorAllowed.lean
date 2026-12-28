@@ -2,10 +2,9 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules039To052AndVersion4_16Rules036To046
-public import OSR.Toolkit.EllipticArc
 import OSR.FractionalPower.InverseFunctions
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.EllipticArc
 
 @[expose] public noncomputable section
 
