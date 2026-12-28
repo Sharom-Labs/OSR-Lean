@@ -48,6 +48,7 @@ def rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewritingWithPossi
     legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:21"
     offCutComplex := []
     conditions := [.int (.fn "k" (.args [(.var "p")])),
+    .int (.fn "k" (.args [(.var "p")])),
     .eq (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")) (.var "d")) (.int 0)] }
 
 def rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewritingWithPossiblyConstantQuadratic.heads : List HeadSemantics := []
@@ -94,6 +95,7 @@ def rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriti
     legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:31"
     offCutComplex := []
     conditions := [.int (.fn "k" (.args [(.var "p")])),
+    .int (.fn "k" (.args [(.var "p")])),
     .eq (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")) (.var "d")) (.int 0)] }
 
 def rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingWithPossiblyConstantQuadratic.heads : List HeadSemantics := []
@@ -140,6 +142,7 @@ def rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewri
     legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:34"
     offCutComplex := []
     conditions := [.int (.fn "k" (.args [(.var "p")])),
+    .int (.fn "k" (.args [(.var "p")])),
     .eq (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")) (.var "d")) (.int 0)] }
 
 def rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingWithPossiblyConstantQuadratic.heads : List HeadSemantics := []
@@ -186,6 +189,7 @@ def rubi07_03_06Rule034FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewri
     legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:33"
     offCutComplex := []
     conditions := [.int (.fn "k" (.args [(.var "p")])),
+    .int (.fn "k" (.args [(.var "p")])),
     .eq (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")) (.var "d")) (.int 0)] }
 
 def rubi07_03_06Rule034FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingWithPossiblyConstantQuadratic.heads : List HeadSemantics := []
