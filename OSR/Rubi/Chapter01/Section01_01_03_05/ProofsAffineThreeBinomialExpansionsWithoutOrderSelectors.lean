@@ -186,7 +186,7 @@ def rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCaseWithCompat
 section
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-private theorem proportionalBinomialExpansion (L : InterpretationLaws I P) (S : PowerDefinedOfPositiveScaleLaw I P) :
+private theorem proportional_binomial_expansion (L : InterpretationLaws I P) (S : PowerDefinedOfPositiveScaleLaw I P) :
     ReductionHoldsForAllExponents I P "x"
       rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCaseWithCompatibleScale.conditions
       rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCaseWithCompatibleScale.body
@@ -235,10 +235,10 @@ end
 
 theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCaseWithCompatibleScale_holds_real :
     rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCaseWithCompatibleScale.HoldsForAllExponents .real :=
-  proportionalBinomialExpansion .real .real
+  proportional_binomial_expansion .real .real
 
 theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCaseWithCompatibleScale_holds_complex :
     rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCaseWithCompatibleScale.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) (proportionalBinomialExpansion .complex .complex)
+  .of_off_all_cuts (by decide) (proportional_binomial_expansion .complex .complex)
 
 end OSR.Rubi
