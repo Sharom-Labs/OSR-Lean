@@ -178,7 +178,7 @@ def sharedLogChartSample (stationary reciprocal : Bool) (s : String) : ℂ :=
   if s = "m" then 1/2 else if s = "c" then (if reciprocal then 4 else 1/4)
   else if s = "f" ∧ stationary then -1 else if s = "g" ∧ stationary then 0 else 1
 
-private theorem sharedLogChartSampleDomains (reciprocal : Bool) :
+private theorem shared_log_chart_sample_domains (reciprocal : Bool) :
     let z := fun x : ℂ => if reciprocal then (4*x)⁻¹ else x/4
     ∀ᶠ x : ℂ in 𝓝 1, x ∈ Complex.slitPlane ∧ 1+x^2 ∈ Complex.slitPlane ∧
       1+z x ∈ Complex.slitPlane ∧ 1-z x ∈ Complex.slitPlane := by
@@ -205,7 +205,7 @@ theorem rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearI
         (Function.update env "x" x) (undefinedOnBranchCutsOf R.body R.offCutComplex) := by
   constructor
   · norm_num [rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnMovingLogChart, sharedLogChartSample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers]
-  · filter_upwards [sharedLogChartSampleDomains false] with x ⟨hx, hQ, hp, hq⟩
+  · filter_upwards [shared_log_chart_sample_domains false] with x ⟨hx, hQ, hp, hq⟩
     norm_num [rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnMovingLogChart, rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsWithoutSelectionConditions, rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByParts, sharedLogChartSample, HasValueOffCuts,
       undefinedOnBranchCutsOf, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex,
       PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
@@ -221,7 +221,7 @@ theorem rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearI
         (Function.update env "x" x) (undefinedOnBranchCutsOf R.body R.offCutComplex) := by
   constructor
   · norm_num [rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnStationaryLogChart, sharedLogChartSample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers]
-  · filter_upwards [sharedLogChartSampleDomains false] with x ⟨hx, hQ, hp, hq⟩
+  · filter_upwards [shared_log_chart_sample_domains false] with x ⟨hx, hQ, hp, hq⟩
     norm_num [rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnStationaryLogChart, rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsWithoutSelectionConditions, rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByParts, sharedLogChartSample, HasValueOffCuts,
       undefinedOnBranchCutsOf, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex,
       PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
@@ -237,7 +237,7 @@ theorem rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearI
         (Function.update env "x" x) (undefinedOnBranchCutsOf R.body R.offCutComplex) := by
   constructor
   · norm_num [rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnMovingLogChart, sharedLogChartSample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers]
-  · filter_upwards [sharedLogChartSampleDomains true] with x ⟨hx, hQ, hp, hq⟩
+  · filter_upwards [shared_log_chart_sample_domains true] with x ⟨hx, hQ, hp, hq⟩
     norm_num [rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnMovingLogChart, rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsWithoutSelectionConditions, rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByParts, sharedLogChartSample, HasValueOffCuts,
       undefinedOnBranchCutsOf, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex,
       PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
@@ -253,7 +253,7 @@ theorem rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearI
         (Function.update env "x" x) (undefinedOnBranchCutsOf R.body R.offCutComplex) := by
   constructor
   · norm_num [rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnStationaryLogChart, sharedLogChartSample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers]
-  · filter_upwards [sharedLogChartSampleDomains true] with x ⟨hx, hQ, hp, hq⟩
+  · filter_upwards [shared_log_chart_sample_domains true] with x ⟨hx, hQ, hp, hq⟩
     norm_num [rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnStationaryLogChart, rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsWithoutSelectionConditions, rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByParts, sharedLogChartSample, HasValueOffCuts,
       undefinedOnBranchCutsOf, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex,
       PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
@@ -269,7 +269,7 @@ theorem rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTi
         (Function.update env "x" x) (undefinedOnBranchCutsOf R.body R.offCutComplex) := by
   constructor
   · norm_num [rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnMovingLogChart, sharedLogChartSample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers]
-  · filter_upwards [sharedLogChartSampleDomains false] with x ⟨hx, hQ, hp, hq⟩
+  · filter_upwards [shared_log_chart_sample_domains false] with x ⟨hx, hQ, hp, hq⟩
     norm_num [rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnMovingLogChart, rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsWithoutSelectionConditions, rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByParts, sharedLogChartSample, HasValueOffCuts,
       undefinedOnBranchCutsOf, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex,
       PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
@@ -285,7 +285,7 @@ theorem rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTi
         (Function.update env "x" x) (undefinedOnBranchCutsOf R.body R.offCutComplex) := by
   constructor
   · norm_num [rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnStationaryLogChart, sharedLogChartSample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers]
-  · filter_upwards [sharedLogChartSampleDomains false] with x ⟨hx, hQ, hp, hq⟩
+  · filter_upwards [shared_log_chart_sample_domains false] with x ⟨hx, hQ, hp, hq⟩
     norm_num [rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnStationaryLogChart, rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsWithoutSelectionConditions, rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByParts, sharedLogChartSample, HasValueOffCuts,
       undefinedOnBranchCutsOf, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex,
       PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
@@ -301,7 +301,7 @@ theorem rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTi
         (Function.update env "x" x) (undefinedOnBranchCutsOf R.body R.offCutComplex) := by
   constructor
   · norm_num [rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnMovingLogChart, sharedLogChartSample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers]
-  · filter_upwards [sharedLogChartSampleDomains true] with x ⟨hx, hQ, hp, hq⟩
+  · filter_upwards [shared_log_chart_sample_domains true] with x ⟨hx, hQ, hp, hq⟩
     norm_num [rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnMovingLogChart, rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsWithoutSelectionConditions, rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByParts, sharedLogChartSample, HasValueOffCuts,
       undefinedOnBranchCutsOf, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex,
       PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
@@ -317,7 +317,7 @@ theorem rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTi
         (Function.update env "x" x) (undefinedOnBranchCutsOf R.body R.offCutComplex) := by
   constructor
   · norm_num [rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnStationaryLogChart, sharedLogChartSample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers]
-  · filter_upwards [sharedLogChartSampleDomains true] with x ⟨hx, hQ, hp, hq⟩
+  · filter_upwards [shared_log_chart_sample_domains true] with x ⟨hx, hQ, hp, hq⟩
     norm_num [rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnStationaryLogChart, rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsWithoutSelectionConditions, rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByParts, sharedLogChartSample, HasValueOffCuts,
       undefinedOnBranchCutsOf, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex,
       PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
