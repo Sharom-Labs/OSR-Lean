@@ -1,13 +1,9 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsRules023To025OfBinomialAndTrinomialByExpansion
-public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPowersOfBinomial
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.Toolkit.LocallyConstantFactor
 import OSR.Toolkit.SubstitutionDomain
-import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

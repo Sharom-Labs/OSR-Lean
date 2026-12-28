@@ -1,12 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_04_01.ProofsRules002To015OfPowerOfXPowerSumByReduction
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_01_04_01.StatedRules001To015
+import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.FractionalPower.RealCounterexample
-import OSR.SymbolicDerivative.IntervalBounds
-import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.LiteralSubstitution
-import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

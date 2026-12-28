@@ -1,10 +1,12 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_03_06.ProofsRules010To024OfThreeBinomialPowersAndXPowerBySubstitution
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedRules003To036
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.RootSubstitution
 
 @[expose] public section
 noncomputable section
@@ -19,9 +21,9 @@ def rubi01_01_03_06Rule010XPowerTimesThreeBinomialPowersSubstitutionWithRational
   { rubi01_01_03_06Rule010XPowerTimesThreeBinomialPowersSubstitution with
     id := "integration.rubi01_01_03_06Rule010XPowerTimesThreeBinomialPowersSubstitutionWithRationalDenominator"
     legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:38"
-    conditions := [.int (.var "n"),
-      .rat (.var "m"),
-      .ne (.var "g") (.int 0)] }
+    conditions := [.rat (.var "m"),
+    .int (.var "n"),
+    .ne (.var "g") (.int 0)] }
 
 noncomputable def rubi01_01_03_06Rule010XPowerTimesThreeBinomialPowersSubstitutionWithRationalDenominator.heads : List HeadSemantics := rubi01_01_03_06Rule010XPowerTimesThreeBinomialPowersSubstitution.heads
 

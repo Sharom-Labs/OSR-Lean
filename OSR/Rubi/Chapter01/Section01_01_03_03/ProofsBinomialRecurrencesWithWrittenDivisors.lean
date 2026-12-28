@@ -4,12 +4,8 @@ public import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRule007TwoBinomialPowe
 public import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRules015To018OfBinomialByReduction
 public import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRules021To027ByExpansion
 import Mathlib.Data.String.Basic
-import OSR.Decide
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.ReductionFormula
-import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

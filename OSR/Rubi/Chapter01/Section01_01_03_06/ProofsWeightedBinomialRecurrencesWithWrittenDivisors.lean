@@ -2,18 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_06.ProofsRules026To039OfXPower
 import Mathlib.Data.String.Basic
-import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.IntegrationFindings
-import OSR.Rubi.Chapter01.Section01_01_03_06.Lemmas
-import OSR.Toolkit.Algebraic
-import OSR.Toolkit.BinomialPowerRecurrences
-import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.PowerSuccSubstitution
-import OSR.Toolkit.ProportionalFactors
-import OSR.Toolkit.ReductionRules
-import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section
