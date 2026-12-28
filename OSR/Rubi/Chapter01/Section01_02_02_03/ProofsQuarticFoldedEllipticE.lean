@@ -10,7 +10,10 @@ import OSR.Toolkit.EllipticReal
 @[expose] public section
 noncomputable section
 
-/-! # Real folded elliptic E of a quartic, including its double root -/
+/-! # Real folded elliptic E of a quartic, including its double root
+
+The folded amplitude stays within the real Legendre domain under the stated sign guards.
+-/
 
 namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Filter Topology
