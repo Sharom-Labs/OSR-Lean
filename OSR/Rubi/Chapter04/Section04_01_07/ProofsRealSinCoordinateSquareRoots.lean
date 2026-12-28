@@ -3,12 +3,11 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedOffCutSubstitution
 import Mathlib.Analysis.Real.Pi.Bounds
-import OSR.Toolkit.LocallyConstantBases
-import OSR.Toolkit.ExcludedPoints
-import OSR.Toolkit.SubstitutionRule
+import OSR.Rubi.Chapter04.Section04_01_07.ProofsRule028TanPowerTimesPowerOfQuadraticBinomialInSinSubstitutionAwayFromBranchCuts
 import OSR.Rubi.Chapter04.Section04_01_07.ProofsRules017To020OfPowerOfQuadraticBinomialInSinBySubstitution
 import OSR.Rubi.Chapter04.Section04_01_07.ProofsRules024To025OfCosPowerAndPowerOfQuadraticBinomialInSinBySubstitution
-import OSR.Rubi.Chapter04.Section04_01_07.ProofsRule028TanPowerTimesPowerOfQuadraticBinomialInSinSubstitutionAwayFromBranchCuts
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

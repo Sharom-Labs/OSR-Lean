@@ -3,17 +3,11 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedRules006To068
+import Mathlib.Analysis.Real.Pi.Bounds
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.FreeFactor
-import OSR.Toolkit.RealRule
-import OSR.Toolkit.RealTrigRule
 import OSR.Toolkit.SubstitutionRule
-import OSR.Toolkit.TanCarry
-import OSR.Toolkit.TrigExcluded
-
-import OSR.Toolkit.MonomialCarry
-import Mathlib.Analysis.Real.Pi.Bounds
+import OSR.Toolkit.TrigCarry
 
 @[expose] public section
 noncomputable section

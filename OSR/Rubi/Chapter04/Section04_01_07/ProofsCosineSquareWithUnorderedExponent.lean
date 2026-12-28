@@ -3,8 +3,8 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedRules001To076
 public import OSR.Toolkit.LinearCombination
-import OSR.FractionalPower.PrincipalValues.Transfer
 import Mathlib.Analysis.Real.Pi.Bounds
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RealRule
 import OSR.Toolkit.ReductionFormula
 
