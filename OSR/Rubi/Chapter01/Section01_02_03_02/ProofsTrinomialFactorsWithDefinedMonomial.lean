@@ -37,9 +37,9 @@ def rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefin
   { rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting with
     id := "integration.rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial"
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p:7"
-    conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    conditions := [.int (.fn "k" (.args [(.var "m")])),
+      .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
       .ne (.var "d") (.int 0),
-      .int (.fn "k" (.args [(.var "m")])),
       .or (.nint (.var "n")) (.or (.int (.var "m")) (.gt (.var "d") (.int 0)))] }
 
 private theorem rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial_holds_of_laws (L : InterpretationLaws I P)
@@ -68,9 +68,9 @@ def rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewritingWithDefinedMonomial 
   { rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewriting with
     id := "integration.rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewritingWithDefinedMonomial"
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p.m:9"
-    conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    conditions := [.int (.fn "k" (.args [(.var "m")])),
+      .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
       .ne (.var "d") (.int 0),
-      .int (.fn "k" (.args [(.var "m")])),
       .or (.nint (.var "n")) (.or (.int (.var "m")) (.gt (.var "d") (.int 0)))] }
 
 private theorem rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewritingWithDefinedMonomial_holds_of_laws (L : InterpretationLaws I P)
@@ -99,9 +99,9 @@ def rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewritingWithDefinedMonomial 
   { rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewriting with
     id := "integration.rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewritingWithDefinedMonomial"
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p:21"
-    conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    conditions := [.int (.fn "k" (.args [(.var "m")])),
+      .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
       .ne (.var "d") (.int 0),
-      .int (.fn "k" (.args [(.var "m")])),
       .or (.nint (.var "n")) (.or (.int (.var "m")) (.gt (.var "d") (.int 0)))] }
 
 private theorem rubi01_02_03_02Rule031XPowerTimesTrinomialPowerRewritingWithDefinedMonomial_holds_of_laws (L : InterpretationLaws I P)
@@ -130,9 +130,9 @@ def rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewritingWithDefinedMonomial 
   { rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewriting with
     id := "integration.rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewritingWithDefinedMonomial"
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p:23"
-    conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    conditions := [.int (.fn "k" (.args [(.var "m")])),
+      .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
       .ne (.var "d") (.int 0),
-      .int (.fn "k" (.args [(.var "m")])),
       .or (.nint (.var "n")) (.or (.int (.var "m")) (.gt (.var "d") (.int 0)))] }
 
 private theorem rubi01_02_03_02Rule033XPowerTimesTrinomialPowerRewritingWithDefinedMonomial_holds_of_laws (L : InterpretationLaws I P)

@@ -37,8 +37,8 @@ def rubi01_01_03_04Rule007XPowerTimesTwoBinomialPowersRewritingWithDefinedMonomi
   { rubi01_01_03_04Rule007XPowerTimesTwoBinomialPowersRewriting with
     id := "integration.rubi01_01_03_04Rule007XPowerTimesTwoBinomialPowersRewritingWithDefinedMonomial"
     legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:12"
-    conditions := [.ne (.var "e") (.int 0),
-      .int (.fn "k" (.args [(.var "m")])),
+    conditions := [.int (.fn "k" (.args [(.var "m")])),
+      .ne (.var "e") (.int 0),
       .or (.nint (.var "n")) (.or (.int (.var "m")) (.gt (.var "e") (.int 0)))] }
 
 private theorem rubi01_01_03_04Rule007XPowerTimesTwoBinomialPowersRewritingWithDefinedMonomial_holds_of_laws (L : InterpretationLaws I P)
@@ -67,8 +67,8 @@ def rubi01_01_03_04Rule061XPowerTimesTwoBinomialPowersRewritingWithDefinedMonomi
   { rubi01_01_03_04Rule061XPowerTimesTwoBinomialPowersRewriting with
     id := "integration.rubi01_01_03_04Rule061XPowerTimesTwoBinomialPowersRewritingWithDefinedMonomial"
     legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:54"
-    conditions := [.ne (.var "e") (.int 0),
-      .int (.fn "k" (.args [(.var "m")])),
+    conditions := [.int (.fn "k" (.args [(.var "m")])),
+      .ne (.var "e") (.int 0),
       .or (.nint (.var "n")) (.or (.int (.var "m")) (.gt (.var "e") (.int 0)))] }
 
 private theorem rubi01_01_03_04Rule061XPowerTimesTwoBinomialPowersRewritingWithDefinedMonomial_holds_of_laws (L : InterpretationLaws I P)
@@ -97,8 +97,8 @@ def rubi01_01_03_04Rule064XPowerTimesTwoBinomialPowersRewritingWithDefinedMonomi
   { rubi01_01_03_04Rule064XPowerTimesTwoBinomialPowersRewriting with
     id := "integration.rubi01_01_03_04Rule064XPowerTimesTwoBinomialPowersRewritingWithDefinedMonomial"
     legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:56"
-    conditions := [.ne (.var "e") (.int 0),
-      .int (.fn "k" (.args [(.var "m")])),
+    conditions := [.int (.fn "k" (.args [(.var "m")])),
+      .ne (.var "e") (.int 0),
       .or (.nint (.var "n")) (.or (.int (.var "m")) (.gt (.var "e") (.int 0)))] }
 
 private theorem rubi01_01_03_04Rule064XPowerTimesTwoBinomialPowersRewritingWithDefinedMonomial_holds_of_laws (L : InterpretationLaws I P)

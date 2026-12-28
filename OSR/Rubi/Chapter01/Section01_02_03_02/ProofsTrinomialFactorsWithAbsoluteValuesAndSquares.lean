@@ -209,10 +209,10 @@ def rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewritingWithInteg
   { rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewriting with
     id := "integration.rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewritingWithIntegralDoubledOrder"
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p:4"
-    conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    conditions := [.int (.fn "k" (.args [(.var "p")])),
+      .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
       .eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
       .int (.app2 .mul (.int 2) (.var "p")),
-      .int (.fn "k" (.args [(.var "p")])),
       .ne (.var "c") (.int 0)] }
 
 noncomputable def rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewritingWithIntegralDoubledOrder.heads : List HeadSemantics :=
@@ -228,7 +228,7 @@ private theorem rubi01_02_03_02Version4_16Rule004XPowerTimesTrinomialPowerRewrit
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "n2"
       = n2, env "p" = p at *
   generalize I.ext.fn "k" [p] = K at *
-  obtain ⟨rfl, hc⟩ := hc
+  obtain ⟨hk, rfl, hc⟩ := hc
   have hx : P.powDefined x n := by grind
   have hx2 := L.pow_two_mul hx
   have hx3 := L.powDefined_two_mul hx
