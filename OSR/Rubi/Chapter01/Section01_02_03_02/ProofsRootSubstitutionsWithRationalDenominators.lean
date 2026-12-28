@@ -23,8 +23,8 @@ def rubi01_02_03_02Rule011XPowerTimesTrinomialPowerSubstitutionWithRationalDenom
   { rubi01_02_03_02Rule011XPowerTimesTrinomialPowerSubstitution with
     id := "integration.rubi01_02_03_02Rule011XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator"
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p:32"
-    conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .rat (.var "m"),
+    conditions := [.rat (.var "m"),
+    .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .int (.var "n"),
     .ne (.var "d") (.int 0)] }
 
@@ -36,12 +36,12 @@ private theorem rubi01_02_03_02Rule011XPowerTimesTrinomialPowerSubstitutionWithR
       rubi01_02_03_02Rule011XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator.integrals rubi01_02_03_02Rule011XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator.substs :=
   substitutionHoldsForAllExponents_root K A D (.inr (.inl ⟨"d", by decide, by decide, fun _ hc => env_ne_zero_of_condition_ne_zero
   (hc _ (List.mem_of_getElem? (i := 3) rfl)), rfl, rfl⟩)) (by decide) (fun _ hc => (hc _
-  (List.mem_of_getElem? (i := 1) rfl)).2)
+  (List.mem_of_getElem? (i := 0) rfl)).2)
     fun env hc q v y w r => .mul_right (.root_pow K r) (.pow (.app2 _ (.app2 _ (.var rfl)
     (.mul_pow_integer_parameter_of_scaled_root_substitution K r (env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 3) rfl))) (hc _
     (List.mem_of_getElem? (i := 2) rfl)))) (.mul_pow_two_mul_of_scaled_root_substitution K r (env_ne_zero_of_condition_ne_zero (hc _
     (List.mem_of_getElem? (i := 3) rfl))) (hc _ (List.mem_of_getElem? (i := 2) rfl)) (hc _
-    (List.mem_of_getElem? (i := 0) rfl)))) (.var rfl) (by decide))
+    (List.mem_of_getElem? (i := 1) rfl)))) (.var rfl) (by decide))
 
 theorem rubi01_02_03_02Rule011XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule011XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator.heads rubi01_02_03_02Rule011XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule011XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator.heads, Heads.denominator], fun E hE => rubi01_02_03_02Rule011XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator_holds_of_laws (PowerDerivativeLaws.realWithHeads E)
@@ -69,8 +69,8 @@ def rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithRationalDenom
   { rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitution with
     id := "integration.rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator"
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p:38"
-    conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .rat (.var "n")] }
+    conditions := [.rat (.var "n"),
+    .eq (.var "n2") (.app2 .mul (.int 2) (.var "n"))] }
 
 noncomputable def rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator.heads : List HeadSemantics := [Heads.denominator]
 
@@ -79,10 +79,10 @@ private theorem rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithR
     SubstitutionHoldsForAllExponents I P rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator.x rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator.conditions rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator.body rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator.result
       rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator.integrals rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator.substs :=
   substitutionHoldsForAllExponents_root K A D (.inl ⟨rfl, rfl⟩) (by decide) (fun _ hc => (hc _
-  (List.mem_of_getElem? (i := 1) rfl)).2)
+  (List.mem_of_getElem? (i := 0) rfl)).2)
     fun env hc q v y w r => .mul_right (.any_power_of_root_substitution K L r) (.pow (.app2 _ (.app2 _ (.var rfl) (.app2
     _ (.var rfl) (.root_pow K r))) (.app2 _ (.var rfl) (.any_power_of_root_substitution L r (r.evalWithPowers_two_mul_denominator_mul_variable (hc _
-    (List.mem_of_getElem? (i := 0) rfl)))))) (.var rfl) (by decide))
+    (List.mem_of_getElem? (i := 1) rfl)))))) (.var rfl) (by decide))
 
 theorem rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator.heads rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator.heads, Heads.denominator], fun E hE => rubi01_02_03_02Rule030XPowerTimesTrinomialPowerSubstitutionWithRationalDenominator_holds_of_laws (PowerDerivativeLaws.realWithHeads E)

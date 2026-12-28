@@ -273,6 +273,7 @@ example :
 def rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors : CalculusRule :=
   { rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerate with
     id := "integration.rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionNondegenerateWithWrittenDivisors"
+    legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:16"
     conditions := [.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1)))) (.int 1)) (.int 0),
     .or (.int (.var "n")) (.gt (.var "e") (.int 0)),
     .ne (.var "a") (.int 0),
