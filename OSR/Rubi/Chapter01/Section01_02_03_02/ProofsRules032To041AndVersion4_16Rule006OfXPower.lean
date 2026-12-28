@@ -169,6 +169,49 @@ theorem rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewriting_holds_real : 
 
 theorem rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewriting_holds_complex : rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewriting.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewriting_holds_of_laws InterpretationLaws.complex
 
+/-- The monomial may have any order; only the outer power must split. -/
+def rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewritingWithIntegralOuterPower : CalculusRule :=
+  { rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewriting with
+    id := "integration.rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewritingWithIntegralOuterPower"
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p:26"
+    conditions := [.eq (.var "mn") (.app2 .mul (.int (-1)) (.var "n")), .int (.var "p")] }
+
+private theorem rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewritingWithIntegralOuterPower_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewritingWithIntegralOuterPower.conditions rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewritingWithIntegralOuterPower.body rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewritingWithIntegralOuterPower.result rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewritingWithIntegralOuterPower.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewritingWithIntegralOuterPower, rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.cast_neg,
+    Int.cast_one, Int.cast_ofNat, Int.cast_zero] at hc hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b, env "mn" = mn, env "c" = c, env "n" = n,
+      env "p" = p at *
+  obtain ⟨rfl, ⟨k, rfl⟩⟩ := hc
+  obtain ⟨hm, ⟨hNeg, hPos⟩, hA⟩ := hF
+  have hInv := L.shift (v := x) (e := -1 * n) (r := (P.pow x n)⁻¹) (-1) 0 hPos rfl
+    (by push_cast; ring) (by simp only [zpow_neg, zpow_one, zpow_zero, mul_one])
+  have hSq := L.shift (v := x) (e := 2 * n) (r := P.pow x n ^ 2) 2 0 hPos rfl
+    (by push_cast; ring) (by simp only [zpow_ofNat, zpow_zero, pow_zero, mul_one])
+  have hShift := L.pow_eq_of_two_exponent_integer_shift (v := x) (e := m + -1 * n * (k : 𝕜))
+    (r := P.pow x m * (P.pow x n ^ k)⁻¹) 1 (-k) 0 hm hPos rfl (by push_cast; ring)
+    (by simp only [zpow_neg, zpow_one, zpow_zero, mul_one])
+  simp only [hInv.2, hSq.2, hShift.2] at hA ⊢
+  have hA0 := L.pow.ne_zero _ _ hA
+  have hT := L.alg.ne_zero _ _ hPos
+  generalize P.pow x n = T at *
+  have hRel : b + a * T + c * T ^ 2 = T * (a + b * T⁻¹ + c * T) := by
+    field_simp; ring
+  refine ⟨⟨hShift.1, ⟨hPos, hSq.1⟩, L.pow.int_defined _ k (hRel ▸ mul_ne_zero hT hA0)⟩, ?_⟩
+  rw [hRel, L.pow.pow_int, L.pow.pow_int, mul_zpow]
+  field_simp [zpow_ne_zero k hT]
+
+theorem rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewritingWithIntegralOuterPower_holds_real :
+    rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewritingWithIntegralOuterPower.HoldsForAllExponents .real :=
+  rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewritingWithIntegralOuterPower_holds_of_laws InterpretationLaws.real
+
+theorem rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewritingWithIntegralOuterPower_holds_complex :
+    rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewritingWithIntegralOuterPower.HoldsForAllExponents .complex :=
+  .of_off_all_cuts (by decide) (rubi01_02_03_02Rule037XPowerTimesPowerOfXPowerSumRewritingWithIntegralOuterPower_holds_of_laws InterpretationLaws.complex)
+
 /-- RUBI 1.2.3.2 #39, with b^2 - 4 a c ≥ 0. -/
 def rubi01_02_03_02Rule034XPowerOverTrinomialExpansionNondegenerate : CalculusRule where
   id := "integration.rubi01_02_03_02Rule034XPowerOverTrinomialExpansionNondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p:39"
