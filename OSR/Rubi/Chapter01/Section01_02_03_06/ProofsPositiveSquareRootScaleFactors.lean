@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_06.StatedLocallyConstantFactor
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.LocallyConstantSlope
+import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.RealRule
 
@@ -34,7 +35,7 @@ def rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewritingAtPos
     id := "integration.rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewritingAtPositiveScale"
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p:13"
     conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-      .gt (.var "d") (.int 0), .nint (.var "m")] }
+      .defined (.app1 .ln (.var "d")), .nint (.var "m")] }
 
 noncomputable def rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewritingAtPositiveScale.heads : List HeadSemantics := rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewriting.heads
 
@@ -47,10 +48,12 @@ theorem rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewritingA
   slope_values [rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewritingAtPositiveScale] at hc ⊢
   simp only [AllIntegrandsDefined, and_true]
   slope_values [rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewriting] at hc ⊢
+  obtain ⟨hn, hd, hm⟩ := hc
+  have hd := exprValue_pos_of_ln_defined_real hd
+  slope_values [rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewriting] at hd
   generalize env "d" = d, env "m" = m, env "n" = n, env "n2" = n2 at *
-  obtain ⟨rfl, hd, hm⟩ := hc
+  subst n2
   refine ⟨d ^ m, .of_forall fun x hF => ?_⟩
-  change 0 < d at hd
   simp only [realWithHeads_pow_defined_iff, realWithHeads_pow_eq, root_two_eq_sqrt_withHeadInterpretation,
     root_two_defined_iff_nonneg_withHeadInterpretation] at hF ⊢
   have hy := RealRule.pos_of_not_int (p := m) hm (by tauto : 0 < d * x ∨ d*x ≠ 0 ∧ ∃ k : ℤ, m = k)
@@ -70,7 +73,7 @@ def rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewritingAtPos
     id := "integration.rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewritingAtPositiveScale"
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p:14"
     conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-      .gt (.var "d") (.int 0), .nint (.var "m")] }
+      .defined (.app1 .ln (.var "d")), .nint (.var "m")] }
 
 noncomputable def rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewritingAtPositiveScale.heads : List HeadSemantics := rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewriting.heads
 
@@ -83,10 +86,12 @@ theorem rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewritingA
   slope_values [rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewritingAtPositiveScale] at hc ⊢
   simp only [AllIntegrandsDefined, and_true]
   slope_values [rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewriting] at hc ⊢
+  obtain ⟨hn, hd, hm⟩ := hc
+  have hd := exprValue_pos_of_ln_defined_real hd
+  slope_values [rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewriting] at hd
   generalize env "d" = d, env "m" = m, env "n" = n, env "n2" = n2 at *
-  obtain ⟨rfl, hd, hm⟩ := hc
+  subst n2
   refine ⟨d ^ m, .of_forall fun x hF => ?_⟩
-  change 0 < d at hd
   simp only [realWithHeads_pow_defined_iff, realWithHeads_pow_eq, root_two_eq_sqrt_withHeadInterpretation,
     root_two_defined_iff_nonneg_withHeadInterpretation] at hF ⊢
   have hy := RealRule.pos_of_not_int (p := m) hm (by tauto : 0 < d * x ∨ d*x ≠ 0 ∧ ∃ k : ℤ, m = k)
