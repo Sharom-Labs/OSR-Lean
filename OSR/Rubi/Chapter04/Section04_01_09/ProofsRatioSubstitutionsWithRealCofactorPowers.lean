@@ -6,6 +6,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter04.Section04_01_09.ProofsRatioSubstitutionsWithRealRatioPowers
 import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.PositiveFactor
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
@@ -77,7 +78,7 @@ theorem rubi04_01_09Rule041CotPowerTimesPowerOfTrinomialInSinSubstitutionWithRea
     have vsin : evalWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) (Function.update env "x" v) (.app1 .sin (.app2 .add (.var "d") (.app2
       .mul (.var "e") (.var "x")))) = N.monomial 0 0 1 0 := (congrArg (FieldInterpretation.real.withHeadInterpretation E).sin hφ).trans (by simp [MonomialBases.monomial,
       hc', mul_comm])
-    exact carryRealTrinomialThroughPositiveSquare (k := 2 * jn)
+    exact carry_real_trinomial_through_positive_square (k := 2 * jn)
       (MonomialQuotientValue.congr (PositiveFactor.mono Z K G hz S hT (by decide) hb) (by ring) (by ring) (by ring) (by ring))
       (MonomialQuotientValue.congr (.add_swap (.div_factor_right (.of_equalValues (S.var (by decide))) (.pow K (.add_square S K ⟨trivial,
       Int.cast_one⟩ q1) (S.hasIntegerValue_variable (m := "n") hn (by decide)))) (.div_factor_right (.mul_power_right (m := "n") K
@@ -168,7 +169,7 @@ theorem rubi04_01_09Rule042TanPowerTimesPowerOfTrinomialInCosSubstitutionWithRea
     have vcos : evalWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) (Function.update env "x" v) (.app1 .cos (.app2 .add (.var "d") (.app2
       .mul (.var "e") (.var "x")))) = N.monomial 0 0 1 0 := (congrArg (FieldInterpretation.real.withHeadInterpretation E).cos hφ).trans (by simp [MonomialBases.monomial,
       hc', mul_comm])
-    exact carryRealTrinomialThroughPositiveSquare (k := 2 * jn)
+    exact carry_real_trinomial_through_positive_square (k := 2 * jn)
       (MonomialQuotientValue.congr (PositiveFactor.mono Z K G hz S hT (by decide) hb) (by ring) (by ring) (by ring) (by ring))
       (MonomialQuotientValue.congr (.add_swap (.div_factor_right (.of_equalValues (S.var (by decide))) (.pow K (.add_square S K ⟨trivial,
       Int.cast_one⟩ q1) (S.hasIntegerValue_variable (m := "n") hn (by decide)))) (.div_factor_right (.mul_power_right (m := "n") K
