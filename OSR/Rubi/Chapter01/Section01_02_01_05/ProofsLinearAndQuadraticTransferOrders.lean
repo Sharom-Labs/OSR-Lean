@@ -49,10 +49,10 @@ def rubi01_02_01_05Rule007LinearPowerTimesTwoQuadraticPowersRewritingOnSourcePow
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0)] }
 
-theorem rubi01_02_01_05Rule007LinearPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain_holds_real :
-    ReductionHoldsForAllExponents .real .real "x" rubi01_02_01_05Rule007LinearPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.conditions
+theorem rubi01_02_01_05Rule007LinearPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain_holds_real : rubi01_02_01_05Rule007LinearPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.HoldsForAllExponents .real := by
+  change ReductionHoldsForAllExponents FieldInterpretation.real PowerExtension.real "x" rubi01_02_01_05Rule007LinearPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.conditions
       rubi01_02_01_05Rule007LinearPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.body
-      rubi01_02_01_05Rule007LinearPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.result rubi01_02_01_05Rule007LinearPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.integrals := by
+      rubi01_02_01_05Rule007LinearPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.result rubi01_02_01_05Rule007LinearPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.integrals
   let K := PowerDerivativeLaws.real
   intro env hcs t hF
   simp [rubi01_02_01_05Rule007LinearPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain, rubi01_02_01_05Rule007LinearPowerTimesTwoQuadraticPowersRewritingNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
@@ -84,10 +84,10 @@ def rubi01_02_01_05Rule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPo
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0)] }
 
-theorem rubi01_02_01_05Rule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain_holds_real :
-    ReductionHoldsForAllExponents .real .real "x" rubi01_02_01_05Rule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.conditions
+theorem rubi01_02_01_05Rule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain_holds_real : rubi01_02_01_05Rule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.HoldsForAllExponents .real := by
+  change ReductionHoldsForAllExponents FieldInterpretation.real PowerExtension.real "x" rubi01_02_01_05Rule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.conditions
       rubi01_02_01_05Rule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.body
-      rubi01_02_01_05Rule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.result rubi01_02_01_05Rule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.integrals := by
+      rubi01_02_01_05Rule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.result rubi01_02_01_05Rule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.integrals
   let K := PowerDerivativeLaws.real
   intro env hcs t hF
   simp [rubi01_02_01_05Rule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain, rubi01_02_01_05Rule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
@@ -119,10 +119,10 @@ def rubi01_02_01_05Rule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPo
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0)] }
 
-theorem rubi01_02_01_05Rule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingOnSourcePowerDomain_holds_real :
-    ReductionHoldsForAllExponents .real .real "x" rubi01_02_01_05Rule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingOnSourcePowerDomain.conditions
+theorem rubi01_02_01_05Rule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingOnSourcePowerDomain_holds_real : rubi01_02_01_05Rule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingOnSourcePowerDomain.HoldsForAllExponents .real := by
+  change ReductionHoldsForAllExponents FieldInterpretation.real PowerExtension.real "x" rubi01_02_01_05Rule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingOnSourcePowerDomain.conditions
       rubi01_02_01_05Rule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingOnSourcePowerDomain.body
-      rubi01_02_01_05Rule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingOnSourcePowerDomain.result rubi01_02_01_05Rule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingOnSourcePowerDomain.integrals := by
+      rubi01_02_01_05Rule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingOnSourcePowerDomain.result rubi01_02_01_05Rule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingOnSourcePowerDomain.integrals
   let K := PowerDerivativeLaws.real
   intro env hcs t hF
   simp [rubi01_02_01_05Rule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingOnSourcePowerDomain, rubi01_02_01_05Rule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
@@ -154,10 +154,10 @@ def rubi01_02_01_05Rule010LinearPowerTimesTwoQuadraticBinomialPowersRewritingOnS
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0)] }
 
-theorem rubi01_02_01_05Rule010LinearPowerTimesTwoQuadraticBinomialPowersRewritingOnSourcePowerDomain_holds_real :
-    ReductionHoldsForAllExponents .real .real "x" rubi01_02_01_05Rule010LinearPowerTimesTwoQuadraticBinomialPowersRewritingOnSourcePowerDomain.conditions
+theorem rubi01_02_01_05Rule010LinearPowerTimesTwoQuadraticBinomialPowersRewritingOnSourcePowerDomain_holds_real : rubi01_02_01_05Rule010LinearPowerTimesTwoQuadraticBinomialPowersRewritingOnSourcePowerDomain.HoldsForAllExponents .real := by
+  change ReductionHoldsForAllExponents FieldInterpretation.real PowerExtension.real "x" rubi01_02_01_05Rule010LinearPowerTimesTwoQuadraticBinomialPowersRewritingOnSourcePowerDomain.conditions
       rubi01_02_01_05Rule010LinearPowerTimesTwoQuadraticBinomialPowersRewritingOnSourcePowerDomain.body
-      rubi01_02_01_05Rule010LinearPowerTimesTwoQuadraticBinomialPowersRewritingOnSourcePowerDomain.result rubi01_02_01_05Rule010LinearPowerTimesTwoQuadraticBinomialPowersRewritingOnSourcePowerDomain.integrals := by
+      rubi01_02_01_05Rule010LinearPowerTimesTwoQuadraticBinomialPowersRewritingOnSourcePowerDomain.result rubi01_02_01_05Rule010LinearPowerTimesTwoQuadraticBinomialPowersRewritingOnSourcePowerDomain.integrals
   let K := PowerDerivativeLaws.real
   intro env hcs t hF
   simp [rubi01_02_01_05Rule010LinearPowerTimesTwoQuadraticBinomialPowersRewritingOnSourcePowerDomain, rubi01_02_01_05Rule010LinearPowerTimesTwoQuadraticBinomialPowersRewritingNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
@@ -188,10 +188,10 @@ def rubi01_02_01_05Rule019XPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDom
     .ne (.var "e") (.int 0),
     .ne (.var "f") (.int 0)] }
 
-theorem rubi01_02_01_05Rule019XPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain_holds_real :
-    ReductionHoldsForAllExponents .real .real "x" rubi01_02_01_05Rule019XPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.conditions
+theorem rubi01_02_01_05Rule019XPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain_holds_real : rubi01_02_01_05Rule019XPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.HoldsForAllExponents .real := by
+  change ReductionHoldsForAllExponents FieldInterpretation.real PowerExtension.real "x" rubi01_02_01_05Rule019XPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.conditions
       rubi01_02_01_05Rule019XPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.body
-      rubi01_02_01_05Rule019XPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.result rubi01_02_01_05Rule019XPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.integrals := by
+      rubi01_02_01_05Rule019XPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.result rubi01_02_01_05Rule019XPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain.integrals
   let K := PowerDerivativeLaws.real
   intro env hcs t hF
   simp [rubi01_02_01_05Rule019XPowerTimesTwoQuadraticPowersRewritingOnSourcePowerDomain, rubi01_02_01_05Rule019XPowerTimesTwoQuadraticPowersRewritingNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
@@ -221,10 +221,10 @@ def rubi01_02_01_05Rule020XPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRe
     .ne (.var "e") (.int 0),
     .ne (.var "f") (.int 0)] }
 
-theorem rubi01_02_01_05Rule020XPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain_holds_real :
-    ReductionHoldsForAllExponents .real .real "x" rubi01_02_01_05Rule020XPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.conditions
+theorem rubi01_02_01_05Rule020XPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain_holds_real : rubi01_02_01_05Rule020XPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.HoldsForAllExponents .real := by
+  change ReductionHoldsForAllExponents FieldInterpretation.real PowerExtension.real "x" rubi01_02_01_05Rule020XPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.conditions
       rubi01_02_01_05Rule020XPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.body
-      rubi01_02_01_05Rule020XPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.result rubi01_02_01_05Rule020XPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.integrals := by
+      rubi01_02_01_05Rule020XPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.result rubi01_02_01_05Rule020XPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain.integrals
   let K := PowerDerivativeLaws.real
   intro env hcs t hF
   simp [rubi01_02_01_05Rule020XPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingOnSourcePowerDomain, rubi01_02_01_05Rule020XPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewritingNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
