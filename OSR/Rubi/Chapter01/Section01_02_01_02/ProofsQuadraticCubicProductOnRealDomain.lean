@@ -16,9 +16,7 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- Only the two coefficient cancellations and the branches of the shifted powers are needed. -/
-def
-  rubi01_02_01_02Rule059LinearPowerTimesQuadraticPowerRewritingOnRealDomain : CalculusRule := {
-  rubi01_02_01_02Rule059LinearPowerTimesQuadraticPowerRewriting with
+def rubi01_02_01_02Rule059LinearPowerTimesQuadraticPowerRewritingOnRealDomain : CalculusRule := { rubi01_02_01_02Rule059LinearPowerTimesQuadraticPowerRewriting with
   id := "integration.rubi01_02_01_02Rule059LinearPowerTimesQuadraticPowerRewritingOnRealDomain"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:86"
   conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "d")) (.app2 .mul (.var "a") (.var "e"))) (.int 0),

@@ -17,16 +17,13 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- The partial fractions need only their written root and nonzero factors. -/
-def
-  rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficientsAtWrittenRoots : CalculusRule := {
-  rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficients with
+def rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficientsAtWrittenRoots : CalculusRule := { rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficients with
   id := "integration.rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficientsAtWrittenRoots"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p:26"
   conditions := [.ne (.var "c") (.int 0),
     .ne (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2)) (.int 0)] }
 
-theorem
-  rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficientsAtWrittenRoots_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+theorem rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficientsAtWrittenRoots_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
 
       ReductionHoldsForAllExponents I P "x"
       rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficientsAtWrittenRoots.conditions
@@ -87,13 +84,11 @@ theorem
   field_simp
   ring
 
-theorem
-  rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficientsAtWrittenRoots_holds_real :
+theorem rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficientsAtWrittenRoots_holds_real :
   rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficientsAtWrittenRoots.HoldsForAllExponents .real :=
   rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficientsAtWrittenRoots_holds_of_laws InterpretationLaws.real
 
-theorem
-  rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficientsAtWrittenRoots_holds_complex :
+theorem rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficientsAtWrittenRoots_holds_complex :
   rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionAnyCoefficientsAtWrittenRoots.HoldsForAllExponents .complex :=
   holdsForAllExponents_of_turned (by decide) fun δ h0 h1 =>
 

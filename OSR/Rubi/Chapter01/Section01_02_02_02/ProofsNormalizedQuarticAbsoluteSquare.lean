@@ -19,9 +19,7 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- Normalization keeps the sign of the constant square scale. -/
-def
-  rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain : CalculusRule := {
-  rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrected with
+def rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain : CalculusRule := { rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrected with
   id := "integration.rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p:7"
   conditions := [.eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
@@ -32,8 +30,7 @@ def
 
 def rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain.heads : List HeadSemantics := []
 
-theorem
-  rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain_holds_real :
+theorem rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain_holds_real :
   CalculusRule.HoldsForAllExponentsWithHeads
   rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain.heads
   rubi01_02_02_02Version4_16Rule007XPowerTimesQuarticTrinomialPowerRewritingCorrectedOnRealPowerDomain .real := by
