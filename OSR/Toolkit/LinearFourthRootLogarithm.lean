@@ -165,7 +165,7 @@ theorem hasDerivAt_complex_linear_fourth_root_logarithm (h : c * d ^ 2 + 2 * a *
     (h1 : 1 + ((-1 + -1 * c * t ^ 2 * a⁻¹) ^ (4⁻¹ : ℂ) * (1 + -1 * c * d * t * (2 * a * e)⁻¹ + -1 * ((-1 + -1 * c * t ^ 2 * a⁻¹) ^ (4⁻¹ : ℂ)) ^ 2)⁻¹) ^ 2 ∈ Complex.slitPlane)
     (h2 : (1 + -1 * c * d * t * (2 * a * e)⁻¹ + ((-1 + -1 * c * t ^ 2 * a⁻¹) ^ (4⁻¹ : ℂ)) ^ 2 + -1 * (-1 + -1 * c * t ^ 2 * a⁻¹) ^ (4⁻¹ : ℂ)) *
         (1 + -1 * c * d * t * (2 * a * e)⁻¹ + ((-1 + -1 * c * t ^ 2 * a⁻¹) ^ (4⁻¹ : ℂ)) ^ 2 + (-1 + -1 * c * t ^ 2 * a⁻¹) ^ (4⁻¹ : ℂ))⁻¹ ∈ Complex.slitPlane) :
-    HasDerivAt (fun v => (2 * q * e)⁻¹ * Complex.arctan ((-1 + -1 * c * v ^ 2 * a⁻¹) ^ (4⁻¹ : ℂ) *
+    HasDerivAt (fun v => (2 * q * e)⁻¹ * ComplexFunctions.arctan ((-1 + -1 * c * v ^ 2 * a⁻¹) ^ (4⁻¹ : ℂ) *
           (1 + -1 * c * d * v * (2 * a * e)⁻¹ + -1 * ((-1 + -1 * c * v ^ 2 * a⁻¹) ^ (4⁻¹ : ℂ)) ^ 2)⁻¹) +
         (4 * q * e)⁻¹ * Complex.log ((1 + -1 * c * d * v * (2 * a * e)⁻¹ + ((-1 + -1 * c * v ^ 2 * a⁻¹) ^ (4⁻¹ : ℂ)) ^ 2 + -1 * (-1 + -1 * c * v ^ 2 * a⁻¹) ^ (4⁻¹ : ℂ)) *
           (1 + -1 * c * d * v * (2 * a * e)⁻¹ + ((-1 + -1 * c * v ^ 2 * a⁻¹) ^ (4⁻¹ : ℂ)) ^ 2 + (-1 + -1 * c * v ^ 2 * a⁻¹) ^ (4⁻¹ : ℂ))⁻¹))

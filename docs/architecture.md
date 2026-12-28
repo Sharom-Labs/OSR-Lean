@@ -16,7 +16,7 @@
    `Expr.toOpenMathJson` (to export the rule).  No theorem text is parsed, and no JSON
    is maintained beside a theorem.
 4. **Partiality is explicit.**  Lean totalizes (`x / 0 = 0`, `tan` at a pole is
-   `0`, `Complex.arctan I` has a value).  `OSR.Defined` encodes where each
+   `0`, `Complex.log 0` is `0`).  `OSR.Defined` encodes where each
    OpenMath operation is defined.  The certified statement is:
 
    ```

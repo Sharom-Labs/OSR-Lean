@@ -1,12 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_07.ProofsRules007To022OfQuadraticBinomialByExpansion
 public import OSR.Rubi.Chapter01.Section01_02_02_07.StatedRule012
 public import OSR.Rubi.Chapter01.Section01_02_02_07.StatedRules013To016AndUnreleasedRules031To032
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_02_02_07.ProofsRule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansion
-import OSR.Rubi.Chapter01.Section01_02_02_07.ProofsRule016RegularLogarithm
+import OSR.Rubi.Chapter01.Section01_02_02_07.ProofsRule016RegularLogarithm -- shake: keep (the export finds the counterexample of #16 through this import)
 import OSR.Rubi.Chapter01.Section01_02_02_07.ProofsRules013To016OfQuadraticBinomialInClosedForm
 import OSR.Rubi.Chapter01.Section01_02_02_07.ProofsUnreleasedRules031To032OfQuadraticBinomialInClosedForm
 

@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules003To114AndVersion4_16Rules079To080
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedReciprocalRoots
+public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules003To114AndVersion4_16Rules079To080
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.PowerIdentities
 public import OSR.Toolkit.RootSubstitution

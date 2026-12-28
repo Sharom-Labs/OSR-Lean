@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.ProofsRules026To028OfLinearPowerByReduction
 public import OSR.Rubi.Chapter02.Section02_03.ProofsRules032To105AndVersion4_16Rule028OfLinearPowerAndExpOfBinomialInUnevaluated
 public import OSR.Rubi.Chapter02.Section02_03.ProofsRules078To102

@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.Data.Real.Basic
-public import OSR.Toolkit.RubiProvenance
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsHalfPowerExpansionsOffCut
 public import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsRule025OffRootCut

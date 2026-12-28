@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_02_03_06.StatedRules001To022AndUnreleasedRule022AndVersion4_16Rules011To019
 public import OSR.Rubi.Chapter01.Section01_02_03_06.StatedReciprocalFactor
+public import OSR.Rubi.Chapter01.Section01_02_03_06.StatedRules001To022AndUnreleasedRule022AndVersion4_16Rules011To019
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.IntegerLiterals

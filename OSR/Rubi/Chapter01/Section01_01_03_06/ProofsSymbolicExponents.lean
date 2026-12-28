@@ -1,9 +1,9 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedRule009
 public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedRules001To039
 public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedRules003To036
-public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedRule009
 public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedSymbolicExponents
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.PrincipalValues.Transfer

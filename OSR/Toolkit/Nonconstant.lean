@@ -178,13 +178,13 @@ theorem HasDifferentiableInverseOn.arctan_off_log (E : HeadInterpretation ℂ) :
     HasDifferentiableInverseOn (complexAwayFromLogCut E).arctan (complexAwayFromLogCut E).arctanDefined := by
   refine ⟨Complex.tan, fun z hz => ?_⟩
   have h0 : 1 + z ^ 2 ≠ 0 := Complex.slitPlane_ne_zero hz
-  have h1 : Complex.tan (Complex.arctan z) = z :=
-    Complex.tan_arctan (fun h => h0 (by rw [h, Complex.I_sq]; ring))
+  have h1 : Complex.tan (ComplexFunctions.arctan z) = z :=
+    ComplexFunctions.tan_arctan (fun h => h0 (by rw [h, Complex.I_sq]; ring))
       (fun h => h0 (by rw [h, neg_sq, Complex.I_sq]; ring))
   refine ⟨h1, Complex.differentiableAt_tan.2 fun hc => ?_⟩
-  change Complex.cos (Complex.arctan z) = 0 at hc
+  change Complex.cos (ComplexFunctions.arctan z) = 0 at hc
   have h2 : z = 0 := by rw [← h1, Complex.tan, hc, div_zero]
-  rw [h2, show Complex.arctan 0 = 0 by simp [Complex.arctan], Complex.cos_zero] at hc
+  rw [h2, show ComplexFunctions.arctan 0 = 0 by simp [ComplexFunctions.arctan_zero], Complex.cos_zero] at hc
   exact one_ne_zero hc
 
 /-- `arctan(z)` has a value where `1 + z² ≠ 0`. -/

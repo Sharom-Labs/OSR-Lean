@@ -1,9 +1,9 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedQuotientByRoot
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules001To056AndVersion4_16Rules002To052
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules003To057AndUnreleasedRule066AndVersion4_16Rules007To011
-public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedQuotientByRoot
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LocallyConstantFactor
 public import OSR.Toolkit.PowerIdentities

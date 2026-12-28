@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_01_05.ProofsRules002To003OfLinearPowerAndPowerOfLinearInArcsinh
 public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.Transfer

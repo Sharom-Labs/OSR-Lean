@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsComplexExteriorScaledArcsine
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsLinearArcsineOfInverseQuartic
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsSingleArctanOfInverseQuarticTrinomial

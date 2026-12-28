@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules001To026ByRewriting
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer

@@ -6,7 +6,6 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To012OfArctanhOrArccothOfBinomialPowerOrLinearInExp
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.InverseHyperbolicTangent
 
 @[expose] public section

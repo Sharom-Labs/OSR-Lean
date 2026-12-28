@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules001To027WithPowersOfQuadratic
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRule007LinearPowerTimesTwoQuadraticPowersRewriting -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewriting -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting -- shake: keep (proof discovery)
@@ -16,7 +17,6 @@ import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRule033QuadraticBinomialPower
 import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules001To004OfLinearPowerByRewriting -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules024To026OfLinear -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules028To031OfLinearByReduction -- shake: keep (proof discovery)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.WeightedIntegral
 
 @[expose] public section

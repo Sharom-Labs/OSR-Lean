@@ -35,10 +35,10 @@ theorem hasDerivAt_elliptic_single_arctan_quartic {a q r t : ℂ} (ha : a ≠ 0)
     let V := fun x : ℂ => W x / U x
     let K := fun x : ℂ => U x * ComplexFunctions.sqrt (V x) * (ComplexFunctions.sqrt (A x))⁻¹
     let m := 1 - r / q ^ 2
-    ComplexEllipticFDomain (Complex.arctan (q * t)) m ∧
-      HasDerivAt (fun x => q⁻¹ * (K x * complexEllipticF (Complex.arctan (q * x)) m)) (ComplexFunctions.sqrt (A t))⁻¹ t ∧
+    ComplexEllipticFDomain (ComplexFunctions.arctan (q * t)) m ∧
+      HasDerivAt (fun x => q⁻¹ * (K x * complexEllipticF (ComplexFunctions.arctan (q * x)) m)) (ComplexFunctions.sqrt (A t))⁻¹ t ∧
       HasDerivAt (fun x => x * W x / (r * ComplexFunctions.sqrt (A x)) -
-        (q * r)⁻¹ * (K x * complexEllipticE (Complex.arctan (q * x)) m)) (t ^ 2 / ComplexFunctions.sqrt (A t)) t := by
+        (q * r)⁻¹ * (K x * complexEllipticE (ComplexFunctions.arctan (q * x)) m)) (t ^ 2 / ComplexFunctions.sqrt (A t)) t := by
   dsimp only
   let U := fun x : ℂ => 1 + (q * x) ^ 2
   let W := fun x : ℂ => 1 + r * x ^ 2
@@ -61,10 +61,10 @@ theorem hasDerivAt_elliptic_single_arctan_quartic {a q r t : ℂ} (ha : a ≠ 0)
     dsimp only [A, V]
     field_simp [hx]
   have dK := hasDerivAt_complex_scaled_root_quotient ha dU.continuousAt hVc dA.continuousAt hV hA hfac
-  have hs : 1 - m * Complex.sin (Complex.arctan (q * t)) ^ 2 = V t := by
+  have hs : 1 - m * Complex.sin (ComplexFunctions.arctan (q * t)) ^ 2 = V t := by
     rw [sin_sq_complex_arctan hu]
     exact (single_arctan_quartic_radicand (r := r) hq ht).symm
-  have hd : ComplexEllipticFDomain (Complex.arctan (q * t)) m :=
+  have hd : ComplexEllipticFDomain (ComplexFunctions.arctan (q * t)) m :=
     ⟨hs ▸ hV, fun h => False.elim ((div_ne_zero hr (pow_ne_zero 2 hq)) (by dsimp [m] at h; linear_combination -h))⟩
   have da := hasDerivAt_complex_arctan_of_mem_slitPlane dy hu
   have dF := (hasDerivAt_complexEllipticF hd).comp t da

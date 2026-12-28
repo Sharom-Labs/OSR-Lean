@@ -4,8 +4,8 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules017To036WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedVersion4_16Rules025To042WithPowersOfLinear
 public import OSR.Toolkit.LinearCombination
-import OSR.Rubi.Chapter01.Section01_01_01_04.ProofsVersion4_16Rules028To042 -- shake: keep (proof discovery)
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter01.Section01_01_01_04.ProofsVersion4_16Rules028To042 -- shake: keep (proof discovery)
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.SubstitutionDomain
 

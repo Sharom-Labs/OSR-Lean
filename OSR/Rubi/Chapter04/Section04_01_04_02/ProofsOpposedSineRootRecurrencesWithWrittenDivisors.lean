@@ -5,6 +5,8 @@ public import OSR.Rubi.Chapter04.Section04_01_04_02.StatedRules001To014WithPower
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -86,7 +88,7 @@ theorem rubi04_01_04_02Rule010PowerOfLinearInSinTimesQuadraticBinomialInSinOverS
   have L := InterpretationLaws.real
   norm_num [rubi04_01_04_02Rule010PowerOfLinearInSinTimesQuadraticBinomialInSinOverSqrtOfLinearInSinReductionWithWrittenDivisors, rubi04_01_04_02Rule010PowerOfLinearInSinTimesQuadraticBinomialInSinOverSqrtOfLinearInSinReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
     L.pow.pow_two, L.pow.pow_neg_one, FieldInterpretation.real, PowerExtension.real, intValue_real_two,
-    Complex.one_mem_slitPlane]
+    complex_sqrt_one, Complex.one_mem_slitPlane]
 
 theorem rubi04_01_04_02Rule010PowerOfLinearInSinTimesQuadraticBinomialInSinOverSqrtOfLinearInSinReductionWithWrittenDivisors_instance_complex :
     let r := rubi04_01_04_02Rule010PowerOfLinearInSinTimesQuadraticBinomialInSinOverSqrtOfLinearInSinReductionWithWrittenDivisors
@@ -98,7 +100,7 @@ theorem rubi04_01_04_02Rule010PowerOfLinearInSinTimesQuadraticBinomialInSinOverS
   have L := InterpretationLaws.complex
   norm_num [rubi04_01_04_02Rule010PowerOfLinearInSinTimesQuadraticBinomialInSinOverSqrtOfLinearInSinReductionWithWrittenDivisors, rubi04_01_04_02Rule010PowerOfLinearInSinTimesQuadraticBinomialInSinOverSqrtOfLinearInSinReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
     L.pow.pow_two, L.pow.pow_neg_one, FieldInterpretation.complex, PowerExtension.complex, intValue_complex_two,
-    Complex.one_mem_slitPlane]
+    complex_sqrt_one, Complex.one_mem_slitPlane]
 
 /-- The balances and written scalar divisors suffice, without an order bound. -/
 def rubi04_01_04_02Rule009PowerOfLinearInSinTimesQuadraticInSinOverSqrtOfLinearInSinReductionWithWrittenDivisors : CalculusRule := { rubi04_01_04_02Rule009PowerOfLinearInSinTimesQuadraticInSinOverSqrtOfLinearInSinReduction with
@@ -167,7 +169,7 @@ theorem rubi04_01_04_02Rule009PowerOfLinearInSinTimesQuadraticInSinOverSqrtOfLin
   have L := InterpretationLaws.real
   norm_num [rubi04_01_04_02Rule009PowerOfLinearInSinTimesQuadraticInSinOverSqrtOfLinearInSinReductionWithWrittenDivisors, rubi04_01_04_02Rule009PowerOfLinearInSinTimesQuadraticInSinOverSqrtOfLinearInSinReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
     L.pow.pow_two, L.pow.pow_neg_one, FieldInterpretation.real, PowerExtension.real, intValue_real_two,
-    Complex.one_mem_slitPlane]
+    complex_sqrt_one, Complex.one_mem_slitPlane]
 
 theorem rubi04_01_04_02Rule009PowerOfLinearInSinTimesQuadraticInSinOverSqrtOfLinearInSinReductionWithWrittenDivisors_instance_complex :
     let r := rubi04_01_04_02Rule009PowerOfLinearInSinTimesQuadraticInSinOverSqrtOfLinearInSinReductionWithWrittenDivisors
@@ -179,6 +181,6 @@ theorem rubi04_01_04_02Rule009PowerOfLinearInSinTimesQuadraticInSinOverSqrtOfLin
   have L := InterpretationLaws.complex
   norm_num [rubi04_01_04_02Rule009PowerOfLinearInSinTimesQuadraticInSinOverSqrtOfLinearInSinReductionWithWrittenDivisors, rubi04_01_04_02Rule009PowerOfLinearInSinTimesQuadraticInSinOverSqrtOfLinearInSinReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
     L.pow.pow_two, L.pow.pow_neg_one, FieldInterpretation.complex, PowerExtension.complex, intValue_complex_two,
-    Complex.one_mem_slitPlane]
+    complex_sqrt_one, Complex.one_mem_slitPlane]
 
 end OSR.Rubi

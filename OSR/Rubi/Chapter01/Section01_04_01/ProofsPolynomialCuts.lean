@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules006To080
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedPolynomialAbsoluteValues
+public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules006To080
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocallyConstantPowers

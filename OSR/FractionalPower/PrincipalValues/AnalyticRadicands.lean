@@ -113,7 +113,7 @@ theorem analyticAt_inverse_function {o : UnaryOperation} {z : ℂ}
       (ArccoshDerivativeLaws.complex.arccosh w hw (by
         rw [neg_add_eq_sub]; exact Complex.slitPlane_ne_zero hw)).differentiableAt
 
-theorem analyticAt_arctan {z : ℂ} (h : 1 + z ^ 2 ∈ Complex.slitPlane) : AnalyticAt ℂ Complex.arctan z :=
+theorem analyticAt_arctan {z : ℂ} (h : 1 + z ^ 2 ∈ Complex.slitPlane) : AnalyticAt ℂ ComplexFunctions.arctan z :=
   DifferentiableOn.analyticAt (s := {w : ℂ | 1 + w ^ 2 ∈ Complex.slitPlane})
     (fun w hw => (hasDerivAt_arctan_comp_of_mem_slitPlane (hasDerivAt_id w) hw).differentiableAt.differentiableWithinAt)
     ((Complex.isOpen_slitPlane.preimage (by fun_prop : Continuous fun w : ℂ => 1 + w ^ 2)).mem_nhds h)
@@ -139,15 +139,19 @@ theorem analyticAt_of_hasValueOffCuts (hx : x ∈ V) (env : String → ℂ) (t :
   | app1 o a ih =>
     intro h hd
     simp only [Expr.isAnalyticIn, Bool.or_eq_true, Bool.not_eq_true', List.contains_eq_mem, decide_eq_false_iff_not, Bool.and_eq_true] at h
-    rcases h with h | ⟨ho, h⟩
-    · exact const _ h
-    · have quotient {g k : ℂ → ℂ} (hg : AnalyticAt ℂ g t) (hk : AnalyticAt ℂ k t) (h0 : k t ≠ 0) :
+    by_cases hxa : x ∈ a.varList
+    swap
+    · exact const _ hxa
+    · replace h := h.resolve_left (by simp [hxa])
+      obtain ⟨ho, h⟩ := h
+      have hva := varies a hxa
+      have quotient {g k : ℂ → ℂ} (hg : AnalyticAt ℂ g t) (hk : AnalyticAt ℂ k t) (h0 : k t ≠ 0) :
           AnalyticAt ℂ (fun v => g v / k v) t := hg.div hk h0
       have inverse {g : ℂ → ℂ} (o : UnaryOperation) (ho : o = .arctanh ∨ o = .arcsin ∨ o = .arccos ∨ o = .arcsinh ∨ o = .arccosh)
           (h : FieldInterpretation.complex.fnDefined o (g t)) (hg : AnalyticAt ℂ g t) :
           AnalyticAt ℂ (fun v => FieldInterpretation.complex.fn o (g v)) t :=
         AnalyticAt.comp (analyticAt_inverse_function ho h) hg
-      cases o <;> simp only [UnaryOperation.isAnalyticWhereDefined, Bool.false_eq_true] at ho <;> simp only [HasValueOffCuts] at hd
+      cases o <;> simp only [UnaryOperation.isAnalyticWhereDefined, Bool.false_eq_true] at ho <;> simp only [HasValueOffCuts, hva] at hd
       · exact (ih h hd).neg
       · exact Complex.analyticAt_sin.comp (ih h hd)
       · exact Complex.analyticAt_cos.comp (ih h hd)
@@ -156,7 +160,7 @@ theorem analyticAt_of_hasValueOffCuts (hx : x ∈ V) (env : String → ℂ) (t :
         | (have hf := ih h (hd.mono fun _ h => h.1)
            have h0 := hd.self_of_nhds.2
            first
-             | exact AnalyticAt.comp (g := Complex.arctan) (analyticAt_arctan h0) hf
+             | exact AnalyticAt.comp (g := ComplexFunctions.arctan) (analyticAt_arctan h0) hf
              | exact inverse .arctanh (by simp) h0 hf
              | exact inverse .arcsin (by simp) h0 hf
              | exact inverse .arccos (by simp) h0 hf

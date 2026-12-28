@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_01.ProofsRules002To015OfLinearPower
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
 

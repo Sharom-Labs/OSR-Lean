@@ -5,7 +5,6 @@ public import OSR.Rubi.Chapter03.Section03_04.StatedRules002To040
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowerOfPower
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.EulerShiftCovers
@@ -14,8 +13,6 @@ import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.PositivePointsOfFunctions
 import OSR.Toolkit.PositivePointsOfInverseFunctions
 import OSR.Toolkit.PowerVariable
-import OSR.Toolkit.QuotientByRootOverBinomial
-import OSR.Toolkit.RootsOfMonomials
 import OSR.Toolkit.SubstitutionDomain
 
 /-!

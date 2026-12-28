@@ -5,8 +5,8 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_03_04.Lemmas.Provenance
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules027To038OfXPowerTimesBinomialTimesPower
 import OSR.Decide
-import OSR.Toolkit.IntegerLiterals -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.IntegerLiterals -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.TrinomialDerivatives
 import OSR.Toolkit.WeakerConditions

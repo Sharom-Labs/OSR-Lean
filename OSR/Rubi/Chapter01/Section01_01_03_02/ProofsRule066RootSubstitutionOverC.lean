@@ -5,7 +5,6 @@ public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersio
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.Refutations
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules019To022OfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules027To030OfXPowerByReduction -- shake: keep (proof discovery)

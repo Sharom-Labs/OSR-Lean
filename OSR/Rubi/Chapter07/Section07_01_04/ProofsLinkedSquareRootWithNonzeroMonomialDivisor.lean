@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter07.Section07_01_04.StatedRules001To030
 import OSR.FractionalPower.Functions
 import OSR.FractionalPower.InverseFunctions

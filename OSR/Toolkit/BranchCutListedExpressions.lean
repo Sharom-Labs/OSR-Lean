@@ -132,7 +132,7 @@ theorem hasDerivAt_quotient_of_mem_slitPlane {F : ℂ → ℂ} {ε : ℂ} (hF : 
 
 /-- The derivative of `arctan` off its cut, in the form of the listed expression `1 + 1 * u²`. -/
 theorem hasDerivAt_complex_arctan_one_add_one_mul_sq (u : ℂ) (h : 1 + 1 * u ^ 2 ∈ Complex.slitPlane) :
-    HasDerivAt Complex.arctan (1 + 1 * u ^ 2)⁻¹ u := by
+    HasDerivAt ComplexFunctions.arctan (1 + 1 * u ^ 2)⁻¹ u := by
   rw [one_mul] at h ⊢
   exact (ArctanDerivativeLaws.complex_away_from_log_cut .none).arctan u h
 

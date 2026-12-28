@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter07.Section07_05_02.StatedRules037To038AndUnreleasedRules035To036
 public import OSR.Rubi.Chapter07.Section07_05_02.StatedRules033To036
+public import OSR.Rubi.Chapter07.Section07_05_02.StatedRules037To038AndUnreleasedRules035To036
 public import OSR.Toolkit.InverseHyperbolicSecantParts
 public import OSR.Toolkit.InverseSineFunctions
 public import OSR.Toolkit.OffCutThin

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_03.ProofsRules009To010OfPowerOfLinearInSin
 public import OSR.Rubi.Chapter04.Section04_01_01_03.ProofsRules011To013OfPowerOfLinearInSin
 import OSR.FractionalPower.PrincipalValues.Transfer

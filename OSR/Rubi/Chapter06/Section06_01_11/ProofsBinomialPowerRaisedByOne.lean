@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_01_11.ProofsRule014XPowerTimesBinomialPowerTimesCoshReduction
 public import OSR.Rubi.Chapter06.Section06_01_11.ProofsRules012To013OfXPowerAndBinomialPower
 import OSR.FractionalPower.PrincipalValues.Transfer

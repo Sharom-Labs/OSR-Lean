@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_02.StatedRules001To025
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRule021SecPowerTimesTanPowerReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRule022SecPowerTimesTanPowerReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRule023SecPowerTimesTanPowerReduction -- shake: keep (proof discovery)
@@ -15,7 +16,6 @@ import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules013To016OfTanPowerByRewr
 import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules017To018OfSecPowerAndTanPower -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules019To020OfSecPowerAndTanPower -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules025To034ByReduction -- shake: keep (proof discovery)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

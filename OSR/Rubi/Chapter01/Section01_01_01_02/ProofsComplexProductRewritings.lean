@@ -1,10 +1,9 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
-import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsVersion4_16Rules010To023OfTwoLinearPowers -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsVersion4_16Rules010To023OfTwoLinearPowers -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

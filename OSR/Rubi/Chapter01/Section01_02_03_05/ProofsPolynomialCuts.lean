@@ -1,8 +1,9 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
-public import OSR.Rubi.Chapter01.Section01_02_03_05.StatedRules001To022
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_05.StatedPolynomialAbsoluteValues
+public import OSR.Rubi.Chapter01.Section01_02_03_05.StatedRules001To022
 public import OSR.Toolkit.CutResultLaws
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseTangentSubstitution
@@ -117,17 +118,6 @@ theorem rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReduction_holds_off_a
     obtain ⟨A, φ, A', h1, h2, h3, h4, h5, h6⟩ := rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReduction_result_hasDerivAt_integrand (InterpretationLaws.complex_away_from_log_cut E) (hE isPolynomial (by simp [rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReduction.heads]) _ rfl) (hE polynomialCoefficient (by simp [rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReduction.heads]) _ rfl) (hE polynomialDegree (by simp [rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReduction.heads]) _ rfl) (IsLogarithmOn.complex_away_from_log_cut E) (fun u hu => hu)
       env hc t hF.self_of_nhds.1 (hF.self_of_nhds.2 _ (.head _))
     exact ⟨A, φ, A', h1, h2, h3, h4 _ (List.mem_singleton_self _), h5, h6 _ (List.mem_singleton_self _)⟩
-
-open OSR.Calculus in
-/-- `rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReduction`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReduction.withConstantsOffCut with id := "integration.rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionWithConstantsOffCut" }
-
-/-- The heads of `rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionWithConstantsOffCut`. -/
-noncomputable def rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReduction.heads
-
-theorem rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReduction.heads] <;> decide) rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReduction_holds_off_all_cuts
 
 theorem rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionCorrected_result_hasDerivAt_integrand {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
     (hP : I.ext.GivesMeaning isPolynomial.sym isPolynomialMeaning)

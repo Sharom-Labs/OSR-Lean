@@ -174,7 +174,8 @@ theorem sameReading_and_sameBodies {L : List (String × String)} (e : Expr) : e.
     refine ⟨?_, fun x hx => by constructor <;> rfl⟩
     constructor <;> first
       | (intro V hV
-         cases o <;> simp only [Expr.withFactors, HasValueOffCuts, ArgumentsHaveValuesOffCuts, a1.value, a1.hasValue V hV] <;> rfl)
+         have hv := variesWith_withFactors hV a
+         cases o <;> simp only [Expr.withFactors, HasValueOffCuts, ArgumentsHaveValuesOffCuts, hv, a1.value, a1.hasValue V hV] <;> rfl)
       | (cases o <;> simp only [Expr.withFactors, evalWithPowers, evalArgumentsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
            eval, evalArguments, Defined, DefinedArguments, a1.value, a1.defined, a1.value₁, a1.defined₁] <;> rfl)
   | app2 o a b iha ihb =>

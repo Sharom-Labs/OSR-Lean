@@ -3,7 +3,6 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules059To083WithPowersOfLinear
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutListedExpressions

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsRules048To121OfXPowerAndQuadraticBinomialPowerByRewriting
 import OSR.Toolkit.ConstantFactor
 import OSR.Toolkit.RealRootSigns

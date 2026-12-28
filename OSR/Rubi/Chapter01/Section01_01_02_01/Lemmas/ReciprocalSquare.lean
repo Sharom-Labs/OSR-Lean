@@ -265,8 +265,18 @@ theorem pos_and_pos_of_div_pos {a b : ℝ} (h : 0 < a * b⁻¹) (hab : 0 < a ∨
   · exact h
   · rcases hab with h' | h' <;> linarith [h.1, h.2]
 
-theorem not_continuousAt_arctan_two_mul_I : ¬ ContinuousAt Complex.arctan (2 * Complex.I) := by
+private theorem arctan_eventually_eq : ∀ᶠ z : ℂ in 𝓝 (2 * Complex.I), ComplexFunctions.arctan z = Complex.arctan z := by
+  have h : ∀ᶠ z : ℂ in 𝓝 (2 * Complex.I), 1 < z.im :=
+    Complex.continuous_im.continuousAt.eventually (lt_mem_nhds (by simp))
+  filter_upwards [h] with z hz
+  by_cases hr : z.re = 0
+  · rw [show z = z.im * Complex.I by apply Complex.ext <;> simp [hr]]
+    exact ComplexFunctions.arctan_eq_on_upper_cut hz
+  · exact ComplexFunctions.arctan_eq_of_re_ne_zero_or (.inl hr)
+
+theorem not_continuousAt_arctan_two_mul_I : ¬ ContinuousAt ComplexFunctions.arctan (2 * Complex.I) := by
   intro h
+  replace h : ContinuousAt Complex.arctan (2 * Complex.I) := h.congr arctan_eventually_eq
   refine not_continuousAt_comp_log_of_jump (fun _ l => -Complex.I / 2 * (l - Real.log 3)) (by fun_prop) ?_ ?_
   · intro h
     have := congrArg Complex.re h
@@ -390,7 +400,7 @@ theorem hasDerivAt_arctan_of_quadratic {a b c f' t : ℂ} {f : ℂ → ℂ} (a0 
     (e : ∀ v, a * (1 + f v ^ 2) = a + b * v ^ 2) (hf : HasDerivAt f f' t) (hc : c * f' = a⁻¹)
     (h : ∀ᶠ v in 𝓝 t, 1 + b * v ^ 2 * a⁻¹ ∈ Complex.slitPlane) :
     (∀ᶠ v in 𝓝 t, 1 + f v ^ 2 ∈ Complex.slitPlane) ∧
-      HasDerivAt (fun v => c * Complex.arctan (f v)) (a + b * t ^ 2)⁻¹ t := by
+      HasDerivAt (fun v => c * ComplexFunctions.arctan (f v)) (a + b * t ^ 2)⁻¹ t := by
   have h1 : ∀ v, 1 + b * v ^ 2 * a⁻¹ = 1 + f v ^ 2 := fun v => by
     have := e v
     field_simp

@@ -1,13 +1,12 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter02.Section02_03.ProofsRules078To102
 public import OSR.Rubi.Chapter02.Section02_03.ProofsLocallyConstantFactor
+public import OSR.Rubi.Chapter02.Section02_03.ProofsRules078To102
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules101To104WithFunctionFactor
 public import OSR.Toolkit.ArbitraryFactor
 public import OSR.Toolkit.WithoutHeads
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
-import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 

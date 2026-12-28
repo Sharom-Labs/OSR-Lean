@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.LiteralPowers
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter03.Section03_05.ProofsRules035To040AndUnreleasedRules041To043OfLogOfFunctionByParts
 public import OSR.Rubi.Chapter03.Section03_05.ProofsRules031To039OfLogOfFunctionByReduction
+public import OSR.Rubi.Chapter03.Section03_05.ProofsRules035To040AndUnreleasedRules041To043OfLogOfFunctionByParts
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules004To044AndUnreleasedRules041To043
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt

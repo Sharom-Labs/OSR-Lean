@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.ProofsRule077XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReduction
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules069To079WithPowersOfXAndQuadraticBinomialByReduction
 import OSR.FractionalPower.PrincipalValues.Transfer

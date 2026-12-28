@@ -1,11 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansion
 public import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule023OfLinearPowerAndPowerOfLinearInLogOfXPowerAndXByExpansion
 public import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule025OfBinomialPowerAndPowerOfLinearInLogOfXPowerAndXByExpansion
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.NonzeroLinears
 
 /-!
 # Reductions with the conditions on the denominators only
@@ -28,14 +27,13 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 
 /-- Rubi 4.17.3.0 3.1.4 #14, with the conditions on its denominators only: only `d ≠ 0` is left. -/
 def rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions : CalculusRule := { rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerate with
-  id := rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerate.id ++ "DenominatorConditions"
+  id := "integration.rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions"
+  legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:9"
   description := "Rubi 4.17.3.0 3.1.4 #14, with the conditions on its denominators only"
   conditions := [.ne (.var "d") (.int 0)] }
 
 theorem rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
-    (lc : LogDerivativeLaws I) (al : PowerAlgebraLaws I P)
-    (ord : (∀ a, I.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
-      ∀ a, I.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0) :
+    (al : PowerAlgebraLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions.conditions
       rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions.body rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions.result
       rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions.integrals := by
@@ -48,7 +46,6 @@ theorem rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpa
   have hn1 := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
-  have hbc0 := lc.ln_ne _ hbc.self_of_nhds
   have hbd0 := K.ne_zero _ _ hbd.self_of_nhds
   have hbe0 := K.ne_zero _ _ hbe.self_of_nhds
   have hbf0 := K.ne_zero_of_ne_zero_or_powDefined_neg_one hbf.self_of_nhds
@@ -79,18 +76,17 @@ theorem rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpa
   grind
 
 theorem rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions_holds_real : rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions.HoldsForAllExponents .real :=
-  rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real LogDerivativeLaws.real PowerAlgebraLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
+  rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real PowerAlgebraLaws.real
 
 /-- Rubi 4.17.3.0 3.1.4 #23, with the conditions on its denominators only: only `d ≠ 0` is left. -/
 def rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions : CalculusRule := { rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerate with
-  id := rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerate.id ++ "DenominatorConditions"
+  id := "integration.rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions"
+  legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:17"
   description := "Rubi 4.17.3.0 3.1.4 #23, with the conditions on its denominators only"
   conditions := [.ne (.var "d") (.int 0)] }
 
 theorem rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
-    (lc : LogDerivativeLaws I)
-    (ord : (∀ a, I.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
-      ∀ a, I.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0) :
+    :
     ReductionHoldsForAllExponents I P "x" rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.conditions
       rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.body rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.result
       rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.integrals := by
@@ -103,7 +99,6 @@ theorem rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpans
   have hn1 := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
-  have hbc0 := lc.ln_ne _ hbc.self_of_nhds
   have hbd0 := K.ne_zero _ _ hbd.self_of_nhds
   have hbe0 := K.ne_zero_of_ne_zero_or_powDefined_neg_one hbe.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (d + e * x) (q + 1) :=
@@ -126,19 +121,17 @@ theorem rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpans
   grind
 
 theorem rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions_holds_real : rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.HoldsForAllExponents .real :=
-  rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real LogDerivativeLaws.real
-    Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
+  rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
 
 /-- Rubi 4.17.3.0 3.1.4 #25, with the conditions on its denominators only: only `d ≠ 0` is left. -/
 def rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions : CalculusRule := { rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerate with
-  id := rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerate.id ++ "DenominatorConditions"
+  id := "integration.rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions"
+  legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:18"
   description := "Rubi 4.17.3.0 3.1.4 #25, with the conditions on its denominators only"
   conditions := [.ne (.var "d") (.int 0)] }
 
 theorem rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
-    (lc : LogDerivativeLaws I)
-    (ord : (∀ a, I.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
-      ∀ a, I.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0) :
+    :
     ReductionHoldsForAllExponents I P "x" rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.conditions
       rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.body rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.result
       rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.integrals := by
@@ -152,7 +145,6 @@ theorem rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpa
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hbc0 := K.ne_zero _ _ hbc.self_of_nhds
-  have hbd0 := lc.ln_ne _ hbd.self_of_nhds
   have hbe0 := K.ne_zero _ _ hbe.self_of_nhds
   have hbf0 := K.ne_zero_of_ne_zero_or_powDefined_neg_one hbf.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (d + e * P.pow x r) (q + 1) :=
@@ -183,7 +175,67 @@ theorem rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpa
   grind
 
 theorem rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions_holds_real : rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.HoldsForAllExponents .real :=
-  rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real LogDerivativeLaws.real
-    Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
+  rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
+
+/-- The logarithm is taken at the stationary value −1, and the log weight has order −1/2. -/
+def expansionLogSample (s : String) : ℂ :=
+  if s = "c" then -1 else if s = "b" ∨ s = "n" then 0
+  else if s = "p" ∨ s = "q" then -(1 / 2) else if s = "m" then 1 / 2 else 1
+
+private theorem expansionLogSample_near : ∀ᶠ x : ℂ in 𝓝 1,
+    x ∈ Complex.slitPlane ∧ 1 + x ∈ Complex.slitPlane := by
+  have hX : ∀ᶠ x : ℂ in 𝓝 1, x ∈ Complex.slitPlane := Complex.isOpen_slitPlane.mem_nhds (by simp)
+  have hD : ∀ᶠ x : ℂ in 𝓝 1, 1 + x ∈ Complex.slitPlane :=
+    (show ContinuousAt (fun x : ℂ => 1 + x) 1 by fun_prop)
+      (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+  exact hX.and hD
+
+theorem rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions_holds_complex : rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions.HoldsForAllExponents .complex :=
+  .of_off_all_cuts (by decide) <|
+    rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex PowerAlgebraLaws.complex
+
+theorem rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions_instance_complex :
+    (∀ c ∈ rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions.conditions, ConditionHoldsWithPrincipalValues FieldInterpretation.complex PowerExtension.complex .complex expansionLogSample c) ∧
+    ∀ᶠ x : ℂ in 𝓝 1, HasValueOffCuts FieldInterpretation.complex PowerExtension.complex .complex
+      rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions.varyingVariables (Function.update expansionLogSample "x" x) rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions.body := by
+  refine ⟨?_, ?_⟩
+  · norm_num [rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions, rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerate, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, expansionLogSample]
+  · filter_upwards [expansionLogSample_near] with x ⟨hx, hd⟩
+    norm_num [rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerateDenominatorConditions, rubi03_01_04Rule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansionNondegenerate, expansionLogSample,
+      HasValueOffCuts, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex, PrincipalDomain.complex,
+      CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList, Expr.closed,
+      Complex.cpow_zero, Complex.cpow_one, hx, hd, Complex.slitPlane_ne_zero hx, Complex.slitPlane_ne_zero hd]
+
+theorem rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions_holds_complex : rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.HoldsForAllExponents .complex :=
+  .of_off_all_cuts (by decide) <|
+    rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions_instance_complex :
+    (∀ c ∈ rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.conditions, ConditionHoldsWithPrincipalValues FieldInterpretation.complex PowerExtension.complex .complex expansionLogSample c) ∧
+    ∀ᶠ x : ℂ in 𝓝 1, HasValueOffCuts FieldInterpretation.complex PowerExtension.complex .complex
+      rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.varyingVariables (Function.update expansionLogSample "x" x) rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.body := by
+  refine ⟨?_, ?_⟩
+  · norm_num [rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions, rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerate, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, expansionLogSample]
+  · filter_upwards [expansionLogSample_near] with x ⟨hx, hd⟩
+    norm_num [rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions, rubi03_01_04Rule023LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerate, expansionLogSample,
+      HasValueOffCuts, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex, PrincipalDomain.complex,
+      CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList, Expr.closed,
+      Complex.cpow_zero, Complex.cpow_one, hx, hd, Complex.slitPlane_ne_zero hx, Complex.slitPlane_ne_zero hd]
+
+theorem rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions_holds_complex : rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.HoldsForAllExponents .complex :=
+  .of_off_all_cuts (by decide) <|
+    rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+theorem rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions_instance_complex :
+    (∀ c ∈ rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.conditions, ConditionHoldsWithPrincipalValues FieldInterpretation.complex PowerExtension.complex .complex expansionLogSample c) ∧
+    ∀ᶠ x : ℂ in 𝓝 1, HasValueOffCuts FieldInterpretation.complex PowerExtension.complex .complex
+      rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.varyingVariables (Function.update expansionLogSample "x" x) rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions.body := by
+  refine ⟨?_, ?_⟩
+  · norm_num [rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions, rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerate, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, expansionLogSample]
+  · filter_upwards [expansionLogSample_near] with x ⟨hx, hd⟩
+    norm_num [rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerateDenominatorConditions, rubi03_01_04Rule025BinomialPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionNondegenerate, expansionLogSample,
+      HasValueOffCuts, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex, PrincipalDomain.complex,
+      CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList, Expr.closed,
+      Complex.cpow_zero, Complex.cpow_one, hx, hd, Complex.slitPlane_ne_zero hx, Complex.slitPlane_ne_zero hd]
 
 end OSR.Rubi

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_03.ProofsRules005To007OfLinearInClosedForm
 public import OSR.Toolkit.BranchCutLogarithm
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv

@@ -3,10 +3,6 @@ module
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules001To027ByExpansion
 import Mathlib.Tactic.TypeStar
 
-public import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules001To027ByExpansion
-public import OSR.FractionalPower.WithExt
-import Mathlib.Tactic.TypeStar
-
 @[expose] public section
 noncomputable section
 

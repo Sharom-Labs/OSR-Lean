@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter09.Section09_03.StatedRules009To068
 public import OSR.Rubi.Chapter09.Section09_03.StatedLocallyConstantFactor
+public import OSR.Rubi.Chapter09.Section09_03.StatedRules009To068
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer

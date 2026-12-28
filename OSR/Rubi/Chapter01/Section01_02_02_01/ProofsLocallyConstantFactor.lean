@@ -1,9 +1,9 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules002To042AndVersion4_16Rules001To004
-public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRule007
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedLocallyConstantFactor
+public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRule007
+public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules002To042AndVersion4_16Rules001To004
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.PowerIdentities
 import Mathlib.Data.String.Basic

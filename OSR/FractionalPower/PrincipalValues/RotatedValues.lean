@@ -31,11 +31,11 @@ theorem rotated_value_and_domain (hδ : 0 < δ)
     (evalWithPowers J Q ϱ e = evalWithPowers J Q ρ e * rotation δ (w.val σ)) ∧
     (evalArgumentsWithPowers J Q ϱ e = evalArgumentsWithPowers J Q ρ e) ∧
     ((∀ q ∈ e.branchedParts, RotatesOff E true δ V ex ω ρ q) →
-      (HasValueOffCuts J Q .complex V ρ e → DefinedWithPowers J Q ϱ e) ∧
-      (ArgumentsHaveValuesOffCuts J Q .complex V ρ e → DefinedArgumentsWithPowers J Q ϱ e)) ∧
+      (HasValueOffCuts J Q .complexRoots V ρ e → DefinedWithPowers J Q ϱ e) ∧
+      (ArgumentsHaveValuesOffCuts J Q .complexRoots V ρ e → DefinedArgumentsWithPowers J Q ϱ e)) ∧
     ((∀ q ∈ e.branchedParts, IsOffOrStays E V ex ω ρ q) →
-      (DefinedWithPowers J Q ϱ e → HasValueOffCuts J Q .complex V ρ e) ∧
-      (DefinedArgumentsWithPowers J Q ϱ e → ArgumentsHaveValuesOffCuts J Q .complex V ρ e)) := by
+      (DefinedWithPowers J Q ϱ e → HasValueOffCuts J Q .complexRoots V ρ e) ∧
+      (DefinedArgumentsWithPowers J Q ϱ e → ArgumentsHaveValuesOffCuts J Q .complexRoots V ρ e)) := by
   have hr0 : ∀ z : ℂ, z * rotation δ (Weight.val σ []) = z := fun z => by simp [Weight.val, rotation_zero]
   induction e with
   | var s =>
@@ -107,9 +107,11 @@ theorem rotated_value_and_domain (hδ : 0 < δ)
         rw [hr0] at a1
         refine ⟨by rw [hr0]; cases o <;> simp only [evalWithPowers, a1], rfl, fun h => ⟨?_, id⟩, fun h => ⟨?_, id⟩⟩
         · have := (a3 fun q hq => h q (hsub q hq)).1
-          cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, a1] <;> first | exact this | exact fun h => ⟨this h.1, h.2⟩
+          cases hva : a.variesWith V <;> cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, a1, hva] <;>
+            first | exact this | exact fun h => ⟨this h.1, h.2⟩
         · have := (a4 fun q hq => h q (hsub q hq)).1
-          cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, a1] <;> first | exact this | exact fun h => ⟨this h.1, h.2⟩
+          cases hva : a.variesWith V <;> cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, a1, hva] <;>
+            first | exact this | exact fun h => ⟨this h.1, h.2⟩
       · cases hw
   | head s a ih | fn s a ih =>
     intro w hw hq
@@ -132,7 +134,7 @@ theorem rotated_value_and_domain (hδ : 0 < δ)
       obtain ⟨⟨c1, c2⟩, c3, c4⟩ := evalWithPowers_and_definedWithPowers_congr J Q (Expr.bind s x b a) (ρ := ϱ) (ρ' := ρ) fun n hn => by
         have := of_decide_eq_true (List.all_eq_true.1 h2 n hn)
         simp only [rotateParameters, Expr.exponentialBase?, this, hr0]
-      have L := PrincipalValueLaws.complexWithHeads E
+      have L := PrincipalValueLaws.complexRootsWithHeads E
       exact ⟨by rw [hr0]; exact c1, c2, fun _ => ⟨fun h => c3.2 (definedWithPowers_of_hasValueOffCuts L h1 h), id⟩,
         fun _ => ⟨fun h => hasValueOffCuts_of_definedWithPowers L V (c3.1 h), id⟩⟩
     · cases hw
@@ -191,11 +193,11 @@ theorem rotated_value_and_domain (hδ : 0 < δ)
         ⟨(iha hu fun q h => hq q (.inl h)).1, (ihb hv fun q h => hq q (.inr h)).1⟩
       have dom : ∀ {u v : Weight}, a.weight? V ex ω = some u → b.weight? V ex ω = some v →
           ((∀ q, q ∈ a.branchedParts ∨ q ∈ b.branchedParts → RotatesOff E true δ V ex ω ρ q) →
-            (HasValueOffCuts J Q .complex V ρ (.app2 o a b) → DefinedWithPowers J Q ϱ (.app2 o a b)) ∧
-            (ArgumentsHaveValuesOffCuts J Q .complex V ρ (.app2 o a b) → DefinedArgumentsWithPowers J Q ϱ (.app2 o a b))) ∧
+            (HasValueOffCuts J Q .complexRoots V ρ (.app2 o a b) → DefinedWithPowers J Q ϱ (.app2 o a b)) ∧
+            (ArgumentsHaveValuesOffCuts J Q .complexRoots V ρ (.app2 o a b) → DefinedArgumentsWithPowers J Q ϱ (.app2 o a b))) ∧
           ((∀ q, q ∈ a.branchedParts ∨ q ∈ b.branchedParts → IsOffOrStays E V ex ω ρ q) →
-            (DefinedWithPowers J Q ϱ (.app2 o a b) → HasValueOffCuts J Q .complex V ρ (.app2 o a b)) ∧
-            (DefinedArgumentsWithPowers J Q ϱ (.app2 o a b) → ArgumentsHaveValuesOffCuts J Q .complex V ρ (.app2 o a b))) := fun hu hv => by
+            (DefinedWithPowers J Q ϱ (.app2 o a b) → HasValueOffCuts J Q .complexRoots V ρ (.app2 o a b)) ∧
+            (DefinedArgumentsWithPowers J Q ϱ (.app2 o a b) → ArgumentsHaveValuesOffCuts J Q .complexRoots V ρ (.app2 o a b))) := fun hu hv => by
         obtain ⟨-, -, a3, a4⟩ := iha hu fun q h => hq q (.inl h)
         obtain ⟨b1, -, b3, b4⟩ := ihb hv fun q h => hq q (.inr h)
         refine ⟨fun h => ⟨?_, id⟩, fun h => ⟨?_, id⟩⟩
@@ -303,18 +305,18 @@ theorem rotated_value_and_domain (hδ : 0 < δ)
     obtain ⟨a1, -, a3, a4⟩ := iha hu fun q h => hq q (ma q h)
     -- a power with an integer exponent
     have int : ∀ k : ℤ, evalWithPowers J Q ρ p = k → evalWithPowers J Q ϱ p = k → w.val σ = k * u.val σ →
-        (HasValueOffCuts J Q .complex V ρ p ↔ DefinedWithPowers J Q ϱ p) → _ := fun k h1 h2 hwk hp => by
+        (HasValueOffCuts J Q .complexRoots V ρ p ↔ DefinedWithPowers J Q ϱ p) → _ := fun k h1 h2 hwk hp => by
       have hz : evalWithPowers J Q ϱ a = 0 ↔ evalWithPowers J Q ρ a = 0 := by rw [a1]; simp [rotation_ne_zero]
       have hpd : ∀ {z : ℂ}, z ≠ 0 → (Q).powDefined z (k : ℂ) := fun hz => .inr ⟨hz, k, rfl⟩
       have hne : ∀ {z : ℂ}, (Q).powDefined z (k : ℂ) → z ≠ 0 := fun h => h.elim Complex.slitPlane_ne_zero fun h => h.1
       show (evalWithPowers J Q ϱ (.pow a p) = evalWithPowers J Q ρ (.pow a p) * rotation δ (w.val σ)) ∧
         (evalArgumentsWithPowers J Q ϱ (.pow a p) = evalArgumentsWithPowers J Q ρ (.pow a p)) ∧
         ((∀ q ∈ (Expr.pow a p).branchedParts, RotatesOff E true δ V ex ω ρ q) →
-          (HasValueOffCuts J Q .complex V ρ (.pow a p) → DefinedWithPowers J Q ϱ (.pow a p)) ∧
-          (ArgumentsHaveValuesOffCuts J Q .complex V ρ (.pow a p) → DefinedArgumentsWithPowers J Q ϱ (.pow a p))) ∧
+          (HasValueOffCuts J Q .complexRoots V ρ (.pow a p) → DefinedWithPowers J Q ϱ (.pow a p)) ∧
+          (ArgumentsHaveValuesOffCuts J Q .complexRoots V ρ (.pow a p) → DefinedArgumentsWithPowers J Q ϱ (.pow a p))) ∧
         ((∀ q ∈ (Expr.pow a p).branchedParts, IsOffOrStays E V ex ω ρ q) →
-          (DefinedWithPowers J Q ϱ (.pow a p) → HasValueOffCuts J Q .complex V ρ (.pow a p)) ∧
-          (DefinedArgumentsWithPowers J Q ϱ (.pow a p) → ArgumentsHaveValuesOffCuts J Q .complex V ρ (.pow a p)))
+          (DefinedWithPowers J Q ϱ (.pow a p) → HasValueOffCuts J Q .complexRoots V ρ (.pow a p)) ∧
+          (DefinedArgumentsWithPowers J Q ϱ (.pow a p) → ArgumentsHaveValuesOffCuts J Q .complexRoots V ρ (.pow a p)))
       refine ⟨?_, rfl, fun h => ⟨fun hd => ?_, id⟩, fun h => ⟨fun hd => ?_, id⟩⟩
       · change evalWithPowers J Q ϱ a ^ evalWithPowers J Q ϱ p = evalWithPowers J Q ρ a ^ evalWithPowers J Q ρ p * _
         rw [h1, h2, a1, hwk, rotation_int_mul, Complex.cpow_intCast, Complex.cpow_intCast, mul_zpow]

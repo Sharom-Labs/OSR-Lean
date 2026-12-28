@@ -23,22 +23,22 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower OSR.Heads Filter Topology
 
 private theorem cos_complex_arctan {y : ℂ} (hy : 1 + y ^ 2 ∈ Complex.slitPlane) :
-    Complex.cos (Complex.arctan y) = (ComplexFunctions.sqrt (1 + y ^ 2))⁻¹ := by
+    Complex.cos (ComplexFunctions.arctan y) = (ComplexFunctions.sqrt (1 + y ^ 2))⁻¹ := by
   let E := (HeadInterpretation.none : HeadInterpretation ℂ)
   have C := EllipticIntegralDerivativeLaws.complex E
   have h := C.half_arctan y ⟨intValue?_two_complex, Or.inl hy⟩ (Complex.slitPlane_ne_zero hy)
-  change 1 - 2 * Complex.sin (2⁻¹ * Complex.arctan y) ^ 2 = _ at h
-  have hc := Complex.cos_two_mul (2⁻¹ * Complex.arctan y)
-  rw [show (2 : ℂ) * (2⁻¹ * Complex.arctan y) = Complex.arctan y by ring] at hc
+  change 1 - 2 * Complex.sin (2⁻¹ * ComplexFunctions.arctan y) ^ 2 = _ at h
+  have hc := Complex.cos_two_mul (2⁻¹ * ComplexFunctions.arctan y)
+  rw [show (2 : ℂ) * (2⁻¹ * ComplexFunctions.arctan y) = ComplexFunctions.arctan y by ring] at hc
   calc
-    _ = 1 - 2 * Complex.sin (2⁻¹ * Complex.arctan y) ^ 2 := by
-      linear_combination hc + 2 * Complex.sin_sq_add_cos_sq (2⁻¹ * Complex.arctan y)
+    _ = 1 - 2 * Complex.sin (2⁻¹ * ComplexFunctions.arctan y) ^ 2 := by
+      linear_combination hc + 2 * Complex.sin_sq_add_cos_sq (2⁻¹ * ComplexFunctions.arctan y)
     _ = _ := h
 
 /-- The elliptic radicand in the single-angle substitution is rational in `y²`. -/
 theorem sin_sq_complex_arctan {y : ℂ} (hy : 1 + y ^ 2 ∈ Complex.slitPlane) :
-    Complex.sin (Complex.arctan y) ^ 2 = y ^ 2 / (1 + y ^ 2) := by
-  have h := Complex.sin_sq_add_cos_sq (Complex.arctan y)
+    Complex.sin (ComplexFunctions.arctan y) ^ 2 = y ^ 2 / (1 + y ^ 2) := by
+  have h := Complex.sin_sq_add_cos_sq (ComplexFunctions.arctan y)
   rw [cos_complex_arctan hy, inv_pow, SymbolicDerivative.FnC.sqrt_sq] at h
   rw [eq_sub_of_add_eq h]
   field_simp [Complex.slitPlane_ne_zero hy]
@@ -46,7 +46,7 @@ theorem sin_sq_complex_arctan {y : ℂ} (hy : 1 + y ^ 2 ∈ Complex.slitPlane) :
 
 /-- The elliptic radicand in the double-angle substitution is rational in `y²`. -/
 theorem sin_sq_two_mul_complex_arctan {y : ℂ} (hy : 1 + y ^ 2 ∈ Complex.slitPlane) :
-    Complex.sin (2 * Complex.arctan y) ^ 2 = 4 * y ^ 2 / (1 + y ^ 2) ^ 2 := by
+    Complex.sin (2 * ComplexFunctions.arctan y) ^ 2 = 4 * y ^ 2 / (1 + y ^ 2) ^ 2 := by
   rw [Complex.sin_two_mul, mul_pow, mul_pow, sin_sq_complex_arctan hy,
     cos_complex_arctan hy, inv_pow, SymbolicDerivative.FnC.sqrt_sq]
   simp only [div_eq_mul_inv, ← inv_pow]
@@ -55,7 +55,7 @@ theorem sin_sq_two_mul_complex_arctan {y : ℂ} (hy : 1 + y ^ 2 ∈ Complex.slit
 /-- Compose a complex arctangent with any differentiable argument, off the cut. -/
 theorem hasDerivAt_complex_arctan_of_mem_slitPlane {g : ℂ → ℂ} {g' t : ℂ}
     (hg : HasDerivAt g g' t) (ht : 1 + g t ^ 2 ∈ Complex.slitPlane) :
-    HasDerivAt (fun x => Complex.arctan (g x)) ((1 + g t ^ 2)⁻¹ * g') t := by
+    HasDerivAt (fun x => ComplexFunctions.arctan (g x)) ((1 + g t ^ 2)⁻¹ * g') t := by
   let E := (HeadInterpretation.none : HeadInterpretation ℂ)
   have C := EllipticIntegralDerivativeLaws.complex E
   exact (C.arctan (g t) ⟨intValue?_two_complex, Or.inl ht⟩ (Complex.slitPlane_ne_zero ht)).2.comp t hg
@@ -90,10 +90,10 @@ theorem hasDerivAt_elliptic_single_arctan_with_prefactor {y A B V : ℂ → ℂ}
     (hBs : B t ∈ Complex.slitPlane) (hVs : V t ∈ Complex.slitPlane)
     (hv : V t = 1 - m * (y t ^ 2 / (1 + y t ^ 2)))
     (he : ∀ᶠ x in 𝓝 t, A x = (a / c) * (B x * V x) ∧ B x = c * (1 + y x ^ 2)) :
-    ComplexEllipticFDomain (Complex.arctan (y t)) m ∧
+    ComplexEllipticFDomain (ComplexFunctions.arctan (y t)) m ∧
     HasDerivAt (fun x => (ComplexFunctions.sqrt (A x) *
       (ComplexFunctions.sqrt (B x) * ComplexFunctions.sqrt (V x))⁻¹) *
-      complexEllipticE (Complex.arctan (y x)) m)
+      complexEllipticE (ComplexFunctions.arctan (y x)) m)
       (c * y' * ComplexFunctions.sqrt (A t) * (B t * ComplexFunctions.sqrt (B t))⁻¹) t := by
   let κ := fun x => ComplexFunctions.sqrt (A x) *
     (ComplexFunctions.sqrt (B x) * ComplexFunctions.sqrt (V x))⁻¹
@@ -115,9 +115,9 @@ theorem hasDerivAt_elliptic_single_arctan_with_prefactor {y A B V : ℂ → ℂ}
       mul_inv_cancel₀ (mul_ne_zero (Complex.slitPlane_ne_zero hb) (Complex.slitPlane_ne_zero hv)), mul_one]
   have dκ : HasDerivAt κ 0 t := (hasDerivAt_const t (κ t)).congr_of_eventuallyEq
     (eventually_const_of_sq hκ (div_ne_zero ha hc) hsq)
-  have hs : 1 - m * Complex.sin (Complex.arctan (y t)) ^ 2 = V t := by
+  have hs : 1 - m * Complex.sin (ComplexFunctions.arctan (y t)) ^ 2 = V t := by
     rw [sin_sq_complex_arctan hys, hv]
-  have hd : ComplexEllipticFDomain (Complex.arctan (y t)) m := ⟨hs ▸ hVs, fun h => (hm h).elim⟩
+  have hd : ComplexEllipticFDomain (ComplexFunctions.arctan (y t)) m := ⟨hs ▸ hVs, fun h => (hm h).elim⟩
   refine ⟨hd, (dκ.mul ((hasDerivAt_complexEllipticE hd.1).comp t
     (hasDerivAt_complex_arctan_of_mem_slitPlane hy hys))).congr_deriv ?_⟩
   have hU : 1 + y t ^ 2 = B t / c := (eq_div_iff hc).2 (by rw [he.self_of_nhds.2]; ring)
@@ -133,14 +133,14 @@ theorem hasDerivAt_elliptic_double_arctan_with_prefactor {y A V : ℂ → ℂ} {
     (hAs : A t ∈ Complex.slitPlane) (hVs : V t ∈ Complex.slitPlane)
     (hv : V t = 1 - m * (4 * y t ^ 2 / (1 + y t ^ 2) ^ 2))
     (he : ∀ᶠ x in 𝓝 t, A x = k * (1 + y x ^ 2) ^ 2 * V x) :
-    ComplexEllipticFDomain (2 * Complex.arctan (y t)) m ∧
+    ComplexEllipticFDomain (2 * ComplexFunctions.arctan (y t)) m ∧
     HasDerivAt (fun x => ((1 + y x ^ 2) * ComplexFunctions.sqrt (V x) * (ComplexFunctions.sqrt (A x))⁻¹) *
-      complexEllipticF (2 * Complex.arctan (y x)) m) (2 * y' * (ComplexFunctions.sqrt (A t))⁻¹) t ∧
+      complexEllipticF (2 * ComplexFunctions.arctan (y x)) m) (2 * y' * (ComplexFunctions.sqrt (A t))⁻¹) t ∧
     HasDerivAt (fun x => ((1 + y x ^ 2) * ComplexFunctions.sqrt (V x) * (ComplexFunctions.sqrt (A x))⁻¹) *
-      complexEllipticE (2 * Complex.arctan (y x)) m) (2 * y' * V t * (ComplexFunctions.sqrt (A t))⁻¹) t := by
-  have hs : 1 - m * Complex.sin (2 * Complex.arctan (y t)) ^ 2 = V t := by
+      complexEllipticE (2 * ComplexFunctions.arctan (y x)) m) (2 * y' * V t * (ComplexFunctions.sqrt (A t))⁻¹) t := by
+  have hs : 1 - m * Complex.sin (2 * ComplexFunctions.arctan (y t)) ^ 2 = V t := by
     rw [sin_sq_two_mul_complex_arctan hys, hv]
-  have hd : ComplexEllipticFDomain (2 * Complex.arctan (y t)) m := ⟨hs ▸ hVs, fun h => (hm h).elim⟩
+  have hd : ComplexEllipticFDomain (2 * ComplexFunctions.arctan (y t)) m := ⟨hs ▸ hVs, fun h => (hm h).elim⟩
   have h0 := Complex.slitPlane_ne_zero hys
   have hz := sqrt_ne_zero_of_mem_slitPlane hVs
   have du := (hasDerivAt_complex_arctan_of_mem_slitPlane hy hys).const_mul 2
@@ -251,7 +251,7 @@ theorem hasDerivAt_elliptic_double_arctan_quartic {a b c q m t : ℂ} (ha : a �
     let U := fun x : ℂ => 1 + (q * x) ^ 2
     let V := fun x : ℂ => A x / (a * U x ^ 2)
     let K := fun x : ℂ => U x * ComplexFunctions.sqrt (V x) * (ComplexFunctions.sqrt (A x))⁻¹
-    let θ := fun x : ℂ => 2 * Complex.arctan (q * x)
+    let θ := fun x : ℂ => 2 * ComplexFunctions.arctan (q * x)
     ComplexEllipticFDomain (θ t) m ∧
     HasDerivAt (fun x => (2 * q)⁻¹ * (K x * complexEllipticF (θ x) m))
       (ComplexFunctions.sqrt (A t))⁻¹ t ∧

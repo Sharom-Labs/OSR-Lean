@@ -3,12 +3,12 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules055To094OfPowerTimesPowersOfSinOrCosOfBinomial
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule055XPowerTimesPowerOfSinOfBinomialReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule056XPowerTimesPowerOfCosOfBinomialReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule057XPowerTimesPowerOfSinOfBinomialReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule058XPowerTimesPowerOfCosOfBinomialReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules059To070OfXPowerBySubstitution -- shake: keep (proof discovery)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section

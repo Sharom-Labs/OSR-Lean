@@ -12,7 +12,7 @@ public import OSR.Core.Expr
 # Interpretation of OSR expressions
 
 `eval` gives an expression its value in a domain.  Lean's operations are total
-(`x / 0 = 0`, `Real.tan` at a pole is `0`, `Complex.arctan I` has a value), so
+(`x / 0 = 0`, `Real.tan` at a pole is `0`, `Complex.log 0` is `0`), so
 `eval` alone cannot tell a meaningful value from a totalization artifact.
 `Defined` makes the definedness conditions of the OpenMath operations
 explicit; rule statements quantify over it, so a theorem can never certify a
@@ -80,6 +80,11 @@ noncomputable def coth (z : ℂ) : ℂ := Complex.cosh z / Complex.sinh z
 /-- `transc1#arctanh` over ℂ: the principal value `(log (1 + z) - log (1 - z)) / 2`; the fragment
 uses it off its branch cuts, the real half-lines `(-∞, -1]` and `[1, ∞)`. -/
 noncomputable def arctanh (z : ℂ) : ℂ := (Complex.log (1 + z) - Complex.log (1 - z)) / 2
+/-- `transc1#arctan` over ℂ: the principal value `-i arctanh (i z)`, that is
+`(log (1 + i z) - log (1 - i z)) / (2 i)` (DLMF 4.23.26).  It is odd, also on its cuts, the half-lines from `i` and `-i`
+away from `0`.  Mathlib's `Complex.arctan` has the same value except on the lower cut, where it is greater by `π`, and at
+`± i` (`OSR/ComplexArctan.lean`). -/
+noncomputable def arctan (z : ℂ) : ℂ := -Complex.I * arctanh (Complex.I * z)
 /-- `transc1#arcsin` over ℂ: the principal value `-i log (i z + sqrt (1 - z²))`, used off its branch
 cuts `(-∞, -1]` and `[1, ∞)` (where `1 - z²` is off the negative reals). -/
 noncomputable def arcsin (z : ℂ) : ℂ := -Complex.I * Complex.log (Complex.I * z + sqrt (1 - z ^ 2))
@@ -202,7 +207,7 @@ noncomputable def FieldInterpretation.complex : FieldInterpretation ℂ where
   sin := Complex.sin
   cos := Complex.cos
   tan := Complex.tan
-  arctan := Complex.arctan
+  arctan := ComplexFunctions.arctan
   exp := Complex.exp
   ln := Complex.log
   pi := (Real.pi : ℂ)

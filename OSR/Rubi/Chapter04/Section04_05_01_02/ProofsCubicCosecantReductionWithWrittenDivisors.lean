@@ -4,7 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To016WithPowersOfCscAndLinearInCsc
 public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.LinearCombinationOfIntegrals
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section

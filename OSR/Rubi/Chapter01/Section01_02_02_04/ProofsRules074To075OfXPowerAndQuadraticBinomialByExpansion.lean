@@ -1,7 +1,12 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules073To084OfXPowerTimesQuarticPowerOverQuadraticBinomial
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.RadicandsFromConditions
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
 import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.PowerSplit
 
@@ -223,16 +228,29 @@ theorem rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomi
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion.heads], fun E _ =>
     rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex⟩
 
-open OSR.Calculus in
-/-- `rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion.withConstantsOffCut with id := "integration.rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithConstantsOffCut" }
-
-/-- The heads of `rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithConstantsOffCut`. -/
-noncomputable def rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion.heads
-
-theorem rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion.heads]) rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion_holds_off_all_cuts
+theorem rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion.heads rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion .complex := by
+  refine holdsForAllExponentsWithHeads_of_turned_of_radicands [(.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 4))))]
+    (by decide) rfl rfl rfl rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion_holds_off_all_cuts.1 ?_ fun E _ δ h0 h1 =>
+      rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)
+        (root_defined_of_pow_defined_of_not_int_turned E δ)
+  intro E _ env hc v hv e he
+  simp only [List.mem_singleton] at he
+  subst e
+  have hp := hc (.nint (.var "p")) (by exact List.mem_cons_self) |>.2
+  change ¬ (∃ k : ℤ, intValue? (env "p") = some k) at hp
+  have hn : ¬ ∃ k : ℤ, env "p" = k := fun ⟨k, h⟩ => hp ⟨k, (intValue?_eq_some_iff _ _).2 h⟩
+  change HasValueOffCuts _ _ .complex _ _ (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) ∧ _
+  simp only [HasValueOffCuts, evalWithPowers, Expr.closed, Expr.variesWith, Expr.varList,
+    CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, rubi01_02_02_04Rule074XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion,
+    List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.any_cons, List.any_nil,
+    List.contains_cons, List.contains_nil, String.reduceEq, beq_self_eq_true, Bool.or_true, Bool.false_or, Bool.true_or, true_and, and_true,
+    Function.update_self, Function.update_of_ne (by decide : "p" ≠ "x")] at hv ⊢
+  have hpow := hv.1.2.2
+  rcases hpow with ⟨hf, _⟩ | hpow
+  · cases hf
+  change _ ∈ Complex.slitPlane ∨ _ at hpow
+  exact ⟨hv.1.2.1, hpow.resolve_right (fun h => hn h.2)⟩
 
 end
 

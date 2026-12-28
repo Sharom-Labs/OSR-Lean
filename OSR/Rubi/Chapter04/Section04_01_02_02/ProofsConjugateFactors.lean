@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules001To016WithPowersOfCosAndLinearInSin
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRule006CosPowerTimesSinPowerTimesLinearInSinExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRule016CosPowerTimesTwoPowersOfLinearInSinClosedForm -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRule023CosPowerTimesPowerOfLinearInSinTimesLinearInSinReduction -- shake: keep (proof discovery)
@@ -14,7 +15,6 @@ import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules007To008OfCosPower -- sh
 import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules012To014OfCosPowerAndTwoPowersOfLinearInSin -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules017To018OfCosPowerAndTwoPowersOfLinearInSinByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules019To022OfCosPower -- shake: keep (proof discovery)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

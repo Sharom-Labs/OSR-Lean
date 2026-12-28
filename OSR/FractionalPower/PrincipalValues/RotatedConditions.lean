@@ -112,13 +112,13 @@ theorem rotatesOff_of_strict {V : List String} {ρ : String → ℂ} {q : Expr} 
 /-! ## Conditions -/
 
 theorem conditionHoldsWithPowers_rotated (hδ : 0 < δ) : ∀ c : Condition, c.hasWeight ex ω = true →
-    (∀ q ∈ c.branchedParts, RotatesOff E true δ [] ex ω env q) → ConditionHoldsWithPrincipalValues J Q .complex env c →
+    (∀ q ∈ c.branchedParts, RotatesOff E true δ [] ex ω env q) → ConditionHoldsWithPrincipalValues J Q .complexRoots env c →
       ConditionHoldsWithPowers J Q (rotateParameters δ ω env env) c := by
   have key : ∀ {a : Expr} {w : Weight}, a.weight? [] ex ω = some w → (∀ q ∈ a.branchedParts, RotatesOff E true δ [] ex ω env q) →
       evalWithPowers J Q (rotateParameters δ ω env env) a = evalWithPowers J Q env a * rotation δ (w.val env) ∧
       evalArgumentsWithPowers J Q (rotateParameters δ ω env env) a = evalArgumentsWithPowers J Q env a ∧
-      (HasValueOffCuts J Q .complex [] env a → DefinedWithPowers J Q (rotateParameters δ ω env env) a) ∧
-      (ArgumentsHaveValuesOffCuts J Q .complex [] env a → DefinedArgumentsWithPowers J Q (rotateParameters δ ω env env) a) := fun hw hq => by
+      (HasValueOffCuts J Q .complexRoots [] env a → DefinedWithPowers J Q (rotateParameters δ ω env env) a) ∧
+      (ArgumentsHaveValuesOffCuts J Q .complexRoots [] env a → DefinedArgumentsWithPowers J Q (rotateParameters δ ω env env) a) := fun hw hq => by
     obtain ⟨h1, h2, h3, -⟩ := rotated_value_and_domain (E := E) hδ (by simp) (fun _ _ => rfl) _ hw fun q h => rotatesOff_of_strict (hq q h)
     exact ⟨h1, h2, h3 hq⟩
   have hr0 : ∀ z : ℂ, z * rotation δ (Weight.val env []) = z := fun z => by simp [Weight.val, rotation_zero]
@@ -178,7 +178,7 @@ theorem conditionHoldsWithPowers_rotated (hδ : 0 < δ) : ∀ c : Condition, c.h
     intro hc hq h
     obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 hc
     obtain ⟨h1, h3⟩ := Bool.and_eq_true_iff.1 h1
-    obtain ⟨c1, c2⟩ := evalBodiesOffCuts_eq_of_hasNoConstantBases (PrincipalValueLaws.complexWithHeads E) env h3
+    obtain ⟨c1, c2⟩ := evalBodiesOffCuts_eq_of_hasNoConstantBases (PrincipalValueLaws.complexRootsWithHeads E) env h3
     simp only [ConditionHoldsWithPrincipalValues, c1, c2] at h
     obtain ⟨-, a2, -, a4⟩ := key (of_decide_eq_true h1) hq
     have hb : ∀ n ∈ b.varList, rotateParameters δ ω env env n = env n := fun n hn => by
@@ -203,7 +203,7 @@ theorem conditionHoldsWithPowers_rotated (hδ : 0 < δ) : ∀ c : Condition, c.h
 
 theorem eventually_conditions_rotated {cs : List Condition}
     (hcs : (cs.all fun c => c.hasWeight ex ω && c.branchedParts.all (Expr.constantBaseMovesOff cs ex ω)) = true)
-    (hc : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c) :
+    (hc : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complexRoots env c) :
     ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ c ∈ cs, ConditionHoldsWithPowers J Q (rotateParameters δ ω env env) c := by
   have base : ∀ (a : Expr) (n : ℤ), (decide (0 < n) || a.isKnownOffCut cs) = true →
       ∀ᶠ δ in 𝓝[>] (0 : ℝ), RotatesOffCut δ n (evalWithPowers J Q env a) := fun a n h => by

@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules012To083AndUnreleasedRule072
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedDerivatives
+public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules012To083AndUnreleasedRule072
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReadsDerivative
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv

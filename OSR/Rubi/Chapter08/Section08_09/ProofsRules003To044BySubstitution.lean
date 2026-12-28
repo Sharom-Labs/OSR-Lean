@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_09.LemmasProductLogPositivityAndOpenMap
-public import OSR.Rubi.Chapter08.Section08_09.StatedRules001To043
 public import OSR.Rubi.Chapter08.Section08_09.StatedRule044
+public import OSR.Rubi.Chapter08.Section08_09.StatedRules001To043
 public import OSR.Toolkit.PowerSubstitution
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer

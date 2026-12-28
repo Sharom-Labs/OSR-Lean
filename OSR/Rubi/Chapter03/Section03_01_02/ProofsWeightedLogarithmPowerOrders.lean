@@ -6,7 +6,6 @@ import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.LawsWithHeads
-
 import OSR.Toolkit.LogarithmParts
 
 @[expose] public section

@@ -43,7 +43,7 @@ theorem hasDerivAt_complex_cubic_binomial_two_thirds {a b c d q s t : ℂ} (hu :
     (hq : q ^ 3 * c = b * c - a * d) (q0 : q ≠ 0) (a0 : a ≠ 0) (c0 : c ≠ 0)
     (h1 : 1 + ((1 + 2 * q * t * ((a + b * t ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) ^ 2 ∈ Complex.slitPlane) (h2 : c + d * t ^ 3 ∈ Complex.slitPlane)
     (h3 : q * t + -1 * (a + b * t ^ 3) ^ (3⁻¹ : ℂ) ∈ Complex.slitPlane) :
-    HasDerivAt (fun v => -1 * Complex.arctan ((1 + 2 * q * v * ((a + b * v ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) * (s * c * q ^ 2)⁻¹ +
+    HasDerivAt (fun v => -1 * ComplexFunctions.arctan ((1 + 2 * q * v * ((a + b * v ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) * (s * c * q ^ 2)⁻¹ +
         Complex.log (c + d * v ^ 3) * (6 * c * q ^ 2)⁻¹ + -1 * Complex.log (q * v + -1 * (a + b * v ^ 3) ^ (3⁻¹ : ℂ)) * (2 * c * q ^ 2)⁻¹)
       (t * (((a + b * t ^ 3) ^ (3⁻¹ : ℂ)) ^ 2 * (c + d * t ^ 3))⁻¹) t := by
   obtain ⟨S3, S0, dS⟩ := complex_cube_root_of_cubic_binomial hu
@@ -86,7 +86,7 @@ theorem hasDerivAt_complex_cubic_binomial_one_third {a b c d q s t : ℂ} (hu : 
     (hq : q ^ 3 * c = b * c - a * d) (q0 : q ≠ 0) (a0 : a ≠ 0) (c0 : c ≠ 0)
     (h1 : 1 + ((1 + 2 * q * t * ((a + b * t ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) ^ 2 ∈ Complex.slitPlane) (h2 : c + d * t ^ 3 ∈ Complex.slitPlane)
     (h3 : q * t + -1 * (a + b * t ^ 3) ^ (3⁻¹ : ℂ) ∈ Complex.slitPlane) :
-    HasDerivAt (fun v => Complex.arctan ((1 + 2 * q * v * ((a + b * v ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) * (s * c * q)⁻¹ +
+    HasDerivAt (fun v => ComplexFunctions.arctan ((1 + 2 * q * v * ((a + b * v ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) * (s * c * q)⁻¹ +
         Complex.log (c + d * v ^ 3) * (6 * c * q)⁻¹ + -1 * Complex.log (q * v + -1 * (a + b * v ^ 3) ^ (3⁻¹ : ℂ)) * (2 * c * q)⁻¹)
       (((a + b * t ^ 3) ^ (3⁻¹ : ℂ) * (c + d * t ^ 3))⁻¹) t := by
   obtain ⟨S3, S0, dS⟩ := complex_cube_root_of_cubic_binomial hu

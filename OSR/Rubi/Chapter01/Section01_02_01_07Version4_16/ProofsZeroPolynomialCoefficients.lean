@@ -4,8 +4,8 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_07Version4_16.StatedLocallyConstantFactor
 public import OSR.Toolkit.ZeroPolynomialCoefficients
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

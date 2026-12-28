@@ -1,7 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules025To042WithPowersOfLinearAndQuadratic
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionDomain
 
@@ -230,29 +232,6 @@ theorem rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReduction
   ⟨by simp [rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads, AllHeadsHaveMeaning],
     fun E _ => rewrite_holds (InterpretationLaws.complexWithHeads E)⟩
 
-open OSR.Calculus in
-/-- `rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.withConstantsOffCut with id := "integration.rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut" }
-
-/-- The heads of `rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut`. -/
-noncomputable def rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads
-
-theorem rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads]) rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight_holds_off_all_cuts
-
-example :
-    let env : String → ℂ := fun k => if k = "n" then 1/2 else if k = "m" then 0 else if k = "p" then -3/2
-      else if k = "d" then -1 else if k = "a" then -2 else if k = "x" then 2 else 1
-    AllConditionsHold .complex .complex env rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.conditions ∧
-      TermIsDefined .complex .complex env rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.body := by
-  norm_num [rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight, rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReduction, AllConditionsHold, ConditionHolds,
-    ConditionHoldsWithPowers, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
-    FieldInterpretation.complex, PowerExtension.complex, intValue?_eq_some_iff, Real.rpow_natCast, Real.rpow_ne_zero,
-    Complex.cpow_natCast, Complex.cpow_ne_zero_iff, Complex.mem_slitPlane_iff, Complex.div_re,
-    Complex.div_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
-  exact ⟨(0 : ℤ), by simp⟩
-
 
 
 /-- Evaluate the weight at the common root without splitting constant powers. -/
@@ -297,29 +276,6 @@ theorem rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReduction
     rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.HoldsOffAllCutsWithHeads rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads .complex :=
   ⟨by simp [rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads, AllHeadsHaveMeaning],
     fun E _ => rewrite_holds (InterpretationLaws.complexWithHeads E)⟩
-
-open OSR.Calculus in
-/-- `rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.withConstantsOffCut with id := "integration.rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut" }
-
-/-- The heads of `rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut`. -/
-noncomputable def rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads
-
-theorem rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeightWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads]) rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight_holds_off_all_cuts
-
-example :
-    let env : String → ℂ := fun k => if k = "n" then 1/2 else if k = "m" then 0 else if k = "p" then -3/2
-      else if k = "d" then -1 else if k = "a" then -2 else if k = "x" then 2 else 1
-    AllConditionsHold .complex .complex env rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.conditions ∧
-      TermIsDefined .complex .complex env rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.body := by
-  norm_num [rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight, rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReduction, AllConditionsHold, ConditionHolds,
-    ConditionHoldsWithPowers, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
-    FieldInterpretation.complex, PowerExtension.complex, intValue?_eq_some_iff, Real.rpow_natCast, Real.rpow_ne_zero,
-    Complex.cpow_natCast, Complex.cpow_ne_zero_iff, Complex.mem_slitPlane_iff, Complex.div_re,
-    Complex.div_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
-  exact ⟨(0 : ℤ), by simp⟩
 
 
 
@@ -370,5 +326,112 @@ example :
     Complex.div_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
   exact ⟨(0 : ℤ), by simp⟩
 
+
+-- The integrand's half-integral exponent already puts the varying quadratic
+-- off its cut. Expose that square root and the integer power of the second
+-- factor to the branch-transfer checker without changing the integrand's value.
+private def rootChart : Expr := add rewrite.body (mul (i 0) (mul rootQuad (.pow second order)))
+
+private theorem common_root_chart_defined {I : FieldInterpretation ℂ} {P : PowerExtension I}
+    (L : InterpretationLaws I P) {a b c d e m p x : ℂ} {j : ℤ} (hm : m = j)
+    (ha : c*d^2 + -1*b*d*e + a*e^2 = 0) (hb : b*e + -2*c*d ≠ 0)
+    (hp : m+p = -3*2⁻¹) (hq : P.powDefined (a + b*x + c*x^2) p) :
+    I.rootDefined (a + b*x + c*x^2) 2 ∧ e ≠ 0 ∧
+      P.powDefined ((b*e + -1*c*d + c*e*x) * (e^2)⁻¹) (-1*m + -1) := by
+  have he : e ≠ 0 := by
+    intro h
+    subst e
+    simp only [mul_zero, zero_mul, zero_pow (by decide : 2 ≠ 0), add_zero] at ha hb
+    rcases mul_eq_zero.mp ha with hc | hd
+    · exact hb (by rw [hc]; ring)
+    · have hd' : d = 0 := by by_contra h; exact pow_ne_zero 2 h hd
+      exact hb (by rw [hd']; ring)
+  have hprod : a+b*x+c*x^2 = (d+e*x)*((b*e + -1*c*d + c*e*x) * (e^2)⁻¹) := by
+    field_simp
+    linear_combination ha
+  have hz := right_ne_zero_of_mul (hprod ▸ L.pow.ne_zero _ _ hq)
+  refine ⟨L.root_of_half _ _ (-j-1) hq (by push_cast; rw [← hm]; linear_combination hp), he, ?_⟩
+  rw [hm, show -1 * (j : ℂ) + -1 = ((-j-1 : ℤ) : ℂ) by push_cast; ring]
+  exact L.pow.int_defined _ _ hz
+
+open Filter Topology in
+private theorem common_root_reduction_with_chart {E : HeadInterpretation ℂ} {δ : ℝ} (h0 : 0 < δ) (h1 : δ < 1) :
+    ReductionHoldsForAllExponents (FieldInterpretation.turned E δ) (PowerExtension.turned E δ)
+      "x" rewrite.conditions rootChart rewrite.result rewrite.integrals := by
+  have H := rewrite_holds (InterpretationLaws.turned_of_pos E h0 h1)
+  intro env hc t ht
+  have ht' := ht.mono fun v hv => (show DefinedWithPowers _ _ (Function.update env "x" v) rewrite.body ∧ _ from hv).1
+  simpa [rootChart, add, mul, i, evalWithPowers] using H env hc t ht'
+
+private def rootChartRule : CalculusRule := { rewrite with body := rootChart }
+
+private theorem rootChartRule_holds_complex : rootChartRule.HoldsForAllExponentsWithHeads [] .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) (by simp [AllHeadsHaveMeaning])
+    (fun h => absurd rfl h) (.inl rfl) (fun _ _ _ h0 h1 => common_root_reduction_with_chart h0 h1)
+
+open Filter Topology in
+private theorem principal_common_root_reduction (E : HeadInterpretation ℂ) (hE : E.Admits HeadSemantics.complex []) :
+    rewrite.HoldsOnDomain (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+      (HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex rewrite.varyingVariables)
+      (ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex) rewrite.body := by
+  let J := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  have L := InterpretationLaws.complexWithHeads E
+  have H := (rootChartRule_holds_complex.2 E hE).2.2
+  intro env hc t ht
+  have ha := (hc _ List.mem_cons_self).2.2
+  have hm := exists_integer_of_int (E := E) (hc (.int (.var "m")) (List.mem_cons_of_mem _ List.mem_cons_self))
+  have hp := (hc _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))).2.2
+  have hb := (hc _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)))).2.2
+  obtain ⟨j, hj⟩ := hm
+  change env "m" = (j : ℂ) at hj
+  simp [evalWithPowers, conditions, resultant, add, mul, v, i, inv, L.pow.pow_two, L.pow.pow_neg_one] at ha hp hb
+  have pow2 (z : ℂ) : (PowerExtension.complexWithHeads E).pow z 2 = z ^ 2 := L.pow.pow_two z
+  have powInv (z : ℂ) : (PowerExtension.complexWithHeads E).pow z (-1) = z⁻¹ := L.pow.pow_neg_one z
+  have pow2P (z : ℂ) : P.pow z 2 = z ^ 2 := pow2 z
+  have powInvP (z : ℂ) : P.pow z (-1) = z⁻¹ := powInv z
+  have ht' : ∀ᶠ v in 𝓝 t, HasValueOffCuts J P .complex rewrite.varyingVariables (Function.update env "x" v) rootChart := by
+    filter_upwards [ht] with x hx
+    simp [rewrite, rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReduction, HasValueOffCuts,
+      Expr.variesWith, Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.closed,
+      evalWithPowers, pow2] at hx
+    have h := common_root_chart_defined L (a := env "a") (b := env "b") (c := env "c")
+      (d := env "d") (e := env "e") (p := env "p") (x := x) hj (by linear_combination ha) (fun h => hb (by linear_combination h))
+      (by linear_combination hp) hx.2
+    simp [rootChart, rewrite, rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReduction, HasValueOffCuts,
+      rootQuad, quad, second, normFactor, order, add, mul, inv, v, i, Expr.variesWith, Expr.varList,
+      CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.closed, evalWithPowers,
+      pow2P, powInvP]
+    exact ⟨hx, h.1, Or.inl h.2.1, by simpa using h.2.2⟩
+  simpa [rootChartRule, rootChart, add, mul, i, evalWithPowers, undefinedOnBranchCutsOf, undefinedAtZerosOf, rewrite, rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReduction, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles] using H env hc t ht'
+
+theorem rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight_holds_complex :
+    rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads .complex := by
+  refine ⟨rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight_holds_off_all_cuts.1, fun E hE =>
+    ⟨fun h => absurd rfl h, ⟨?_, principal_common_root_reduction E hE⟩⟩⟩
+  intro _ _ _ _ e he
+  cases he
+
+theorem rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight_holds_complex :
+    rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight.heads .complex := by
+  refine ⟨rubi01_02_01_03Rule034XPowerTimesLinearPowerTimesQuadraticPowerReductionDefinedRootWeight_holds_off_all_cuts.1, fun E hE =>
+    ⟨fun h => absurd rfl h, ⟨?_, principal_common_root_reduction E hE⟩⟩⟩
+  intro _ _ _ _ e he
+  cases he
+
+/-- Both rules apply at `x = 2` with a constant square root of `-1`. -/
+theorem common_root_weight_principal_instance :
+    let env : String → ℂ := fun k => if k = "n" then 1/2 else if k = "m" ∨ k = "a" then 0
+      else if k = "p" then -3/2 else if k = "x" then 2 else 1
+    (∀ c ∈ rewrite.conditions, ConditionHoldsWithPrincipalValues .complex .complex .complex env c) ∧
+      HasValueOffCuts .complex .complex .complex rewrite.varyingVariables env rewrite.body := by
+  norm_num [rewrite, conditions, resultant, rootPoint, add, mul, v, i, inv,
+    rubi01_02_01_03Rule033XPowerTimesLinearPowerTimesQuadraticPowerReduction,
+    ConditionHoldsWithPrincipalValues, HaveValuesSomewhereOffCuts, evalBodiesOffCuts, PrincipalDomain.complex,
+    ArgumentsHaveValuesOffCuts, HasValueOffCuts, CalculusRule.varyingVariables,
+    CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList, Expr.closed, evalWithPowers,
+    FieldInterpretation.complex, PowerExtension.complex, intValue?_eq_some_iff, Complex.cpow_natCast,
+    Complex.cpow_neg, Complex.cpow_one, Complex.cpow_ne_zero_iff, Complex.mem_slitPlane_iff,
+    Complex.div_re, Complex.div_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
 
 end OSR.Rubi

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules059To061OfPowerOfLinearInCscAndCscPowerByReduction
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules062To064WithPowersOfCscAndLinearInCsc
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules051To066WithPowersOfCscAndLinearInCsc -- shake: keep (states a rule named directly below)

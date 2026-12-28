@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_05.ProofsRules005To006OfLinearPowerBySubstitution
 public import OSR.Rubi.Chapter05.Section05_03_05.ProofsRules010To020WithPowersOfLinearInArccotOrArctanOfLinear
 public import OSR.Toolkit.LinearCombination

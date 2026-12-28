@@ -6,7 +6,6 @@ public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules013To024OfArctanhOrA
 import OSR.FractionalPower.Functions
 import OSR.FractionalPower.InverseFunctions
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
-import OSR.FractionalPower.PrincipalValues.Transfer
 
 /-! # Logarithm splitting and proportional radical factors -/
 

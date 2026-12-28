@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_04.StatedRules001To032
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter03.Section03_01_04.Lemmas.Provenance -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule005OfXPowerAndBinomialPowerAndPowerOfLinearInLogOfXPowerBySubstitution -- shake: keep (proof discovery)
@@ -17,7 +18,6 @@ import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules001To003OfPowerOfLinearInLo
 import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules008To012OfPowersOfLinearInLogOfXPowerOrBinomial -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules015To017OfXPowerAndLinearPowerAndPowerOfLinearInLogOfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules028To077OfBinomialPowersAndLogOfXPower -- shake: keep (proof discovery)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.PowerWeight
 
 @[expose] public section

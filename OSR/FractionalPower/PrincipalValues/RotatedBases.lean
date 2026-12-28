@@ -80,7 +80,7 @@ theorem eventually_rotatesOffCut_of_mem_slitPlane (n : ℤ) {f : ℂ → ℂ} {t
 variable {env : String → ℂ} {x : String} {holes ex : List String} {ω : List (String × Weight)} {t : ℂ} {F : Expr}
 
 theorem rotates_off_of_isOneOf {q a : Expr} {δ : ℝ} {n : ℤ} {v : ℂ} (hn : n = 0) (hv : a.variesWith (x :: holes) = true)
-    (hd : HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) (hq : q ∈ F.branchedParts) :
+    (hd : HasValueOffCuts J Q .complexRoots (x :: holes) (Function.update env x v) F) (hq : q ∈ F.branchedParts) :
     (∀ b, q = .app2 .root a b → RotatesOffCut δ n (evalWithPowers J Q (Function.update env x v) a)) ∧
     ∀ p, q = .pow a p → (∃ k : ℤ, evalWithPowers J Q (Function.update env x v) p = k) ∨
       RotatesOffCut δ n (evalWithPowers J Q (Function.update env x v) a) := by
@@ -100,14 +100,14 @@ theorem rotates_off_of_isOneOf {q a : Expr} {δ : ℝ} {n : ℤ} {v : ℂ} (hn :
     · exact .inr (slit h)
     · exact .inl h.2
 
-theorem exists_integer_of_isIntegerExponent {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c)
+theorem exists_integer_of_isIntegerExponent {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complexRoots env c)
     {V : List String} {p : Expr} (h : p.isIntegerExponent cs V = true) : ∃ k : ℤ, evalWithPowers J Q env p = k := by
   rcases Bool.or_eq_true_iff.1 h with h | h
   · obtain ⟨k, hk⟩ := Option.isSome_iff_exists.1 h
     exact ⟨k, eval_of_signedIntegerLiteral? hk⟩
   · exact integer_of_isIntegerIf (integer_of_mem_integersIn hC) p (Bool.and_eq_true_iff.1 h).2
 
-theorem exists_integer_of_changesOnlyHoles {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c)
+theorem exists_integer_of_changesOnlyHoles {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complexRoots env c)
     {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ) {p : Expr} (h : p.isIntegerExponent cs (x :: holes) = true) (v : ℂ) :
     ∃ k : ℤ, evalWithPowers J Q (ρ v) p = k := by
   rcases Bool.or_eq_true_iff.1 h with h' | h'
@@ -118,8 +118,8 @@ theorem exists_integer_of_changesOnlyHoles {cs : List Condition} (hC : ∀ c ∈
     exact exists_integer_of_isIntegerExponent hC h
 
 /-- What `Expr.isCoveredIn` gives: the exponent is an integer, or the base is off the cut near the point. -/
-theorem integer_or_off_of_isCoveredIn {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c)
-    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {a : Expr}
+theorem integer_or_off_of_isCoveredIn {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complexRoots env c)
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complexRoots (x :: holes) (Function.update env x v) F) {a : Expr}
     (hv : a.variesWith (x :: holes) = true) (ha : a.isAnalyticIn x = true) :
     ((nonIntegersIn cs).any (Expr.isIntegerIf (a.exponentsIn (x :: holes) F.branchedParts ++ integersIn cs)) = true →
       AnalyticAt ℂ (fun v => evalWithPowers J Q (Function.update env x v) a) t ∧
@@ -137,10 +137,10 @@ theorem integer_or_off_of_isCoveredIn {cs : List Condition} (hC : ∀ c ∈ cs, 
   exact (key e h).resolve_left (not_integer_of_mem_nonIntegersIn hC e he)
 
 /-- What the check of a root or power gives, for the assignments `ρ v`. -/
-theorem eventually_rotates_off {strict : Bool} {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c)
+theorem eventually_rotates_off {strict : Bool} {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complexRoots env c)
     {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ)
     (hstrict : strict = true → ρ = fun v => Function.update env x v)
-    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {q : Expr}
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complexRoots (x :: holes) (Function.update env x v) F) {q : Expr}
     (hq : q.movesOff strict cs x holes ex ω F.branchedParts = true) :
     (∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ v in 𝓝 t, RotatesOff E strict δ (x :: holes) ex ω (ρ v) q) ∧
       ∀ᶠ v in 𝓝 t, IsOffOrStays E (x :: holes) ex ω (ρ v) q := by

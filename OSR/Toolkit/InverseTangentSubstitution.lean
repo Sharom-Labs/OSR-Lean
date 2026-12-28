@@ -171,17 +171,17 @@ theorem CosineOfArctanLaws.realWithHeads (E : HeadInterpretation ℝ) : CosineOf
 theorem CosineOfArctanLaws.complex_away_from_log_cut (E : HeadInterpretation ℂ) : CosineOfArctanLaws (complexAwayFromLogCut E) where
   toArctanDerivativeLaws := ArctanDerivativeLaws.complex_away_from_log_cut E
   cos w h := by
-    change Complex.cos (Complex.arctan w) ^ 2 * (1 + w ^ 2) = 1
+    change Complex.cos (ComplexFunctions.arctan w) ^ 2 * (1 + w ^ 2) = 1
     have h0 : 1 + w ^ 2 ≠ 0 := (ArctanDerivativeLaws.complex_away_from_log_cut E).ne w h
     have h1 : w ≠ Complex.I := fun h => h0 (by rw [h, Complex.I_sq]; ring)
     have h2 : w ≠ -Complex.I := fun h => h0 (by rw [h, neg_sq, Complex.I_sq]; ring)
-    have h3 := Complex.tan_arctan h1 h2
-    have h4 : Complex.cos (Complex.arctan w) ≠ 0 := fun h => by
+    have h3 := ComplexFunctions.tan_arctan h1 h2
+    have h4 : Complex.cos (ComplexFunctions.arctan w) ≠ 0 := fun h => by
       rw [Complex.tan_eq_sin_div_cos, h, div_zero] at h3
       rw [← h3] at h
-      simp [Complex.arctan] at h
+      simp [ComplexFunctions.arctan_zero] at h
     rw [Complex.tan_eq_sin_div_cos, div_eq_iff h4] at h3
-    have h5 := Complex.sin_sq_add_cos_sq (Complex.arctan w)
+    have h5 := Complex.sin_sq_add_cos_sq (ComplexFunctions.arctan w)
     rw [h3] at h5
     linear_combination h5
 

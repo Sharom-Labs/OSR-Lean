@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.InverseFunctionsOfConstants
 public import OSR.FractionalPower.PrincipalValues.RulesWithConstantsOffCuts
 public import OSR.Heads.OffCutComplex
 import OSR.Toolkit.ConditionWeakening
@@ -13,7 +14,8 @@ A rule with principal values follows from the older statement if its conditions 
 `CalculusRule.keepsConstants` looks for them, and `by decide` proves it.  The condition is the weakest that does so:
 
 * for `√c`: `c = 0`, or `c` is off the cut;
-* for `c^p`: `p` is an integer, or `c` is off the cut.
+* for `c^p`: `p` is an integer, or `c` is off the cut;
+* for an inverse function other than `ln`: its cut terms are off the cut, such as `1 - c²` for `arcsin c` (`UnaryOperation.cutTerms`).
 
 A constant that only the result has needs no condition: the older statement says that it has a value.
 -/
@@ -40,7 +42,8 @@ def _root_.OSR.Condition.keepsPower (a p : Expr) : Condition → Bool
 /-- The conditions `cs` keep every constant in the expression off its cut. -/
 def _root_.OSR.Expr.isKeptBy (cs : List Condition) (varying : List String) : Expr → Bool
   | .var _ | .int _ | .const _ | .nil => true
-  | .app1 _ a | .head _ a | .fn _ a | .bind _ _ _ a => a.isKeptBy cs varying
+  | .app1 o a => a.isKeptBy cs varying && (a.variesWith varying || (o.cutTerms a).all fun q => cs.any (Condition.isOffCut q))
+  | .head _ a | .fn _ a | .bind _ _ _ a => a.isKeptBy cs varying
   | .app2 .root a b => a.isKeptBy cs varying && b.isKeptBy cs varying &&
       (a.variesWith varying || a.isPositiveInteger || cs.any (Condition.keepsRadicand a))
   | .app2 _ a b | .cons a b => a.isKeptBy cs varying && b.isKeptBy cs varying
@@ -129,9 +132,20 @@ theorem definedWithPowers_of_isKeptBy (H : ConditionsHoldForConstants E env cs) 
   | var | int | const | nil => simp [DefinedWithPowers, HasValueOffCuts, DefinedArgumentsWithPowers, ArgumentsHaveValuesOffCuts]
   | app1 o a ih =>
     intro h
-    have ha := (ih h).1
+    simp only [Expr.isKeptBy, Bool.and_eq_true, Bool.or_eq_true, List.all_eq_true] at h
+    have ha := (ih h.1).1
     refine ⟨?_, by simp [ArgumentsHaveValuesOffCuts]⟩
-    cases o <;> simp only [HasValueOffCuts, DefinedWithPowers] <;> first | exact ha | exact And.imp_left ha
+    cases hv : a.variesWith varying
+    · have ho : IsOffFunctionCut J o (evalWithPowers J Q ρ a) := isOffFunctionCut_iff_cutTerms.2 fun q hq => by
+        rw [evalWithPowers_eq_of_not_variesWith hρ ((variesWith_of_mem_cutTerms hq).trans hv)]
+        exact H.isOffCut (h.2.resolve_left (by simp [hv]) q hq)
+      cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, hv] <;> first
+        | exact ha
+        | exact And.imp_left ha
+        | exact And.imp ha fun _ => ho
+        | exact And.imp ha fun _ => ho rfl
+        | exact And.imp ha (L.fn_of_not_isUndefinedOnCut _ _ rfl)
+    · cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, hv] <;> first | exact ha | exact And.imp_left ha
   | app2 o a b iha ihb =>
     intro h
     refine ⟨?_, by simp [ArgumentsHaveValuesOffCuts]⟩

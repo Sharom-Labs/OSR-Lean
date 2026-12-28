@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_09.ProofsRule001PowerOfTrinomialInSinRewriting
 public import OSR.Rubi.Chapter04.Section04_01_09.ProofsRule002PowerOfTrinomialInCosRewriting
 public import OSR.Rubi.Chapter04.Section04_01_09.ProofsRule007SinPowerTimesPowerOfTrinomialInSinRewriting

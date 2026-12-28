@@ -572,7 +572,7 @@ theorem rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThir
   have gt (u v : ℂ) : (complexAwayFromLogCut E).lt u v ↔ u.im = 0 ∧ v.im = 0 ∧ u.re < v.re := Iff.rfl
   have sq (u : ℂ) : (complexAwayFromLogCut E).root u 2 = ComplexFunctions.sqrt u := rfl
   have sr : (complexAwayFromLogCut E).rootDefined 3 2 := ⟨intValue_complex_two, .inl (by simp)⟩
-  have ac (u : ℂ) : (complexAwayFromLogCut E).arctan u = Complex.arctan u := rfl
+  have ac (u : ℂ) : (complexAwayFromLogCut E).arctan u = ComplexFunctions.arctan u := rfl
   have ad (u : ℂ) : (complexAwayFromLogCut E).arctanDefined u ↔ 1 + u ^ 2 ∈ Complex.slitPlane := Iff.rfl
   have lc (u : ℂ) : (complexAwayFromLogCut E).ln u = Complex.log u := rfl
   have ld (u : ℂ) : (complexAwayFromLogCut E).lnDefined u ↔ u ∈ Complex.slitPlane := Iff.rfl

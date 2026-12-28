@@ -6,7 +6,6 @@ import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Semantics
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.NestedQuadraticRootsComplex
-public import OSR.FractionalPower.PrincipalValues.Statement
 
 @[expose] public section
 noncomputable section

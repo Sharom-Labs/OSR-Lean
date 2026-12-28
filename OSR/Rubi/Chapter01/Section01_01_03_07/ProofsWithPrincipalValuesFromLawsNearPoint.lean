@@ -1,8 +1,5 @@
 module
 
-public import Mathlib.Data.Real.Basic
-public import OSR.Toolkit.RubiProvenance
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_07.ProofsCubicPartialFractionsWithDefinedRoot
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRules002To048 -- shake: keep
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch

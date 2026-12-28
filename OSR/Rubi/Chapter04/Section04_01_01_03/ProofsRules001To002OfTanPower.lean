@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules001To028
 public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules001To002WithPowersOfCosAndLinearInSin
 public import OSR.Rubi.Chapter04.Section04_03_11.StatedRules001To024

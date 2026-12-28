@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_11.ProofsRules001To018
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.TrinomialToolkit

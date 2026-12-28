@@ -1,7 +1,5 @@
 module
 
-public import OSR.SymbolicDerivative.ComplexLaws
-public import OSR.Toolkit.HalfPowerLaws
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To022WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
@@ -11,7 +9,6 @@ public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Refutations
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_01_01.RuleLemmas
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.QuadraticPowers

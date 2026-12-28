@@ -6,10 +6,8 @@ import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.CotangentAppell
 import OSR.Toolkit.EllipticPiComplex
-
 import OSR.Toolkit.EllipticPiFactor
 import OSR.Toolkit.EllipticRoot
-
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.SubstitutionRule
 

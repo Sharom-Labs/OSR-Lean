@@ -122,9 +122,10 @@ theorem value_and_domain_of_replaceConstant (hK : K.closed = false) (hv : K.vari
   | app1 o a ih =>
     intro h
     obtain ⟨⟨e1, -⟩, d1, -⟩ := ih h
+    have v1 := variesWith_replaceConstant hv hs a
     refine ⟨⟨?_, rfl⟩, ?_, Iff.rfl⟩
     · cases o <;> simp only [Expr.replaceConstant, evalWithPowers, e1]
-    · cases o <;> simp only [Expr.replaceConstant, HasValueOffCuts, e1, d1]
+    · cases o <;> simp only [Expr.replaceConstant, HasValueOffCuts, e1, d1, v1]
   | app2 o a b iha ihb =>
     intro h
     simp only [Expr.varList, List.mem_append, not_or] at h
@@ -191,7 +192,7 @@ theorem value_and_domain_of_constant {σ env : String → α} (e : Expr) : (∀ 
     obtain ⟨⟨e1, -⟩, d1, -⟩ := ih hv h
     refine ⟨⟨?_, rfl⟩, ?_, Iff.rfl⟩
     · cases o <;> simp only [evalWithPowers, e1]
-    · cases o <;> simp only [HasValueOffCuts, e1, d1]
+    · cases o <;> simp only [HasValueOffCuts, e1, d1, nv a hv, nv' a]
   | app2 o a b iha ihb =>
     intro hv h
     simp only [Expr.varList, List.mem_append, or_imp, forall_and] at hv h

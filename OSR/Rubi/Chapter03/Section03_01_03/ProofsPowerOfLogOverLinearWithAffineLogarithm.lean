@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter03.Section03_01_03.ProofsAffineWeightedDescendingLogPower
 public import OSR.Rubi.Chapter03.Section03_01_03.StatedRules006To018
 import OSR.FractionalPower.WithExt

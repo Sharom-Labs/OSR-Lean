@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_01.ProofsRules002To018OfCubicPowerAndLinearPowerByRewriting
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules004To015
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters

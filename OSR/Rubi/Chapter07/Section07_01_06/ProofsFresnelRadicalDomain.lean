@@ -90,6 +90,7 @@ theorem rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWit
   · repeat' apply And.intro
     all_goals first
       | assumption
+      | exact trivial
       | solve | simp [hb0, hzroot, intValue?_two_complex]
       | (filter_upwards [hv, H.eventually_p_ne_zero, hr] with v h1 h2 h3
          solve | simp_all)
@@ -192,6 +193,7 @@ theorem rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBi
   · repeat' apply And.intro
     all_goals first
       | assumption
+      | exact trivial
       | solve | simp [hb0, hd, hc0, hz0, intValue?_two_complex]
       | (filter_upwards [hv, H.eventually_p_ne_zero, hr, hr1, hq] with v h1 h2 h3 h4 h9; rcases h9 with ⟨h9, _⟩
          solve | simp_all)

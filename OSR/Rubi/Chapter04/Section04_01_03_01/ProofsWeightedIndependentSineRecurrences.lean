@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule023SquareOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReduction
 public import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRules024To025OfTwoPowersOfLinearInSinAndLinearInSinByReduction
 public import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRules033To034WithPowersOfLinearInSin

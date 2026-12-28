@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_09.ProofsRule001PowerOfTrinomialInTanRewriting
 public import OSR.Rubi.Chapter04.Section04_03_09.ProofsRule002PowerOfTrinomialInCotRewriting
 public import OSR.Rubi.Chapter04.Section04_03_09.ProofsRule015TanPowerTimesPowerOfTrinomialInTanRewriting

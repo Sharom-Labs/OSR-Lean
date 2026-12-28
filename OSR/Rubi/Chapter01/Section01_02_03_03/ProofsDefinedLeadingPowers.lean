@@ -1,10 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPowersOfBinomial
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules039To067AndVersion4_16Rules011To012WithPowersOfBinomialAndTrinomial
 public import OSR.Toolkit.LocallyConstantFactor
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
@@ -108,17 +109,6 @@ theorem rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLe
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.heads], fun E _ =>
     rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower_holds_of_laws (InterpretationLaws.complexWithHeads E) NonintegerPowerImpliesAllPowers.complex⟩
 
-open OSR.Calculus in
-/-- `rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPowerWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.withConstantsOffCut with id := "integration.rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPowerWithConstantsOffCut" }
-
-/-- The heads of `rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPowerWithConstantsOffCut`. -/
-noncomputable def rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPowerWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.heads
-
-theorem rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPowerWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPowerWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPowerWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.heads]) rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower_holds_off_all_cuts
-
 /-- Use the printed reduction whenever its leading power is defined by the exponent condition. -/
 def rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower : CalculusRule := { rubi01_02_03_03Rule039TwoBinomialPowersReduction with
   id := "integration.rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower"
@@ -195,16 +185,103 @@ theorem rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower_hold
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.heads], fun E _ =>
     rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower_holds_of_laws (InterpretationLaws.complexWithHeads E) NonintegerPowerImpliesAllPowers.complex⟩
 
-open OSR.Calculus in
-/-- `rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPowerWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.withConstantsOffCut with id := "integration.rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPowerWithConstantsOffCut" }
+private abbrev twiceOrder : Expr := .app2 .mul (.int 2) (.var "n")
+private abbrev leadingOrder : Expr := .app2 .mul twiceOrder (.var "p")
 
-/-- The heads of `rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPowerWithConstantsOffCut`. -/
-noncomputable def rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPowerWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.heads
+private def leadingBody (hasLinearTerm : Bool) (order : Expr) : Expr :=
+  let X := Expr.pow (.var "x") (.var "n")
+  let lin := Expr.app2 .add (.var "d") (.app2 .mul (.var "e") X)
+  let low := if hasLinearTerm then Expr.app2 .add (.var "a") (.app2 .mul (.var "b") X) else .var "a"
+  let quad := Expr.app2 .add low (.app2 .mul (.var "c") (.pow (.var "x") order))
+  .app2 .mul (.pow lin (.var "q")) (.pow quad (.var "p"))
 
-theorem rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPowerWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPowerWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPowerWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.heads]) rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower_holds_off_all_cuts
+private theorem leading_order_follows (E : HeadInterpretation ℂ) {env : String → ℂ} {F : Expr} {holes : List String}
+    (hn : (.var "n" : Expr) ∈ (Expr.var "x").exponentsIn ("x" :: holes) F.branchedParts)
+    (h : ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) .complex env (.or (.nint (.var "n")) (.int leadingOrder))) :
+    IntegersFollow E "x" holes F [leadingOrder] env := by
+  intro hi e he
+  obtain rfl := List.mem_singleton.1 he
+  obtain ⟨k, hk⟩ := (h.resolve_left (fun h => h.2 (by
+    obtain ⟨k, hk⟩ := hi (.var "n") hn
+    exact ⟨k, (intValue?_eq_some_iff _ _).2 hk⟩))).2
+  exact ⟨k, (intValue?_eq_some_iff _ _).1 hk⟩
+
+open Filter Topology in
+private theorem leading_body_replaced {D : (String → 𝕜) → Expr → Prop} {C : (String → 𝕜) → Condition → Prop}
+    {r : CalculusRule} {F : Expr} (hs : r.shape = .antiderivRec)
+    (h : ∀ env, (∀ c ∈ r.conditions, C env c) → ∀ v,
+      let ρ := Function.update env r.x v
+      (D ρ r.body ↔ D ρ F) ∧ evalWithPowers I P ρ r.body = evalWithPowers I P ρ F) :
+    r.HoldsOnDomain I P D C r.body ↔ r.HoldsOnDomain I P D C F := by
+  unfold CalculusRule.HoldsOnDomain
+  simp only [hs]
+  constructor <;> intro H env hc t ht
+  · simpa only [(h env hc t).2] using H env hc t (ht.mono fun v hv => (h env hc v).1.mpr hv)
+  · rw [(h env hc t).2]
+    exact H env hc t (ht.mono fun v hv => (h env hc v).1.mp hv)
+
+private def normalizedLeading38 : CalculusRule := { rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower with body := leadingBody true twiceOrder }
+
+/-- Normalize `n2` to `2*n` only in the proof, so both copies of the polynomial use the same branch. -/
+theorem rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower_holds_complex :
+    rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.heads .complex := by
+  have hs := rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower_holds_off_all_cuts.1
+  have h : normalizedLeading38.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.heads .complex := by
+    refine holdsForAllExponentsWithHeads_of_turned_of_integers [leadingOrder] (by decide)
+      (fun E env hc => leading_order_follows E (F := normalizedLeading38.restrictedBody) List.mem_cons_self
+        (hc _ (List.mem_of_getLast? (l := normalizedLeading38.conditions) rfl)))
+      hs (fun h => absurd rfl h) (.inl rfl) fun E _ δ h0 h1 => ?_
+    change ReductionHoldsForAllExponents _ _ "x" rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.conditions
+      (leadingBody true twiceOrder) rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.result rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower.integrals
+    refine (leading_body_replaced (r := rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower) (F := leadingBody true twiceOrder)
+      (D := DefinedWithPowers (FieldInterpretation.turned E δ) (PowerExtension.turned E δ))
+      (C := ConditionHoldsWithPowers _ _) rfl ?_).mp
+      (rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)
+        (fun _ h hn => .inl (h.resolve_right fun h => hn h.2)))
+    intro env hc v
+    have hn := (hc _ (List.mem_cons_self)).2.2
+    change env "n2" = 2 * env "n" at hn
+    simp [leadingBody, rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower, rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReduction, DefinedWithPowers, evalWithPowers, Expr.closed, hn]
+  refine ⟨hs, fun E hE => ⟨fun h => absurd rfl h, ⟨?_, ?_⟩⟩⟩
+  · intro _ _ _ _ e he
+    cases he
+  · refine (leading_body_replaced (r := rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower) (F := leadingBody true twiceOrder) rfl ?_).mpr (h.2 E hE).2.2
+    intro env hc v
+    have hn := (hc _ (List.mem_cons_self)).2.2
+    change env "n2" = 2 * env "n" at hn
+    simp [leadingBody, rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReductionDefinedLeadingPower, rubi01_02_03_03Rule038BinomialPowerTimesTrinomialPowerReduction, HasValueOffCuts, evalWithPowers, Expr.closed, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, hn]
+
+private def normalizedLeading39 : CalculusRule := { rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower with body := leadingBody false twiceOrder }
+
+/-- Normalize `n2` to `2*n` only in the proof, so both copies of the polynomial use the same branch. -/
+theorem rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower_holds_complex :
+    rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.heads .complex := by
+  have hs := rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower_holds_off_all_cuts.1
+  have h : normalizedLeading39.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.heads .complex := by
+    refine holdsForAllExponentsWithHeads_of_turned_of_integers [leadingOrder] (by decide)
+      (fun E env hc => leading_order_follows E (F := normalizedLeading39.restrictedBody) List.mem_cons_self
+        (hc _ (List.mem_of_getLast? (l := normalizedLeading39.conditions) rfl)))
+      hs (fun h => absurd rfl h) (.inl rfl) fun E _ δ h0 h1 => ?_
+    change ReductionHoldsForAllExponents _ _ "x" rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.conditions
+      (leadingBody false twiceOrder) rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.result rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower.integrals
+    refine (leading_body_replaced (r := rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower) (F := leadingBody false twiceOrder)
+      (D := DefinedWithPowers (FieldInterpretation.turned E δ) (PowerExtension.turned E δ))
+      (C := ConditionHoldsWithPowers _ _) rfl ?_).mp
+      (rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1)
+        (fun _ h hn => .inl (h.resolve_right fun h => hn h.2)))
+    intro env hc v
+    have hn := (hc _ (List.mem_cons_self)).2.2
+    change env "n2" = 2 * env "n" at hn
+    simp [leadingBody, rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower, rubi01_02_03_03Rule039TwoBinomialPowersReduction, DefinedWithPowers, evalWithPowers, Expr.closed, hn]
+  refine ⟨hs, fun E hE => ⟨fun h => absurd rfl h, ⟨?_, ?_⟩⟩⟩
+  · intro _ _ _ _ e he
+    cases he
+  · refine (leading_body_replaced (r := rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower) (F := leadingBody false twiceOrder) rfl ?_).mpr (h.2 E hE).2.2
+    intro env hc v
+    have hn := (hc _ (List.mem_cons_self)).2.2
+    change env "n2" = 2 * env "n" at hn
+    simp [leadingBody, rubi01_02_03_03Rule039TwoBinomialPowersReductionDefinedLeadingPower, rubi01_02_03_03Rule039TwoBinomialPowersReduction, HasValueOffCuts, evalWithPowers, Expr.closed, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, hn]
 
 private def leadingPowerSampleEnv {𝕜 : Type} [Field 𝕜] : String → 𝕜
   | "n" | "p" => 1 / 2

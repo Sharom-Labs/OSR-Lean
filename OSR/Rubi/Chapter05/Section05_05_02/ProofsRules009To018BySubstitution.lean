@@ -6,7 +6,6 @@ public import OSR.Rubi.Chapter05.Section05_05_02.StatedRules001To016
 public import OSR.Rubi.Chapter05.Section05_05_02.StatedRules017To018
 public import OSR.Toolkit.SubstitutionDomain
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.InverseSecantSubstitution
 import OSR.Toolkit.ReductionFormula

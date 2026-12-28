@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules001To042
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedReductionFormulas
+public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules001To042
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic

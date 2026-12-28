@@ -124,6 +124,8 @@ theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate
 theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate_holds_complex :
     rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.heads .complex := by
   have old := rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate_holds_off_all_cuts
+  obtain ⟨⟨nC, nF⟩, nes, nex⟩ := CalculusRule.hasNoConstantArguments_iff.1
+    (show rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.hasNoConstantArguments = true by decide)
   have hr : rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.canUseRotatedParameters []
       [("a", [([], 1)]), ("b", [([], 1)])] = true := by decide
   unfold CalculusRule.canUseRotatedParameters at hr
@@ -131,7 +133,9 @@ theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate
   · refine ⟨old.1, fun E hE => ?_⟩
     obtain ⟨-, -, h⟩ := holdsOffBranchCutsWithPowers_iff.1 (old.2 E hE)
     refine ⟨fun hn => absurd rfl hn, fun env hc t _ e he => ?_,
-      holdsOnDomain_of_rotated hr (holdsForIntegrandWithPowers_iff.2 h)⟩
+      holdsOnDomain_of_complexRoots nC
+        (hasNoConstantArguments_undefinedAtZerosOf (hasNoConstantArguments_undefinedOnBranchCutsOf nF nes) nex)
+        (holdsOnDomain_of_rotated hr (holdsForIntegrandWithPowers_iff.2 h))⟩
     have hf : env "f" ≠ 0 := by
       simpa [evalWithPowers] using (hc _ (List.mem_of_getElem? (i := 2) rfl)).2.2
     have hb : env "b" ≠ 0 := by
@@ -242,6 +246,8 @@ theorem rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionN
 theorem rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate_holds_complex :
     rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate.heads .complex := by
   have old := rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate_holds_off_all_cuts
+  obtain ⟨⟨nC, nF⟩, nes, nex⟩ := CalculusRule.hasNoConstantArguments_iff.1
+    (show rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate.hasNoConstantArguments = true by decide)
   have hr : rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate.canUseRotatedParameters []
       [("a", [([], 1)]), ("b", [([], 1)])] = true := by decide
   unfold CalculusRule.canUseRotatedParameters at hr
@@ -249,7 +255,9 @@ theorem rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionN
   · refine ⟨old.1, fun E hE => ?_⟩
     obtain ⟨-, -, h⟩ := holdsOffBranchCutsWithPowers_iff.1 (old.2 E hE)
     refine ⟨fun hn => absurd rfl hn, fun env hc t _ e he => ?_,
-      holdsOnDomain_of_rotated hr (holdsForIntegrandWithPowers_iff.2 h)⟩
+      holdsOnDomain_of_complexRoots nC
+        (hasNoConstantArguments_undefinedAtZerosOf (hasNoConstantArguments_undefinedOnBranchCutsOf nF nes) nex)
+        (holdsOnDomain_of_rotated hr (holdsForIntegrandWithPowers_iff.2 h))⟩
     have hf : env "f" ≠ 0 := by
       simpa [evalWithPowers] using (hc _ (List.mem_of_getElem? (i := 2) rfl)).2.2
     have hb : env "b" ≠ 0 := by

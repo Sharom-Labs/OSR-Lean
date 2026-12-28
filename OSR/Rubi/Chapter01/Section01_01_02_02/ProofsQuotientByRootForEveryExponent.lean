@@ -6,11 +6,10 @@ public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules008To040
 public import OSR.Toolkit.QuotientOfRoots
 public import OSR.Toolkit.RootSubstitution
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.EulerShiftCovers
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LocalSubstitution
-import OSR.Toolkit.QuotientByRootOverBinomial
+import OSR.Toolkit.QuotientByRootForEveryExponent
 import OSR.Toolkit.RootsOfMonomials
 import OSR.Toolkit.SubstitutionDomain
 

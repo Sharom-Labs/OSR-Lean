@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsDoubleArctanOfInverseQuarticTrinomial
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRule043QuarticTrinomialPowerRewriting
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules029To033AndVersion4_16Rules003To004

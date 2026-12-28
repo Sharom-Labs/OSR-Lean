@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsDefinedAffinePowerShifts
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules002To027
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters

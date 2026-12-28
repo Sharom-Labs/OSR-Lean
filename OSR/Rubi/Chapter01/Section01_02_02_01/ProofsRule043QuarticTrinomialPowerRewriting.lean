@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRule043AndUnreleasedRule019
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.QuarticRootFactors

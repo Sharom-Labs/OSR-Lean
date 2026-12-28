@@ -1,12 +1,12 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules039To048WithPowersOfCscAndLinearInCsc
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To016WithPowersOfCscAndLinearInCsc
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules051To066WithPowersOfCscAndLinearInCsc
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 public import OSR.Toolkit.MonomialPower
 public import OSR.Toolkit.TrigonometricRadicands
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRule054CscCubedTimesPowerOfLinearInCscReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRule076OneOverProductOfCscAndSqrtOfLinearInCscReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules052To053OfCscSquaredByExpansion -- shake: keep (proof discovery)
@@ -17,7 +17,6 @@ import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules062To064WithPowersOfCscA
 import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules065To070WithPowersOfCscAndLinearInCsc -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules071To073OfSqrtOfLinearInCsc -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules074To075OfSqrtOfLinearInCsc -- shake: keep (proof discovery)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.FactorReduction
 
 @[expose] public section

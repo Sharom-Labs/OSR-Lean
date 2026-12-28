@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules005To041AndVersion4_16Rule006
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_03_02.Lemmas.Provenance -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRule012XPowerTimesTrinomialPowerReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRule013XPowerTimesTrinomialPowerReduction -- shake: keep (proof discovery)
@@ -15,7 +16,6 @@ import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules015To016OfXPowerAndTrino
 import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules019To020OfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules023To025OfXPowerAndTrinomialByExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules026To027OfXPower -- shake: keep (proof discovery)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.PowerWeight
 
 @[expose] public section

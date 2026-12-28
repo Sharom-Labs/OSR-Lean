@@ -1,8 +1,5 @@
 module
 
-public import Mathlib.Data.Real.Basic
-public import OSR.Toolkit.RubiProvenance
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules041To050OfXPowerAndBinomialByExpansion
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules025To052
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch

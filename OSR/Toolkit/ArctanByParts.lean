@@ -150,7 +150,7 @@ theorem arctan_exponential_ratio_derivative_eq_one_fraction (hs : σ ^ 2 = 1) (h
 
 /-- `arctan w` and `arctan (1/w)` off the cut. -/
 theorem hasDerivAt_arctan_comp_of_mem_slitPlane {w' : ℂ} (hw : HasDerivAt w w' t) (h : 1 + w t ^ 2 ∈ Complex.slitPlane) :
-    HasDerivAt (fun v => Complex.arctan (w v)) (w' * (1 + w t ^ 2)⁻¹) t :=
+    HasDerivAt (fun v => ComplexFunctions.arctan (w v)) (w' * (1 + w t ^ 2)⁻¹) t :=
   (((ArctanDerivativeLaws.complex_away_from_log_cut HeadInterpretation.none).arctan (w t) h).comp t hw).congr_deriv (by ring)
 
 /-- `T = ε (y - σ)/(y + σ)` with `y' = k y`, near a point where `T` has a value. -/
@@ -235,7 +235,7 @@ theorem arctan (R : ExponentialRatioInArctanByParts T y ε σ k t) {c d : ℂ} (
     (hj : j ≠ 0) (hκ : κ = -(Complex.I * k * 2⁻¹)) (hp : p = j * (σ * (1 + Complex.I * (c - d * ε))))
     (hq : q = j * (1 + Complex.I * (c + d * ε))) (hr : r = j * (σ * (1 - Complex.I * (c - d * ε))))
     (hs : s = j * (1 - Complex.I * (c + d * ε))) :
-    p + q * y t ≠ 0 ∧ r + s * y t ≠ 0 ∧ HasDerivAt (fun v => Complex.arctan (c + d * T v))
+    p + q * y t ≠ 0 ∧ r + s * y t ≠ 0 ∧ HasDerivAt (fun v => ComplexFunctions.arctan (c + d * T v))
       (κ * (q * (y t * (p + q * y t)⁻¹) - s * (y t * (r + s * y t)⁻¹))) t := by
   obtain ⟨a, b, e⟩ := arctan_exponential_ratio_derivative_eq_two_fractions (k := k) R.ne (w := fun v => c + d * T v) (fun v => by rw [R.eq])
     (Complex.slitPlane_ne_zero h1) hj hp hq hr hs
@@ -243,7 +243,7 @@ theorem arctan (R : ExponentialRatioInArctanByParts T y ε σ k t) {c d : ℂ} (
 
 theorem hasDerivAt_arctan_one_fraction (R : ExponentialRatioInArctanByParts T y ε σ k t) {c d : ℂ} (h1 : 1 + (c + d * T t) ^ 2 ∈ Complex.slitPlane) {κ p q : ℂ}
     (hc : p ^ 2 = -1) (hκ : κ = k * 2⁻¹) (hp : p = c - d * ε) (hq : q = σ * c) :
-    p + q * y t ≠ 0 ∧ HasDerivAt (fun v => Complex.arctan (c + d * T v)) (κ * (p + q * y t)⁻¹) t := by
+    p + q * y t ≠ 0 ∧ HasDerivAt (fun v => ComplexFunctions.arctan (c + d * T v)) (κ * (p + q * y t)⁻¹) t := by
   obtain ⟨a, e⟩ := arctan_exponential_ratio_derivative_eq_one_fraction (k := k) R.sq R.ne (w := fun v => c + d * T v) (fun v => by rw [R.eq])
     (Complex.slitPlane_ne_zero h1) hc hp hq
   exact ⟨a, hκ ▸ e ▸ hasDerivAt_arctan_comp_of_mem_slitPlane (R.hasDerivAt c d) h1⟩
@@ -252,7 +252,7 @@ end ExponentialRatioInArctanByParts
 
 /-- `arctan (1/w)`, from the derivative `w' (1 + w²)⁻¹` of `arctan w`, also where `arctan w` jumps. -/
 theorem hasDerivAt_arctan_inv {w' : ℂ} (hw : HasDerivAt w w' t) (h0 : w t ≠ 0) (h : 1 + (w t)⁻¹ ^ 2 ∈ Complex.slitPlane) :
-    1 + w t ^ 2 ≠ 0 ∧ HasDerivAt (fun v => Complex.arctan (w v)⁻¹) (-(w' * (1 + w t ^ 2)⁻¹)) t := by
+    1 + w t ^ 2 ≠ 0 ∧ HasDerivAt (fun v => ComplexFunctions.arctan (w v)⁻¹) (-(w' * (1 + w t ^ 2)⁻¹)) t := by
   have h1 := one_add_sq_ne_zero_of_one_add_inv_sq_ne_zero h0 (Complex.slitPlane_ne_zero h)
   refine ⟨h1, (hasDerivAt_arctan_comp_of_mem_slitPlane (hw.fun_inv h0) h).congr_deriv ?_⟩
   have h2 := Complex.slitPlane_ne_zero h
@@ -268,7 +268,7 @@ theorem hasDerivAt_arccot_two_fractions (R : ExponentialRatioInArctanByParts T y
     {j κ p q r s : ℂ} (hj : j ≠ 0) (hκ : κ = -(Complex.I * k * 2⁻¹)) (hp : p = j * (σ * (1 + Complex.I * (c - d * ε))))
     (hq : q = j * (1 + Complex.I * (c + d * ε))) (hr : r = j * (σ * (1 - Complex.I * (c - d * ε))))
     (hs : s = j * (1 - Complex.I * (c + d * ε))) :
-    p + q * y t ≠ 0 ∧ r + s * y t ≠ 0 ∧ HasDerivAt (fun v => Complex.arctan (c + d * T v)⁻¹)
+    p + q * y t ≠ 0 ∧ r + s * y t ≠ 0 ∧ HasDerivAt (fun v => ComplexFunctions.arctan (c + d * T v)⁻¹)
       (-(κ * (q * (y t * (p + q * y t)⁻¹) - s * (y t * (r + s * y t)⁻¹)))) t := by
   obtain ⟨h2, h3⟩ := hasDerivAt_arctan_inv (R.hasDerivAt c d) h0 h1
   obtain ⟨a, b, e⟩ := arctan_exponential_ratio_derivative_eq_two_fractions (k := k) R.ne (w := fun v => c + d * T v) (fun v => by rw [R.eq]) h2 hj hp hq hr hs
@@ -277,7 +277,7 @@ theorem hasDerivAt_arccot_two_fractions (R : ExponentialRatioInArctanByParts T y
 theorem hasDerivAt_arccot_one_fraction (R : ExponentialRatioInArctanByParts T y ε σ k t) {c d : ℂ} (h0 : c + d * T t ≠ 0)
     (h1 : 1 + (c + d * T t)⁻¹ ^ 2 ∈ Complex.slitPlane) {κ p q : ℂ}
     (hc : p ^ 2 = -1) (hκ : κ = k * 2⁻¹) (hp : p = c - d * ε) (hq : q = σ * c) :
-    p + q * y t ≠ 0 ∧ HasDerivAt (fun v => Complex.arctan (c + d * T v)⁻¹) (-(κ * (p + q * y t)⁻¹)) t := by
+    p + q * y t ≠ 0 ∧ HasDerivAt (fun v => ComplexFunctions.arctan (c + d * T v)⁻¹) (-(κ * (p + q * y t)⁻¹)) t := by
   obtain ⟨h2, h3⟩ := hasDerivAt_arctan_inv (R.hasDerivAt c d) h0 h1
   obtain ⟨a, e⟩ := arctan_exponential_ratio_derivative_eq_one_fraction (k := k) R.sq R.ne (w := fun v => c + d * T v) (fun v => by rw [R.eq]) h2 hc hp hq
   exact ⟨a, hκ ▸ e ▸ h3⟩

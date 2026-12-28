@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules010To081
 import OSR.Rubi.Stated.Common
 
@@ -151,16 +151,50 @@ theorem rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm_holds_off_all_c
       simp [Complex.cpow_def_of_ne_zero hF, hw]
       ring_nf
 
-open OSR.Calculus in
-/-- `rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm.withConstantsOffCut with id := "integration.rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormWithConstantsOffCut" }
-
-/-- The heads of `rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm.heads
-
-theorem rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm.heads] <;> decide) rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm_holds_off_all_cuts
+theorem rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm.heads rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm .complex := by
+  refine ⟨rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm_allHeadsHaveMeaning_complex, fun E hE => ⟨fun h => absurd rfl h, (fun _ _ _ _ _ h => by cases h), ?_⟩⟩
+  have hE' := hE Heads.erfi (by simp [rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm.heads]) _ rfl
+  simp only [HeadInterpretation.GivesMeaning, Heads.erfi] at hE'
+  have hval : ∀ z, E.head ⟨"rubi1", "Erfi"⟩ [z] = Heads.complexErfi z := fun z => (hE' [z]).1
+  have hdef : ∀ z, E.headDefined ⟨"rubi1", "Erfi"⟩ [z] := fun z => (hE' [z]).2.2 trivial
+  intro env hc t _
+  simp only [rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm, List.mem_cons, List.mem_nil_iff, or_false,
+    forall_eq_or_imp, forall_eq, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
+    true_and, Int.cast_zero] at hc
+  obtain ⟨⟨⟨hF, _⟩, hs0⟩, hd⟩ := hc
+  set w := env "b" * Complex.log (env "F") with hw
+  have hs2 : ComplexFunctions.sqrt w ^ 2 = w := by simp [ComplexFunctions.sqrt]
+  have hs : ComplexFunctions.sqrt w ≠ 0 := hs0
+  have hpi : ComplexFunctions.sqrt (Real.pi : ℂ) = (√Real.pi : ℝ) := by
+    rw [ComplexFunctions.sqrt, Real.sqrt_eq_rpow, Complex.ofReal_cpow Real.pi_pos.le]
+    norm_num
+  have hq : ((√Real.pi : ℝ) : ℂ) ≠ 0 := by
+    exact_mod_cast (Real.sqrt_pos.2 Real.pi_pos).ne'
+  have htwo : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by norm_num)
+  have hneg : intValue? (-1 : ℂ) = some (-1) := (intValue?_eq_some_iff _ _).2 (by norm_num)
+  refine ⟨Eventually.of_forall fun v => ?_, ?_⟩
+  · simp [rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm, HasValueOffCuts, ArgumentsHaveValuesOffCuts, evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.withHeadInterpretation,
+      FieldInterpretation.complex, PowerExtension.complexWithHeads, hF, hdef, htwo, hneg, ← hw, PrincipalDomain.complex, Expr.variesWith, Expr.varList, Expr.closed,
+      CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+      hd, hs]
+  · have hu : HasDerivAt (fun v : ℂ => (env "c" + env "d" * v) * ComplexFunctions.sqrt w)
+        (env "d" * ComplexFunctions.sqrt w) t := by
+      simpa using (((hasDerivAt_id t).const_mul (env "d")).const_add (env "c")).mul_const
+        (ComplexFunctions.sqrt w)
+    have h := (((Heads.hasDerivAt_complexErfi _).comp t hu).const_mul
+      (env "F" ^ env "a" * (√Real.pi : ℝ))).mul_const (2 * env "d" * ComplexFunctions.sqrt w)⁻¹
+    rw [Section02_03.erfi_derivative_algebraic_identity hs hq hd, mul_pow, hs2, Complex.cpow_def_of_ne_zero hF,
+      ← Complex.exp_add] at h
+    convert h using 1
+    · funext v
+      simp [rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm, evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
+        PowerExtension.complexWithHeads, hval, hpi, ← hw, Complex.cpow_neg_one,
+        Complex.cpow_def_of_ne_zero hF]
+    · simp only [rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
+        PowerExtension.complexWithHeads, Function.update_self, undefinedAtZerosOf, undefinedOnBranchCutsOf]
+      simp [Complex.cpow_def_of_ne_zero hF, hw]
+      ring_nf
 
 end
 

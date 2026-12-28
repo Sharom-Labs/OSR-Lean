@@ -1,10 +1,10 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter09.Section09_03.ProofsLocallyConstantFactor
+public import OSR.Rubi.Chapter09.Section09_03.ProofsRule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewriting
 public import OSR.Rubi.Chapter09.Section09_03.ProofsRules009To011OfPowerOfSqrtBinomialByRewriting
 public import OSR.Rubi.Chapter09.Section09_03.ProofsRules044To065ByRewriting
-public import OSR.Rubi.Chapter09.Section09_03.ProofsRule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewriting
-public import OSR.Rubi.Chapter09.Section09_03.ProofsLocallyConstantFactor
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules010To066WithFunctionFactor
 public import OSR.Toolkit.ArbitraryFactor
 public import OSR.Toolkit.WithoutHeads

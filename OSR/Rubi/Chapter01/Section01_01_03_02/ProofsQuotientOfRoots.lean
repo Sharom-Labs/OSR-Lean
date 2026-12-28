@@ -5,12 +5,11 @@ public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules002To112AndUnrele
 public import OSR.Toolkit.QuotientOfRoots
 public import OSR.Toolkit.RootSubstitution
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanByParts
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LocalSubstitution
-import OSR.Toolkit.QuotientByRootOverBinomial
+import OSR.Toolkit.QuotientByRootForEveryExponent
 import OSR.Toolkit.RootsOfMonomials
 import OSR.Toolkit.SubstitutionDomain
 

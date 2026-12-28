@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnreleasedRules024To027AndVersion4_16Rules001To015
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRule018XPowerTimesQuarticTrinomialPowerReduction -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRule019XPowerTimesQuarticTrinomialPowerReduction -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRule022XPowerTimesQuarticTrinomialPowerReduction -- shake: keep (the layout row also discovers the previous proofs here)
@@ -16,7 +17,6 @@ import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules010To012OfXPowerAndQuart
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules014To016OfQuarticTrinomialPower -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules020To021OfXPowerAndQuarticTrinomialPowerByReduction -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsVersion4_16Rules008To014OfXPowerAndQuarticTrinomialPower -- shake: keep (the layout row also discovers the previous proofs here)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

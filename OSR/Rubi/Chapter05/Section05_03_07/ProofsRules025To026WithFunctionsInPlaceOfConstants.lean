@@ -5,7 +5,6 @@ public import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules025To026ByExpansion
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules025To026WithFunctionsInPlaceOfConstants
 public import OSR.Toolkit.ArbitraryFunctions
 public import OSR.Toolkit.LinearCombinationArctan
-import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 

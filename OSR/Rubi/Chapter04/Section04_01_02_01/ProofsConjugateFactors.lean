@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To013OfTwoPowersOfLinearInSin
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule001TwoFactorsOfLinearInSinClosedForm -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule009TwoPowersOfLinearInSinClosedForm -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule016PowerOfLinearInSinTimesLinearInSinClosedForm -- shake: keep (proof discovery)
@@ -15,7 +16,6 @@ import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules010To013WithPowersOfLine
 import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules014To015ByExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules018To019OfLinearInSin -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules020To022OfPowerOfLinearInSinAndLinearInSin -- shake: keep (proof discovery)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ConjugateRadicands
 import OSR.Toolkit.LocallyConstantSlope
 

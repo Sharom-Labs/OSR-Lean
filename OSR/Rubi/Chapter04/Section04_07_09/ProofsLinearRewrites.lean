@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules080To100WithSquareOfSumOfSinOrCosAndX
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule079LinearTimesLinearInCosOverSquareOfLinearInCosReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules076To078WithPowersOfLinear -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules080To081OfXSquaredByReduction -- shake: keep (proof discovery)
@@ -13,7 +14,6 @@ import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules087To088OfPowersOfTrigFunct
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules089To093ByRewriting -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules096To098OfTwoSecsCscsOrTans -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules099To100OfTwoCotsAndOfLinearInCosAndSinOfFunction -- shake: keep (proof discovery)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

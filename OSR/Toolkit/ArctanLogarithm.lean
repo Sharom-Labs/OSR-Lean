@@ -2,6 +2,7 @@ module
 
 public import OSR.Heads.ImaginaryUnit
 public import OSR.Toolkit.LinearCombination
+import OSR.ComplexArctan
 import OSR.Toolkit.BranchCutDirect
 import OSR.Toolkit.ConjugatePowers
 import OSR.Toolkit.CutResultLaws
@@ -23,28 +24,9 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-theorem arctan_eq_logs {w : ℂ} (h1 : 1 + Complex.I * w ≠ 0) (h2 : 1 - Complex.I * w ∈ Complex.slitPlane) :
-    Complex.arctan w = Complex.I * 2⁻¹ * Complex.log (1 - Complex.I * w) - Complex.I * 2⁻¹ * Complex.log (1 + Complex.I * w) := by
-  obtain ⟨u, hu⟩ : ∃ u, u = 1 + Complex.I * w := ⟨_, rfl⟩
-  obtain ⟨v, hv⟩ : ∃ v, v = 1 - Complex.I * w := ⟨_, rfl⟩
-  have huv : u + v = 2 := by rw [hu, hv]; ring
-  rw [← hu] at h1 ⊢
-  rw [← hv] at h2 ⊢
-  have v0 := Complex.slitPlane_ne_zero h2
-  have ha : -Real.pi < Complex.arg u - Complex.arg v ∧ Complex.arg u - Complex.arg v ≤ Real.pi := by
-    have hi : v.im = -u.im := by have := congrArg Complex.im huv; simp at this; linarith
-    rcases lt_trichotomy u.im 0 with h0 | h0 | h0
-    · obtain ⟨-, -, -, h3, h4⟩ := arg_bounds_of_add_eq_two (u := v) (v := u) (by rw [add_comm, huv]) (by linarith)
-      constructor <;> linarith [Real.pi_pos, (arg_bounds_of_add_eq_two (u := v) (v := u) (by rw [add_comm, huv]) (by linarith)).1]
-    · have h3 : 0 < v.re := h2.resolve_right fun h => h (by rw [hi, h0, neg_zero])
-      rw [Complex.arg_eq_zero_iff.2 ⟨h3.le, by rw [hi, h0, neg_zero]⟩, sub_zero]
-      exact ⟨Complex.neg_pi_lt_arg u, Complex.arg_le_pi u⟩
-    · obtain ⟨h3, -, -, h4, h5⟩ := arg_bounds_of_add_eq_two huv h0
-      constructor <;> linarith [Real.pi_pos]
-  have him : (Complex.log u - Complex.log v).im = Complex.arg u - Complex.arg v := by
-    rw [Complex.sub_im, Complex.log_im, Complex.log_im]
-  rw [Complex.arctan, show (1 + w * Complex.I) / (1 - w * Complex.I) = Complex.exp (Complex.log u - Complex.log v) by
-    rw [Complex.exp_sub, Complex.exp_log h1, Complex.exp_log v0, hu, hv, mul_comm w], Complex.log_exp (him ▸ ha.1) (him ▸ ha.2)]
+theorem arctan_eq_logs (w : ℂ) :
+    ComplexFunctions.arctan w = Complex.I * 2⁻¹ * Complex.log (1 - Complex.I * w) - Complex.I * 2⁻¹ * Complex.log (1 + Complex.I * w) := by
+  rw [ComplexFunctions.arctan_eq_logs]
   ring
 
 /-- `(i/2) n₁ - (i/2) n₂`. -/
@@ -121,6 +103,6 @@ theorem arctan_eq_half_I_ln_sub_ln_of_defined {E : HeadInterpretation ℂ} {w : 
   have h1 : 1 + Complex.I * w ≠ 0 := fun h0 => Complex.slitPlane_ne_zero hA (by linear_combination (1 - Complex.I * w) * h0 + w ^ 2 * Complex.I_sq)
   have e : 1 + -1 * Complex.I * w = 1 - Complex.I * w := by ring
   rw [e] at h ⊢
-  exact ⟨Complex.slitPlane_ne_zero h, h1, arctan_eq_logs h1 h⟩
+  exact ⟨Complex.slitPlane_ne_zero h, h1, arctan_eq_logs w⟩
 
 end OSR.Toolkit
