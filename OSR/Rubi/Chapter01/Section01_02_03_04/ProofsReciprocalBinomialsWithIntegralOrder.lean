@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules065To103OfXPowerWithFurtherReductions
-public import OSR.Toolkit.ReductionFormula
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section
