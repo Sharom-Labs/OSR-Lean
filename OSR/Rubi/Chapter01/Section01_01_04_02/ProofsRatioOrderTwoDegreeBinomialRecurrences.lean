@@ -4,7 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_04_02.StatedRules001To018
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.PowerSuccSubstitution
+import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.ReductionScale
 
 @[expose] public section
