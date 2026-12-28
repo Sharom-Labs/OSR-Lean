@@ -2,12 +2,10 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
-
 public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules028To041WithPowersOfQuadratic
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.QuadraticPowers
 import OSR.Toolkit.Algebraic
-
+import OSR.Toolkit.QuadraticPowers
 
 @[expose] public section
 noncomputable section
