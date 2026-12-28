@@ -34,8 +34,8 @@ def rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArc
   { rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsWithoutSelectionConditions with
     id := "integration.rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnStationaryLogChart"
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m:158"
-    conditions := [.eq (.var "g") (.int 0)]
-    offCutComplex := [] }
+    offCutComplex := []
+    conditions := [.eq (.var "g") (.int 0)] }
 
 def rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnStationaryLogChart.heads : List HeadSemantics := []
 
@@ -74,8 +74,8 @@ def rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArc
   { rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsWithoutSelectionConditions with
     id := "integration.rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnStationaryLogChart"
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m:159"
-    conditions := [.eq (.var "g") (.int 0)]
-    offCutComplex := [] }
+    offCutComplex := []
+    conditions := [.eq (.var "g") (.int 0)] }
 
 def rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnStationaryLogChart.heads : List HeadSemantics := []
 
@@ -114,8 +114,8 @@ def rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesL
   { rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsWithoutSelectionConditions with
     id := "integration.rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnStationaryLogChart"
     legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:160"
-    conditions := [.eq (.var "g") (.int 0)]
-    offCutComplex := [] }
+    offCutComplex := []
+    conditions := [.eq (.var "g") (.int 0)] }
 
 def rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnStationaryLogChart.heads : List HeadSemantics := []
 
@@ -154,8 +154,8 @@ def rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesL
   { rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsWithoutSelectionConditions with
     id := "integration.rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnStationaryLogChart"
     legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p:161"
-    conditions := [.eq (.var "g") (.int 0)]
-    offCutComplex := [] }
+    offCutComplex := []
+    conditions := [.eq (.var "g") (.int 0)] }
 
 def rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnStationaryLogChart.heads : List HeadSemantics := []
 

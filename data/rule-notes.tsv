@@ -6872,6 +6872,10 @@
 =6871	For nonintegral p, a defined real source power has positive base. The other bases are absolute values of nonzero terms. The real shift k(p) need only have a value; the positive-base exponent addition identity makes the factor constant.
 =6872	The integration-by-parts step uses the integer shifts m→m+1 and p→p−1, not integer or positive orders. With a=d=1, b=0, and c=1/4 for arctanh or 4 for arccoth, the source is defined near x=1 at m=−1, but the written divisor d(m+1) is zero.
 =6873	range: the statement has NeQ[Multiply[d, Add[m, 1]], 0] in place of RUBI's tests (IGtQ[p, 0]; Or[EqQ[p, 1], IntegerQ[m]]; NeQ[m, -1]) and of the nonzero parameters of its pattern. The integration-by-parts step uses the integer shifts m→m+1 and p→p−1, not integer or positive orders. With a=d=1, b=0, and c=1/4 for arctanh or 4 for arccoth, the source is defined near x=1 at m=−1, but the written divisor d(m+1) is zero.
+=6874	range: the statement has NeQ[g, 0] in place of RUBI's tests (IntegerQ[m]; NeQ[m, -1]) and of the nonzero parameters of its pattern. The argument is nonconstant; its cut is thin and logarithmic differentiation is valid away from it. The stationary chart covers g=0, including constant arguments on the cut.
+=6875	range: the statement has EqQ[g, 0] in place of RUBI's tests (IntegerQ[m]; NeQ[m, -1]) and of the nonzero parameters of its pattern. The argument is constant, so its principal logarithm is a constant multiplier (including at −1), and the correction coefficient vanishes.
+=6876	added: g = 0, RUBI's rule can fail without it
+=6877	range: the statement has no condition in place of RUBI's tests (EqQ[e, Multiply[Power[c, 2], d]]; IGtQ[m, 0]; ILtQ[Add[p, Multiply[1, Power[2, -1]]], 0]; GtQ[d, 0]; Or[LtQ[m, Add[Multiply[-2, p], Multiply[-1, 1]]], GtQ[m, 3]]) and of the nonzero parameters of its pattern. The quadratic and affine powers are left inside the shared integral without change. The arcsinh derivative supplies the nonzero square root on the source domain; no selection test is needed.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -23799,3 +23803,13 @@ integration.rubi09_03Rule055XPowerTimesFunctionSubstitutionAtAnyRationalOrder	An
 integration.rubi07_03_01Version4_16Rule002PowerOfLinearInArccothReductionAtAnyOrder	The differentiation step lowers p by one; it does not need p to be integral or positive.	range: the statement has no condition in place of RUBI's tests (IGtQ[p, 0]) and of the nonzero parameters of its pattern. The differentiation step lowers p by one; it does not need p to be integral or positive.
 integration.rubi07_03_01Version4_16Rule007XPowerTimesPowerOfLinearInArctanhReductionAtAnyOrder	=6872	=6873
 integration.rubi07_03_01Version4_16Rule008XPowerTimesPowerOfLinearInArccothReductionAtAnyOrder	=6872	=6873
+integration.rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnMovingLogChart	=6874
+integration.rubi07_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnStationaryLogChart	=6875	=6876
+integration.rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnMovingLogChart	=6874
+integration.rubi07_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnStationaryLogChart	=6875	=6876
+integration.rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnMovingLogChart	=6874
+integration.rubi07_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanhByPartsOnStationaryLogChart	=6875	=6876
+integration.rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnMovingLogChart	=6874
+integration.rubi07_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccothByPartsOnStationaryLogChart	=6875	=6876
+integration.rubi07_01_05Rule012LinearPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithoutSelectionConditions	=6877
+integration.rubi07_01_05UnreleasedRule025LinearPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithoutSelectionConditions	=6877
