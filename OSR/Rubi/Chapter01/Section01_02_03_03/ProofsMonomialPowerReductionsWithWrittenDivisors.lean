@@ -2,12 +2,11 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To021WithPowersOfBinomial
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPowersOfBinomial
+import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.TrinomialToolkit
 import OSR.IntegrationFindings
-import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.ReductionFormula
-import Mathlib.Data.String.Basic
 
 @[expose] public section
 

@@ -1,16 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsRules026To028OfTrinomial
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRule032
-public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPowersOfBinomial
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules024To033
-public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.HalfPower
-import OSR.Toolkit.LinearCombinationRoots
-import OSR.Toolkit.PowerSplit
 
 @[expose] public section
 noncomputable section
