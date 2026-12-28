@@ -22,8 +22,9 @@ choice for splitting the phase power. -/
 def rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight : CalculusRule := { rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitution with
   id := "integration.rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight"
   legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:85"
-  conditions := [.or (.int (.var "n")) (.gt (.var "e") (.int 0)),
-    .rat (.var "m"), .ne (.var "e") (.int 0)] }
+  conditions := [.rat (.var "m"),
+    .or (.int (.var "n")) (.gt (.var "e") (.int 0)),
+    .ne (.var "e") (.int 0)] }
 
 noncomputable def rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.heads := rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitution.heads
 
@@ -34,10 +35,10 @@ theorem rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWi
       rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.integrals rubi04_01_12Rule051XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithRationalWeight.substs :=
   substitutionHoldsForAllExponents_root K O.alg D (.inr (.inl ⟨"e", by decide, by decide, fun _ hc => env_ne_zero_of_condition_ne_zero
   (hc _ (List.mem_of_getElem? (i := 2) rfl)), rfl, rfl⟩)) (by decide) (fun _ hc => (hc _
-  (List.mem_of_getElem? (i := 1) rfl)).2)
+  (List.mem_of_getElem? (i := 0) rfl)).2)
     fun env hc q v y w r => by
       have h0 := env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
-      have hn := exists_int_eq_or_pos_of_condition (hc _ (List.mem_of_getElem? (i := 0) rfl))
+      have hn := exists_int_eq_or_pos_of_condition (hc _ (List.mem_of_getElem? (i := 1) rfl))
       exact .mul_right (.root_pow K r) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl)
         (.app1 _ (.app2 _ (.var rfl) (EqualValues.mul_pow_of_scaled_root_substitution_of_int_or_pos
           O L r h0 hn ⟨trivial, rfl⟩ r.evalWithPowers_denominator_mul_variable))))) (.var rfl) (by decide))
@@ -84,8 +85,9 @@ choice for splitting the phase power. -/
 def rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight : CalculusRule := { rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitution with
   id := "integration.rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight"
   legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:86"
-  conditions := [.or (.int (.var "n")) (.gt (.var "e") (.int 0)),
-    .rat (.var "m"), .ne (.var "e") (.int 0)] }
+  conditions := [.rat (.var "m"),
+    .or (.int (.var "n")) (.gt (.var "e") (.int 0)),
+    .ne (.var "e") (.int 0)] }
 
 noncomputable def rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.heads := rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitution.heads
 
@@ -96,10 +98,10 @@ theorem rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWi
       rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.integrals rubi04_01_12Rule052XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithRationalWeight.substs :=
   substitutionHoldsForAllExponents_root K O.alg D (.inr (.inl ⟨"e", by decide, by decide, fun _ hc => env_ne_zero_of_condition_ne_zero
   (hc _ (List.mem_of_getElem? (i := 2) rfl)), rfl, rfl⟩)) (by decide) (fun _ hc => (hc _
-  (List.mem_of_getElem? (i := 1) rfl)).2)
+  (List.mem_of_getElem? (i := 0) rfl)).2)
     fun env hc q v y w r => by
       have h0 := env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 2) rfl))
-      have hn := exists_int_eq_or_pos_of_condition (hc _ (List.mem_of_getElem? (i := 0) rfl))
+      have hn := exists_int_eq_or_pos_of_condition (hc _ (List.mem_of_getElem? (i := 1) rfl))
       exact .mul_right (.root_pow K r) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl)
         (.app1 _ (.app2 _ (.var rfl) (EqualValues.mul_pow_of_scaled_root_substitution_of_int_or_pos
           O L r h0 hn ⟨trivial, rfl⟩ r.evalWithPowers_denominator_mul_variable))))) (.var rfl) (by decide))
