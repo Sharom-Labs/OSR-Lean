@@ -33,6 +33,37 @@ private theorem monomialDefined_of_compatible_scale (L : InterpretationLaws I P)
     exact U _ _ _ hScale (by simpa [TermIsDefined, exprValue, Expr.closed] using h)
 
 /-- The printed factor only needs the residual monomial to be defined. -/
+def rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial : CalculusRule :=
+  { rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting with
+    id := "integration.rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial"
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p:7"
+    conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+      .ne (.var "d") (.int 0),
+      .int (.fn "k" (.args [(.var "m")])),
+      .or (.nint (.var "n")) (.or (.int (.var "m")) (.gt (.var "d") (.int 0)))] }
+
+private theorem rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial_holds_of_laws (L : InterpretationLaws I P)
+    (A : NonintegerPowerImpliesAllPowers P) (U : PowerDefinedOfPositiveScaleLaw I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial.conditions rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial.body rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial.result rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial.integrals :=
+  L.reductionHolds_scaled_monomial_with_integer_part "d" "m" "k" [("n2", .app2 .mul (.int 2) (.var "n"))] (by decide) (by decide)
+    (monomialDefined_of_compatible_scale L A U (by decide) (by decide) (by decide))
+
+noncomputable def rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial.heads : List HeadSemantics := rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting.heads
+
+theorem rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial.heads rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial.heads, rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
+    rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial_holds_of_laws (InterpretationLaws.realWithHeads E)
+      (NonintegerPowerImpliesAllPowers.realWithHeads E) PowerDefinedOfPositiveScaleLaw.real⟩
+
+theorem rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial.heads rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial .complex :=
+  .of_off_all_cuts (by decide) <|
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial.heads, rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
+    rubi01_02_03_02Version4_16Rule007XPowerTimesTrinomialPowerRewritingWithDefinedMonomial_holds_of_laws (InterpretationLaws.complexWithHeads E)
+      (NonintegerPowerImpliesAllPowers.complexWithHeads E) PowerDefinedOfPositiveScaleLaw.complex⟩
+
+/-- The printed factor only needs the residual monomial to be defined. -/
 def rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewritingWithDefinedMonomial : CalculusRule :=
   { rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewriting with
     id := "integration.rubi01_02_03_02Rule009XPowerTimesTrinomialPowerRewritingWithDefinedMonomial"
