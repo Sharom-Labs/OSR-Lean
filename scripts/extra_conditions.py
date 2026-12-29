@@ -208,5 +208,8 @@ def extra_text(rule: dict, by_id: dict[str, dict], domain: str) -> str:
     base = base_of(rule, by_id)
     if base is None:
         raise ValueError(f"{rule['id']}: strengthened, but of no record")
-    own = "; ".join(dict.fromkeys(text(c) for c in extra_conditions(rule, base)))
-    return "; ".join(filter(None, [added_text(base, domain), own]))
+    own = [text(c) for c in extra_conditions(rule, base)]
+    # A variant for the case that its base leaves out (u = 0 beside u ≠ 0) doesn't ask for the base's condition.
+    zero = {text(c["arguments"][0]) for c in extra_conditions(rule, base) if head(c) == "eq" and is_zero(c["arguments"][1])}
+    added = [a for a in added_text(base, domain).split("; ") if a and a.removesuffix(" ≠ 0") not in zero]
+    return "; ".join(dict.fromkeys([*added, *own]))
