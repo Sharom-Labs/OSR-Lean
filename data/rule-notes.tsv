@@ -7225,10 +7225,10 @@
 =7224	range: restore the release selection tests without changing the integrand, the result, or the residual. A repeated quadratic leaves the source regular but makes the written residual undefined.
 =7225	range: restore the release selection tests without changing the integrand, the result, or the residual. The source is regular but the cosine integral in the written result has a negative real argument.
 =7226	strengthened: The absolute value removes the sign restriction on a/b whenever the source divisor is nonzero. The original nonzero b and d tests and the source exclusions are unchanged.
-=7227	range: The release selection tests do not require a target neighborhood. The stationary source is defined everywhere but the written residual is not defined near its image.
-=7228	strengthened: The target integrand only needs a full neighborhood at each image of a source neighborhood. Adding zero times the written source to the substitution restricts its domain without changing its value.
-=7229	range: the statement has DefinedNearQ[u[x], Add[Multiply[f[x], g[x]], Multiply[0, Multiply[u[Multiply[f[x], g[x]]], Add[Multiply[Multiply[a, D[f[x], x]], g[x]], Multiply[Multiply[a, f[x]], D[g[x], x]]]]]]]
-=7230	range: Restore the release coefficient balance without changing the integrand, result, or residual. An everywhere-defined stationary source can map to a target that lacks a neighborhood.
+=84d54c71cc	range: Restore the release coefficient balance without changing the integrand, result, or residual. An everywhere-defined stationary source can map to a target that lacks a neighborhood.
+=1f15ba284a	range: The release selection tests do not require a target neighborhood. The stationary source is defined everywhere but the written residual is not defined near its image.
+=f4317885bb	range: the statement has DefinedNearQ[u[x], Add[Multiply[f[x], g[x]], Multiply[0, Multiply[u[Multiply[f[x], g[x]]], Add[Multiply[Multiply[a, D[f[x], x]], g[x]], Multiply[Multiply[a, f[x]], D[g[x], x]]]]]]]
+=1121429458	strengthened: The target integrand only needs a full neighborhood at each image of a source neighborhood. Adding zero times the written source to the substitution restricts its domain without changing its value.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25548,22 +25548,22 @@ integration.rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedFo
 integration.rubi07_02_06Rule009OneOverLinearInArccoshOfQuadraticBinomialClosedFormWithAbsoluteCoshIntegralArgument	=7226
 integration.rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormWithAbsoluteCoshIntegralArgument	=7226
 integration.rubi07_02_06Rule015OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormWithAbsoluteCoshIntegralArgument	=7226
-integration.rubi09_01Rule009FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=7227
-integration.rubi09_01Rule009FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage	=7228	=7229
-integration.rubi09_02Version4_16Rule008CompositeFunctionTimesDerivativeSubstitutionAsPrinted	=7227
-integration.rubi09_02Version4_16Rule008CompositeFunctionTimesDerivativeSubstitutionOnSourceImage	=7228	range: the statement has DefinedNearQ[u[x], Add[g[x], Multiply[0, Multiply[u[g[x]], D[g[x], x]]]]]
-integration.rubi09_02Version4_16Rule009FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=7227
-integration.rubi09_02Version4_16Rule009FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage	=7228	=7229
-integration.rubi09_02Version4_16Rule010FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=7227
-integration.rubi09_02Version4_16Rule010FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage	=7228	=7229
-integration.rubi09_02Version4_16Rule011FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=7227
-integration.rubi09_02Version4_16Rule011FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage	=7228	=7229
-integration.rubi09_01Rule012FunctionOfProductOfFunctionPowerAndFunctionTimesFunctionPowerTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=7230
+integration.rubi09_01Rule009FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=1f15ba284a
+integration.rubi09_01Rule009FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage	=1121429458	=f4317885bb
+integration.rubi09_02Version4_16Rule008CompositeFunctionTimesDerivativeSubstitutionAsPrinted	=1f15ba284a
+integration.rubi09_02Version4_16Rule008CompositeFunctionTimesDerivativeSubstitutionOnSourceImage	=1121429458	range: the statement has DefinedNearQ[u[x], Add[g[x], Multiply[0, Multiply[u[g[x]], D[g[x], x]]]]]
+integration.rubi09_02Version4_16Rule009FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=1f15ba284a
+integration.rubi09_02Version4_16Rule009FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage	=1121429458	=f4317885bb
+integration.rubi09_02Version4_16Rule010FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=1f15ba284a
+integration.rubi09_02Version4_16Rule010FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage	=1121429458	=f4317885bb
+integration.rubi09_02Version4_16Rule011FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=1f15ba284a
+integration.rubi09_02Version4_16Rule011FunctionOfTwoFunctionsTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage	=1121429458	=f4317885bb
+integration.rubi09_01Rule012FunctionOfProductOfFunctionPowerAndFunctionTimesFunctionPowerTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=84d54c71cc
 integration.rubi09_01Rule012FunctionOfProductOfFunctionPowerAndFunctionTimesFunctionPowerTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage	=7118	=7119
-integration.rubi09_02Version4_16Rule012FunctionOfProductOfFunctionPowerAndFunctionTimesFunctionPowerTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=7230
-integration.rubi09_02Version4_16Rule013FunctionOfProductOfFunctionPowerAndFunctionTimesFunctionPowerTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=7230
-integration.rubi09_02Version4_16Rule014FunctionOfProductOfFunctionAndFunctionPowerTimesFunctionPowerTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=7230
-integration.rubi09_02Version4_16Rule015FunctionOfProductOfFunctionPowerAndFunctionTimesFunctionPowerTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=7230
-integration.rubi09_02Version4_16Rule016FunctionOfTwoFunctionPowersTimesTwoFunctionPowersTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=7230
-integration.rubi09_02Version4_16Rule017FunctionOfTwoFunctionPowersTimesTwoFunctionPowersTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=7230
-integration.rubi09_02Version4_16Rule018FunctionOfTwoFunctionPowersTimesTwoFunctionPowersTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=7230
+integration.rubi09_02Version4_16Rule012FunctionOfProductOfFunctionPowerAndFunctionTimesFunctionPowerTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=84d54c71cc
+integration.rubi09_02Version4_16Rule013FunctionOfProductOfFunctionPowerAndFunctionTimesFunctionPowerTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=84d54c71cc
+integration.rubi09_02Version4_16Rule014FunctionOfProductOfFunctionAndFunctionPowerTimesFunctionPowerTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=84d54c71cc
+integration.rubi09_02Version4_16Rule015FunctionOfProductOfFunctionPowerAndFunctionTimesFunctionPowerTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=84d54c71cc
+integration.rubi09_02Version4_16Rule016FunctionOfTwoFunctionPowersTimesTwoFunctionPowersTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=84d54c71cc
+integration.rubi09_02Version4_16Rule017FunctionOfTwoFunctionPowersTimesTwoFunctionPowersTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=84d54c71cc
+integration.rubi09_02Version4_16Rule018FunctionOfTwoFunctionPowersTimesTwoFunctionPowersTimesSumOfDerivativeAndFunctionSubstitutionAsPrinted	=84d54c71cc
