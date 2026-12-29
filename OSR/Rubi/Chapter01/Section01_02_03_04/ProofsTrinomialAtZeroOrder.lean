@@ -18,10 +18,10 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingAtZeroOrder : CalculusRule := { rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewriting with
   id := "integration.rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingAtZeroOrder"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:5"
-  conditions := [.eq (.var "p") (.int 0)]
   result := .var "I1"
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .mul (.var "e") (.pow (.var "x") (.var "n"))) (.var "q"))))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [.eq (.var "p") (.int 0)] }
 
 def rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingAtZeroOrder.heads : List HeadSemantics := []
 
@@ -40,10 +40,10 @@ theorem rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingAtZeroOrder_
 def rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingAtZeroOrder : CalculusRule := { rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewriting with
   id := "integration.rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingAtZeroOrder"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:6"
-  conditions := [.eq (.var "p") (.int 0)]
   result := .var "I1"
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .mul (.var "e") (.pow (.var "x") (.var "n"))) (.var "q"))))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [.eq (.var "p") (.int 0)] }
 
 def rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingAtZeroOrder.heads : List HeadSemantics := []
 
@@ -62,10 +62,10 @@ theorem rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingAtZeroOrder_h
 def rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAtZeroOrder : CalculusRule := { rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewriting with
   id := "integration.rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAtZeroOrder"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:92"
-  conditions := [.eq (.var "p") (.int 0)]
   result := .var "I1"
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "q"))))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [.eq (.var "p") (.int 0)] }
 
 def rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAtZeroOrder.heads : List HeadSemantics := []
 
@@ -84,10 +84,10 @@ theorem rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewriti
 def rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingAtZeroOrder : CalculusRule := { rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewriting with
   id := "integration.rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingAtZeroOrder"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:102"
-  conditions := [.eq (.var "p") (.int 0)]
   result := .var "I1"
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "q"))))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [.eq (.var "p") (.int 0)] }
 
 def rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingAtZeroOrder.heads : List HeadSemantics := []
 
@@ -106,10 +106,10 @@ theorem rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewri
 def rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingAtZeroOrder : CalculusRule := { rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewriting with
   id := "integration.rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingAtZeroOrder"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:80"
-  conditions := [.eq (.var "p") (.int 0)]
   result := .var "I1"
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "q"))))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [.eq (.var "p") (.int 0)] }
 
 def rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingAtZeroOrder.heads : List HeadSemantics := []
 

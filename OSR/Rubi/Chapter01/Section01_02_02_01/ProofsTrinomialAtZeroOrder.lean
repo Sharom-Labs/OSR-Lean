@@ -16,10 +16,10 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi01_02_02_01Rule005FunctionTimesBinomialPowerTimesPowerOfXPowerSumRewritingCorrectedAtZeroOrder : CalculusRule := { rubi01_02_02_01Rule005FunctionTimesBinomialPowerTimesPowerOfXPowerSumRewritingCorrected with
   id := "integration.rubi01_02_02_01Rule005FunctionTimesBinomialPowerTimesPowerOfXPowerSumRewritingCorrectedAtZeroOrder"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m:5"
-  conditions := [.eq (.var "p") (.int 0)]
   result := .var "I1"
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "q"))))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [.eq (.var "p") (.int 0)] }
 
 def rubi01_02_02_01Rule005FunctionTimesBinomialPowerTimesPowerOfXPowerSumRewritingCorrectedAtZeroOrder.heads : List HeadSemantics := []
 

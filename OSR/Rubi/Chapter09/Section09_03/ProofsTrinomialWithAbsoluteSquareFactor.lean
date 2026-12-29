@@ -16,10 +16,10 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi09_03Rule048FunctionTimesTrinomialPowerRewritingWithAbsoluteSquareFactor : CalculusRule := { rubi09_03Rule048FunctionTimesTrinomialPowerRewriting with
   id := "integration.rubi09_03Rule048FunctionTimesTrinomialPowerRewritingWithAbsoluteSquareFactor"
   legacyId := some "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:15"
-  conditions := absoluteSquareConditions
   result := .app2 .mul (writtenSquarePrefactor false) (.var "I1")
   integrals := [("I1", absoluteSquareResidual (.fn "u" (.args [.var "x"])))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := absoluteSquareConditions }
 
 def rubi09_03Rule048FunctionTimesTrinomialPowerRewritingWithAbsoluteSquareFactor.heads : List HeadSemantics := []
 

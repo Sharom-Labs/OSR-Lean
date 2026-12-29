@@ -77,10 +77,10 @@ private theorem combined_scale (E : HeadInterpretation ℝ) (A B : Expr) :
 def rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingWithCombinedScale : CalculusRule := { rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewriting with
   id := "integration.rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingWithCombinedScale"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:5"
-  conditions := [combinedScaleCondition]
   result := .app2 .mul integralScaleCoefficient (.var "I1")
   integrals := [("I1", integralScaleProduct integralScaleResidualMonomial (.pow (.app2 .mul (.var "e") (.pow (.var "x") (.var "n"))) (.var "q")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [combinedScaleCondition] }
 
 def rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingWithCombinedScale.heads : List HeadSemantics := []
 
@@ -92,10 +92,10 @@ theorem rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingWithCombined
 def rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingWithCombinedScale : CalculusRule := { rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewriting with
   id := "integration.rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingWithCombinedScale"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:6"
-  conditions := [combinedScaleCondition]
   result := .app2 .mul integralScaleCoefficient (.var "I1")
   integrals := [("I1", integralScaleProduct integralScaleResidualMonomial (.pow (.app2 .mul (.var "e") (.pow (.var "x") (.var "n"))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [combinedScaleCondition] }
 
 def rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingWithCombinedScale.heads : List HeadSemantics := []
 
@@ -107,10 +107,10 @@ theorem rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingWithCombinedS
 def rubi01_02_03_04Rule111XPowerTimesTwoBinomialPowersRewritingWithCombinedScale : CalculusRule := { rubi01_02_03_04Rule111XPowerTimesTwoBinomialPowersRewriting with
   id := "integration.rubi01_02_03_04Rule111XPowerTimesTwoBinomialPowersRewritingWithCombinedScale"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:99"
-  conditions := [combinedScaleCondition]
   result := .app2 .mul integralScaleCoefficient (.var "I1")
   integrals := [("I1", integralScaleProduct integralScaleResidualMonomial (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "mn")))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [combinedScaleCondition] }
 
 def rubi01_02_03_04Rule111XPowerTimesTwoBinomialPowersRewritingWithCombinedScale.heads : List HeadSemantics := []
 
@@ -122,10 +122,10 @@ theorem rubi01_02_03_04Rule111XPowerTimesTwoBinomialPowersRewritingWithCombinedS
 def rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingWithCombinedScale : CalculusRule := { rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewriting with
   id := "integration.rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingWithCombinedScale"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:102"
-  conditions := [combinedScaleCondition]
   result := .app2 .mul integralScaleCoefficient (.var "I1")
   integrals := [("I1", integralScaleProduct integralScaleResidualMonomial (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "q")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "mn")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))) (.var "p")))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [combinedScaleCondition] }
 
 def rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingWithCombinedScale.heads : List HeadSemantics := []
 
@@ -137,10 +137,10 @@ theorem rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewri
 def rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithCombinedScale : CalculusRule := { rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewriting with
   id := "integration.rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithCombinedScale"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:80"
-  conditions := [combinedScaleCondition]
   result := .app2 .mul integralScaleCoefficient (.var "I1")
   integrals := [("I1", integralScaleProduct integralScaleResidualMonomial (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p")))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [combinedScaleCondition] }
 
 def rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithCombinedScale.heads : List HeadSemantics := []
 

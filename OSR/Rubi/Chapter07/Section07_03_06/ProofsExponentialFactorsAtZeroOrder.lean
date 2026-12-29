@@ -18,10 +18,10 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder : CalculusRule := { rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewriting with
   id := "integration.rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder"
   legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:21"
-  conditions := [.eq (.var "p") (.int 0)]
   result := .var "I1"
   integrals := [("I1", (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.app2 .mul (.var "a") (.var "x"))))))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [.eq (.var "p") (.int 0)] }
 
 def rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder.heads : List HeadSemantics := []
 
@@ -40,10 +40,10 @@ theorem rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewritingAtZer
 def rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder : CalculusRule := { rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting with
   id := "integration.rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder"
   legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:31"
-  conditions := [.eq (.var "p") (.int 0)]
   result := .var "I1"
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.app2 .mul (.var "a") (.var "x")))))))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [.eq (.var "p") (.int 0)] }
 
 def rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder.heads : List HeadSemantics := []
 
@@ -62,10 +62,10 @@ theorem rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRew
 def rubi07_03_06Rule034FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder : CalculusRule := { rubi07_03_06Rule034FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting with
   id := "integration.rubi07_03_06Rule034FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder"
   legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:33"
-  conditions := [.eq (.var "p") (.int 0)]
   result := .var "I1"
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.app2 .mul (.var "a") (.var "x")))))))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [.eq (.var "p") (.int 0)] }
 
 def rubi07_03_06Rule034FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder.heads : List HeadSemantics := []
 
@@ -84,10 +84,10 @@ theorem rubi07_03_06Rule034FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhR
 def rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder : CalculusRule := { rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting with
   id := "integration.rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder"
   legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:34"
-  conditions := [.eq (.var "p") (.int 0)]
   result := .var "I1"
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.app2 .mul (.var "a") (.var "x")))))))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [.eq (.var "p") (.int 0)] }
 
 def rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder.heads : List HeadSemantics := []
 
@@ -106,10 +106,10 @@ theorem rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhR
 def rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewritingAtZeroOrder : CalculusRule := { rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewriting with
   id := "integration.rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewritingAtZeroOrder"
   legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:75"
-  conditions := [.eq (.var "p") (.int 0)]
   result := .var "I1"
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))))))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [.eq (.var "p") (.int 0)] }
 
 def rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewritingAtZeroOrder.heads : List HeadSemantics := []
 

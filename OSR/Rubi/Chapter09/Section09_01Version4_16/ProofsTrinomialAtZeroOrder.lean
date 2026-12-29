@@ -18,10 +18,10 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingAtZeroOrder : CalculusRule := { rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewriting with
   id := "integration.rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingAtZeroOrder"
   legacyId := some "rubi:9 Miscellaneous/9.1 Integrand simplification rules:27"
-  conditions := [.eq (.var "p") (.int 0)]
   result := .var "I1"
   integrals := [("I1", (.var "u"))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [.eq (.var "p") (.int 0)] }
 
 def rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingAtZeroOrder.heads : List HeadSemantics := []
 
