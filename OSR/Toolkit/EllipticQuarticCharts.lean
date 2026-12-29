@@ -140,6 +140,24 @@ theorem quartic_central_and_outer_legendre_points :
     real_elliptic_E_domain_two_arctan_iff]
   norm_num
 
+/-- The written third-kind head is regular in a neighborhood of amplitude zero for all finite parameters. -/
+theorem eventually_real_ellipticPi_domain_two_arctan_at_zero (q n m : ℝ) :
+    ∀ᶠ v in 𝓝 (0 : ℝ), RealEllipticPiDomain n (2 * Real.arctan (q * v)) m := by
+  have hN : Continuous fun v : ℝ => 1 - n * Real.sin (2 * Real.arctan (q * v)) ^ 2 := by fun_prop
+  have hP : Continuous fun v : ℝ => |q * v| := by fun_prop
+  filter_upwards [eventually_real_elliptic_domain_two_arctan_at_zero q m,
+    hN.continuousAt.eventually_ne (show 1 - n * Real.sin (2 * Real.arctan (q * 0)) ^ 2 ≠ 0 by simp),
+    hP.continuousAt.eventually_lt_const (show |q * 0| < 1 by simp)] with v h1 h2 h3
+  exact ⟨h1, h2, fun _ => (abs_two_arctan_lt_half_pi_iff _).2 h3⟩
+
+/-- A positive marker for the actual domain of the written third-kind head. -/
+def quarticEllipticPiCut : Expr :=
+  .app2 .add (.int 1) (.app2 .mul (.int 0) (.head ⟨"rubi1", "EllipticPi"⟩ (.args [(.app2 .mul (.int (-1)) (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.int (-1)) (.app2 .mul (.var "d") (.app2 .mul (.var "B") (.pow (.var "A") (.int (-1))))))) (.int 2)) (.app2 .mul (.pow (.app2 .mul (.var "B") (.pow (.var "A") (.int (-1)))) (.int (-1))) (.app2 .mul (.pow (.var "e") (.int (-1))) (.app2 .mul (.pow (.var "d") (.int (-1))) (.pow (.int 4) (.int (-1)))))))), (.app2 .mul (.int 2) (.app1 .arctan (.app2 .mul (.app2 .root (.app2 .mul (.var "B") (.pow (.var "A") (.int (-1)))) (.int 2)) (.var "x")))), (.app2 .add (.pow (.int 2) (.int (-1))) (.app2 .mul (.int (-1)) (.app2 .mul (.var "b") (.app2 .mul (.pow (.app2 .mul (.var "B") (.pow (.var "A") (.int (-1)))) (.int (-1))) (.app2 .mul (.pow (.var "a") (.int (-1))) (.pow (.int 4) (.int (-1))))))))])))
+
+/-- On a positive quartic, this polynomial is positive exactly when the written real arctanh is defined. -/
+def quarticArtanhCut : Expr :=
+  .app2 .add (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.app2 .mul (.app2 .add (.app2 .add (.app2 .mul (.int (-1)) (.var "b")) (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.pow (.var "e") (.int (-1))))) (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.pow (.var "d") (.int (-1))))) (.pow (.var "x") (.int 2)))
+
 /-- The interior component selected by the written inverse-sine argument. -/
 def quarticArcsinCut : Expr :=
   .app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .add (.var "b") (.app2 .mul (.int (-1)) (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2)))) (.pow (.var "x") (.int 2))) (.pow (.app2 .mul (.int 2) (.var "a")) (.int (-1))))
