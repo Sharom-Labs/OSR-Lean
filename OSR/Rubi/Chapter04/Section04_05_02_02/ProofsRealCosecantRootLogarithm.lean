@@ -18,41 +18,6 @@ namespace OSR.Rubi
 
 open OSR OSR.Toolkit Filter Topology
 
-private theorem constant_cosecant_log_factor {S C : ℝ → ℝ} {a b c d f t C' : ℝ}
-    (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hf : f ≠ 0)
-    (hs : HasDerivAt S (-(S t*C t*f)) t) (hC : HasDerivAt C C' t)
-    (hUV : ∀ᶠ v in 𝓝 t, 0 < a+b*S v ∧ 0 ≤ c+d*S v ∧
-      (a+b*S v)*(c+d*S v) = -(a*c)*C v^2) (hVp : 0 < c+d*S t) :
-    HasDerivAt (fun v => a*c*C v/(b*f*Real.sqrt (a+b*S v)*Real.sqrt (c+d*S v))) 0 t := by
-  let U := fun v => a+b*S v
-  let V := fun v => c+d*S v
-  let A := fun v => Real.sqrt (U v)
-  let B := fun v => Real.sqrt (V v)
-  let K := fun v => a*c*C v/(b*f*A v*B v)
-  obtain ⟨hU, _, hUVt⟩ := hUV.self_of_nhds
-  have hu := (hs.const_mul b).const_add a
-  have hv := (hs.const_mul d).const_add c
-  have hA : DifferentiableAt ℝ A t := hu.differentiableAt.sqrt hU.ne'
-  have hB : DifferentiableAt ℝ B t := hv.differentiableAt.sqrt hVp.ne'
-  have ha0 : A t ≠ 0 := (Real.sqrt_pos_of_pos hU).ne'
-  have hb0 : B t ≠ 0 := (Real.sqrt_pos_of_pos hVp).ne'
-  have cot0 : C t ≠ 0 := fun h => (mul_ne_zero hU.ne' hVp.ne') (by simpa [h] using hUVt)
-  have den0 := mul_ne_zero (mul_ne_zero (mul_ne_zero hb hf) ha0) hb0
-  have hk0 : K t ≠ 0 := div_ne_zero (mul_ne_zero (mul_ne_zero ha hc) cot0) den0
-  have hk : DifferentiableAt ℝ K t := (hC.differentiableAt.const_mul (a*c)).fun_div
-    ((hA.const_mul (b*f)).fun_mul hB) den0
-  have hnear : ∀ᶠ v in 𝓝 t, 0 < V v := hv.continuousAt.eventually (Ioi_mem_nhds hVp)
-  have hk2 : ∀ᶠ v in 𝓝 t, K v ^ 2 = -(a*c)/(b*f)^2 := by
-    filter_upwards [hUV,hnear] with v ⟨h1,h2,h3⟩ h4
-    have eA : A v ^ 2 = U v := Real.sq_sqrt h1.le
-    have eB : B v ^ 2 = V v := Real.sq_sqrt h2
-    simp only [K,div_pow,mul_pow,eA,eB]
-    field_simp [hb,hf,show U v ≠ 0 from h1.ne',show V v ≠ 0 from h4.ne']
-    linear_combination h3
-  have e := (hk.hasDerivAt.fun_pow 2).unique ((hasDerivAt_const t (-(a*c)/(b*f)^2)).congr_of_eventuallyEq hk2)
-  have hdk : deriv K t = 0 := by simpa [hk0] using e
-  exact hdk ▸ hk.hasDerivAt
-
 private theorem regularized_cosecant_log {S C : ℝ → ℝ} {a b c d f t C' : ℝ}
     (ha : 0 < a) (hb : b ≠ 0) (hc : c ≠ 0) (hf : f ≠ 0)
     (hcross : b*c+a*d=0)
