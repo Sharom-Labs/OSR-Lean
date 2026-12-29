@@ -8,6 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRefutationsAtProportionalLinearFactors -- shake: keep (export discovers the refutations here)
 import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.BranchCutResult
