@@ -28,7 +28,8 @@ abbrev factor (s : Int) (c : Expr) := add (add offset
   (mul (mul (add (v "d") (mul (.int s) (root (disc c)))) (inv (mul (.int 2) (v "e")))) (v "x"))) (sq (v "x"))
 abbrev product (c : Expr) := mul (v "e") (mul (factor 1 c) (factor (-1) c))
 
-private theorem values {𝕜 : Type} [Field 𝕜] [CharZero 𝕜] {a b c d e x r : 𝕜}
+/-- The two monic factors multiply to the original quartic after restoring its leading coefficient. -/
+theorem quartic_factor_product {𝕜 : Type} [Field 𝕜] [CharZero 𝕜] {a b c d e x r : 𝕜}
     (hd : d ≠ 0) (he : e ≠ 0) (ha : a*d^2 = b^2*e)
     (hr : r^2 = d^2 + 8*(b*d⁻¹)*e^2 + -4*c*e) :
     e * ((b*d⁻¹ + (d+1*r)*(2*e)⁻¹*x+x^2) * (b*d⁻¹ + (d+(-1)*r)*(2*e)⁻¹*x+x^2)) =
@@ -68,7 +69,7 @@ private theorem rubi01_03_02Rule002UnsplitQuadraticFactors_holds_of_laws {𝕜 :
   read_rule at hc hv hF ⊢
   obtain ⟨ha, hd, he, -⟩ := hc
   have hr := L.root_sq _ hv.2
-  have eq := values (x := x) (c := env "c") hd he ha hr
+  have eq := quartic_factor_product (x := x) (c := env "c") hd he ha hr
   simp only [one_mul, zero_mul, add_zero] at eq ⊢
   rw [eq]
   have e2 := mul_ne_zero (show (2 : 𝕜) ≠ 0 by norm_num) he
@@ -117,7 +118,7 @@ private theorem rubi01_03_02Rule003UnsplitQuadraticFactors_holds_of_laws {𝕜 :
   read_rule at hc hv hF ⊢
   obtain ⟨ha, hd, he, -⟩ := hc
   have hr := L.root_sq _ hv.2
-  have eq := values (x := x) (c := 0) hd he ha hr
+  have eq := quartic_factor_product (x := x) (c := 0) hd he ha hr
   simp only [one_mul, zero_mul, add_zero] at eq ⊢
   rw [eq]
   have e2 := mul_ne_zero (show (2 : 𝕜) ≠ 0 by norm_num) he
@@ -166,7 +167,7 @@ private theorem rubi01_03_02Rule006UnsplitQuadraticFactors_holds_of_laws {𝕜 :
   read_rule at hc hv hF ⊢
   obtain ⟨ha, hd, he, -⟩ := hc
   have hr := L.root_sq _ hv.2
-  have eq := values (x := x) (c := env "c") hd he ha hr
+  have eq := quartic_factor_product (x := x) (c := env "c") hd he ha hr
   simp only [one_mul, zero_mul, add_zero] at eq ⊢
   rw [eq]
   have e2 := mul_ne_zero (show (2 : 𝕜) ≠ 0 by norm_num) he
@@ -215,7 +216,7 @@ private theorem rubi01_03_02Rule007UnsplitQuadraticFactors_holds_of_laws {𝕜 :
   read_rule at hc hv hF ⊢
   obtain ⟨ha, hd, he, -⟩ := hc
   have hr := L.root_sq _ hv.2
-  have eq := values (x := x) (c := 0) hd he ha hr
+  have eq := quartic_factor_product (x := x) (c := 0) hd he ha hr
   simp only [one_mul, zero_mul, add_zero] at eq ⊢
   rw [eq]
   have e2 := mul_ne_zero (show (2 : 𝕜) ≠ 0 by norm_num) he
