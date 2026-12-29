@@ -8,7 +8,8 @@ import OSR.Toolkit.RealArbitraryScaleSplit
 
 /-! # Pulling a monomial scale out past a hyperbolic weight
 
-A nonintegral source order and positive scale force a positive coordinate.
+A nonintegral monomial order and positive scale force a positive coordinate.
+A nonintegral phase order also forces it, even when the monomial order is integral.
 On that whole source chart the split order may be any defined real value.
 The signed integer chart remains valid as before. The written cofactor
 and the two integral expressions themselves do not change.
@@ -40,16 +41,24 @@ def rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingWithDefi
   legacyId := some "rubi:6 Hyperbolic functions/6.5 Hyperbolic secant/6.5.11 (e x)^m (a+b sech(c+d x^n))^p:13"
   conditions := [.defined (.fn "k" (.args [(.var "m")])),
     .or (.int (.var "m")) (.gt (.var "e") (.int 0)),
-    .or (.int (.fn "k" (.args [(.var "m")]))) (.nint (.var "m"))] }
+    .or (.or (.int (.fn "k" (.args [(.var "m")]))) (.nint (.var "m"))) (.nint (.var "n")),
+    .or (.int (.fn "k" (.args [(.var "m")]))) (.gt (.var "e") (.int 0))] }
 
 noncomputable def rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingWithDefinedSplit.heads : List HeadSemantics := []
 
 theorem rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingWithDefinedSplit_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingWithDefinedSplit.heads rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingWithDefinedSplit .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingWithDefinedSplit.heads], fun E _ => ?_⟩
-  exact real_arbitrary_scale_split_holds E "e" (by decide) (by decide)
+  refine real_arbitrary_scale_split_holds E "e" (by decide) (by decide)
     (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sech
-      (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))) (.var "p"))
+      (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))) (.var "p")) (some (.nint (.var "n"))) ?_
+  intro env t hn hw
+  change True ∧ ¬ ∃ i : ℤ, env "n" = i at hn
+  have hpow : (PowerExtension.realWithHeads E).powDefined t (env "n") := by
+    have h := hw.1.2.2.1.2.2.2
+    simpa only [TermIsDefined, exprValue, Expr.closed, Function.update_self,
+      Function.update_of_ne (by decide : "n" ≠ "x"), Bool.false_eq_true, false_and, false_or, true_and] using h
+  exact hpow.resolve_right (fun h => hn.2 h.2)
 
 /-- `x=1`, `m=1/2` and `k(m)=1/3` lie on the new chart. -/
 theorem rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingWithDefinedSplit_instance :
@@ -71,16 +80,24 @@ def rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingWithDefi
   legacyId := some "rubi:6 Hyperbolic functions/6.5 Hyperbolic secant/6.5.11 (e x)^m (a+b sech(c+d x^n))^p:14"
   conditions := [.defined (.fn "k" (.args [(.var "m")])),
     .or (.int (.var "m")) (.gt (.var "e") (.int 0)),
-    .or (.int (.fn "k" (.args [(.var "m")]))) (.nint (.var "m"))] }
+    .or (.or (.int (.fn "k" (.args [(.var "m")]))) (.nint (.var "m"))) (.nint (.var "n")),
+    .or (.int (.fn "k" (.args [(.var "m")]))) (.gt (.var "e") (.int 0))] }
 
 noncomputable def rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingWithDefinedSplit.heads : List HeadSemantics := []
 
 theorem rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingWithDefinedSplit_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingWithDefinedSplit.heads rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingWithDefinedSplit .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingWithDefinedSplit.heads], fun E _ => ?_⟩
-  exact real_arbitrary_scale_split_holds E "e" (by decide) (by decide)
+  refine real_arbitrary_scale_split_holds E "e" (by decide) (by decide)
     (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csch
-      (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))) (.var "p"))
+      (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))) (.var "p")) (some (.nint (.var "n"))) ?_
+  intro env t hn hw
+  change True ∧ ¬ ∃ i : ℤ, env "n" = i at hn
+  have hpow : (PowerExtension.realWithHeads E).powDefined t (env "n") := by
+    have h := hw.1.2.2.1.2.2.2
+    simpa only [TermIsDefined, exprValue, Expr.closed, Function.update_self,
+      Function.update_of_ne (by decide : "n" ≠ "x"), Bool.false_eq_true, false_and, false_or, true_and] using h
+  exact hpow.resolve_right (fun h => hn.2 h.2)
 
 /-- `x=1`, `m=1/2` and `k(m)=1/3` lie on the new chart. -/
 theorem rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingWithDefinedSplit_instance :

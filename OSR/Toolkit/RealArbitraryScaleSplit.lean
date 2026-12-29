@@ -53,16 +53,22 @@ theorem real_scale_split_of_positive_or_integral {c v m k : ℝ}
 /-- The largest uniform chart for arbitrary weights: positive scale for a
 nonintegral order, or an integral split where the original signed chart works.
 Definedness of the split-order function is required, independently of its value. -/
-def realArbitraryScaleSplitConditions (scale : String) : List Condition :=
+def realArbitraryScaleSplitConditions (scale : String) (chart : Option Condition := none) : List Condition :=
   let m := Expr.var "m"
   let k := Expr.fn "k" (.args [m])
   let pos := Condition.gt (.var scale) (.int 0)
-  [.defined k, .or (.int m) pos, .or (.int k) (.nint m)]
+  let order := .or (.int k) (.nint m)
+  [.defined k, .or (.int m) pos, chart.elim order (Condition.or order)] ++
+    chart.elim [] (fun _ => [.or (.int k) pos])
 
 /-- The printed factor and integrands are unchanged. `W` is an arbitrary
 weight and its domain is carried through unchanged. -/
 theorem real_arbitrary_scale_split_holds (E : HeadInterpretation ℝ) (scale : String)
-    (hs : scale ≠ "x") (hs' : scale ≠ "I1") (W : Expr) :
+    (hs : scale ≠ "x") (hs' : scale ≠ "I1") (W : Expr) (chart : Option Condition)
+    (positive : ∀ (env : String → ℝ) (t : ℝ),
+      (chart.map (ConditionHolds (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env)).getD False →
+      TermIsDefined (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
+        (Function.update env "x" t) W → 0 < t) :
     let I := FieldInterpretation.real.withHeadInterpretation E
     let P := PowerExtension.realWithHeads E
     let c := Expr.var scale
@@ -71,7 +77,7 @@ theorem real_arbitrary_scale_split_holds (E : HeadInterpretation ℝ) (scale : S
     let m := Expr.var "m"
     let k := Expr.fn "k" (.args [m])
     let q := Expr.app2 .add m (.app2 .mul (.int (-1)) k)
-    ReductionHoldsForAllExponents I P "x" (realArbitraryScaleSplitConditions scale)
+    ReductionHoldsForAllExponents I P "x" (realArbitraryScaleSplitConditions scale chart)
       (.app2 .mul (.pow u m) W)
       (.app2 .mul (.app2 .mul (.app2 .mul (.pow c k) (.pow u q)) (.pow (.pow v q) (.int (-1)))) (.var "I1"))
       [("I1", .app2 .mul (.pow v m) W)] := by
@@ -79,8 +85,10 @@ theorem real_arbitrary_scale_split_holds (E : HeadInterpretation ℝ) (scale : S
   let L := InterpretationLaws.realWithHeads E
   have point (env : String → ℝ)
       (hc : AllConditionsHold (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
-        env (realArbitraryScaleSplitConditions scale))
-      (t : ℝ) (hd : PowerExtension.real.powDefined (env scale * t) (env "m")) :
+        env (realArbitraryScaleSplitConditions scale chart))
+      (t : ℝ) (hd : PowerExtension.real.powDefined (env scale * t) (env "m"))
+      (hw : TermIsDefined (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
+        (Function.update env "x" t) W) :
       let k := E.fn "k" [env "m"]
       E.fnDefined "k" [env "m"] ∧ PowerExtension.real.powDefined t (env "m") ∧
       PowerExtension.real.powDefined (env scale) k ∧
@@ -90,13 +98,25 @@ theorem real_arbitrary_scale_split_holds (E : HeadInterpretation ℝ) (scale : S
       (env scale * t) ^ env "m" = env scale ^ env "m" * t ^ env "m" := by
     have hc' : E.fnDefined "k" [env "m"] ∧
         ((∃ j : ℤ, env "m" = j) ∨ 0 < env scale) ∧
-        ((E.fnDefined "k" [env "m"] ∧ ∃ j : ℤ, E.fn "k" [env "m"] = j) ∨ ¬ ∃ j : ℤ, env "m" = j) := by
-      simpa [realArbitraryScaleSplitConditions, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers,
-        DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers,
-        TermIsDefined, exprValue, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real] using hc
+        (((E.fnDefined "k" [env "m"] ∧ ∃ j : ℤ, E.fn "k" [env "m"] = j) ∨ ¬ ∃ j : ℤ, env "m" = j) ∨
+          (chart.map (ConditionHolds (FieldInterpretation.real.withHeadInterpretation E)
+            (PowerExtension.realWithHeads E) env)).getD False) ∧
+        (chart.isSome = true → (E.fnDefined "k" [env "m"] ∧ ∃ j : ℤ, E.fn "k" [env "m"] = j) ∨ 0 < env scale) := by
+      cases chart <;> simp only [realArbitraryScaleSplitConditions, AllConditionsHold, ConditionHolds,
+        ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
+        evalArgumentsWithPowers, TermIsDefined, exprValue, FieldInterpretation.withHeadInterpretation,
+        FieldInterpretation.real, Option.elim, Option.map, Option.getD, true_and, and_true, Int.cast_zero,
+        or_false, List.cons_append, List.nil_append, Option.isSome, Bool.false_eq_true, not_false_eq_true, false_implies, true_implies] at hc ⊢ <;> exact hc
     have h : 0 < env scale ∧ 0 < t ∨ (∃ i : ℤ, env "m" = i) ∧ (∃ j : ℤ, E.fn "k" [env "m"] = j) := by
       by_cases hm : ∃ i : ℤ, env "m" = i
-      · exact .inr ⟨hm, (hc'.2.2.resolve_right (fun h => h hm)).2⟩
+      · rcases hc'.2.2.1 with (hk | hni) | hExtra
+        · exact .inr ⟨hm, hk.2⟩
+        · exact (hni hm).elim
+        · have ht := positive env t hExtra hw
+          have hsome : chart.isSome = true := by cases chart <;> simp_all
+          rcases hc'.2.2.2 hsome with hk | hp
+          · exact .inr ⟨hm, hk.2⟩
+          · exact .inl ⟨hp, ht⟩
       · have hp := hc'.2.1.resolve_left hm
         exact .inl ⟨hp, pos_of_mul_pos_right (hd.resolve_right fun h => hm h.2) hp.le⟩
     exact ⟨hc'.1, real_scale_split_of_positive_or_integral h hd⟩
@@ -105,7 +125,7 @@ theorem real_arbitrary_scale_split_holds (E : HeadInterpretation ℝ) (scale : S
   · intro env hc t hsrc
     simp only [TermIsDefined, exprValue, Expr.closed, Function.update_self, Function.update_of_ne hs,
       Function.update_of_ne (by decide : "m" ≠ "x"), Bool.false_eq_true, false_and, false_or, true_and] at hsrc
-    obtain ⟨hk, hv, hd, huq, hvq, hv0, heq, hmul⟩ := point env hc t hsrc.1
+    obtain ⟨hk, hv, hd, huq, hvq, hv0, heq, hmul⟩ := point env hc t hsrc.1 hsrc.2
     simp only [AllIntegrandsDefined, TermIsDefined, exprValue, Expr.closed, DefinedWithPowers,
       DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, Function.update_self,
       Function.update_of_ne hs, Function.update_of_ne (by decide : "m" ≠ "x"),
@@ -117,8 +137,8 @@ theorem real_arbitrary_scale_split_holds (E : HeadInterpretation ℝ) (scale : S
   · intro env hc t w ht hw
     simp only [TermIsDefined, exprValue, Expr.closed, Function.update_self, Function.update_of_ne hs,
       Function.update_of_ne (by decide : "m" ≠ "x"), Bool.false_eq_true, false_and, false_or, true_and] at ht hw
-    have h := (point env hc t ht.1).2.2.2.2.2.2.1
-    have h' := (point env hc w hw.1).2.2.2.2.2.2.1
+    have h := (point env hc t ht.1 ht.2).2.2.2.2.2.2.1
+    have h' := (point env hc w hw.1 hw.2).2.2.2.2.2.2.1
     simp only [exprValue, evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.withHeadInterpretation,
       Function.update_of_ne hs, Function.update_of_ne (by decide : "m" ≠ "x"), Function.update_self,
       Int.cast_neg, Int.cast_one, neg_one_mul, ← sub_eq_add_neg, zpow_neg_one]
