@@ -192,3 +192,7 @@ integration.rubi01_02_01_04Version4_16Rule028TwoLinearPowersTimesQuadraticPowerR
 integration.rubi01_02_01_04Version4_16Rule029TwoLinearPowersTimesQuadraticBinomialPowerReductionAtTwoAffineRoots	d g + e f = 0
 integration.rubi01_02_01_04Version4_16Rule034TwoLinearPowersTimesQuadraticPowerReductionAtTwoAffineRoots	b e g − c d g − c e f = 0
 integration.rubi01_02_01_04Version4_16Rule035TwoLinearPowersTimesQuadraticBinomialPowerReductionAtTwoAffineRoots	d g + e f = 0
+integration.rubi01_01_01_03Rule025ThreeLinearPowersClosedFormAtCommonAffineRoot	b c − a d = 0; b e − a f = 0
+integration.rubi01_01_01_03Rule026ThreeLinearPowersReductionAtCommonAffineRoot	b c − a d = 0; b e − a f = 0
+integration.rubi01_01_01_03Version4_16Rule022ThreeLinearPowersClosedFormAtCommonAffineRoot	b c − a d = 0; b e − a f = 0
+integration.rubi01_01_01_03Version4_16Rule023ThreeLinearPowersReductionAtCommonAffineRoot	b c − a d = 0; b e − a f = 0
