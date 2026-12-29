@@ -5,8 +5,6 @@ public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BinomialQuotient
 import OSR.Toolkit.LocalSubstitution
-import OSR.Toolkit.LocallyConstantBases
-import OSR.Toolkit.PowerWeight
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

@@ -2,12 +2,10 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_09.StatedLocallyConstantFactor
-public import OSR.Toolkit.LocallyConstantBases
-import OSR.Toolkit.IntegerNewPowers
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.IntegerNewPowers
 import OSR.Toolkit.LocallyConstantQuotients
-import OSR.Toolkit.LocallyConstantTrigonometric
 
 @[expose] public section
 
