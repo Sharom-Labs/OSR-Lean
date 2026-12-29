@@ -2,12 +2,12 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_01.StatedRules018To019
-public import OSR.Toolkit.Hypergeometric2F1Calc
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
+import OSR.Toolkit.Hypergeometric2F1Calc
 import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.RealRule
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

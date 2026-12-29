@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.EllipticArc
 public import OSR.Toolkit.SlitRoots
 
 @[expose] public section

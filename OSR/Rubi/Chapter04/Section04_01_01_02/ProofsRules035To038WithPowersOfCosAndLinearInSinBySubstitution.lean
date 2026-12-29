@@ -6,7 +6,6 @@ public import OSR.Toolkit.TrigonometricRadicands
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.RotatedTransfer
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocallyConstantOffCut
