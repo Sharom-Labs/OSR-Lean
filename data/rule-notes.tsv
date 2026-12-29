@@ -7207,6 +7207,12 @@
 =7206	range: the statement has EqQ[n2, Multiply[2, n]], NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], NeQ[b, 0], NeQ[e, 0], NeQ[n, 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[n2, Multiply[2, n]]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]) and of the nonzero parameters of its pattern. Keep all release tests. The constant principal square root is defined over ℂ, but a negative discriminant makes the real residual undefined.
 =7207	range: the statement has NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], NeQ[A, 0], NeQ[B, 0], NeQ[e, 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]) and of the nonzero parameters of its pattern. Keep all release tests. The constant principal square root is defined over ℂ, but a negative discriminant makes the real residual undefined.
 =7208	refutation: At a repeated root, the source can be regular near zero but the written result divides by zero.
+=7209	strengthened: on the real line, use the positive component of the written CosIntegral argument and the interior inverse-function chart.
+=7210	range over ℝ: NeQ[b, 0]. Necessary for the written result: it divides by 2b in the shift and in the integral argument. At a=d=1, b=0, x=1/2 the source has a value, so its domain does not force b≠0.
+=7211	range over ℝ: GtQ[d, 0]. Follows on the written real source domain: the inherited d≠0 and x≠0, together with the domain of Arccos(−1 + d x²), force d x²≥0 and hence d>0. The isolated x=0 for d<0 gives no source neighborhood.
+=7212	range over ℝ: GtQ[Multiply[a, Power[b, -1]], Multiply[-1, Pi]]. Necessary for a nonempty chart of the written result, not implied by the source. The CosIntegral argument is (a/b+arccos(−1+d x²))/2, which cannot be positive if a/b≤−π. At a=−4, b=d=1, x=1/2 the source is defined but this argument is negative.
+=7213	strengthened: on the real line, use the positive component of the written CoshIntegral argument and the interior inverse-function chart.
+=7214	range over ℝ: GtQ[d, 0]. Follows on the written real source domain: the inherited d≠0 and x≠0, together with the domain of Arccosh(1 + d x²), force d x²≥0 and hence d>0. The isolated x=0 for d<0 gives no source neighborhood.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25412,10 +25418,10 @@ integration.rubi06_07_08Rule049XPowerTimesPowerOfSechOfLinearInLogOfXPowerSubsti
 integration.rubi06_07_08Rule050XPowerTimesPowerOfCschOfLinearInLogOfXPowerSubstitutionAtIntegralJacobianWeight	=7192
 integration.rubi06_01_12Rule020CoshOfXPowerOverXClosedFormWithAbsoluteArgument	For the real rule, use the absolute argument of CoshIntegral. This agrees on the positive component, and removes only the locally constant imaginary part on the negative component. The integrand and original parameter tests are unchanged.
 integration.rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithAbsoluteArgument	Use the real logarithm of the absolute value of ProductLog. This agrees on its positive component and differs by a locally constant imaginary term on the negative component. Original integrand and conditions are unchanged.
-integration.rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormOnRealCosIntegralChart	=7193
-integration.rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormOnRealCosIntegralChart	=7193
-integration.rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedFormOnRealCoshIntegralChart	=7194
-integration.rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormOnRealCoshIntegralChart	=7194
+integration.rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormOnRealCosIntegralChart	=7193	=7209	=7210	=7211	=7212
+integration.rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormOnRealCosIntegralChart	=7193	=7209	=7210	=7211	=7212
+integration.rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedFormOnRealCoshIntegralChart	=7194	=7213	=7210	=7214
+integration.rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormOnRealCoshIntegralChart	=7194	=7213	=7210	=7214
 integration.rubi06_03_11Rule015XPowerTimesPowerOfLinearInTanhOfBinomialRewritingAtIntegralMonomialOrder	=7195
 integration.rubi06_03_11Rule016XPowerTimesPowerOfLinearInCothOfBinomialRewritingAtIntegralMonomialOrder	=7195
 integration.rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAtIntegralMonomialOrder	=7195

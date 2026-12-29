@@ -57,9 +57,10 @@ def Section05_01_06.arccosShiftBound : Condition := .gt
 /-- Replace the global sign of `a/b` by the exact nonempty real chart. -/
 def rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormOnRealCosIntegralChart : CalculusRule := { rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut with
   id := "integration.rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormOnRealCosIntegralChart"
-  conditions := [.ne (.var "b") (.int 0), .gt (.var "d") (.int 0), Section05_01_06.arccosShiftBound]
+  legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:16"
   offCutComplex := []
-  offCutReal := [Section05_01_06.arccosRadicand, rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCutArgument] }
+  offCutReal := [Section05_01_06.arccosRadicand, rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCutArgument]
+  conditions := [.ne (.var "b") (.int 0), .gt (.var "d") (.int 0), Section05_01_06.arccosShiftBound] }
 
 noncomputable def rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormOnRealCosIntegralChart.heads : List HeadSemantics :=
   rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedForm.heads
@@ -115,9 +116,10 @@ theorem rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormOnR
 /-- Replace the global sign of `a/b` by the exact nonempty real chart. -/
 def rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormOnRealCosIntegralChart : CalculusRule := { rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut with
   id := "integration.rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormOnRealCosIntegralChart"
-  conditions := [.ne (.var "b") (.int 0), .gt (.var "d") (.int 0), Section05_01_06.arccosShiftBound]
+  legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:25"
   offCutComplex := []
-  offCutReal := [Section05_01_06.arccosRadicand, rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCutArgument] }
+  offCutReal := [Section05_01_06.arccosRadicand, rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCutArgument]
+  conditions := [.ne (.var "b") (.int 0), .gt (.var "d") (.int 0), Section05_01_06.arccosShiftBound] }
 
 noncomputable def rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormOnRealCosIntegralChart.heads : List HeadSemantics :=
   rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedForm.heads

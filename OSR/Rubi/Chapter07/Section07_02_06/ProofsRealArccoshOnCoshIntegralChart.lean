@@ -68,9 +68,10 @@ private theorem arcosh_chart_near (E : HeadInterpretation ℝ) {env : String →
 /-- The real `CoshIntegral` argument need only be positive at the point. -/
 def rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedFormOnRealCoshIntegralChart : CalculusRule := { rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedFormOnCoshIntegralChart with
   id := "integration.rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedFormOnRealCoshIntegralChart"
-  conditions := [.ne (.var "b") (.int 0), .gt (.var "d") (.int 0)]
+  legacyId := some "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:8"
   offCutComplex := []
-  offCutReal := [Section07_02_06.arcoshRadicand, Section07_02_06.arcoshIntegralArgument] }
+  offCutReal := [Section07_02_06.arcoshRadicand, Section07_02_06.arcoshIntegralArgument]
+  conditions := [.ne (.var "b") (.int 0), .gt (.var "d") (.int 0)] }
 
 noncomputable def rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedFormOnRealCoshIntegralChart.heads : List HeadSemantics :=
   rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedForm.heads
@@ -119,9 +120,10 @@ theorem rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedFormOn
 /-- The real `CoshIntegral` argument need only be positive at the point. -/
 def rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormOnRealCoshIntegralChart : CalculusRule := { rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormOnCoshIntegralChart with
   id := "integration.rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormOnRealCoshIntegralChart"
-  conditions := [.ne (.var "b") (.int 0), .gt (.var "d") (.int 0)]
+  legacyId := some "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:14"
   offCutComplex := []
-  offCutReal := [Section07_02_06.arcoshRadicand, Section07_02_06.arcoshIntegralArgument] }
+  offCutReal := [Section07_02_06.arcoshRadicand, Section07_02_06.arcoshIntegralArgument]
+  conditions := [.ne (.var "b") (.int 0), .gt (.var "d") (.int 0)] }
 
 noncomputable def rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormOnRealCoshIntegralChart.heads : List HeadSemantics :=
   rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedForm.heads
