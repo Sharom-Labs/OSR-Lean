@@ -15,7 +15,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 /-- On the positive binomial chart, the square identity can be used at every real order. -/
 def rubi01_02_02_01Rule005FunctionTimesBinomialPowerTimesPowerOfXPowerSumRewritingCorrectedOnPositiveBinomial : CalculusRule := { rubi01_02_02_01Rule005FunctionTimesBinomialPowerTimesPowerOfXPowerSumRewritingCorrected with
   id := "integration.rubi01_02_02_01Rule005FunctionTimesBinomialPowerTimesPowerOfXPowerSumRewritingCorrectedOnPositiveBinomial"
-  legacyId := rubi01_02_02_01Rule005FunctionTimesBinomialPowerTimesPowerOfXPowerSumRewritingCorrected.legacyId
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m:5"
   conditions := rubi01_02_02_01Rule005FunctionTimesBinomialPowerTimesPowerOfXPowerSumRewritingCorrected.conditions.take 3 ++
     [.gt (.var "c") (.int 0), .gt (.var "e") (.int 0), .ge (.var "d") (.int 0),
       .or (.nint (.var "n")) (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))] }

@@ -111,7 +111,7 @@ abbrev Section01_02_02_01.firstFactorConditions : List Condition :=
 def rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedFirstFactor : CalculusRule :=
   { rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerate with
     id := "integration.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedFirstFactor"
-    legacyId := rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerate.legacyId
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m:10"
     conditions := Section01_02_02_01.firstFactorConditions }
 
 theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedFirstFactor_holds_off_all_cuts : rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedFirstFactor.HoldsOffAllCuts .complex := by
@@ -168,7 +168,7 @@ theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewri
 def rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedFirstFactorFunctionFactor : CalculusRule :=
   { rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerateFunctionFactor with
     id := "integration.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedFirstFactorFunctionFactor"
-    legacyId := rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingRealConstantsNondegenerateFunctionFactor.legacyId
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m:10"
     conditions := Section01_02_02_01.firstFactorConditions }
 
 noncomputable def rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedFirstFactorFunctionFactor.heads : List HeadSemantics := []
