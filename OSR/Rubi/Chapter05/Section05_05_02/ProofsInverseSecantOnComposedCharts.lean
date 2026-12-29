@@ -1,14 +1,13 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Heads.Rewrites
 public import OSR.Rubi.Chapter05.Section05_05_02.StatedRules019To022
-import OSR.FractionalPower.LiteralPowers
+public import OSR.Toolkit.ReadsDerivative
+public import OSR.Toolkit.RewrittenFunctions
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.ReadsDerivative
-import OSR.Toolkit.RewrittenFunctions
 
 @[expose] public section
 noncomputable section
@@ -24,17 +23,17 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 namespace Section05_05_02
 
-private abbrev diffX (A : Expr) : Expr :=
+abbrev diffX (A : Expr) : Expr :=
   .bind ⟨"calculus1", "diff"⟩ "x" (.args [A]) (.args [.var "x"])
 
-private abbrev zeroOnSource (F D : Expr) : Condition :=
+abbrev zeroOnSource (F D : Expr) : Condition :=
   .pred Heads.rewritesSymbol "x" (.args [.app2 .mul (.int 0) F, D]) .nil
 
 private abbrev slopeError (F A C J : Expr) : Expr :=
   .app2 .add (diffX A)
     (.app2 .mul (.int (-1)) (.app2 .add F (.app2 .mul (.int (-1)) (.app2 .mul C J))))
 
-private theorem zero_on_source {𝕜 : Type} [NontriviallyNormedField 𝕜]
+theorem zero_on_source {𝕜 : Type} [NontriviallyNormedField 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} {F D : Expr} {env : String → 𝕜} {t : 𝕜}
     (rw : ReadsRewrites I) (hc : ConditionHoldsWithPowers I P env (zeroOnSource F D))
     (hF : ∀ᶠ v in 𝓝 t, DefinedWithPowers I P (Function.update env "x" v) F) :
@@ -43,7 +42,7 @@ private theorem zero_on_source {𝕜 : Type} [NontriviallyNormedField 𝕜]
   (rw _ _ hc.2.2 t (hF.mono fun _ h => ⟨trivial, h⟩)).mono fun _ h =>
     ⟨h.1, h.2.symm.trans (by simp [evalWithPowers])⟩
 
-private theorem read_slope {𝕜 : Type} [NontriviallyNormedField 𝕜]
+theorem read_slope {𝕜 : Type} [NontriviallyNormedField 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} {A : Expr} {env : String → 𝕜} {t s : 𝕜}
     (K : PowerDerivativeLaws I P) (hA : hasOnlyIntegerLiteralExponents A = true)
     (rd : DerivativeHeadHasItsMeaning I)
@@ -61,25 +60,23 @@ private theorem read_slope {𝕜 : Type} [NontriviallyNormedField 𝕜]
   simpa [diffX, Expr.args, evalWithPowers, evalArgumentsWithPowers,
     evalBodies, (evalWithPowers_eq_and_definedWithPowers_iff_of_hasOnlyIntegerLiteralExponents K _ hA).1.1, rd.val] using hs
 
-private theorem holds_on_slopes {𝕜 : Type} [NontriviallyNormedField 𝕜]
+theorem reduction_of_derivative_data {𝕜 : Type} [NontriviallyNormedField 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} {F A C J : Expr} {cs : List Condition}
-    (K : PowerDerivativeLaws I P) (rd : DerivativeHeadHasItsMeaning I) (rw : ReadsRewrites I)
-    (ha : zeroOnSource F (slopeError F A C J) ∈ cs) (hc : zeroOnSource F (diffX C) ∈ cs)
-    (hlA : hasOnlyIntegerLiteralExponents A = true) (hlC : hasOnlyIntegerLiteralExponents C = true)
-    (hnA : "I1" ∉ A.varList) (hnC : "I1" ∉ C.varList) :
+    (hnA : "I1" ∉ A.varList) (hnC : "I1" ∉ C.varList)
+    (data : ∀ (env : String → 𝕜), (∀ c ∈ cs, ConditionHoldsWithPowers I P env c) → ∀ t,
+      (∀ᶠ v in 𝓝 t, DefinedWithPowers I P (Function.update env "x" v) F) →
+      let e := Function.update env "x"
+      let val v := evalWithPowers I P (e v)
+      (∀ᶠ v in 𝓝 t, DefinedWithPowers I P (e v) J) ∧
+      (∀ᶠ v in 𝓝 t, DefinedWithPowers I P (e v) A) ∧
+      (∀ᶠ v in 𝓝 t, DefinedWithPowers I P (e v) C) ∧
+      HasDerivAt (fun v => val v A) (val t F - val t C * val t J) t ∧
+      HasDerivAt (fun v => val v C) 0 t) :
     ReductionHoldsForAllExponents I P "x" cs F (.app2 .add A (.app2 .mul C (.var "I1"))) [("I1", J)] := by
   intro env hcs t hF
   let e := Function.update env "x"
   let val v := evalWithPowers I P (e v)
-  have hA := zero_on_source rw (hcs _ ha) hF
-  have hC := zero_on_source rw (hcs _ hc) hF
-  have hJ : ∀ᶠ v in 𝓝 t, DefinedWithPowers I P (e v) J := hA.mono fun _ h => h.1.2.2.2.2.2
-  have hAt := hA.self_of_nhds
-  have hCt := hC.self_of_nhds
-  have slope : val t (diffX A) = val t F - val t C * val t J :=
-    sub_eq_zero.mp (by simpa [val, e, slopeError, evalWithPowers, sub_eq_add_neg] using hAt.2)
-  obtain ⟨dA, sA⟩ := read_slope K hlA rd hAt.1.1 slope
-  obtain ⟨dC, sC⟩ := read_slope K hlC rd hCt.1 hCt.2
+  obtain ⟨hJ, dA, dC, sA, sC⟩ := data env hcs t hF
   refine ⟨?_, fun Φ hΦ => ?_⟩
   · intro i hi
     obtain rfl := List.mem_singleton.1 hi
@@ -99,6 +96,27 @@ private theorem holds_on_slopes {𝕜 : Type} [NontriviallyNormedField 𝕜]
     ring
   · change evalWithPowers I P (e' v) A + evalWithPowers I P (e' v) C * e' v "I1" = _
     rw [(fix v A hnA).1.1, (fix v C hnC).1.1, hole]
+
+private theorem holds_on_slopes {𝕜 : Type} [NontriviallyNormedField 𝕜]
+    {I : FieldInterpretation 𝕜} {P : PowerExtension I} {F A C J : Expr} {cs : List Condition}
+    (K : PowerDerivativeLaws I P) (rd : DerivativeHeadHasItsMeaning I) (rw : ReadsRewrites I)
+    (ha : zeroOnSource F (slopeError F A C J) ∈ cs) (hc : zeroOnSource F (diffX C) ∈ cs)
+    (hlA : hasOnlyIntegerLiteralExponents A = true) (hlC : hasOnlyIntegerLiteralExponents C = true)
+    (hnA : "I1" ∉ A.varList) (hnC : "I1" ∉ C.varList) :
+    ReductionHoldsForAllExponents I P "x" cs F (.app2 .add A (.app2 .mul C (.var "I1"))) [("I1", J)] := by
+  refine reduction_of_derivative_data hnA hnC fun env hcs t hF => ?_
+  let e := Function.update env "x"
+  let val v := evalWithPowers I P (e v)
+  have hA := zero_on_source rw (hcs _ ha) hF
+  have hC := zero_on_source rw (hcs _ hc) hF
+  have hJ : ∀ᶠ v in 𝓝 t, DefinedWithPowers I P (e v) J := hA.mono fun _ h => h.1.2.2.2.2.2
+  have hAt := hA.self_of_nhds
+  have hCt := hC.self_of_nhds
+  have slope : val t (diffX A) = val t F - val t C * val t J :=
+    sub_eq_zero.mp (by simpa [val, e, slopeError, evalWithPowers, sub_eq_add_neg] using hAt.2)
+  obtain ⟨dA, sA⟩ := read_slope K hlA rd hAt.1.1 slope
+  obtain ⟨dC, sC⟩ := read_slope K hlC rd hCt.1 hCt.2
+  exact ⟨hJ, dA, dC, sA, sC⟩
 
 /-- If the printed expression works with every integration constant, neither slope can be
     weakened where a residual primitive exists. -/
@@ -179,10 +197,14 @@ theorem rubi05_05_02Rule020ArccscOfFunctionReductionOnComposedChart_holds_comple
     List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self)
     (by decide) (by decide) (by decide) (by decide)
 
-private noncomputable def constantInverseSecantHeads : HeadInterpretation ℝ :=
+namespace Section05_05_02
+
+noncomputable def constantInverseSecantHeads : HeadInterpretation ℝ :=
   { HeadInterpretation.ofList [(⟨"calculus1", "diff"⟩, Heads.derivativeMeaning),
       (Heads.rewritesSymbol, Heads.rewritesMeaning)] with
     fn := fun _ _ => 2, fnDefined := fun _ _ => True }
+
+end Section05_05_02
 
 /-- The printed reduction admits the stationary input `u(x) = 2`. -/
 example :
