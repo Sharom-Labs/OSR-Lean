@@ -72,7 +72,7 @@ private theorem csc_transfer {v a b d m n : ℝ} (hv : v ≠ 0)
 set_option linter.unusedSimpArgs false in
 /-- The written factor is locally constant on all source components in the guard. -/
 theorem rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingOnSourceSign_holds_real :
-    (rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingOnSourceSign).HoldsForAllExponentsWithHeads rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingOnSourceSign.heads .real := by
+    rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingOnSourceSign.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingOnSourceSign.heads .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingOnSourceSign.heads,
     Heads.differByPositiveReal], fun E hE => ?_⟩
   have hA := hE Heads.differByPositiveReal (by simp [rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingOnSourceSign.heads]) _ rfl

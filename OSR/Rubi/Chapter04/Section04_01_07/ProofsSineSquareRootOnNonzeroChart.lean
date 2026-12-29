@@ -46,7 +46,7 @@ private theorem sine_square_ratio {a z : ℝ} (ha : 0 < a) (hz : 0 < z) :
 
 set_option linter.unusedSimpArgs false in
 theorem rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewritingOnNonzeroChart_holds_real :
-    (rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewritingOnNonzeroChart).HoldsForAllExponentsWithHeads rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewritingOnNonzeroChart.heads .real := by
+    rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewritingOnNonzeroChart.HoldsForAllExponentsWithHeads rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewritingOnNonzeroChart.heads .real := by
   apply CalculusRule.HoldsForAllExponentsWithHeads.of_off_all_cuts_real
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewritingOnNonzeroChart.heads], fun E _ => ?_⟩
   change BranchCutsLeaveAPoint _ _ "x" (rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewritingOnNonzeroChart).conditions (rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewritingOnNonzeroChart).body [normalizedSineSquare] ∧ _
