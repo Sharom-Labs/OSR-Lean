@@ -51,6 +51,15 @@ class ExtraConditions(unittest.TestCase):
         rule = {"id": "r1", "legacy_id": "l", "conditions": [], "findings": list(findings)}
         return extra_conditions.extra_text(rule, {"r1": rule}, domain)
 
+    def test_variant_for_the_case_that_its_base_leaves_out(self):
+        base = {"id": "integration.x", "legacy_id": "l", "conditions": [om("relation1#neq", "b", 0)],
+                "findings": ["added: b ≠ 0, RUBI's rule has no value without it"]}
+        for relation, expected in (("eq", "b = 0"), ("neq", "b ≠ 0")):
+            variant = {"id": "integration.xAtSpecialCase", "legacy_id": "l", "conditions": [om(f"relation1#{relation}", "b", 0)],
+                       "findings": ["strengthened: a special case"]}
+            by_id = {r["id"]: r for r in (base, variant)}
+            self.assertEqual(extra_conditions.extra_text(variant, by_id, "R"), expected)
+
     def test_added_condition_of_the_rule_itself(self):
         b, r = "added: b ≠ 0, RUBI's rule has no value without it", "added over ℂ: √(c) ≠ 0, RUBI's rule fails without it"
         self.assertEqual(self.own("R", "range: x", b, r), "b ≠ 0")
