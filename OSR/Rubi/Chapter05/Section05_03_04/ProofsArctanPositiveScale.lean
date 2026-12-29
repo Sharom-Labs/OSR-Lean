@@ -2,9 +2,8 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedLocallyConstantFactor
-public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
-import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.RealRootSigns
 

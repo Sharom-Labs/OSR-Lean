@@ -1,14 +1,11 @@
 module
 
-public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules017To071AndUnreleasedRules033To065
-public import OSR.Toolkit.TrigSubstitution
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules012To083AndUnreleasedRule072
+public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules017To071AndUnreleasedRules033To065
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.SubstitutionRule
-import OSR.Toolkit.TrigExcluded
 import OSR.Toolkit.TrigUnknown
 
 @[expose] public section
