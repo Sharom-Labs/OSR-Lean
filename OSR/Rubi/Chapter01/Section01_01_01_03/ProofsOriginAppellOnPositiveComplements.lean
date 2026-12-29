@@ -24,7 +24,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- The same written formula on the positive monomial chart. -/
 def rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormOnPositiveAppellArgumentsComplement : CalculusRule := { rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts with
-  id := rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerate.id ++ "OnPositiveAppellArgumentsComplement"
+  id := "integration.rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormOnPositiveAppellArgumentsComplement"
   conditions := rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.conditions ++
     [.gt (.var "b") (.int 0),
       .nint (.var "m"),
@@ -37,7 +37,7 @@ noncomputable def rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormOnPo
 
 /-- The same written formula on the positive monomial chart. -/
 def rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormOnPositiveAppellArgumentsComplement : CalculusRule := { rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts with
-  id := rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerate.id ++ "OnPositiveAppellArgumentsComplement"
+  id := "integration.rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormOnPositiveAppellArgumentsComplement"
   conditions := rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.conditions ++
     [.gt (.var "b") (.int 0),
       .nint (.var "m"),
