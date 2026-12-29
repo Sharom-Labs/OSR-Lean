@@ -25395,3 +25395,4 @@ integration.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerR
 integration.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPowerFunctionFactor	strengthened: factor only the base of the principal power and retain the arbitrary function weight; use division by the nonzero slope instead of by d.
 integration.rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAtRepeatedQuartic	=7195
 integration.rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAtRepeatedQuartic	=7195
+integration.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormAtTerminatingOrder	strengthened: The Gauss series is a polynomial for nonnegative integral p, so its written argument may lie on the generic branch cut. The source, result, and scalar inverses are unchanged.
