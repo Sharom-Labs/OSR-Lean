@@ -92,7 +92,7 @@ theorem rubi04_01_03_01Rule040LinearInSinOverProductOfSqrtOfLinearInSinAndSqrtSi
     Condition.Holds, Defined, eval, FieldInterpretation.real, Function.update, hs]
 
 /-- A negative scale can define the source but not the new real sine root. -/
-theorem sineRootNegativeScaleObstruction :
+theorem sine_root_negative_scale_obstruction :
     let u : ℝ := Real.sin (-Real.pi / 2)
     0 < 2 + u ∧ 0 < (-1 : ℝ) * u ∧ ¬ 0 ≤ u := by
   rw [show -Real.pi / 2 = -(Real.pi / 2) by ring, Real.sin_neg, Real.sin_pi_div_two]
