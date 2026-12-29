@@ -1,12 +1,11 @@
 module
 
-public import OSR.FractionalPower.LiteralPowers
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.Rewrites
 public import OSR.Rubi.Chapter05.Section05_05_02.StatedRules019To022
-public import OSR.Toolkit.ComposedReductionSlopes
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ComposedReductionSlopes
 
 @[expose] public section
 noncomputable section
