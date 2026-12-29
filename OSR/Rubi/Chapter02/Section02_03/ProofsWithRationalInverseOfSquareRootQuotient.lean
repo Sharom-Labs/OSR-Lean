@@ -21,7 +21,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi02_03Rule108PowerOfLinearInExpOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionWithRationalInverse : CalculusRule :=
   { rubi02_03Rule108PowerOfLinearInExpOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitution with
     id := rubi02_03Rule108PowerOfLinearInExpOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitution.id ++ "WithRationalInverse"
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:2 Exponentials/2.3 Miscellaneous exponentials.m:108"
+    legacyId := some "rubi:2 Exponentials/2.3 Miscellaneous exponentials:86"
     result := .var "I1"
     integrals := [("I1", .app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "F") (.app2 .mul (.var "c") (.var "x"))))) (.var "n"))
       (.app2 .div quotientJacobian (.app2 .add (.app2 .add (.var "A") (.app2 .mul (.var "B") quotientInverse)) (.app2 .mul (.var "C") (.pow quotientInverse (.int 2))))))]

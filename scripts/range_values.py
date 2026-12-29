@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
+from math import comb, gcd
 
 import mpmath as mp
 
@@ -35,9 +36,9 @@ def slit(z):
     return mp.re(z) > tol() or not near(mp.im(z))
 
 
-def require(ok):
+def require(ok, reason=""):
     if not ok:
-        raise NoValue
+        raise NoValue(reason)
 
 
 @lru_cache(maxsize=4096)
@@ -173,6 +174,20 @@ def head(symbol, a, real):
         return mp.j
     if symbol == 'nums1#gamma' and not a:
         return mp.euler
+    if symbol in ('combinat1#binomial', 'arith1#gcd'):
+        n, k = a
+        require(integer(n) and integer(k), f'{symbol} takes integers')
+        n, k = int(mp.re(n)), int(mp.re(k))
+        if name == 'gcd':
+            return mp.mpf(gcd(n, k))
+        require(n >= 0 and k >= 0, 'binomial needs natural indices')
+        if n > 4096:
+            raise Unsupported('binomial index too large')
+        return mp.mpf(comb(n, k))
+    if symbol == 'osr1#binomial_sum':
+        u, w, n = a
+        require(integer(n) and mp.re(n) >= 0, 'binomial sum needs a natural order')
+        return (u + w) ** int(mp.re(n))
     if cd != 'rubi1':
         raise Unsupported(f'point head {symbol}')
     if name in ENTIRE:
@@ -183,6 +198,15 @@ def head(symbol, a, real):
         z, = a
         require((not near(z) if name == 'ExpIntegralEi' else z > tol()) if real else slit(z))
         return (mp.ei if name == 'ExpIntegralEi' else mp.chi if name == 'CoshIntegral' else mp.ci)(z)
+    if name == 'ExpIntegralE':
+        n, z = a
+        require((z > tol() if real else slit(z)) or (not near(z) and integer(n) and mp.re(n) <= 0))
+        if integer(n) and mp.re(n) <= 0:
+            if mp.re(n) < -256:
+                raise Unsupported('ExpIntegralE terminating order too large')
+            return mp.exp(-z) * mp.fsum(mp.factorial(k) * comb(int(-mp.re(n)), k) / z ** (k + 1)
+                                        for k in range(int(-mp.re(n)) + 1))
+        return z ** (n - 1) * mp.gammainc(1 - n, z)
     if name == 'Gamma':
         s, *zs = a
         if not zs:
@@ -214,10 +238,16 @@ def head(symbol, a, real):
         return mp.lambertw(z)
     if name == 'PolyLog':
         s, z = a
-        if not near(s, 2):
-            raise Unsupported('PolyLog order other than 2')
-        require(slit(1 - z))
-        return mp.polylog(s, z)
+        require(slit(1 - z), 'PolyLog argument on [1, ∞)')
+        try:
+            w = mp.polylog(s, z)
+        except NotImplementedError as exc:
+            raise Unsupported('PolyLog continuation unavailable at this order and argument') from exc
+        if real:
+            if not near(mp.im(w)):
+                raise Unsupported('PolyLog real evaluation has a nonreal residual')
+            return mp.re(w)
+        return w
     raise Unsupported(f'point head {symbol}')
 
 
@@ -244,7 +274,11 @@ def value(e, env, real, functions=None, varying=frozenset(), principal=True):
     if e in (('const', 'pi'), ('pi',)):
         return +mp.pi
     if kind == 'app1':
-        return unary(args[0], ev(args[1]), real, constant(args[1]))
+        z = ev(args[1])
+        try:
+            return unary(args[0], z, real, constant(args[1]))
+        except NoValue as exc:
+            raise NoValue(f"{args[0]} has no value at {mp.nstr(z, 10)} ({'real domain' if real else 'complex cut or pole'})") from exc
     if kind == 'app2':
         op, a, b = args
         u, v = ev(a), ev(b)
@@ -255,19 +289,22 @@ def value(e, env, real, functions=None, varying=frozenset(), principal=True):
         if op == 'mul':
             return u * v
         if op == 'div':
-            require(not near(v))
+            require(not near(v), 'zero divisor')
             return u / v
         if op == 'root':
-            require(near(v, 2) and (u >= 0 if real else constant(a) or slit(u) or near(u)))
+            require(near(v, 2) and (u >= 0 if real else constant(a) or slit(u) or near(u)),
+                    f'root outside its implemented domain: base {mp.nstr(u, 8)}, index {mp.nstr(v, 8)}')
             return mp.sqrt(u if real else axis(u))
     if kind == 'pow':
         a, b = args
         u, p = ev(a), ev(b)
         if integer(p):
             k = int(mp.nint(mp.re(p)))
-            require(not near(u) or (k >= 0 and closed(b)))
+            require(not near(u) or (k >= 0 and closed(b)),
+                    'zero base with a negative or nonliteral integral exponent')
             return u ** k
-        require(u > tol() if real else (not near(u) if constant(a) else slit(u)))
+        require(u > tol() if real else (not near(u) if constant(a) else slit(u)),
+                f'fractional power unavailable at base {mp.nstr(u, 10)}, exponent {mp.nstr(p, 10)}')
         return mp.power(u if real else axis(u), p)
     if kind == 'fn':
         name, actual = args
@@ -281,8 +318,18 @@ def value(e, env, real, functions=None, varying=frozenset(), principal=True):
             return value(f.body, env | {f.x: actual[0]}, real, functions, varying | {f.x}, principal)
         return mp.mpf(f)
     if kind == 'head':
+        actual = [ev(a) for a in args[1]]
+        if args[0] in ('rubi1#Denominator', 'rubi1#Numerator'):
+            from range_conditions import structurally_rational
+            z, = actual
+            require(near(mp.im(z)), 'rational parameter is nonreal')
+            if not structurally_rational(args[1][0], env) or (q := fraction(z)) is None:
+                raise Unsupported(f'{args[0]}: rationality not determined')
+            return mp.mpf(q.denominator if args[0].endswith('Denominator') else q.numerator)
         try:
-            answer = head(args[0], [ev(a) for a in args[1]], real)
+            answer = head(args[0], actual, real)
+        except NoValue as exc:
+            raise NoValue(str(exc) or f'{args[0]} outside its domain at {list(map(lambda z: mp.nstr(z, 8), actual))}') from exc
         except (mp.libmp.NoConvergence, ValueError, ZeroDivisionError, OverflowError) as exc:
             raise Unsupported(f'{args[0]}: {type(exc).__name__} computing value') from exc
         if not mp.isfinite(answer) or (real and not near(mp.im(answer))):
@@ -299,6 +346,39 @@ def value(e, env, real, functions=None, varying=frozenset(), principal=True):
         if any(abs(j - slopes[0]) > mp.sqrt(step) * (1 + abs(slopes[0])) for j in slopes[1:]):
             raise Unsupported('cannot evaluate calculus1#diff near a possible cusp or cut')
         return mp.fsum(slopes) / len(slopes)
+    if kind == 'bind' and args[0] in ('rubi1#Coeff', 'rubi1#Expon',
+                                         'rubi1#PolynomialQuotient', 'rubi1#PolynomialRemainder'):
+        from range_conditions import inst, polynomial
+        sym, x, bodies, params = args
+        polys = [polynomial(inst(b, functions), x, env, real) for b in bodies]
+        if any(p is None for p in polys):
+            raise Unsupported(f'{sym}: function sample not recognized as a polynomial')
+        if sym.endswith('#Expon'):
+            p, = polys
+            require(any(p), 'Expon is undefined for the zero polynomial')
+            return mp.mpf(len(p) - 1)
+        if sym.endswith('#Coeff'):
+            p, = polys
+            k, = map(ev, params)
+            require(integer(k) and mp.re(k) >= 0, 'Coeff needs a natural index')
+            j = int(mp.re(k))
+            return mp.mpf(0) if j >= len(p) else p[j]
+        p, q = polys
+        require(any(q), 'polynomial division by the zero polynomial')
+        t, = map(ev, params)
+        quotient = [0] * max(0, len(p) - len(q) + 1)
+        # A vanishing leading coefficient can arise by cancellation, not just
+        # syntactically. Never invert one below the evaluator's tolerance.
+        if near(q[-1]):
+            raise Unsupported(f'{sym}: leading coefficient not separated from zero')
+        for i in reversed(range(len(quotient))):
+            quotient[i] = p.pop() / q[-1]
+            for j, c in enumerate(q[:-1]):
+                p[i + j] -= quotient[i] * c
+        result = 0
+        for c in reversed(quotient if sym.endswith('Quotient') else p):
+            result = result * t + c
+        return result
     if kind == 'bind' and args[0] == 'arith1#sum':
         _, x, bodies, params = args
         lo, hi = map(ev, params)
@@ -308,7 +388,7 @@ def value(e, env, real, functions=None, varying=frozenset(), principal=True):
             raise Unsupported('more than 101 summands')
         body, = bodies
         return mp.fsum(value(body, env | {x: mp.mpf(j)}, real, functions, varying | {x}, False) for j in range(start, stop + 1))
-    raise Unsupported(f'expression constructor {kind}')
+    raise Unsupported(f'binder head {args[0]}' if kind == 'bind' else f'expression constructor {kind}')
 
 
 @lru_cache(maxsize=4096)

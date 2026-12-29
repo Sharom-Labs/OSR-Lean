@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedFactoredQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules078To088AndUnreleasedRules129To137AndVersion4_16Rules001To002WithRootsOfQuadratic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.ReciprocalOfLinear
@@ -406,5 +407,59 @@ theorem rubi01_02_01_02UnreleasedRule135LinearPowerTimesQuadraticPowerSubstituti
     generalize (PowerExtension.complexWithHeads E).pow (d + e * v)⁻¹ (2 * p) = Z at y2 ⊢
     generalize (d + e * v)⁻¹ = y
     field_simp
+
+
+/-- At integral orders, the reciprocal substitution needs no factorization of the quadratic. -/
+def rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitutionAtIntegralQuadraticOrder : CalculusRule :=
+  let y := Expr.var "x"
+  let u := Expr.app2 .mul (.app2 .add (.int 1) (.app1 .neg (.app2 .mul (.var "d") y)))
+    (.pow (.var "e") (.int (-1)))
+  { rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitution with
+    id := "integration.rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitutionAtIntegralQuadraticOrder"
+    conditions := [.int (.var "m"), .int (.var "p"), .ne (.var "e") (.int 0)]
+    result := .app2 .mul (.app1 .neg (.pow (.var "e") (.int (-1)))) (.var "I1")
+    integrals := [("I1", .app2 .mul
+      (.pow y (.app1 .neg (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2))))
+      (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "a") (.pow y (.int 2)))
+        (.app2 .mul (.app2 .mul (.var "b") u) y)) (.app2 .mul (.var "c") (.pow u (.int 2)))) (.var "p")))] }
+
+def rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitutionAtIntegralQuadraticOrder.heads : List HeadSemantics := []
+
+theorem rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitutionAtIntegralQuadraticOrder_holds_complex :
+    rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitutionAtIntegralQuadraticOrder.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitutionAtIntegralQuadraticOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine ⟨by trivial, fun E _ => ?_⟩
+  let L := InterpretationLaws.complexWithHeads E
+  refine L.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide)
+    (fun ρ h => ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩)
+    (fun ρ => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1) fun env hc t hF => ?_
+  simp only [rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitutionAtIntegralQuadraticOrder, rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitution] at hc hF ⊢
+  read_rule at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e,
+    env "m" = m, env "p" = p at hc hF ⊢
+  obtain ⟨⟨M, rfl⟩, ⟨N, rfl⟩, e0⟩ := hc
+  refine ⟨-e⁻¹, fun v => -e * (d + e * v)⁻¹ ^ 2, ?_⟩
+  filter_upwards [hF] with v hv
+  obtain ⟨hm, hp⟩ := hv
+  let y := (d + e * v)⁻¹
+  have h := L.pow.ne_zero _ _ hm
+  have y0 : y ≠ 0 := inv_ne_zero h
+  have hy : (1 + -(d * y)) * e⁻¹ = v * y := by dsimp [y]; field_simp; ring
+  have hQ : a * y ^ 2 + b * ((1 + -(d * y)) * e⁻¹) * y + c * ((1 + -(d * y)) * e⁻¹) ^ 2 =
+      (a + b * v + c * v ^ 2) * y ^ 2 := by rw [hy]; ring
+  have q0 := mul_ne_zero (L.pow.ne_zero _ _ hp) (pow_ne_zero 2 y0)
+  have hi : -((M : ℂ) + 2 * N + 2) = ((-(M + 2 * N + 2) : ℤ) : ℂ) := by push_cast; ring
+  simp only [one_mul, ← show y = (d + e * v)⁻¹ from rfl, hi]
+  refine ⟨⟨h, hasStrictDerivAt_inv_linear _ _ _ h, mul_ne_zero (neg_ne_zero.2 e0) (pow_ne_zero 2 y0)⟩,
+    ⟨e0, trivial⟩, ⟨.inr (L.pow.int_defined _ _ y0), ⟨e0, e0⟩, L.pow.int_defined _ _ (hQ.symm ▸ q0)⟩, ?_⟩
+  simp only [L.pow.pow_int, zpow_natCast, hQ, mul_zpow, mul_neg, neg_mul, neg_neg]
+  rw [← inv_inv (d + e * v), ← show y = (d + e * v)⁻¹ from rfl, inv_zpow, ← zpow_neg,
+    ← zpow_natCast y 2, ← zpow_mul]
+  have hy' : y ^ (-(M + 2 * N + 2)) * y ^ (2 * N) * y ^ (2 : ℤ) = y ^ (-M) := by
+    rw [← zpow_add₀ y0, ← zpow_add₀ y0]
+    congr 1
+    ring
+  linear_combination -((a + b * v + c * v ^ 2) ^ N) * (e⁻¹ * e) * hy' -
+    ((a + b * v + c * v ^ 2) ^ N) * y ^ (-M) * inv_mul_cancel₀ e0
+
 
 end OSR.Rubi
