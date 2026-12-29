@@ -9,7 +9,7 @@ noncomputable section
 The radical signs determine the ray, while the affine inequalities determine whether it is reached. -/
 
 namespace OSR.Toolkit
-open Filter Topology
+open OSR OSR.Heads Filter Topology
 
 /-- The simultaneous strict positivity of two affine functions on the positive ray.
 The sign of `P` fixes the ordering of their roots through the determinant. -/
@@ -212,5 +212,37 @@ theorem exteriorRatioChart_near_trig {a b c d e f : ℝ} (h : ExteriorRatioChart
       simpa [RealFunctions.sec,one_div] using hc.fun_inv₀ hc0
     have hh : RatioIsAdmissible a b c d (RealFunctions.sec (e+f*t)) := by simpa [RealFunctions.sec,he] using hR
     exact ⟨t, (hs.eventually_ne hs0).and ((hc.eventually_ne hc0).and (RatioIsAdmissible.eventually_of_continuousAt (t := t) hh hkC))⟩
+
+theorem exteriorRatioChart_of_conditions {a b c d : ℝ}
+    (h : 0 < (c+d)*(a+b) ∧ 0 < (a+b)*(a-b) ∧ (b*c-a*d)*(a+b) ≠ 0 ∧
+      (0 < (b*c-a*d)*(a+b) ∨ 0 < a+b ∨ 0 < b) ∧
+      ((b*c-a*d)*(a+b) < 0 ∨ a-b < 0 ∨ 0 < c-d ∨ d < 0) ∧
+      ((b*c-a*d)*(a+b) < 0 ∨ 0 < a-b ∨ b < 0)) : ExteriorRatioChart a b c d := by
+  obtain ⟨h1,h2,h0,hp,hm1,hm2⟩ := h
+  refine ⟨h1,h2,?_⟩
+  rcases mul_pos_iff.1 h2 with hs | hs <;> rcases lt_or_gt_of_ne h0 with hneg | hpos
+  · exact .inl ⟨hneg,.inl hs.1⟩
+  · exact .inr ⟨hpos,.inl ⟨hs.2, (hm1.resolve_left hpos.not_gt).resolve_left hs.2.not_gt⟩⟩
+  · exact .inl ⟨hneg, .inr ⟨hs.1,(hp.resolve_left hneg.not_gt).resolve_left hs.1.not_gt⟩⟩
+  · exact .inr ⟨hpos, .inr ⟨hs.2,(hm2.resolve_left hpos.not_gt).resolve_left hs.2.not_gt⟩⟩
+
+open Expr in
+/-- The varying radicands and cosine divisor for the ratio with numerator `a + b csc θ`. -/
+def cosecantPiRatioCuts (θ a b c d : Expr) : List Expr :=
+  let k := app1 .csc θ
+  let P := app2 .add a (app2 .mul b k)
+  let Q := app2 .add c (app2 .mul d k)
+  let Δ := app2 .add (app2 .mul b c) (app2 .mul (app2 .mul (.int (-1)) a) d)
+  let r₁ := app2 .mul (app2 .mul Δ (app2 .add (.int 1) (app2 .mul (.int (-1)) k)))
+    (pow (app2 .mul (app2 .add a b) Q) (.int (-1)))
+  let r₂ := app2 .mul (app2 .mul (app2 .mul (.int (-1)) Δ) (app2 .add (.int 1) k))
+    (pow (app2 .mul (app2 .add a (app2 .mul (.int (-1)) b)) Q) (.int (-1)))
+  [P, Q, r₁, r₂, pow (app1 .cos θ) (.int 2)]
+
+/-- On the written ratio chart the only additional third-kind restriction is a nonzero endpoint pole factor. -/
+theorem RatioIsAdmissible.realEllipticPiDomain_of_ne {a b c d k n : ℝ}
+    (h : RatioIsAdmissible a b c d k) (hn : 1 - n * sineOfEllipticAmplitude a b c d k ^ 2 ≠ 0) :
+    RealEllipticPiDomain n (Real.arcsin (sineOfEllipticAmplitude a b c d k)) (ellipticParameterOfRatio a b c d) :=
+  ⟨h.dom, by rw [h.sin_arcsin_sineOfEllipticAmplitude_sq]; exact hn, fun _ => h.abs_lt⟩
 
 end OSR.Toolkit

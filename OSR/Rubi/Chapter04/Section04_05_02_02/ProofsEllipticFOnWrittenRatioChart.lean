@@ -36,19 +36,6 @@ def exteriorRatioCuts (sec : Bool) : List Expr :=
   let r₂ := app2 .mul (app2 .mul (app2 .mul (.int (-1)) n) (app2 .add (.int 1) k)) (pow (app2 .mul M V) (.int (-1)))
   [U, V, r₁, r₂, pow (if sec then app1 .sin θ else app1 .cos θ) (.int 2)]
 
-theorem exteriorRatioChart_of_conditions {a b c d : ℝ}
-    (h : 0 < (c+d)*(a+b) ∧ 0 < (a+b)*(a-b) ∧ (b*c-a*d)*(a+b) ≠ 0 ∧
-      (0 < (b*c-a*d)*(a+b) ∨ 0 < a+b ∨ 0 < b) ∧
-      ((b*c-a*d)*(a+b) < 0 ∨ a-b < 0 ∨ 0 < c-d ∨ d < 0) ∧
-      ((b*c-a*d)*(a+b) < 0 ∨ 0 < a-b ∨ b < 0)) : ExteriorRatioChart a b c d := by
-  obtain ⟨h1,h2,h0,hp,hm1,hm2⟩ := h
-  refine ⟨h1,h2,?_⟩
-  rcases mul_pos_iff.1 h2 with hs | hs <;> rcases lt_or_gt_of_ne h0 with hneg | hpos
-  · exact .inl ⟨hneg,.inl hs.1⟩
-  · exact .inr ⟨hpos,.inl ⟨hs.2, (hm1.resolve_left hpos.not_gt).resolve_left hs.2.not_gt⟩⟩
-  · exact .inl ⟨hneg, .inr ⟨hs.1,(hp.resolve_left hneg.not_gt).resolve_left hs.1.not_gt⟩⟩
-  · exact .inr ⟨hpos, .inr ⟨hs.2,(hm2.resolve_left hpos.not_gt).resolve_left hs.2.not_gt⟩⟩
-
 /-- The written real elliptic F form on its exterior ratio chart. -/
 def rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart : CalculusRule := { rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedForm with
   id := "integration.rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart"
