@@ -11,8 +11,10 @@ import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter02.Section02_03.ProofsAffinePowerRaisingBesideExponentials
+import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.ElementaryDerivatives
 import OSR.Toolkit.IntegralFunctionsAffine
+import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
@@ -76,19 +78,29 @@ theorem rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients_
         (ExponentialBaseLaws.complex E) (SquareRootLaws.complex E) (SignSymmetryLaws.complex E)
       (ErfHeadHasItsMeaning.complex (by simp [rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients.heads]) hE)⟩
 
-theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (C : TrigAndExpLaws I) (B : ExponentialBaseLaws I
+/-- The numerator square root only has to be defined; it may vanish. -/
+def rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots : CalculusRule := { rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients with
+  id := "integration.rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots"
+  legacyId := some "rubi:2 Exponentials/2.3 Miscellaneous exponentials:66"
+  conditions := [.defined (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.app1 .ln (.var "F"))) (.int 2)),
+    .ne (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app1 .ln (.var "F"))) (.int 2)) (.int 0)] }
+
+noncomputable def rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots.heads : List HeadSemantics := rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads
+
+theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (C : TrigAndExpLaws I) (B : ExponentialBaseLaws I
     P) (Q : SquareRootLaws I) (S : SignSymmetryLaws I) (hE : ErfHeadHasItsMeaning I GE) :
-    AntiderivativeHoldsForAllExponents I P "x" rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.conditions rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.body
-        rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.result := by
+    AntiderivativeHoldsForAllExponents I P "x" rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots.conditions rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots.body
+        rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots.result := by
   intro env hcs t hF
-  simp [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, hE.head,
+  simp [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots, rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, hE.head,
     hE.dom, I.toInt?_eq, K.pow_neg_one, K.pow_two] at hcs hF ⊢
   generalize env "F" = F, env "a" = a, env "b" = b at *
-  obtain ⟨hb, h1, hRa, hRb⟩ := hcs
+  obtain ⟨hRa, hRb⟩ := hcs
   have hr : I.rootDefined (-(b * I.ln F)) 2 := by tauto
   have hr0 : I.root (-(b * I.ln F)) 2 ≠ 0 := by tauto
   have hs : I.rootDefined (-(a * I.ln F)) 2 := by tauto
-  have hs0 : I.root (-(a * I.ln F)) 2 ≠ 0 := by tauto
+  have hr2 := Q.sq _ hr
+  have hb : b ≠ 0 := fun hb => pow_ne_zero 2 hr0 (by simpa [hb] using hr2)
   have hl' : I.lnDefined F := by tauto
   have h2' : (2 : 𝕜) ≠ 0 := two_ne_zero
   obtain ⟨hF1, hF2⟩ := hF
@@ -113,7 +125,6 @@ theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoe
     have e2 := (((hasDerivAt_pow 4 t).const_mul b).congr_of_eventuallyEq
       (e1.mono fun v h => h.symm)).unique (hasDerivAt_const t a)
     simpa [ht0] using e2)
-  have hr2 := Q.sq _ hr
   have hs2 := Q.sq _ hs
   have hpi := S.rootPi
   have hpi0 := S.rootPi_ne
@@ -149,6 +160,17 @@ theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoe
   push_cast
   field_simp
   ring
+
+theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (C : TrigAndExpLaws I) (B : ExponentialBaseLaws I
+    P) (Q : SquareRootLaws I) (S : SignSymmetryLaws I) (hE : ErfHeadHasItsMeaning I GE) :
+    AntiderivativeHoldsForAllExponents I P "x" rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.conditions rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.body
+        rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.result := by
+  refine AntiderivativeHoldsForAllExponents.of_implied_conditions ?_ (rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots_holds_of_laws K C B Q S hE)
+  intro env hc c hm
+  simp [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots, rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers] at hc hm ⊢
+  rcases hm with rfl | rfl <;> simp_all [ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers]
 
 theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads
     rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients .real :=
@@ -195,5 +217,71 @@ theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoe
       rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients_holds_of_laws (PowerDerivativeLaws.turned E δ) (trigAndExpLaws_turned E δ)
         (ExponentialBaseLaws.turned E δ) (SquareRootLaws.turned E h0 h1) (SignSymmetryLaws.turned E h0 h1)
         (erf_meaning_turned h0 h1 (by simp [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads]) hE)
+
+theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots.heads
+    rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots.heads, rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads, Heads.erf],
+    fun E hE => rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E)
+        (ExponentialBaseLaws.real E) (SquareRootLaws.real E) (SignSymmetryLaws.real E)
+      (ErfHeadHasItsMeaning.real (by simp [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots.heads, rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads]) hE)⟩
+
+theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots.heads
+    rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots.heads, rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads, Heads.erf],
+    fun E hE => rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
+        (ExponentialBaseLaws.complex E) (SquareRootLaws.complex E) (SignSymmetryLaws.complex E)
+      (ErfHeadHasItsMeaning.complex (by simp [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots.heads, rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads]) hE)⟩
+
+theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots.heads
+    rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots_holds_off_all_cuts.1
+    (fun h => absurd rfl h) (.inl rfl) fun E hE δ h0 h1 =>
+      rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots_holds_of_laws (PowerDerivativeLaws.turned E δ) (trigAndExpLaws_turned E δ)
+        (ExponentialBaseLaws.turned E δ) (SquareRootLaws.turned E h0 h1) (SignSymmetryLaws.turned E h0 h1)
+        (erf_meaning_turned h0 h1 (by simp [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots.heads, rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads]) hE)
+
+def erfQuarticZeroRootRealSample (s : String) : ℝ :=
+  if s = "F" then Real.exp 1 else if s = "b" then -1 else 0
+
+/-- The first root is zero for these parameters and the source has a value at `x=1`. -/
+theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots_instance_real :
+    let r := rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots
+    let I := FieldInterpretation.real.withHeadInterpretation (HeadInterpretation.ofList [])
+    let P := PowerExtension.realWithHeads (HeadInterpretation.ofList [])
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P erfQuarticZeroRootRealSample c) ∧
+      DefinedWithPowers I P (Function.update erfQuarticZeroRootRealSample "x" 1) r.body := by
+  simp only [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots, rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients, List.mem_cons, List.not_mem_nil,
+    or_false, forall_eq_or_imp, forall_eq]
+  read_rule
+  norm_num [erfQuarticZeroRootRealSample, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real,
+    PowerExtension.realWithHeads, intValue?_eq_some_iff]
+  exact ⟨Real.exp_pos _, Or.inl (Real.exp_pos _)⟩
+
+def erfQuarticZeroRootComplexSample (s : String) : ℂ :=
+  if s = "F" then (Real.exp 1 : ℝ) else if s = "b" then -1 else 0
+
+/-- The first root is zero for these parameters and the source has a value at `x=1`. -/
+theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots_instance_complex :
+    let r := rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots
+    let I := FieldInterpretation.complex.withHeadInterpretation (HeadInterpretation.ofList [])
+    let P := PowerExtension.complexWithHeads (HeadInterpretation.ofList [])
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P erfQuarticZeroRootComplexSample c) ∧
+      DefinedWithPowers I P (Function.update erfQuarticZeroRootComplexSample "x" 1) r.body := by
+  simp only [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots, rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients, List.mem_cons, List.not_mem_nil,
+    or_false, forall_eq_or_imp, forall_eq]
+  read_rule
+  norm_num [erfQuarticZeroRootComplexSample, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
+    PowerExtension.complexWithHeads, intValue?_eq_some_iff]
+  have hlog : Complex.log (Complex.exp 1) = 1 := by
+    rw [← Complex.ofReal_one, ← Complex.ofReal_exp, ← Complex.ofReal_log (Real.exp_pos _).le, Real.log_exp]
+  rw [hlog]
+  refine ⟨⟨Or.inl ?_, ?_⟩, Or.inr ⟨-1, by norm_num⟩⟩
+  · exact Complex.one_mem_slitPlane
+  · intro h
+    have hs := (SquareRootLaws.complex (HeadInterpretation.ofList [])).sq 1
+      ⟨(intValue?_eq_some_iff _ _).2 (by norm_num), Or.inl Complex.one_mem_slitPlane⟩
+    change ComplexFunctions.sqrt 1 ^ 2 = (1 : ℂ) at hs
+    simp [h] at hs
 
 end OSR.Rubi
