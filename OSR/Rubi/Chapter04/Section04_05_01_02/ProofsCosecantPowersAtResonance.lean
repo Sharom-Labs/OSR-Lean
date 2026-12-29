@@ -8,6 +8,7 @@ public import OSR.Toolkit.SubstitutionDomain
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.ConstantPrimitive
+import OSR.Toolkit.CosecantPeak
 import OSR.Toolkit.SubstitutionValues
 import OSR.Toolkit.UndefinedWrittenResult
 
@@ -24,22 +25,6 @@ local macro "principal_defined" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tact
 
 private def resonanceSample {𝕜 : Type} [Ring 𝕜] (θ M N : 𝕜) (s : String) : 𝕜 :=
   if s = "e" then θ else if s = "a" then 2 else if s = "m" then M else if s = "n" then N else 1
-
-private theorem real_reciprocal_near_peak : ∀ᶠ x in 𝓝 (0 : ℝ), 0 < Real.sin (Real.pi / 2 + x) :=
-  (Real.continuous_sin.comp (continuous_const.add continuous_id)).continuousAt.eventually
-    (lt_mem_nhds (by simp))
-
-private theorem complex_reciprocal_near_peak : ∀ᶠ x in 𝓝 (0 : ℂ),
-    Complex.sin ((Real.pi : ℂ) / 2 + x) ≠ 0 ∧
-    (Complex.sin ((Real.pi : ℂ) / 2 + x))⁻¹ ∈ Complex.slitPlane ∧
-    2 + (Complex.sin ((Real.pi : ℂ) / 2 + x))⁻¹ ∈ Complex.slitPlane := by
-  have hs : Continuous (fun x : ℂ => Complex.sin ((Real.pi : ℂ) / 2 + x)) :=
-    Complex.continuous_sin.comp (continuous_const.add continuous_id)
-  have h0 : Complex.sin ((Real.pi : ℂ) / 2 + 0) ≠ 0 := by simp
-  have hi := hs.continuousAt.inv₀ h0
-  exact hs.continuousAt.eventually_ne h0 |>.and <|
-    (hi.eventually (Complex.isOpen_slitPlane.mem_nhds (by simp [Complex.mem_slitPlane_iff]))).and
-      ((continuousAt_const.add hi).eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff])))
 
 /-- The printed recurrence on its published selector at integer orders. -/
 def rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionAsPrintedAtIntegerOrders : CalculusRule := { rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReduction with
@@ -78,7 +63,7 @@ theorem rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionAsPrintedA
     rcases hi with rfl | rfl | rfl | rfl <;>
       principal_defined [rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionAsPrintedAtIntegerOrders, rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReduction, resonanceSample, FieldInterpretation.complex, PowerExtension.complex, intValue?_eq_some_iff, show ∃ k : ℤ, (3 : ℂ) = k from ⟨3, by norm_num⟩,
         show ∃ k : ℤ, (-2 : ℂ) = k from ⟨-2, by norm_num⟩]
-  · filter_upwards [complex_reciprocal_near_peak] with x ⟨hs, hi, hu⟩
+  · filter_upwards [complex_reciprocal_near_peak 2 (by norm_num [Complex.mem_slitPlane_iff])] with x ⟨hs, hi, hu⟩
     principal_defined [rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionAsPrintedAtIntegerOrders, rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReduction, resonanceSample, FieldInterpretation.complex, PowerExtension.complex, ComplexFunctions.csc, hs, Complex.slitPlane_ne_zero hu, Complex.slitPlane_ne_zero hi,
       show ∃ k : ℤ, (3 : ℂ) = k from ⟨3, by norm_num⟩,
       show ∃ k : ℤ, (-2 : ℂ) = k from ⟨-2, by norm_num⟩]
@@ -198,7 +183,7 @@ theorem rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReductionAsPrintedA
     rcases hi with rfl | rfl | rfl | rfl | rfl <;>
       principal_defined [rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReductionAsPrintedAtIntegerOrders, rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReduction, resonanceSample, FieldInterpretation.complex, PowerExtension.complex, intValue?_eq_some_iff, show ∃ k : ℤ, (-3 : ℂ) = k from ⟨-3, by norm_num⟩,
         show ∃ k : ℤ, (4 : ℂ) = k from ⟨4, by norm_num⟩]
-  · filter_upwards [complex_reciprocal_near_peak] with x ⟨hs, hi, hu⟩
+  · filter_upwards [complex_reciprocal_near_peak 2 (by norm_num [Complex.mem_slitPlane_iff])] with x ⟨hs, hi, hu⟩
     principal_defined [rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReductionAsPrintedAtIntegerOrders, rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReduction, resonanceSample, FieldInterpretation.complex, PowerExtension.complex, ComplexFunctions.csc, hs, Complex.slitPlane_ne_zero hu, Complex.slitPlane_ne_zero hi,
       show ∃ k : ℤ, (-3 : ℂ) = k from ⟨-3, by norm_num⟩,
       show ∃ k : ℤ, (4 : ℂ) = k from ⟨4, by norm_num⟩]
