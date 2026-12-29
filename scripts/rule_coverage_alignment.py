@@ -27,7 +27,7 @@ def normal(e):
     return e
 
 
-def maps(origin, variant, env, fs, real, independent):
+def maps(origin, variant, env, fs, real, independent, *, max_matches=512):
     """Yield the actual captures relating two patterns, not guesses by spelling."""
     x, origin = origin
     y, variant = variant
@@ -59,6 +59,12 @@ def maps(origin, variant, env, fs, real, independent):
                 yield c, fsmap
             return
         want = b[0]
+        if len(b) == 1 and want[0] == 'var' and want != ('var', y):
+            # The last scalar must consume exactly the remaining arms.
+            if all(x not in variables(arm) for arm in a):
+                expr = binary(a[0] if len(a) == 1 else ('app2', op, *a)) if a else NEUTRAL[op]
+                yield from match(expr, want, c, fsmap)
+            return
         if want[0] == 'var' and want != ('var', y):
             # A scalar capture may represent several constant summands or
             # factors. It cannot swallow x-dependent pieces of the source.
@@ -92,8 +98,8 @@ def maps(origin, variant, env, fs, real, independent):
     def match(a, b, c, fsmap):
         nonlocal attempts
         attempts += 1
-        if attempts > 512:
-            raise Unsupported('exported pattern correspondence exceeded the 512-match budget')
+        if attempts > max_matches:
+            raise Unsupported(f'exported pattern correspondence exceeded the {max_matches}-match budget')
         if b == ('var', y):
             if a == ('var', x):
                 yield c, fsmap
@@ -109,6 +115,11 @@ def maps(origin, variant, env, fs, real, independent):
                     direct = (a[1], False)
                     if fsmap.get(b[1], direct) == direct:
                         yield from ordered(a[2], b[2], c, fsmap | {b[1]: direct})
+            if a[0] == 'app1' and len(b[2]) == 1 and b[1] not in independent:
+                arg = '<argument>'
+                m = (Function(arg, ('app1', a[1], ('var', arg))), False)
+                if fsmap.get(b[1], m) == m:
+                    yield from ordered(a[2:], b[2], c, fsmap | {b[1]: m})
             if b[2] == (('var', y),):
                 if a[0] == 'var' and a[1] != x:
                     m = (a[1], True)

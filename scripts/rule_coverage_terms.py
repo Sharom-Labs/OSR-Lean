@@ -270,6 +270,7 @@ def junction(tests, want=False):
 class Compiled:
     record: dict
     align_roles: bool = False
+    max_matches: int = 512
 
     def __post_init__(self):
         self.pat = pattern(self.record)
@@ -296,7 +297,7 @@ class Compiled:
             return False
         from rule_coverage_alignment import maps
         independent = {v['variable'] for v in self.record.get('independent', ())}
-        for captures, functions in maps(origin, self.pat, env, fs, real, independent):
+        for captures, functions in maps(origin, self.pat, env, fs, real, independent, max_matches=self.max_matches):
             try:
                 aligned, aligned_fs = remap(env, fs, {}, functions, real)
                 literals = aligned[None]

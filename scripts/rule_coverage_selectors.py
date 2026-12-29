@@ -73,16 +73,42 @@ def positive_trig_factors(term, x):
     return [['GtQ', offset, 0], ['GtQ', slope, 0]]
 
 
+def inert_sine_chart(pattern, conditions, result):
+    """Give a concrete interpretation to a positive, named InertTrigQ test."""
+    if not isinstance(conditions, list) or conditions[0] != 'List':
+        return pattern, conditions, result
+    names = {c[1] for c in conditions[1:] if isinstance(c, list) and len(c) == 2 and
+             c[0] == 'InertTrigQ' and isinstance(c[1], str) and c[1] + '_' in heads(pattern)}
+    if not names or heads(result) & {'DeactivateTrig', 'SubstFor', 'FunctionOfTrig'}:
+        return pattern, conditions, result
+    # Keep conditions that inspect the function symbol in a second way; a
+    # single concrete interpretation is only justified by this direct test.
+    remaining = [c for c in conditions[1:] if c not in [['InertTrigQ', f] for f in names]]
+    if any(isinstance(v, str) and v in names for tree in (pattern, result, *remaining) for v in walk(tree)):
+        return pattern, conditions, result
+
+    def specialize(t):
+        if isinstance(t, list) and isinstance(t[0], str) and t[0].removesuffix('_') in names:
+            return ['sin', *t[1:]]
+        return t
+
+    def activate(t):
+        if isinstance(t, list) and t[0] == 'ActivateTrig' and len(t) == 2:
+            return rewrite(t[1], lambda v: ['Sin', *v[1:]] if isinstance(v, list) and v[0] == 'sin' else v)
+        return t
+
+    return rewrite(pattern, specialize), rewrite(['List', *remaining], specialize), rewrite(rewrite(result, specialize), activate)
+
+
 def numerical_inputs(src):
     """Read the same pattern and RHS, peeling only inert Identity wrappers."""
-    pattern, conditions, rhs = src
     omitted = []
-    result = parse_full_form(rhs)
+    p, tests, result = inert_sine_chart(*(parse_full_form(v) for v in src))
     # FunctionOfQ is structural when a substitution depends on the
     # decomposition it finds. Otherwise this test only chooses a rule.
     extra = {'FunctionOfQ', 'FunctionOfExponentialQ'} if not heads(result) & {
         'SubstFor', 'FunctionOfTrig', 'FunctionOfExponential'} else set()
-    c = relax(parse_full_form(conditions), omitted, extra)
+    c = relax(tests, omitted, extra)
     chart = []
 
     def embedded(t):
@@ -111,4 +137,4 @@ def numerical_inputs(src):
     rhs = rewrite(result, embedded)
     if chart:
         c = ['List', *c[1:], *chart] if isinstance(c, list) and c[0] == 'List' else ['List', c, *chart]
-    return (pattern, ff(c), ff(rhs)), omitted
+    return (ff(p), ff(c), ff(rhs)), omitted

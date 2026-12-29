@@ -51,7 +51,7 @@ def replay(lead, printed, family, records):
                 if not proven(records[uid], domain):
                     continue
                 try:
-                    compiled = Compiled(records[uid], align_roles=True)
+                    compiled = Compiled(records[uid], align_roles=True, max_matches=8192)
                 except NUMERICAL as exc:
                     compiled = str(exc)
                 group.append((uid, compiled))

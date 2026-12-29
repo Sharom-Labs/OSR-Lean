@@ -59,6 +59,24 @@ class DirectedSampling(unittest.TestCase):
         sine = Function('x', ('app1', 'sin', x))
         self.assertTrue(state(d, Sample({}, {'u': sine}, '1'), True))
 
+    def test_inert_trig_test_supplies_a_concrete_sine(self):
+        from rule_coverage_selectors import numerical_inputs
+        src, omitted = numerical_inputs(('Int[F_[Add[a_, x_]], x_symbol]',
+            '{FreeQ[a,x], InertTrigQ[F]}', 'Int[ActivateTrig[F[Add[a,x]]], x]'))
+        d = numerical_translation(src)
+        self.assertEqual(omitted, [])
+        self.assertAlmostEqual(value(d['body'], {'a': mp.mpf(2), 'x': mp.mpf(1)}, True), mp.sin(3))
+        self.assertEqual(d['body'], d['integrals'][0][1])
+
+    def test_concrete_unary_head_aligns_to_exported_function_role(self):
+        from rule_coverage_alignment import maps
+        x, y = ('var', 'x'), ('var', 'y')
+        origin = ('x', ('app1', 'sin', ('app2', 'add', ('var', 'a'), x)))
+        variant = ('y', ('fn', 'F', (('app2', 'add', ('var', 'b'), y),)))
+        captures, functions = next(maps(origin, variant, {}, {}, True, set()))
+        env, fs = remap({None: {'a'}, 'a': mp.mpf(2)}, {}, {'b': captures['b'][1]}, functions, True)
+        self.assertAlmostEqual(value(variant[1], env | {'y': mp.mpf(1)}, True, fs), mp.sin(3))
+
     def test_both_piecewise_linear_arguments_have_to_pass(self):
         from range_sampling import state
         x = ('var', 'x')
