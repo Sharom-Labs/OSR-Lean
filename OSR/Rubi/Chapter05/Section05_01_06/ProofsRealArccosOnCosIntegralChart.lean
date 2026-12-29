@@ -5,6 +5,8 @@ import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_04.Lemmas
 import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.ExcludedPoints -- shake: keep (the excluded-expression witness is proved with this theorem)
+
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PowerSubstitution
 import OSR.Toolkit.VariableExcludedPoints
