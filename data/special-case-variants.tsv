@@ -167,3 +167,7 @@ integration.rubi01_02_01_03Rule104OneOverProductOfLinearToThreeHalvesAndSqrtLine
 integration.rubi01_02_01_03Rule093QuadraticPowerOverTwoLinearsExpansionAtProportionalFactors	d g − e f = 0
 integration.rubi01_02_01_03Rule098LinearPowerTimesSqrtQuadraticOverSqrtLinearReductionAtProportionalFactors	d g − e f = 0
 integration.rubi01_02_01_03Rule110LinearPowerTimesQuadraticPowerOverLinearExpansionAtProportionalFactors	d g − e f = 0
+integration.rubi01_01_02_09Rule074TwoLinearPowersTimesQuadraticBinomialPowerReductionAtResonantPairOrder	n + p + 2 = 0
+integration.rubi01_02_01_03Rule080TwoLinearPowersTimesQuadraticPowerReductionAtResonantPairOrder	n + p + 2 = 0
+integration.rubi01_02_01_04Version4_16Rule036TwoLinearPowersTimesQuadraticPowerReductionAtResonantPairOrder	n + p + 2 = 0
+integration.rubi01_02_01_04Version4_16Rule037TwoLinearPowersTimesQuadraticBinomialPowerReductionAtResonantPairOrder	n + p + 2 = 0
