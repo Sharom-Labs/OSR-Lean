@@ -13,7 +13,7 @@ from range_statements import Unsupported
 from range_values import IRRATIONAL, Function, NoValue, fraction, freeze, integer, near, slit, tol, value, variables
 
 
-def inst(e, fs, stack=frozenset()):
+def inst(e, fs, stack=frozenset(), total_vars=frozenset()):
     """Inline concrete functions without forgetting the arguments' definedness."""
     if not isinstance(e, (tuple, list)) or not e:
         return e
@@ -22,11 +22,11 @@ def inst(e, fs, stack=frozenset()):
         if name in stack:
             raise Unsupported(f'recursive function sample {name}')
         f = fs[name]
-        args = tuple(inst(a, fs, stack) for a in args)
+        args = tuple(inst(a, fs, stack, total_vars) for a in args)
         if isinstance(f, Function):
             if len(args) != 1:
                 raise Unsupported(f'non-unary function sample {name}')
-            body = substitute(inst(f.body, fs, stack | {name}), f.x, args[0])
+            body = substitute(inst(f.body, fs, stack | {name}, total_vars), f.x, args[0])
         else:
             try:
                 q = Fraction(f)
@@ -37,9 +37,11 @@ def inst(e, fs, stack=frozenset()):
                 body = ('app2', 'div', body, ('int', q.denominator))
         # Lean requires *all* arguments to be defined, even if f ignores them.
         for a in args:
+            if a[0] == 'int' or (a[0] == 'var' and a[1] in total_vars):
+                continue
             body = ('app2', 'add', body, ('app2', 'mul', ('int', 0), a))
         return body
-    return tuple(inst(a, fs, stack) for a in e)
+    return tuple(inst(a, fs, stack, total_vars) for a in e)
 
 
 def substitute(e, x, replacement):
@@ -291,7 +293,7 @@ def countable_fibres(e, x, env, real):
 def predicate(name, x, bodies, args, env, real, fs):
     if name == 'osr1#off_cut_complex' and real:
         return True
-    bodies = [inst(e, fs) for e in bodies]
+    bodies = [inst(e, fs, total_vars={x}) for e in bodies]
     params = [value(a, env, real, fs) for a in args]
     polys = [polynomial(e, x, env, real) for e in bodies]
 
@@ -331,6 +333,11 @@ def predicate(name, x, bodies, args, env, real, fs):
                 pass
     elif name in ('osr1#rewrites', 'osr1#identity', 'osr1#agree'):
         a, b = bodies
+        if (name == 'osr1#rewrites' and polys[1] is not None and all(near(c) for c in polys[1]) and
+                a[:3] == ('app2', 'mul', ('int', 0))):
+            # Wherever the incomplete source has a neighborhood, its value
+            # is zero. A total zero target suffices; the source need not be total.
+            return True
         if a == b and (name != 'osr1#identity' or entire(a, x, env, real)):
             return True
         if all(p is not None for p in polys):

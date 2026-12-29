@@ -96,6 +96,16 @@ class DirectedSampling(unittest.TestCase):
         self.assertTrue(state(d, Sample({}, {'u': Function('x', x)}, '1'), True))
         self.assertFalse(state(d, Sample({}, {'u': Function('x', ('pow', x, ('int', 2)))}, '1'), True))
 
+    def test_rewrites_a_domain_mask_to_a_total_zero_not_an_undefined_zero(self):
+        from range_statements import Unsupported
+        x = ('var', 'x')
+        zero = ('int', 0)
+        source = ('app2', 'mul', zero, ('app1', 'ln', x))
+        self.assertTrue(predicate('osr1#rewrites', 'x', [source, zero], [], {}, False, {}))
+        bad = ('app2', 'div', zero, zero)
+        with self.assertRaises(Unsupported):
+            predicate('osr1#rewrites', 'x', [source, bad], [], {}, False, {})
+
     def test_global_positivity_with_a_parameterized_polynomial(self):
         x = ('var', 'x')
         body = ('app2', 'add', ('pow', x, ('var', 'n')), ('int', 1))

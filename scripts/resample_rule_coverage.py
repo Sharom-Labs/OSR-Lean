@@ -26,8 +26,8 @@ DIGITS = 44
 TARGET = 20
 POINTS_PER_SEED = 8
 STORE_SCHEMA = '2'
-BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0, 'charts': 3.0, 'global': 3.0, 'systems': 3.0, 'fibres': 3.0, 'domains': 2.0, 'programs': 1.5, 'auxiliary': 1.5, 'irrational': 1.5}
-SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160, 'charts': 160, 'global': 160, 'systems': 160, 'fibres': 160, 'domains': 96, 'programs': 96, 'auxiliary': 96, 'irrational': 96}
+BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0, 'charts': 3.0, 'global': 3.0, 'systems': 3.0, 'fibres': 3.0, 'domains': 2.0, 'programs': 1.5, 'auxiliary': 1.5, 'irrational': 1.5, 'predicates': 1.6}
+SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160, 'charts': 160, 'global': 160, 'systems': 160, 'fibres': 160, 'domains': 96, 'programs': 96, 'auxiliary': 96, 'irrational': 96, 'predicates': 128}
 
 
 def dump(obj):
@@ -96,7 +96,7 @@ def scan(d, group, domain, result, seconds, n, phase, *, resume=False):
     real = domain == 'real'
     seen = set(result['seen'])
     observed, blocked = map(Counter, (result['observed'], result['blocked']))
-    refine = phase in ('refine', 'written', 'concrete', 'charts', 'global', 'systems', 'fibres', 'domains', 'programs', 'auxiliary', 'irrational')
+    refine = phase in ('refine', 'written', 'concrete', 'charts', 'global', 'systems', 'fibres', 'domains', 'programs', 'auxiliary', 'irrational', 'predicates')
     coupled = phase == 'systems'
     # This pass has its own deterministic candidate order. Keep the evidence
     # and deduplication keys, but do not interpret an old cursor in this pool.
@@ -105,7 +105,8 @@ def scan(d, group, domain, result, seconds, n, phase, *, resume=False):
     result['status'] = 'sampling'
     try:
         with time_budget(seconds), mp.workdps(DIGITS):
-            for i, (seed, recipes, points) in enumerate(seeds(d, real, n, refine=refine, coupled=coupled)):
+            for i, (seed, recipes, points) in enumerate(seeds(d, real, n, refine=refine, coupled=coupled,
+                                                          global_charts=phase == 'predicates')):
                 offset = i * POINTS_PER_SEED
                 if offset + POINTS_PER_SEED <= start:
                     continue

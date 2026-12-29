@@ -138,7 +138,7 @@ def function_charts(d, fs, i):
     return fs
 
 
-def seeds(d, real, n, *, refine=False, coupled=False):
+def seeds(d, real, n, *, refine=False, coupled=False, global_charts=False):
     """Yield base assignments and repair recipes; replay recipes at higher precision."""
     params, names = symbols(d)
     arities = {e[1]: len(e[2]) for e in walk([d['body'], d['result'], d['conditions'],
@@ -163,6 +163,19 @@ def seeds(d, real, n, *, refine=False, coupled=False):
         v = choices[i % 5]
         fs = {f: (Function(x, v) if arities.get(f) == 1 and f not in forced and i % 8 != 0 else 1)
               for f in names}
+        if global_charts:
+            constants = ((2, 1), (1, 2), (3, 2), (-1, 2), (-2, 1), (3, 1), (1, 4))
+            for j, f in enumerate(names):
+                if arities[f] != 1 or f in forced:
+                    continue
+                num, den = constants[((i // 7) + j) % len(constants)]
+                k = ('app2', 'div', ('int', num), ('int', den))
+                if i % 7 < 3:
+                    fs[f] = Function(x, k)
+                elif i % 7 == 3:
+                    fs[f] = Function(x, ('app2', 'mul', k, ('app1', 'sin', ('var', x))))
+                else:
+                    fs[f] = Function(x, choices[(i + j) % len(choices)])
         pool = ('1', '2', '1/2', '-1', '3/2', '3', '-2', '0', '-1/2', '1/4')
         if refine:
             pool += ('-5', '-4', '-3', '4', '5', '6', '-3/2', '-5/2', '5/2', '1/8', '-1/8')
