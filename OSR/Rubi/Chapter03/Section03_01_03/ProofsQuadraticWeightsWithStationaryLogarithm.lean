@@ -30,8 +30,7 @@ def rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReductionAt
   { rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction with
     id := "integration.rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReductionAtStationaryLogarithm"
     legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:8"
-    conditions :=
-      [.ne (.app2 .add (.app2 .mul (.int 2) (.var "q")) (.int 1)) (.int 0),
+    conditions := [.ne (.app2 .add (.app2 .mul (.int 2) (.var "q")) (.int 1)) (.int 0),
        .or (.eq (.var "b") (.int 0)) (.eq (.var "n") (.int 0))] }
 
 def rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReductionAtStationaryLogarithm.heads : List HeadSemantics := []
