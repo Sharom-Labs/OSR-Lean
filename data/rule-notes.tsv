@@ -7241,6 +7241,7 @@
 =7c8ecca37b	range: The residual and the outer coefficient divide by the second determinant, which may vanish on a regular source.
 =4261fe4364	range: A phase shift of π passes the selectors but makes the cosecant coefficient undefined.
 =0b5db30c29	range: The printed substitution can divide by zero identically although the source is regular.
+=6b97719b61	range: The printed result divides by zero at zero curvature, even though the source is regular.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25629,3 +25630,9 @@ integration.rubi04_07_09Rule097TwoCscsExpansionAtResonance	corrected: corrects i
 integration.rubi01_03_04Rule013BinomialOverXPowerSumSubstitutionAsPrinted	=0b5db30c29
 integration.rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitutionAsPrinted	=0b5db30c29
 integration.rubi01_03_04Rule021PolynomialTimesPolynomialPowerReductionAsPrinted	range: The printed tests use both degrees and a strictly negative denominator factor. The polynomial degree tests ensure the relevant leading coefficients exist and are nonzero.
+integration.rubi04_01_12Rule001SinOfLinearSquaredClosedFormAsPrinted	=6b97719b61
+integration.rubi04_01_12Rule001SinOfLinearSquaredClosedFormConstantPhase	corrected: corrects integration.rubi04_01_12Rule001SinOfLinearSquaredClosedForm: At zero curvature or slope the source is constant, so multiply it by x.
+integration.rubi04_01_12Rule001SinOfLinearSquaredClosedFormNegativeCurvature	corrected: corrects integration.rubi04_01_12Rule001SinOfLinearSquaredClosedForm: For negative real curvature use its opposite under the Fresnel square root and the corresponding sine or cosine parity.
+integration.rubi04_01_12Rule002CosOfLinearSquaredClosedFormAsPrinted	=6b97719b61
+integration.rubi04_01_12Rule002CosOfLinearSquaredClosedFormConstantPhase	corrected: corrects integration.rubi04_01_12Rule002CosOfLinearSquaredClosedForm: At zero curvature or slope the source is constant, so multiply it by x.
+integration.rubi04_01_12Rule002CosOfLinearSquaredClosedFormNegativeCurvature	corrected: corrects integration.rubi04_01_12Rule002CosOfLinearSquaredClosedForm: For negative real curvature use its opposite under the Fresnel square root and the corresponding sine or cosine parity.

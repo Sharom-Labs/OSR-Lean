@@ -415,3 +415,11 @@ integration.rubi04_07_09Rule097TwoCscsExpansionAtResonance	real	instance	Take a 
 integration.rubi04_07_09Rule097TwoCscsExpansionAtResonance	complex	instance	Take a = 0, b = d = 1, c = π, and x = π/2. The product is −1, whereas the sine of the phase difference is zero.
 integration.rubi01_03_04Rule021PolynomialTimesPolynomialPowerReductionAsPrinted	real	instance	Take Pm(x) = x², Qn(x) = x² + 1, p = −2 and x = 1. The degrees are both 2, the factor m + np + 1 is −1, and the source equals 1/4.
 integration.rubi01_03_04Rule021PolynomialTimesPolynomialPowerReductionAsPrinted	complex	instance	Take Pm(x) = x², Qn(x) = x² + 1, p = −2 and x = 1. The degrees are both 2, the factor m + np + 1 is −1, and the source equals 1/4.
+integration.rubi04_01_12Rule001SinOfLinearSquaredClosedFormConstantPhase	real	instance	Take d = 0, e = f = 1 and x = 1. The phase is zero and the source is regular.
+integration.rubi04_01_12Rule001SinOfLinearSquaredClosedFormConstantPhase	complex	instance	Take d = 0, e = f = 1 and x = 1. The phase is zero and the source is regular.
+integration.rubi04_01_12Rule001SinOfLinearSquaredClosedFormNegativeCurvature	real	instance	Take d = −1, e = 0, f = 1 and x = 1. The source has phase −1 and the Fresnel square root uses curvature 1.
+integration.rubi04_01_12Rule002CosOfLinearSquaredClosedFormConstantPhase	real	instance	Take d = 0, e = f = 1 and x = 1. The phase is zero and the source is regular.
+integration.rubi04_01_12Rule002CosOfLinearSquaredClosedFormConstantPhase	complex	instance	Take d = 0, e = f = 1 and x = 1. The phase is zero and the source is regular.
+integration.rubi04_01_12Rule002CosOfLinearSquaredClosedFormNegativeCurvature	real	instance	Take d = −1, e = 0, f = 1 and x = 1. The source has phase −1 and the Fresnel square root uses curvature 1.
+integration.rubi04_01_12Rule001SinOfLinearSquaredClosedForm	complex	instance	Take d = −1, e = 0, f = 1 and x = 1. The nonzero principal Fresnel scale uses the square root of −1.
+integration.rubi04_01_12Rule002CosOfLinearSquaredClosedForm	complex	instance	Take d = −1, e = 0, f = 1 and x = 1. The nonzero principal Fresnel scale uses the square root of −1.
