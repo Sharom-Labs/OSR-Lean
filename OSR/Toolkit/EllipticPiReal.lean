@@ -58,6 +58,26 @@ private theorem hasDerivAt_const_mul_div_sqrt_quartic (hA : ∀ v, a + b * v ^ 2
   field_simp
   linear_combination (-2) * K * h2
 
+private theorem hasDerivAt_ellipticPi_two_mul_arctan_on_domain {n : ℝ} (ha : 0 < a) (hp : 0 < A t)
+    (hd : RealEllipticPiDomain n (2 * Real.arctan (q * t)) m)
+    (hA : A t = a * ((1 + (q * t) ^ 2) ^ 2 - 4 * m * (q * t) ^ 2)) :
+    HasDerivAt (fun v => realEllipticPi n (2 * Real.arctan (q * v)) m)
+      (2 * q * √a * (1 + (q * t) ^ 2) ^ 2 /
+        (√(A t) * ((1 + (q * t) ^ 2) ^ 2 - 4 * n * (q * t) ^ 2))) t := by
+  have h : 0 < 1 + (q * t) ^ 2 := by positivity
+  have hN : 1 - n * Real.sin (2 * Real.arctan (q * t)) ^ 2 =
+      ((1 + (q * t) ^ 2) ^ 2 - 4 * n * (q * t) ^ 2) / (1 + (q * t) ^ 2) ^ 2 := by
+    rw [sin_two_arctan_sq]; field_simp
+  have h2 : (1 + (q * t) ^ 2) ^ 2 - 4 * n * (q * t) ^ 2 ≠ 0 := fun h0 => by
+    apply hd.2.1
+    rw [hN, h0, zero_div]
+  refine (hasDerivAt_realEllipticPi_comp (g := fun v => 2 * Real.arctan (q * v)) hd
+    (hasDerivAt_two_mul_arctan q t) (one_sub_mul_sin_two_arctan_sq ha hA) hN).congr_deriv ?_
+  rw [sqrt_div_mul_one_add_sq_sq ha hp]
+  have := Real.sqrt_pos.2 hp
+  have := Real.sqrt_pos.2 ha
+  field_simp
+
 private theorem hasDerivAt_ellipticPi_two_arctan_quartic (ha : 0 < a) (hq : 0 < q) (d0 : d ≠ 0) (e0 : e ≠ 0)
     (hd : RealEllipticPiDomain (-((e + -(d * q ^ 2)) ^ 2 * ((q ^ 2)⁻¹ * (e⁻¹ * (d⁻¹ * 4⁻¹)))))
       (2 * Real.arctan (q * t)) m) (hp : 0 < A t)

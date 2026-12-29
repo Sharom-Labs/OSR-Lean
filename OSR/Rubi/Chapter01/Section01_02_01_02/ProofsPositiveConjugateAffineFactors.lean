@@ -47,6 +47,7 @@ private theorem split_on_positive_conjugates {d U V p m j : ℝ} (hd : 0 < d) (h
 def rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrectedOnPositiveConjugates : CalculusRule :=
   { rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected with
     id := "integration.rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrectedOnPositiveConjugates"
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:42"
     conditions := positiveConjugateConditions }
 
 noncomputable def rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrectedOnPositiveConjugates.heads : List HeadSemantics := []
@@ -117,6 +118,7 @@ theorem rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenera
 def rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrectedOnPositiveConjugates : CalculusRule :=
   { rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected with
     id := "integration.rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrectedOnPositiveConjugates"
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:50"
     conditions := positiveConjugateConditions }
 
 noncomputable def rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrectedOnPositiveConjugates.heads : List HeadSemantics := []

@@ -6,6 +6,7 @@ import OSR.Toolkit.EllipticPiQuartic
 import OSR.FractionalPower.PrincipalValues.ThinCuts
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.EllipticPrincipalKernelCharts
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.EllipticPiFactor
 import OSR.Toolkit.EllipticPiLinear

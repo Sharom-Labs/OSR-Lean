@@ -69,11 +69,11 @@ private theorem real_quartic_pi_leaves_point (E : HeadInterpretation ℝ)
     have hB : A * B⁻¹ = (B * A⁻¹)⁻¹ := by rw [mul_inv_rev, inv_inv]
     simp only [hB]
     repeat' apply And.intro
-    all_goals first | exact Or.inl A0 | exact Or.inl B0 | exact Or.inl d0 | exact Or.inl e0 |
+    all_goals first | exact Or.inl A0 | exact Or.inl d0 | exact Or.inl e0 |
       exact Or.inl ha.ne' | exact Or.inl ⟨B0, A0⟩ | exact hBA.le | exact hπ | exact hW
 
 theorem rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormOnWrittenPiChart_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormOnWrittenPiChart.heads rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormOnWrittenPiChart .real := by
+    rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormOnWrittenPiChart.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormOnWrittenPiChart.heads .real := by
   refine ⟨ellipticPi_allHeadsHaveMeaning_real, fun E hE => ⟨real_quartic_pi_leaves_point E hE, ?_⟩⟩
   simp only [CalculusRule.HoldsAwayFromExcludedPointsWithPowers, CalculusRule.awayFromBranchCuts,
     CalculusRule.HoldsForIntegrandWithPowers, chart, rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormOnWrittenPiChart, rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerate]

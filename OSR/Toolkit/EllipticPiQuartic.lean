@@ -348,27 +348,4 @@ theorem eventually_quartic_radicands_avoid_cuts {A B a b c d e : ℂ} (A0 : A �
     entire_ratio_varies_or_mem_slitPlane (D := fun v => d * e * (a + b * v ^ 2 + c * v ^ 4)) (by fun_prop) (by fun_prop)
       (by simp; ring) (by simp [a0, d0, e0]) (mul_ne_zero (mul_ne_zero d0 e0) h2)⟩
 
-/-- Near any point, finitely many varying or slit-valued kernels are simultaneously on their charts. -/
-theorem frequently_on_kernel_chart {A : Expr → ℂ → Prop} {f : Expr → ℂ → ℂ}
-    {es : List Expr} (h : ∀ t : ℂ, ∀ᶠ s in 𝓝[≠] t, ∀ e ∈ es,
-      (∀ᶠ v in 𝓝 s, A e v) ∧ (HasNonzeroDerivativeNear s (f e) ∨ ∀ᶠ v in 𝓝 s, f e v ∈ Complex.slitPlane))
-    (t : ℂ) : ∃ᶠ s in 𝓝 t, ∀ᶠ v in 𝓝 s, ∀ e ∈ es, A e v ∧ f e v ∈ Complex.slitPlane := by
-  induction es generalizing t with
-  | nil => exact .of_forall fun _ => .of_forall fun _ => by simp
-  | cons e es ih =>
-    have h1 := ih (fun t => (h t).mono fun s hs e he => hs e (List.mem_cons_of_mem _ he)) t
-    refine frequently_nhds_iff.2 fun U hU hUo => ?_
-    obtain ⟨s₀, hsU₀, hs₀⟩ := frequently_nhds_iff.1 h1 U hU hUo
-    have hU₀ : ∀ᶠ s in 𝓝 s₀, s ∈ U := hUo.mem_nhds hsU₀
-    obtain ⟨s, ⟨hsU, hs⟩, hp⟩ := (((hU₀.and hs₀.eventually_nhds).filter_mono nhdsWithin_le_nhds).and (h s₀)).exists
-    obtain ⟨hd, h2⟩ := hp e List.mem_cons_self
-    have h3 : ∃ᶠ q in 𝓝 s, ∀ᶠ v in 𝓝 q, f e v ∈ Complex.slitPlane :=
-      h2.elim (·.frequently_slitPlane) fun h => (eventually_eventually_nhds.2 h).frequently
-    have hU₁ : ∀ᶠ v in 𝓝 s, v ∈ U := hUo.mem_nhds hsU
-    obtain ⟨q, hq, hqU, hqs, hqd⟩ := (h3.and_eventually (hU₁.and
-      ((eventually_eventually_nhds.2 hs).and (eventually_eventually_nhds.2 hd)))).exists
-    refine ⟨q, hqU, ?_⟩
-    filter_upwards [hq, hqs, hqd] with v h4 h5 h6
-    exact List.forall_mem_cons.2 ⟨⟨h6, h4⟩, h5⟩
-
 end OSR.Toolkit

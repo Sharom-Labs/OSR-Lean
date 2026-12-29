@@ -235,26 +235,6 @@ theorem hasDerivAt_ellipticE_two_mul_arctan (ha : 0 < a) (hp : 0 < A t)
   have := Real.sqrt_pos.2 ha
   field_simp
 
-theorem hasDerivAt_ellipticPi_two_mul_arctan_on_domain (ha : 0 < a) (hp : 0 < A t)
-    (hd : RealEllipticPiDomain n (2 * Real.arctan (q * t)) m)
-    (hA : A t = a * ((1 + (q * t) ^ 2) ^ 2 - 4 * m * (q * t) ^ 2)) :
-    HasDerivAt (fun v => realEllipticPi n (2 * Real.arctan (q * v)) m)
-      (2 * q * √a * (1 + (q * t) ^ 2) ^ 2 /
-        (√(A t) * ((1 + (q * t) ^ 2) ^ 2 - 4 * n * (q * t) ^ 2))) t := by
-  have h : 0 < 1 + (q * t) ^ 2 := by positivity
-  have hN : 1 - n * Real.sin (2 * Real.arctan (q * t)) ^ 2 =
-      ((1 + (q * t) ^ 2) ^ 2 - 4 * n * (q * t) ^ 2) / (1 + (q * t) ^ 2) ^ 2 := by
-    rw [sin_two_arctan_sq]; field_simp
-  have h2 : (1 + (q * t) ^ 2) ^ 2 - 4 * n * (q * t) ^ 2 ≠ 0 := fun h0 => by
-    apply hd.2.1
-    rw [hN, h0, zero_div]
-  refine (hasDerivAt_realEllipticPi_comp (g := fun v => 2 * Real.arctan (q * v)) hd
-    (hasDerivAt_two_mul_arctan q t) (one_sub_mul_sin_two_arctan_sq ha hA) hN).congr_deriv ?_
-  rw [sqrt_div_mul_one_add_sq_sq ha hp]
-  have := Real.sqrt_pos.2 hp
-  have := Real.sqrt_pos.2 ha
-  field_simp
-
 theorem hasDerivAt_ellipticPi_two_mul_arctan (ha : 0 < a) (hp : 0 < A t) (hm : m < 1) (hn : n < 1)
     (hA : A t = a * ((1 + (q * t) ^ 2) ^ 2 - 4 * m * (q * t) ^ 2)) :
     RealEllipticPiDomain n (2 * Real.arctan (q * t)) m ∧
@@ -265,7 +245,16 @@ theorem hasDerivAt_ellipticPi_two_mul_arctan (ha : 0 < a) (hp : 0 < A t) (hm : m
   have h1 := (realEllipticDomain_of_lt_one hn (2 * Real.arctan (q * t))).pos
   have hd : RealEllipticPiDomain n (2 * Real.arctan (q * t)) m :=
     ⟨realEllipticDomain_of_lt_one hm _, h1.ne', fun h => absurd h hn.ne⟩
-  exact ⟨hd, hasDerivAt_ellipticPi_two_mul_arctan_on_domain ha hp hd hA⟩
+  have hN : 1 - n * Real.sin (2 * Real.arctan (q * t)) ^ 2 =
+      ((1 + (q * t) ^ 2) ^ 2 - 4 * n * (q * t) ^ 2) / (1 + (q * t) ^ 2) ^ 2 := by
+    rw [sin_two_arctan_sq]; field_simp
+  have h2 : (1 + (q * t) ^ 2) ^ 2 - 4 * n * (q * t) ^ 2 ≠ 0 := fun h0 => by
+    rw [hN, h0, zero_div] at h1; exact lt_irrefl _ h1
+  refine ⟨hd, (hasDerivAt_realEllipticPi_comp (g := fun v => 2 * Real.arctan (q * v)) hd (hasDerivAt_two_mul_arctan q t) (one_sub_mul_sin_two_arctan_sq ha hA) hN).congr_deriv ?_⟩
+  rw [sqrt_div_mul_one_add_sq_sq ha hp]
+  have := Real.sqrt_pos.2 hp
+  have := Real.sqrt_pos.2 ha
+  field_simp
 
 end twoArctan
 
