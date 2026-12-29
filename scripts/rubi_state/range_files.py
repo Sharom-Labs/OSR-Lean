@@ -66,6 +66,7 @@ def with_heads(files: dict, path: pathlib.Path, name: str) -> None:
 def ranged_files(files: dict, layout: list[list[str]]) -> None:
     """Add to `files` the statements and notes that data/condition-ranges.tsv changes."""
     rows = {c[0]: c for c in layout}
+    declarations = {c[4].rsplit(".", 1)[-1] for c in layout}
     list_idx = load_tsv_index(ROOT / "data" / "rubi-rules.tsv")
     rel_idx = load_tsv_index(ROOT / "data" / "rubi-release-rules.tsv")
     notes = rule_notes.read()
@@ -77,11 +78,13 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
             raise ValueError(f"{RANGES_PATH.name}: no such rule: {i}")
         path, text, old = stated_rule(rows[i])
         if any(r[0] == "written" for r in rs):
-            # Some variants use a source-domain predicate with the exact written body as
-            # an argument. Keep that Lean statement rather than regenerating it from RUBI.
+            # Written variant guards belong to the Lean statement, not the release
+            # translator. A record update can inherit its registered parent’s legacy ID.
+            parent = re.search(r" :=\s*\{ ?([\w.]+) with\b", text)
+            inherits = parent and parent[1].rsplit(".", 1)[-1] in declarations
             if (not any(x.startswith("strengthened:") for x in notes.get(i, []))
                     or not all(r[0] == "written" and r[1] != "-" and r[4] for r in rs)
-                    or old == "[]" or "legacyId" not in text):
+                    or old == "[]" or ("legacyId" not in text and not inherits)):
                 raise ValueError(f"{RANGES_PATH.name}: invalid written conditions for {i}")
             continue
         main = text if "legacyId" in text else stated_rule(rows[i.removesuffix("Nondegenerate")])[1]
