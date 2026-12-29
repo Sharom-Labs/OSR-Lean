@@ -7,6 +7,7 @@ from check_rule_coverage import case, union
 from range_sampling import Sample, local
 from range_statements import Unsupported
 from range_values import NoValue, value
+from rule_coverage_printed import replay
 from rule_coverage_terms import Compiled, term
 
 
@@ -104,6 +105,19 @@ class Tests(unittest.TestCase):
             right = Sample({}, {}, '2', {'I1': '0'})
             self.assertEqual(local(d, left, False, check_continuity=True)[0], 'source branch discontinuity')
             self.assertEqual(local(d, right, False, check_continuity=True)[0], 'matches')
+
+    def test_printed_recurrence_cannot_depend_on_primitive_anchor_values(self):
+        # x*(2*I1-I2) has the right derivative for anchors on one line,
+        # but I1 and I2 independently admit arbitrary constants.
+        x, one = ('var', 'x'), ('int', 1)
+        mul = lambda a, b: ('app2', 'mul', a, b)
+        sub = lambda a, b: ('app2', 'sub', a, b)
+        d = dict(x='x', body=one,
+                 result=mul(x, sub(mul(('int', 2), ('var', 'I1')), ('var', 'I2'))),
+                 integrals=[('I1', one), ('I2', sub(('int', 2), ('pow', x, ('int', -1))))],
+                 substs=[], conditions=[], excluded=[], offCutReal=[], offCutComplex=[])
+        with mp.workdps(100):
+            self.assertEqual(replay(d, d, Sample({}, {}, '2', {}), True)[0], 'printed mismatch')
 
     def test_nonpositive_order_expintegral_on_negative_axis(self):
         e = ('head', 'rubi1#ExpIntegralE', (('int', -1), ('int', -2)))

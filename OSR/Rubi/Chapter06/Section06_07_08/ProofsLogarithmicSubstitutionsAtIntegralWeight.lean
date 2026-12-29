@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules013To050BySubstitution
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.DefinedPowerWeight
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.QuotientRoot
 import OSR.Toolkit.RootLeaves

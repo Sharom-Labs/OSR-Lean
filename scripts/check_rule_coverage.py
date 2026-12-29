@@ -49,10 +49,16 @@ def profile(d):
 def borders(d, real):
     pars, fs, x, var, powers, coeffs = profile(d)
     holes = {h: '1' for h, _ in d['integrals']}
+    arities = {e[1]: len(e[2]) for e in walk(parts(d)) if e[0] == 'fn'}
+    if any(arities[f] == 1 for f in fs):
+        # Nonconstant inner function at a stationary point away from x=0.
+        shifted = ('app2', 'sub', var, ('int', 1))
+        stationary = Function(x, ('app2', 'add', ('int', 2), ('pow', shifted, ('int', 2))))
+        yield Sample(dict.fromkeys(pars, '1'),
+                     {f: stationary if arities[f] == 1 else 1 for f in fs}, '1', holes)
     for k in ['1', '0', '1/2', '-1/2', '-1', '2']:
         for t in ('0.71', '-0.63'):
             yield Sample(dict.fromkeys(pars, k), dict.fromkeys(fs, 1), t, holes)
-    arities = {e[1]: len(e[2]) for e in walk(parts(d)) if e[0] == 'fn'}
     for s in examples(d, real, 4):
         yield Sample(s.params, {f: v if arities[f] == 1 else 1 for f, v in s.functions.items()},
                      s.x, s.holes, s.boundary)

@@ -28,7 +28,7 @@ def replay(stmt, sample, domain):
         try:
             if excluded := state(stmt, sample, domain == 'real'):
                 return 'excluded', 'Condition or point guard fails: ' + ', '.join(map(str, sorted(excluded)))
-            status, detail = local(stmt, sample, domain == 'real')
+            status, detail = local(stmt, sample, domain == 'real', check_continuity=True)
             return status, json.dumps(detail, separators=(',', ':')) if detail is not None else ''
         except Unsupported as exc:
             return 'not comparable', str(exc)

@@ -62,16 +62,15 @@ def replay(printed, src, sample, real):
     ps = {p: serial(env[p]) for p in params}
     fs = {f: fs[f] for f in functions}
     d = printed
-    for i in range(3):
-        # Use independent values for residuals. Their derivatives are always
-        # given by the same residual integrands at the requested coordinates.
-        holes = {h: str((j + 1) * (i - 1)) for j, (h, _) in enumerate(d['integrals'])}
+    for i in range(len(d['integrals']) + 1):
+        # Test the zero anchor and each basis vector, not a single line of
+        # anchor values. Otherwise variable coefficients of different
+        # primitives can cancel each other in every trial.
+        holes = {h: str(int(i == j)) for j, (h, _) in enumerate(d['integrals'], 1)}
         s = Sample(ps, fs, serial(t), holes)
         if failed := state(d, s, real):
             return 'excluded by printed tests', sorted(failed), s
         k, evidence = local(d, s, real, check_continuity=True)
         if k != 'matches':
             return f'printed {k}', evidence, s
-        if not holes:
-            break
     return 'printed match', evidence, s
