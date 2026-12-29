@@ -36,6 +36,17 @@ theorem rubi05_03_07Rule069ArctanOfFunctionReductionOnComposedChart_holds_comple
     List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self)
     (by decide) (by decide) (by decide) (by decide)
 
+theorem rubi05_03_07Rule069ArctanOfFunctionReductionOnComposedChart_holds_real :
+    rubi05_03_07Rule069ArctanOfFunctionReductionOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_03_07Rule069ArctanOfFunctionReductionOnComposedChart.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule069ArctanOfFunctionReductionOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE => ?_⟩
+  exact holds_on_slopes (PowerDerivativeLaws.realWithHeads E)
+    (derivativeHeadHasItsMeaning_real (by simp [rubi05_03_07Rule069ArctanOfFunctionReductionOnComposedChart.heads]) hE)
+    (reads_rewrites_real (by simp [rubi05_03_07Rule069ArctanOfFunctionReductionOnComposedChart.heads]) hE)
+    List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self)
+    (by decide) (by decide) (by decide) (by decide)
+
 /-- Apply integration by parts on the local chart of the displayed composed factor. -/
 def rubi05_03_07Rule070ArccotOfFunctionReductionOnComposedChart : CalculusRule :=
   { rubi05_03_07Rule070ArccotOfFunctionReduction with
@@ -54,6 +65,17 @@ theorem rubi05_03_07Rule070ArccotOfFunctionReductionOnComposedChart_holds_comple
   exact holds_on_slope_add_residual (PowerDerivativeLaws.complexWithHeads E)
     (derivativeHeadHasItsMeaning_complex (by simp [rubi05_03_07Rule070ArccotOfFunctionReductionOnComposedChart.heads]) hE)
     (reads_rewrites_complex (by simp [rubi05_03_07Rule070ArccotOfFunctionReductionOnComposedChart.heads]) hE)
+    List.mem_cons_self
+    (by decide) (by decide)
+
+theorem rubi05_03_07Rule070ArccotOfFunctionReductionOnComposedChart_holds_real :
+    rubi05_03_07Rule070ArccotOfFunctionReductionOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_03_07Rule070ArccotOfFunctionReductionOnComposedChart.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule070ArccotOfFunctionReductionOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE => ?_⟩
+  exact holds_on_slope_add_residual (PowerDerivativeLaws.realWithHeads E)
+    (derivativeHeadHasItsMeaning_real (by simp [rubi05_03_07Rule070ArccotOfFunctionReductionOnComposedChart.heads]) hE)
+    (reads_rewrites_real (by simp [rubi05_03_07Rule070ArccotOfFunctionReductionOnComposedChart.heads]) hE)
     List.mem_cons_self
     (by decide) (by decide)
 
@@ -83,6 +105,18 @@ theorem rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionOnCo
     (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)) (by simp [rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionOnComposedChart])
     (by decide) (by decide) (by decide) (by decide)
 
+theorem rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionOnComposedChart_holds_real :
+    rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionOnComposedChart.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE => ?_⟩
+  exact holds_weighted_on_slopes (PowerDerivativeLaws.realWithHeads E)
+    (derivativeHeadHasItsMeaning_real (by simp [rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionOnComposedChart.heads]) hE)
+    (reads_rewrites_real (by simp [rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionOnComposedChart.heads]) hE)
+    List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self)
+    (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)) (by simp [rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionOnComposedChart])
+    (by decide) (by decide) (by decide) (by decide)
+
 /-- Apply integration by parts on the local chart of the displayed composed factor. -/
 def rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart : CalculusRule :=
   { rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReduction with
@@ -105,6 +139,18 @@ theorem rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnCo
   exact holds_weighted_on_slopes (PowerDerivativeLaws.complexWithHeads E)
     (derivativeHeadHasItsMeaning_complex (by simp [rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart.heads]) hE)
     (reads_rewrites_complex (by simp [rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart.heads]) hE)
+    List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self)
+    (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)) (by simp [rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart])
+    (by decide) (by decide) (by decide) (by decide)
+
+theorem rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart_holds_real :
+    rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE => ?_⟩
+  exact holds_weighted_on_slopes (PowerDerivativeLaws.realWithHeads E)
+    (derivativeHeadHasItsMeaning_real (by simp [rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart.heads]) hE)
+    (reads_rewrites_real (by simp [rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart.heads]) hE)
     List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self)
     (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)) (by simp [rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart])
     (by decide) (by decide) (by decide) (by decide)
