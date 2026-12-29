@@ -7161,15 +7161,10 @@
 =7160	added: defined(k((n - 1)/2)), RUBI's rule has no value without it
 =7161	strengthened: The complex sine Möbius chart allows the written endpoint to equal or exceed the slope, and includes constant affine bases with principal roots.
 =7162	strengthened: This variant uses the chart conditions written in Lean. Only the two written partial-fraction denominators must be nonzero; a defined constant square root can be zero.
-=7162	strengthened: The literal explicit term and residual coefficient need only have their printed slopes on the source. This allows locally constant u(x)=2 over either field; the written residual and both reciprocals still need a value.
 =7163	strengthened: This variant uses the chart conditions written in Lean. The Appell arguments stay off their cuts on this chart, so neither source order needs to be nonnegative when it is an integer. The written prefactors and bottom parameter keep their domain restrictions.
-=7163	strengthened: The written slope uses the composed affine function of the inverse angle. It is tested only on the literal source and retains every term of the residual, including the reciprocal root. The coefficient of the residual primitive must have derivative zero.
 =7164	strengthened: This variant uses the chart conditions written in Lean. The determinant and b are written divisors. On the chart where one minus the Gauss argument is off its cut, the integer n need not be nonnegative and no normalized-slope sign is needed.
-=7164	strengthened: Require the displayed slope on the source, including the literal residual domain. A locally constant argument is allowed where its written heads and denominators have values.
 =7165	strengthened: This variant uses the chart conditions written in Lean. The nonintegral source order and positive scale force a positive coordinate. The auxiliary split order need only have a value.
-=7165	strengthened: The affine angle needs the written weighted slope on the source. The affine power is differentiated with the exponent extension; no nonconstancy condition is needed.
 =7166	strengthened: This variant uses the chart conditions written in Lean. The source powers force a positive coordinate. A positive scale lets the split powers recombine for any defined auxiliary split order.
-=7166	strengthened: The explicit product, rather than each inverse function or logarithm separately, must have the written slope where the source is defined. The guard retains both residual domains.
 =7167	strengthened: This variant uses the chart conditions written in Lean. The source domain and positive scale justify the complex power normalization, with the written recurrence divisors still nonzero.
 =7168	strengthened: This variant uses the chart conditions written in Lean. The written constant cube-root base is nonzero by the coefficient conditions. Its principal value exists on the negative real axis as well; the varying cuts and the written antiderivative are unchanged.
 =7169	strengthened: This variant uses the chart conditions written in Lean. The unit auxiliary order need not be the denominator of a rational source exponent. The coordinate and base keep their written domain restrictions.
@@ -7185,6 +7180,11 @@
 =7179	strengthened: The stationary chart checks just the written residual power domain and the scalar identity at the fixed phase, instead of requiring a positive real scale or an integral combined order.
 =7180	strengthened: The composed powered logarithm is locally constant if the inner order is zero or the quotient has zero derivative on the written source neighborhoods. This includes constant negative logarithm arguments; the written residual denominators still have values.
 =7181	strengthened: keep the printed primitive on the complex slit charts of its two written factors. Constant roots use their written domains rather than real inequalities.
+=7182	strengthened: The literal explicit term and residual coefficient need only have their printed slopes on the source. This allows locally constant u(x)=2 over either field; the written residual and both reciprocals still need a value.
+=7183	strengthened: The written slope uses the composed affine function of the inverse angle. It is tested only on the literal source and retains every term of the residual, including the reciprocal root. The coefficient of the residual primitive must have derivative zero.
+=7184	strengthened: Require the displayed slope on the source, including the literal residual domain. A locally constant argument is allowed where its written heads and denominators have values.
+=7185	strengthened: The affine angle needs the written weighted slope on the source. The affine power is differentiated with the exponent extension; no nonconstancy condition is needed.
+=7186	strengthened: The explicit product, rather than each inverse function or logarithm separately, must have the written slope where the source is defined. The guard retains both residual domains.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25294,44 +25294,44 @@ integration.rubi04_05_02_01Rule048PowerOfLinearInCscTimesCscPowerRewritingOnPosi
 integration.rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedFormAtTerminatingFirstOrder	strengthened: The direct form on a terminating first-order Appell chart works for either sign of the affine scale, without the routing tests on the separate source orders.	range: the statement has EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0], NeQ[e, 0], NeQ[d, 0], NeQ[a, 0], IntegerQ[Add[m, n]], GeQ[0, Add[m, n]], and Or[Not[IntegerQ[Multiply[Add[m, 1], Power[2, -1]]]], GtQ[Multiply[Add[m, 1], Power[2, -1]], 0]] in place of RUBI's tests (EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[IntegerQ[n]]) and of the nonzero parameters of its pattern. The literal direct form allows either sign of a when m+n is a nonpositive integer. Then its first Appell argument may exceed 1 and the printed power of a/X has integral order. The second argument stays below 1 because b*csc and X have the same sign wherever the source cotangent power has a value. The written scalar divisors and regular first Appell parameter are retained. A checked instance has a=-1,b=d=e=1,c=π/6,m=-1/2,n=1/2,x=0 and first argument 3.
 integration.rubi04_03_07Rule017CotPowerTimesPowerOfBinomialInTanRewritingAtStationaryReciprocalScale	=7179
 integration.rubi04_05_07Rule017CosPowerTimesPowerOfBinomialInSecRewritingAtStationaryReciprocalScale	=7179
-integration.rubi05_05_02Rule019ArcsecOfFunctionReductionOnComposedChart	=7162
-integration.rubi05_05_02Rule020ArccscOfFunctionReductionOnComposedChart	=7162
-integration.rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsOnComposedChart	=7163
-integration.rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsOnComposedChart	=7163
-integration.rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsOnComposedChart	=7163
-integration.rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsOnComposedChart	=7163
-integration.rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionOnComposedChart	=7163
-integration.rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionOnComposedChart	=7163
-integration.rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart	=7164
-integration.rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart	=7164
-integration.rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart	=7164
-integration.rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart	=7164
-integration.rubi05_01_06Rule038ArcsinOfFunctionReductionOnComposedChart	=7164
-integration.rubi05_01_06Rule039ArccosOfFunctionReductionOnComposedChart	=7164
-integration.rubi05_01_06Rule040LinearPowerTimesLinearInArcsinOfFunctionReductionOnComposedChart	=7165
-integration.rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart	=7165
-integration.rubi05_03_07Rule073FunctionTimesLinearInArctanOfFunctionByPartsOnComposedChart	=7164
-integration.rubi05_03_07Rule074FunctionTimesLinearInArccotOfFunctionByPartsOnComposedChart	=7164
-integration.rubi05_03_07UnreleasedRule076FunctionTimesLinearInArctanOfFunctionByPartsOnComposedChart	=7164
-integration.rubi05_03_07UnreleasedRule077FunctionTimesLinearInArccotOfFunctionByPartsOnComposedChart	=7164
-integration.rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposedChart	=7166
-integration.rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposedChart	=7166
-integration.rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7166
-integration.rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7166
-integration.rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7166
-integration.rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7166
-integration.rubi05_03_07Rule069ArctanOfFunctionReductionOnComposedChart	=7164
-integration.rubi05_03_07Rule070ArccotOfFunctionReductionOnComposedChart	=7164
-integration.rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionOnComposedChart	=7165
-integration.rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart	=7165
-integration.rubi07_05_02Rule037FunctionTimesLinearInArcsechOfFunctionByPartsOnComposedChart	=7164
-integration.rubi07_05_02Rule038FunctionTimesLinearInArccschOfFunctionByPartsOnComposedChart	=7164
-integration.rubi07_05_02UnreleasedRule035FunctionTimesLinearInArcsechOfFunctionByPartsOnComposedChart	=7164
-integration.rubi07_05_02UnreleasedRule036FunctionTimesLinearInArccschOfFunctionByPartsOnComposedChart	=7164
-integration.rubi07_05_02Rule033ArcsechOfFunctionReductionOnComposedChart	=7164
-integration.rubi07_05_02Rule034ArccschOfFunctionReductionOnComposedChart	=7164
-integration.rubi07_05_02Rule035LinearPowerTimesLinearInArcsechOfFunctionReductionOnComposedChart	=7165
-integration.rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionOnComposedChart	=7165
+integration.rubi05_05_02Rule019ArcsecOfFunctionReductionOnComposedChart	=7182
+integration.rubi05_05_02Rule020ArccscOfFunctionReductionOnComposedChart	=7182
+integration.rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsOnComposedChart	=7183
+integration.rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsOnComposedChart	=7183
+integration.rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsOnComposedChart	=7183
+integration.rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsOnComposedChart	=7183
+integration.rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionOnComposedChart	=7183
+integration.rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionOnComposedChart	=7183
+integration.rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart	=7184
+integration.rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart	=7184
+integration.rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart	=7184
+integration.rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart	=7184
+integration.rubi05_01_06Rule038ArcsinOfFunctionReductionOnComposedChart	=7184
+integration.rubi05_01_06Rule039ArccosOfFunctionReductionOnComposedChart	=7184
+integration.rubi05_01_06Rule040LinearPowerTimesLinearInArcsinOfFunctionReductionOnComposedChart	=7185
+integration.rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart	=7185
+integration.rubi05_03_07Rule073FunctionTimesLinearInArctanOfFunctionByPartsOnComposedChart	=7184
+integration.rubi05_03_07Rule074FunctionTimesLinearInArccotOfFunctionByPartsOnComposedChart	=7184
+integration.rubi05_03_07UnreleasedRule076FunctionTimesLinearInArctanOfFunctionByPartsOnComposedChart	=7184
+integration.rubi05_03_07UnreleasedRule077FunctionTimesLinearInArccotOfFunctionByPartsOnComposedChart	=7184
+integration.rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposedChart	=7186
+integration.rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposedChart	=7186
+integration.rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7186
+integration.rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7186
+integration.rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7186
+integration.rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7186
+integration.rubi05_03_07Rule069ArctanOfFunctionReductionOnComposedChart	=7184
+integration.rubi05_03_07Rule070ArccotOfFunctionReductionOnComposedChart	=7184
+integration.rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionOnComposedChart	=7185
+integration.rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart	=7185
+integration.rubi07_05_02Rule037FunctionTimesLinearInArcsechOfFunctionByPartsOnComposedChart	=7184
+integration.rubi07_05_02Rule038FunctionTimesLinearInArccschOfFunctionByPartsOnComposedChart	=7184
+integration.rubi07_05_02UnreleasedRule035FunctionTimesLinearInArcsechOfFunctionByPartsOnComposedChart	=7184
+integration.rubi07_05_02UnreleasedRule036FunctionTimesLinearInArccschOfFunctionByPartsOnComposedChart	=7184
+integration.rubi07_05_02Rule033ArcsechOfFunctionReductionOnComposedChart	=7184
+integration.rubi07_05_02Rule034ArccschOfFunctionReductionOnComposedChart	=7184
+integration.rubi07_05_02Rule035LinearPowerTimesLinearInArcsechOfFunctionReductionOnComposedChart	=7185
+integration.rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionOnComposedChart	=7185
 integration.rubi01_03_01Rule015UnsplitCardanoFactorsOnPrincipalConstants	strengthened: The two written Cardano factors are multiplied and divided by d² before the original power. A constant negative discriminant or a nonzero cube-root base on the negative axis requires no cut test. The denominators force d and the cube root to be nonzero. At a=d=e=f=m=1, b=−3, p=−1 and x=2 the discriminant is −81, both source bases are 3, and the constant principal Cardano root is nonzero.
 integration.rubi08_08Rule028DerivativeTimesLogOfFunctionTimesPolylogOfFunctionOverFunctionReductionOnComposedProductChart	strengthened: F and J are the written source and residual integrands. The residual must have a value and the explicit product has slope F+J, which is also forced by adding back any primitive of J. No nonconstancy or independent log branch guard is needed. For q=n=1, v(x)=1/2 and w(x)=−2 the source and residual both vanish, and the written explicit product is constant despite the logarithm lying on its cut.
 integration.rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingOnPrincipalSplit	strengthened: Require the literal scalar and both powered Cardano factors to be defined on the source, and the normalized product of the two powers to equal the cubic power. The nonzero common weight cancels, so the derivative forces exactly this equality. For a=d=e=f=m=1, b=−3, p=−1 and x=2, the stationary discriminant is −81 and the split uses ordinary inverses of nonzero factors. Principal constants do not need to avoid any cut.
