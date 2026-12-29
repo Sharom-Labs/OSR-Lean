@@ -6,6 +6,7 @@ import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Heads.LogGamma
 import OSR.Rubi.Chapter08.Section08_06.ProofsRules001To017
+public import OSR.Toolkit.AffineBranchCutDomain
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.ElementaryDerivatives
 import OSR.Toolkit.IntegralFunctionsAffine
@@ -19,7 +20,7 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-def polyGammaChart : Expr := .app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))
+def polyGammaChart : Expr := affineBranchArgument "x" "a" "b"
 
 /-- The order-zero formula where its written predecessor has a value. -/
 def rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart : CalculusRule := { rubi08_06Rule015PolygammaClosedForm with
@@ -38,18 +39,10 @@ theorem rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart_holds_complex :
   have K := PowerDerivativeLaws.complexWithHeads E
   have pg := Section08_06.PolyGammaDerivativeLaws.complex (by simp [rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart.heads, rubi08_06Rule015PolygammaClosedForm.heads]) hE
   refine ⟨?_, antiderivativeHoldsForAllExponents_undefinedOnBranchCutsOf complex_power_half_defined_iff_mem_slitPlane fun env hcs t hF => ?_⟩
-  · apply branchCutsAreThin_of_hasNonzeroDerivativeNear
-    intro env hcs t hF e he
-    have hb := ne_zero_of_conditionHoldsWithPowers hcs "b" (by simp [rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart])
-    have he : e = polyGammaChart := List.mem_singleton.1 he
-    subst e
-    exact ⟨.of_forall fun _ => by simp [polyGammaChart, DefinedWithPowers],
-      ⟨fun _ => env "b", .of_forall fun v => by
-        simpa [rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart, rubi08_06Rule015PolygammaClosedForm, polyGammaChart, evalWithPowers] using
-          And.intro (hasDerivAt_const_add_const_mul (a := env "a") (b := env "b") (t := v)) hb⟩⟩
+  · exact branchCutsAreThin_affine_argument (x := "x") (a := "a") (b := "b") (by decide) (by decide) (by simp [rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart])
   simp [rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart, rubi08_06Rule015PolygammaClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, pg.head,
     pg.dom, K.pow_neg_one, CalculusRule.awayFromBranchCuts, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hcs hF ⊢
-  simp only [polyGammaChart, List.mem_cons, List.not_mem_nil, or_false, forall_eq, DefinedWithPowers, evalWithPowers, Function.update_of_ne, Function.update_self, String.reduceEq, ne_eq, not_false_eq_true, true_and, Filter.eventually_true] at hF
+  simp only [polyGammaChart, affineBranchArgument, List.mem_cons, List.not_mem_nil, or_false, forall_eq, DefinedWithPowers, evalWithPowers, Function.update_of_ne, Function.update_self, String.reduceEq, ne_eq, not_false_eq_true, true_and, Filter.eventually_true] at hF
   generalize env "n" = n, env "a" = a, env "b" = b at *
   obtain ⟨hn, hb⟩ := hcs
   subst n
@@ -78,18 +71,10 @@ theorem rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnLogGammaChart_
   have K := PowerDerivativeLaws.complexWithHeads E
   have pg := Section08_06.PolyGammaDerivativeLaws.complex (by simp [rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnLogGammaChart.heads, rubi08_06Rule016LinearPowerTimesPolygammaReduction.heads]) hE
   refine ⟨?_, reductionHoldsForAllExponents_undefinedOnBranchCutsOf complex_power_half_defined_iff_mem_slitPlane fun env hcs t hF => ?_⟩
-  · apply branchCutsAreThin_of_hasNonzeroDerivativeNear
-    intro env hcs t hF e he
-    have hb := ne_zero_of_conditionHoldsWithPowers hcs "b" (by simp [rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnLogGammaChart])
-    have he : e = polyGammaChart := List.mem_singleton.1 he
-    subst e
-    exact ⟨.of_forall fun _ => by simp [polyGammaChart, DefinedWithPowers],
-      ⟨fun _ => env "b", .of_forall fun v => by
-        simpa [rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnLogGammaChart, rubi08_06Rule016LinearPowerTimesPolygammaReduction, polyGammaChart, evalWithPowers] using
-          And.intro (hasDerivAt_const_add_const_mul (a := env "a") (b := env "b") (t := v)) hb⟩⟩
+  · exact branchCutsAreThin_affine_argument (x := "x") (a := "a") (b := "b") (by decide) (by decide) (by simp [rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnLogGammaChart])
   simp [rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnLogGammaChart, rubi08_06Rule016LinearPowerTimesPolygammaReduction, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, assignmentWithIntegralValues,
     pg.head, pg.dom, K.pow_neg_one, CalculusRule.awayFromBranchCuts, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hcs hF ⊢
-  simp only [polyGammaChart, List.mem_cons, List.not_mem_nil, or_false, forall_eq, DefinedWithPowers, evalWithPowers, Function.update_of_ne, Function.update_self, String.reduceEq, ne_eq, not_false_eq_true, true_and, Filter.eventually_true] at hF
+  simp only [polyGammaChart, affineBranchArgument, List.mem_cons, List.not_mem_nil, or_false, forall_eq, DefinedWithPowers, evalWithPowers, Function.update_of_ne, Function.update_self, String.reduceEq, ne_eq, not_false_eq_true, true_and, Filter.eventually_true] at hF
   generalize env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "a" = a, env "b" = b at *
   obtain ⟨rfl, _, _, hb⟩ := hcs
   have hp := hF.1.1
@@ -124,48 +109,6 @@ private theorem mem_realPolyGammaDomain_zero_of_pos {y : ℝ} (hy : 0 < y) :
     y ∈ realPolyGammaDomain 0 :=
   Or.inl ⟨⟨0, by simp⟩, fun k hk => by have := Nat.cast_nonneg (α := ℝ) k; linarith⟩
 
-/-- A nonconstant affine function cannot vanish throughout the positive ray. -/
-private theorem polyGammaChart_has_point {B D : ℝ} (hD : D ≠ 0) :
-    ∃ y : ℝ, 0 < y ∧ B + D * y ≠ 0 := by
-  by_cases h : B + D = 0
-  · refine ⟨2, by norm_num, ?_⟩
-    intro hn
-    apply hD
-    linarith
-  · exact ⟨1, by norm_num, by simpa using h⟩
-
-private theorem affine_positive_at_some_positive {C S : ℝ} (h : 0 < S ∨ 0 < C) :
-    ∃ y : ℝ, 0 < y ∧ 0 < C + S * y := by
-  rcases h with hs | hc
-  · refine ⟨max 0 (-C / S) + 1, by positivity, ?_⟩
-    have h1 : -C / S < max 0 (-C / S) + 1 := by linarith [le_max_right 0 (-C / S)]
-    have h2 := (div_lt_iff₀ hs).1 h1
-    linarith
-  · have hh : ∀ᶠ y : ℝ in 𝓝 0, 0 < C + S * y :=
-      ((continuous_const.add (continuous_const.mul continuous_id)).continuousAt.eventually
-        (lt_mem_nhds (show 0 < C + S * 0 by simpa using hc)))
-    have hh' := hh.filter_mono (show 𝓝[Set.Ioi (0 : ℝ)] 0 ≤ 𝓝 0 from nhdsWithin_le_nhds)
-    have : NeBot (𝓝[Set.Ioi (0 : ℝ)] 0) := nhdsGT_neBot 0
-    exact (hh'.and self_mem_nhdsWithin).exists.imp fun _ h => ⟨h.2, h.1⟩
-
-/-- The weighted source and the positive target chart have a common point exactly in these cases. -/
-theorem realPowerOnPositiveRay (E : HeadInterpretation ℝ) {C S m : ℝ} (hS : S ≠ 0) :
-    (∃ y : ℝ, 0 < y ∧ (PowerExtension.realWithHeads E).powDefined (C + S * y) m) ↔
-      ((∃ k : ℤ, m = k) ∨ 0 < S) ∨ 0 < C := by
-  constructor
-  · rintro ⟨y, hy, hp⟩
-    rcases hp with hp | ⟨_, hm⟩
-    · by_contra! h
-      linarith [mul_nonpos_of_nonpos_of_nonneg h.1.2 hy.le]
-    · exact Or.inl (Or.inl hm)
-  · rintro ((hm | hs) | hc)
-    · obtain ⟨y, hy, hne⟩ := polyGammaChart_has_point (B := C) hS
-      exact ⟨y, hy, Or.inr ⟨hne, hm⟩⟩
-    · obtain ⟨y, hy, hp⟩ := affine_positive_at_some_positive (C := C) (Or.inl hs)
-      exact ⟨y, hy, Or.inl hp⟩
-    · obtain ⟨y, hy, hp⟩ := affine_positive_at_some_positive (S := S) (Or.inr hc)
-      exact ⟨y, hy, Or.inl hp⟩
-
 theorem rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart_holds_real :
     rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart.HoldsForAllExponentsWithHeads rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart.heads .real := by
   refine ⟨by simp [rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart.heads, rubi08_06Rule015PolygammaClosedForm.heads, AllHeadsHaveMeaning, Heads.polyGamma], fun E hE => ?_⟩
@@ -176,17 +119,15 @@ theorem rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart_holds_real :
     have hb := ne_zero_of_conditionHoldsWithPowers hcs "b" (by simp [rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart])
     have hn := hcs (.eq (.var "n") (.int 0)) (by simp [rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart])
     have hn : env "n" = 0 := by simpa [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using hn
-    let x := (1 - env "a") / env "b"
-    have hy : 0 < env "a" + env "b" * x := by dsimp [x]; field_simp; nlinarith
-    have hY : ∀ᶠ v : ℝ in 𝓝 x, 0 < env "a" + env "b" * v :=
-      (continuous_const.add (continuous_const.mul continuous_id)).continuousAt.eventually (lt_mem_nhds hy)
+    obtain ⟨x, hy⟩ := affine_has_positive_value (a := env "a") hb
+    have hY := eventually_affine_pos hy
     refine ⟨x, hY.mono fun v hv => ?_⟩
     apply (definedWithPowers_undefinedOnBranchCutsOf pow_half_defined_iff_pos_real _ _).2
-    simp [polyGammaChart, rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart, rubi08_06Rule015PolygammaClosedForm, DefinedWithPowers, DefinedArgumentsWithPowers,
+    simp [polyGammaChart, affineBranchArgument, rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart, rubi08_06Rule015PolygammaClosedForm, DefinedWithPowers, DefinedArgumentsWithPowers,
       evalWithPowers, evalArgumentsWithPowers, pg.dom, hn, hv, mem_realPolyGammaDomain_zero_of_pos]
   simp [rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart, rubi08_06Rule015PolygammaClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, pg.head,
     pg.dom, K.pow_neg_one, CalculusRule.awayFromBranchCuts, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hcs hF ⊢
-  simp only [polyGammaChart, List.mem_cons, List.not_mem_nil, or_false, forall_eq, DefinedWithPowers, evalWithPowers, Function.update_of_ne, Function.update_self, String.reduceEq, ne_eq, not_false_eq_true, true_and, Filter.eventually_true] at hF
+  simp only [polyGammaChart, affineBranchArgument, List.mem_cons, List.not_mem_nil, or_false, forall_eq, DefinedWithPowers, evalWithPowers, Function.update_of_ne, Function.update_self, String.reduceEq, ne_eq, not_false_eq_true, true_and, Filter.eventually_true] at hF
   generalize env "n" = n, env "a" = a, env "b" = b at *
   obtain ⟨hn, hb⟩ := hcs
   subst n
@@ -219,23 +160,20 @@ theorem rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnRealLogGammaCh
     obtain ⟨y, hy, hy'⟩ := (realPowerOnPositiveRay E (div_ne_zero hd hb)).2
       (hh.imp (Or.imp_right hS.mpr) id)
     let x := (y - env "a") / env "b"
-    have hyx : 0 < env "a" + env "b" * x := by dsimp [x]; field_simp; nlinarith
+    have hyx : 0 < env "a" + env "b" * x := by simpa only [x, affine_argument_at_preimage hb] using hy
     have hpx : (PowerExtension.realWithHeads E).powDefined (env "c" + env "d" * x) (env "m") := by
-      have he : env "c" + env "d" * x = env "c" - env "a" * env "d" / env "b" + (env "d" / env "b") * y := by
-        dsimp [x]
-        ring
-      rwa [he]
+      simpa only [x, affine_weight_in_chart] using hy'
     have hY : ∀ᶠ v : ℝ in 𝓝 x, 0 < env "a" + env "b" * v :=
-      (continuous_const.add (continuous_const.mul continuous_id)).continuousAt.eventually (lt_mem_nhds hyx)
+      eventually_affine_pos hyx
     have hP : ∀ᶠ v : ℝ in 𝓝 x, (PowerExtension.realWithHeads E).powDefined (env "c" + env "d" * v) (env "m") :=
       (continuous_const.add (continuous_const.mul continuous_id)).continuousAt.eventually (K.defined_nhds _ _ hpx)
     refine ⟨x, (hY.and hP).mono fun v ⟨hv, hp⟩ => ?_⟩
     apply (definedWithPowers_undefinedOnBranchCutsOf pow_half_defined_iff_pos_real _ _).2
-    simp [rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnRealLogGammaChart, rubi08_06Rule016LinearPowerTimesPolygammaReduction, polyGammaChart, DefinedWithPowers, DefinedArgumentsWithPowers,
+    simp [rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnRealLogGammaChart, rubi08_06Rule016LinearPowerTimesPolygammaReduction, polyGammaChart, affineBranchArgument, DefinedWithPowers, DefinedArgumentsWithPowers,
       evalWithPowers, evalArgumentsWithPowers, pg.dom, hn, hv, hp, mem_realPolyGammaDomain_zero_of_pos]
   simp [rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnRealLogGammaChart, rubi08_06Rule016LinearPowerTimesPolygammaReduction, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, assignmentWithIntegralValues,
     pg.head, pg.dom, K.pow_neg_one, CalculusRule.awayFromBranchCuts, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hcs hF ⊢
-  simp only [polyGammaChart, List.mem_cons, List.not_mem_nil, or_false, forall_eq, DefinedWithPowers, evalWithPowers, Function.update_of_ne, Function.update_self, String.reduceEq, ne_eq, not_false_eq_true, true_and, Filter.eventually_true] at hF
+  simp only [polyGammaChart, affineBranchArgument, List.mem_cons, List.not_mem_nil, or_false, forall_eq, DefinedWithPowers, evalWithPowers, Function.update_of_ne, Function.update_self, String.reduceEq, ne_eq, not_false_eq_true, true_and, Filter.eventually_true] at hF
   generalize env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "a" = a, env "b" = b at *
   obtain ⟨rfl, _, _, hb, _⟩ := hcs
   have hp := hF.1.1
@@ -267,7 +205,7 @@ theorem rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart_instance_comple
       apply_fun Complex.re at hk
       norm_num at hk
       have h := Nat.cast_nonneg (α := ℝ) k; linarith⟩
-  norm_num [rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart, rubi08_06Rule015PolygammaClosedForm, polyGammaChart, polyGammaZeroSample, Heads.polyGamma,
+  norm_num [rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart, rubi08_06Rule015PolygammaClosedForm, polyGammaChart, affineBranchArgument, polyGammaZeroSample, Heads.polyGamma,
     HeadInterpretation.ofList, lookupMeaning, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
     ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers,
     CalculusRule.awayFromBranchCuts, undefinedOnBranchCutsOf, PowerExtension.complexWithHeads,
@@ -284,7 +222,7 @@ theorem rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnLogGammaChart_
       apply_fun Complex.re at hk
       norm_num at hk
       have h := Nat.cast_nonneg (α := ℝ) k; linarith⟩
-  norm_num [rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnLogGammaChart, rubi08_06Rule016LinearPowerTimesPolygammaReduction, polyGammaChart, polyGammaZeroSample, Heads.polyGamma,
+  norm_num [rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnLogGammaChart, rubi08_06Rule016LinearPowerTimesPolygammaReduction, polyGammaChart, affineBranchArgument, polyGammaZeroSample, Heads.polyGamma,
     HeadInterpretation.ofList, lookupMeaning, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
     ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers,
     CalculusRule.awayFromBranchCuts, undefinedOnBranchCutsOf, PowerExtension.complexWithHeads,
@@ -299,7 +237,7 @@ theorem rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart_instance_real :
   have hz : (1 : ℝ) ∈ realPolyGammaDomain 0 := by
     exact Or.inl ⟨⟨0, by simp⟩, fun k hk => by 
       have h := Nat.cast_nonneg (α := ℝ) k; linarith⟩
-  norm_num [rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart, rubi08_06Rule015PolygammaClosedForm, polyGammaChart, polyGammaZeroSample, Heads.polyGamma,
+  norm_num [rubi08_06Rule015PolygammaClosedFormAtZeroOnLogGammaChart, rubi08_06Rule015PolygammaClosedForm, polyGammaChart, affineBranchArgument, polyGammaZeroSample, Heads.polyGamma,
     HeadInterpretation.ofList, lookupMeaning, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
     ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers,
     CalculusRule.awayFromBranchCuts, undefinedOnBranchCutsOf, PowerExtension.realWithHeads,
@@ -314,7 +252,7 @@ theorem rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnRealLogGammaCh
   have hz : (1 : ℝ) ∈ realPolyGammaDomain 0 := by
     exact Or.inl ⟨⟨0, by simp⟩, fun k hk => by 
       have h := Nat.cast_nonneg (α := ℝ) k; linarith⟩
-  norm_num [rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnRealLogGammaChart, rubi08_06Rule016LinearPowerTimesPolygammaReduction, polyGammaChart, polyGammaZeroSample, Heads.polyGamma,
+  norm_num [rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnRealLogGammaChart, rubi08_06Rule016LinearPowerTimesPolygammaReduction, polyGammaChart, affineBranchArgument, polyGammaZeroSample, Heads.polyGamma,
     HeadInterpretation.ofList, lookupMeaning, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
     ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers,
     CalculusRule.awayFromBranchCuts, undefinedOnBranchCutsOf, PowerExtension.realWithHeads,
