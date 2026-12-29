@@ -67,8 +67,7 @@ from rubi_state.lean_terms import (and_list, expr_text, ff, lean_args, lean_cond
                                    lean_str, omsym, open_math)
 from rubi_state.log_cuts import LOG_CUTS, _LN_ARCTAN_BODIES, _LN_BODIES, _LOG_RESULT_CUTS
 from rubi_state.normalized_power_cuts import NORMALIZED_POWER_CUTS
-from rubi_state.plan import (Row, build_rows, load_layout, load_tsv_index, module_suffix, plan,
-                             plan_names, section_digits)
+from rubi_state.plan import Row, build_rows, load_layout, load_tsv_index, module_suffix, plan, plan_names
 from rubi_state.power_cuts import SINGLE_POWER_CUTS
 from rubi_state.quadratic_cuts import QUADRATIC_POWER_CUTS
 from rubi_state.range_data import MARKER, NO_SAMPLE, RANGES, RANGES_PATH, REAL_EMPTY, load_ranges

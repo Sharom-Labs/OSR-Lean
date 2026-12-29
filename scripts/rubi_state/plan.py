@@ -12,10 +12,6 @@ import status_inventory as si
 from .config import GENERATOR, LAYOUT, RELEASE, ROOT
 
 
-def section_digits(path: str) -> str:
-    return si.split_section(path)[0].replace(".", "_")
-
-
 def module_suffix(path: str) -> str:
     title = si.split_section(path)[1]
     word = re.match(r"[A-Za-z]+", title)
