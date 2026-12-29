@@ -160,7 +160,7 @@ theorem rubi08_03Rule007LinearPowerTimesExpIntegralEReductionAtZeroOnRealE1Chart
         simp [rubi08_03Rule007LinearPowerTimesExpIntegralEReductionAtZeroOnRealE1Chart,
           rubi08_03Rule007LinearPowerTimesExpIntegralEReduction, DefinedWithPowers, evalWithPowers, hd] at hp
         exact ⟨1, by norm_num, by simpa [hd] using hp.1⟩
-      · exact (realPowerOnPositiveRay E (div_ne_zero hd hb)).2
+      · exact (real_power_on_positive_ray E (div_ne_zero hd hb)).2
           (((hh.imp (Or.imp_left (Or.resolve_left · hd)) id)).imp (Or.imp_right hS.mpr) id)
     let x := (y - env "a") / env "b"
     have hyx : 0 < env "a" + env "b" * x := by simpa only [x, affine_argument_at_preimage hb] using hy

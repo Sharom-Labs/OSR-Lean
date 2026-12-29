@@ -155,7 +155,7 @@ theorem rubi08_06Rule016LinearPowerTimesPolygammaReductionAtZeroOnRealLogGammaCh
         FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, hb, sub_eq_add_neg, div_eq_mul_inv] using hh
     have hS : 0 < env "d" / env "b" ↔ 0 < env "b" * env "d" := by
       simp only [div_pos_iff, mul_pos_iff, and_comm (a := 0 < env "d"), and_comm (a := env "d" < 0)]
-    obtain ⟨y, hy, hy'⟩ := (realPowerOnPositiveRay E (div_ne_zero hd hb)).2
+    obtain ⟨y, hy, hy'⟩ := (real_power_on_positive_ray E (div_ne_zero hd hb)).2
       (hh.imp (Or.imp_right hS.mpr) id)
     let x := (y - env "a") / env "b"
     have hyx : 0 < env "a" + env "b" * x := by simpa only [x, affine_argument_at_preimage hb] using hy

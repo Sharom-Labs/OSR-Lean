@@ -79,7 +79,7 @@ private theorem affine_positive_at_some_positive {C S : ℝ} (h : 0 < S ∨ 0 < 
     exact (hh'.and self_mem_nhdsWithin).exists.imp fun _ h => ⟨h.2, h.1⟩
 
 /-- The weighted source and the positive target chart have a common point exactly in these cases. -/
-theorem realPowerOnPositiveRay (E : HeadInterpretation ℝ) {C S m : ℝ} (hS : S ≠ 0) :
+theorem real_power_on_positive_ray (E : HeadInterpretation ℝ) {C S m : ℝ} (hS : S ≠ 0) :
     (∃ y : ℝ, 0 < y ∧ (PowerExtension.realWithHeads E).powDefined (C + S * y) m) ↔
       ((∃ k : ℤ, m = k) ∨ 0 < S) ∨ 0 < C := by
   constructor

@@ -49,7 +49,7 @@ private theorem shiftedArccoshSample_domain {y : ℝ} (hy : 1 < y) :
     rw [show (2 : ℂ)⁻¹ = Complex.ofReal ((2 : ℝ)⁻¹) by rw [Complex.ofReal_inv, Complex.ofReal_ofNat]]
     norm_num [Complex.im_mul_ofReal, Complex.add_im]
 
-private theorem shiftedArccosh_hasDerivAt {a b c d v : ℂ} (hb : b ≠ 0) (hd : d ≠ 0) (hv : v ≠ 0)
+private theorem shifted_arccosh_hasDerivAt {a b c d v : ℂ} (hb : b ≠ 0) (hd : d ≠ 0) (hv : v ≠ 0)
     (h : c + d * v ^ 2 - 1 ∈ Complex.slitPlane) :
     ∃ w ≠ 0, HasDerivAt (fun u => (a + b * ComplexFunctions.arccosh (c + d * u ^ 2)) * (b⁻¹ * 2⁻¹)) w v := by
   have h' := (ComplexArccosh.hasStrictDerivAt_arccosh h).hasDerivAt.comp v
@@ -59,7 +59,7 @@ private theorem shiftedArccosh_hasDerivAt {a b c d v : ℂ} (hb : b ≠ 0) (hd :
   have h2 := OSR.SymbolicDerivative.FnC.sqrt_ne_zero (ComplexArccosh.add_one_mem_slitPlane_of_sub_one_mem h)
   simp [hb, hd, hv, h1, h2]
 
-private theorem shiftedArccosh_eventually_nonzero_deriv {E : HeadInterpretation ℂ} {a b c d t : ℂ}
+private theorem shifted_arccosh_eventually_nonzero_deriv {E : HeadInterpretation ℂ} {a b c d t : ℂ}
     (hb : b ≠ 0) (hc : c - 1 ∉ Complex.slitPlane)
     (hh : ∀ᶠ v in 𝓝 t, c + d * v ^ 2 - 1 ∈ Complex.slitPlane) :
     ∃ f' : ℂ → ℂ, ∀ᶠ v in 𝓝 t,
@@ -69,10 +69,10 @@ private theorem shiftedArccosh_eventually_nonzero_deriv {E : HeadInterpretation 
   classical
   have hd := (quadratic_arccosh_nonzero hc hh.self_of_nhds).1
   refine ⟨fun v => if h : c + d * v ^ 2 - 1 ∈ Complex.slitPlane then
-    (shiftedArccosh_hasDerivAt (a := a) hb hd (quadratic_arccosh_nonzero hc h).2 h).choose else 0, ?_⟩
+    (shifted_arccosh_hasDerivAt (a := a) hb hd (quadratic_arccosh_nonzero hc h).2 h).choose else 0, ?_⟩
   filter_upwards [hh] with v hv
   simp only [dite_eq_left hv]
-  have h := (shiftedArccosh_hasDerivAt (a := a) hb hd (quadratic_arccosh_nonzero hc hv).2 hv).choose_spec
+  have h := (shifted_arccosh_hasDerivAt (a := a) hb hd (quadratic_arccosh_nonzero hc hv).2 hv).choose_spec
   exact ⟨⟨hv, mul_ne_zero (by norm_num) hb⟩, by rw [mul_inv_rev]; exact h.2, h.1⟩
 
 /-- The written rule with no restriction on the shift, off the CoshIntegral cut. -/
@@ -92,7 +92,7 @@ private theorem rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClos
   simp only [rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedFormOnCoshIntegralChart, rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate, List.not_mem_nil] at hc hF ⊢
   read_rule at hc hF ⊢
   have hb := hc
-  exact shiftedArccosh_eventually_nonzero_deriv hb
+  exact shifted_arccosh_eventually_nonzero_deriv hb
     (by norm_num [Complex.mem_slitPlane_iff] : (1 : ℂ) - 1 ∉ Complex.slitPlane)
     (hF.mono fun _ h => h.1)
 
@@ -174,7 +174,7 @@ private theorem rubi07_02_06Rule009OneOverLinearInArccoshOfQuadraticBinomialClos
   simp only [rubi07_02_06Rule009OneOverLinearInArccoshOfQuadraticBinomialClosedFormOnCoshIntegralChart, rubi07_02_06Rule009OneOverLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate, List.not_mem_nil] at hc hF ⊢
   read_rule at hc hF ⊢
   have hb := hc
-  exact shiftedArccosh_eventually_nonzero_deriv hb
+  exact shifted_arccosh_eventually_nonzero_deriv hb
     (by norm_num [Complex.mem_slitPlane_iff] : (-1 : ℂ) - 1 ∉ Complex.slitPlane)
     (hF.mono fun _ h => h.1)
 
@@ -252,7 +252,7 @@ private theorem rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBino
   simp only [rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormOnCoshIntegralChart, rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate, List.not_mem_nil] at hc hF ⊢
   read_rule at hc hF ⊢
   have hb := hc
-  exact shiftedArccosh_eventually_nonzero_deriv hb
+  exact shifted_arccosh_eventually_nonzero_deriv hb
     (by norm_num [Complex.mem_slitPlane_iff] : (1 : ℂ) - 1 ∉ Complex.slitPlane)
     (hF.mono fun _ h => h.1)
 
@@ -334,7 +334,7 @@ private theorem rubi07_02_06Rule015OneOverSquareOfLinearInArccoshOfQuadraticBino
   simp only [rubi07_02_06Rule015OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormOnCoshIntegralChart, rubi07_02_06Rule015OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate, List.not_mem_nil] at hc hF ⊢
   read_rule at hc hF ⊢
   have hb := hc
-  exact shiftedArccosh_eventually_nonzero_deriv hb
+  exact shifted_arccosh_eventually_nonzero_deriv hb
     (by norm_num [Complex.mem_slitPlane_iff] : (-1 : ℂ) - 1 ∉ Complex.slitPlane)
     (hF.mono fun _ h => h.1)
 
