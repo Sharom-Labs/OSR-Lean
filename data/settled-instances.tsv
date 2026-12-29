@@ -451,3 +451,11 @@ integration.rubi04_03_04_02Rule017TwoPowersOfLinearInTanTimesQuadraticBinomialIn
 integration.rubi04_03_04_02Rule017TwoPowersOfLinearInTanTimesQuadraticBinomialInTanReductionConstantPhase	complex	instance	Take a = 2, c = 3, b = d = A = C = m = 1, n = −2, e = x = 0, and f = 0. Both bases are positive at x = 0.
 integration.rubi04_03_04_02Rule017TwoPowersOfLinearInTanTimesQuadraticBinomialInTanReductionTangentCoordinate	real	instance	Take a = 2, c = 3, b = d = A = C = m = 1, n = −2, e = x = 0, and f = 1. Both bases are positive at x = 0.
 integration.rubi04_03_04_02Rule017TwoPowersOfLinearInTanTimesQuadraticBinomialInTanReductionTangentCoordinate	complex	instance	Take a = 2, c = 3, b = d = A = C = m = 1, n = −2, e = x = 0, and f = 1. Both bases are positive at x = 0.
+integration.rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionConstantPhase	real	instance	Take a = 2, b = d = 1, e = π/2, x = 0, f = 0, m = 3, n = −2. Both bases are positive at x = 0.
+integration.rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionConstantPhase	complex	instance	Take a = 2, b = d = 1, e = π/2, x = 0, f = 0, m = 3, n = −2. Both bases are positive at x = 0.
+integration.rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionHalfAngleForm	real	instance	Take a = 2, b = d = 1, e = π/2, x = 0, f = 1, m = 3, n = −2. Both bases are positive at x = 0.
+integration.rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionHalfAngleForm	complex	instance	Take a = 2, b = d = 1, e = π/2, x = 0, f = 1, m = 3, n = −2. Both bases are positive at x = 0.
+integration.rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReductionConstantPhase	real	instance	Take a = 2, b = d = 1, e = π/2, x = 0, f = 0, m = −3, n = 4. Both bases are positive at x = 0.
+integration.rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReductionConstantPhase	complex	instance	Take a = 2, b = d = 1, e = π/2, x = 0, f = 0, m = −3, n = 4. Both bases are positive at x = 0.
+integration.rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReductionHalfAngleForm	real	instance	Take a = 2, b = d = 1, e = π/2, x = 0, f = 1, m = −3, n = 4. Both bases are positive at x = 0.
+integration.rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReductionHalfAngleForm	complex	instance	Take a = 2, b = d = 1, e = π/2, x = 0, f = 1, m = −3, n = 4. Both bases are positive at x = 0.
