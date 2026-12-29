@@ -42,6 +42,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
     ctx.used = atoms([P, C, R], set())
     st = CondState()
     st.v2 = v2
+    ctx.numerical_checks = st.numerical_checks = numerical_checks
     constraints = list(C[1:]) if isinstance(C, list) and C and C[0] == "List" else [C]
     rubi_constraints = constraints
     shaped = (rubi_readings.apply(P, constraints, R, x, Unsupported, readings, tests) if readings
@@ -161,7 +162,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
             check_total(conds, x)
             check_polynomials(conds, [res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs], x)
         for h, _ in ctx.substs:
-            if fn_at(dict(ctx.holes)[h], x, shaped.functions if shaped else ()):
+            if not numerical_checks and fn_at(dict(ctx.holes)[h], x, shaped.functions if shaped else ()):
                 raise Unsupported("Subst", "a wildcard that may depend on x inside a substituted "
                                   "integral (RUBI's rule has no FreeQ test for it)")
         if not numerical_checks:
@@ -190,7 +191,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
     heads_used = sorted(heads, key=head_order.index)
     if v2 and not nonzero:
         return translate(pattern, conditions, result, v2, shapes, earlier, nonzero=True, readings=readings,
-                         tests=tests)
+                         tests=tests, numerical_checks=numerical_checks)
     domains = [d for d in ("real", "complex") if all(d in HEADS[h][2] for h in heads_used)]
     if not domains:
         raise Unsupported("domains", "heads with no domain in common: " + ", ".join(heads_used))

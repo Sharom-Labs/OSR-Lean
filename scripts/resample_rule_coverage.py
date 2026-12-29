@@ -26,8 +26,8 @@ DIGITS = 44
 TARGET = 20
 POINTS_PER_SEED = 8
 STORE_SCHEMA = '2'
-BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0}
-SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160}
+BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0}
+SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160}
 
 
 def dump(obj):
@@ -96,7 +96,7 @@ def scan(d, group, domain, result, seconds, n, phase):
     real = domain == 'real'
     seen = set(result['seen'])
     observed, blocked = map(Counter, (result['observed'], result['blocked']))
-    refine = phase in ('refine', 'written')
+    refine = phase in ('refine', 'written', 'concrete')
     # This pass has its own deterministic candidate order. Keep the evidence
     # and deduplication keys, but do not interpret an old cursor in this pool.
     start = 0 if refine else result['cursor']
@@ -204,6 +204,8 @@ def main():
     p.add_argument('--seconds', type=float)
     p.add_argument('--limit', type=int)
     p.add_argument('--family-file', type=Path)
+    p.add_argument('--below-samples', type=int, metavar='N',
+                   help='skip baseline rows with at least N comparable samples')
     p.add_argument('--weak-only', action='store_true', help='prioritize baseline rows with no evaluation')
     a = p.parse_args()
     budget = a.seconds if a.seconds is not None else BUDGETS[a.phase]
@@ -225,6 +227,8 @@ def main():
             if a.weak_only and prev.get((g.name, domain), {}).get('verdict') != UNKNOWN:
                 continue
             if old := prev.get((g.name, domain)):
+                if a.below_samples is not None and baseline_count(old) >= a.below_samples:
+                    continue
                 if old['verdict'] in ('gap', ORIGINAL) or (old['verdict'] == NOT_FOUND and baseline_count(old) >= TARGET):
                     continue
             d = store.get(g.name, domain)

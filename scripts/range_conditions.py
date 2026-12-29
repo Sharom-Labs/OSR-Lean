@@ -224,7 +224,13 @@ def predicate(name, x, bodies, args, env, real, fs):
     elif name == 'osr1#piecewiseLinear' and polys[0] is not None:
         return len(polys[0]) == 2
     elif name in ('osr1#constant', 'rubi1#PolyQ'):
-        if polys[0] is not None:
+        if name == 'rubi1#PolyQ' and len(params) == 2:
+            stride, negated = params
+            if integer(stride) and mp.re(stride) > 0 and polys[0] is not None:
+                n = int(mp.re(stride))
+                in_power = all(k % n == 0 or a == 0 for k, a in enumerate(polys[0]))
+                return in_power != bool(negated)
+        elif polys[0] is not None:
             return (len(polys[0]) == 1 if name == 'osr1#constant'
                     else not params or len(polys[0]) - 1 <= mp.re(params[0]))
     raise Unsupported(f'global predicate {name} for this function sample')

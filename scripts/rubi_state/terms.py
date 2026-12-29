@@ -47,6 +47,7 @@ class Ctx:
         # core v2
         self.v2 = False
         self.shapes = False  # rewritten by scripts/rubi_shapes.py
+        self.numerical_checks = False
         self.agree = False  # rewritten by scripts/rubi_readings.py: see `literal`
         self.funcs: set[str] = set()  # wildcards read as function metavariables
         self.expansions: set[str] = set()
@@ -63,6 +64,7 @@ class Ctx:
         inner.v2 = self.v2
         inner.shapes = self.shapes
         inner.agree = self.agree
+        inner.numerical_checks = self.numerical_checks
         inner.funcs = self.funcs
         inner.expansions = self.expansions
         inner.markers = self.markers

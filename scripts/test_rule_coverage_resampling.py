@@ -87,6 +87,27 @@ class DirectedSampling(unittest.TestCase):
         self.assertTrue(holds(c, {}, True, {'u': Function('x', ('var', 'x'))}))
         self.assertFalse(holds(c, {}, True, {'u': 2}))
 
+    def test_polynomial_in_x_squared_checks_the_concrete_exponents(self):
+        x = ('var', 'x')
+        condition = '{PolyQ[u, Power[x, 2]]}'
+        rule = ('Int[u_, x_symbol]', condition, 'Int[u, x]')
+        for positive in (True, False):
+            written = condition if positive else '{Not[PolyQ[u, Power[x, 2]]]}'
+            c, = numerical_translation((rule[0], written, rule[2]))['conditions']
+            for degree in (1, 2, 3, 4):
+                fs = {'u': Function('x', ('pow', x, ('int', degree)))}
+                self.assertEqual(holds(c, {}, True, fs), (degree % 2 == 0) == positive)
+
+    def test_rhs_condition_relaxes_only_the_selector(self):
+        from rule_coverage_selectors import numerical_inputs
+        src = ('Int[Multiply[a_, x_], x_symbol]', '{FreeQ[a, x]}',
+               'Condition[Int[Multiply[a, x], x], And[BinomialQ[Add[a, x], x], NeQ[a, 0]]]')
+        relaxed, tests = numerical_inputs(src)
+        self.assertEqual(tests, [['BinomialQ', ['Add', 'a', 'x'], 'x']])
+        conditions = numerical_translation(relaxed)['conditions']
+        self.assertFalse(all(holds(c, {'a': 0}, True, {}) for c in conditions))
+        self.assertTrue(all(holds(c, {'a': 1}, True, {}) for c in conditions))
+
     def test_printed_split_is_recomputed_without_rounding_to_an_integer(self):
         order = ('app2', 'mul', ('int', -1), ('var', 'p'))
         sample = Sample({'p': '1.9999999999999999999999999999999999999999999'}, {'k': -2}, '1')

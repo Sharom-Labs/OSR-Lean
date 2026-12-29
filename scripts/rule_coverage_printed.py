@@ -17,7 +17,8 @@ from status_inventory import parse_legacy
 # Structural readings that parameterize the written expression or evaluate a
 # value-preserving program. A free factor or integer quotient witness is not
 # the program's actual result, and a dropped global test isn't a certificate.
-STRUCTURAL = ('shape: ', 'polynomial in a power: ', 'replacement: ', 'sum: ', 'unevaluated integral: ')
+STRUCTURAL = ('shape: ', 'polynomial in a power: ', 'replacement: ', 'sum: ', 'unevaluated integral: ',
+              'function of a term: ')
 
 
 def numerical_translation(src):
@@ -69,6 +70,9 @@ class Printed:
         omitted = relaxed + [test for group in selectors for test in group] + d['undecided']
         if omitted and not allow_selectors:
             raise Unsupported('printed formula has unmodeled syntactic or heuristic tests')
+        # The structured FunctionOfQ reading exposes a concrete composition,
+        # but Rubi's syntactic recognizer need not accept that composition.
+        omitted += [note for note in d['shapes'] if note.startswith('function of a term: ')]
         return dict(d, excluded=[], offCutReal=[], offCutComplex=[], omitted_selectors=omitted)
 
 

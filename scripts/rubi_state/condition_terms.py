@@ -165,7 +165,16 @@ def literal(lit, ctx: Ctx) -> tuple:
     h, a = lit[0], lit[1:]
     c = lambda t: conv(t, ctx, False)  # noqa: E731
     zero = ("int", 0)
-    if h == "PolyQ":
+    if h in ("PolyQ", "NotPolyQ"):
+        if ctx.numerical_checks and (h == "NotPolyQ" or not is_x(a[1], ctx)):
+            base = c(a[1])
+            if base == ("var", ctx.x):
+                stride = ("int", 1)
+            elif base[:2] == ("pow", ("var", ctx.x)) and ctx.x not in expr_vars(base[2]):
+                stride = base[2]
+            else:
+                raise Unsupported("PolyQ", "not a power of the integration variable")
+            return ("pred", "rubi1#PolyQ", ctx.x, [c(a[0])], [stride, ("int", int(h == "NotPolyQ"))])
         if not is_x(a[1], ctx):
             raise Unsupported("PolyQ", "PolyQ in a term other than the variable")
         return ("pred", "rubi1#PolyQ", ctx.x, [c(a[0])], [])

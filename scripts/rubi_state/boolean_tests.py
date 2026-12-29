@@ -41,6 +41,7 @@ class CondState:
         self.heuristics: list = []
         self.numeric_vars: set[str] = set()
         self.signs = False
+        self.numerical_checks = False
         self.undecided: list = []
         self.options: list = []
         self.form_tests: list = []
@@ -114,6 +115,8 @@ def cnf(constraints, st: CondState):
         if st.v2 and (h == "ConstQ" or h in rubi_readings.PREDICATES) and not neg:
             return [[c]]
         if st.v2 and h in ("PolyQ", "PolynomialQ"):
+            if neg and st.numerical_checks and len(a) == 2:
+                return [[["NotPolyQ", *a]]]
             if neg:
                 raise Unsupported(h, f"Not[{h}]")
             if h == "PolyQ" and len(a) == 3 and top:
@@ -127,6 +130,8 @@ def cnf(constraints, st: CondState):
             return [[["PolyQ", a[0], a[1]]]]
         if h in {"LtQ", "LeQ", "GtQ", "GeQ"} and len(a) == 3:
             return norm(["And", [h, a[0], a[1]], [h, a[1], a[2]]], neg, top)
+        if st.numerical_checks and h in ("EqQ", "NeQ") and len(a) == 1:
+            return norm([h, a[0], 0], neg, top)
         if h in ("EqQ", "NeQ", "GtQ", "LtQ", "GeQ", "LeQ", "IGtQ", "ILtQ", "IGeQ", "ILeQ") and len(a) != 2:
             raise Unsupported(h, f"{h} with {len(a)} arguments")
         if h == "Not":
