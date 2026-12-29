@@ -70,9 +70,11 @@ regenerate them with that script.
   and theorem names. `claims.tsv` records which units are held.
 - `condition-ranges.tsv` explains differences from Rubi's selection tests.
   `+` introduces a new condition; `added` records a condition not implied by
-  Rubi's tests and the consequences of omitting it. `written` means to keep a
-  strengthened variant's Lean statement as written. Its row must give the
-  conditions and a reason, and the variant needs a `strengthened:` note.
+  Rubi's tests and the consequences of omitting it. `written` keeps a
+  variant's Lean statement as written, including conditions supplied by a
+  parent rule or constructor helper. Each row must give a condition and a
+  reason. Use a `strengthened:` finding for a change to the conditions
+  alone, or a `corrected:` or `result:` finding when the formula changes.
 - `rule-notes.tsv` adds findings to the export. Write new notes in full.
   `=123` is a legacy shared-text key, not a line number. New shared keys
   come from the text, and definitions can appear anywhere in the file. Never reorder this file by hand.
