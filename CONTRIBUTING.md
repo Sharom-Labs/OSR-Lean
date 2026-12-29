@@ -61,17 +61,15 @@ export ANGREAL_CHECK="$PWD/../Angreal/checker/.lake/build/bin/angreal-check"
 
 ## Claim a unit
 
-The unit of work is one **proofs module**: up to 25 consecutive rules of one
-Rubi section, in one file, `OSR/Rubi/Chapter<nn>/Section<nn_nn>/ProofsRules….lean`
-(a section of 25 rules or fewer has a single `Proofs.lean`, and a unit whose
-proofs are slow to check is split again: `Proofs5_1`, `Proofs5_2`, …). A unit is
+The unit of work is one **proofs module** in a Rubi section. Find its actual
+name in `data/layout-v2.tsv`; do not guess it from the rule number. A unit is
 named without its `OSR.Rubi.` prefix: `Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004`.
 
 For an ordinary contribution, claim a unit before opening a pull request.
 For local practice, skip the claim and the pull request.
 
-Every rule's proofs live in exactly one unit, and only the holder of a unit
-edits its file, so two contributors never edit the same file.
+Each rule has one proof module. Only the holder of a unit edits its existing
+proof file. A variant can have a separate module in the same section.
 
 1. Pick a unit on the [work board](https://sharom-labs.github.io/OSR-Lean/work/)
    that nobody holds. Each unit's page lists its open rules, easiest first.

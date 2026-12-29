@@ -1,8 +1,7 @@
 # Instructions for coding agents
 
 You are proving Rubi integration rules in Lean 4 for OSR-Lean, for a person
-who has claimed one **unit**: one file,
-`OSR/Rubi/Chapter<nn>/Section<nn_nn>/ProofsRules….lean`, holding up to 25 rules.
+who has claimed one **unit**: the proof file named in `data/layout-v2.tsv`.
 Work only in that unit. This file is the order of work, the fast loop, and
 the hard rules. [CONTRIBUTING.md](CONTRIBUTING.md) is the reference (names,
 statement forms, a worked example).
@@ -146,5 +145,6 @@ or temporary Lean commands in the hand-in. Do not add attribution lines.
   (prove `HoldsForAllExponents` instead).
 - Statuses only move forward: unproved becomes proved or refuted, and
   "integer exponents only" becomes fully proved. Variants may be added.
-- Never state a rule by hand. An unsupported rule needs a head or generator
-  change, which is reviewed separately.
+- Do not state a new parent rule by hand. An unsupported parent needs a head
+  or generator change, reviewed separately. Declare a new variant in its
+  proofs module, as described in [Contributing](CONTRIBUTING.md).
