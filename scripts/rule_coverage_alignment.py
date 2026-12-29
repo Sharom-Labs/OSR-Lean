@@ -3,9 +3,12 @@
 Only neutral elements, association and commutation are used here. Factoring a
 power, cancelling a factor, or equating two terms only at x is not a match.
 """
+from functools import reduce
+from itertools import combinations
+
 from range_conditions import key
 from range_statements import Unsupported
-from range_values import NoValue, near, value, variables
+from range_values import Function, NoValue, value, variables
 
 
 AC = ('mul', 'add')
@@ -43,22 +46,46 @@ def maps(origin, variant, env, fs, real, independent):
         for d, fm in match(a[0], b[0], c, fsmap):
             yield from ordered(a[1:], b[1:], d, fm)
 
-    def unordered(a, b, c, fsmap):
+    def binary(e):
+        if e[:2] in (('app2', 'mul'), ('app2', 'add')):
+            return reduce(lambda a, b: (*e[:2], a, b), map(binary, e[2:]))
+        if isinstance(e, tuple):
+            return tuple(binary(a) if isinstance(a, tuple) and a else a for a in e)
+        return e
+
+    def unordered(a, b, c, fsmap, op):
         if not b:
-            yield c, fsmap
+            if not a:
+                yield c, fsmap
             return
-        for i, u in enumerate(a):
-            for d, fm in match(u, b[0], c, fsmap):
-                yield from unordered(a[:i] + a[i+1:], b[1:], d, fm)
+        want = b[0]
+        if want[0] == 'var' and want != ('var', y):
+            # A scalar capture may represent several constant summands or
+            # factors. It cannot swallow x-dependent pieces of the source.
+            eligible = [i for i, arm in enumerate(a) if x not in variables(arm)]
+            fixed = sum(arm[0] != 'var' or arm == ('var', y) for arm in b[1:])
+            max_take = min(len(eligible), len(a) - fixed)
+            sizes = [n for n in (1, 0, *range(2, max_take + 1)) if n <= max_take]
+            for n in sizes:
+                for indices in combinations(eligible, n):
+                    parts = tuple(a[i] for i in indices)
+                    captured = binary(('app2', op, *parts)) if parts else NEUTRAL[op]
+                    rest = tuple(arm for i, arm in enumerate(a) if i not in indices)
+                    for d, fm in match(captured, want, c, fsmap):
+                        yield from unordered(rest, b[1:], d, fm, op)
+        else:
+            for i, u in enumerate(a):
+                for d, fm in match(u, want, c, fsmap):
+                    yield from unordered(a[:i] + a[i+1:], b[1:], d, fm, op)
 
     def val(e):
         if x in variables(e):
             raise NoValue('depends on the integration variable')
-        return value(e, env, real, fs)
+        return value(binary(e), env, real, fs)
 
     def literal(a, b):
         try:
-            return near(val(a), val(b))
+            return val(a) == val(b)
         except (NoValue, Unsupported):
             return False
 
@@ -73,11 +100,12 @@ def maps(origin, variant, env, fs, real, independent):
             return
         if b[0] == 'var':
             if x not in variables(a):
-                yield from ((d, fsmap) for d in bind(c, b[1], a))
+                yield from ((d, fsmap) for d in bind(c, b[1], binary(a)))
             return
         if b[0] == 'fn':
             if a[0] == 'fn' and len(a[2]) == len(b[2]):
-                if b[1] in independent and not (a[1] in fs and not hasattr(fs[a[1]], 'body')):
+                if b[1] in independent and (a[1] not in fs or
+                        isinstance(fs[a[1]], Function) and fs[a[1]].x in variables(fs[a[1]].body)):
                     return
                 if b[1] not in fsmap or fsmap[b[1]] == (a[1], False):
                     yield from ordered(a[2], b[2], c, fsmap | {b[1]: (a[1], False)})
@@ -90,10 +118,10 @@ def maps(origin, variant, env, fs, real, independent):
             if b[0] in ('int', 'const') and literal(a, b):
                 yield c, fsmap
             return
-        if b[0] == 'app2' and a[1] == b[1] and b[1] in AC and len(a) == len(b):
+        if b[0] == 'app2' and a[1] == b[1] and b[1] in AC:
             # Match fixed-shape operands first to avoid factorial permutations.
             want = sorted(b[2:], key=lambda arm: arm[0] == 'var')
-            yield from unordered(a[2:], want, c, fsmap)
+            yield from unordered(a[2:], want, c, fsmap, b[1])
         elif b[0] in ('app1', 'app2') and a[1] == b[1]:
             yield from ordered(a[2:], b[2:], c, fsmap)
         elif b[0] == 'pow':

@@ -25,6 +25,15 @@ def controls(conditions, params):
             if c[0] in ('eq', 'ne', 'int', 'nint', 'gt', 'ge')]
 
 
+def chosen_controls(conditions, params, rng):
+    """Repair a single disjunct per clause; still check the original condition."""
+    def choose(c):
+        while c[0] == 'or':
+            c = rng.choice(c[1:])
+        return c
+    return [(c, names) for c, names in controls([choose(c) for c in conditions], params) if names]
+
+
 def difference(c):
     return c[1] if len(c) == 2 else ('app2', 'sub', c[1], c[2])
 
@@ -69,7 +78,7 @@ def concrete(x):
             add(sq(('app2', 'sub', v, ('int', 1))), ('int', 2)))
 
 
-def seeds(d, real, n):
+def seeds(d, real, n, *, refine=False):
     """Yield base assignments and repair recipes; replay recipes at higher precision."""
     params, names = symbols(d)
     arities = {e[1]: len(e[2]) for e in walk([d['body'], d['result'], d['conditions'],
@@ -83,17 +92,28 @@ def seeds(d, real, n):
     if not real:
         all_points += (['0.3', '0.2'], ['-0.4', '0.7'], ['1.1', '-0.6'], ['2.5', '0.1'])
     rng = random.Random(74283)
+    choices = concrete(x)
+    if refine:
+        rng = random.Random(91412)
+        # More signed rational values without turning an exact condition into
+        # an approximate one. Prefer real scalars even in a complex chart.
+        all_points += ('-1/100', '-1/8', '-4', '4', '8', '-8', '1/3', '-1/3')
     for i in range(n):
-        v = concrete(x)[i % 5]
+        v = choices[i % 5]
         fs = {f: (Function(x, v) if arities.get(f) == 1 and f not in forced and i % 8 != 0 else 1)
               for f in names}
         pool = ('1', '2', '1/2', '-1', '3/2', '3', '-2', '0', '-1/2', '1/4')
+        if refine:
+            pool += ('-5', '-4', '-3', '4', '5', '6', '-3/2', '-5/2', '5/2', '1/8', '-1/8')
+            if i % 3 == 2:
+                fs = {f: Function(x, choices[(i + j) % len(choices)]) if isinstance(a, Function) else a
+                      for j, (f, a) in enumerate(fs.items())}
         params0 = {p: ('1' if i < 2 else rng.choice(pool) if i % 5 else pool[i % len(pool)]) for p in params}
-        if not real and i % 4 == 1:
+        if not real and (i % 11 == 1 if refine else i % 4 == 1):
             for p in params:
                 if p not in power_parameters and rng.randrange(3) == 0:
                     params0[p] = [str(rng.choice((-2, -1, 1, 2))), str(rng.choice((-1, 1)))]
-        order = list(constructive)
+        order = chosen_controls(d['conditions'], params, rng) if refine else list(constructive)
         if i % 3:
             rng.shuffle(order)
         recipes = []
@@ -103,8 +123,9 @@ def seeds(d, real, n):
             # variables over exponent parameters (the latter may be nonlinear).
             start = (i // 5) % len(names0)
             names0 = names0[start:] + names0[:start]
-            delta = {'gt': 2, 'ge': 0, 'ne': 1, 'int': (-2, 0, 2, 4, 6)[i % 5],
-                     'nint': (-3, -1, 1, 3)[i % 4]}.get(c[0], 0)
+            ints = (-8, -6, -4, -2, 0, 2, 4, 6, 8, 10, 12) if refine else (-2, 0, 2, 4, 6)
+            delta = {'gt': (2, 4, 1, 8)[i % 4] if refine else 2, 'ge': 0,
+                     'ne': 1, 'int': ints[i % len(ints)], 'nint': (-3, -1, 1, 3)[i % 4]}.get(c[0], 0)
             recipes.append(tuple(Projection(c, p, i % 2, delta) for p in names0))
         holes = {h: '0' for h, _ in d['integrals']}
         start = i % len(all_points)
@@ -147,14 +168,14 @@ def assignments_agree(d, seed, recipes, real, t):
     return Sample({p: serial(z) for p,z in env.items() if p is not None}, seed.functions, t, seed.holes)
 
 
-def chart_points(d, sample, real, generic, limit, seed_index):
+def chart_points(d, sample, real, generic, limit, seed_index, *, refine=False):
     """Seed bounded real charts from polynomial arguments' boundary preimages.
 
     The local evaluator still checks every primitive and its neighborhood;
     e.g. a zero of a denominator or an isolated real value is not a chart.
     """
     from range_sampling import notation, parts
-    if not real and seed_index % 2:
+    if not refine and not real and seed_index % 2:
         return generic[:limit]
     env, _ = sample.at_precision(d, real)
     x = d['x']
@@ -185,12 +206,31 @@ def chart_points(d, sample, real, generic, limit, seed_index):
                 rad = b*b - 4*p[2]*a0
                 if rad >= 0:
                     boundaries.update((-b + s*mp.sqrt(rad)) / (2*p[2]) for s in (-1, 1))
-    if not boundaries:
+    if not boundaries and not refine:
         return generic[:limit]
     cuts = sorted(boundaries)
-    points = [cuts[0] - 1, *((a+b)/2 for a,b in zip(cuts, cuts[1:]) if not near(a,b)), cuts[-1] + 1]
+    points = ([cuts[0] - 1, *((a+b)/2 for a,b in zip(cuts, cuts[1:]) if not near(a,b)), cuts[-1] + 1]
+              if cuts else [])
     if not real:
         points = [p + mp.j/4 for p in points]
-    k = seed_index % len(points)
+    k = seed_index % len(points) if points else 0
     special = tuple(notation(z) for z in points[k:] + points[:k])
-    return (*generic[:limit//2], *special, *generic[limit//2:])[:limit]
+    ranked = (*generic[:limit//2], *special, *generic[limit//2:])
+    if not refine:
+        return ranked[:limit]
+    from range_sampling import spec_value
+    from range_values import value
+    good, bad = [], []
+    for point in ranked:
+        if point in good or point in bad:
+            continue
+        t = spec_value(point)
+        try:
+            value(d['body'], env | {x: t}, real, sample.functions, {x})
+        except (NoValue, Unsupported, ValueError, ZeroDivisionError):
+            bad.append(point)
+        else:
+            good.append(point)
+            if len(good) == limit:
+                return good
+    return (good + bad)[:limit]

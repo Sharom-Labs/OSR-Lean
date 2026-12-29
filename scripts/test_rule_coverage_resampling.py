@@ -1,4 +1,5 @@
 """Numerical behavior of the condition-directed coverage audit."""
+import random
 import unittest
 
 import mpmath as mp
@@ -8,7 +9,7 @@ from range_sampling import Sample
 from range_values import Function
 from report_resampled_coverage import NOT_FOUND, ORIGINAL, UNKNOWN, revised
 from resample_rule_coverage import new_result
-from rule_coverage_samples import Projection, assignment, chart_points, concrete
+from rule_coverage_samples import Projection, assignment, chart_points, chosen_controls, concrete
 from rule_coverage_terms import Compiled
 from test_rule_coverage import app, fn, omi, omv
 
@@ -21,6 +22,20 @@ class DirectedSampling(unittest.TestCase):
         env = assignment({}, seed, [(Projection(condition, 'c', 0, 0),)], True)
         self.assertEqual(env['c'], mp.mpf('4.5'))
         self.assertTrue(holds(condition, env, True, {}))
+
+    def test_refinement_repairs_one_disjunct_not_two_incompatible_equalities(self):
+        a = ('var', 'a')
+        left, right = (('eq', a, ('int', v)) for v in (0, 1))
+        clause = ('or', left, right)
+        choices = [chosen_controls([clause], ['a'], random.Random(i)) for i in range(8)]
+        self.assertTrue(all(len(choice) == 1 for choice in choices))
+        self.assertEqual({choice[0][0] for choice in choices}, {left, right})
+
+    def test_global_positivity_with_a_parameterized_polynomial(self):
+        x = ('var', 'x')
+        body = ('app2', 'add', ('pow', x, ('var', 'n')), ('int', 1))
+        self.assertTrue(predicate('osr1#above', 'x', [body, ('int', 0)], [], {'n': 2}, True, {}))
+        self.assertFalse(predicate('osr1#above', 'x', [body, ('int', 0)], [], {'n': 2}, False, {}))
 
     def test_samples_between_two_real_branch_points(self):
         def add(*a):
@@ -54,6 +69,16 @@ class DirectedSampling(unittest.TestCase):
         origin = ('x', ('app2', 'mul', ('app2', 'mul', ('var', 'u'), ('var', 'v')), ('var', 'x')))
         self.assertTrue(c.covers(origin, {None: {'u', 'v'}, 'u': 3, 'v': -2}, {}, True, 1))
         self.assertFalse(c.covers(origin, {None: {'u', 'v'}, 'u': 3, 'v': 2}, {}, True, 1))
+
+    def test_exported_scalar_role_can_capture_a_product_of_constants(self):
+        x, a = map(omv, ['x', 'a'])
+        integral = app('calculus1', 'int', fn('x', app('arith1', 'times', a, x)))
+        rule = dict(pattern=integral, replacement=fn('x', integral), full=['real'], integer=[],
+                    conditions=[app('relation1', 'eq', a, omi(6))])
+        c = Compiled(rule, align_roles=True)
+        origin = ('t', ('app2', 'mul', ('var', 'b'), ('app2', 'mul', ('var', 't'), ('var', 'd'))))
+        self.assertTrue(c.covers(origin, {None: {'b', 'd'}, 'b': 2, 'd': 3}, {}, True, 1))
+        self.assertFalse(c.covers(origin, {None: {'b', 'd'}, 'b': 2, 'd': 4}, {}, True, 1))
 
     def test_finite_search_does_not_claim_original_coverage(self):
         old = dict(verdict=UNKNOWN, reason='old budget', witness='')

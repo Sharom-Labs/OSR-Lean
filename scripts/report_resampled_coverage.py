@@ -75,6 +75,7 @@ def main():
                 results[k, d] = json.loads(raw)
     a.output_directory.mkdir(parents=True, exist_ok=True)
     verdicts, reached = Counter(), Counter()
+    reached_families = {}
     with (a.previous.open(newline='') as src,
           (a.output_directory / 'coverage-by-rule.tsv').open('w', newline='') as target,
           (a.output_directory / 'coverage-leads.jsonl').open('w') as leads):
@@ -92,6 +93,7 @@ def main():
             verdicts[d, row['verdict']] += 1
             if row['comparable samples'] >= 20:
                 reached[d] += 1
+                reached_families.setdefault(k, set()).add(d)
             if baseline['witness'] and baseline['verdict'] == UNKNOWN:
                 leads.write(json.dumps(dict(rule=k, domain=d, section=baseline['section'],
                                             source='prior audit', evidence=baseline['witness'])) + '\n')
@@ -102,6 +104,8 @@ def main():
                 emitted.add((k, d))
         if results.keys() - emitted:
             raise ValueError(f'store contains {len(results.keys() - emitted)} rows not found in the baseline')
+    print(f'{len(reached_families)} distinct Rubi rules with at least 20 comparable samples in a domain '
+          f'({sum(len(ds) == 2 for ds in reached_families.values())} in both)')
     for d in ('real', 'complex'):
         print(f'{d}: {reached[d]} rows with at least 20 comparable samples; ' +
               ', '.join(f'{n} {v}' for (dom, v), n in sorted(verdicts.items()) if dom == d))

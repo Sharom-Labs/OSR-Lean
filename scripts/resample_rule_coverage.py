@@ -94,11 +94,15 @@ def scan(d, group, domain, result, seconds, n, phase):
     real = domain == 'real'
     seen = set(result['seen'])
     observed, blocked = map(Counter, (result['observed'], result['blocked']))
-    start = result['cursor']
+    refine = phase == 'refine'
+    # This pass has its own deterministic candidate order. Keep the evidence
+    # and deduplication keys, but do not interpret an old cursor in this pool.
+    start = 0 if refine else result['cursor']
+    result['cursor'] = start
     result['status'] = 'sampling'
     try:
         with time_budget(seconds), mp.workdps(DIGITS):
-            for i, (seed, recipes, points) in enumerate(seeds(d, real, n)):
+            for i, (seed, recipes, points) in enumerate(seeds(d, real, n, refine=refine)):
                 offset = i * POINTS_PER_SEED
                 if offset + POINTS_PER_SEED <= start:
                     continue
@@ -116,7 +120,7 @@ def scan(d, group, domain, result, seconds, n, phase):
                     observed['written conditions fail'] += 1
                     result['cursor'] = offset + POINTS_PER_SEED
                     continue
-                chosen = chart_points(d, sample, real, points, POINTS_PER_SEED, i)
+                chosen = chart_points(d, sample, real, points, POINTS_PER_SEED, i, refine=refine)
                 for j, t in enumerate(chosen):
                     cursor = offset + j
                     if cursor < start:
@@ -193,13 +197,13 @@ def main():
     p.add_argument('--overlay', type=Path)
     p.add_argument('--layout', type=Path, help='layout saved with an older export snapshot')
     p.add_argument('--shard', choices=('1/2', '2/2'))
-    p.add_argument('--pass', dest='phase', choices=('first', 'second'), default='first')
+    p.add_argument('--pass', dest='phase', choices=('first', 'second', 'refine'), default='first')
     p.add_argument('--seconds', type=float)
     p.add_argument('--limit', type=int)
     p.add_argument('--family-file', type=Path)
     p.add_argument('--weak-only', action='store_true', help='prioritize baseline rows with no evaluation')
     a = p.parse_args()
-    budget = a.seconds if a.seconds is not None else (.55 if a.phase == 'first' else 2.5)
+    budget = a.seconds if a.seconds is not None else {'first': .55, 'second': 2.5, 'refine': 3.0}[a.phase]
     if not 0 < budget <= 5:
         p.error('per-domain budget must be positive and at most five seconds')
     families, _, records = inventory(a.export, a.overlay, a.layout)
@@ -223,7 +227,7 @@ def main():
             d = store.get(g.name, domain)
             if d['status'] in ('target', 'original') or any(k[0] == a.phase for k in d['passes']):
                 continue
-            if a.phase == 'second' and not d['passes']:
+            if a.phase != 'first' and not d['passes']:
                 continue
             variants = [uid for uid in g.records if proven(records[uid], domain)]
             if not variants:
@@ -241,7 +245,7 @@ def main():
                         compiled = str(exc)
                     group.append((uid, compiled))
                 scan(build_source(printed, g, records), group, domain, d, budget,
-                     18 if a.phase == 'first' else 96, a.phase)
+                     {'first': 18, 'second': 96, 'refine': 160}[a.phase], a.phase)
             except NUMERICAL as exc:
                 d['status'], d['blocked'] = 'no written evaluator', {str(exc): 1}
                 d['passes'].append([a.phase, d['status'], 0, 0])

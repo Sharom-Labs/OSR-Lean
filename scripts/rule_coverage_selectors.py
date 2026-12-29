@@ -1,6 +1,6 @@
 """Numerical comparison may ignore rule-selection tests, never arithmetic tests."""
 from rubi_reading.context import TESTS
-from rubi_shapes import rewrite
+from rubi_shapes import MATCH_TESTS, rewrite
 from rubi_state.boolean_tests import is_heuristic
 from rubi_state.lean_terms import ff
 from rubi_state.symbols import FORM_TESTS, GUARDS, INTEGRABILITY, OPTIONS
@@ -20,7 +20,7 @@ def relax(t, omitted, neg=False):
             if head == 'Or' and 'True' in arms:
                 return 'True'
             return [head, *arms]
-        known = isinstance(head, str) and head in TESTS | FORM_TESTS | GUARDS | INTEGRABILITY
+        known = isinstance(head, str) and head in TESTS | FORM_TESTS | GUARDS | INTEGRABILITY | MATCH_TESTS
         option = head == 'TrueQ' and len(args) == 1 and isinstance(args[0], str) and args[0] in OPTIONS
         if known or option or is_heuristic(t):
             omitted.append(['Not', t] if neg else t)

@@ -83,13 +83,19 @@ def polynomial(e, x, env, real):
 
     if e[:1] == ('app2',) and e[1] in ('add', 'sub', 'mul'):
         return combine(polynomial(e[2], x, env, real), polynomial(e[3], x, env, real), e[1])
+    if e[:2] == ('app2', 'div') and x not in variables(e[3]):
+        p, q = (polynomial(t, x, env, real) for t in e[2:])
+        return [a / q[0] for a in p] if p is not None and q is not None and q[0] != 0 else None
     if e[:2] == ('app1', 'neg'):
         p = polynomial(e[2], x, env, real)
         return None if p is None else [-a for a in p]
-    if e[0] == 'pow' and e[2][0] == 'int' and 0 <= e[2][1] <= 16:
+    if e[0] == 'pow' and x not in variables(e[2]):
+        q = polynomial(e[2], x, env, real)
+        if q is None or not integer(q[0]) or not 0 < mp.re(q[0]) <= 16:
+            return None
         p = polynomial(e[1], x, env, real)
         out = [1] if p is not None else None
-        for _ in range(e[2][1]):
+        for _ in range(int(mp.nint(mp.re(q[0])))):
             out = combine(out, p, 'mul')
         return out
     return None
@@ -176,7 +182,7 @@ def predicate(name, x, bodies, args, env, real, fs):
                 return True
     elif name in ('osr1#rewrites', 'osr1#identity', 'osr1#agree'):
         a, b = bodies
-        if a == b and (name != 'osr1#identity' or polys[0] is not None):
+        if a == b and (name != 'osr1#identity' or entire(a, x, env, real)):
             return True
         if all(p is not None for p in polys):
             return polys[0] == polys[1]
@@ -202,10 +208,17 @@ def predicate(name, x, bodies, args, env, real, fs):
         p = polynomial(('app2', 'sub', *bodies), x, env, real)
         if len(p) == 1:
             return not near(p[0]) if name == 'osr1#apart' else near(mp.im(p[0])) and mp.re(p[0]) > 0
-        if name == 'osr1#apart' and len(p) == 2:
-            return real and not near(mp.im(-p[0] / p[1]))
-        if name == 'osr1#above' and len(p) == 2:
+        if not real:
+            # A nonconstant complex polynomial takes every complex value.
             return False
+        if len(p) == 2:
+            return False
+        if len(p) == 3:
+            a, b, c = p
+            discriminant = b*b - 4*a*c
+            if name == 'osr1#apart':
+                return discriminant < 0 and not near(discriminant)
+            return c > 0 and discriminant < 0 and not near(discriminant)
     elif name == 'osr1#differentiable' and (polys[0] is not None or entire(bodies[0], x, env, real)):
         return True
     elif name == 'osr1#piecewiseLinear' and polys[0] is not None:
