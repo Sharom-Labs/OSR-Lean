@@ -2,9 +2,9 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules073To078AndVersion4_16Rules061To066
+public import OSR.Toolkit.AppellF1Calc
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.AppellF1Calc
 import OSR.Toolkit.BinomialClosedFormsOffCut
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.LawsWithHeads
@@ -70,7 +70,7 @@ section
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
   {F : 𝕜 → 𝕜 → 𝕜 → 𝕜 → 𝕜 → 𝕜} {Off : 𝕜 → Prop}
 
-private theorem at_point (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P)
+theorem OriginAppell.at_point (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P)
     (H : AppellF1DerivativeLaws I P F Off) (env : String → 𝕜)
     (hcs : ∀ c ∈ rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.conditions, ConditionHoldsWithPowers I P env c) (t : 𝕜)
     (hF : ∀ᶠ v in 𝓝 t, DefinedWithPowers I P (Function.update env "x" v) rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.body)
@@ -172,13 +172,13 @@ private theorem cuts_thin (E : HeadInterpretation ℂ) :
 
 theorem rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts_holds_real : rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.heads .real := .of_off_all_cuts_real <|
   holdsOffAllCutsWithHeads_real_off_cut_of_point rfl rfl (by simp [rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts, appellCuts]) appellF1_allHeadsHaveMeaning_real leaves_a_point
-    fun E hE env hcs t hF ho => at_point (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
+    fun E hE env hcs t hF ho => OriginAppell.at_point (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
       (AppellF1DerivativeLaws.real (by simp [rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.heads, rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads, rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedForm.heads]) hE) env hcs t hF (ho.mono fun _ h =>
         ⟨(sub_pos.mp (by simpa only [evalWithPowers, Int.cast_one, show rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.x = "x" from rfl] using (h (.app2 .sub (.int 1) firstArgument) (by simp [rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts, appellCuts])).2)), (sub_pos.mp (by simpa only [evalWithPowers, Int.cast_one, show rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.x = "x" from rfl] using (h (.app2 .sub (.int 1) secondArgument) (by simp [rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts, appellCuts])).2))⟩)
 
 theorem rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts_holds_off_all_cuts : rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.HoldsOffAllCutsWithHeads rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.heads .complex :=
   holdsOffAllCutsWithHeads_complex_off_cut_of_point rfl rfl (by simp [rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts, appellCuts]) appellF1_allHeadsHaveMeaning_complex cuts_thin
-    fun E hE env hcs t hF ho => at_point (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
+    fun E hE env hcs t hF ho => OriginAppell.at_point (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
       (AppellF1DerivativeLaws.complex (by simp [rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.heads, rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerate.heads, rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedForm.heads]) hE) env hcs t hF (ho.mono fun _ h =>
         ⟨(by simpa only [evalWithPowers, Int.cast_one, show rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.x = "x" from rfl] using (h (.app2 .sub (.int 1) firstArgument) (by simp [rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts, appellCuts])).2), (by simpa only [evalWithPowers, Int.cast_one, show rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.x = "x" from rfl] using (h (.app2 .sub (.int 1) secondArgument) (by simp [rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts, appellCuts])).2)⟩)
 
