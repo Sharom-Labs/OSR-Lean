@@ -2,14 +2,14 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_02.StatedRules005To013
-public import OSR.Toolkit.EllipticArc
+public import OSR.Toolkit.EllipticRoot
 public import OSR.Toolkit.ReadsDerivative
 import OSR.FractionalPower.InverseFunctions
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.PiecewiseLinear
 import OSR.Toolkit.PiecewiseLinearRoots
-import OSR.Toolkit.EllipticPiComplex
 
 @[expose] public section
 noncomputable section
@@ -25,6 +25,7 @@ variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerEx
 /-- Over ℂ only the nonzero difference of affine intercepts is needed. -/
 def rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept : CalculusRule := { rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm with
   id := "integration.rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept"
+  legacyId := some "rubi:9 Miscellaneous/9.2 Piecewise linear functions:9"
   conditions := [.pred ⟨"osr1", "piecewiseLinear"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args []),
     .pred ⟨"osr1", "piecewiseLinear"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args []),
     .pred ⟨"osr1", "above"⟩ "x" (.args [(.app2 .mul (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "u" (.args [(.var "x")]))]) (.args [(.var "x")])) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "v" (.args [(.var "x")]))]) (.args [(.var "x")]))), (.int 0)]) (.args []),
@@ -182,7 +183,7 @@ theorem rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept_
     by rw [hab]; norm_num, Complex.mem_slitPlane_iff.mpr (.inr (by rw [him]; norm_num))⟩
 
 /-- If the cross-difference vanishes, the arctanh argument has square one. -/
-theorem piecewiseLinearRootArctanh_cut_of_zero_cross_difference {a b u v : ℂ}
+theorem piecewise_linear_root_arctanh_cut_of_zero_cross_difference {a b u v : ℂ}
     (ha : a ≠ 0) (hv : v ≠ 0) (h : b * u = a * v) :
     1 - b * u / (a * v) ∉ Complex.slitPlane := by
   rw [h, div_self (mul_ne_zero ha hv), sub_self]

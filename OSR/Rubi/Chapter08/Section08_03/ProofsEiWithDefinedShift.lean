@@ -1,12 +1,13 @@
 module
 
-public import OSR.Rubi.Chapter08.Section08_03.ProofsRules001To024OfExpIntegralE
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.Comparison
-import OSR.Toolkit.ElementaryDerivatives
-import OSR.Toolkit.PowerSubstitution
-import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.SubstitutionRule
+public import OSR.Rubi.Chapter08.Section08_03.StatedRules001To027
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter08.Section08_03.ProofsRules001To024OfExpIntegralE
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.PowerSubstitution
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section
@@ -33,12 +34,13 @@ def eiShift : Expr := .app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "n")
 def eiScaledBase : Expr := .app2 .mul (.var "e") (.var "x")
 
 def eiSourcePositive : Condition :=
-  .pred Heads.differByPositiveReal.sym "x"
+  .pred ⟨"osr1", "above"⟩ "x"
     (.args [.app2 .add eiScaledBase (.app2 .mul (.int 0) rubi08_03Rule023XPowerTimesExpIntegralEiOfLinearInLogOfXPowerReduction.body), .int 0]) (.args [])
 
 /-- Keep the printed shifted powers, with the exact shift test over the real source. -/
 def rubi08_03Rule023XPowerTimesExpIntegralEiOfLinearInLogOfXPowerReductionWithDefinedShift : CalculusRule := { rubi08_03Rule023XPowerTimesExpIntegralEiOfLinearInLogOfXPowerReduction with
   id := "integration.rubi08_03Rule023XPowerTimesExpIntegralEiOfLinearInLogOfXPowerReductionWithDefinedShift"
+  legacyId := some "rubi:8 Special functions/8.3 Exponential integral functions:22"
   conditions := rubi08_03Rule023XPowerTimesExpIntegralEiOfLinearInLogOfXPowerReduction.conditions ++ [.or (.int eiShift) eiSourcePositive] }
 
 noncomputable def rubi08_03Rule023XPowerTimesExpIntegralEiOfLinearInLogOfXPowerReductionWithDefinedShift.heads : List HeadSemantics :=

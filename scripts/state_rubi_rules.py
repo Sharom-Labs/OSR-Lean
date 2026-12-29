@@ -4669,6 +4669,14 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
         if i not in rows:
             raise ValueError(f"{RANGES_PATH.name}: no such rule: {i}")
         path, text, old = stated_rule(rows[i])
+        if any(r[0] == "written" for r in rs):
+            # Some variants use a source-domain predicate with the exact written body as
+            # an argument. Keep that Lean statement rather than regenerating it from RUBI.
+            if (not any(x.startswith("strengthened:") for x in notes.get(i, []))
+                    or not all(r[0] == "written" and r[1] != "-" and r[4] for r in rs)
+                    or old == "[]" or "legacyId" not in text):
+                raise ValueError(f"{RANGES_PATH.name}: invalid written conditions for {i}")
+            continue
         main = text if "legacyId" in text else stated_rule(rows[i.removesuffix("Nondegenerate")])[1]
         legacy = legacy_id(rows[i], main)
         where, n = legacy.split(":", 1)[1].rsplit(":", 1)

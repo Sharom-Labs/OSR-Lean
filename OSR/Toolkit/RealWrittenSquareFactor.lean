@@ -1,11 +1,10 @@
 module
 
-public import OSR.Toolkit.RealPowers
-import OSR.Toolkit.RealPowerValues
-public import OSR.Toolkit.WeightedIntegral
-import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.LawsWithHeads
 public import OSR.Heads.Comparison
+public import OSR.Toolkit.RealPowers
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.RealPowerValues
+import OSR.Toolkit.WeightedIntegral
 
 @[expose] public section
 noncomputable section
@@ -83,7 +82,7 @@ theorem real_written_doubled_square_factor {c s p : ℝ}
 
 /-- Require an integral `p` or a positive signed factor wherever the source has a value. -/
 def writtenSquareFactorCondition (s F : Expr) : Condition :=
-  .or (.int (.var "p")) (.pred Heads.differByPositiveReal.sym "x"
+  .or (.int (.var "p")) (.pred ⟨"osr1", "above"⟩ "x"
     (.args [.app2 .add s (.app2 .mul (.int 0) F), .int 0]) (.args []))
 
 /-- Read the exact condition at a point of the written source. -/

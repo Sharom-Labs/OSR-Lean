@@ -1,16 +1,12 @@
 module
 
 public import OSR.Rubi.Chapter07.Section07_03_06.ProofsRealArctanhExponentialScales
-import OSR.Toolkit.RealPowerValues
-import OSR.Toolkit.RealPowers
-public import OSR.Rubi.Chapter07.Section07_03_06.StatedLocallyConstantFactor
-public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules021To081
-public import OSR.Toolkit.LinearCombinationFunctions
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.InverseHyperbolicTangent
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.LocallyConstantSlope
+import OSR.Toolkit.RealPowers
 
 @[expose] public noncomputable section
 

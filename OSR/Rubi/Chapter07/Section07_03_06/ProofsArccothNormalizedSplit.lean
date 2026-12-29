@@ -1,12 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules021To081
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules021To081
 import OSR.Rubi.Chapter07.Section07_03_06.ProofsRealArctanhDefinedSplit
 import OSR.Toolkit.InverseHyperbolicTangent
-import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.LocallyConstantRatios
-import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.RealPowers
 
 @[expose] public section
@@ -20,10 +19,11 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 /-- The exterior real chart makes the normalized base positive. -/
 def rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewritingWithDefinedSplit : CalculusRule := { rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewriting with
   id := "integration.rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewritingWithDefinedSplit"
+  legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:75"
+  offCutComplex := []
   conditions := [.eq (.fn "k" (.args [.var "p"])) (.fn "k" (.args [.var "p"])),
     .or (.int (.fn "k" (.args [.var "p"]))) (.gt (.var "c") (.int 0)),
-    .eq (.app2 .add (.var "c") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d"))) (.int 0)]
-  offCutComplex := [] }
+    .eq (.app2 .add (.var "c") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d"))) (.int 0)] }
 
 def rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewritingWithDefinedSplit.heads : List HeadSemantics := []
 

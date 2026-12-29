@@ -2,9 +2,8 @@ module
 
 public import OSR.Rubi.Chapter07.Section07_03_06.ProofsRules052To060OfExpOfArccothAndXPowerBySubstitution
 public import OSR.Toolkit.RealWrittenSquareFactor
-import OSR.Toolkit.LogAbs
 import OSR.Toolkit.LocallyConstantPowers
-import OSR.Toolkit.PowerSubstitution
+import OSR.Toolkit.LogAbs
 import OSR.Toolkit.ReciprocalLocalFactor
 import OSR.Toolkit.ReciprocalQuadratic
 import OSR.Toolkit.ScaledConjugatePowers
@@ -36,6 +35,7 @@ private theorem pow_mul_positive_coordinate {E : HeadInterpretation ℝ} {t U p 
 /-- Keep `d ≠ 0` and the integral branch; another chart has both `d` and the coordinate positive. -/
 def rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionRealFormOnPositiveChart : CalculusRule := { rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionRealForm with
   id := "integration.rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionRealFormOnPositiveChart"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m:59"
   conditions := [.or (.int (.var "p")) (.gt (.var "d") (.int 0)), .ne (.var "d") (.int 0),
     writtenSquareFactorCondition (.var "x") rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionRealForm.body] }
 

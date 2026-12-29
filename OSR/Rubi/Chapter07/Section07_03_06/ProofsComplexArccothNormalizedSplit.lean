@@ -1,11 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules021To081
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules021To081
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.LocallyConstantSlope
-import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.LocallyConstantOffCut
+import OSR.Toolkit.LocallyConstantRatios
+import OSR.Toolkit.LocallyConstantSlope
 
 @[expose] public section
 noncomputable section
@@ -63,6 +63,7 @@ private def normalizedExteriorBase : Expr := .app2 .add (.int 1) (.app2 .mul (.a
 /-- Leave the cut of the normalized base out, and allow a defined split for a positive real scale. -/
 def rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewritingOnNormalizedComplexChart : CalculusRule := { rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewriting with
   id := "integration.rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewritingOnNormalizedComplexChart"
+  legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:75"
   conditions := [.eq (.fn "k" (.args [.var "p"])) (.fn "k" (.args [.var "p"])),
     .or (.int (.fn "k" (.args [.var "p"]))) (.gt (.var "c") (.int 0)),
     .eq (.app2 .add (.var "c") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d"))) (.int 0),

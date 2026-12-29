@@ -1,10 +1,9 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Heads.Comparison
 public import OSR.Rubi.Chapter07.Section07_03_02.StatedRules013To022
 public import OSR.Toolkit.RealArbitraryScaleSplit
-import OSR.Toolkit.LawsWithHeads
-public import OSR.Heads.Comparison
 
 @[expose] public section
 noncomputable section
@@ -21,7 +20,7 @@ def inverseHyperbolicScaleWeight (exterior : Bool) : Expr :=
     (.app1 .arctanh (if exterior then .pow y (.int (-1)) else y)))) (.var "p")
 
 def inverseHyperbolicScaleChart (exterior : Bool) : Condition :=
-  .pred Heads.differByPositiveReal.sym "x"
+  .pred ⟨"osr1", "above"⟩ "x"
     (.args [.app2 .add (.var "x") (.app2 .mul (.int 0) (inverseHyperbolicScaleWeight exterior)), .int 0]) (.args [])
 
 private theorem inverse_hyperbolic_scale_chart (E : HeadInterpretation ℝ)
@@ -40,8 +39,9 @@ private theorem inverse_hyperbolic_scale_chart (E : HeadInterpretation ℝ)
 /-- The written split accepts any defined order when both scale and coordinate are positive. -/
 def rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingWithDefinedSplit : CalculusRule := { rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewriting with
   id := "integration.rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingWithDefinedSplit"
-  conditions := realArbitraryScaleSplitConditions "d" (some (inverseHyperbolicScaleChart false))
-  offCutComplex := [] }
+  legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 (d x)^m (a+b arctanh(c x^n))^p:17"
+  offCutComplex := []
+  conditions := realArbitraryScaleSplitConditions "d" (some (inverseHyperbolicScaleChart false)) }
 
 def rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingWithDefinedSplit.heads : List HeadSemantics := [Heads.differByPositiveReal]
 
@@ -54,8 +54,9 @@ theorem rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingWit
 /-- The written split accepts any defined order when both scale and coordinate are positive. -/
 def rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingWithDefinedSplit : CalculusRule := { rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting with
   id := "integration.rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingWithDefinedSplit"
-  conditions := realArbitraryScaleSplitConditions "d" (some (inverseHyperbolicScaleChart true))
-  offCutComplex := [] }
+  legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 (d x)^m (a+b arctanh(c x^n))^p:18"
+  offCutComplex := []
+  conditions := realArbitraryScaleSplitConditions "d" (some (inverseHyperbolicScaleChart true)) }
 
 def rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingWithDefinedSplit.heads : List HeadSemantics := [Heads.differByPositiveReal]
 

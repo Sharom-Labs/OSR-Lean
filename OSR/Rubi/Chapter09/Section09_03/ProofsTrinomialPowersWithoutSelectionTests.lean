@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules009To068
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules048To064
 public import OSR.Toolkit.LinearCombination
+
 public import OSR.Toolkit.RealWrittenSquareFactor
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
@@ -128,6 +129,7 @@ theorem rubi09_03Rule066FunctionTimesTrinomialPowerRewritingWithoutSquareSelecti
 /-- Keep the printed signed factor; only its negative chart requires an integral order. -/
 def rubi09_03Rule048FunctionTimesTrinomialPowerRewritingWithWrittenSquareSign : CalculusRule := { rubi09_03Rule048FunctionTimesTrinomialPowerRewriting with
   id := "integration.rubi09_03Rule048FunctionTimesTrinomialPowerRewritingWithWrittenSquareSign"
+  legacyId := some "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:15"
   conditions := writtenSquareConditions (.fn "u" (.args [.var "x"])) }
 
 def rubi09_03Rule048FunctionTimesTrinomialPowerRewritingWithWrittenSquareSign.heads : List HeadSemantics := [Heads.differByPositiveReal]

@@ -1,13 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter09.Section09_03.StatedRules001To067
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.Comparison
-import OSR.Toolkit.ReadsDerivative
-import OSR.Toolkit.SubstitutionPowers
-import OSR.Toolkit.SubstitutionDomain
+public import OSR.Rubi.Chapter09.Section09_03.StatedRules001To067
 import OSR.Toolkit.RealPowers
-import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public section
 noncomputable section
@@ -64,12 +62,13 @@ private theorem real_substitution_outer_power (L : InterpretationLaws I P) {v p 
 end
 
 def twoFunctionPositiveV : Condition :=
-  .pred Heads.differByPositiveReal.sym "x" (.args [(.app2 .add (.fn "v" (.args [.var "x"]))
+  .pred ⟨"osr1", "above"⟩ "x" (.args [(.app2 .add (.fn "v" (.args [.var "x"]))
     (.app2 .mul (.int 0) rubi09_03Rule034SumOfFunctionAndDerivativeTimesPowerOfPowerSumInFunctionTimesFunctionPowerSubstitution.body)), .int 0]) (.args [])
 
 /-- Use the real positive-base laws only where the source has a value. -/
 def rubi09_03Rule034SumOfFunctionAndDerivativeTimesPowerOfPowerSumInFunctionTimesFunctionPowerSubstitutionOnPositiveVChart : CalculusRule := { rubi09_03Rule034SumOfFunctionAndDerivativeTimesPowerOfPowerSumInFunctionTimesFunctionPowerSubstitution with
   id := "integration.rubi09_03Rule034SumOfFunctionAndDerivativeTimesPowerOfPowerSumInFunctionTimesFunctionPowerSubstitutionOnPositiveVChart"
+  legacyId := some "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:30"
   conditions := [.eq (.app2 .add (.var "p") (.app2 .mul (.var "q")
       (.app2 .add (.app2 .add (.app2 .mul (.var "m") (.var "p")) (.var "r")) (.int 1)))) (.int 0),
     .or (.int (.var "q")) twoFunctionPositiveV, .or (.int (.var "m")) twoFunctionPositiveV] }

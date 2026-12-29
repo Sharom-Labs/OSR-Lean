@@ -4,15 +4,13 @@ public import OSR.Rubi.Chapter05.Section05_01_06.ProofsCosineIntegralOfArcsinOff
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_04.Lemmas
-import OSR.Rubi.Stated.Common
+import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.HalfAngleIntegralFunctions
 import OSR.Toolkit.HalfAnglePairExamples
-import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PowerSubstitution
 import OSR.Toolkit.VariableExcludedPoints
-import OSR.Toolkit.IntegerLiterals
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 @[expose] public section
 noncomputable section
@@ -72,6 +70,7 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 
 def rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormOnPositiveCosIntegralChart : CalculusRule := { rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCut with
   id := "integration.rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormOnPositiveCosIntegralChart"
+  legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:14"
   offCutComplex := []
   offCutReal := [realCosIntegralRadicand, rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCutArgument]
   conditions := rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.conditions ++ [.ne (.var "d") (.int 0), realCosIntegralShiftBound] }
@@ -133,6 +132,7 @@ private theorem rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClose
 
 def rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormOnPositiveCosIntegralChart : CalculusRule := { rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCut with
   id := "integration.rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormOnPositiveCosIntegralChart"
+  legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:23"
   offCutComplex := []
   offCutReal := [realCosIntegralRadicand, rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCutArgument]
   conditions := rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.conditions ++ [.ne (.var "d") (.int 0), realCosIntegralShiftBound] }
