@@ -20,6 +20,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Fil
 def rubi04_01_02_01Rule083OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormOnPrincipalSineMobiusChart : CalculusRule :=
   { rubi04_01_02_01Rule083OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormNondegenerate with
     id := "integration.rubi04_01_02_01Rule083OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormOnPrincipalSineMobiusChart"
+    legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:80"
     conditions := [.eq (.pow (.var "d") (.int 2)) (.int 1),
       .ne (.var "f") (.int 0),
       .or (.eq (.app2 .mul (.var "b") (.var "d")) (.int 0)) (.gt (.pow (.app2 .mul (.var "b") (.var "d")) (.int 2)) (.int 0)),
