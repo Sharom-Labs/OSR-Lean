@@ -1,9 +1,12 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
+
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules063To092WithPowersOfLinearAndQuadratic
+public import OSR.Toolkit.GroupedTrinomialPower
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.QuadraticToolkit
+import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_02_01_03.Lemmas
 import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.OppositeArguments
@@ -160,5 +163,51 @@ theorem rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithFac
   rw [h4.2, h3]
   ring
 
+
+
+/-- Factor the quadratic without splitting its principal power. -/
+def rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithGroupedQuadraticPower : CalculusRule := { rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewriting with
+  id := "integration.rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithGroupedQuadraticPower"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:66"
+  integrals := [("I1", groupedTrinomialResidual
+    (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m"))
+      (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.var "x"))]
+  conditions := affineRootConditions }
+
+def rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithGroupedQuadraticPower.heads : List HeadSemantics := []
+
+theorem rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithGroupedQuadraticPower_holds_complex :
+    rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithGroupedQuadraticPower.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithGroupedQuadraticPower.heads .complex := by
+  apply holdsForAllExponentsWithHeads_of_holdsOffAllCutsWithHeads (by decide)
+  refine ⟨by simp [rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithGroupedQuadraticPower.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
+  simpa only [rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithGroupedQuadraticPower, rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewriting, CalculusRule.HoldsOffBranchCutsWithPowers,
+    CalculusRule.HoldsAwayFromExcludedPointsWithPowers, CalculusRule.HoldsForIntegrandWithPowers, groupedTrinomialSource] using
+    grouped_trinomial_reduction E affineRootConditions _ (.var "x") (.pow (.var "x") (.int 2)) (fun _ hc => hc)
+      (fun _ _ x => by simpa [evalWithPowers] using (PowerDerivativeLaws.complexWithHeads E).pow_two x)
+
+
+def groupedQuadraticReleaseFactorSplitExample : String → ℂ
+  | "b" => 1
+  | "c" => 1
+  | "e" => Complex.I
+  | "p" => 1 / 2
+  | "f" => 1
+  | "g" => 1
+  | "m" => 1
+  | "n" => 1
+  | _ => 0
+
+/-- On the regular source at `x = 1`, the nonreal slope is allowed even when `d = 0`. -/
+theorem rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithGroupedQuadraticPower_instance_complex :
+    let E : HeadInterpretation ℂ := HeadInterpretation.none
+    let I := FieldInterpretation.complex.withHeadInterpretation E
+    let P := PowerExtension.complexWithHeads E
+    (∀ c ∈ rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithGroupedQuadraticPower.conditions, ConditionHoldsWithPowers I P groupedQuadraticReleaseFactorSplitExample c) ∧
+      DefinedWithPowers I P (Function.update groupedQuadraticReleaseFactorSplitExample "x" 1) rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithGroupedQuadraticPower.body := by
+  norm_num [rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithGroupedQuadraticPower, rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewriting,
+    affineRootConditions, ConditionHoldsWithPowers, groupedQuadraticReleaseFactorSplitExample, DefinedWithPowers, evalWithPowers,
+    DefinedArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
+    PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff, Function.update, Expr.closed,
+    Complex.cpow_two, Complex.I_sq]
 
 end OSR.Rubi
