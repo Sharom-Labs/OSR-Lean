@@ -87,6 +87,25 @@ theorem eventually_real_elliptic_domain_two_arctan_at_zero (q m : ℝ) :
     with x h1x h2x
   exact (real_elliptic_domain_two_arctan_iff _ _).2 (.inr ⟨h1x, h2x⟩)
 
+
+/-- The squared sine of the doubled inverse-sine amplitude on the real sine chart. -/
+theorem sin_two_arcsin_sq {y : ℝ} (hlo : -1 ≤ y) (hhi : y ≤ 1) :
+    Real.sin (2 * Real.arcsin y) ^ 2 = 4 * y ^ 2 * (1 - y ^ 2) := by
+  rw [Real.sin_two_mul, mul_pow, mul_pow, Real.sin_arcsin hlo hhi,
+    Real.cos_arcsin, Real.sq_sqrt (by nlinarith [mul_nonneg (sub_nonneg.2 hhi) (show 0 ≤ 1 + y by linarith)])]
+  ring
+
+/-- The inverse-sine chart also contains a neighborhood of zero, for any parameter. -/
+theorem eventually_real_elliptic_domain_two_arcsin_at_zero (q m : ℝ) :
+    ∀ᶠ v in 𝓝 (0 : ℝ), RealEllipticDomain (2 * Real.arcsin (q * v)) m := by
+  have h1 : Continuous fun v : ℝ => |2 * Real.arcsin (q * v)| := by fun_prop
+  have h2 : Continuous fun v : ℝ => 1 - m * Real.sin (2 * Real.arcsin (q * v)) ^ 2 := by fun_prop
+  filter_upwards [h1.continuousAt.eventually_lt_const
+      (show |2 * Real.arcsin (q * 0)| < Real.pi / 2 by simp [Real.pi_pos]),
+    h2.continuousAt.eventually_const_lt (show 0 < 1 - m * Real.sin (2 * Real.arcsin (q * 0)) ^ 2 by simp)] with v hφ hD
+  obtain ⟨hlo, hhi⟩ := abs_lt.1 hφ
+  exact realEllipticDomain_of_abs_le hlo.le hhi.le hD
+
 /-- The quartic-to-Legendre identity does not require an inequality on the parameter. -/
 theorem quartic_eq_legendre_form {a b c q : ℝ} (ha : 0 < a) (hq : 0 < q)
     (hqc : q ^ 4 = c * a⁻¹) (v : ℝ) :
