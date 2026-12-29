@@ -2,15 +2,12 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules019To046
-public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules024To033
+public import OSR.Toolkit.EllipticRatioExteriorChart
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.BranchCuts
-public import OSR.Toolkit.EllipticRatioExteriorChart
 import OSR.Rubi.Stated.Common
+import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.Elliptic
-import OSR.Toolkit.EllipticPi
-import OSR.Toolkit.EllipticRatio
 import OSR.Toolkit.EllipticReal
 
 @[expose] public section
@@ -39,25 +36,6 @@ def exteriorRatioCuts (sec : Bool) : List Expr :=
   let r₂ := app2 .mul (app2 .mul (app2 .mul (.int (-1)) n) (app2 .add (.int 1) k)) (pow (app2 .mul M V) (.int (-1)))
   [U, V, r₁, r₂, pow (if sec then app1 .sin θ else app1 .cos θ) (.int 2)]
 
-open Expr in
-/-- The two exact alternatives for a nonempty exterior ratio chart, as parameter conditions. -/
-def exteriorRatioConditions : List Condition :=
-  let a := var "a"
-  let b := var "b"
-  let c := var "c"
-  let d := var "d"
-  let P := app2 .add a b
-  let M := app2 .add a (app2 .mul (.int (-1)) b)
-  let Q := app2 .add c d
-  let R := app2 .add c (app2 .mul (.int (-1)) d)
-  let ΔP := app2 .mul (app2 .add (app2 .mul b c) (app2 .mul (app2 .mul (.int (-1)) a) d)) P
-  let pos := fun x => Condition.gt x (.int 0)
-  let neg := fun x => Condition.gt (.int 0) x
-  [pos (app2 .mul Q P), pos (app2 .mul P M), .ne ΔP (.int 0),
-    .or (pos ΔP) (.or (pos P) (pos b)),
-    .or (neg ΔP) (.or (neg M) (.or (pos R) (neg d))),
-    .or (neg ΔP) (.or (pos M) (neg b))]
-
 theorem exteriorRatioChart_of_conditions {a b c d : ℝ}
     (h : 0 < (c+d)*(a+b) ∧ 0 < (a+b)*(a-b) ∧ (b*c-a*d)*(a+b) ≠ 0 ∧
       (0 < (b*c-a*d)*(a+b) ∨ 0 < a+b ∨ 0 < b) ∧
@@ -76,7 +54,13 @@ def rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioCh
   id := "integration.rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart"
   legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n:35"
   offCutReal := exteriorRatioCuts false
-  conditions := [.ne (.var "f") (.int 0)] ++ exteriorRatioConditions }
+  conditions := [.ne (.var "f") (.int 0),
+    .gt (.app2 .mul (.app2 .add (.var "c") (.var "d")) (.app2 .add (.var "a") (.var "b"))) (.int 0),
+    .gt (.app2 .mul (.app2 .add (.var "a") (.var "b")) (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.var "b")))) (.int 0),
+    .ne (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.app2 .add (.var "a") (.var "b"))) (.int 0),
+    .or (.gt (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.app2 .add (.var "a") (.var "b"))) (.int 0)) (.or (.gt (.app2 .add (.var "a") (.var "b")) (.int 0)) (.gt (.var "b") (.int 0))),
+    .or (.gt (.int 0) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.app2 .add (.var "a") (.var "b")))) (.or (.gt (.int 0) (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.var "b")))) (.or (.gt (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.var "d"))) (.int 0)) (.gt (.int 0) (.var "d")))),
+    .or (.gt (.int 0) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.app2 .add (.var "a") (.var "b")))) (.or (.gt (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.var "b"))) (.int 0)) (.gt (.int 0) (.var "b")))] }
 
 def rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart.heads : List HeadSemantics := [Heads.ellipticF]
 
@@ -87,7 +71,7 @@ private theorem exteriorRatio035_witness (E : HeadInterpretation ℝ) (env : Str
       (PowerExtension.realWithHeads E) (Function.update env "x" v)
       (undefinedOnBranchCutsOf rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart.body rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart.offCutReal) := by
   have K := PowerDerivativeLaws.realWithHeads E
-  simp [rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart,exteriorRatioConditions,ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+  simp [rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart,ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
     FieldInterpretation.withHeadInterpretation, FieldInterpretation.real] at hc
   obtain ⟨hf,hchart⟩ := hc
   have hparam : ExteriorRatioChart (env "a") (env "b") (env "c") (env "d") := by
@@ -138,7 +122,7 @@ theorem rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRat
     have h := hF.mono fun _ hv => (definedWithPowers_undefinedOnBranchCutsOf_real _ _).1 hv
     have hF := h.mono fun _ hv => hv.1
     have hchart := h.mono fun _ hv => hv.2
-    simp [rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart,rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedForm,exteriorRatioConditions, exteriorRatioCuts, CalculusRule.awayFromBranchCuts, undefinedOnBranchCutsOf,
+    simp [rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart,rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedForm,exteriorRatioCuts, CalculusRule.awayFromBranchCuts, undefinedOnBranchCutsOf,
       ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, hvF, hdF, K.pow_two, K.pow_neg_one,
       FieldInterpretation.withHeadInterpretation, FieldInterpretation.real, intValue?_two_real, intValue?_neg_one_real] at hcs hF hchart ⊢
     generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at *
@@ -255,7 +239,7 @@ theorem rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRat
       ConditionHoldsWithPowers (FieldInterpretation.real.withHeadInterpretation .none) (PowerExtension.realWithHeads .none)
         (fun s => if s = "a" then (-4) else if s = "b" then (-3) else if s = "c" then (-3) else
           if s = "d" then (-4) else if s = "f" ∨ s = "A" ∨ s = "B" then 1 else 0) c := by
-    norm_num [rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart, exteriorRatioConditions, ConditionHoldsWithPowers,
+    norm_num [rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart, ConditionHoldsWithPowers,
       DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real]
   exact ⟨hc, exteriorRatio035_witness .none _ hc⟩
 
