@@ -31,7 +31,7 @@ HEADS["combinat1#binomial"] = ("OSR.Heads.binomial", "OSR.Heads.Binomial", ("rea
 # The conditions on functions of x that become predicate heads.
 PREDICATES = {"AgreeQ": "osr1#agree", "ApartQ": "osr1#apart", "AboveQ": "osr1#above", "StatedAboveQ": "osr1#above",
               "DifferentiableQ": "osr1#differentiable", "PiecewiseLinearQ": "osr1#piecewiseLinear",
-              "DefinedNearQ": "osr1#defined_near", "OpenDomainQ": "osr1#open_domain", "NonconstantQ": "osr1#nonconstant"}
+              "RewritesQ": "osr1#rewrites", "DefinedNearQ": "osr1#defined_near", "OpenDomainQ": "osr1#open_domain", "NonconstantQ": "osr1#nonconstant"}
 
 # Tests that the identity of a rule does not need.
 TESTS = {"PerfectSquareQ", "AtomQ", "ProductQ", "FractionalPowerFactorQ", "MonomialQ", "QuadraticProductQ",
