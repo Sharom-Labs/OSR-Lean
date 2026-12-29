@@ -74,8 +74,8 @@ regenerate them with that script.
   strengthened variant's Lean statement as written. Its row must give the
   conditions and a reason, and the variant needs a `strengthened:` note.
 - `rule-notes.tsv` adds findings to the export. Write new notes in full.
-  `=123` is an explicit key for a shared text defined earlier in the file;
-  it is not a physical line number. Never reorder this file by hand.
+  `=123` is a legacy shared-text key, not a line number. New shared keys
+  come from the text, and definitions can appear anywhere in the file. Never reorder this file by hand.
 
 ## Settled instances
 
