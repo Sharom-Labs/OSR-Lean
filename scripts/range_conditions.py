@@ -274,6 +274,8 @@ def read_condition(text, rule):
             return ('nint' if args[0][0] == 'IntegerQ' else 'nrat', st.conv(args[0][1], ctx, False))
         if h in PRED:
             return ('pred', 'osr1#' + PRED[h], ctx.x, [st.conv(a, ctx, False) for a in args], [])
+        if h == 'OffCutComplex':
+            h = 'OffCut'
         if h == 'DefinedQ':
             h = 'Defined'
         if h == 'NonintegerQ':

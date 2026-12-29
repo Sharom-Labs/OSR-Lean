@@ -99,6 +99,17 @@ class TestRanges(unittest.TestCase):
         self.assertEqual(result[3], 'not examined')
         self.assertIn('necessity not established', result[-1])
 
+    def test_off_cut_complex_spelling_matches_written_guard(self):
+        uid = 'integration.rubi04_03_07Rule017CotPowerTimesPowerOfBinomialInTanRewritingAtStationaryReciprocalScale'
+        d = self.st.rule(uid)
+        label = 'Or[IntegerQ[Add[m, Multiply[-1, Multiply[n, p]]]], OffCutComplex[Multiply[d, Cot[e]]]]'
+        row = Row(uid, 'written', label, '-', 'sufficient', '')
+        indices = row.group(d, False)
+        self.assertEqual(len(indices), 1)
+        guard = d['conditions'][next(iter(indices))]
+        self.assertTrue(holds(guard, {'m': 2, 'n': 1, 'p': 1, 'd': -1, 'e': mp.mpf('0.5')}, False, {}))
+        self.assertFalse(holds(guard, {'m': mp.mpf('1.5'), 'n': 1, 'p': 1, 'd': -1, 'e': mp.mpf('0.5')}, False, {}))
+
     def test_registered_predicates_on_concrete_functions(self):
         expr = ('var', 'x')
         sq = ('pow', expr, ('int', 2))

@@ -151,7 +151,8 @@ def call(name, args):
         if name in ('ln', 'Log', 'sin', 'cos', 'abs', 'exp'):
             return ('app1', 'ln' if name == 'Log' else name, a)
         tests = {'defined': 'defined', 'Defined': 'defined', 'DefinedQ': 'defined',
-                 'IntegerQ': 'int', 'NonintegerQ': 'nint', 'RationalQ': 'rat', 'OffCut': 'offCutComplex'}
+                 'IntegerQ': 'int', 'NonintegerQ': 'nint', 'RationalQ': 'rat', 'OffCut': 'offCutComplex',
+                 'OffCutComplex': 'offCutComplex'}
         if name in tests:
             return (tests[name], a)
     preds = {'definednear': 'defined_near', 'opendomain': 'open_domain', 'nonconstant': 'nonconstant',
