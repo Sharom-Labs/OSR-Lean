@@ -50,6 +50,19 @@ theorem real_scale_split_of_positive_or_integral {c v m k : ℝ}
       omega
     · simp only [Real.rpow_intCast, mul_zpow]
 
+/-- The separate powers in a written scale quotient have the same value as
+    the power of the quotient, on their positive or integral chart. -/
+theorem real_scale_quotient {a d k : ℝ} (ha : a ≠ 0) (hd : d ≠ 0)
+    (hs : (∃ j : ℤ, k = j) ∨ 0 < a ∧ 0 < d) :
+    PowerExtension.real.powDefined a k ∧ PowerExtension.real.powDefined d k ∧
+      d ^ k ≠ 0 ∧ a ^ k * (d ^ k)⁻¹ = (a * d⁻¹) ^ k := by
+  rcases hs with ⟨j, rfl⟩ | ⟨ha', hd'⟩
+  · exact ⟨.inr ⟨ha, j, rfl⟩, .inr ⟨hd, j, rfl⟩,
+      by rw [Real.rpow_intCast]; exact zpow_ne_zero _ hd,
+      by simp only [Real.rpow_intCast, mul_zpow, inv_zpow]⟩
+  · exact ⟨.inl ha', .inl hd', (Real.rpow_pos_of_pos hd' _).ne',
+      by rw [Real.mul_rpow ha'.le (inv_nonneg.mpr hd'.le), Real.inv_rpow hd'.le]⟩
+
 /-- The largest uniform chart for arbitrary weights: positive scale for a
 nonintegral order, or an integral split where the original signed chart works.
 Definedness of the split-order function is required, independently of its value. -/
