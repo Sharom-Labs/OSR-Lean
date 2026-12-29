@@ -6,8 +6,8 @@ public import OSR.Toolkit.TrigonometricRadicands
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.RotatedTransfer
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
+import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocallyConstantOffCut
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.SubstitutionInIntegralSums
@@ -62,14 +62,33 @@ theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate
   refine (L.fn.eventually_add_mul_sin_linear_ne_zero (env "a") (env "e") (b := -1 * env "b") (f := env "f") (mul_ne_zero (by norm_num) (by tauto)) (by tauto) t).mono fun v hv => ?_
   exact ⟨by simp [DefinedWithPowers], by simpa [evalWithPowers, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate] using hv⟩
 
-theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (T : TrigLawsNearPoint I P) :
-    SubstitutionHoldsForAllExponents I P "x" rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.conditions (undefinedAtZerosOf rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.body rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.excluded) rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.result rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.integrals rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.substs := by
+/-- The written discriminant root must exist, but it need not be nonzero. -/
+def rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot : CalculusRule := { rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate with
+  id := "integration.rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot"
+  legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:38"
+  conditions := [.ne (.var "g") (.int 0), .ne (.var "f") (.int 0), .ne (.var "b") (.int 0),
+    .eq (.app2 .root (.app2 .add (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.pow (.var "b") (.int 2))) (.int 2))
+      (.app2 .root (.app2 .add (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.pow (.var "b") (.int 2))) (.int 2))] }
+
+noncomputable def rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.heads : List HeadSemantics := []
+
+theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_excluded_points_isolated {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
+    ExcludedPointsAreIsolatedForAllExponents I P "x" rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.conditions rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.body rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.excluded := by
+  intro env hcs t _ e he
+  have hc := L.allConditionsHold_of_conditions_with_heads hcs
+  slope_values [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot] at hc
+  obtain rfl := List.mem_singleton.1 he
+  refine (L.fn.eventually_add_mul_sin_linear_ne_zero (env "a") (env "e") (b := -1 * env "b") (f := env "f") (mul_ne_zero (by norm_num) (by tauto)) (by tauto) t).mono fun v hv => ?_
+  exact ⟨by simp [DefinedWithPowers], by simpa [evalWithPowers, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot] using hv⟩
+
+theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (T : TrigLawsNearPoint I P) :
+    SubstitutionHoldsForAllExponents I P "x" rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.conditions (undefinedAtZerosOf rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.body rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.excluded) rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.result rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.integrals rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.substs := by
   refine L.substitution_third (by rfl) (by decide) (by rfl) (by decide) (by rfl) (by decide) (by rfl) (by decide) fun env hc x hN => ?_
   have hF := hN.self_of_nhds
-  simp only [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate, undefinedAtZerosOf, List.foldr_cons, List.foldr_nil, List.foldl_cons, List.foldl_nil] at hF hN ⊢
-  slope_values [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate] at hc hF hN ⊢
+  simp only [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate, undefinedAtZerosOf, List.foldr_cons, List.foldr_nil, List.foldl_cons, List.foldl_nil] at hF hN ⊢
+  slope_values [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot] at hc hF hN ⊢
   generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "g" = g at *
-  obtain ⟨-, g0, f0, -, b0, rq, q0⟩ := hc
+  obtain ⟨g0, f0, b0, rq, -⟩ := hc
   obtain ⟨⟨rG, B0⟩, C0⟩ := hF
   have q := L.fn.sq (e + f * x)
   have V0 : g * I.cos (e + f * x) ≠ 0 := by
@@ -113,6 +132,18 @@ theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate
   rw [show a + -1 * b * s = a - b * s by ring]
   linear_combination (norm := (field_simp; ring)) a * (G * ((a + b * s) * (a - b * s)))⁻¹ * RG
 
+theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (T : TrigLawsNearPoint I P) :
+    SubstitutionHoldsForAllExponents I P "x" rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.conditions (undefinedAtZerosOf rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.body rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.excluded) rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.result rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.integrals rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.substs := by
+  intro env hc
+  refine rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_holds_of_laws L T env (fun c hm => ?_)
+  simp only [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot, List.mem_cons, List.not_mem_nil, or_false] at hm
+  rcases hm with rfl | rfl | rfl | rfl
+  · exact hc _ (by simp [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate])
+  · exact hc _ (by simp [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate])
+  · exact hc _ (by simp [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate])
+  · have h := hc (.ne (.app2 .root (.app2 .add (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.pow (.var "b") (.int 2))) (.int 2)) (.int 0)) (by simp [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate])
+    exact ⟨h.1, h.1, rfl⟩
+
 /-- Instance over both fields: `a = g = f = 1`, `b = 2`, and `e = 0`, near `x = 0`. -/
 theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.heads rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate.heads], fun E _ => ⟨rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate_excluded_points_isolated (InterpretationLaws.realWithHeads E), rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigLawsNearPoint.realWithHeads E)⟩⟩
@@ -146,6 +177,61 @@ theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate
       (b := -1 * env "b") (f := env "f") (mul_ne_zero (by norm_num) hb) hf t).mono fun v hv => ?_
     exact ⟨by simp [HasValueOffCuts], by simpa [evalWithPowers, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate] using hv⟩
   · cases hr
+
+theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.heads rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.heads], fun E _ => ⟨rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_excluded_points_isolated (InterpretationLaws.realWithHeads E), rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_holds_of_laws (InterpretationLaws.realWithHeads E) (TrigLawsNearPoint.realWithHeads E)⟩⟩
+
+theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.heads rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.heads], fun E _ => ⟨rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_excluded_points_isolated (InterpretationLaws.complexWithHeads E), rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_holds_of_laws (InterpretationLaws.complexWithHeads E) (TrigLawsNearPoint.complexWithHeads E)⟩⟩
+
+/-- Rotate the two coefficients together; their constant discriminant then approaches its principal value. -/
+theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_holds_complex :
+    rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.HoldsForAllExponentsWithHeads rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.heads .complex := by
+  have old := rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_holds_off_all_cuts
+  obtain ⟨⟨nC, nF⟩, nes, nex⟩ := CalculusRule.hasNoConstantArguments_iff.1
+    (show rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.hasNoConstantArguments = true by decide)
+  have hr : rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot.canUseRotatedParameters []
+      [("a", [([], 1)]), ("b", [([], 1)])] = true := by decide
+  unfold CalculusRule.canUseRotatedParameters at hr
+  split at hr
+  · refine ⟨old.1, fun E hE => ?_⟩
+    obtain ⟨-, -, h⟩ := holdsOffBranchCutsWithPowers_iff.1 (old.2 E hE)
+    refine ⟨fun hn => absurd rfl hn, fun env hc t _ e he => ?_,
+      holdsOnDomain_of_complexRoots nC
+        (hasNoConstantArguments_undefinedAtZerosOf (hasNoConstantArguments_undefinedOnBranchCutsOf nF nes) nex)
+        (holdsOnDomain_of_rotated hr (holdsForIntegrandWithPowers_iff.2 h))⟩
+    have hf : env "f" ≠ 0 := by
+      simpa [evalWithPowers] using (hc _ (List.mem_of_getElem? (i := 1) rfl)).2.2
+    have hb : env "b" ≠ 0 := by
+      simpa [evalWithPowers] using (hc _ (List.mem_of_getElem? (i := 2) rfl)).2.2
+    obtain rfl := List.mem_singleton.1 he
+    have L := InterpretationLaws.complexWithHeads E
+    refine (L.fn.eventually_add_mul_sin_linear_ne_zero (env "a") (env "e")
+      (b := -1 * env "b") (f := env "f") (mul_ne_zero (by norm_num) hb) hf t).mono fun v hv => ?_
+    exact ⟨by simp [HasValueOffCuts], by simpa [evalWithPowers, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate] using hv⟩
+  · cases hr
+
+/-- Equal affine coefficients give a zero discriminant, with nonzero denominators at zero. -/
+def definedDiscriminantRule035Sample {K : Type} [Zero K] [One K] (s : String) : K :=
+  if s = "e" then 0 else 1
+
+theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_instance_real :
+    let r := rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers .real PowerExtension.real definedDiscriminantRule035Sample c) ∧
+      DefinedWithPowers .real PowerExtension.real (Function.update definedDiscriminantRule035Sample "x" 0)
+        (undefinedAtZerosOf r.body r.excluded) := by
+  norm_num [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate, definedDiscriminantRule035Sample, undefinedAtZerosOf,
+    ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real, PowerExtension.real,
+    Function.update, Toolkit.intValue_real_two]
+
+theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_instance_complex :
+    let r := rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers .complex PowerExtension.complex definedDiscriminantRule035Sample c) ∧
+      DefinedWithPowers .complex PowerExtension.complex (Function.update definedDiscriminantRule035Sample "x" 0)
+        (undefinedAtZerosOf r.body r.excluded) := by
+  norm_num [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate, definedDiscriminantRule035Sample, undefinedAtZerosOf,
+    ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex,
+    Function.update, Toolkit.intValue_complex_two]
 
 /-- RUBI 4.1.1.2 #39, where a - b sin(e + f x) is not 0 -/
 def rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionNonzeroConjugate : CalculusRule where
