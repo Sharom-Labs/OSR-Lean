@@ -222,12 +222,12 @@ without simplification. Read it, but don't edit it.
 **1. Scratch file.**
 
 ```bash
-just scratch integration.rubi07_01_01Rule001PowerOfLinearInArcsinhReduction real     # writes .scratch/rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real_integer_exponents.lean
-just check-file .scratch/rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real_integer_exponents.lean --resident
+just scratch integration.rubi07_01_01Rule001PowerOfLinearInArcsinhReduction real fractional
+just check-file .scratch/rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real.lean --resident
 ```
 
-The first check fails and prints the goal. `rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.Holds .real` unfolds to
-`ReductionHolds`: where the integrand is defined near `t` and the
+The first check fails and prints the goal. `HoldsForAllExponents .real`
+unfolds to `ReductionHoldsForAllExponents`: where the integrand is defined near `t` and the
 conditions hold, the residual integrand and the result are defined near `t`,
 and the result's derivative is the integrand, for every antiderivative `Φ`
 of the residual integrand.
@@ -237,40 +237,24 @@ use [the worked example](docs/worked-example.md) to see how the proof is split.
 For a symbolic exponent, `HoldsForAllExponents` is the goal; an integer-only
 proof does not cover fractional exponents.
 
-**3. A counterexample.** Rule 2 divides by `b c (n + 1)`, and its conditions
-allow `b = 0`. It is false as transcribed. Keep it, and refute it:
+**3. If the rule fails.** Keep the parent. A counterexample's docstring must
+name the witness and explain what fails; the exporter uses it as the finding.
+`OSR/Calculus.lean` has lemmas for an undefined result or residual integrand.
 
-Read the theorem `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopy_not_holds_real_integer_exponents`
-in the unit. Its docstring gives the witness: with `a = 1`, `n = -3` and the
-other parameters zero, the conditions hold and the integrand is defined,
-but the result is not defined at `x = 1`.
+**4. Add a variant.** A strengthened variant appends a condition and keeps
+its parent's integrand, result, and `legacyId`. A corrected variant changes
+the result instead. Give it a distinct Lean name and the matching id.
 
-The docstring is the finding that the status page shows, and it is required.
-It names the witness and what goes wrong. `OSR/Calculus.lean` has the
-whole family: `not_antiderivativeHoldsUnderConditions_of_result_not_defined`, `not_reductionHolds_of_result_undefined`,
-`not_reductionHolds_of_residual_integrand_undefined`, and the `Subst` forms.
-
-**4. A strengthened variant.** Three additions:
-
-- In the unit, declare `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate`: a copy of `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopy` with the
-  missing condition `b c (n + 1) ≠ 0` appended, the id
-  `integration.rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate`, and the same `legacyId`.
-- In [`data/layout-v2.tsv`](data/layout-v2.tsv), below the parent's row, add a
-  copy of that row with the new id, declaration, and theorem names.
-  If the unit is long, put the variant into a new file `Proofs<Topic>.lean` in the same folder instead,
-  and name that file's module in the row, for the statement and for the proofs.
-- In [`data/rule-notes.tsv`](data/rule-notes.tsv), next to another rule of the
-  section, add a line: the id, a tab, and a note that says what was added and
-  names the parent, which stays refuted. For example: `strengthened: the
-  condition b*c*(n + 1) ≠ 0 is appended. It excludes the degenerate case of the
-  counterexample to integration.rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopy, which stays refuted.`
-
-Add lines only. Never reorder `data/rule-notes.tsv` by hand. `=123` refers to
-an explicit shared-text key defined earlier in that file, not to line 123.
-Write a new variant's note in full; don't allocate a shared key. Copy every
-theorem name in the parent's layout row with the variant suffix added to the
-rule declaration within each name, even if you prove only one of them. Then prove `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate_holds_real_integer_exponents` like any rule. A corrected
-variant (`…Corrected`, note starting `corrected:`) changes the result instead.
+- Copy the parent's row in [`data/layout-v2.tsv`](data/layout-v2.tsv). Change
+  the id, declaration, and every listed theorem name, even if you prove only
+  one of them. If the declaration is in the unit, its statement and proof
+  modules are both that unit. If you put it in a new `Proofs<Topic>.lean` in
+  the same section, put that new module in both columns.
+- Add `ID<TAB>strengthened: …` or `ID<TAB>corrected: …` to
+  [`data/rule-notes.tsv`](data/rule-notes.tsv). Say what changed, why, and
+  name the parent. Write the note in full. `=123` refers to an explicit key
+  defined earlier in the file, not to line 123. Add lines only; never reorder
+  the file by hand.
 
 **5. Paste and check once.** Move the finished theorem into the unit, then
 run the commands under [Definition of done](#definition-of-done).
