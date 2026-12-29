@@ -19,7 +19,7 @@ The affine power then crosses the sine denominator at integer order.
 None of these steps compares the squares of the affine coefficients.
 
 The separate sign/order guard cannot be dropped outright: with negative
-sine and negative `d`, the source scaled cosecant may admit a half power
+sine and negative `d`, the source scaled cosecant can have a half power
 while the written unscaled sine does not. -/
 
 namespace OSR.Rubi
