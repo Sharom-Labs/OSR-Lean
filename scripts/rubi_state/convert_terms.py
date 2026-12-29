@@ -227,6 +227,10 @@ def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
     c = lambda u: conv(u, ctx, in_result, point)  # noqa: E731
     if vname(head) in ctx.funcs:
         return ("fn", vname(head), [c(a) for a in args])
+    if ctx.numerical_checks and (head, len(args)) in {("Mod", 2), ("Floor", 1)}:
+        ts = [c(a) for a in args]
+        if all(ctx.x not in expr_vars(a) for a in ts):
+            return ("head", "audit#" + head, ts)
     if head == "Complex" and len(args) == 2:
         return chain("add", [c(args[0]), ("app2", "mul", c(args[1]), ("head", "nums1#i", []))])
     if head in ("IntPart", "FracPart") and len(args) == 1:

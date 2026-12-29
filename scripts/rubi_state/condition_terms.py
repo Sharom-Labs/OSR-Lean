@@ -165,10 +165,24 @@ def literal(lit, ctx: Ctx) -> tuple:
     h, a = lit[0], lit[1:]
     c = lambda t: conv(t, ctx, False)  # noqa: E731
     zero = ("int", 0)
-    if h == "PolyQ":
+    if h in ("PolyQ", "NotPolyQ"):
+        if ctx.numerical_checks and (h == "NotPolyQ" or not is_x(a[1], ctx)):
+            base = c(a[1])
+            if base == ("var", ctx.x):
+                stride = ("int", 1)
+            elif base[:2] == ("pow", ("var", ctx.x)) and ctx.x not in expr_vars(base[2]):
+                stride = base[2]
+            else:
+                raise Unsupported("PolyQ", "not a power of the integration variable")
+            return ("pred", "rubi1#PolyQ", ctx.x, [c(a[0])], [stride, ("int", int(h == "NotPolyQ"))])
         if not is_x(a[1], ctx):
             raise Unsupported("PolyQ", "PolyQ in a term other than the variable")
         return ("pred", "rubi1#PolyQ", ctx.x, [c(a[0])], [])
+    if ctx.numerical_checks and h in ("RationalFunctionQ", "NotRationalFunctionQ"):
+        if not is_x(a[1], ctx):
+            raise Unsupported(h, "a basis other than the integration variable")
+        return ("pred", "rubi1#RationalFunctionQ", ctx.x, [c(a[0])],
+                [("int", int(h == "NotRationalFunctionQ"))])
     if h == "NotRationalQ":
         return ("nrat", c(a[0]))
     if h in rubi_readings.PREDICATES:
@@ -193,6 +207,8 @@ def literal(lit, ctx: Ctx) -> tuple:
                     return acc
                 except Unsupported:
                     pass
+            if ctx.numerical_checks:
+                return ("pred", "rubi1#DifferentFunctions", ctx.x, [l, r], [])
             raise Unsupported("NeQ", "NeQ between functions of x (its negation of an identity is "
                               "not a condition core v2 has)")
     if h == "NeQ" and ctx.linear:

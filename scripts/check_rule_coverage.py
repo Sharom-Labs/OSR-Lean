@@ -17,7 +17,7 @@ import mpmath as mp
 from check_ranges import TimeBudget, time_budget
 from range_sampling import Sample, examples, local, notation, parts, symbols, walk
 from range_statements import Statements, Unsupported
-from range_values import Function, variables
+from range_values import IRRATIONAL, Function, variables
 from rule_coverage_inventory import inventory, load_special_cases, proven, unrestricted_original
 from rule_coverage_terms import Compiled, pattern, writeup
 from rule_names import DOMAINS, variant_of
@@ -112,7 +112,7 @@ def case(d, s, dom, group, saved=False):
         if obs != 'matches':
             return obs, info, None
         return 'candidate', info, dict(sample=s.serialise(), point=notation(t),
-                                       parameters={p: notation(z) for p, z in env.items() if p is not None},
+                                       parameters={p: notation(z) for p, z in env.items() if p not in (None, IRRATIONAL)},
                                        evidence=detail)
 
 

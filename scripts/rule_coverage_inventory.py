@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 import json
 
 from extra_conditions import added_text, head, is_strengthened, variables
-from range_statements import ROOT, Statements
+from range_statements import ROOT, Statements, tsv
 from rule_names import variant_of
 from status_inventory import exponent_class, load_rules, load_special_cases, parse_legacy, section_key, split_section
 
@@ -14,6 +14,7 @@ class Family:
     locators: list = field(default_factory=list)
     records: list = field(default_factory=list)
     source: str = ""
+    work_locators: list = field(default_factory=list)
     disambiguate: bool = False
 
     @property
@@ -58,6 +59,9 @@ def vendor_families():
     for i, loc in enumerate(locators):
         g = groups[root(i)]
         g.locators.append(loc)
+        version, path, ordinal = loc
+        kind = 'r' if sources[i] == 'release index' else 'o' if version == '4.16.1' else 'l'
+        g.work_locators.append(f'{kind}:{split_section(path)[0]}:{ordinal}')
         if not g.source:
             g.source = sources[i]
     counts = Counter(g.name for g in groups.values())
@@ -71,9 +75,9 @@ def certified(records):
     return {v['domain'] for v in records if v['status'] == 'proved' and v.get('certified')}
 
 
-def inventory(directory, overlay=None):
+def inventory(directory, overlay=None, layout_path=None):
     """An overlay is a focused compiled export, not inferred theorem availability."""
-    layout = Statements().layout
+    layout = Statements().layout if layout_path is None else {r[0]: r for r in tsv(layout_path) if r[0] != "id"}
     by_locator, families = vendor_families()
     rules, full = {}, {}
     for path in filter(None, (directory, overlay)):
