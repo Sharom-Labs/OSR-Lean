@@ -150,7 +150,7 @@ def examples(d, real, count):
             yield Sample(params, funcs, x, {h: str(rng.choice((-2, 1, 2, 3))) for h, _ in d['integrals']}, i)
 
 
-def local(d, s, real, respect_cuts=True, step_power=1):
+def local(d, s, real, respect_cuts=True, step_power=1, check_continuity=False):
     """Return local evidence, including a reason for a failure to compare.
 
     Approximate residual primitives by their first jets. They contribute their derivative
@@ -178,8 +178,14 @@ def local(d, s, real, respect_cuts=True, step_power=1):
         return 'excluded', None
     try:
         source, *nearby_source = [ev(d['body'], p) for p in points]
-    except NoValue:
-        return 'no source neighborhood', None
+    except NoValue as exc:
+        return 'no source neighborhood', {'reason': str(exc)}
+    def continuous(center, nearby):
+        eps = mp.mpf(10) ** -(mp.mp.dps // 10) * (1 + abs(center))
+        return all(abs(z - center) <= eps for z in nearby)
+
+    if check_continuity and not real and not continuous(source, nearby_source):
+        return 'source branch discontinuity', {'source': notation(source)}
     try:
         subst = dict(d['substs'])
         for h, b in d['integrals']:
@@ -188,17 +194,20 @@ def local(d, s, real, respect_cuts=True, step_power=1):
             h0 = spec_value(s.holes[h])
             args = [ev(subst[h], p) if h in subst else p[x] for p in points]
             slope = ev(b, points[0] | {x: args[0]})
+            residual = []
             for p, a, delta in zip(points[1:], args[1:], shifts):
-                ev(b, p | {x: a})
+                residual.append(ev(b, p | {x: a}))
                 if h in subst:
                     # A stationary substitution can map an entire source neighborhood
                     # to one side of a boundary. Check the residual's own neighborhood.
-                    ev(b, points[0] | {x: args[0] + delta})
+                    residual.append(ev(b, points[0] | {x: args[0] + delta}))
+            if check_continuity and not real and not continuous(slope, residual):
+                return 'residual branch discontinuity', {'primitive': h, 'source': notation(source)}
             for p, a in zip(points, args):
                 p[h] = h0 + (a - args[0]) * slope
         center, *nearby = [ev(d['result'], p) for p in points]
-    except NoValue:
-        return 'no result neighborhood', {'source': notation(source)}
+    except NoValue as exc:
+        return 'no result neighborhood', {'source': notation(source), 'reason': str(exc)}
     derivs = [(a - center) / h for a, h in zip(nearby, shifts)]
     eps = mp.mpf(10) ** -(mp.mp.dps // 10) * (1 + abs(source))
     roundoff = max(abs(v) for v in [center, *nearby]) * mp.eps / step
@@ -207,7 +216,7 @@ def local(d, s, real, respect_cuts=True, step_power=1):
     errors = [abs(j - source) for j in derivs]
     status = 'matches' if max(errors) <= eps else 'mismatch'
     if status == 'mismatch' and step_power == 1:
-        refined, detail = local(d, s, real, respect_cuts, step_power=2)
+        refined, detail = local(d, s, real, respect_cuts, step_power=2, check_continuity=check_continuity)
         if refined == 'matches':
             return refined, detail
         if refined == 'mismatch':

@@ -213,6 +213,65 @@ theorem rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitution_h
     field_simp
   · simp [-mul_inv_rev, -inv_pow, -abs_inv, abs_defined_real, t0, *]
 
+
+/-- An integral monomial order requires no cut of the reciprocal coordinate. -/
+def rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionAtIntegralMonomialOrder : CalculusRule :=
+  { rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitution with
+    id := "integration.rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionAtIntegralMonomialOrder"
+    conditions := .int (.var "m") :: rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitution.conditions
+    offCutComplex := [] }
+
+def rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionAtIntegralMonomialOrder.heads : List HeadSemantics := []
+
+theorem rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionAtIntegralMonomialOrder_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionAtIntegralMonomialOrder.heads rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionAtIntegralMonomialOrder .complex := .of_off_all_cuts (by decide) <| by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionAtIntegralMonomialOrder.heads], fun E _ => ?_⟩
+  have F := InverseFunctionLawsNearPoint.complexWithHeads E
+  have J := PowerIdentities.complexWithHeads E
+  have L := F.toInterpretationLaws
+  refine L.substitution_reciprocal_near (n := "I1") (by decide) fun env hc => ⟨fun v => -1 * (PowerExtension.complexWithHeads E).pow (env "d") (env "p") * (PowerExtension.complexWithHeads E).pow (env "e" * v) (env "m") * (PowerExtension.complexWithHeads E).pow v⁻¹ (env "m"), fun t ht => ?_⟩
+  simp only [rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionAtIntegralMonomialOrder, rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitution, CalculusRule.awayFromBranchCuts, undefinedOnBranchCutsOf] at hc ht ⊢
+  read_rule at hc ht ⊢
+  obtain ⟨⟨hm, hU⟩, w0, hs⟩ := ht
+  have t0 : t ≠ 0 := right_ne_zero_of_mul w0
+  have a0 : env "a" ≠ 0 := left_ne_zero_of_mul w0
+  obtain ⟨C, X⟩ := conjugatePowers_arctanh F J hs
+  replace X := X (env "n")
+  have eA : 1 + t⁻¹ * (env "a")⁻¹ = 1 + (env "a" * t)⁻¹ := by rw [mul_inv]; ring
+  have eB : 1 + -1 * t⁻¹ * (env "a")⁻¹ = 1 + -(env "a" * t)⁻¹ := by rw [mul_inv]; ring
+  have eZ : 1 + -1 * t⁻¹ ^ 2 * (env "a" ^ 2)⁻¹ = 1 + -(env "a" * t)⁻¹ ^ 2 := by rw [mul_inv, mul_pow, inv_pow (env "a")]; ring
+  have eN : (PowerExtension.complexWithHeads E).pow (1 + -(env "a" * t)⁻¹) (-1 * env "n" * 2⁻¹) = ((PowerExtension.complexWithHeads E).pow (1 + -(env "a" * t)⁻¹) (env "n" * 2⁻¹))⁻¹ := by
+    rw [← L.pow_neg (C.right _)]; congr 1; ring
+  simp only [eA, eB, eZ, X, one_mul]
+  have sX := hasLogarithmicDerivativeAt_id t0
+  obtain ⟨hmZ, hp, d0⟩ := hc
+  have sY := sX.inv
+  have dY (q : ℂ) (hq : ∃ j : ℤ, q = j) : (PowerExtension.complexWithHeads E).powDefined t⁻¹ q := by
+    obtain ⟨j, rfl⟩ := hq
+    exact L.pow.int_defined _ _ (inv_ne_zero t0)
+  have dM := dY _ hmZ
+  have dM2 := dY (env "m" + 2) (by obtain ⟨j, hj⟩ := hmZ; exact ⟨j + 2, by push_cast; rw [hj]⟩)
+  have p2 : (PowerExtension.complexWithHeads E).pow t⁻¹ 2 = (t ^ 2)⁻¹ := by simpa using L.pow.pow_int t⁻¹ 2
+  have dA : (PowerExtension.complexWithHeads E).pow t⁻¹ (env "m" + 2) =
+      (PowerExtension.complexWithHeads E).pow t⁻¹ (env "m") * (t ^ 2)⁻¹ := by
+    have h : (PowerExtension.complexWithHeads E).powDefined t⁻¹ (2 : ℂ) := by
+      simpa using L.pow.int_defined t⁻¹ 2 (inv_ne_zero t0)
+    rw [(L.alg.add _ _ _ dM h).2, p2]
+  have sC : HasLogarithmicDerivativeAt (fun v => env "e" * v) _ t := (HasLogarithmicDerivativeAt.const (left_ne_zero_of_mul (L.pow.ne_zero _ _ hm)) t).mul sX
+  have eU : env "c" + env "d" * t = t * (env "d" * (1 + env "c" * t⁻¹ * (env "d")⁻¹)) := by field_simp; ring
+  rw [eU] at hU
+  simp only [eU]
+  obtain ⟨T, T0, u1, u2, u3⟩ := L.pow_mul_int hp hU
+  obtain ⟨d1, d2, d3⟩ := L.pow_const_mul_eq_mul_pow J (.inl hp) d0 rfl u1
+  obtain ⟨y1, y2⟩ := u3 _ dM2
+  rw [show env "m" + 2 + env "p" = env "m" + env "p" + 2 by ring] at y1 y2
+  have y0 := L.pow_ne dM
+  refine ⟨t0, ?_, ((((HasLogarithmicDerivativeAt.const (by norm_num : (-1 : ℂ) ≠ 0) t).mul (HasLogarithmicDerivativeAt.const (L.pow_ne d1) t)).mul (sC.pow L hm)).mul (sY.pow L dM)).hasDerivAt_zero (by ring), ?_, ?_⟩
+  · simp [-mul_inv_rev, -inv_pow, -abs_inv, abs_defined_real, C.left, C.right, (C.prod _).1, L.pow_ne (C.left _), L.pow_ne (C.right _), a0, t0, *]
+  · rw [u2, y2, d3, eN, dA]
+    generalize (PowerExtension.complexWithHeads E).pow t⁻¹ (env "m") = W at y0 ⊢
+    field_simp
+  · simp [-mul_inv_rev, -inv_pow, -abs_inv, abs_defined_real, t0, *]
+
 /-- Off the branch cut of the powers of `x`, over ℂ. -/
 theorem rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitution.heads rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitution .complex := .of_off_all_cuts (by decide) <| by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitution.heads], fun E _ => ⟨branchCutsAreThin_of_moves (by decide), ?_⟩⟩

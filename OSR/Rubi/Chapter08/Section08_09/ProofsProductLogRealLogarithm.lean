@@ -8,6 +8,7 @@ import OSR.Rubi.Chapter08.Section08_09.LemmasProductLogPositivityAndOpenMap
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
 import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LocallyConstantPowers
 import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
@@ -42,7 +43,7 @@ theorem rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm
         rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormPositiveLogarithmArgument.result := by
   intro env hcs t hF
   simp [rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormPositiveLogarithmArgument, rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, wc.head,
-    wc.dom, I.toInt?_eq, K.pow_neg_one, mul_ne_zero_iff] at hcs hF ⊢
+    wc.dom, I.toInt?_eq, K.pow_neg_one] at hcs hF ⊢
   generalize env "d" = d, env "a" = a, env "n" = n at *
   casesm* _ ∧ _
   have hn : ∀ᶠ x in 𝓝 t, P.powDefined x n := ‹_›
@@ -82,6 +83,60 @@ theorem rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm
             change x ^ n > 0
             rw [e, Real.rpow_intCast, mul_comm, zpow_mul, zpow_ofNat]
             exact sq_pos_of_ne_zero (zpow_ne_zero _ hx)))⟩
+
+/-- `Log[|ProductLog[a x^n]|]/(d n)` is the real primitive on either sign component. -/
+def rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithAbsoluteArgument : CalculusRule :=
+  { rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm with
+    id := "integration.rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithAbsoluteArgument"
+    result := .app2 .mul (.app1 .ln (.app1 .abs (.head ⟨"rubi1", "ProductLog"⟩ (.args
+      [.app2 .mul (.var "a") (.pow (.var "x") (.var "n"))]))))
+      (.pow (.app2 .mul (.var "d") (.var "n")) (.int (-1)))
+    offCutComplex := [] }
+
+noncomputable def rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithAbsoluteArgument.heads : List HeadSemantics :=
+  rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm.heads
+
+theorem rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithAbsoluteArgument_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithAbsoluteArgument.heads
+      rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithAbsoluteArgument .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithAbsoluteArgument.heads,
+    rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm.heads, Heads.productLog], fun E hE env hc t hF => ?_⟩
+  let K := PowerDerivativeLaws.realWithHeads E
+  have wc := Section08_09.ProductLogarithmDerivativeLaws.real (hE.of_single_head
+    (by simp [rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithAbsoluteArgument.heads,
+      rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm.heads]))
+  simp [rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithAbsoluteArgument,
+    rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedForm, ConditionHoldsWithPowers,
+    DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, wc.head, wc.dom,
+    K.pow_neg_one] at hc hF ⊢
+  generalize env "d" = d, env "a" = a, env "n" = n at *
+  obtain ⟨hd, ha, hn⟩ := hc
+  let z : ℝ → ℝ := fun x => a * (PowerExtension.realWithHeads E).pow x n
+  let W : ℝ → ℝ := fun x => Heads.realProductLog (z x)
+  have hp := hF.1.1
+  have hD : ∀ᶠ x in 𝓝 t, -Real.exp (-1) < z x := hF.1.2
+  have hz : ∀ᶠ x in 𝓝 t, z x ≠ 0 := hp.mono fun _ h => mul_ne_zero ha ((PowerAlgebraLaws.real_with_heads E).ne_zero _ _ h)
+  have hw : ∀ᶠ x in 𝓝 t, W x ≠ 0 := (hD.and hz).mono fun _ h => wc.ne_zero _ h.1 h.2
+  have h1 : 1 + W t ≠ 0 := wc.one_add_ne _ hD.self_of_nhds
+  have ht := K.ne_zero _ _ hp.self_of_nhds
+  have dw : HasLogarithmicDerivativeAt W (n * t⁻¹ * (1 + W t)⁻¹) t := by
+    refine ⟨hw.self_of_nhds, ((wc.deriv _ hD.self_of_nhds hw.self_of_nhds).comp t
+      ((K.hasDerivAt_pow_div hp.self_of_nhds).const_mul a)).congr_deriv ?_⟩
+    change W t / (z t * (1 + W t)) * (a * (n * (PowerExtension.realWithHeads E).pow t n / t)) = _
+    have hz0 := hz.self_of_nhds
+    field_simp [hz0, h1]
+    dsimp [z]
+    ring
+  have dwabs := dw.abs E
+  refine ⟨?_, ?_⟩
+  · refine ⟨?_, .inl ⟨hd, hn⟩⟩
+    exact ⟨⟨⟨hp, hD⟩, Eventually.of_forall fun _ => trivial⟩, hw.mono fun _ h => abs_pos.mpr h⟩
+  change HasDerivAt (fun u => Real.log |W u| * (n⁻¹ * d⁻¹)) ((d + d * W t)⁻¹ * t⁻¹) t
+  refine (((Real.hasDerivAt_log dwabs.1).comp t dwabs.2).mul_const (n⁻¹ * d⁻¹)).congr_deriv ?_
+  change (|W t|)⁻¹ * (|W t| * (n * t⁻¹ * (1 + W t)⁻¹)) * (n⁻¹ * d⁻¹) = _
+  rw [show d + d * W t = d * (1 + W t) by ring]
+  have hWabs := abs_ne_zero.mpr hw.self_of_nhds
+  field_simp [hWabs, hd, hn, ht, h1]
 
 end
 

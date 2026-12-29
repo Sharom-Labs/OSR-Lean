@@ -7,6 +7,7 @@ import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
@@ -173,6 +174,107 @@ theorem rubi08_03Rule006XPowerTimesExpIntegralEClosedFormWithOrderDomainConditio
     fun E hE => rubi08_03Rule006XPowerTimesExpIntegralEClosedFormWithOrderDomainConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (Section08_03.ExponentialIntegralEDerivativeLaws.complex (hE.of_single_head (by simp [rubi08_03Rule006XPowerTimesExpIntegralEClosedFormWithOrderDomainConditions.heads, rubi08_03Rule006XPowerTimesExpIntegralEClosedForm.heads])))
       (fun _ _ h => complex_step h) complex_compatible⟩
+
+/-- For `m = -1`, use the real `Ei` representation of the second primitive, on both signs of `b*x`. -/
+def rubi08_03Rule006XPowerTimesExpIntegralEClosedFormAtReciprocalWeight : CalculusRule :=
+  { rubi08_03Rule006XPowerTimesExpIntegralEClosedForm with
+    id := "integration.rubi08_03Rule006XPowerTimesExpIntegralEClosedFormAtReciprocalWeight"
+    conditions := [.eq (.var "m") (.int (-1)), .ne (.var "n") (.int 1)]
+    result := .app2 .mul
+      (.app2 .add (.head ⟨"rubi1", "ExpIntegralE"⟩ (.args [.var "n", .app2 .mul (.var "b") (.var "x")]))
+        (.head ⟨"rubi1", "ExpIntegralEi"⟩ (.args [.app1 .neg (.app2 .mul (.var "b") (.var "x"))])))
+      (.pow (.app2 .mul (.var "d") (.app2 .add (.var "n") (.int (-1)))) (.int (-1))) }
+
+noncomputable def rubi08_03Rule006XPowerTimesExpIntegralEClosedFormAtReciprocalWeight.heads : List HeadSemantics :=
+  [Heads.expIntegralE, Heads.expIntegralEi]
+
+theorem rubi08_03Rule006XPowerTimesExpIntegralEClosedFormAtReciprocalWeight_holds_real :
+    rubi08_03Rule006XPowerTimesExpIntegralEClosedFormAtReciprocalWeight.HoldsForAllExponentsWithHeads
+      rubi08_03Rule006XPowerTimesExpIntegralEClosedFormAtReciprocalWeight.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning,
+    rubi08_03Rule006XPowerTimesExpIntegralEClosedFormAtReciprocalWeight.heads, Heads.expIntegralE, Heads.expIntegralEi], ?_⟩
+  intro E hE
+  let K := PowerDerivativeLaws.realWithHeads E
+  let e := Section08_03.ExponentialIntegralEDerivativeLaws.real (hE.of_single_head (by simp [rubi08_03Rule006XPowerTimesExpIntegralEClosedFormAtReciprocalWeight.heads]))
+  let ei := Section08_03.expIntegralEi_integralFunctionDerivativeLaws_real (hE.of_single_head (by simp [rubi08_03Rule006XPowerTimesExpIntegralEClosedFormAtReciprocalWeight.heads]))
+  intro env hc t hF
+  simp [rubi08_03Rule006XPowerTimesExpIntegralEClosedFormAtReciprocalWeight,
+    rubi08_03Rule006XPowerTimesExpIntegralEClosedForm, ConditionHoldsWithPowers, DefinedWithPowers,
+    DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, K.pow_neg_one,
+    e.head, e.dom, ei.head, ei.dom] at hc hF ⊢
+  generalize env "m" = m, env "n" = n, env "d" = d, env "b" = b at *
+  obtain ⟨rfl, hn⟩ := hc
+  have hd : d ≠ 0 := left_ne_zero_of_mul (K.ne_zero _ _ hF.1.self_of_nhds)
+  have hz := (hF.2.mono fun _ hv => e.ne_zero _ _ hv)
+  have hzt := hz.self_of_nhds
+  have ht := right_ne_zero_of_mul hzt
+  have hf : HasDerivAt (fun v : ℝ => b * v) b t := by simpa using (hasDerivAt_id' t).const_mul b
+  have h₁ := (e.deriv _ _ hF.2.self_of_nhds).comp t hf
+  have h₂ := (Heads.hasDerivAt_realExpIntegralEi (neg_ne_zero.mpr hzt)).comp t hf.neg
+  have hn0 : n + -1 ≠ 0 := by intro h; exact hn (by linarith)
+  refine ⟨⟨⟨hF.2, left_ne_zero_of_mul hzt, hz.mono (fun _ hv => right_ne_zero_of_mul hv)⟩,
+    .inl ⟨hd, hn0⟩⟩, ?_⟩
+  have hr := real_step (s := n - 1) (z := b * t) (by simpa using hF.2.self_of_nhds)
+  rw [sub_add_cancel] at hr
+  rw [← mul_inv_rev, K.pow_neg_one]
+
+  refine ((h₁.fun_add h₂).mul_const ((d * (n + -1))⁻¹)).congr_deriv ?_
+  simp only [← sub_eq_add_neg, div_eq_mul_inv]
+  field_simp [left_ne_zero_of_mul hzt, ht, hd, sub_ne_zero.mpr hn]
+  linear_combination -hr
+
+/-- The two-order formula wherever its common complex argument is off the negative axis. -/
+def rubi08_03Rule006XPowerTimesExpIntegralEClosedFormOffArgumentCut : CalculusRule :=
+  { rubi08_03Rule006XPowerTimesExpIntegralEClosedForm with
+    id := "integration.rubi08_03Rule006XPowerTimesExpIntegralEClosedFormOffArgumentCut"
+    conditions := [.ne (.app2 .add (.var "m") (.var "n")) (.int 0), .ne (.var "b") (.int 0)]
+    offCutComplex := [.app2 .mul (.var "b") (.var "x")] }
+
+noncomputable def rubi08_03Rule006XPowerTimesExpIntegralEClosedFormOffArgumentCut.heads : List HeadSemantics :=
+  rubi08_03Rule006XPowerTimesExpIntegralEClosedForm.heads
+
+theorem rubi08_03Rule006XPowerTimesExpIntegralEClosedFormOffArgumentCut_holds_complex :
+    rubi08_03Rule006XPowerTimesExpIntegralEClosedFormOffArgumentCut.HoldsForAllExponentsWithHeads
+      rubi08_03Rule006XPowerTimesExpIntegralEClosedFormOffArgumentCut.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine ⟨Section08_03.expIntegralE_allHeadsHaveMeaning_complex, fun E hE => ?_⟩
+  let K := PowerDerivativeLaws.complexWithHeads E
+  let ec := Section08_03.ExponentialIntegralEDerivativeLaws.complex hE
+  refine ⟨?_, antiderivativeHoldsForAllExponents_undefinedOnBranchCutsOf complex_power_half_defined_iff_mem_slitPlane
+    fun env hcs t hF => ?_⟩
+  · refine branchCutsAreThin_of_varying_bases fun env hc t _ _ e he => ?_
+    simp only [rubi08_03Rule006XPowerTimesExpIntegralEClosedFormOffArgumentCut, List.mem_singleton] at he
+    subst e
+    have hb : env "b" ≠ 0 := by simpa [ConditionHolds, TermIsDefined, exprValue] using hc.2.1
+    exact ⟨.of_forall fun _ => by trivial, ((HasNonzeroDerivativeNear.var t).const_mul hb).congr fun v => by
+      simp [exprValue]⟩
+  simp [rubi08_03Rule006XPowerTimesExpIntegralEClosedFormOffArgumentCut,
+    rubi08_03Rule006XPowerTimesExpIntegralEClosedForm, ConditionHoldsWithPowers, DefinedWithPowers,
+    DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, ec.head, ec.dom, K.pow_neg_one,
+    CalculusRule.awayFromBranchCuts] at hcs hF ⊢
+  generalize env "d" = d, env "m" = m, env "n" = n, env "b" = b at *
+  obtain ⟨hmn, hb⟩ := hcs
+  obtain ⟨⟨hp, hE⟩, hslit⟩ := hF
+  have h1 : ∀ᶠ v in 𝓝 t, b * v ∈ Heads.expIntegralEDomain (-m) := hslit.mono fun _ h => .inl h
+  have h2 := eventually_pow_defined_of_int_shift K 1 hp (by push_cast; rfl : m + 1 = m + (1 : ℤ))
+  have hd := left_ne_zero_of_mul (K.ne_zero _ _ hp.self_of_nhds)
+  refine ⟨by from_hyps, ?_⟩
+  have hl : ∀ c : ℂ, HasDerivAt (fun v => c * v) c t := fun c => by
+    simpa using (hasDerivAt_id' t).const_mul c
+  have H1 := (ec.deriv _ _ hE.self_of_nhds).comp t (hl b)
+  have H2 := (ec.deriv _ _ h1.self_of_nhds).comp t (hl b)
+  have H3 := K.hasDerivAt_comp (f := fun v => d * v) h2.self_of_nhds (hl d)
+  have hx := right_ne_zero_of_mul (K.ne_zero _ _ hp.self_of_nhds)
+  have hq : (PowerExtension.complexWithHeads E).pow (d * t) (m + 1) =
+      (PowerExtension.complexWithHeads E).pow (d * t) m * (d * t) := by
+    simpa using K.pow_add_int _ m 1 (K.ne_zero _ _ hp.self_of_nhds)
+  refine (((H3.fun_mul H1).mul_const ((m + n)⁻¹ * d⁻¹)).fun_add
+    (((H3.fun_mul H2).mul_const ((m + n)⁻¹ * d⁻¹)).fun_neg)).congr_deriv ?_
+  have h3 := complex_step (s := n + -1) (z := b * t) (by simpa using hE.self_of_nhds)
+  have h4 := complex_step (s := -m + -1) (z := b * t) (by simpa using h1.self_of_nhds)
+  rw [neg_add_cancel_right, mul_comm b t] at h3 h4
+  simp only [Function.comp, hq, add_sub_cancel_right]
+  field_simp
+  linear_combination (PowerExtension.complexWithHeads E).pow (d * t) m * (h4 - h3)
 
 end
 

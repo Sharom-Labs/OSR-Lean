@@ -2,6 +2,8 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules014To025
+public import OSR.Toolkit.HalfPowerLaws
+public import OSR.Toolkit.IntegralFunctions
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_04.Lemmas
@@ -166,28 +168,30 @@ def rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFro
 
 def rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.heads : List HeadSemantics := rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedForm.heads
 
-private theorem rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (C : HalfPowerDerivativeLaws I P)
+theorem rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (C : HalfPowerDerivativeLaws I P)
     (si : IntegralFunctionDerivativeLaws I ⟨"rubi1", "SinIntegral"⟩ Si I.sin DS)
     (ci : IntegralFunctionDerivativeLaws I ⟨"rubi1", "CosIntegral"⟩ Ci I.cos DC) (hDS : ∀ z, z ∈ DS)
-    (hz : ∀ u, I.fnDefined .arccos u → 1 - u ^ 2 ≠ 0)
+    {cs : List Condition}
+    (hparams : ∀ env : String → 𝕜, (∀ c ∈ cs, ConditionHoldsWithPowers I P env c) →
+      env "b" ≠ 0 ∧ (I.fnDefined .arccos (-1) → env "d" ≠ 0))
     (hcut : ∀ u : 𝕜, P.powDefined u (1 / 2) ↔ u ∈ DC) :
-    AntiderivativeHoldsForAllExponents I P "x" rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.conditions
+    AntiderivativeHoldsForAllExponents I P "x" cs
       (undefinedAtZerosOf (undefinedOnBranchCutsOf rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.body [rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCutArgument]) [.var "x"])
       rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.result := by
   refine antiderivativeHoldsForAllExponents_excludedExpressionsNonzero.2 fun env hcs t hF => ?_
   simp only [ExcludedExpressionsNonzeroNear, definedWithPowers_undefinedOnBranchCutsOf hcut,
     evalWithPowers_undefinedOnBranchCutsOf] at hF ⊢
+  have ⟨hb0, hd0⟩ := hparams env hcs
   have h02 := HalfAnglePairLaws.two_ne_zero_of_laws C
   simp [ExcludedExpressionsNonzeroNear, rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut, rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormNondegenerate, rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCutArgument, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, si.head,
-    si.dom, ci.head, ci.dom, hDS, h02, K.pow_neg_one, K.pow_two] at hcs hF ⊢
+    si.dom, ci.head, ci.dom, hDS, h02, K.pow_neg_one, K.pow_two] at hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d at *
-  have hb0 := hcs
   obtain ⟨⟨⟨ha, hi⟩, hcutNear⟩, hv⟩ := hF
   have hd : d ≠ 0 := by
     intro h
     have h1 := ha.self_of_nhds
     rw [h, zero_mul, add_zero] at h1
-    exact hz _ h1 (sub_eq_zero.mpr (Eq.symm (by norm_num)))
+    exact hd0 h1 h
   have H := C.halfAnglePairLaws_arccos_neg_one_add hv.self_of_nhds hd ha
   have hq : ∀ᶠ v in 𝓝 t, _ := ha.mono fun v h =>
     C.roots_eq_half_arccos (r₁ := 2 - d * v ^ 2) (r₂ := d * v ^ 2)
@@ -278,7 +282,11 @@ theorem rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwa
       (Section08_04.cosIntegral_derivativeLaws_complex (hE.of_single_head (by simp [rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.heads,
           rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedForm.heads])))
       (fun _ => trivial)
-      (fun _ h => Complex.slitPlane_ne_zero h)
+      (cs := rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.conditions)
+      (fun env hc => by
+        refine ⟨?_, fun h => (Complex.slitPlane_ne_zero h (by norm_num)).elim⟩
+        simpa [rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut, ConditionHoldsWithPowers,
+          DefinedWithPowers, evalWithPowers] using hc)
       (fun _ => or_iff_left fun h => h.2.elim one_half_ne_int)
 
 def rubi05_01_06Rule024OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCutArgument : Expr := (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .add (.int 1) (.app2 .mul (.var "d") (.pow (.var "x") (.int 2))))))) (.pow (.app2 .mul (.int 2) (.var "b")) (.int (-1))))
@@ -422,29 +430,31 @@ def rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFor
 
 def rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.heads : List HeadSemantics := rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedForm.heads
 
-private theorem rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (C : HalfPowerDerivativeLaws I P)
+theorem rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (C : HalfPowerDerivativeLaws I P)
     (si : IntegralFunctionDerivativeLaws I ⟨"rubi1", "SinIntegral"⟩ Si I.sin DS)
     (ci : IntegralFunctionDerivativeLaws I ⟨"rubi1", "CosIntegral"⟩ Ci I.cos DC) (hDS : ∀ z, z ∈ DS)
-    (hz : ∀ u, I.fnDefined .arccos u → 1 - u ^ 2 ≠ 0)
+    {cs : List Condition}
+    (hparams : ∀ env : String → 𝕜, (∀ c ∈ cs, ConditionHoldsWithPowers I P env c) →
+      env "b" ≠ 0 ∧ (I.fnDefined .arccos (-1) → env "d" ≠ 0))
     (hcut : ∀ u : 𝕜, P.powDefined u (1 / 2) ↔ u ∈ DC) :
-    AntiderivativeHoldsForAllExponents I P "x" rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.conditions
+    AntiderivativeHoldsForAllExponents I P "x" cs
       (undefinedAtZerosOf (undefinedOnBranchCutsOf rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.body [rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCutArgument]) [.var "x"])
       rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.result := by
   refine antiderivativeHoldsForAllExponents_excludedExpressionsNonzero.2 fun env hcs t hF => ?_
   simp only [ExcludedExpressionsNonzeroNear, definedWithPowers_undefinedOnBranchCutsOf hcut,
     evalWithPowers_undefinedOnBranchCutsOf] at hF ⊢
+  have ⟨hb0, hd0⟩ := hparams env hcs
   have h02 := HalfAnglePairLaws.two_ne_zero_of_laws C
   simp [ExcludedExpressionsNonzeroNear, rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut, rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate, rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCutArgument, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, si.head,
     si.dom, ci.head, ci.dom, hDS, h02, K.pow_neg_one, K.pow_two,
-    pow_four_eq K] at hcs hF ⊢
+    pow_four_eq K] at hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d at *
-  have hb0 := hcs
   obtain ⟨⟨⟨ha, hi⟩, hcutNear⟩, hv⟩ := hF
   have hd : d ≠ 0 := by
     intro h
     have h1 := ha.self_of_nhds
     rw [h, zero_mul, add_zero] at h1
-    exact hz _ h1 (sub_eq_zero.mpr (Eq.symm (by norm_num)))
+    exact hd0 h1 h
   have H := C.halfAnglePairLaws_arccos_neg_one_add hv.self_of_nhds hd ha
   have hq : ∀ᶠ v in 𝓝 t, _ := ha.mono fun v h =>
     C.roots_eq_half_arccos (r₁ := 2 - d * v ^ 2) (r₂ := d * v ^ 2)
@@ -537,7 +547,11 @@ theorem rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClose
       (Section08_04.cosIntegral_derivativeLaws_complex (hE.of_single_head (by simp [rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.heads,
           rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedForm.heads])))
       (fun _ => trivial)
-      (fun _ h => Complex.slitPlane_ne_zero h)
+      (cs := rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut.conditions)
+      (fun env hc => by
+        refine ⟨?_, fun h => (Complex.slitPlane_ne_zero h (by norm_num)).elim⟩
+        simpa [rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAwayFromCosIntegralCut, ConditionHoldsWithPowers,
+          DefinedWithPowers, evalWithPowers] using hc)
       (fun _ => or_iff_left fun h => h.2.elim one_half_ne_int)
 
 end OSR.Rubi
