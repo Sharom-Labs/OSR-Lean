@@ -5,6 +5,7 @@ public import OSR.Rubi.Chapter04.Section04_07_08.StatedRules001To052
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter04.Section04_07_08.Lemmas.LogarithmBranches -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_08.ProofsLogarithmicTrigAtTheCut -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_08.ProofsRule014XPowerTimesCosOfLinearInLogOfXPowerClosedForm -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_08.ProofsRule015XPowerTimesPowerOfSinOfLinearInLogOfXPowerReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_08.ProofsRules001To002WithPowersOfCosOrSinOfLinearInLogOfXInClosedForm -- shake: keep (proof discovery)
