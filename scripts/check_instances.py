@@ -33,6 +33,7 @@ import math
 import multiprocessing
 import os
 import random
+import shlex
 import sys
 import time
 from pathlib import Path
@@ -329,7 +330,17 @@ def main(argv: list[str]) -> int:
     p.add_argument("--rule", action="append", help="only this rule")
     a = p.parse_args(argv)
     start = time.monotonic()
-    pairs, rows = proved(ROOT / a.export), settled()
+    export_dir = ROOT / a.export
+    try:
+        pairs = proved(export_dir)
+    except (OSError, ValueError, KeyError) as exc:
+        rule = f" for {', '.join(a.rule)}" if a.rule else ""
+        p.exit(2, f"check-instances{rule}: cannot read export in {export_dir}: {exc}\n"
+                  f"Run `just export {shlex.quote(a.export)}`, then rerun check-instances.\n")
+    if a.rule and (unknown := sorted(set(a.rule) - {r["id"] for r, _, _ in pairs})):
+        p.exit(2, f"check-instances: no proved export record for {', '.join(unknown)} in {export_dir}.\n"
+                  "Run `just verify-changed origin/main`, then check the rule id and its verification status.\n")
+    rows = settled()
     old = sorted(rows.keys() - {(r["id"], d) for r, d, _ in pairs})
     for rule, domain in old:
         print(f"{rule} ({domain}) has a row in {SETTLED.relative_to(ROOT)}, but no proof there: remove the row")
@@ -362,7 +373,9 @@ def main(argv: list[str]) -> int:
         print(f"{rule} is proved over {domain}, but no instance was found: its conditions may contradict each other, or its "
               "integrand may be 0 or without a value wherever they hold")
     if missing:
-        print(f"Correct the statement. If it has instances, add a row to {SETTLED.relative_to(ROOT)} with one of them.")
+        print(f"Check the conditions first. If they are right and the search misses a witness, "
+              f"record the argument in {SETTLED.relative_to(ROOT)}.")
+        print(f"After any fix, run `just verify-changed origin/main` to refresh the export and retry.")
     if not a.rule:
         STORE.parent.mkdir(parents=True, exist_ok=True)
         tmp = STORE.with_suffix(".tmp")

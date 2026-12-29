@@ -56,15 +56,20 @@ def git(*args: str) -> str:
 
 
 def resolve_base(base: str, explicit: bool) -> str:
-    if run(["git", "rev-parse", "--verify", "--quiet", base + "^{commit}"],
-           capture_output=True).returncode == 0:
+    def exists(ref: str) -> bool:
+        return run(["git", "rev-parse", "--verify", "--quiet", ref + "^{commit}"],
+                   capture_output=True).returncode == 0
+
+    if exists(base):
         return base
     if not explicit:
         for line in git("remote", "-v").splitlines():
             name, url = line.split()[:2]
-            if re.search(r"Sharom-Labs/OSR-Lean(\.git)?$", url):
-                return f"{name}/main"
-    sys.exit(f"verify-changed: no revision {base}")
+            ref = f"{name}/main"
+            if re.search(r"Sharom-Labs/OSR-Lean(\.git)?$", url) and exists(ref):
+                return ref
+    sys.exit(f"no revision {base}; run `git branch -r`, then pass your main ref, "
+             "for example `just verify-changed origin/main` (or `just check-mine origin/main`)")
 
 
 def changed_files(base: str) -> list[str]:

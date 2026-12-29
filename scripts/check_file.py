@@ -11,10 +11,10 @@ time is Lean's alone.
 
 The file's OSR imports must be compiled.  The script checks that every OSR or OSRTest module
 the file imports, directly or not, has a compiled file no older than its source, or a source
-that Lake found up to date when this script last asked it (Lake compares contents, so after a
+that the builder found up to date when this script last asked it (the builder compares contents, so after a
 branch switch a source can be newer than its unchanged compiled file; `.lake/check-file.json`
 remembers the size and modification time of such sources).  If one has neither, it builds the
-file's imports with Lake first.  It does not check what Lake checks beyond that, such as an
+file's imports with the chosen builder first. It does not check beyond that, such as an
 import compiled against an older version of its own imports.  The file itself is only
 elaborated: nothing is written.
 
@@ -69,7 +69,7 @@ def closure(file: Path, mods: dict[str, Path]) -> list[str]:
 
 def stale(deps: list[str], mods: dict[str, Path], known: dict[str, list[int]]) -> list[str]:
     """The modules of `deps` with no compiled file, or with one older than their source that
-    Lake did not find up to date at the source's current size and modification time."""
+    the builder did not find up to date at the source's current size and modification time."""
     out = []
     for m in deps:
         olean = BUILD / Path(*m.split(".")).with_suffix(".olean")
@@ -111,14 +111,20 @@ def prepare(file: Path) -> tuple[int, str | None]:
     if old or path is None:
         why = f"{len(old)} imported modules are not compiled or older than their sources" if old \
             else "the dependencies are not built"
-        print(f"check-file: {why}; building the file's imports with Lake", flush=True)
-        rc = subprocess.run(["lake", "build", *[i for i in imports_of(file) if i in mods]],
-                            cwd=ROOT).returncode
+        import builder  # noqa: PLC0415
+        print(f"check-file: {file.relative_to(ROOT) if file.is_relative_to(ROOT) else file}: "
+              f"{why}; building its imports with {builder.tool()}", flush=True)
+        targets = [i for i in imports_of(file) if i in mods]
+        rc = builder.build(targets).returncode if targets else 0
         if rc != 0:
             return rc, None
         known.update({str(mods[m]): stamp(mods[m]) for m in deps})
         STAMPS.write_text(json.dumps(known))
         path = lean_path()
+        if path is None:
+            print("check-file: missing dependency paths; run `just setup` before checking a file.",
+                  file=sys.stderr)
+            return 2, None
     return 0, path
 
 

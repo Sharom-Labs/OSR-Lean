@@ -63,3 +63,35 @@ Integration at commit `cdbe5b7`, MIT-licensed; their license is in
 from them by `scripts/vendor_rubi_rules.py`; `rule` is the conversion's rule
 id within the section. Do not edit them by hand;
 regenerate them with that script.
+
+## Proof records
+
+- `layout-v2.tsv` maps a rule id to its statement, proof unit, declaration,
+  and theorem names. `claims.tsv` records which units are held.
+- `condition-ranges.tsv` explains differences from Rubi's selection tests.
+  `+` introduces a new condition; `added` records a condition not implied by
+  Rubi's tests and the consequences of omitting it. `written` means to keep a
+  strengthened variant's Lean statement as written. Its row must give the
+  conditions and a reason, and the variant needs a `strengthened:` note.
+- `rule-notes.tsv` adds findings to the export. Write new notes in full.
+  `=123` is an explicit key for a shared text defined earlier in the file;
+  it is not a physical line number. Never reorder this file by hand.
+
+## Settled instances
+
+`settled-instances.tsv` has four tab-separated fields: rule id, domain
+(`real` or `complex`), kind (`instance` or `zero`), and the argument.
+Use `instance` for an explicit witness missed by the search; use `zero`
+only for a rule about an identically zero integrand, with the reason.
+These are reviewed records, not a way to waive a contradictory condition.
+To retry after updating the export, run `just check-instances --rule RULE_ID`.
+For a missing or stale export, run `just verify-changed origin/main` first.
+
+## Script folders
+
+Run commands from the checkout root. `scripts/work/` holds the work board,
+claims, and scratch tools. `scripts/rubi_state/` holds the statement generator,
+`scripts/rubi_status/` the status inventory, `scripts/rubi_reading/` the rule
+readings, and `scripts/proof_split/` the proof-module split. Their entry points
+remain `scripts/state_rubi_rules.py`, `scripts/status_inventory.py`,
+`scripts/rubi_readings.py`, and `scripts/split_proofs.py`.

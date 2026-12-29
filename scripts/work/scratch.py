@@ -35,13 +35,13 @@ import rule_names  # noqa: E402
 ROOT = layout_mod.ROOT
 OUT = ROOT / ".scratch"
 IMPORT = re.compile(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(\S+)", re.M)
-HEADS = re.compile(r"^noncomputable def (\w+)\.heads :", re.M)
+HEADS = re.compile(r"^(?:noncomputable )?def (\w+)\.heads :", re.M)
 STATEMENT = {
     "v1": "{decl}.Holds .{domain}",
     "fractional": "{decl}.HoldsForAllExponents .{domain}",
     # core v2: the head list of the rule is generated next to it as `<rule>.heads`
-    "v2": "CalculusRule.HoldsForIntegerExponentsWithHeads {decl}.heads {decl} .{domain}",
-    "v2fractional": "CalculusRule.HoldsForAllExponentsWithHeads {decl}.heads {decl} .{domain}",
+    "v2": "{decl}.HoldsForIntegerExponentsWithHeads {decl}.heads .{domain}",
+    "v2fractional": "{decl}.HoldsForAllExponentsWithHeads {decl}.heads .{domain}",
 }
 
 V2_FORM = {"v1": "v2", "fractional": "v2fractional"}
@@ -74,7 +74,8 @@ def find(placements: dict, key: str):
     for p in placements.values():
         if p.id in (key, "integration." + key) or p.rule_declaration.removeprefix("OSR.Rubi.") == key:
             return p
-    raise SystemExit(f"scratch: no rule {key} in the layout; ids look like integration.rubi01_01_01_02Rule006TwoLinearPowersReduction")
+    raise SystemExit(f"scratch: rule {key} is not in data/layout-v2.tsv; run `just work`, "
+                     "then copy the complete rule id from the unit page")
 
 
 def imports_for(p) -> list[str]:
@@ -140,7 +141,9 @@ def main(argv: list[str]) -> int:
     OUT.mkdir(exist_ok=True)
     path = OUT / f"{name}.lean"
     if path.exists() and not force:
-        print(f"{path.relative_to(ROOT)} exists (use --force to overwrite)")
+        print(f"scratch: {p.id}: {path.relative_to(ROOT)} already exists; "
+              f"run `just check-file {path.relative_to(ROOT)} --resident` to check it. "
+              "Use --force only to replace your edits.", file=sys.stderr)
         return 1
     path.write_text(text)
     print(path.relative_to(ROOT))
