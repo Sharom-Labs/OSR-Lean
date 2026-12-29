@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.PrincipalValues.Statemen
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_04_02.StatedRules001To044
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
@@ -25,7 +25,7 @@ def rubi04_05_04_02Rule041PowerOfLinearInSecTimesCosPowerTimesQuadraticInSecRewr
 theorem rubi04_05_04_02Rule041PowerOfLinearInSecTimesCosPowerTimesQuadraticInSecRewritingAtAnyInnerOrder_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
     (fc : TrigAndExpLaws I) :
     ReductionHoldsForAllExponents I P "x" rubi04_05_04_02Rule041PowerOfLinearInSecTimesCosPowerTimesQuadraticInSecRewritingAtAnyInnerOrder.conditions
-      rubi04_05_04_02Rule041PowerOfLinearInSecTimesCosPowerTimesQuadraticInSecRewritingAtAnyInnerOrder.body rubi04_05_04_02Rule041PowerOfLinearInSecTimesCosPowerTimesQuadraticInSecRewritingAtAnyInnerOrder.resul
+      rubi04_05_04_02Rule041PowerOfLinearInSecTimesCosPowerTimesQuadraticInSecRewritingAtAnyInnerOrder.body rubi04_05_04_02Rule041PowerOfLinearInSecTimesCosPowerTimesQuadraticInSecRewritingAtAnyInnerOrder.result
       rubi04_05_04_02Rule041PowerOfLinearInSecTimesCosPowerTimesQuadraticInSecRewritingAtAnyInnerOrder.integrals := by
   intro env hcs t hF
   simp [rubi04_05_04_02Rule041PowerOfLinearInSecTimesCosPowerTimesQuadraticInSecRewritingAtAnyInnerOrder, rubi04_05_04_02Rule041PowerOfLinearInSecTimesCosPowerTimesQuadraticInSecRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
@@ -49,7 +49,7 @@ theorem rubi04_05_04_02Rule041PowerOfLinearInSecTimesCosPowerTimesQuadraticInSec
     field_simp
     ring
   have i1 : (↑M0 : 𝕜) + 2 = ((M0 + 2 : ℤ) : 𝕜) := by
-    push_cas
+    push_cast
     ring
   simp only [i1]
   simp only [K.pow_int]
@@ -60,7 +60,7 @@ theorem rubi04_05_04_02Rule041PowerOfLinearInSecTimesCosPowerTimesQuadraticInSec
   · constructorm* _ ∧ _
     all_goals
       filter_upwards [hc, h2, h3] with x c0 h2x h3x
-      firs
+      first
         | (exact K.defined_of_eq_add_int ((-M0) + (-2)) h3x (by push_cast; ring))
         | (rw [e1 x c0]; exact K.int_defined _ _ (mul_ne_zero (K.ne_zero _ _ h2x) (z1 x c0)))
   refine ⟨K.int_defined _ _ n_d, ?_⟩
@@ -117,7 +117,7 @@ def rubi04_05_04_02Rule042PowerOfLinearInCscTimesSinPowerTimesQuadraticInCscRewr
 theorem rubi04_05_04_02Rule042PowerOfLinearInCscTimesSinPowerTimesQuadraticInCscRewritingAtAnyInnerOrder_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
     (fc : TrigAndExpLaws I) :
     ReductionHoldsForAllExponents I P "x" rubi04_05_04_02Rule042PowerOfLinearInCscTimesSinPowerTimesQuadraticInCscRewritingAtAnyInnerOrder.conditions
-      rubi04_05_04_02Rule042PowerOfLinearInCscTimesSinPowerTimesQuadraticInCscRewritingAtAnyInnerOrder.body rubi04_05_04_02Rule042PowerOfLinearInCscTimesSinPowerTimesQuadraticInCscRewritingAtAnyInnerOrder.resul
+      rubi04_05_04_02Rule042PowerOfLinearInCscTimesSinPowerTimesQuadraticInCscRewritingAtAnyInnerOrder.body rubi04_05_04_02Rule042PowerOfLinearInCscTimesSinPowerTimesQuadraticInCscRewritingAtAnyInnerOrder.result
       rubi04_05_04_02Rule042PowerOfLinearInCscTimesSinPowerTimesQuadraticInCscRewritingAtAnyInnerOrder.integrals := by
   intro env hcs t hF
   simp [rubi04_05_04_02Rule042PowerOfLinearInCscTimesSinPowerTimesQuadraticInCscRewritingAtAnyInnerOrder, rubi04_05_04_02Rule042PowerOfLinearInCscTimesSinPowerTimesQuadraticInCscRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
@@ -144,7 +144,7 @@ theorem rubi04_05_04_02Rule042PowerOfLinearInCscTimesSinPowerTimesQuadraticInCsc
     field_simp
     ring
   have i1 : (↑M0 : 𝕜) + 2 = ((M0 + 2 : ℤ) : 𝕜) := by
-    push_cas
+    push_cast
     ring
   simp only [i1]
   simp only [K.pow_int]
@@ -155,7 +155,7 @@ theorem rubi04_05_04_02Rule042PowerOfLinearInCscTimesSinPowerTimesQuadraticInCsc
   · constructorm* _ ∧ _
     all_goals
       filter_upwards [hs, h2, h3] with x s0 h2x h3x
-      firs
+      first
         | (exact K.defined_of_eq_add_int ((-M0) + (-2)) h3x (by push_cast; ring))
         | (rw [e1 x s0]; exact K.int_defined _ _ (mul_ne_zero (K.ne_zero _ _ h2x) (z2 x s0)))
   refine ⟨K.int_defined _ _ n_d, ?_⟩
@@ -212,7 +212,7 @@ def rubi04_05_04_02Rule043PowerOfLinearInSecTimesCosPowerTimesQuadraticBinomialI
 theorem rubi04_05_04_02Rule043PowerOfLinearInSecTimesCosPowerTimesQuadraticBinomialInSecRewritingAtAnyInnerOrder_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
     (fc : TrigAndExpLaws I) :
     ReductionHoldsForAllExponents I P "x" rubi04_05_04_02Rule043PowerOfLinearInSecTimesCosPowerTimesQuadraticBinomialInSecRewritingAtAnyInnerOrder.conditions
-      rubi04_05_04_02Rule043PowerOfLinearInSecTimesCosPowerTimesQuadraticBinomialInSecRewritingAtAnyInnerOrder.body rubi04_05_04_02Rule043PowerOfLinearInSecTimesCosPowerTimesQuadraticBinomialInSecRewritingAtAnyInnerOrder.resul
+      rubi04_05_04_02Rule043PowerOfLinearInSecTimesCosPowerTimesQuadraticBinomialInSecRewritingAtAnyInnerOrder.body rubi04_05_04_02Rule043PowerOfLinearInSecTimesCosPowerTimesQuadraticBinomialInSecRewritingAtAnyInnerOrder.result
       rubi04_05_04_02Rule043PowerOfLinearInSecTimesCosPowerTimesQuadraticBinomialInSecRewritingAtAnyInnerOrder.integrals := by
   intro env hcs t hF
   simp [rubi04_05_04_02Rule043PowerOfLinearInSecTimesCosPowerTimesQuadraticBinomialInSecRewritingAtAnyInnerOrder, rubi04_05_04_02Rule043PowerOfLinearInSecTimesCosPowerTimesQuadraticBinomialInSecRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
@@ -236,7 +236,7 @@ theorem rubi04_05_04_02Rule043PowerOfLinearInSecTimesCosPowerTimesQuadraticBinom
     field_simp
     ring
   have i1 : (↑M0 : 𝕜) + 2 = ((M0 + 2 : ℤ) : 𝕜) := by
-    push_cas
+    push_cast
     ring
   simp only [i1]
   simp only [K.pow_int]
@@ -247,7 +247,7 @@ theorem rubi04_05_04_02Rule043PowerOfLinearInSecTimesCosPowerTimesQuadraticBinom
   · constructorm* _ ∧ _
     all_goals
       filter_upwards [hc, h2, h3] with x c0 h2x h3x
-      firs
+      first
         | (exact K.defined_of_eq_add_int ((-M0) + (-2)) h3x (by push_cast; ring))
         | (rw [e1 x c0]; exact K.int_defined _ _ (mul_ne_zero (K.ne_zero _ _ h2x) (z1 x c0)))
   refine ⟨K.int_defined _ _ n_d, ?_⟩
@@ -304,7 +304,7 @@ def rubi04_05_04_02Rule044PowerOfLinearInCscTimesSinPowerTimesQuadraticBinomialI
 theorem rubi04_05_04_02Rule044PowerOfLinearInCscTimesSinPowerTimesQuadraticBinomialInCscRewritingAtAnyInnerOrder_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
     (fc : TrigAndExpLaws I) :
     ReductionHoldsForAllExponents I P "x" rubi04_05_04_02Rule044PowerOfLinearInCscTimesSinPowerTimesQuadraticBinomialInCscRewritingAtAnyInnerOrder.conditions
-      rubi04_05_04_02Rule044PowerOfLinearInCscTimesSinPowerTimesQuadraticBinomialInCscRewritingAtAnyInnerOrder.body rubi04_05_04_02Rule044PowerOfLinearInCscTimesSinPowerTimesQuadraticBinomialInCscRewritingAtAnyInnerOrder.resul
+      rubi04_05_04_02Rule044PowerOfLinearInCscTimesSinPowerTimesQuadraticBinomialInCscRewritingAtAnyInnerOrder.body rubi04_05_04_02Rule044PowerOfLinearInCscTimesSinPowerTimesQuadraticBinomialInCscRewritingAtAnyInnerOrder.result
       rubi04_05_04_02Rule044PowerOfLinearInCscTimesSinPowerTimesQuadraticBinomialInCscRewritingAtAnyInnerOrder.integrals := by
   intro env hcs t hF
   simp [rubi04_05_04_02Rule044PowerOfLinearInCscTimesSinPowerTimesQuadraticBinomialInCscRewritingAtAnyInnerOrder, rubi04_05_04_02Rule044PowerOfLinearInCscTimesSinPowerTimesQuadraticBinomialInCscRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
@@ -331,7 +331,7 @@ theorem rubi04_05_04_02Rule044PowerOfLinearInCscTimesSinPowerTimesQuadraticBinom
     field_simp
     ring
   have i1 : (↑M0 : 𝕜) + 2 = ((M0 + 2 : ℤ) : 𝕜) := by
-    push_cas
+    push_cast
     ring
   simp only [i1]
   simp only [K.pow_int]
@@ -342,7 +342,7 @@ theorem rubi04_05_04_02Rule044PowerOfLinearInCscTimesSinPowerTimesQuadraticBinom
   · constructorm* _ ∧ _
     all_goals
       filter_upwards [hs, h2, h3] with x s0 h2x h3x
-      firs
+      first
         | (exact K.defined_of_eq_add_int ((-M0) + (-2)) h3x (by push_cast; ring))
         | (rw [e1 x s0]; exact K.int_defined _ _ (mul_ne_zero (K.ne_zero _ _ h2x) (z2 x s0)))
   refine ⟨K.int_defined _ _ n_d, ?_⟩
