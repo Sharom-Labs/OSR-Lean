@@ -278,4 +278,65 @@ example :
   all_goals repeat' apply And.intro
   all_goals first | exact .inr ⟨0, by simp⟩ | exact ⟨1, by simp⟩
 
+/-- The written logarithm is stationary when its exponent is zero or its quadratic is constant. -/
+def rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder : CalculusRule := { rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByParts with
+  id := "integration.rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder"
+  legacyId := some "rubi:3 Logarithms/3.5 Miscellaneous logarithms:36"
+  conditions := [.or (.eq (.var "n") (.int 0)) (.eq (.var "Px1") (.int 0)),
+    .or (.eq (.var "n") (.int 0)) (.eq (.var "Px2") (.int 0))] }
+
+def rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder.heads : List HeadSemantics := []
+
+private theorem stationary_quadratic_log_holds [CharZero 𝕜] (K : PowerDerivativeLaws I P) :
+    SharedIntegralReductionHoldsForAllExponents I P "x" rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder.conditions
+      rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder.body rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder.result rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder.integrals := by
+  intro env hc t hF
+  simp [rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder, rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByParts,
+    ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
+    evalArgumentsWithPowers, assignmentWithIntegralValues, K.pow_neg_one, K.pow_two,
+    -eventually_and, -mul_inv_rev] at hc hF ⊢
+  generalize env "c" = c, env "n" = n, env "Px0" = Px0, env "Px1" = Px1, env "Px2" = Px2,
+    env "Qx0" = Qx0, env "Qx1" = Qx1, env "Qx2" = Qx2 at *
+  have hs : n = 0 ∨ (Px1 = 0 ∧ Px2 = 0) := by tauto
+  let q := fun v : 𝕜 => Px0 + Px1 * v + Px2 * v ^ 2
+  have hlog : HasDerivAt (fun v => I.ln (c * P.pow (q v) n)) 0 t := by
+    rcases hs with hn | ⟨hb, hd⟩
+    · subst n
+      simpa [pow_zero_order K] using hasDerivAt_const t (I.ln c)
+    · subst Px1 Px2
+      simpa [q] using hasDerivAt_const t (I.ln (c * P.pow Px0 n))
+  have hmul : n * (Px1 + Px2 * (2 * t)) = 0 := by
+    rcases hs with hn | ⟨hb, hd⟩ <;> simp [*]
+  refine fun Φ h1 h2 => ⟨⟨hF.mono fun v w => w.2, ?_⟩, hF.mono fun v w => w.1, ?_⟩
+  · exact hF.mono fun v w => .inl (K.ne_zero _ _ w.1.1)
+  refine ((h1.fun_mul hlog).fun_add (h2.const_mul n).fun_neg).congr_deriv ?_
+  rw [mul_zero, add_zero]
+  change (Qx0 + Qx1 * t + Qx2 * t ^ 2)⁻¹ * I.ln (c * P.pow (q t) n) +
+    -(n * (Φ "I1" t * (Px1 + Px2 * (2 * t)) * (q t)⁻¹)) =
+    I.ln (c * P.pow (q t) n) * (Qx0 + Qx1 * t + Qx2 * t ^ 2)⁻¹
+  linear_combination -(Φ "I1" t * (q t)⁻¹) * hmul
+
+theorem rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder_holds_complex :
+    rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder.HoldsForAllExponentsWithHeads rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder.heads .complex := .of_off_all_cuts (by decide) <|
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder.heads],
+    fun E _ => stationary_quadratic_log_holds ((InterpretationLaws.complexWithHeads E).pow)⟩
+
+private noncomputable def constantQuadraticLogEnv (name : String) : ℂ :=
+  if name = "Px1" ∨ name = "Px2" then 0
+  else if name = "c" then -1 else 1
+
+/-- A nonzero order at a constant negative logarithm argument lies on the stationary chart. -/
+example :
+    let E := (HeadInterpretation.ofList [] : HeadInterpretation ℂ)
+    let I := FieldInterpretation.complex.withHeadInterpretation E
+    let P := PowerExtension.complexWithHeads E
+    AllConditionsHold I P constantQuadraticLogEnv rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder.conditions ∧
+      TermIsDefined I P constantQuadraticLogEnv rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder.body := by
+  norm_num [rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder,
+    rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByParts, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers,
+    TermIsDefined, exprValue, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
+    evalArgumentsWithPowers, constantQuadraticLogEnv, FieldInterpretation.complex,
+    FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
+    Complex.cpow_one, Complex.cpow_natCast, intValue?_eq_some_iff, Complex.mem_slitPlane_iff]
+
 end OSR.Rubi

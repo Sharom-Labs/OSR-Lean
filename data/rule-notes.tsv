@@ -7185,6 +7185,17 @@
 =7184	range over ℂ: sufficient; not known to be necessary. The real partial fractions need a positive discriminant; the complex ones take the principal square root of any nonzero discriminant. Both decompositions use a nonzero quadratic coefficient.
 =7185	range: the statement has EqQ[n2, Multiply[2, n]], NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], NeQ[b, 0], NeQ[e, 0], NeQ[n, 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[n2, Multiply[2, n]]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]) and of the nonzero parameters of its pattern. Keep all release tests. The constant principal square root is defined over ℂ, but a negative discriminant makes the real residual undefined.
 =7186	range: the statement has NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], NeQ[A, 0], NeQ[B, 0], NeQ[e, 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]) and of the nonzero parameters of its pattern. Keep all release tests. The constant principal square root is defined over ℂ, but a negative discriminant makes the real residual undefined.
+=7187	strengthened: At zero outer order integrate the weight without relating the trinomial orders or factoring its base. The integrand and its domain are unchanged.
+=7188	strengthened: At zero order omit the powered factor in the residual. No relation between its inner coefficients or orders is needed; the integrand and its domain are unchanged.
+=7189	strengthened: For integral m or positive f, extract the combined scale f^m without k(m) or a relation between the other orders; the original integrand is unchanged.
+=7190	strengthened: On a positively normalized real perfect square, use the magnitude of the half-factor so the residual is valid on both signed components. The integrand does not change.
+=7191	strengthened: Combine the scale as d^m for integral m or positive d, leaving the inverse hyperbolic weight and the integrand unchanged.
+=7192	strengthened: A nonintegral real source power has a positive product base. Magnitudes split it without requiring either signed factor to be positive. The integrand is unchanged.
+=7193	strengthened: The literal explicit term and residual coefficient need only have their printed slopes on the source. This allows locally constant u(x)=2 over either field; the written residual and both reciprocals still need a value.
+=7194	strengthened: The written slope uses the composed affine function of the inverse angle. It is tested only on the literal source and retains every term of the residual, including the reciprocal root. The coefficient of the residual primitive must have derivative zero.
+=7195	strengthened: Require the displayed slope on the source, including the literal residual domain. A locally constant argument is allowed where its written heads and denominators have values.
+=7196	strengthened: The affine angle needs the written weighted slope on the source. The affine power is differentiated with the exponent extension; no nonconstancy condition is needed.
+=7197	strengthened: The explicit product, rather than each inverse function or logarithm separately, must have the written slope where the source is defined. The guard retains both residual domains.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25318,3 +25329,72 @@ integration.rubi04_05_09Rule005OneOverTrinomialInSecExpansionAsPrinted	=7185
 integration.rubi04_05_09Rule006OneOverTrinomialInCscExpansionAsPrinted	=7185
 integration.rubi04_05_09Rule025LinearInSecOverQuadraticInSecExpansionAsPrinted	=7186
 integration.rubi04_05_09Rule026LinearInCscOverQuadraticInCscExpansionAsPrinted	=7186
+integration.rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingAtZeroOrder	=7187
+integration.rubi09_03Rule048FunctionTimesTrinomialPowerRewritingAtZeroOrder	=7187
+integration.rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder	=7188
+integration.rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder	=7188
+integration.rubi07_03_06Rule034FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder	=7188
+integration.rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder	=7188
+integration.rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewritingAtZeroOrder	=7188
+integration.rubi01_02_02_01Rule005FunctionTimesBinomialPowerTimesPowerOfXPowerSumRewritingCorrectedAtZeroOrder	=7188
+integration.rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingAtZeroOrder	=7188
+integration.rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingAtZeroOrder	=7188
+integration.rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAtZeroOrder	=7188
+integration.rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingAtZeroOrder	=7188
+integration.rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingAtZeroOrder	=7188
+integration.rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingWithCombinedScale	=7189
+integration.rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingWithCombinedScale	=7189
+integration.rubi01_02_03_04Rule111XPowerTimesTwoBinomialPowersRewritingWithCombinedScale	=7189
+integration.rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingWithCombinedScale	=7189
+integration.rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithCombinedScale	=7189
+integration.rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithAbsoluteSquareFactor	=7190
+integration.rubi09_03Rule048FunctionTimesTrinomialPowerRewritingWithAbsoluteSquareFactor	=7190
+integration.rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingWithCombinedScale	=7191
+integration.rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingWithCombinedScale	=7191
+integration.rubi08_03Rule023XPowerTimesExpIntegralEiOfLinearInLogOfXPowerReductionWithUnshiftedResidual	strengthened: Integration by parts uses the unshifted monomial and retains the exponential in the residual, so no additional coordinate powers must be defined. The integrand is unchanged.
+integration.rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithPositiveSquareScale	strengthened: The square of the written monomial gives a positive scale on both components, so the factor stays separate from the source monomial and no nonintegrality test is needed. The integrand is unchanged.
+integration.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithAffineMagnitudes	=7192
+integration.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithAffineMagnitudesFunctionFactor	=7192
+integration.rubi01_02_03_03Rule056TwoBinomialPowersRewritingWithPositiveSquareScale	strengthened: The square of the written monomial gives a positive scale without an order selector or a nonzero coefficient in the normalized base. The integrand is unchanged.
+integration.rubi05_05_02Rule019ArcsecOfFunctionReductionOnComposedChart	=7193
+integration.rubi05_05_02Rule020ArccscOfFunctionReductionOnComposedChart	=7193
+integration.rubi05_05_02Rule023FunctionTimesLinearInArcsecOfFunctionByPartsOnComposedChart	=7194
+integration.rubi05_05_02Rule024FunctionTimesLinearInArccscOfFunctionByPartsOnComposedChart	=7194
+integration.rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionByPartsOnComposedChart	=7194
+integration.rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsOnComposedChart	=7194
+integration.rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionOnComposedChart	=7194
+integration.rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionOnComposedChart	=7194
+integration.rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart	=7195
+integration.rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart	=7195
+integration.rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart	=7195
+integration.rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart	=7195
+integration.rubi05_01_06Rule038ArcsinOfFunctionReductionOnComposedChart	=7195
+integration.rubi05_01_06Rule039ArccosOfFunctionReductionOnComposedChart	=7195
+integration.rubi05_01_06Rule040LinearPowerTimesLinearInArcsinOfFunctionReductionOnComposedChart	=7196
+integration.rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart	=7196
+integration.rubi05_03_07Rule073FunctionTimesLinearInArctanOfFunctionByPartsOnComposedChart	=7195
+integration.rubi05_03_07Rule074FunctionTimesLinearInArccotOfFunctionByPartsOnComposedChart	=7195
+integration.rubi05_03_07UnreleasedRule076FunctionTimesLinearInArctanOfFunctionByPartsOnComposedChart	=7195
+integration.rubi05_03_07UnreleasedRule077FunctionTimesLinearInArccotOfFunctionByPartsOnComposedChart	=7195
+integration.rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposedChart	=7197
+integration.rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposedChart	=7197
+integration.rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7197
+integration.rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7197
+integration.rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7197
+integration.rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7197
+integration.rubi05_03_07Rule069ArctanOfFunctionReductionOnComposedChart	=7195
+integration.rubi05_03_07Rule070ArccotOfFunctionReductionOnComposedChart	=7195
+integration.rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionOnComposedChart	=7196
+integration.rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart	=7196
+integration.rubi07_05_02Rule037FunctionTimesLinearInArcsechOfFunctionByPartsOnComposedChart	=7195
+integration.rubi07_05_02Rule038FunctionTimesLinearInArccschOfFunctionByPartsOnComposedChart	=7195
+integration.rubi07_05_02UnreleasedRule035FunctionTimesLinearInArcsechOfFunctionByPartsOnComposedChart	=7195
+integration.rubi07_05_02UnreleasedRule036FunctionTimesLinearInArccschOfFunctionByPartsOnComposedChart	=7195
+integration.rubi07_05_02Rule033ArcsechOfFunctionReductionOnComposedChart	=7195
+integration.rubi07_05_02Rule034ArccschOfFunctionReductionOnComposedChart	=7195
+integration.rubi07_05_02Rule035LinearPowerTimesLinearInArcsechOfFunctionReductionOnComposedChart	=7196
+integration.rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionOnComposedChart	=7196
+integration.rubi01_03_01Rule015UnsplitCardanoFactorsOnPrincipalConstants	strengthened: The two written Cardano factors are multiplied and divided by d² before the original power. A constant negative discriminant or a nonzero cube-root base on the negative axis requires no cut test. The denominators force d and the cube root to be nonzero. At a=d=e=f=m=1, b=−3, p=−1 and x=2 the discriminant is −81, both source bases are 3, and the constant principal Cardano root is nonzero.
+integration.rubi08_08Rule028DerivativeTimesLogOfFunctionTimesPolylogOfFunctionOverFunctionReductionOnComposedProductChart	strengthened: F and J are the written source and residual integrands. The residual must have a value and the explicit product has slope F+J, which is also forced by adding back any primitive of J. No nonconstancy or independent log branch guard is needed. For q=n=1, v(x)=1/2 and w(x)=−2 the source and residual both vanish, and the written explicit product is constant despite the logarithm lying on its cut.
+integration.rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingOnPrincipalSplit	strengthened: Require the literal scalar and both powered Cardano factors to be defined on the source, and the normalized product of the two powers to equal the cubic power. The nonzero common weight cancels, so the derivative forces exactly this equality. For a=d=e=f=m=1, b=−3, p=−1 and x=2, the stationary discriminant is −81 and the split uses ordinary inverses of nonzero factors. Principal constants do not need to avoid any cut.
+integration.rubi03_05Rule010LogOfQuadraticPowerOverQuadraticByPartsAtStationaryOrder	strengthened: The zero internal order and the constant quadratic give exactly the stationary powered-logarithm cases. The written inverse remains defined on the source, including at nonzero order on a constant principal cut.
