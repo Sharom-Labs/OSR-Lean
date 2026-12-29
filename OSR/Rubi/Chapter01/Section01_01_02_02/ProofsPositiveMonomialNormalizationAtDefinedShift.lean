@@ -1,0 +1,207 @@
+module
+
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules008To040
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.RealRule
+
+@[expose] public section
+noncomputable section
+
+/-! # Real monomial splits on the positive source chart -/
+
+namespace OSR.Rubi
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+private theorem positive_monomial_split {d x m k : ℝ} (hd : 0 < d) (hx : 0 < x) :
+    d ^ k * (d * x) ^ (m + -k) * (x ^ (m + -k))⁻¹ = d ^ m := by
+  rw [Real.mul_rpow hd.le hx.le, ← mul_assoc, ← Real.rpow_add hd]
+  rw [show k + (m + -k) = m by ring]
+  field_simp [ne_of_gt (Real.rpow_pos_of_pos hx (m + -k))]
+
+/-- The source forces a positive coordinate, so the split order need only be defined. -/
+def rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial : CalculusRule :=
+  { rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting with
+    id := "integration.rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial"
+    conditions := [.gt (.var "c") (.int 0),
+      .nint (.var "m"),
+      .defined (.fn "k" (.args [(.var "m")]))] }
+
+noncomputable def rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial.heads : List HeadSemantics :=
+  rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting.heads
+
+theorem rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial_holds_real :
+    rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial.HoldsForAllExponentsWithHeads
+      rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial.heads,
+    rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting.heads], fun E _ => ?_⟩
+  refine (InterpretationLaws.realWithHeads E).reduction_holds_of_factor_values (by decide) fun env hc t _ => ?_
+  simp only [rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial,
+    rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers,
+    AllIntegrandsDefined, TermIsDefined, exprValue, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left,
+    zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc ⊢
+  generalize env "c" = c, env "m" = m, env "a" = a, env "b" = b,
+    env "p" = p at *
+  generalize (FieldInterpretation.real.withHeadInterpretation E).ext.fn "k" [m] = ksplit at *
+  simp only [realWithHeads_pow_eq, realWithHeads_pow_defined_iff, true_and, and_true] at hc ⊢
+  obtain ⟨hs, horder, hk⟩ := hc
+  change 0 < c at hs
+  refine ⟨c ^ m, .of_forall fun x hF => ?_⟩
+  have hscaled := hF.1
+  have hx : 0 < x := by
+    exact (pos_iff_pos_of_mul_pos (RealRule.pos_of_not_int horder hscaled)).1 hs
+  have hdx := mul_pos hs hx
+  have hxk := ne_of_gt (Real.rpow_pos_of_pos hx (m + -ksplit))
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · try simp only [neg_mul, one_mul] at hF ⊢
+    casesm* _ ∧ _
+    repeat' apply And.intro
+    all_goals first | assumption | exact Or.inl hx
+  · repeat' apply And.intro
+    all_goals first | exact hk | exact Or.inl hs | exact Or.inl hdx | exact Or.inl hx |
+      (simpa only [neg_mul, one_mul] using hxk)
+  · simpa only [neg_mul, one_mul] using positive_monomial_split (m := m) (k := ksplit) hs hx
+  · rw [Real.mul_rpow hs.le hx.le]
+    ring
+
+
+/-- The source forces a positive coordinate, so the split order need only be defined. -/
+def rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial : CalculusRule :=
+  { rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting with
+    id := "integration.rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial"
+    conditions := [.gt (.var "c") (.int 0),
+      .nint (.var "m"),
+      .defined (.fn "k" (.args [(.var "m")]))] }
+
+noncomputable def rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial.heads : List HeadSemantics :=
+  rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting.heads
+
+theorem rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial_holds_real :
+    rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial.HoldsForAllExponentsWithHeads
+      rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial.heads,
+    rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting.heads], fun E _ => ?_⟩
+  refine (InterpretationLaws.realWithHeads E).reduction_holds_of_factor_values (by decide) fun env hc t _ => ?_
+  simp only [rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial,
+    rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers,
+    AllIntegrandsDefined, TermIsDefined, exprValue, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left,
+    zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc ⊢
+  generalize env "c" = c, env "m" = m, env "a" = a, env "b" = b,
+    env "p" = p at *
+  generalize (FieldInterpretation.real.withHeadInterpretation E).ext.fn "k" [m] = ksplit at *
+  simp only [realWithHeads_pow_eq, realWithHeads_pow_defined_iff, true_and, and_true] at hc ⊢
+  obtain ⟨hs, horder, hk⟩ := hc
+  change 0 < c at hs
+  refine ⟨c ^ m, .of_forall fun x hF => ?_⟩
+  have hscaled := hF.1
+  have hx : 0 < x := by
+    exact (pos_iff_pos_of_mul_pos (RealRule.pos_of_not_int horder hscaled)).1 hs
+  have hdx := mul_pos hs hx
+  have hxk := ne_of_gt (Real.rpow_pos_of_pos hx (m + -ksplit))
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · try simp only [neg_mul, one_mul] at hF ⊢
+    casesm* _ ∧ _
+    repeat' apply And.intro
+    all_goals first | assumption | exact Or.inl hx
+  · repeat' apply And.intro
+    all_goals first | exact hk | exact Or.inl hs | exact Or.inl hdx | exact Or.inl hx |
+      (simpa only [neg_mul, one_mul] using hxk)
+  · simpa only [neg_mul, one_mul] using positive_monomial_split (m := m) (k := ksplit) hs hx
+  · rw [Real.mul_rpow hs.le hx.le]
+    ring
+
+
+/-- The source forces a positive coordinate, so the split order need only be defined. -/
+def rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial : CalculusRule :=
+  { rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting with
+    id := "integration.rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial"
+    conditions := [.gt (.var "c") (.int 0),
+      .nint (.var "m"),
+      .defined (.fn "k" (.args [(.var "m")]))] }
+
+noncomputable def rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial.heads : List HeadSemantics :=
+  rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting.heads
+
+theorem rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial_holds_real :
+    rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial.HoldsForAllExponentsWithHeads
+      rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial.heads,
+    rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting.heads], fun E _ => ?_⟩
+  refine (InterpretationLaws.realWithHeads E).reduction_holds_of_factor_values (by decide) fun env hc t _ => ?_
+  simp only [rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial,
+    rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers,
+    AllIntegrandsDefined, TermIsDefined, exprValue, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left,
+    zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc ⊢
+  generalize env "c" = c, env "m" = m, env "a" = a, env "b" = b at *
+  generalize (FieldInterpretation.real.withHeadInterpretation E).ext.fn "k" [m] = ksplit at *
+  simp only [realWithHeads_pow_eq, realWithHeads_pow_defined_iff, true_and, and_true] at hc ⊢
+  obtain ⟨hs, horder, hk⟩ := hc
+  change 0 < c at hs
+  refine ⟨c ^ m, .of_forall fun x hF => ?_⟩
+  have hscaled := hF.1
+  have hx : 0 < x := by
+    exact (pos_iff_pos_of_mul_pos (RealRule.pos_of_not_int horder hscaled)).1 hs
+  have hdx := mul_pos hs hx
+  have hxk := ne_of_gt (Real.rpow_pos_of_pos hx (m + -ksplit))
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · try simp only [neg_mul, one_mul] at hF ⊢
+    casesm* _ ∧ _
+    repeat' apply And.intro
+    all_goals first | assumption | exact Or.inl hx
+  · repeat' apply And.intro
+    all_goals first | exact hk | exact Or.inl hs | exact Or.inl hdx | exact Or.inl hx |
+      (simpa only [neg_mul, one_mul] using hxk)
+  · simpa only [neg_mul, one_mul] using positive_monomial_split (m := m) (k := ksplit) hs hx
+  · rw [Real.mul_rpow hs.le hx.le]
+    ring
+
+/-- A nonempty source chart for the wider rule. -/
+theorem rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial_instance_real :
+    let E : HeadInterpretation ℝ := { HeadInterpretation.none with fn := fun _ _ => 1 / 2, fnDefined := fun _ _ => True }
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let env : String → ℝ := fun s => if s = "a" then 4 else if s = "c" then 4 else if s = "e" then 4 else if s = "g" then 2 else if s = "mn" then -1 else if s = "n2" then 2 else if s = "m" then 1/2 else if s = "p" then 0 else if s = "q" then 0 else if s = "r" then 0 else 1
+    (∀ c ∈ rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial.conditions, ConditionHoldsWithPowers I P env c) ∧
+      DefinedWithPowers I P (Function.update env "x" 1) rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial.body := by
+  norm_num [rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial, rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+    FieldInterpretation.real, PowerExtension.realWithHeads, PowerExtension.real, FieldInterpretation.withHeadInterpretation, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Function.update, intValue?_eq_some_iff, Real.one_rpow, Real.rpow_natCast]
+  all_goals exact one_half_ne_int
+
+/-- A nonempty source chart for the wider rule. -/
+theorem rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial_instance_real :
+    let E : HeadInterpretation ℝ := { HeadInterpretation.none with fn := fun _ _ => 1 / 2, fnDefined := fun _ _ => True }
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let env : String → ℝ := fun s => if s = "a" then 4 else if s = "c" then 4 else if s = "e" then 4 else if s = "g" then 2 else if s = "mn" then -1 else if s = "n2" then 2 else if s = "m" then 1/2 else if s = "p" then 0 else if s = "q" then 0 else if s = "r" then 0 else 1
+    (∀ c ∈ rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial.conditions, ConditionHoldsWithPowers I P env c) ∧
+      DefinedWithPowers I P (Function.update env "x" 1) rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial.body := by
+  norm_num [rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial, rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+    FieldInterpretation.real, PowerExtension.realWithHeads, PowerExtension.real, FieldInterpretation.withHeadInterpretation, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Function.update, intValue?_eq_some_iff, Real.one_rpow, Real.rpow_natCast]
+  all_goals exact one_half_ne_int
+
+/-- A nonempty source chart for the wider rule. -/
+theorem rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial_instance_real :
+    let E : HeadInterpretation ℝ := { HeadInterpretation.none with fn := fun _ _ => 1 / 2, fnDefined := fun _ _ => True }
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let env : String → ℝ := fun s => if s = "a" then 4 else if s = "c" then 4 else if s = "e" then 4 else if s = "g" then 2 else if s = "mn" then -1 else if s = "n2" then 2 else if s = "m" then 1/2 else if s = "p" then 0 else if s = "q" then 0 else if s = "r" then 0 else 1
+    (∀ c ∈ rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial.conditions, ConditionHoldsWithPowers I P env c) ∧
+      DefinedWithPowers I P (Function.update env "x" 1) rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial.body := by
+  norm_num [rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial, rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+    FieldInterpretation.real, PowerExtension.realWithHeads, PowerExtension.real, FieldInterpretation.withHeadInterpretation, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Function.update, intValue?_eq_some_iff, Real.one_rpow, Real.rpow_natCast]
+  all_goals exact one_half_ne_int
+
+end OSR.Rubi
