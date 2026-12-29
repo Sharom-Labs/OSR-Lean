@@ -59,7 +59,7 @@ private theorem rubi02_03Rule014ExpOfBinomialInLinearClosedFormWithRealGammaDoma
       HasDerivAt (fun v => evalWithPowers I P (Function.update env "x" v) rubi02_03Rule014ExpOfBinomialInLinearClosedForm.result)
         (evalWithPowers I P (Function.update env "x" t) rubi02_03Rule014ExpOfBinomialInLinearClosedForm.body) t := by
   simp [rubi02_03Rule014ExpOfBinomialInLinearClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, gc.head, gc.dom, K.pow_neg_one,
-    K.pow_two, -eventually_and] at hcs hF ⊢
+    -eventually_and] at hcs hF ⊢
   generalize env "F" = F, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n at *
   obtain ⟨hb, hd, hn, h1⟩ := hcs
   have hX := B.monomial K A hb hd hn hF.self_of_nhds.1.1 (hF.mono fun v h => h.1.2)
@@ -155,7 +155,7 @@ private theorem rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormW
       HasDerivAt (fun v => evalWithPowers I P (Function.update env "x" v) rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.result)
         (evalWithPowers I P (Function.update env "x" t) rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.body) t := by
   simp [rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, gc.head, gc.dom, K.pow_neg_one,
-    K.pow_two, -eventually_and] at hcs hF ⊢
+    -eventually_and] at hcs hF ⊢
   generalize env "e" = e, env "f" = f, env "m" = m, env "F" = F, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n at *
   obtain ⟨he, hb, hd, hf, hn, h1⟩ := hcs
   have hX := B.monomial K A hb hd hn hF.self_of_nhds.1.2.1 (hF.mono fun v h => h.1.2.2)
@@ -179,6 +179,42 @@ private theorem rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormW
     field_simp
   · simp only [mul_inv]
     ring
+
+/-- A positive integer gamma shape permits the written gamma argument on the cut. -/
+def rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormWithIntegralGammaShapeAcrossComplexCut : CalculusRule :=
+  { rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm with
+    id := "integration.rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormWithIntegralGammaShapeAcrossComplexCut"
+    offCutComplex := []
+    conditions := .int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) :: .gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0) :: rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.conditions }
+
+noncomputable def rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormWithIntegralGammaShapeAcrossComplexCut.heads : List HeadSemantics := rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.heads
+
+theorem rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormWithIntegralGammaShapeAcrossComplexCut_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormWithIntegralGammaShapeAcrossComplexCut.heads rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormWithIntegralGammaShapeAcrossComplexCut .complex := by
+  refine holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b"] (by decide)
+    ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormWithIntegralGammaShapeAcrossComplexCut.heads, rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.heads, Heads.incompleteGamma],
+      fun E hE env hc t hF => ?_⟩
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have A := PowerAlgebraLaws.complex_with_heads E
+  have B := ExponentialBaseLaws.complex E
+  have gc := Section08_06.IncompleteGammaDerivativeLaws.complex (show E.Admits HeadSemantics.complex [Heads.incompleteGamma] from hE)
+  have hc₀ : ∀ c ∈ rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.conditions, ConditionHoldsWithPowers I P env c :=
+    fun c hm => hc c (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hm))
+  refine rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormWithRealGammaDomain_local K A (TrigAndExpLaws.complexWithHeads E) B gc
+    (Section08_06.IncompleteGammaPowerLaws.complex E) env hc₀ t ?_
+  simp [rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormWithIntegralGammaShapeAcrossComplexCut, rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm, ConditionHoldsWithPowers, DefinedWithPowers,
+    evalWithPowers, K.pow_neg_one, -eventually_and] at hc hF ⊢
+  obtain ⟨⟨_, k, hk⟩, ⟨_, hpos⟩, -, hb, hd, -, hn, h1⟩ := hc
+  have hs : (env "m" + 1) * (env "n")⁻¹ = (k : ℂ) := (I.toInt?_eq _ _).1 hk
+  have hkpos : (0 : ℂ).re < (k : ℂ).re := by rw [← hs]; exact hpos.2.2
+  have H := B.monomial K A hb hd hn hF.self_of_nhds.2.1 (hF.mono fun _ h => h.2.2)
+  have hL := B.ln_ne _ H.1 h1
+  refine hF.mono fun v h => ⟨h, ⟨h.2.1, H.1⟩, ?_⟩
+  rw [hs]
+  exact ⟨.inr ⟨neg_ne_zero.mpr (mul_ne_zero (mul_ne_zero hb (A.ne_zero _ _ h.2.1)) hL), k, rfl⟩,
+    mem_incompleteGammaDomain_of_pos_int k hkpos _⟩
 
 end
 
