@@ -7,8 +7,8 @@
 Everything comes from generated data: the status inventory (`site/data.json`,
 written by `just status`), the rule lists in `data/`, the layout
 (`data/layout-v2.tsv`, or the provisional one `layout.derive` computes), and
-the claims file. Nothing here is maintained by hand; run `just work` after
-`just status`.
+the claims file. Condition work also uses the current range table and
+maintainer reservations. Run `just work` after `just status`.
 
 A unit is one `Proofs<k>` module: at most 25 rules, one owner at a time. For
 each open rule a unit page gives its statement, what is open, and signals of
@@ -38,6 +38,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import claims as claims_mod  # noqa: E402
+import condition_work  # noqa: E402
 import fullform as ff  # noqa: E402
 import layout as layout_mod  # noqa: E402
 import rule_names  # noqa: E402
@@ -45,6 +46,7 @@ import scratch as scratch_mod  # noqa: E402
 
 ROOT = layout_mod.ROOT
 REPO = "https://github.com/Sharom-Labs/OSR-Lean"
+CONDITIONS_GUIDE = f"{REPO}/blob/main/CONTRIBUTING.md#make-a-condition-exact"
 GUIDE = f"{REPO}/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn"
 OPEN = claims_mod.OPEN
 PROVED = {"p", "pv"}
@@ -142,8 +144,10 @@ def best_theorem(row: dict, domain: str) -> str:
     return ""
 
 
-def build(status: dict, placements: dict, claims: dict[str, claims_mod.Claim]) -> dict:
+def build(status: dict, placements: dict, claims: dict[str, claims_mod.Claim],
+          ranges=None, reservations=frozenset()) -> dict:
     rules = read_rules()
+    reserved = condition_work.reserved_units(status, placements, reservations)
     secs = status["sections"]
     proved_by_chapter: dict[int, list[tuple[dict, dict, Rule]]] = collections.defaultdict(list)
     for row in status["rows"]:
@@ -189,6 +193,7 @@ def build(status: dict, placements: dict, claims: dict[str, claims_mod.Claim]) -
                 "similarity": round(best, 2),
             }
         item = {
+            "kind": "proof",
             "rule": f"{sec['num']} #{row['n']}",
             "numbering": layout_mod.KIND_NAMES.get(row.get("k", "r"), "release"),
             "id": place.id,
@@ -214,10 +219,20 @@ def build(status: dict, placements: dict, claims: dict[str, claims_mod.Claim]) -
             "unit": place.unit, "path": place.path, "section": sec["num"], "title": sec["title"],
             "chapter": sec["ch"], "provisional": place.provisional, "items": []})
         u["items"].append(item)
+    for place, sec, item in condition_work.review_items(
+            status, placements, lambda row, sec: rules.get(locator(sec, row), Rule()),
+            similarity, ranges or {}):
+        u = units.setdefault(place.unit, {
+            "unit": place.unit, "path": place.path, "section": sec["num"], "title": sec["title"],
+            "chapter": sec["ch"], "provisional": place.provisional, "items": []})
+        u["items"].append(item)
+    for unit in reserved:
+        units.pop(unit, None)
     for u in units.values():
         u["items"].sort(key=lambda i: (i["score"], i["rule"]))
         c = claims.get(u["unit"])
         u["claimed_by"] = c.handle if c else ""
+        u["kinds"] = dict(collections.Counter(i["kind"] for i in u["items"]))
         u["counts"] = dict(collections.Counter(i["difficulty"] for i in u["items"]))
     return {"commit": status["meta"].get("commit", ""), "units": dict(sorted(units.items()))}
 
@@ -231,6 +246,10 @@ def good_first(data: dict, limit: int = 60, per_unit: int = 2) -> list[dict]:
             continue
         for i in u["items"]:
             sim = (i["similar"] or {}).get("similarity", 0)
+            if i.get("kind") == "condition":
+                if i["difficulty"] == "easy" and sim >= 0.6:
+                    pool.append((i["score"] + (0.05 if i["domain"] == "complex" else 0), -sim, u["unit"], i))
+                continue
             if i["difficulty"] == "easy" and "R" in i["open"] and sim >= 0.6 \
                     and i["status"]["R"] != LABELS["x"] and not i["placeholder_result"] \
                     and "heuristic:" not in i["finding"] and not i["special_functions"] \
@@ -249,6 +268,8 @@ def good_first(data: dict, limit: int = 60, per_unit: int = 2) -> list[dict]:
 
 
 def md_rule(i: dict) -> str:
+    if i.get("kind") == "condition":
+        return md_condition(i)
     lines = [f"### {i['rule']} `{i['declaration'].rsplit('.', 1)[-1]}` ({i['difficulty']})", ""]
     lines.append(f"- Open: {', '.join({'R': 'ℝ', 'C': 'ℂ'}[d] for d in i['open'])}; "
                  f"ℝ {i['status']['R']}, ℂ {i['status']['C']}. Task: {i['task']}.")
@@ -276,28 +297,48 @@ def md_rule(i: dict) -> str:
     return "\n".join(lines)
 
 
+def md_condition(i: dict) -> str:
+    lines = [f"### {i['rule']} ({i['numbering']}), {i['domain']} — {i['task']} ({i['difficulty']})", "",
+             f"- Rule: `{i['id']}`. Current proof: `{i['current_proof']}`.",
+             "- Review: " + "; ".join(f"`{c}`" for c in i["conditions_under_review"]) + ".",
+             f"- Done: {i['done']}"]
+    if i["range_hint"]:
+        lines.append(f"- Range note: {i['range_hint']}")
+    if ex := i["similar"]:
+        lines.append(f"- Closest exact range: {ex['rule']}, `{ex['theorem']}` in `{ex['module']}`"
+                     + (" (same family)." if ex["same_family"] else f" (similarity {ex['similarity']})."))
+        if ex["range_reason"]:
+            lines.append(f"  Reason: {ex['range_reason']}")
+    lines += ["", "```", f"pattern:    {i['pattern']}", f"Rubi tests: {i['conditions']}",
+              f"result:     {i['result']}", "```", ""]
+    return "\n".join(lines)
+
+
 def write(data: dict, first: list[dict], out: Path) -> None:
     (out / "units").mkdir(parents=True, exist_ok=True)
     (out / "work.json").write_text(json.dumps({**data, "good_first": first}, ensure_ascii=False, indent=1))
     rows = ["# Work board", "", f"Generated from the status at `{data['commit']}`. "
             "One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: "
             f"[CONTRIBUTING.md]({REPO}/blob/main/CONTRIBUTING.md#claim-a-unit).", "",
-            "| Unit | Section | Open rules | Easy / medium / hard | Claimed by |", "|---|---|---|---|---|"]
+            "[Good first proofs and condition reviews](good-first-proofs.md)", "",
+            "| Unit | Section | Prove a rule | Make the condition exact | Easy / medium / hard | Claimed by |",
+            "|---|---|---|---|---|---|"]
     for u in data["units"].values():
         c = u["counts"]
-        rows.append(f"| [{u['unit']}](units/{u['unit']}.md) | {u['section']} {u['title']} | {len(u['items'])} | "
+        rows.append(f"| [{u['unit']}](units/{u['unit']}.md) | {u['section']} {u['title']} | {u['kinds'].get('proof', 0)} | "
+                    f"{u['kinds'].get('condition', 0)} | "
                     f"{c.get('easy', 0)} / {c.get('medium', 0)} / {c.get('hard', 0)} | {u['claimed_by'] or 'open'} |")
     (out / "index.md").write_text("\n".join(rows) + "\n")
     for u in data["units"].values():
         head = [f"# {u['unit']}: {u['section']} {u['title']}", "",
                 f"File: `{u['path']}`. Claimed by: {u['claimed_by'] or 'nobody (open)'}.",
-                f"Worked example: [CONTRIBUTING.md]({GUIDE}).", ""]
+                f"Worked examples: [prove a rule]({GUIDE}) or [make a condition exact]({CONDITIONS_GUIDE}).", ""]
         if u["provisional"]:
             head += ["Layout provisional: computed before core v2 wrote `data/layout-v2.tsv`.", ""]
-        head += [f"{len(u['items'])} open rules, easiest first.", ""]
+        head += [f"{len(u['items'])} open tasks, easiest first.", ""]
         (out / "units" / f"{u['unit']}.md").write_text("\n".join(head) + "\n".join(md_rule(i) for i in u["items"]))
     lines = ["# Good first proofs", "",
-             "Easy rules over ℝ in unclaimed units, each with a close proved rule to copy from. "
+             "Easy proofs and condition reviews in unclaimed units, each with a close example. "
              "Claim the unit (the whole file) first; at most two picks per unit.", ""]
     for i in first:
         lines.append(f"## [{i['unit']}](units/{i['unit']}.md)\n")
@@ -310,19 +351,20 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--status", type=Path, default=ROOT / "site" / "data.json")
     ap.add_argument("--layout", type=Path, default=layout_mod.LAYOUT)
     ap.add_argument("--claims", type=Path, default=ROOT / "data" / "claims.tsv")
+    ap.add_argument("--ranges", type=Path, default=ROOT / "data" / "condition-ranges.tsv")
+    ap.add_argument("--condition-holds", type=Path, default=ROOT / "data" / "condition-work-holds.tsv")
     ap.add_argument("--out", type=Path, default=ROOT / "generated" / "work")
     args = ap.parse_args(argv)
     status = json.loads(args.status.read_text())
     placements = layout_mod.load(status, args.layout)
     claims = claims_mod.read(args.claims) if args.claims.exists() else {}
-    data = build(status, placements, claims)
+    holds = condition_work.read_holds(args.condition_holds)
+    data = build(status, placements, claims, condition_work.ranges(args.ranges), holds)
     first = good_first(data)
     write(data, first, args.out)
-    n = sum(len(u["items"]) for u in data["units"].values())
-    print(f"work lists: {len(data['units'])} units, {n} open rules, {len(first)} good first proofs -> {args.out}")
-    if not n and not any(OPEN & {row["R"], row["C"]} for row in status["rows"]):
-        print(f"No open rules in {args.status}. For a local variant, choose a rule in "
-              f"{args.layout} and run `just scratch RULE_ID real fractional`.")
+    totals = collections.Counter(i["kind"] for u in data["units"].values() for i in u["items"])
+    print(f"work lists: {len(data['units'])} units, {totals['proof']} open proofs, "
+          f"{totals['condition']} condition reviews, {len(first)} good first tasks -> {args.out}")
     return 0
 
 

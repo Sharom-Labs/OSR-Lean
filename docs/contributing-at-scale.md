@@ -77,6 +77,8 @@ lists in `data/`, the layout, and the claims. It writes:
 
 - `index.md`: the work board, one row per unit, with its open rules, their
   difficulty, and its holder;
+- condition reviews: the rule and domain, current guard, exact example,
+  and what counts as done; the same claim reserves the proof unit;
 - `units/<unit>.md`: each open rule's statement (pattern, conditions, and
   result), its open domains, the task, its exponent signal, its residual
   integrals and special functions, its first finding, the most similar

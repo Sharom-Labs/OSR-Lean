@@ -38,10 +38,8 @@ just work
 also limits the Loial builds started by the checks below.
 
 Open `generated/work/good-first-proofs.md` and pick an unclaimed unit.
-If `just work` reports zero open units, there are no ordinary proofs to pick
-from that snapshot. To practice locally, choose an unheld unit from
-`data/layout-v2.tsv` and try a small variant of one of its rules; this does not
-reserve the unit. Check `data/claims.tsv` for the unit name (without `OSR.Rubi.`).
+When the ordinary proofs are complete, choose a “make the condition exact”
+entry instead. For a local trial, pick an unheld unit without reserving it.
 
 Build the unit's file. The first build installs the pinned Loial.
 `loial.toml` sets `strict = true`: a build rejects incomplete proofs and
@@ -271,6 +269,32 @@ A proof of the wrong statement is worse than no proof. These are hard rules:
 - Don't raise `maxHeartbeats` above 400000, and don't set `maxRecDepth`. A
   proof that needs more is too slow for everyone who builds the library;
   split it instead.
+
+## Make a condition exact
+
+Run `just work`. Pick a domain on the board and use the same claim form and
+current unit name as for an ordinary proof. The claim covers the whole file,
+not just one domain; use the name from the board if an old unit was split. The page names the guard, current proof, Rubi tests, and closest
+solved example. Compare the **written** integrand and result; leave the parent
+alone. Prove the formula with a weaker guard, or show exactly why it fails
+without the guard. A counterexample must use parameters satisfying Rubi's tests
+and say what the widest proved variant covers. One sample is not an exact range.
+
+**Example: §5.1.2 #4 over ℝ.** Open the `ProofsRule004PowerOfLinearInArccosOverXSubstitution`
+unit. Compare the exact arcsin neighbour (#3). The guard is `c ≠ 0`. The
+written residual contains `tan(y)` at `y = arccos(c*x)`. With `c = 0`,
+`y = π/2` and `cos(y) = 0`, so that residual is undefined for *every* source
+point, not just a sample. For example, `a = b = n = x = 1`, `c = 0` meets the
+written tests and the source is nonzero and defined near `x = 1`. Prove the
+residual obstruction in the unit with `Real.arccos_zero` and
+`Real.cos_pi_div_two`. The existing `_holds_real` proof already covers the
+remaining `c ≠ 0` range. There is no wider variant of the written result.
+Run the checks below for that unit and report both parts of the argument.
+
+A claim does not allow edits to `data/condition-ranges.tsv` or existing notes.
+Give the updated verdict and reason in the hand-in for the maintainer to record
+in the `*` row for that domain and regenerate the note. The example's real
+verdict is `exact`; the complex verdict is separate.
 
 ## Definition of done
 

@@ -62,6 +62,17 @@ theorem rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution_holds_complex 
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution.heads], fun E _ => rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (InverseFunctionValueLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
     nonzeroDerivativeMapsAreOpen_complex⟩
 
+/-- If `c = 0`, the written substitution lands at `π / 2`. Its residual
+contains an undefined tangent there, independently of the power or source point. -/
+theorem rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution_residual_undefined_of_zero_scale_real
+    (env : String → ℝ) (x : ℝ) (hc : env "c" = 0) :
+    ¬ DefinedWithPowers .real PowerExtension.real
+      (Function.update env "x" (substitutedValueAtWithPowers .real PowerExtension.real env
+        rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution.substs "x" "I1" x))
+      (rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution.integrals[0]!).2 := by
+  simp [rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution, substitutedValueAtWithPowers,
+    DefinedWithPowers, evalWithPowers, FieldInterpretation.real, hc, Real.arccos_zero, Real.cos_pi_div_two]
+
 end
 
 end OSR.Rubi
