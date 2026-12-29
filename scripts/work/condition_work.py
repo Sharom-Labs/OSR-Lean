@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import collections
 import csv
-from functools import cache
 import re
+from functools import cache
 from pathlib import Path
 
 KINDS = {"r": "release", "o": "4.16.1", "l": "later list"}
@@ -93,12 +93,10 @@ def review_items(status, placements, rule_at, similarity, range_rows, root):
         sec = sections[row["s"]]
         source = rule_at(row, sec)
         prooftable = {}
-        family_ids = set()
         for rec in row.get("recs", []):
             rid = "integration." + rec["id"]
             if rid not in placements or rec.get("xc"):
                 continue
-            family_ids.add(rid)
             for d in DOMAINS:
                 if rec.get(d) not in PROVED or not rec.get("t" + d) or d in rec.get("xd", ""):
                     continue
@@ -106,9 +104,6 @@ def review_items(status, placements, rule_at, similarity, range_rows, root):
                 key = (rid, d)
                 if key not in prooftable or rec.get("ext"):
                     prooftable[key] = (p, rec["t" + d])
-        if not family_ids:
-            continue
-        base = min(family_ids, key=lambda rid: (len(rid), rid))
         for d, domain in DOMAINS.items():
             col = "RC".index(d)
             extra = row.get("e", {}).get(d, "")
@@ -129,9 +124,6 @@ def review_items(status, placements, rule_at, similarity, range_rows, root):
                 exact[d, sec["num"]].append(entry)
                 by_family[d, entry[1]].append(entry)
                 all_exact[d].append(entry)
-            # An exact variant does not establish the range of the family.
-            if any(p.id == base for p, _ in exact_proofs):
-                continue
             candidates = [(p, t) for p, t in proofs if range_of(p).startswith("sufficient")]
             if not candidates and extra:
                 candidates = proofs
