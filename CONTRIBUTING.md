@@ -128,26 +128,10 @@ other contributors' open work would conflict.
 
 ## Imports: write, run, done
 
-Write the proof, then let a script write the import list:
-
-```bash
-just fix-imports                                  # the files that you changed
-just fix-imports OSR/Rubi/Chapter07/Section07_01_01/ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean   # or the ones you name
-```
-
-It finds out what the file uses, adds what is missing, removes what is not used, sorts the list, and
-has Lean check the file with it. An import is `public` if a statement or a definition needs it, and a
-plain `import` if only proofs do: then a change there rebuilds your file and nothing that imports it.
-
-To have the whole library in view while you write, start with `just fix-imports --draft FILE`. When
-the proof is done, `just fix-imports FILE` replaces that by the few imports that it uses. A name that
-the library doesn't have comes back with similar ones and their files.
-
-If the file is built and you only want unused imports gone, `just fix-imports --no-check FILE` answers
-at once and leaves the check of the new header to your next build.
-
-If Lean needs an import for a reason that the script can't see, it writes `-- shake: keep` behind it.
-You can do the same, and that import stays. `just check-mine` tells you when a header needs a new run.
+After the proof works, run `just fix-imports FILE` on its unit file.
+It writes the imports and checks the new header. An import is `public` if
+an exported statement or definition needs it. If Lean needs an import for
+another reason, `-- shake: keep` tells the tool to keep it.
 
 ## Names
 
@@ -210,7 +194,7 @@ The work list says which for each rule. A `HoldsForIntegerExponentsWithHeads` pr
 
 ## Worked example: Rubi 7.1.1, (a+b arcsinh(c x))^n
 
-Section 7.1.1 has three rules, so its unit is the whole section,
+The main proofs for section 7.1.1 live in the unit
 `Chapter07.Section07_01_01.ProofsRules001To003OfPowerOfLinearInArcsinhByReduction` (file `OSR/Rubi/Chapter07/Section07_01_01/ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean`).
 
 **The rule.** Rule 1 reads `∫(a + b arcsinh(c x))^n dx = x (a + b
@@ -293,9 +277,10 @@ A proof of the wrong statement is worse than no proof. These are hard rules:
 
 ## Definition of done
 
-Run these from the checkout root, with the unit path in `FILE`:
+Run these from the checkout root, replacing the example unit path with yours:
 
 ```bash
+FILE=OSR/Rubi/Chapter07/Section07_01_01/ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean
 just fix-imports "$FILE"
 just check-file "$FILE" --resident
 just check-mine origin/main
@@ -311,7 +296,9 @@ names your theorem. If not, compare its name, type, and file with the layout row
 If the instance search misses your rule, check its conditions first. A real
 witness must satisfy the conditions at parameters and a point where the
 integrand is defined and nonzero. See [settled instances](data/README.md#settled-instances)
-for a witness the search cannot find. The search is not a proof.
+for a witness the search cannot find. Ask for a separate data review if one
+is needed: the claim scope is for proof files and variant rows. The search
+is not a proof.
 
 For a pull request, commit the proof and run `just scope YOUR_HANDLE origin/main`.
 It needs a real claim; skip it for local practice. Report the before and after

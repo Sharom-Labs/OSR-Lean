@@ -99,16 +99,9 @@ catalogue also gains three integer-exponent order-free variants of RUBI 1.1.3.4
 
 ## Example
 
-The Pythagorean identity is data:
-
-```lean
-def pythagorean : Rule where
-  id := "trigonometry.pythagorean"
-  vars := ["x"]
-  lhs := add (sq (sin x)) (sq (cos x))
-  rhs := .int 1
-  ...
-```
+[`OSR/Trigonometry.lean`](OSR/Trigonometry.lean) states the Pythagorean
+identity as a `Rule`, with a left-hand expression `sin²(x) + cos²(x)` and a
+right-hand expression `1`.
 
 Its proof reuses Mathlib, stated over the rule's own interpretation:
 
@@ -127,7 +120,10 @@ Rewriting is verified as well: the reference engine `OSR.normalize`
 value (`OSR.normalize_sound`), for every Trigonometry profile over ℝ and ℂ.
 Its runs are exported as conformance cases that other engines must reproduce.
 
-## Usage
+## Library commands
+
+For a single proof, use the [contributor checks](CONTRIBUTING.md#definition-of-done).
+The commands below are for working with the library as a whole.
 
 Requires [elan](https://github.com/leanprover/elan) and
 [just](https://github.com/casey/just); [Rust](https://rustup.rs) for `just build`, which installs
