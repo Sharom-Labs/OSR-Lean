@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_07.ProofsRules001To017OfPolynomialAndQuadraticPowerByRewriting
 import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.PowerSplit
+import OSR.Toolkit.RealArbitraryScaleSplit
 
 @[expose] public section
 

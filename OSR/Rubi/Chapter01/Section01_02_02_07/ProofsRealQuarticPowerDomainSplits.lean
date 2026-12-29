@@ -3,7 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_07.StatedRules029To055AndUnreleasedRules041To042AndVersion4_16Rules002To004
 import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.PowerSplit
+import OSR.Toolkit.RealArbitraryScaleSplit
 
 @[expose] public section
 
