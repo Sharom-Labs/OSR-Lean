@@ -3,7 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules065To103OfXPowerWithFurtherReductions
 import OSR.Toolkit.AssumedExpansions
-import OSR.Toolkit.MonomialPower
+import OSR.Toolkit.ReciprocalTrinomial
 
 @[expose] public section
 noncomputable section
@@ -29,22 +29,6 @@ def rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWi
   conditions := [.eq (.var "mn") (.app2 .mul (.int (-1)) (.var "n")),
     .eq (.var "mn2") (.app2 .mul (.int 2) (.var "mn"))] }
 
-private theorem reciprocal_at {a b c y p : ℝ} (hy : y ≠ 0)
-    (h : PowerExtension.real.powDefined (a + b * y⁻¹ + c * (y⁻¹)^2) p) :
-    PowerExtension.real.powDefined (c + b * y + a * y^2) p ∧
-      (y^2) ^ (-p) * (c + b * y + a * y^2) ^ p = (a + b * y⁻¹ + c * (y⁻¹)^2) ^ p := by
-  have hpos := sq_pos_of_ne_zero hy
-  have e : a + b * y⁻¹ + c * (y⁻¹)^2 = (y^2)⁻¹ * (c + b * y + a * y^2) := by field_simp; ring
-  rw [e] at h ⊢
-  have hp := inv_pos.mpr hpos
-  have h' : PowerExtension.real.powDefined (c + b * y + a * y^2) p :=
-    h.imp (pos_of_mul_pos_right · hp.le) (fun h => ⟨right_ne_zero_of_mul h.1, h.2⟩)
-  refine ⟨h', ?_⟩
-  have eqp := ((MonomialLaws.realWithHeads HeadInterpretation.none).mul
-    (u := (y^2)⁻¹) (v := c + b * y + a * y^2) (p := p) ⟨.inl hp, rfl⟩ ⟨h', rfl⟩).2
-  change ((y^2)⁻¹ * (c + b * y + a * y^2)) ^ p = ((y^2)⁻¹) ^ p * (c + b * y + a * y^2) ^ p at eqp
-  rw [eqp, Real.inv_rpow hpos.le, Real.rpow_neg hpos.le]
-
 theorem rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithPositiveSquareScale_holds_real :
     rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithPositiveSquareScale.HoldsForAllExponents .real := by
   refine reductionHoldsForAllExponents_of_eventually_same_value (by decide) fun env hc t hF => ?_
@@ -64,7 +48,7 @@ theorem rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewriti
   have hsq : x ^ env "mn2" = ((x ^ env "n")⁻¹)^2 := by rw [hc.2, mul_comm (2 : ℝ), hxy, hneg, zpow_ofNat]
   rw [hneg, hsq] at h
   have hny := (PowerAlgebraLaws.real.ne_zero x (env "n") h.1.2.1)
-  have hh := reciprocal_at hny h.2.2
+  have hh := real_reciprocal_trinomial_at hny h.2.2
   simp [rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithPositiveSquareScale,
     rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewriting, DefinedWithPowers, evalWithPowers,
     PowerExtension.real, hneg, hsq, h.1]
