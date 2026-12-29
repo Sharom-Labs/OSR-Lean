@@ -44,7 +44,7 @@ private theorem real_arctanh_normalized_power {E : HeadInterpretation ℝ} {u v 
   conv_lhs => rw [show u^j = c^j * v^j by rw [he, mul_zpow]]
   field_simp [zpow_ne_zero j ck, zpow_ne_zero j hv.ne', (Real.rpow_pos_of_pos hv p).ne']
 
-private theorem normalized_defined_split {E : HeadInterpretation ℝ} {u v c p k : ℝ}
+theorem real_normalized_defined_split {E : HeadInterpretation ℝ} {u v c p k : ℝ}
     (he : u = c * v) (hv : 0 < v) (hU : (PowerExtension.realWithHeads E).powDefined u p)
     (hk : (∃ j : ℤ, k = j) ∨ 0 < c) :
     (PowerExtension.realWithHeads E).powDefined c k ∧
@@ -94,7 +94,7 @@ theorem rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewritingWithD
     linear_combination x^2 * hbalance
   have u0 := L.pow.ne_zero _ _ hU
   have c0 : env "c" ≠ 0 := fun h => u0 (by rw [e0, h, zero_mul])
-  obtain ⟨hC, hU', hPow⟩ := normalized_defined_split (E := E) e0 hv hU hk
+  obtain ⟨hC, hU', hPow⟩ := real_normalized_defined_split (E := E) e0 hv hU hk
   have hV : P.powDefined (1 + -1 * env "a"^2 * x^2) (env "p") := .inl hv
   have hV' : P.powDefined (1 + -1 * env "a"^2 * x^2) (env "p" + -1 * k) := .inl hv
   dsimp [k] at hC hU' hV' hPow
@@ -140,7 +140,7 @@ theorem rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRew
     linear_combination x^2 * hbalance
   have u0 := L.pow.ne_zero _ _ hU
   have c0 : env "c" ≠ 0 := fun h => u0 (by rw [e0, h, zero_mul])
-  obtain ⟨hC, hU', hPow⟩ := normalized_defined_split (E := E) e0 hv hU hk
+  obtain ⟨hC, hU', hPow⟩ := real_normalized_defined_split (E := E) e0 hv hU hk
   have hV : P.powDefined (1 + -1 * env "a"^2 * x^2) (env "p") := .inl hv
   have hV' : P.powDefined (1 + -1 * env "a"^2 * x^2) (env "p" + -1 * k) := .inl hv
   dsimp [k] at hC hU' hV' hPow
@@ -186,7 +186,7 @@ theorem rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhR
     linear_combination x^2 * hbalance
   have u0 := L.pow.ne_zero _ _ hU
   have c0 : env "c" ≠ 0 := fun h => u0 (by rw [e0, h, zero_mul])
-  obtain ⟨hC, hU', hPow⟩ := normalized_defined_split (E := E) e0 hv hU hk
+  obtain ⟨hC, hU', hPow⟩ := real_normalized_defined_split (E := E) e0 hv hU hk
   have hV : P.powDefined (1 + -1 * env "a"^2 * x^2) (env "p") := .inl hv
   have hV' : P.powDefined (1 + -1 * env "a"^2 * x^2) (env "p" + -1 * k) := .inl hv
   dsimp [k] at hC hU' hV' hPow
@@ -241,7 +241,7 @@ theorem rubi07_03_06Rule034FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhR
   have ⟨ha, hb⟩ := (real_arctanh_defined_iff _).1 hA
   have hneg : 0 < 1 + -(a * x) := by linarith
   have hpos : 0 < 1 + a * x := by linarith
-  obtain ⟨hC, hT', H⟩ := normalized_defined_split (E := E)
+  obtain ⟨hC, hT', H⟩ := real_normalized_defined_split (E := E)
     (show c + d * x ^ 2 = c * ((1 + -(a * x)) * (1 + a * x)) by rw [ev, mul_assoc])
     (mul_pos hneg hpos) hT qk'
   have hU' : P.powDefined (1 + -(a * x)) (p + -1 * k) := .inl hneg
