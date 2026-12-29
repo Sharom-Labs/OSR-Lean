@@ -543,11 +543,9 @@ one name, which is also its id after `integration.`.
   name, old module, new module) for every declaration. It fails on any
   collision; a first dry run found 80 collisions, all from id qualifiers not
   yet in the table.
-- `scripts/rename_v2/references.lean` elaborates each module and emits every
-  resolved constant reference with its position, from the info trees.
-  Renaming works on **resolved references**, not text, so short names under
-  `open`/`namespace`, and the ``` ``name ``` and `` `name `` literals in
-  catalogue entries, are all found.
+- `scripts/rename_v2/layout_apply/references.py` uses resolved references
+  from Lean's `.ilean` files, not text matching. This finds short names under
+  `open` and `namespace` as well as declaration-name literals.
 - `scripts/rename_v2/apply.py` moves each declaration by its
   `DeclarationRanges`, rewrites references, computes each new module's
   imports from the constants it uses (this is also the import narrowing),
