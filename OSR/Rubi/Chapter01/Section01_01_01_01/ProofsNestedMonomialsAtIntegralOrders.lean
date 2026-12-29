@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedLocallyConstantFactor
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To038WithFunctionFactor
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ConstantFactor
@@ -41,7 +40,7 @@ private theorem two_nested_monomials_hold (E : HeadInterpretation ℂ) :
   · intro env hc t hF
     simp only [rubi01_01_01_01Rule039FunctionTimesTwoXPowersRewritingAtIntegralOrders,
       rubi01_01_01_01Rule039FunctionTimesTwoXPowersRewriting] at hc hF ⊢
-    simp only [AllIntegrandsDefined] 
+    simp only [AllIntegrandsDefined]
     slope_values [rubi01_01_01_01Rule039FunctionTimesTwoXPowersRewriting] at hc hF ⊢
     have ht : t ≠ 0 := L.pow.ne_zero _ _ hF.1.2.1
     have ha : env "a" ≠ 0 := fun h => L.pow.ne_zero _ _ hF.1.2.2 (by simp [h])
