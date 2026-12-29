@@ -1,7 +1,9 @@
 module
 
-public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.LocallyConstantMonomials
+public import OSR.Toolkit.PositiveFactor
+public import OSR.Toolkit.PowerIdentities
+import OSR.Toolkit.LocalSubstitution
 
 @[expose] public section
 
@@ -52,5 +54,38 @@ theorem integral_scaled_reciprocal_binomial {𝕜 : Type} [RCLike 𝕜]
       _ = e ^ j := by rw [← zpow_add₀ he]; congr 1; omega
   · generalize hv : 1 + d * P.pow x (-1*r) * e⁻¹ = v at eu ⊢
     rw [aq.2, L.pow.pow_int, L.pow.pow_int, L.pow.pow_int, eu, mul_zpow, mul_zpow, mul_assoc]
+
+/-- Clearing a reciprocal binomial at integral outer order splits the scale at the combined
+order. The inner order need not be integral: reciprocal powers share their source domain. -/
+theorem scaled_reciprocal_binomial {𝕜 : Type} [RCLike 𝕜]
+    {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
+    (J : PowerIdentities I P) (Z : PositiveFactor I P) {v d m n a b : 𝕜} (k : ℤ)
+    (hm : P.powDefined (d * v) m) (hn : P.powDefined v⁻¹ n)
+    (ha : a + b * P.pow v⁻¹ n ≠ 0) (hs : (∃ j : ℤ, n * k = j) ∨ I.lt 0 d) :
+    let q := n * (k : 𝕜)
+    v ≠ 0 ∧ P.powDefined d q ∧ P.powDefined (d * v) (m - q) ∧ P.powDefined v n ∧
+      b + a * P.pow v n ≠ 0 ∧
+      P.pow d q * (P.pow (d * v) (m - q) * (b + a * P.pow v n) ^ k) =
+        P.pow (d * v) m * (a + b * P.pow v⁻¹ n) ^ k := by
+  dsimp only
+  have hw := L.pow.ne_zero _ _ hm
+  obtain ⟨d0, v0⟩ := mul_ne_zero_iff.1 hw
+  obtain ⟨hn', he⟩ := L.pow_reciprocal J hn
+  rw [inv_inv] at hn' he
+  obtain ⟨hq, hq'⟩ := L.alg.mul_int v n k hn'
+  have hq'' : P.powDefined (d * v) (n * (k : 𝕜)) := by
+    rcases hs with ⟨j, e⟩ | hd
+    · rw [e]; exact L.pow.int_defined _ _ hw
+    · exact J.mul_pos _ _ _ hd hq
+  obtain ⟨hd, hscale⟩ := L.alg.mul_base _ _ _ hs hq'' hq
+  obtain ⟨he', e'⟩ := L.alg.add _ _ _ hm (L.pow_neg_defined hq'')
+  rw [L.pow_neg hq''] at e'
+  have hb : a + b * P.pow v⁻¹ n = (b + a * P.pow v n) * P.pow v⁻¹ n := by
+    rw [he]
+    linear_combination a * (mul_inv_cancel₀ (L.pow_ne hn)).symm
+  refine ⟨v0, hd, by simpa [sub_eq_add_neg] using he', hn', left_ne_zero_of_mul (hb ▸ ha), ?_⟩
+  rw [sub_eq_add_neg, e', hscale, hq', hb, he, mul_zpow, inv_zpow]
+  field_simp [L.pow_ne hd, zpow_ne_zero k (L.pow_ne hn)]
+
 
 end OSR.Toolkit
