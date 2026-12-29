@@ -309,6 +309,17 @@ def main():
                 continue
             variants = [uid for uid in g.records if proven(records[uid], domain)]
             if not variants:
+                if a.phase == 'first' and old and old['verdict'] == UNKNOWN:
+                    detail = (f'No certified {domain} statement among: ' + ', '.join(g.records)
+                              if g.records else 'No migrated statement for this written rule in the export')
+                    d.update(status='no proved variant', blocked={detail: 1})
+                    d['passes'].append(['first', d['status'], 0, 0])
+                    store.put(g.name, domain, d)
+                    outcomes[d['status']] += 1
+                    handled += 1
+                    if a.limit and handled >= a.limit:
+                        print(handled, dict(outcomes), flush=True)
+                        return
                 continue
             if original := next((u for u in variants if unrestricted_original(u, domain, records, special)), None):
                 d.update(status='original', original=original)
