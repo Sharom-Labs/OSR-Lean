@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRule094
 import OSR.FractionalPower.PrincipalValues.ThinCuts
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.EllipticPiQuartic
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.EllipticPiFactor
@@ -139,28 +140,6 @@ private theorem principalDerivative (E : HeadInterpretation ℂ) (hE : E.Admits 
 /-- Near any point there are smaller neighborhoods on which all kernel terms
 have values and avoid their cuts. Constant kernel terms that equal `1` are
 already off cut and do not need a nonzero derivative. -/
-private theorem frequently_on_kernel_chart {A : Expr → ℂ → Prop} {f : Expr → ℂ → ℂ}
-    {es : List Expr} (h : ∀ t : ℂ, ∀ᶠ s in 𝓝[≠] t, ∀ e ∈ es,
-      (∀ᶠ v in 𝓝 s, A e v) ∧ (HasNonzeroDerivativeNear s (f e) ∨ ∀ᶠ v in 𝓝 s, f e v ∈ Complex.slitPlane))
-    (t : ℂ) : ∃ᶠ s in 𝓝 t, ∀ᶠ v in 𝓝 s, ∀ e ∈ es, A e v ∧ f e v ∈ Complex.slitPlane := by
-  induction es generalizing t with
-  | nil => exact .of_forall fun _ => .of_forall fun _ => by simp
-  | cons e es ih =>
-    have h1 := ih (fun t => (h t).mono fun s hs e he => hs e (List.mem_cons_of_mem _ he)) t
-    refine frequently_nhds_iff.2 fun U hU hUo => ?_
-    obtain ⟨s₀, hsU₀, hs₀⟩ := frequently_nhds_iff.1 h1 U hU hUo
-    have hU₀ : ∀ᶠ s in 𝓝 s₀, s ∈ U := hUo.mem_nhds hsU₀
-    obtain ⟨s, ⟨hsU, hs⟩, hp⟩ := (((hU₀.and hs₀.eventually_nhds).filter_mono nhdsWithin_le_nhds).and (h s₀)).exists
-    obtain ⟨hd, h2⟩ := hp e List.mem_cons_self
-    have h3 : ∃ᶠ q in 𝓝 s, ∀ᶠ v in 𝓝 q, f e v ∈ Complex.slitPlane :=
-      h2.elim (·.frequently_slitPlane) fun h => (eventually_eventually_nhds.2 h).frequently
-    have hU₁ : ∀ᶠ v in 𝓝 s, v ∈ U := hUo.mem_nhds hsU
-    obtain ⟨q, hq, hqU, hqs, hqd⟩ := (h3.and_eventually (hU₁.and
-      ((eventually_eventually_nhds.2 hs).and (eventually_eventually_nhds.2 hd)))).exists
-    refine ⟨q, hqU, ?_⟩
-    filter_upwards [hq, hqs, hqd] with v h4 h5 h6
-    exact List.forall_mem_cons.2 ⟨⟨h6, h4⟩, h5⟩
-
 private theorem principalCuts (E : HeadInterpretation ℂ) (env : String → ℂ)
     (hcs : ∀ c ∈ rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant.conditions,
       ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c)
@@ -248,25 +227,7 @@ theorem rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticB
   · intro env hc t hF e he
     exact False.elim (List.not_mem_nil he)
 
-private theorem sqrt_neg_four : ComplexFunctions.sqrt (-4 : ℂ) = 2 * Complex.I := by
-  rw [ComplexFunctions.sqrt, Complex.cpow_def_of_ne_zero (by norm_num : (-4 : ℂ) ≠ 0)]
-  rw [show (-4 : ℂ) = ((4 : ℝ) : ℂ) * (-1) by norm_num, Complex.log_ofReal_mul (by norm_num) (by norm_num),
-    Complex.log_neg_one, add_mul, Complex.exp_add]
-  rw [show (Real.pi : ℂ) * Complex.I * 2⁻¹ = (Real.pi : ℂ) / 2 * Complex.I by ring,
-    Complex.exp_pi_div_two_mul_I]
-  have hs := complex_sqrt_ofReal (show (0 : ℝ) ≤ 4 by norm_num)
-  have e : Real.sqrt 4 = 2 := by rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-  rw [e] at hs
-  congr 1
-  have hs' : ComplexFunctions.sqrt ((4 : ℝ) : ℂ) = 2 := by simpa using hs
-  calc
-    Complex.exp ((Real.log 4 : ℂ) * 2⁻¹) = ComplexFunctions.sqrt ((4 : ℝ) : ℂ) := by
-      rw [ComplexFunctions.sqrt, Complex.cpow_def_of_ne_zero (by norm_num : ((4 : ℝ) : ℂ) ≠ 0),
-        ← Complex.ofReal_log (by norm_num : (0 : ℝ) ≤ 4)]
-    _ = 2 := hs'
 
-/-- At `a=c=d=e=f=1`, `g=-1`, `x=0`, all four kernel terms are off cut
-although the stationary radicand is `-4`. -/
 theorem rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant_instance_complex :
     let env : String → ℂ := fun k => if k = "g" then -1 else 1
     let r := rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant
@@ -285,7 +246,7 @@ theorem rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticB
     Function.update, Complex.cpow_neg_one, Complex.cpow_two, intValue?_two_complex, intValue?_neg_one_complex,
     Complex.mem_slitPlane_iff, Complex.ext_iff, Complex.inv_re, Complex.inv_im, Complex.normSq_apply,
     Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im, complex_sqrt_eq_zero, complex_sqrt_one,
-    sqrt_neg_four, div_eq_mul_inv, hhalf, hnone]
+    complex_sqrt_neg_four, div_eq_mul_inv, hhalf, hnone]
   constructor <;> intro hr hi
   · have h := (complex_sqrt_eq_zero (2 + 2 * Complex.I)).1 (Complex.ext (by simp [hr]) (by simp [hi]))
     have hr' := congrArg Complex.re h
