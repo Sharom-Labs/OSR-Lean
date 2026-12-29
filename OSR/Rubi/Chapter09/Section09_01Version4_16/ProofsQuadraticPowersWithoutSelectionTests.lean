@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_01Version4_16.StatedVersion4_16Rules009To027
 public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.RealWrittenSquareFactor
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter09.Section09_01Version4_16.ProofsVersion4_16Rules009To027ByRewriting -- shake: keep (proof discovery)
@@ -120,5 +121,27 @@ theorem rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithoutSq
 theorem rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithoutSquareSelectionTests_holds_real : rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithoutSquareSelectionTests.HoldsForAllExponents .real := rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithoutSquareSelectionTests_holds_of_laws InterpretationLaws.real
 
 theorem rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithoutSquareSelectionTests_holds_complex : rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithoutSquareSelectionTests.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithoutSquareSelectionTests_holds_of_laws InterpretationLaws.complex
+
+/-- Keep the printed signed factor; only its negative chart requires an integral order. -/
+def rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithWrittenSquareSign : CalculusRule := { rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewriting with
+  id := "integration.rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithWrittenSquareSign"
+  conditions := writtenSquareConditions (.var "u") }
+
+def rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithWrittenSquareSign.heads : List HeadSemantics := [Heads.differByPositiveReal]
+
+theorem rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithWrittenSquareSign_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithWrittenSquareSign.heads rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithWrittenSquareSign .real := by
+  refine ⟨by simp [rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithWrittenSquareSign.heads, AllHeadsHaveMeaning, Heads.differByPositiveReal], fun E hE => ?_⟩
+  exact real_written_square_reduction E
+    (hE Heads.differByPositiveReal (by simp [rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithWrittenSquareSign.heads]) _ rfl) false (.var "u")
+
+/-- At `a=c=1`, `b=n=2`, `n2=4`, and `p=1/4`, the signed factor is positive on every source chart. -/
+theorem rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithWrittenSquareSign_instance_real (x : ℝ) :
+    PowerExtension.real.powDefined ((1 + x ^ 2) ^ 2 / 1) (1 / 4) ∧
+      PowerExtension.real.powDefined (1 + x ^ 2) (2 * (1 / 4)) := by
+  have hx : 0 < 1 + x ^ 2 := by positivity
+  have hp : PowerExtension.real.powDefined ((1 + x ^ 2) ^ 2 / 1) (1 / 4) :=
+    .inl (by positivity)
+  exact ⟨hp, ((real_written_square_factor_iff hp).2 (.inr hx)).2.1⟩
 
 end OSR.Rubi
