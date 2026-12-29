@@ -1,7 +1,5 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsExpansionsRefutedAtProportionalFactors
-
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules006To021WithPowersOfLinear
 public import OSR.Toolkit.ReductionFormula
@@ -10,6 +8,7 @@ import OSR.Decide
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
+import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsExpansionsRefutedAtProportionalFactors -- shake: keep (export discovers the refutations here)
 import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules022To029OfThreeLinearPowers
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers

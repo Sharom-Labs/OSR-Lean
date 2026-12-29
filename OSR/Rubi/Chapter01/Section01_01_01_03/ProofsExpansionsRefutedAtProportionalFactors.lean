@@ -1,10 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To024WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules006To021WithPowersOfLinear
-public import OSR.FractionalPower.PrincipalValues.Statement
-import OSR.Toolkit.UndefinedWrittenResult
 import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 

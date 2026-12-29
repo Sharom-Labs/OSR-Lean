@@ -1,7 +1,5 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsExpansionsRefutedAtProportionalFactors
-
 public import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rules049To069
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To024WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules025To056WithPowersOfLinear
@@ -13,6 +11,7 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
+import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsExpansionsRefutedAtProportionalFactors -- shake: keep (export discovers the refutations here)
 import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules022To029OfThreeLinearPowers
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.IntegerLiterals

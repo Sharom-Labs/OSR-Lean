@@ -1,7 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRule034OneOverTwoSqrtsOfLinearSubstitution
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
 import OSR.FractionalPower.RealCounterexample
+import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRule034OneOverTwoSqrtsOfLinearSubstitution
 import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004
 
 @[expose] public section
