@@ -4,7 +4,7 @@ A numerical check at x is not a proof of a predicate quantified over x. Decide s
 predicates only on supported concrete function families, or from an explicit violation.
 """
 from fractions import Fraction
-from itertools import product
+from itertools import product, zip_longest
 
 import mpmath as mp
 
@@ -318,12 +318,22 @@ def predicate(name, x, bodies, args, env, real, fs):
             vals = [value(bodies[0], env | {x: mp.mpf(t)}, real) for t in (0, 1, -1, 2)]
             if any(not near(v, vals[0]) for v in vals[1:]):
                 return True
+    elif name == 'rubi1#DifferentFunctions':
+        if all(p is not None for p in polys):
+            return any(not near(a, b) for a, b in zip_longest(*polys, fillvalue=0))
+        a, b = bodies
+        for t in ('-2', '-0.7', '0', '0.6', '2'):
+            point = env | {x: mp.mpf(t)}
+            try:
+                if not near(value(a, point, real, varying={x}), value(b, point, real, varying={x})):
+                    return True
+            except NoValue:
+                pass
     elif name in ('osr1#rewrites', 'osr1#identity', 'osr1#agree'):
         a, b = bodies
         if a == b and (name != 'osr1#identity' or entire(a, x, env, real)):
             return True
         if all(p is not None for p in polys):
-            from itertools import zip_longest
             return all(near(c, d) for c, d in zip_longest(*polys, fillvalue=0))
         # An everywhere-defined polynomial source gives an open neighborhood at each probe.
         # A mismatch there refutes rewrites (unlike agreement, which allows gaps in its target).

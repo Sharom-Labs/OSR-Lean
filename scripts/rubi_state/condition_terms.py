@@ -207,6 +207,8 @@ def literal(lit, ctx: Ctx) -> tuple:
                     return acc
                 except Unsupported:
                     pass
+            if ctx.numerical_checks:
+                return ("pred", "rubi1#DifferentFunctions", ctx.x, [l, r], [])
             raise Unsupported("NeQ", "NeQ between functions of x (its negation of an identity is "
                               "not a condition core v2 has)")
     if h == "NeQ" and ctx.linear:

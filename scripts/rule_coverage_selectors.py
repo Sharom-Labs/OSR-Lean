@@ -1,5 +1,5 @@
 """Numerical comparison may ignore rule-selection tests, never arithmetic tests."""
-from rubi_reading.context import TESTS
+from rubi_reading.context import TESTS, VALUES
 from rubi_shapes import MATCH_TESTS, SHAPES, heads, rewrite, walk
 from rubi_state.boolean_tests import is_heuristic
 from rubi_state.lean_terms import ff
@@ -10,6 +10,8 @@ from status_inventory import parse_full_form
 def relax(t, omitted, extra, neg=False):
     if isinstance(t, list) and t:
         head, *args = t
+        if head == 'PiecewiseLinearQ' and len(args) > 2:
+            return relax(['And', *([head, f, args[-1]] for f in args[:-1])], omitted, extra, neg)
         if head == 'Not' and len(args) == 1:
             return relax(args[0], omitted, extra, not neg)
         if head in ('List', 'And', 'Or'):
@@ -90,6 +92,9 @@ def numerical_inputs(src):
             if guards := positive_trig_factors(t[1], t[2]):
                 chart.extend(g for g in guards if g not in chart)
                 return 1 if t[0] == 'FreeFactors' else t[1]
+        if (t[0] in {'RationalFunctionExpand', 'FunctionExpand', 'NormalizeIntegrand'} and
+                len(t) >= 2 and not heads(t[1]) & {'Int', 'IntHide', 'Subst'}):
+            return VALUES[t[0]](*t[1:])
         if t[0] == 'Identity' and len(t) == 2:
             return t[1]
         if t[0] == 'Condition' and len(t) == 3:

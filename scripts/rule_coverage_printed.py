@@ -22,22 +22,29 @@ STRUCTURAL = ('shape: ', 'polynomial in a power: ', 'replacement: ', 'sum: ', 'u
               'function of a term: ', 'nonzero: ')
 
 
-def numerical_translation(src):
-    try:
-        return rubi.translate(*src, v2=True, numerical_checks=True)
-    except rubi.Unsupported as direct:
+# Wider structural readings are not accepted indiscriminately: some replace a
+# printed expression by a corrected one. A DerivativeDivides chart binds its
+# quotient to a scalar and supplies the exact multiple of the derivative.
+DIVIDES = ("derivative: RUBI's DerivativeDivides[",)
+
+
+def numerical_translation(src, legacy=None):
+    attempts = [({}, ()), ({'shapes': True}, STRUCTURAL)]
+    if legacy:
+        attempts.append(({'readings': legacy}, STRUCTURAL + DIVIDES))
+    errors = []
+    for kwargs, allowed in attempts:
         try:
-            d = rubi.translate(*src, v2=True, shapes=True, numerical_checks=True)
-        except rubi.Unsupported as structural:
-            if (direct.what, direct.detail) == (structural.what, structural.detail):
-                raise direct from None
-            why = f'{structural.what}: {structural.detail}' if structural.detail else structural.what
-            detail = f'{direct.detail}; ' if direct.detail else ''
-            raise rubi.Unsupported(direct.what, f'{detail}after structural reading: {why}') from None
-        unsafe = next((note for note in d['shapes'] if not note.startswith(STRUCTURAL)), None)
-        if unsafe is not None:
-            raise rubi.Unsupported(direct.what, f'{direct.detail}; structural reading unavailable: {unsafe}') from None
-        return d
+            d = rubi.translate(*src, v2=True, numerical_checks=True, **kwargs)
+            unsafe = next((note for note in d['shapes'] if not note.startswith(allowed)), None)
+            if unsafe is not None:
+                raise rubi.Unsupported('structural reading unavailable', unsafe)
+            return d
+        except rubi.Unsupported as exc:
+            text = f'{exc.what}: {exc.detail}' if exc.detail else exc.what
+            if text not in errors:
+                errors.append(text)
+    raise rubi.Unsupported(errors[0], '; after structural reading: '.join(errors[1:]))
 
 
 class Printed:
@@ -59,7 +66,8 @@ class Printed:
         if allow_selectors:
             src, relaxed = numerical_inputs(src)
         try:
-            d = numerical_translation(src) if allow_selectors else rubi.translate(*src, v2=True)
+            legacy = f'rubi@{rubi.RELEASE}:{path}:{n}' if release else f'rubi:{path}:{n}'
+            d = numerical_translation(src, legacy) if allow_selectors else rubi.translate(*src, v2=True)
         except rubi.Unsupported as exc:
             detail = f': {exc.detail}' if exc.detail else ''
             raise Unsupported(f'printed formula: {exc}{detail}') from exc
@@ -77,7 +85,7 @@ class Printed:
             raise Unsupported('printed formula has unmodeled syntactic or heuristic tests')
         # The structured FunctionOfQ reading exposes a concrete composition,
         # but Rubi's syntactic recognizer need not accept that composition.
-        omitted += [note for note in d['shapes'] if note.startswith('function of a term: ')]
+        omitted += [note for note in d['shapes'] if note.startswith(('function of a term: ', *DIVIDES))]
         return dict(d, excluded=[], offCutReal=[], offCutComplex=[], omitted_selectors=omitted)
 
 

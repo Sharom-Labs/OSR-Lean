@@ -62,6 +62,27 @@ class DirectedSampling(unittest.TestCase):
         self.assertFalse(state(d, Sample({}, {'u': linear, 'v': linear}, '1'), True))
         self.assertTrue(state(d, Sample({}, {'u': linear, 'v': quadratic}, '1'), True))
 
+    def test_constructs_a_nonintegral_order_of_the_required_denominator(self):
+        from rule_coverage_samples import assignments_agree
+        d = numerical_translation(('Int[Power[x_, n_], x_symbol]',
+            '{FreeQ[n,x], EqQ[Denominator[n], 11]}', 'Int[Power[x, n], x]'))
+        d.update(excluded=[], offCutReal=[], offCutComplex=[])
+        from range_sampling import state
+        condition = next(c for c in d['conditions'] if c[0] == 'eq')
+        seed = Sample({'n': '1/2'}, {}, '1')
+        recipes = [(Projection(condition, 'n', 0, -2),)]
+        fixed = assignments_agree(d, seed, recipes, True, seed.x)
+        self.assertEqual(fixed.params['n'], '-21/11')
+        self.assertFalse(state(d, fixed, True))
+
+    def test_concrete_disequality_distinguishes_different_functions(self):
+        from range_sampling import state
+        x = ('var', 'x')
+        d = numerical_translation(('Int[u_, x_symbol]', '{NeQ[u,x]}', 'Int[u,x]'))
+        d.update(excluded=[], offCutReal=[], offCutComplex=[])
+        self.assertTrue(state(d, Sample({}, {'u': Function('x', x)}, '1'), True))
+        self.assertFalse(state(d, Sample({}, {'u': Function('x', ('pow', x, ('int', 2)))}, '1'), True))
+
     def test_global_positivity_with_a_parameterized_polynomial(self):
         x = ('var', 'x')
         body = ('app2', 'add', ('pow', x, ('var', 'n')), ('int', 1))

@@ -41,6 +41,16 @@ def difference(c):
 def project(proj, env, fs, real):
     """Solve an affine or quadratic slice; choose a signed offset for inequalities."""
     c, param = proj.condition, proj.parameter
+    if c[0] == 'eq':
+        for lhs, rhs in (c[1:], c[:0:-1]):
+            if freeze(lhs) == ('head', 'rubi1#Denominator', (('var', param),)) and rhs[0] == 'int':
+                denominator = rhs[1]
+                if not 1 <= denominator <= 1000:
+                    return False
+                # Every congruent numerator is coprime to the chosen denominator.
+                candidate = mp.mpf(proj.offset * denominator + 1) / denominator
+                env[param] = candidate
+                return True
     expr = inst(difference(c), fs)
     p = polynomial(expr, param, env, real)
     if p is None or not 2 <= len(p) <= 3:
@@ -112,7 +122,7 @@ def function_charts(d, fs, i):
                     ('app2', 'mul', ('int', j if i % 2 else -j), at_x)))
         elif c[0] == 'eq':
             for lhs, rhs in (c[1:], c[:0:-1]):
-                if lhs[:2] != ('bind', 'rubi1#Expon') or rhs[0] != 'int' or not 0 <= rhs[1] <= 16:
+                if freeze(lhs)[:2] != ('bind', 'rubi1#Expon') or rhs[0] != 'int' or not 0 <= rhs[1] <= 16:
                     continue
                 f = name(lhs[3][0])
                 if f:
@@ -175,7 +185,7 @@ def seeds(d, real, n, *, refine=False, coupled=False):
             names0 = names0[start:] + names0[:start]
             ints = (-8, -6, -4, -2, 0, 2, 4, 6, 8, 10, 12) if refine else (-2, 0, 2, 4, 6)
             delta = {'gt': (2, 4, 1, 8)[i % 4] if refine else 2, 'ge': 0,
-                     'ne': 1, 'int': ints[i % len(ints)], 'nint': (-3, -1, 1, 3)[i % 4]}.get(c[0], 0)
+                     'ne': 1, 'int': ints[i % len(ints)], 'nint': (-3, -1, 1, 3)[i % 4]}.get(c[0], i % 7 - 3)
             recipes.append(tuple(Projection(c, p, i % 2, delta) for p in names0))
         holes = {h: '0' for h, _ in d['integrals']}
         start = i % len(all_points)
