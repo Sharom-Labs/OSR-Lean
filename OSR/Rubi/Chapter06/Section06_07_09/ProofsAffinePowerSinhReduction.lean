@@ -14,8 +14,7 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- The order is unrestricted except for the written coefficient divisor. -/
-def rubi06_07_09Rule004LinearPowerTimesSinhOverLinearInCoshReductionAtAnyOrder : CalculusRule := {
-  rubi06_07_09Rule004LinearPowerTimesSinhOverLinearInCoshReductionNondegenerate with
+def rubi06_07_09Rule004LinearPowerTimesSinhOverLinearInCoshReductionAtAnyOrder : CalculusRule := { rubi06_07_09Rule004LinearPowerTimesSinhOverLinearInCoshReductionNondegenerate with
   id := "integration.rubi06_07_09Rule004LinearPowerTimesSinhOverLinearInCoshReductionAtAnyOrder"
   legacyId := some "rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.9 Active hyperbolic functions:4"
   conditions := [.eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
