@@ -211,8 +211,8 @@ def remap(env, fs, names, functions, real):
             if src in env[None]:
                 out[None].add(key)
             sf[dest] = Function('<arg>', ('var', key))
-        elif src in fs:
-            f = fs[src]
+        elif isinstance(src, Function) or src in fs:
+            f = src if isinstance(src, Function) else fs[src]
             if isinstance(f, Function):
                 free = variables(f.body) - {f.x}
                 body = f.body

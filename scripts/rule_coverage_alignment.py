@@ -6,7 +6,7 @@ power, cancelling a factor, or equating two terms only at x is not a match.
 from functools import reduce
 from itertools import combinations
 
-from range_conditions import key
+from range_conditions import inst, key
 from range_statements import Unsupported
 from range_values import Function, NoValue, value, variables
 
@@ -104,13 +104,19 @@ def maps(origin, variant, env, fs, real, independent):
             return
         if b[0] == 'fn':
             if a[0] == 'fn' and len(a[2]) == len(b[2]):
-                if b[1] in independent and (a[1] not in fs or
-                        isinstance(fs[a[1]], Function) and fs[a[1]].x in variables(fs[a[1]].body)):
-                    return
-                if b[1] not in fsmap or fsmap[b[1]] == (a[1], False):
-                    yield from ordered(a[2], b[2], c, fsmap | {b[1]: (a[1], False)})
-            elif a[0] == 'var' and a[1] != x and b[2] == (('var', y),):
-                m = (a[1], True)
+                if b[1] not in independent or (a[1] in fs and not (
+                        isinstance(fs[a[1]], Function) and fs[a[1]].x in variables(fs[a[1]].body))):
+                    direct = (a[1], False)
+                    if fsmap.get(b[1], direct) == direct:
+                        yield from ordered(a[2], b[2], c, fsmap | {b[1]: direct})
+            if b[2] == (('var', y),):
+                if a[0] == 'var' and a[1] != x:
+                    m = (a[1], True)
+                else:
+                    term = inst(binary(a), fs)
+                    if b[1] in independent and x in variables(term):
+                        return
+                    m = (Function(x, term), False)
                 if fsmap.get(b[1], m) == m:
                     yield c, fsmap | {b[1]: m}
             return

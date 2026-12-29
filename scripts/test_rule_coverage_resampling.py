@@ -122,6 +122,16 @@ class DirectedSampling(unittest.TestCase):
         actual = bind_integer_parts({'integer_parts': [('k', order)]}, sample)
         self.assertEqual(actual.functions['k'], -1)
 
+    def test_exported_unary_role_can_capture_a_concrete_polynomial(self):
+        x = omv('x')
+        px = {'kind': 'OMA', 'applicant': omv('p'), 'arguments': [x]}
+        integral = app('calculus1', 'int', fn('x', px))
+        guard = app('rubi1', 'PolyQ', fn('x', px))
+        rule = dict(pattern=integral, replacement=fn('x', integral), full=['real'], integer=[], conditions=[guard])
+        c = Compiled(rule, align_roles=True)
+        origin = ('t', ('app2', 'add', ('var', 'a'), ('pow', ('var', 't'), ('int', 2))))
+        self.assertTrue(c.covers(origin, {'a': 2, None: {'a'}}, {}, True, 1))
+
     def test_parameter_renaming_preserves_parameters_captured_by_a_function(self):
         env = {'a': 5, 'b': 2, None: {'a', 'b'}}
         fs = {'u': Function('x', ('app2', 'add', ('var', 'a'), ('var', 'x')))}
