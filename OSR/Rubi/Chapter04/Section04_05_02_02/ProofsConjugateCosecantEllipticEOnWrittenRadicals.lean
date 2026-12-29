@@ -33,7 +33,7 @@ private theorem written_radical_chart (E : HeadInterpretation ℝ) {env : String
       (PowerExtension.realWithHeads E) (Function.update env "x" v) (undefinedOnBranchCutsOf rubi04_05_02_02Rule019CscTimesSqrtOfLinearInCscOverLinearInCscClosedFormOnWrittenRadicals.body rubi04_05_02_02Rule019CscTimesSqrtOfLinearInCscOverLinearInCscClosedFormOnWrittenRadicals.offCutReal) := by
   have K := PowerDerivativeLaws.realWithHeads E
   have hn := (mul_ne_zero_iff.1 hq.ne').2
-  obtain ⟨t, ht⟩ := conjugateCscChart_near_extremum (e := env "e") hcd hf hq
+  obtain ⟨t, ht⟩ := conjugate_cosecant_chart_near_extremum (e := env "e") hcd hf hq
   refine ⟨t, ht.mono fun v ⟨hs,hv,hx,hy,hu⟩ => (definedWithPowers_undefinedOnBranchCutsOf_real _ _).2 ⟨?_,?_⟩⟩
   · simpa [rubi04_05_02_02Rule019CscTimesSqrtOfLinearInCscOverLinearInCscClosedFormOnWrittenRadicals,rubi04_05_02_02Rule019CscTimesSqrtOfLinearInCscOverLinearInCscClosedForm, DefinedWithPowers, evalWithPowers,
       FieldInterpretation.withHeadInterpretation, FieldInterpretation.real, intValue?_two_real, intValue?_neg_one_real,
@@ -82,7 +82,7 @@ theorem rubi04_05_02_02Rule019CscTimesSqrtOfLinearInCscOverLinearInCscClosedForm
     have hcd' : c^2 = d^2 := by linarith
     have hY' : ∀ᶠ v in 𝓝 t, 0 < conjugateCscY a b c d e f v := by
       simpa only [conjugateCscY,conjugateCscU,conjugateCscV,mul_inv,mul_comm ((b*c+a*d)⁻¹)] using hY
-    obtain ⟨hDom,hD⟩ := hasDerivAt_conjugateCscElliptic hcd' hf hq (hF.1.1.and (hv.and (hX.and hY')))
+    obtain ⟨hDom,hD⟩ := hasDerivAt_conjugate_cosecant_elliptic hcd' hf hq (hF.1.1.and (hv.and (hX.and hY')))
     simp only [conjugateCscArc,conjugateCscV,conjugateCscParameter,sub_eq_add_neg,conjugateCscU] at hDom
     refine ⟨?_,?_⟩
     · repeat' apply And.intro

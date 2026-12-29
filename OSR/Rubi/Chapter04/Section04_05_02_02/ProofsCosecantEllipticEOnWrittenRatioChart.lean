@@ -32,7 +32,7 @@ def rubi04_05_02_02Rule046FourTrigPowersClosedFormOnWrittenRatioChart : Calculus
 
 def rubi04_05_02_02Rule046FourTrigPowersClosedFormOnWrittenRatioChart.heads : List HeadSemantics := [Heads.ellipticE]
 
-private theorem exteriorRatio046_witness (E : HeadInterpretation ℝ) (env : String → ℝ)
+private theorem cosecant_elliptic_e_chart_witness (E : HeadInterpretation ℝ) (env : String → ℝ)
     (hc : ∀ c ∈ rubi04_05_02_02Rule046FourTrigPowersClosedFormOnWrittenRatioChart.conditions,
       ConditionHoldsWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env c) :
     ∃ t, ∀ᶠ v in 𝓝 t, DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E)
@@ -81,7 +81,7 @@ theorem rubi04_05_02_02Rule046FourTrigPowersClosedFormOnWrittenRatioChart_holds_
   apply CalculusRule.HoldsForAllExponentsWithHeads.of_off_all_cuts_real
   refine ⟨ellipticE_allHeadsHaveMeaning_real, fun E hE => ⟨?_,?_⟩⟩
   · intro env hc _
-    exact exteriorRatio046_witness E env hc
+    exact cosecant_elliptic_e_chart_witness E env hc
   · intro env hcs t hF
     have K := PowerDerivativeLaws.realWithHeads E
     have hvE : ∀ φ m, E.head ⟨"rubi1", "EllipticE"⟩ [φ, m] = Heads.realEllipticE φ m :=
@@ -219,6 +219,6 @@ theorem rubi04_05_02_02Rule046FourTrigPowersClosedFormOnWrittenRatioChart_instan
           if s = "d" then (-4) else if s = "f" ∨ s = "A" ∨ s = "B" then 1 else 0) c := by
     norm_num [rubi04_05_02_02Rule046FourTrigPowersClosedFormOnWrittenRatioChart, ConditionHoldsWithPowers,
       DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real]
-  exact ⟨hc, exteriorRatio046_witness .none _ hc⟩
+  exact ⟨hc, cosecant_elliptic_e_chart_witness .none _ hc⟩
 
 end OSR.Rubi

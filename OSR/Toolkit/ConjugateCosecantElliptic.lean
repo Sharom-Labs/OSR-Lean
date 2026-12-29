@@ -24,7 +24,7 @@ def conjugateCscParameter : ℝ := (a * d - b * c) * (b * c + a * d)⁻¹
 variable {a b c d e f t : ℝ}
 
 /-- Both written roots divide out locally. Their positivity supplies the arcsine and elliptic path domains. -/
-theorem hasDerivAt_conjugateCscElliptic (hcd : c ^ 2 = d ^ 2) (hf : f ≠ 0) (hq : 0 < d * (b * c + a * d))
+theorem hasDerivAt_conjugate_cosecant_elliptic (hcd : c ^ 2 = d ^ 2) (hf : f ≠ 0) (hq : 0 < d * (b * c + a * d))
     (h : ∀ᶠ v in 𝓝 t, Real.sin (e + f * v) ≠ 0 ∧ conjugateCscV c d e f v ≠ 0 ∧
       0 < conjugateCscX c d e f v ∧ 0 < conjugateCscY a b c d e f v) :
     let U := conjugateCscU a b e f
@@ -115,7 +115,7 @@ theorem hasDerivAt_conjugateCscElliptic (hcd : c ^ 2 = d ^ 2) (hf : f ≠ 0) (hq
     field_simp [hx0,hk0,hN,hd,hf,hV0, Real.sqrt_ne_zero'.2 zero_lt_two]
 
 /-- An interval of the conjugate chart is reached at the extremum with sine `d/c`. -/
-theorem conjugateCscChart_near_extremum (hcd : c^2 = d^2) (hf : f ≠ 0) (hq : 0 < d*(b*c+a*d)) :
+theorem conjugate_cosecant_chart_near_extremum (hcd : c^2 = d^2) (hf : f ≠ 0) (hq : 0 < d*(b*c+a*d)) :
     ∃ t, ∀ᶠ v in 𝓝 t, Real.sin (e+f*v) ≠ 0 ∧ conjugateCscV c d e f v ≠ 0 ∧
       0 < conjugateCscX c d e f v ∧ 0 < conjugateCscY a b c d e f v ∧ 0 < conjugateCscU a b e f v := by
   have hd := (mul_ne_zero_iff.1 hq.ne').1

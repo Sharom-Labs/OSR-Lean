@@ -64,7 +64,7 @@ def rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioCh
 
 def rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart.heads : List HeadSemantics := [Heads.ellipticF]
 
-private theorem exteriorRatio035_witness (E : HeadInterpretation ℝ) (env : String → ℝ)
+private theorem cosecant_elliptic_f_chart_witness (E : HeadInterpretation ℝ) (env : String → ℝ)
     (hc : ∀ c ∈ rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart.conditions,
       ConditionHoldsWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env c) :
     ∃ t, ∀ᶠ v in 𝓝 t, DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E)
@@ -112,7 +112,7 @@ theorem rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRat
   apply CalculusRule.HoldsForAllExponentsWithHeads.of_off_all_cuts_real
   refine ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => ⟨?_,?_⟩⟩
   · intro env hc _
-    exact exteriorRatio035_witness E env hc
+    exact cosecant_elliptic_f_chart_witness E env hc
   · intro env hcs t hF
     have K := PowerDerivativeLaws.realWithHeads E
     have hvF : ∀ φ m, E.head ⟨"rubi1", "EllipticF"⟩ [φ, m] = Heads.realEllipticF φ m :=
@@ -241,6 +241,6 @@ theorem rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRat
           if s = "d" then (-4) else if s = "f" ∨ s = "A" ∨ s = "B" then 1 else 0) c := by
     norm_num [rubi04_05_02_02Rule035CscOverTwoSqrtsOfLinearInCscClosedFormOnWrittenRatioChart, ConditionHoldsWithPowers,
       DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real]
-  exact ⟨hc, exteriorRatio035_witness .none _ hc⟩
+  exact ⟨hc, cosecant_elliptic_f_chart_witness .none _ hc⟩
 
 end OSR.Rubi
