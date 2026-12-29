@@ -38,6 +38,37 @@ theorem powDefined_pos_mul_complex (u v p : ℂ) (hu : FieldInterpretation.compl
   · exact Or.inl (by simpa using mul_pos hr h)
   · exact Or.inr (by simpa using ⟨hr.ne', h⟩)
 
+/-- On the source chart of `u^q * (u*v)^p`, the real split is defined precisely
+when `p` is integral or `u` is positive. In particular a nonintegral `q`
+already forces the positive branch without a separate sign test. -/
+theorem real_pow_split_iff {u v p q : ℝ}
+    (hu : PowerExtension.real.powDefined u q) (hprod : PowerExtension.real.powDefined (u * v) p) :
+    (PowerExtension.real.powDefined u (p + q) ∧ PowerExtension.real.powDefined v p ∧
+      u ^ (p + q) * v ^ p = u ^ q * (u * v) ^ p) ↔ (∃ j : ℤ, p = j) ∨ 0 < u := by
+  change (0 < u ∨ u ≠ 0 ∧ ∃ j : ℤ, q = j) at hu
+  change (0 < u * v ∨ u * v ≠ 0 ∧ ∃ j : ℤ, p = j) at hprod
+  have hu0 := hu.elim ne_of_gt And.left
+  have huv0 := hprod.elim ne_of_gt And.left
+  have hv0 := right_ne_zero_of_mul huv0
+  constructor
+  · intro h
+    by_cases hp : ∃ j : ℤ, p = j
+    · exact .inl hp
+    · have hv : 0 < v := h.2.1.resolve_right (fun h => hp h.2)
+      exact .inr (pos_of_mul_pos_left (hprod.resolve_right (fun h => hp h.2)) hv.le)
+  · intro h
+    by_cases hp : ∃ j : ℤ, p = j
+    · obtain ⟨j, rfl⟩ := hp
+      refine ⟨?_, .inr ⟨hv0, j, rfl⟩, ?_⟩
+      · rcases hu with h | ⟨h, k, rfl⟩
+        · exact .inl h
+        · exact .inr ⟨h, j + k, by push_cast; ring⟩
+      rw [add_comm (j : ℝ) q, Real.rpow_add_intCast hu0, Real.rpow_intCast, Real.rpow_intCast,
+        mul_zpow, mul_assoc]
+    · have hup := h.resolve_left hp
+      have hv : 0 < v := pos_of_mul_pos_right (hprod.resolve_right (fun h => hp h.2)) hup.le
+      exact ⟨.inl hup, .inl hv, by rw [Real.rpow_add hup, Real.mul_rpow hup.le hv.le]; ring⟩
+
 /-- `1 - z ^ 2 = (1 - z) (1 + z)` under a power: over `ℝ`, both factors are positive where the
 product is; over `ℂ`, their arguments have opposite signs. -/
 theorem rpow_one_sub_mul_one_add_eq (z p : ℝ) (h : 0 < (1 - z) * (1 + z)) :
