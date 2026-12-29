@@ -4418,7 +4418,7 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("defined", conv(t[1], ctx, False))
         if t[0] == "OffCut":  # Condition.offCutComplex
             return ("offCutComplex", conv(t[1], ctx, False))
-        if t[0] in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ", "ApartQ"):
+        if t[0] in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ", "ApartQ", "RewritesQ"):
             return ("pred", rubi_readings.PREDICATES[t[0]], ctx.x, [conv(u, ctx, False) for u in t[1:]], [])
         if t[0] == "ConstQ":  # a term with x that has the same value at every x
             return ("pred", "osr1#constant", ctx.x, [conv(t[1], ctx, False)], [])
@@ -4506,7 +4506,7 @@ def open_math(t) -> dict:
         return om("constant", *args)
     return om({"NeQ": "neq", "ApartQ": "neq", "EqQ": "eq", "GtQ": "gt", "AboveQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
                "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",
-               "Log": "ln", "Sinh": "sinh", "GCD": "gcd", "Atan2": "Atan2", "Atan": "arctan"}[h], *args)
+               "Log": "ln", "RewritesQ": "rewrites", "PolyLog": "PolyLog", "Sinh": "sinh", "GCD": "gcd", "Atan2": "Atan2", "Atan": "arctan"}[h], *args)
 
 
 # What RUBI's rule does without an added condition: for all parameters that the condition excludes,
