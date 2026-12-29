@@ -7230,6 +7230,7 @@
 =f4317885bb	range: the statement has DefinedNearQ[u[x], Add[Multiply[f[x], g[x]], Multiply[0, Multiply[u[Multiply[f[x], g[x]]], Add[Multiply[Multiply[a, D[f[x], x]], g[x]], Multiply[Multiply[a, f[x]], D[g[x], x]]]]]]]
 =1121429458	strengthened: The target integrand only needs a full neighborhood at each image of a source neighborhood. Adding zero times the written source to the substitution restricts its domain without changing its value.
 =16156955e8	range: The printed degree equality makes the denominator polynomial have positive degree. Its leading coefficient is nonzero, and both leading coefficients exist. The three separate guards are not needed. Keep all original selectors.
+=58f784ad6f	range: Keep the printed tests. The source is regular at a = c = x = 1, b = 0 and d = −1, but the written result divides by a zero scale.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25572,3 +25573,9 @@ integration.rubi01_03_04Rule017PolynomialOverPolynomialReductionAsPrinted	=16156
 integration.rubi01_03_04Rule018PolynomialTimesPolynomialPowerReductionAsPrinted	=16156955e8
 integration.rubi01_03_04Rule019PolynomialOverPolynomialReductionAsPrinted	=16156955e8
 integration.rubi01_03_04Rule020PolynomialTimesPolynomialPowerReductionAsPrinted	=16156955e8
+integration.rubi05_01_06Rule009SqrtOfLinearInArcsinOfQuadraticBinomialClosedFormAsPrinted	=58f784ad6f
+integration.rubi05_01_06Rule017OneOverSqrtOfLinearInArcsinOfQuadraticBinomialClosedFormAsPrinted	=58f784ad6f
+integration.rubi05_01_06Rule020OneOverThreeHalvesPowerOfLinearInArcsinOfQuadraticBinomialClosedFormAsPrinted	=58f784ad6f
+integration.rubi05_01_06Rule009SqrtOfLinearInArcsinOfQuadraticBinomialClosedFormConstantAngle	corrected: corrects integration.rubi05_01_06Rule009SqrtOfLinearInArcsinOfQuadraticBinomialClosedForm: When either scale vanishes, multiply the constant integrand by x. Keep the same integrand and its existing domain.
+integration.rubi05_01_06Rule017OneOverSqrtOfLinearInArcsinOfQuadraticBinomialClosedFormConstantAngle	corrected: corrects integration.rubi05_01_06Rule017OneOverSqrtOfLinearInArcsinOfQuadraticBinomialClosedForm: When either scale vanishes, multiply the constant integrand by x. Keep the same integrand and its existing domain.
+integration.rubi05_01_06Rule020OneOverThreeHalvesPowerOfLinearInArcsinOfQuadraticBinomialClosedFormConstantAngle	corrected: corrects integration.rubi05_01_06Rule020OneOverThreeHalvesPowerOfLinearInArcsinOfQuadraticBinomialClosedForm: When either scale vanishes, multiply the constant integrand by x. Keep the same integrand and its existing domain.
