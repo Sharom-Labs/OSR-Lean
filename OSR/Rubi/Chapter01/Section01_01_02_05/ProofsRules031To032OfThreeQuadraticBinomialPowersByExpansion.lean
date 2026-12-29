@@ -5,6 +5,7 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_05.StatedRules001To040
 import Mathlib.Tactic.TypeStar
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter01.Section01_01_02_05.ProofsProportionalBinomials -- shake: keep (export discovers the refutations here)
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.QuadraticBinomialReductionCopies

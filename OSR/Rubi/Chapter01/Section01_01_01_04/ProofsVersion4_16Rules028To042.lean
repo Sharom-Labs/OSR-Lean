@@ -8,7 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
-import OSR.Rubi.Stated.Common
+import OSR.Rubi.Chapter01.Section01_01_01_04.ProofsExpansionsRefutedAtProportionalFactors -- shake: keep (export discovers the refutations here)
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.ChainRuleSubstitution
 import OSR.Toolkit.IntegerLiterals
