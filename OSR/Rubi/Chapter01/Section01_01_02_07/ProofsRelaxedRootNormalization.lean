@@ -241,4 +241,19 @@ theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBino
   OSR.FractionalPower.holdsOffAllCutsWithHeads_of_constants_off_cut (cs := rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.conditions) (by decide) (by simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.heads])
     rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers_holds_complex
 
+theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients_instance_complex :
+    let I := FieldInterpretation.complex
+    let P := PowerExtension.complex
+    let env : String → ℂ := fun _ => 1
+    let x : ℂ := 1 + Complex.I
+    (∀ c ∈ rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.conditions, ConditionHoldsWithPowers I P env c) ∧
+      DefinedWithPowers I P (Function.update env "x" x) rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.body := by
+  norm_num [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+    FieldInterpretation.complex, PowerExtension.complex, Function.update, Complex.mem_slitPlane_iff,
+    pow_two, Complex.ext_iff, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, intValue?_eq_some_iff]
+  left
+  intro hr hi
+  refine Complex.cpow_ne_zero_iff.mpr (.inl ?_) (Complex.ext (by simpa using hr) (by simpa using hi))
+  norm_num [Complex.ext_iff, Complex.add_re, Complex.mul_re]
+
 end OSR.Rubi
