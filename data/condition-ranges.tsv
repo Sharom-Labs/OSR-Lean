@@ -9902,3 +9902,4 @@ integration.rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPow
 integration.rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansionAtAnyOrder	Not[IntegerQ[Multiply[2, p]]]	-	-	-	The quadratic power is unchanged.
 integration.rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansionAtAnyOrder	+	Defined[Expon[Pq, x]]	-	-	The written degree must have a value.
 integration.rubi01_01_02_12Rule014XPowerTimesPolynomialTimesQuadraticBinomialPowerExpansionAtAnyOrder	follows	Defined[Expon[Pq, x]]	yes	yes	The original leading-coefficient test evaluates the degree of Pq.
+integration.rubi01_01_02_13Rule005PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerSubstitutionAtRationalOrder	all	RationalQ[m]; NeQ[e, 0]	-	-	The written denominator needs a rational order; it can be 1. The scale e is a written divisor. The other coefficients and the polynomial weight are transported without any routing tests.
