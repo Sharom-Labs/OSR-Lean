@@ -129,6 +129,19 @@ class DirectedSampling(unittest.TestCase):
         env, fs = remap({None: {'a'}, 'a': mp.mpf(2)}, {}, {'b': captures['b'][1]}, functions, True)
         self.assertAlmostEqual(value(variant[1], env | {'y': mp.mpf(1)}, True, fs), mp.sin(3))
 
+    def test_ordered_test_reads_a_constant_affine_determinant(self):
+        from range_sampling import state
+        src = ('Int[Multiply[u_,v_],x_symbol]', '{PiecewiseLinearQ[u,v,x]}',
+               'With[{Set[a,D[u,x]],Set[b,D[v,x]]},'
+               'Condition[Int[Multiply[u,v],x],PosQ[Add[Multiply[b,u],Multiply[-1,a,v]]]]]')
+        d = numerical_translation(src)
+        d.update(excluded=[], offCutReal=[], offCutComplex=[])
+        x = ('var', 'x')
+        linear = Function('x', x)
+        shifted = Function('x', ('app2', 'add', x, ('int', 1)))
+        self.assertFalse(state(d, Sample({}, {'u': shifted, 'v': linear}, '2'), False))
+        self.assertTrue(state(d, Sample({}, {'u': linear, 'v': shifted}, '2'), False))
+
     def test_both_piecewise_linear_arguments_have_to_pass(self):
         from range_sampling import state
         x = ('var', 'x')
@@ -328,6 +341,26 @@ class DirectedSampling(unittest.TestCase):
             for degree in (1, 2, 3, 4):
                 fs = {'u': Function('x', ('pow', x, ('int', degree)))}
                 self.assertEqual(holds(c, {}, True, fs), (degree % 2 == 0) == positive)
+
+    def test_reads_a_local_inert_trig_factor_through_its_active_chart(self):
+        from rule_coverage_selectors import numerical_inputs
+        src = ('Int[F_[Add[a_,Multiply[b_,x_]]],x_symbol]', '{FreeQ[{a,b},x], InertTrigQ[F]}',
+               'With[{Set[v,ActivateTrig[F[Add[a,Multiply[b,x]]]]]}, Int[NonfreeFactors[v,x],x]]')
+        prepared, _ = numerical_inputs(src)
+        d = numerical_translation(prepared)
+        self.assertAlmostEqual(value(d['integrals'][0][1], {'a': 1, 'b': 2, 'x': 1}, False), mp.sin(3))
+        self.assertFalse(all(holds(c, {'a': 1, 'b': -2}, False, {}) for c in d['conditions']))
+
+    def test_existing_special_functions_respect_their_exported_domains(self):
+        from range_values import NoValue, head
+        self.assertAlmostEqual(head('rubi1#LogGamma', [mp.mpf(3)], True), mp.log(2))
+        with self.assertRaises(NoValue):
+            head('rubi1#LogGamma', [-1], True)
+        with self.assertRaises(NoValue):
+            head('rubi1#LogIntegral', [1], False)
+        self.assertAlmostEqual(head('rubi1#HypergeometricPFQ', [0, mp.mpf('0.5')], True), mp.exp(mp.mpf('0.5')))
+        with self.assertRaises(NoValue):
+            head('rubi1#HypergeometricPFQ', [1, 1, 0, mp.mpf('0.5')], True)
 
     def test_free_factor_is_read_only_on_the_positive_affine_trig_chart(self):
         from rule_coverage_selectors import numerical_inputs

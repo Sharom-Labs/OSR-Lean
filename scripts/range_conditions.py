@@ -298,6 +298,13 @@ def rational_quotient(e, x, env, real):
     raise Unsupported('not a rational function of the integration variable')
 
 
+def quotient_constant(p, q):
+    """Recover the constant value of a formal rational expression, if any."""
+    i = next(i for i, z in enumerate(q) if z != 0)
+    k = (p[i] if i < len(p) else 0) / q[i]
+    return k if all(near(u, k * v) for u, v in zip_longest(p, q, fillvalue=0)) else None
+
+
 def simple_transcendental(e, x):
     """The concrete sin/exp charts (possibly with the inliner's domain guard)."""
     if e[:2] == ('app2', 'add') and e[3] == ('app2', 'mul', ('int', 0), ('var', x)):
@@ -369,9 +376,7 @@ def predicate(name, x, bodies, args, env, real, fs):
             (c, d), = other
             return all(near(u, v) for u, v in zip_longest(multiply_polynomials(a, d),
                        multiply_polynomials(b, c), fillvalue=0))
-        i = next(i for i, z in enumerate(b) if z != 0)
-        k = (a[i] if i < len(a) else 0) / b[i]
-        return all(near(u, k*v) for u, v in zip_longest(a, b, fillvalue=0))
+        return quotient_constant(a, b) is not None
 
     if name in ('osr1#defined_near', 'osr1#open_domain'):
         if entire(bodies[0], x, env, real) or open_domain(bodies[0], x, env, real):

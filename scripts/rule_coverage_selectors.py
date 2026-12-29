@@ -4,6 +4,7 @@ from rubi_shapes import MATCH_TESTS, SHAPES, heads, rewrite, walk
 from rubi_state.boolean_tests import is_heuristic
 from rubi_state.lean_terms import ff
 from rubi_state.symbols import FORM_TESTS, GUARDS, INTEGRABILITY, OPTIONS
+from rubi_state.terms import subst_term
 from status_inventory import parse_full_form
 
 
@@ -111,12 +112,39 @@ def numerical_inputs(src):
     # decomposition it finds. Otherwise this test only chooses a rule.
     extra = {'FunctionOfQ', 'FunctionOfExponentialQ'} if not heads(result) & {
         'SubstFor', 'FunctionOfTrig', 'FunctionOfExponential'} else set()
+    if isinstance(tests, list) and tests[0] == 'List':
+        # For a PiecewiseLinearQ formula the concrete affine chart covers
+        # the calculation on one piece, not Rubi's selection of that piece.
+        piecewise = {(v, c[-1]) for c in tests[1:] if isinstance(c, list) and
+                     c[0] == 'PiecewiseLinearQ' and isinstance(c[-1], str)
+                     for v in c[1:-1] if isinstance(v, str)}
+        kept = ['List']
+        for c in tests[1:]:
+            if (isinstance(c, list) and c[:1] == ['Not'] and len(c) == 2 and
+                    isinstance(c[1], list) and c[1][:1] == ['LinearQ'] and len(c[1]) == 3 and
+                    all(isinstance(v, str) for v in c[1][1:]) and tuple(c[1][1:]) in piecewise):
+                omitted.append(c)
+            else:
+                kept.append(c)
+        tests = kept
     c = relax(tests, omitted, extra)
+    x = p[2].split('_')[0] if isinstance(p, list) and len(p) == 3 and isinstance(p[2], str) else None
     chart = []
 
     def embedded(t):
         if not isinstance(t, list):
             return t
+        if x is not None and t[0] == 'With' and len(t) == 3 and isinstance(t[1], list) and t[1][:1] == ['List']:
+            locals0 = t[1][1:]
+            if (locals0 and all(isinstance(a, list) and a[:1] == ['Set'] and len(a) == 3 and
+                               isinstance(a[1], str) and positive_trig_factors(a[2], x)
+                               for a in locals0) and not heads(t[2]) & {'With', 'Module', 'Block', 'Sum'}):
+                # These are scalar-free trig expressions, not shared integral
+                # values. Expose their functions to the FreeFactors chart.
+                return rewrite(subst_term(t[2], {a[1]: a[2] for a in locals0}), embedded)
+        if t[0] == 'ActivateTrig' and len(t) == 2 and isinstance(t[1], str):
+            # All concrete wildcard functions in this scanner are active.
+            return t[1]
         if t[0] in ('FreeFactors', 'NonfreeFactors') and len(t) == 3 and isinstance(t[2], str):
             if guards := positive_trig_factors(t[1], t[2]):
                 chart.extend(g for g in guards if g not in chart)

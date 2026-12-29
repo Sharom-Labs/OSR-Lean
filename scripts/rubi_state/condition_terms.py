@@ -223,6 +223,15 @@ def literal(lit, ctx: Ctx) -> tuple:
             return acc
     if h == "NeQ": return ("ne", c(a[0]), c(a[1]))
     if h == "EqQ": return ("eq", c(a[0]), c(a[1]))
+    if ctx.numerical_checks and h in ("GtQ", "LtQ", "GeQ", "LeQ", "PosQ", "NegQ", "NotPosQ", "NotNegQ"):
+        def scalar(t):
+            e = c(t)
+            if ctx.x in expr_vars(e):
+                return ("bind", "audit#ConstantValue", ctx.x, [e], [])
+            return e
+        k = "ge" if h in ("GeQ", "LeQ", "NotPosQ", "NotNegQ") else "gt"
+        l, r = scalar(a[0]), scalar(a[1]) if len(a) == 2 else zero
+        return (k, r, l) if h in ("LtQ", "LeQ", "NegQ", "NotPosQ") else (k, l, r)
     if h == "GtQ": return ("gt", c(a[0]), c(a[1]))
     if h == "LtQ": return ("gt", c(a[1]), c(a[0]))
     if h == "GeQ": return ("ge", c(a[0]), c(a[1]))
