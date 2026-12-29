@@ -7240,6 +7240,7 @@
 =0fd0b1911a	range: The printed reduction divides by f(m+1) on the regular source at m = −1.
 =7c8ecca37b	range: The residual and the outer coefficient divide by the second determinant, which may vanish on a regular source.
 =4261fe4364	range: A phase shift of π passes the selectors but makes the cosecant coefficient undefined.
+=0b5db30c29	range: The printed substitution can divide by zero identically although the source is regular.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25625,3 +25626,6 @@ integration.rubi04_07_09Rule096TwoSecsExpansionAsPrinted	=4261fe4364
 integration.rubi04_07_09Rule096TwoSecsExpansionAtResonance	corrected: corrects integration.rubi04_07_09Rule096TwoSecsExpansion: Where the sine of the phase difference vanishes, reduce the product to one squared reciprocal times its signed cosine coefficient.
 integration.rubi04_07_09Rule097TwoCscsExpansionAsPrinted	=4261fe4364
 integration.rubi04_07_09Rule097TwoCscsExpansionAtResonance	corrected: corrects integration.rubi04_07_09Rule097TwoCscsExpansion: Where the sine of the phase difference vanishes, reduce the product to one squared reciprocal times its signed cosine coefficient.
+integration.rubi01_03_04Rule013BinomialOverXPowerSumSubstitutionAsPrinted	=0b5db30c29
+integration.rubi01_03_04Rule014XPowerTimesBinomialOverXPowerSumSubstitutionAsPrinted	=0b5db30c29
+integration.rubi01_03_04Rule021PolynomialTimesPolynomialPowerReductionAsPrinted	range: The printed tests use both degrees and a strictly negative denominator factor. The polynomial degree tests ensure the relevant leading coefficients exist and are nonzero.

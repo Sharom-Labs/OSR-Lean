@@ -413,3 +413,5 @@ integration.rubi04_07_09Rule096TwoSecsExpansionAtResonance	real	instance	Take a 
 integration.rubi04_07_09Rule096TwoSecsExpansionAtResonance	complex	instance	Take a = 0, b = d = 1, c = π, and x = 0. The product is −1, whereas the sine of the phase difference is zero.
 integration.rubi04_07_09Rule097TwoCscsExpansionAtResonance	real	instance	Take a = 0, b = d = 1, c = π, and x = π/2. The product is −1, whereas the sine of the phase difference is zero.
 integration.rubi04_07_09Rule097TwoCscsExpansionAtResonance	complex	instance	Take a = 0, b = d = 1, c = π, and x = π/2. The product is −1, whereas the sine of the phase difference is zero.
+integration.rubi01_03_04Rule021PolynomialTimesPolynomialPowerReductionAsPrinted	real	instance	Take Pm(x) = x², Qn(x) = x² + 1, p = −2 and x = 1. The degrees are both 2, the factor m + np + 1 is −1, and the source equals 1/4.
+integration.rubi01_03_04Rule021PolynomialTimesPolynomialPowerReductionAsPrinted	complex	instance	Take Pm(x) = x², Qn(x) = x² + 1, p = −2 and x = 1. The degrees are both 2, the factor m + np + 1 is −1, and the source equals 1/4.
