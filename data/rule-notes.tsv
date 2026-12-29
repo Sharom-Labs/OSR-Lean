@@ -7207,6 +7207,8 @@
 =7206	range: restore the release selection tests without changing the integrand or the result. The release alternative n = 1 allows m = −2, at which the written prefactor divides by zero.
 =7207	strengthened: When the determinant is nonzero, the rational inverse of the written square-root quotient recovers x. Its Jacobian divides by neither slope nor the quadratic coefficient; the zero-determinant case uses a separate result.
 =7208	strengthened: When the determinant is zero, the square-root quotient is locally constant throughout the source domain. Factor the original weight outside the integral. The nonzero-determinant case uses a separate result.
+=7209	strengthened: The substitution y = 1/x absorbs the inverse square of x in the Jacobian. The domain of the source already implies f x is nonzero, and no matching equation is needed on this exponent chart.
+=7210	strengthened: An identically zero radicand in the matched product gives the zero primitive on the source domain.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25448,3 +25450,13 @@ integration.rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtL
 integration.rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionWithRationalInverse	=7207
 integration.rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAtStationaryQuotient	=7208
 integration.rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAtStationaryQuotient	=7208
+integration.rubi05_01_04Rule019XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReductionByReciprocalAtMinusTwo	=7209
+integration.rubi05_01_04Rule020XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReductionByReciprocalAtMinusTwo	=7209
+integration.rubi05_01_04Rule019XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReductionAtZeroRadicand	=7210
+integration.rubi05_01_04Rule020XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReductionAtZeroRadicand	=7210
+integration.rubi07_01_04Rule010XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinhReductionByReciprocalAtMinusTwo	=7209
+integration.rubi07_01_04Rule010XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinhReductionAtZeroRadicand	=7210
+integration.rubi07_02_04Rule015XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccoshReductionByReciprocalAtMinusTwo	=7209
+integration.rubi07_02_04Rule016XPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionByReciprocalAtMinusTwo	=7209
+integration.rubi07_02_04Rule015XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccoshReductionAtZeroRadicand	=7210
+integration.rubi07_02_04Rule016XPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionAtZeroRadicand	=7210
