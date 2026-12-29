@@ -89,7 +89,7 @@ def find_funcs(P, constraints, ctx: Ctx) -> set:
     st.numerical_checks = ctx.numerical_checks
     for clause in cnf(constraints, st):
         for h, *a in clause:
-            if h in ("PolyQ", "NotPolyQ", "ConstQ") or h in rubi_readings.PREDICATES:
+            if h in ("PolyQ", "NotPolyQ", "ConstQ", "RationalFunctionQ", "NotRationalFunctionQ") or h in rubi_readings.PREDICATES:
                 moving |= atoms(a, set())
                 continue
             if h in ("EqQ", "NeQ") and ctx.x in atoms(strip_binders(a, NUMBER_BINDERS), set()):

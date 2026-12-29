@@ -207,6 +207,11 @@ def head(symbol, a, real):
             return mp.exp(-z) * mp.fsum(mp.factorial(k) * comb(int(-mp.re(n)), k) / z ** (k + 1)
                                         for k in range(int(-mp.re(n)) + 1))
         return z ** (n - 1) * mp.gammainc(1 - n, z)
+    if name == 'BesselJ':
+        n, z = a
+        require(integer(n) or (z > tol() if real else slit(z)),
+                'BesselJ argument on its cut at nonintegral order')
+        return mp.besselj(int(mp.nint(mp.re(n))) if integer(n) else n, z)
     if name == 'Gamma':
         s, *zs = a
         if not zs:

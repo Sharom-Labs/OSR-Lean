@@ -152,6 +152,34 @@ def entire(e, x, env, real):
     return False
 
 
+def rational_function(e, x, env, real):
+    """Certify quotients built from polynomials; never infer this from local values."""
+    if polynomial(e, x, env, real) is not None:
+        return True
+    if e[:2] == ('app1', 'neg'):
+        return rational_function(e[2], x, env, real)
+    if e[:1] == ('app2',) and e[1] in ('add', 'sub', 'mul'):
+        return all(rational_function(a, x, env, real) for a in e[2:])
+    if e[:2] == ('app2', 'div'):
+        den = polynomial(e[3], x, env, real)
+        return den is not None and any(den) and rational_function(e[2], x, env, real)
+    if e[0] == 'pow' and x not in variables(e[2]):
+        n = polynomial(e[2], x, env, real)
+        if n is not None and integer(n[0]):
+            if mp.re(n[0]) > 0:
+                return rational_function(e[1], x, env, real)
+            base = polynomial(e[1], x, env, real)
+            return base is not None and any(base)
+    return False
+
+
+def simple_transcendental(e, x):
+    """The concrete sin/exp charts (possibly with the inliner's domain guard)."""
+    if e[:2] == ('app2', 'add') and e[3] == ('app2', 'mul', ('int', 0), ('var', x)):
+        e = e[2]
+    return e in (('app1', 'sin', ('var', x)), ('app1', 'exp', ('var', x)))
+
+
 def predicate(name, x, bodies, args, env, real, fs):
     if name == 'osr1#off_cut_complex' and real:
         return True
@@ -221,6 +249,11 @@ def predicate(name, x, bodies, args, env, real, fs):
             return c > 0 and discriminant < 0 and not near(discriminant)
     elif name == 'osr1#differentiable' and (polys[0] is not None or entire(bodies[0], x, env, real)):
         return True
+    elif name == 'rubi1#RationalFunctionQ':
+        if rational_function(bodies[0], x, env, real):
+            return not params[0]
+        if simple_transcendental(bodies[0], x):
+            return bool(params[0])
     elif name == 'osr1#piecewiseLinear' and polys[0] is not None:
         return len(polys[0]) == 2
     elif name in ('osr1#constant', 'rubi1#PolyQ'):

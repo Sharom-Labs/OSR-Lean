@@ -112,6 +112,10 @@ def cnf(constraints, st: CondState):
             return []  # a guard: read as satisfied, whatever its polarity
         if h == "AboveQ":  # PosQ[u] is AboveQ[u, 0], NegQ[u] is AboveQ[0, u]
             st.undecided.append(["PosQ" if a[1] == 0 else "NegQ", *a])
+        if st.numerical_checks and h == "RationalFunctionQ" and len(a) == 2:
+            return [[["NotRationalFunctionQ" if neg else h, *a]]]
+        if st.numerical_checks and h == "PiecewiseLinearQ" and len(a) > 2:
+            return norm(["And", *[[h, f, a[-1]] for f in a[:-1]]], neg, top)
         if st.v2 and (h == "ConstQ" or h in rubi_readings.PREDICATES) and not neg:
             return [[c]]
         if st.v2 and h in ("PolyQ", "PolynomialQ"):

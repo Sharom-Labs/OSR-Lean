@@ -144,6 +144,15 @@ class TestRanges(unittest.TestCase):
             with self.assertRaisesRegex(Unsupported, 'cancellation exceeds'):
                 local(d, Sample(center, {}, '0.019', {'I1': '1'}), False)
 
+    def test_bessel_j_integer_order_can_cross_the_negative_axis(self):
+        bessel = lambda n, z: ('head', 'rubi1#BesselJ', (n, ('int', z)))
+        one = ('int', 1)
+        for real in (True, False):
+            self.assertTrue(near(value(bessel(one, -2), {}, real), -value(bessel(one, 2), {}, real)))
+            half = ('app2', 'div', one, ('int', 2))
+            with self.assertRaises(NoValue):
+                value(bessel(half, -2), {}, real)
+
     def test_principal_branches(self):
         expr = ('var', 'z')
         z = mp.mpc(-1, 0)

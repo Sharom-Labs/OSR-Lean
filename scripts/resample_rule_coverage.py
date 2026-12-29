@@ -26,8 +26,8 @@ DIGITS = 44
 TARGET = 20
 POINTS_PER_SEED = 8
 STORE_SCHEMA = '2'
-BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0, 'charts': 3.0}
-SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160, 'charts': 160}
+BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0, 'charts': 3.0, 'global': 3.0, 'systems': 3.0}
+SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160, 'charts': 160, 'global': 160, 'systems': 160}
 
 
 def dump(obj):
@@ -96,7 +96,8 @@ def scan(d, group, domain, result, seconds, n, phase):
     real = domain == 'real'
     seen = set(result['seen'])
     observed, blocked = map(Counter, (result['observed'], result['blocked']))
-    refine = phase in ('refine', 'written', 'concrete', 'charts')
+    refine = phase in ('refine', 'written', 'concrete', 'charts', 'global', 'systems')
+    coupled = phase == 'systems'
     # This pass has its own deterministic candidate order. Keep the evidence
     # and deduplication keys, but do not interpret an old cursor in this pool.
     start = 0 if refine else result['cursor']
@@ -104,11 +105,11 @@ def scan(d, group, domain, result, seconds, n, phase):
     result['status'] = 'sampling'
     try:
         with time_budget(seconds), mp.workdps(DIGITS):
-            for i, (seed, recipes, points) in enumerate(seeds(d, real, n, refine=refine)):
+            for i, (seed, recipes, points) in enumerate(seeds(d, real, n, refine=refine, coupled=coupled)):
                 offset = i * POINTS_PER_SEED
                 if offset + POINTS_PER_SEED <= start:
                     continue
-                sample = assignments_agree(d, seed, recipes, real, seed.x)
+                sample = assignments_agree(d, seed, recipes, real, seed.x, coupled=coupled)
                 try:
                     sample = bind_integer_parts(d, sample)
                     failed = state(d, sample, real)
@@ -137,7 +138,7 @@ def scan(d, group, domain, result, seconds, n, phase):
                         status, reason = trial(d, sample, group, real, full=True, check_state=False)
                         if status == 'outside':
                             with mp.workdps(120):
-                                precise = bind_integer_parts(d, assignments_agree(d, seed, recipes, real, t))
+                                precise = bind_integer_parts(d, assignments_agree(d, seed, recipes, real, t, coupled=coupled))
                                 k2, detail = trial(d, precise, group, real, full=True)
                                 if k2 == 'outside':
                                     signature = (detail['excluded'], d['omitted_selectors'])

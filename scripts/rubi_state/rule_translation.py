@@ -188,6 +188,8 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
             e for c in conds for e in cond_exprs(c)]:
         expr_heads(e, heads)
     head_order = list(HEADS)
+    if numerical_checks:
+        heads.discard("rubi1#RationalFunctionQ")  # audit-only predicate, never emitted
     heads_used = sorted(heads, key=head_order.index)
     if v2 and not nonzero:
         return translate(pattern, conditions, result, v2, shapes, earlier, nonzero=True, readings=readings,

@@ -95,6 +95,12 @@ def function_charts(d, fs, i):
                 if f and not any(e[0] in ('fn', 'bind') for e in walk(rhs)):
                     fs[f] = Function(x, freeze(rhs))
                     break
+        elif c[:2] == ('pred', 'osr1#piecewiseLinear'):
+            f = name(c[3][0])
+            if f:
+                j = sorted(fs).index(f) + 1
+                fs[f] = Function(x, ('app2', 'add', ('int', i % 5 + j*j),
+                    ('app2', 'mul', ('int', j if i % 2 else -j), at_x)))
         elif c[0] == 'eq':
             for lhs, rhs in (c[1:], c[:0:-1]):
                 if lhs[:2] != ('bind', 'rubi1#Expon') or rhs[0] != 'int' or not 0 <= rhs[1] <= 16:
@@ -109,7 +115,7 @@ def function_charts(d, fs, i):
     return fs
 
 
-def seeds(d, real, n, *, refine=False):
+def seeds(d, real, n, *, refine=False, coupled=False):
     """Yield base assignments and repair recipes; replay recipes at higher precision."""
     params, names = symbols(d)
     arities = {e[1]: len(e[2]) for e in walk([d['body'], d['result'], d['conditions'],
@@ -133,14 +139,13 @@ def seeds(d, real, n, *, refine=False):
         v = choices[i % 5]
         fs = {f: (Function(x, v) if arities.get(f) == 1 and f not in forced and i % 8 != 0 else 1)
               for f in names}
-        if refine:
-            fs = function_charts(d, fs, i)
         pool = ('1', '2', '1/2', '-1', '3/2', '3', '-2', '0', '-1/2', '1/4')
         if refine:
             pool += ('-5', '-4', '-3', '4', '5', '6', '-3/2', '-5/2', '5/2', '1/8', '-1/8')
             if i % 3 == 2:
                 fs = {f: Function(x, choices[(i + j) % len(choices)]) if isinstance(a, Function) else a
                       for j, (f, a) in enumerate(fs.items())}
+            fs = function_charts(d, fs, i)
         params0 = {p: ('1' if i < 2 else rng.choice(pool) if i % 5 else pool[i % len(pool)]) for p in params}
         if not real and (i % 11 == 1 if refine else i % 4 == 1):
             for p in params:
@@ -149,6 +154,9 @@ def seeds(d, real, n, *, refine=False):
         order = chosen_controls(d['conditions'], params, rng) if refine else list(constructive)
         if i % 3:
             rng.shuffle(order)
+        if coupled:
+            rank = {'eq': 0, 'int': 1, 'nint': 2, 'gt': 3, 'ge': 3, 'ne': 4}
+            order.sort(key=lambda entry: rank[entry[0][0]])
         recipes = []
         for c, names0 in order:
             names0 = sorted(names0, key=lambda p: p in power_parameters)
@@ -165,7 +173,7 @@ def seeds(d, real, n, *, refine=False):
         yield Sample(params0, fs, all_points[start], holes), recipes, all_points[start:] + all_points[:start]
 
 
-def assignment(d, seed, recipes, real):
+def assignment(d, seed, recipes, real, *, coupled=False):
     env, _ = seed.at_precision(d, real)
     for _ in range(3):
         changed = False
@@ -184,12 +192,50 @@ def assignment(d, seed, recipes, real):
                     continue
         if not changed:
             break
+    if coupled and not all(satisfied(r[0], env, seed.functions, real) for r in recipes):
+        budget = [48]
+        rank = {'eq': 0, 'int': 1, 'nint': 2, 'gt': 3, 'ge': 3, 'ne': 4}
+        planned = sorted(recipes, key=lambda r: (rank[r[0].condition[0]], len(r)))
+
+        def search(start, fixed):
+            if len(fixed) == len(recipes):
+                return start
+            choices = planned[len(fixed)]
+            if satisfied(choices[0], start, seed.functions, real):
+                found = search(start, [*fixed, choices[0]])
+                if found is not None:
+                    return found
+            for p in choices:
+                if not budget[0]:
+                    break
+                budget[0] -= 1
+                candidate = start.copy()
+                try:
+                    ok = project(p, candidate, seed.functions, real)
+                except (NoValue, Unsupported, ValueError, TypeError, ZeroDivisionError):
+                    continue
+                if candidate == start or not ok or not all(
+                        satisfied(previous, candidate, seed.functions, real) for previous in fixed):
+                    continue
+                found = search(candidate, [*fixed, choices[0]])
+                if found is not None:
+                    return found
+            return None
+
+        return search(seed.at_precision(d, real)[0], []) or env
     return env
 
 
-def assignments_agree(d, seed, recipes, real, t):
+def satisfied(proj, env, fs, real):
+    try:
+        return holds(proj.condition, env, real, fs)
+    except (NoValue, Unsupported, ValueError, TypeError, ZeroDivisionError):
+        return False
+
+
+def assignments_agree(d, seed, recipes, real, t, *, coupled=False):
     """Build a sample at the current precision without freezing an algebraic root early."""
-    env = assignment(d, seed, recipes, real)
+    env = assignment(d, seed, recipes, real, coupled=coupled)
     def serial_scalar(z):
         q = fraction(z)
         return str(q) if q is not None else mp.nstr(z, mp.mp.dps)

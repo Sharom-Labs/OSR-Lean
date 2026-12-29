@@ -178,6 +178,11 @@ def literal(lit, ctx: Ctx) -> tuple:
         if not is_x(a[1], ctx):
             raise Unsupported("PolyQ", "PolyQ in a term other than the variable")
         return ("pred", "rubi1#PolyQ", ctx.x, [c(a[0])], [])
+    if ctx.numerical_checks and h in ("RationalFunctionQ", "NotRationalFunctionQ"):
+        if not is_x(a[1], ctx):
+            raise Unsupported(h, "a basis other than the integration variable")
+        return ("pred", "rubi1#RationalFunctionQ", ctx.x, [c(a[0])],
+                [("int", int(h == "NotRationalFunctionQ"))])
     if h == "NotRationalQ":
         return ("nrat", c(a[0]))
     if h in rubi_readings.PREDICATES:

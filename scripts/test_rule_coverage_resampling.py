@@ -24,6 +24,15 @@ class DirectedSampling(unittest.TestCase):
         self.assertEqual(env['c'], mp.mpf('4.5'))
         self.assertTrue(holds(condition, env, True, {}))
 
+    def test_coupled_equalities_try_another_parameter_instead_of_undoing_a_constraint(self):
+        a, b = ('var', 'a'), ('var', 'b')
+        same, fixed = ('eq', a, b), ('eq', b, ('int', 2))
+        seed = Sample({'a': '0', 'b': '1'}, {}, '1')
+        recipes = [(Projection(same, 'b', 0, 0), Projection(same, 'a', 0, 0)),
+                   (Projection(fixed, 'b', 0, 0),)]
+        env = assignment({}, seed, recipes, True, coupled=True)
+        self.assertTrue(all(holds(c, env, True, {}) for c in (same, fixed)))
+
     def test_refinement_repairs_one_disjunct_not_two_incompatible_equalities(self):
         a = ('var', 'a')
         left, right = (('eq', a, ('int', v)) for v in (0, 1))
@@ -31,6 +40,27 @@ class DirectedSampling(unittest.TestCase):
         choices = [chosen_controls([clause], ['a'], random.Random(i)) for i in range(8)]
         self.assertTrue(all(len(choice) == 1 for choice in choices))
         self.assertEqual({choice[0][0] for choice in choices}, {left, right})
+
+    def test_printed_rational_function_test_on_concrete_functions(self):
+        from range_sampling import state
+        x = ('var', 'x')
+        d = numerical_translation(('Int[u_, x_symbol]', '{RationalFunctionQ[u, x]}', 'Int[u, x]'))
+        d.update(excluded=[], offCutReal=[], offCutComplex=[])
+        ratio = ('app2', 'div', x, ('app2', 'add', x, ('int', 1)))
+        self.assertFalse(state(d, Sample({}, {'u': Function('x', ratio)}, '1'), True))
+        sine = Function('x', ('app1', 'sin', x))
+        self.assertTrue(state(d, Sample({}, {'u': sine}, '1'), True))
+
+    def test_both_piecewise_linear_arguments_have_to_pass(self):
+        from range_sampling import state
+        x = ('var', 'x')
+        d = numerical_translation(('Int[Multiply[u_, v_], x_symbol]',
+            '{PiecewiseLinearQ[u, v, x]}', 'Int[Multiply[u, v], x]'))
+        d.update(excluded=[], offCutReal=[], offCutComplex=[])
+        linear = Function('x', x)
+        quadratic = Function('x', ('pow', x, ('int', 2)))
+        self.assertFalse(state(d, Sample({}, {'u': linear, 'v': linear}, '1'), True))
+        self.assertTrue(state(d, Sample({}, {'u': linear, 'v': quadratic}, '1'), True))
 
     def test_global_positivity_with_a_parameterized_polynomial(self):
         x = ('var', 'x')
