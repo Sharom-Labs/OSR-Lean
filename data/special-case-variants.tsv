@@ -196,3 +196,7 @@ integration.rubi01_01_01_03Rule025ThreeLinearPowersClosedFormAtCommonAffineRoot	
 integration.rubi01_01_01_03Rule026ThreeLinearPowersReductionAtCommonAffineRoot	b c − a d = 0; b e − a f = 0
 integration.rubi01_01_01_03Version4_16Rule022ThreeLinearPowersClosedFormAtCommonAffineRoot	b c − a d = 0; b e − a f = 0
 integration.rubi01_01_01_03Version4_16Rule023ThreeLinearPowersReductionAtCommonAffineRoot	b c − a d = 0; b e − a f = 0
+integration.rubi01_01_01_03Rule026ThreeLinearPowersReductionByRaisingFirstAffinePower	m ≠ −1
+integration.rubi01_01_01_03Rule026ThreeLinearPowersReductionByRaisingSecondAffinePower	n ≠ −1
+integration.rubi01_01_01_03Version4_16Rule023ThreeLinearPowersReductionByRaisingFirstAffinePower	m ≠ −1
+integration.rubi01_01_01_03Version4_16Rule023ThreeLinearPowersReductionByRaisingSecondAffinePower	n ≠ −1
