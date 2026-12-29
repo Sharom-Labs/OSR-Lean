@@ -163,3 +163,4 @@ integration.rubi04_01_01_01Rule010SinPowerRewritingAtStationaryPhase	d = 0	compl
 integration.rubi01_02_01_02Rule049LinearPowerOverQuadraticReductionAtSharedRoot	c d² − b d e + a e² = 0
 integration.rubi01_02_01_02Rule051LinearPowerOverQuadraticReductionAtSharedRoot	c d² − b d e + a e² = 0
 integration.rubi01_02_01_03Rule018LinearPowerTimesLinearOverQuadraticReductionAtSharedRoot	c d² − b d e + a e² = 0
+integration.rubi01_02_01_03Rule104OneOverProductOfLinearToThreeHalvesAndSqrtLinearAndSqrtQuadraticExpansionAtProportionalFactors	d g − e f = 0
