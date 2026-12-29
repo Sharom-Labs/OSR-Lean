@@ -423,3 +423,11 @@ integration.rubi04_01_12Rule002CosOfLinearSquaredClosedFormConstantPhase	complex
 integration.rubi04_01_12Rule002CosOfLinearSquaredClosedFormNegativeCurvature	real	instance	Take d = −1, e = 0, f = 1 and x = 1. The source has phase −1 and the Fresnel square root uses curvature 1.
 integration.rubi04_01_12Rule001SinOfLinearSquaredClosedForm	complex	instance	Take d = −1, e = 0, f = 1 and x = 1. The nonzero principal Fresnel scale uses the square root of −1.
 integration.rubi04_01_12Rule002CosOfLinearSquaredClosedForm	complex	instance	Take d = −1, e = 0, f = 1 and x = 1. The nonzero principal Fresnel scale uses the square root of −1.
+integration.rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionConstantSource	real	instance	Take a = g = 1, b = 2, e = f = x = 0. The cos and linear sine factors both equal 1.
+integration.rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionConstantSource	complex	instance	Take a = g = 1, b = 2, e = f = x = 0. The cos and linear sine factors both equal 1.
+integration.rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionHalfAngleForm	real	instance	Take a = g = f = 1, b = 2 and e = x = 0. The cos and linear sine factors both equal 1, and the substitution has a nonzero derivative.
+integration.rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionHalfAngleForm	complex	instance	Take a = g = f = 1, b = 2 and e = x = 0. The cos and linear sine factors both equal 1, and the substitution has a nonzero derivative.
+integration.rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionConstantSource	real	instance	Take a = g = 1, b = 2, e = f = x = 0. The cos and linear sine factors both equal 1.
+integration.rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionConstantSource	complex	instance	Take a = g = 1, b = 2, e = f = x = 0. The cos and linear sine factors both equal 1.
+integration.rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionHalfAngleForm	real	instance	Take a = g = f = 1, b = 2 and e = x = 0. The cos and linear sine factors both equal 1, and the substitution has a nonzero derivative.
+integration.rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionHalfAngleForm	complex	instance	Take a = g = f = 1, b = 2 and e = x = 0. The cos and linear sine factors both equal 1, and the substitution has a nonzero derivative.

@@ -10943,3 +10943,9 @@ integration.rubi04_01_12Rule002CosOfLinearSquaredClosedFormConstantPhase	all	Or[
 integration.rubi04_01_12Rule002CosOfLinearSquaredClosedFormNegativeCurvature	all	GtQ[0, d]; NeQ[f, 0]	-	-	For negative real curvature use its opposite under the Fresnel square root and the corresponding sine or cosine parity.
 integration.rubi04_01_12Rule001SinOfLinearSquaredClosedForm	all	NeQ[d, 0]; NeQ[f, 0]	-	-	A nonzero complex curvature gives a nonzero principal square root, without a cut or sign test.
 integration.rubi04_01_12Rule002CosOfLinearSquaredClosedForm	all	NeQ[d, 0]; NeQ[f, 0]	-	-	A nonzero complex curvature gives a nonzero principal square root, without a cut or sign test.
+integration.rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionAsPrinted	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]	-	-	At zero slope the written result divides by zero on a regular source.
+integration.rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionConstantSource	all	Or[EqQ[f, 0], EqQ[g, 0]]	-	-	For a constant source, multiply it by x, without extending its domain.
+integration.rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionHalfAngleForm	all	NeQ[f, 0]	-	-	Use a rational half-angle coordinate, keeping the original square-root base grouped. Only isolated zeros of cosine are excluded.
+integration.rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionAsPrinted	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]	-	-	At zero slope the written result divides by zero on a regular source.
+integration.rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionConstantSource	all	EqQ[f, 0]	-	-	For a constant source, multiply it by x, without extending its domain.
+integration.rubi04_01_01_02Rule036OneOverProductOfSqrtCosAndLinearInSinSubstitutionHalfAngleForm	all	NeQ[f, 0]	-	-	Use a rational half-angle coordinate, keeping the original square-root base grouped. Only isolated zeros of cosine are excluded.
