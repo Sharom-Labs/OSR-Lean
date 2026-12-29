@@ -32,7 +32,7 @@ def rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinom
 
 def rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant.heads : List HeadSemantics := rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm.heads
 
-private theorem principalDerivative (E : HeadInterpretation ℂ) (hE : E.Admits HeadSemantics.complex rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant.heads) :
+private theorem principal_derivative (E : HeadInterpretation ℂ) (hE : E.Admits HeadSemantics.complex rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant.heads) :
     ({ rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant with offCutComplex := [] } : CalculusRule).HoldsOnDomain
       (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
       (HasValueOffCuts _ (PowerExtension.complexWithHeads E) .complex ["x"])
@@ -161,7 +161,7 @@ private theorem frequently_on_kernel_chart {A : Expr → ℂ → Prop} {f : Expr
     filter_upwards [hq, hqs, hqd] with v h4 h5 h6
     exact List.forall_mem_cons.2 ⟨⟨h6, h4⟩, h5⟩
 
-private theorem principalCuts (E : HeadInterpretation ℂ) (env : String → ℂ)
+private theorem principal_cuts (E : HeadInterpretation ℂ) (env : String → ℂ)
     (hcs : ∀ c ∈ rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant.conditions,
       ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c)
     (t : ℂ) (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
@@ -242,9 +242,9 @@ private theorem principalCuts (E : HeadInterpretation ℂ) (env : String → ℂ
 
 theorem rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant_holds_complex :
     rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant.heads .complex := by
-  refine ⟨ellipticPi_allHeadsHaveMeaning_complex, fun E hE => ⟨?_, ?_, principalDerivative E hE⟩⟩
+  refine ⟨ellipticPi_allHeadsHaveMeaning_complex, fun E hE => ⟨?_, ?_, principal_derivative E hE⟩⟩
   · intro _ env hc t hF
-    exact principalCuts E env hc t hF
+    exact principal_cuts E env hc t hF
   · intro env hc t hF e he
     exact False.elim (List.not_mem_nil he)
 
