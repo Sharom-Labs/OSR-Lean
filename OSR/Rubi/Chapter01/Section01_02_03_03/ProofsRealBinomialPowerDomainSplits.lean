@@ -2,7 +2,6 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsRule061ThreeBinomialPowersRewriting
 public import OSR.Rubi.Chapter01.Section01_02_03_03.ProofsVersion4_16Rule012TwoBinomialPowersRewriting
-import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.RealArbitraryScaleSplit
 import OSR.Toolkit.RealPowerValues
 

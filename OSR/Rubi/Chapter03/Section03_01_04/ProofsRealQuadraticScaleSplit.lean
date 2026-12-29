@@ -4,8 +4,8 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.Comparison
 public import OSR.Rubi.Chapter03.Section03_01_04.StatedRules002To029AndUnreleasedRules024To027
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.RealArbitraryScaleSplit
 
 @[expose] public section

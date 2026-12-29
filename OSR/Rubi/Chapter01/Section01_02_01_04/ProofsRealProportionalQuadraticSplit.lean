@@ -1,15 +1,12 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_02_01_04.StatedLocallyConstantFactor
-public import OSR.Rubi.Chapter01.Section01_02_01_04.StatedRules001To041
-public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Heads.Comparison
+public import OSR.Rubi.Chapter01.Section01_02_01_04.StatedLocallyConstantFactor
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.RealArbitraryScaleSplit
+import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantRatios
-import OSR.Toolkit.SubstitutionPowers
+import OSR.Toolkit.RealArbitraryScaleSplit
 
 @[expose] public noncomputable section
 

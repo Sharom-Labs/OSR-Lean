@@ -1,9 +1,9 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Heads.Comparison
 public import OSR.Rubi.Chapter02.Section02_01.StatedUnreleasedRule014AndVersion4_16Rule011
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
-public import OSR.Heads.Comparison
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter02.Section02_01.ProofsRule006AndUnreleasedRule014
 import OSR.Toolkit.BranchCutShapes

@@ -4,7 +4,6 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.Comparison
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules003To045
 import OSR.Toolkit.EvenPower
-import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionDomain
 
