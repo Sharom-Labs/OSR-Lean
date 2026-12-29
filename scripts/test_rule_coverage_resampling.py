@@ -106,6 +106,16 @@ class DirectedSampling(unittest.TestCase):
                 fs = {'u': Function('x', ('pow', x, ('int', degree)))}
                 self.assertEqual(holds(c, {}, True, fs), (degree % 2 == 0) == positive)
 
+    def test_free_factor_is_read_only_on_the_positive_affine_trig_chart(self):
+        from rule_coverage_selectors import numerical_inputs
+        src = ('Int[sin[Add[a_, Multiply[b_, x_]]], x_symbol]', '{FreeQ[{a,b}, x]}',
+               'Multiply[FreeFactors[Sin[Add[a, Multiply[b, x]]], x], Int[Sin[Add[a, Multiply[b, x]]], x]]')
+        prepared, omitted = numerical_inputs(src)
+        self.assertFalse(omitted)
+        d = numerical_translation(prepared)
+        self.assertTrue(all(holds(c, {'a': 1, 'b': 2}, False, {}) for c in d['conditions']))
+        self.assertFalse(all(holds(c, {'a': 1, 'b': -2}, False, {}) for c in d['conditions']))
+
     def test_rhs_condition_relaxes_only_the_selector(self):
         from rule_coverage_selectors import numerical_inputs
         src = ('Int[Multiply[a_, x_], x_symbol]', '{FreeQ[a, x]}',

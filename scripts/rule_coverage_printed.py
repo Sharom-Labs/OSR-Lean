@@ -19,7 +19,7 @@ from status_inventory import parse_legacy
 # value-preserving program. A free factor or integer quotient witness is not
 # the program's actual result, and a dropped global test isn't a certificate.
 STRUCTURAL = ('shape: ', 'polynomial in a power: ', 'replacement: ', 'sum: ', 'unevaluated integral: ',
-              'function of a term: ')
+              'function of a term: ', 'nonzero: ')
 
 
 def numerical_translation(src):
@@ -28,8 +28,12 @@ def numerical_translation(src):
     except rubi.Unsupported as direct:
         try:
             d = rubi.translate(*src, v2=True, shapes=True, numerical_checks=True)
-        except rubi.Unsupported:
-            raise direct from None
+        except rubi.Unsupported as structural:
+            if (direct.what, direct.detail) == (structural.what, structural.detail):
+                raise direct from None
+            why = f'{structural.what}: {structural.detail}' if structural.detail else structural.what
+            detail = f'{direct.detail}; ' if direct.detail else ''
+            raise rubi.Unsupported(direct.what, f'{detail}after structural reading: {why}') from None
         unsafe = next((note for note in d['shapes'] if not note.startswith(STRUCTURAL)), None)
         if unsafe is not None:
             raise rubi.Unsupported(direct.what, f'{direct.detail}; structural reading unavailable: {unsafe}') from None

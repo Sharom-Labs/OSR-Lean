@@ -1,6 +1,6 @@
 """Numerical comparison may ignore rule-selection tests, never arithmetic tests."""
 from rubi_reading.context import TESTS
-from rubi_shapes import MATCH_TESTS, SHAPES, heads, rewrite
+from rubi_shapes import MATCH_TESTS, SHAPES, heads, rewrite, walk
 from rubi_state.boolean_tests import is_heuristic
 from rubi_state.lean_terms import ff
 from rubi_state.symbols import FORM_TESTS, GUARDS, INTEGRABILITY, OPTIONS
@@ -28,6 +28,49 @@ def relax(t, omitted, extra, neg=False):
     return ['Not', t] if neg else t
 
 
+def affine(t, x):
+    """Split a literal affine argument without evaluating any unbound function."""
+    if x not in list(walk(t)):
+        return t, 0
+    if t == x:
+        return 0, 1
+    if not isinstance(t, list):
+        return None
+    head, *arms = t
+    if head == 'Add':
+        parts = [affine(a, x) for a in arms]
+        if all(p is not None for p in parts):
+            return tuple(['Add', *c] for c in zip(*parts))
+    if head in ('Times', 'Multiply'):
+        moving = [a for a in arms if x in list(walk(a))]
+        if len(moving) == 1 and (parts := affine(moving[0], x)) is not None:
+            constants = [a for a in arms if x not in list(walk(a))]
+            return tuple(['Multiply', *constants, c] for c in parts)
+    return None
+
+
+def positive_trig_factors(term, x):
+    """A trig factor with positive real offset and slope is not rescaled.
+
+    Do not use this chart for named constants such as Pi (which can shift
+    trig phases), imaginary scales, or functions whose arguments are opaque.
+    """
+    t = term
+    while isinstance(t, list) and t[0] == 'Power' and isinstance(t[2], int) and t[2] != 0:
+        t = t[1]
+    if not isinstance(t, list) or t[0] not in {'Sin', 'Cos', 'Tan', 'Cot', 'Csc', 'Sec'} or len(t) != 2:
+        return None
+    linear = affine(t[1], x)
+    if linear is None:
+        return None
+    if any(isinstance(a, str) and a in {'Pi', 'I', 'E', 'Infinity'} for a in walk(t[1])):
+        return None
+    if not heads(t[1]) <= {'Add', 'Multiply', 'Times', 'Power'}:
+        return None
+    offset, slope = linear
+    return [['GtQ', offset, 0], ['GtQ', slope, 0]]
+
+
 def numerical_inputs(src):
     """Read the same pattern and RHS, peeling only inert Identity wrappers."""
     pattern, conditions, rhs = src
@@ -38,9 +81,15 @@ def numerical_inputs(src):
     extra = {'FunctionOfQ', 'FunctionOfExponentialQ'} if not heads(result) & {
         'SubstFor', 'FunctionOfTrig', 'FunctionOfExponential'} else set()
     c = relax(parse_full_form(conditions), omitted, extra)
+    chart = []
+
     def embedded(t):
         if not isinstance(t, list):
             return t
+        if t[0] in ('FreeFactors', 'NonfreeFactors') and len(t) == 3 and isinstance(t[2], str):
+            if guards := positive_trig_factors(t[1], t[2]):
+                chart.extend(g for g in guards if g not in chart)
+                return 1 if t[0] == 'FreeFactors' else t[1]
         if t[0] == 'Identity' and len(t) == 2:
             return t[1]
         if t[0] == 'Condition' and len(t) == 3:
@@ -52,4 +101,6 @@ def numerical_inputs(src):
             return [t[0], t[1], relax(t[2], omitted, extra | safe)]
         return t
     rhs = rewrite(result, embedded)
+    if chart:
+        c = ['List', *c[1:], *chart] if isinstance(c, list) and c[0] == 'List' else ['List', c, *chart]
     return (pattern, ff(c), ff(rhs)), omitted
