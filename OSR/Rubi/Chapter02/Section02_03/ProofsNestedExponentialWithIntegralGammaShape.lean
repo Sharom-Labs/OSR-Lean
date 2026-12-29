@@ -71,7 +71,7 @@ theorem rubi02_03Rule099ExpOfLinearPowerClosedFormWithPositiveIntegerGammaShape_
 
 /-- At a nonzero real argument the upper gamma and its written denominator power are
     simultaneously defined exactly on the positive-argument or positive-integer-shape chart. -/
-theorem Section02_03.real_upperGamma_and_power_domain (E : HeadInterpretation ℝ) (s w : ℝ) (hw : w ≠ 0) :
+theorem Section02_03.real_upper_gamma_and_power_domain (E : HeadInterpretation ℝ) (s w : ℝ) (hw : w ≠ 0) :
     ((PowerExtension.realWithHeads E).powDefined w s ∧ w ∈ realIncompleteGammaDomain s) ↔
       0 < w ∨ ∃ j : ℕ, s = (j : ℝ) + 1 := by
   constructor
