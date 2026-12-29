@@ -84,7 +84,7 @@ lists in `data/`, the layout, and the claims. It writes:
   integrals and special functions, its first finding, the most similar
   proved rule in the chapter with that rule's theorem and module, and an
   estimate of easy, medium, or hard;
-- `good-first-proofs.md`: easy rules over ℝ in unclaimed units, each with a
+- `good-first-proofs.md`: easy proofs and condition reviews in unclaimed units, each with a
   similar proved rule (similarity at least 0.6), no `heuristic:` finding, no
   special function, and at most one residual integral; at most two per unit;
 - `work.json`: the same data, for agents and the site.

@@ -221,7 +221,7 @@ def build(status: dict, placements: dict, claims: dict[str, claims_mod.Claim],
         u["items"].append(item)
     for place, sec, item in condition_work.review_items(
             status, placements, lambda row, sec: rules.get(locator(sec, row), Rule()),
-            similarity, ranges or {}):
+            similarity, ranges or {}, ROOT):
         u = units.setdefault(place.unit, {
             "unit": place.unit, "path": place.path, "section": sec["num"], "title": sec["title"],
             "chapter": sec["ch"], "provisional": place.provisional, "items": []})
@@ -316,6 +316,9 @@ def md_condition(i: dict) -> str:
 
 def write(data: dict, first: list[dict], out: Path) -> None:
     (out / "units").mkdir(parents=True, exist_ok=True)
+    for page in (out / "units").glob("*.md"):
+        if page.stem not in data["units"]:
+            page.unlink()
     (out / "work.json").write_text(json.dumps({**data, "good_first": first}, ensure_ascii=False, indent=1))
     rows = ["# Work board", "", f"Generated from the status at `{data['commit']}`. "
             "One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: "

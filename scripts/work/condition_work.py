@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import collections
 import csv
+from functools import cache
 import re
 from pathlib import Path
 
@@ -67,7 +68,21 @@ def details(rows: list[list[str]], col: int) -> tuple[list[str], str]:
     return list(dict.fromkeys(conditions)), " ".join(dict.fromkeys(reasons))
 
 
-def review_items(status, placements, rule_at, similarity, range_rows):
+@cache
+def written_guards(root: Path, module: str) -> dict[str, str]:
+    """Verbatim fallback for older range rows without a FullForm guard."""
+    path = root / (module.replace(".", "/") + ".lean")
+    if not path.exists():
+        return {}
+    out = {}
+    for name, body in re.findall(r"^def (\S+) : CalculusRule where\n((?:^ +.*\n)+)",
+                                 path.read_text(encoding="utf-8"), re.M):
+        if match := re.search(r"^  conditions := (.*(?:\n {4,}[^\n]*)*)", body, re.M):
+            out[name] = " ".join(match[1].split())
+    return out
+
+
+def review_items(status, placements, rule_at, similarity, range_rows, root):
     """Yield (proof unit placement, section, work item), once per family and domain."""
     sections = status["sections"]
     exact = collections.defaultdict(list)
@@ -78,10 +93,12 @@ def review_items(status, placements, rule_at, similarity, range_rows):
         sec = sections[row["s"]]
         source = rule_at(row, sec)
         prooftable = {}
+        family_ids = set()
         for rec in row.get("recs", []):
             rid = "integration." + rec["id"]
             if rid not in placements or rec.get("xc"):
                 continue
+            family_ids.add(rid)
             for d in DOMAINS:
                 if rec.get(d) not in PROVED or not rec.get("t" + d) or d in rec.get("xd", ""):
                     continue
@@ -89,6 +106,9 @@ def review_items(status, placements, rule_at, similarity, range_rows):
                 key = (rid, d)
                 if key not in prooftable or rec.get("ext"):
                     prooftable[key] = (p, rec["t" + d])
+        if not family_ids:
+            continue
+        base = min(family_ids, key=lambda rid: (len(rid), rid))
         for d, domain in DOMAINS.items():
             col = "RC".index(d)
             extra = row.get("e", {}).get(d, "")
@@ -105,10 +125,12 @@ def review_items(status, placements, rule_at, similarity, range_rows):
                 example = {"rule": f"{sec['num']} #{row['n']}", "id": p.id, "theorem": theorem,
                            "module": p.proofs_module, "condition": details(range_rows[p.id], col)[0],
                            "range_reason": next((r[4] for r in range_rows[p.id] if r[0] == "*"), "")}
-                entry = (example, family(p.rule_declaration), source)
+                entry = (example, family(p.rule_declaration), source, (row["s"], row["n"], row.get("k", "r")))
                 exact[d, sec["num"]].append(entry)
                 by_family[d, entry[1]].append(entry)
                 all_exact[d].append(entry)
+            # An exact variant does not establish the range of the family.
+            if any(p.id == base for p, _ in exact_proofs):
                 continue
             candidates = [(p, t) for p, t in proofs if range_of(p).startswith("sufficient")]
             if not candidates and extra:
@@ -120,19 +142,24 @@ def review_items(status, placements, rule_at, similarity, range_rows):
             if extra and extra not in conditions:
                 conditions.insert(0, extra)
             if not conditions:
-                # There need not be a named extra guard. The review is then of
-                # the exact written domain, not of an invented restriction.
-                conditions = ["Definedness and branch conditions of the written formula "
-                              f"in `{p.stated_module}` (no separate guard recorded)."]
+                guard = written_guards(root, p.stated_module).get(p.rule_declaration.rsplit(".", 1)[-1])
+                if guard and guard != "[]":
+                    conditions = [f"Lean statement's conditions: {guard}"]
+                else:
+                    # Some written rules impose no parameter guard. Here the
+                    # question is the domain of their operations and branches.
+                    conditions = [f"Definedness and branch conditions of the written formula in {p.stated_module}."]
             pending.append((row, sec, p, d, domain, theorem, conditions, hint, source))
 
     for row, sec, p, d, domain, theorem, conditions, hint, source in pending:
         f = family(p.rule_declaration)
-        examples = by_family[d, f] or exact[d, sec["num"]] or all_exact[d]
+        key = (row["s"], row["n"], row.get("k", "r"))
+        examples = next((other for group in (by_family[d, f], exact[d, sec["num"]], all_exact[d])
+                         if (other := [entry for entry in group if entry[3] != key])), [])
         best = None
         if examples:
             def rank(entry):
-                ex, ef, other = entry
+                ex, ef, other, _ = entry
                 same = ef == f
                 value = similarity(source.features, other.features)
                 return same, value, len(set(conditions) & set(ex["condition"]))
