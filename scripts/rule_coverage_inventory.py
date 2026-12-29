@@ -14,6 +14,7 @@ class Family:
     locators: list = field(default_factory=list)
     records: list = field(default_factory=list)
     source: str = ""
+    work_locators: list = field(default_factory=list)
     disambiguate: bool = False
 
     @property
@@ -58,6 +59,9 @@ def vendor_families():
     for i, loc in enumerate(locators):
         g = groups[root(i)]
         g.locators.append(loc)
+        version, path, ordinal = loc
+        kind = 'r' if sources[i] == 'release index' else 'o' if version == '4.16.1' else 'l'
+        g.work_locators.append(f'{kind}:{split_section(path)[0]}:{ordinal}')
         if not g.source:
             g.source = sources[i]
     counts = Counter(g.name for g in groups.values())

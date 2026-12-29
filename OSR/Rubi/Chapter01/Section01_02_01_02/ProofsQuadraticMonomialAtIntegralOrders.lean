@@ -16,7 +16,6 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi01_02_01_02Rule041XPowerTimesQuadraticPowerRewritingAtIntegralOrders : CalculusRule :=
   { rubi01_02_01_02Rule041XPowerTimesQuadraticPowerRewriting with
     id := "integration.rubi01_02_01_02Rule041XPowerTimesQuadraticPowerRewritingAtIntegralOrders"
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:41"
     result := .app2 .mul (.pow (.var "e") (.var "m")) (.var "I1")
     offCutComplex := []
     conditions := .int (.var "m") :: .int (.var "p") :: rubi01_02_01_02Rule041XPowerTimesQuadraticPowerRewriting.conditions }

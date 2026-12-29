@@ -22,7 +22,6 @@ open OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi01_04_01Rule051FunctionTimesBinomialPowerRewritingFunctionFactorAtIntegralOrders : CalculusRule :=
   { rubi01_04_01Rule051FunctionTimesBinomialPowerRewritingFunctionFactor with
     id := "integration.rubi01_04_01Rule051FunctionTimesBinomialPowerRewritingFunctionFactorAtIntegralOrders"
-    legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:4"
     result := .app2 .mul (.app2 .mul (.pow (.var "c") (.var "p")) (.pow (.var "a") (.app2 .mul (.var "p") (.var "q")))) (.var "I1")
     offCutComplex := []
     conditions := .int (.var "p") :: .int (.var "q") :: rubi01_04_01Rule051FunctionTimesBinomialPowerRewritingFunctionFactor.conditions }
@@ -70,7 +69,6 @@ theorem rubi01_04_01Rule051FunctionTimesBinomialPowerRewritingFunctionFactorAtIn
 def rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewritingFunctionFactorAtIntegralOrders : CalculusRule :=
   { rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewritingFunctionFactor with
     id := "integration.rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewritingFunctionFactorAtIntegralOrders"
-    legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:13"
     result := .app2 .mul (.pow (.var "e") (.var "p")) (.var "I1")
     offCutComplex := []
     conditions := .int (.var "p") :: .int (.var "q") :: .int (.var "r") :: rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewritingFunctionFactor.conditions }
@@ -116,7 +114,6 @@ theorem rubi01_04_01Rule067FunctionTimesPowerOfTwoBinomialPowersRewritingFunctio
 def rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewritingFunctionFactorAtIntegralOrders : CalculusRule :=
   { rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewritingFunctionFactor with
     id := "integration.rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewritingFunctionFactorAtIntegralOrders"
-    legacyId := some "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:23"
     result := .app2 .mul (.app2 .mul (.pow (.var "e") (.var "p")) (.pow (.var "f") (.var "q"))) (.var "I1")
     offCutComplex := []
     conditions := .int (.var "p") :: .int (.var "q") :: .int (.var "r") :: .int (.var "s") :: rubi01_04_01Rule077FunctionTimesTwoBinomialPowersRewritingFunctionFactor.conditions }

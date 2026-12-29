@@ -11,10 +11,9 @@ import mpmath as mp
 from check_ranges import TimeBudget, time_budget
 from range_sampling import Sample
 from resample_rule_coverage import NUMERICAL, build_source, trial
-from rule_coverage_inventory import inventory, proven, vendor_families
+from rule_coverage_inventory import inventory, proven
 from rule_coverage_printed import Printed, bind_integer_parts
 from rule_coverage_terms import Compiled
-from status_inventory import split_section
 
 
 def owner(locator):
@@ -26,17 +25,12 @@ def owner(locator):
     return 'A'
 
 
-def condition_families(by_locator, rows):
-    # Keep release, 4.16.1, and later list numbering separate, then follow
-    # the canonical full-form identity across all the locators of the family.
+def condition_families(families, rows):
+    # Resolve each exact work-board locator to the canonical full-form family.
     lookups = defaultdict(set)
-    for (path, n, release), family in by_locator.items():
-        versions = [v for v, p, i in family.locators if (p, i) == (path, n)]
-        if not release:
-            versions = [v for v in versions if v != '4.17.3.0']
-        for version in versions:
-            kind = 'r' if release else 'o' if version == '4.16.1' else 'l'
-            lookups[f'{kind}:{split_section(path)[0]}:{n}'].add(family.name)
+    for family in families:
+        for locator in family.work_locators:
+            lookups[locator].add(family.name)
     work = defaultdict(set)
     for row in rows:
         loc = row['rule']
@@ -78,9 +72,8 @@ def main():
     a = p.parse_args()
     families, _, records = inventory(a.export, a.overlay, a.layout)
     families = {g.name: g for g in families}
-    by_locator, _ = vendor_families()
     with a.condition_reviews.open(newline='') as f:
-        work = condition_families(by_locator, csv.DictReader(f, delimiter='\t'))
+        work = condition_families(families.values(), csv.DictReader(f, delimiter='\t'))
     counts, printed = Counter(), Printed()
     with a.leads.open() as source, a.output.open('w') as dest:
         for lead in map(json.loads, source):

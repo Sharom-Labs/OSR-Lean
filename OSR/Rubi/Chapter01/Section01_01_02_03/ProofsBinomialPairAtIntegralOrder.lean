@@ -16,7 +16,6 @@ open OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi01_01_02_03Rule001FunctionTimesTwoXPowersRewritingAtIntegralOrders : CalculusRule :=
   { rubi01_01_02_03Rule001FunctionTimesTwoXPowersRewriting with
     id := "integration.rubi01_01_02_03Rule001FunctionTimesTwoXPowersRewritingAtIntegralOrders"
-    legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.3 (a+b x^2)^p (c+d x^2)^q:19"
     result := .app2 .mul (.app2 .mul (.pow (.var "b") (.var "p")) (.pow (.var "d") (.var "q"))) (.var "I1")
     offCutComplex := []
     conditions := [.int (.var "n"), .int (.var "p"), .int (.var "q")] }
@@ -60,7 +59,6 @@ theorem rubi01_01_02_03Rule001FunctionTimesTwoXPowersRewritingAtIntegralOrders_h
 def rubi01_01_02_03Rule004FunctionTimesTwoBinomialPowersRewritingFunctionFactorAtIntegralOrder : CalculusRule :=
   { rubi01_01_02_03Rule004FunctionTimesTwoBinomialPowersRewritingFunctionFactor with
     id := "integration.rubi01_01_02_03Rule004FunctionTimesTwoBinomialPowersRewritingFunctionFactorAtIntegralOrder"
-    legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.3 (a+b x^2)^p (c+d x^2)^q:22"
     result := .app2 .mul (.pow (.app2 .mul (.var "b") (.pow (.var "d") (.int (-1)))) (.var "p")) (.var "I1")
     offCutComplex := []
     conditions := .int (.var "p") :: rubi01_01_02_03Rule004FunctionTimesTwoBinomialPowersRewritingFunctionFactor.conditions }

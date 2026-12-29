@@ -114,6 +114,17 @@ class DirectedSampling(unittest.TestCase):
         actual = bind_integer_parts({'integer_parts': [('k', order)]}, sample)
         self.assertEqual(actual.functions['k'], -1)
 
+    def test_lead_is_routed_by_exact_edition_and_domain(self):
+        from replay_coverage_leads import condition_families, owner
+        from rule_coverage_inventory import Family
+        path = '1/1.1.1.3 Example'
+        release = Family([('4.17.3.0', path, 70)], work_locators=['r:1.1.1.3:70'])
+        later = Family([('4.17.3.0', path, 71)], work_locators=['l:1.1.1.3:70'])
+        review = dict(rule='l:1.1.1.3:70', domain='complex')
+        task = condition_families([release, later], [review])
+        self.assertEqual(task, {(later.name, 'complex'): {review['rule']}})
+        self.assertEqual(owner(review['rule']), 'D')
+
     def test_finite_search_does_not_claim_original_coverage(self):
         old = dict(verdict=UNKNOWN, reason='old budget', witness='')
         result = new_result() | dict(comparable=8, status='budget exhausted', passes=[['second', 'budget exhausted', 10, 23]])

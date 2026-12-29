@@ -16,7 +16,6 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi01_01_03_04Version4_16Rule071XPowerTimesTwoBinomialPowersRewritingAtIntegralScaleOrder : CalculusRule :=
   { rubi01_01_03_04Version4_16Rule071XPowerTimesTwoBinomialPowersRewriting with
     id := "integration.rubi01_01_03_04Version4_16Rule071XPowerTimesTwoBinomialPowersRewritingAtIntegralScaleOrder"
-    legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:71"
     result := .app2 .mul (.pow (.var "e") (.var "m")) (.var "I1")
     offCutComplex := []
     conditions := [.int (.var "m"), .eq (.var "mn") (.app2 .mul (.int (-1)) (.var "n"))] }

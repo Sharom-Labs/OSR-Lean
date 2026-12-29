@@ -16,7 +16,6 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingAtIntegralOrders : CalculusRule :=
   { rubi04_01_00_03Rule014SecPowerTimesCscPowerRewriting with
     id := "integration.rubi04_01_00_03Rule014SecPowerTimesCscPowerRewritingAtIntegralOrders"
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.0.3 (a csc)^m (b sec)^n.m:14"
     result := .app2 .mul (.app2 .mul (.pow (.var "a") (.app2 .mul (.int 2) (.var "m")))
       (.pow (.var "b") (.app2 .mul (.int 2) (.var "n")))) (.var "I1")
     conditions := .int (.var "m") :: .int (.var "n") :: rubi04_01_00_03Rule014SecPowerTimesCscPowerRewriting.conditions }

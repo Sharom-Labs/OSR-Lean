@@ -23,7 +23,6 @@ open OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi01_01_01_01Rule039FunctionTimesTwoXPowersRewritingAtIntegralOrders : CalculusRule :=
   { rubi01_01_01_01Rule039FunctionTimesTwoXPowersRewriting with
     id := "integration.rubi01_01_01_01Rule039FunctionTimesTwoXPowersRewritingAtIntegralOrders"
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m:39"
     result := .app2 .mul (.app2 .mul (.pow (.var "a") (.var "p")) (.pow (.var "b") (.var "q"))) (.var "I1")
     offCutComplex := []
     conditions := [.int (.var "m"), .int (.var "n"), .int (.var "p"), .int (.var "q")] }
@@ -69,7 +68,6 @@ theorem rubi01_01_01_01Rule039FunctionTimesTwoXPowersRewritingAtIntegralOrders_h
 def rubi01_01_01_01Rule034FunctionTimesFourXPowersRewritingFunctionFactorAtIntegralOrders : CalculusRule :=
   { rubi01_01_01_01Rule034FunctionTimesFourXPowersRewritingFunctionFactor with
     id := "integration.rubi01_01_01_01Rule034FunctionTimesFourXPowersRewritingFunctionFactorAtIntegralOrders"
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m:34"
     result := .app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.var "p")) (.pow (.var "c") (.var "q"))) (.pow (.var "d") (.var "r"))) (.pow (.pow (.var "a") (.app2 .add (.app2 .add (.app2 .mul (.var "i") (.var "p")) (.app2 .mul (.var "j") (.var "q"))) (.app2 .mul (.var "k") (.var "r")))) (.int (-1)))) (.var "I1")
     offCutComplex := []
     conditions := [.int (.var "i"), .int (.var "j"), .int (.var "k"), .int (.var "m"), .int (.var "p"), .int (.var "q"), .int (.var "r")] }
@@ -122,7 +120,6 @@ theorem rubi01_01_01_01Rule034FunctionTimesFourXPowersRewritingFunctionFactorAtI
 def rubi01_01_01_01Rule035FunctionTimesThreeXPowersRewritingFunctionFactorAtIntegralOrders : CalculusRule :=
   { rubi01_01_01_01Rule035FunctionTimesThreeXPowersRewritingFunctionFactor with
     id := "integration.rubi01_01_01_01Rule035FunctionTimesThreeXPowersRewritingFunctionFactorAtIntegralOrders"
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m:35"
     result := .app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.var "p")) (.pow (.var "c") (.var "q"))) (.pow (.pow (.var "a") (.app2 .add (.app2 .mul (.var "i") (.var "p")) (.app2 .mul (.var "j") (.var "q")))) (.int (-1)))) (.var "I1")
     offCutComplex := []
     conditions := [.int (.var "i"), .int (.var "j"), .int (.var "m"), .int (.var "p"), .int (.var "q")] }
@@ -173,7 +170,6 @@ theorem rubi01_01_01_01Rule035FunctionTimesThreeXPowersRewritingFunctionFactorAt
 def rubi01_01_01_01Rule038FunctionTimesThreeXPowersRewritingFunctionFactorAtIntegralOrders : CalculusRule :=
   { rubi01_01_01_01Rule038FunctionTimesThreeXPowersRewritingFunctionFactor with
     id := "integration.rubi01_01_01_01Rule038FunctionTimesThreeXPowersRewritingFunctionFactorAtIntegralOrders"
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.1 (a+b x)^m.m:38"
     result := .app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.var "p")) (.pow (.var "b") (.var "q"))) (.pow (.var "c") (.var "r"))) (.var "I1")
     offCutComplex := []
     conditions := [.int (.var "m"), .int (.var "n"), .int (.var "k"), .int (.var "p"), .int (.var "q"), .int (.var "r")] }

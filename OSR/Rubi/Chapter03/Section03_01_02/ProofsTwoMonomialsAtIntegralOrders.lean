@@ -16,7 +16,6 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewritingAtIntegralOrders : CalculusRule :=
   { rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewriting with
     id := "integration.rubi03_01_02Rule012TwoXPowersTimesPowerOfLinearInLogOfXPowerRewritingAtIntegralOrders"
-    legacyId := some "rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:12"
     result := .app2 .mul (.app2 .mul (.pow (.var "d1") (.var "m1")) (.pow (.var "d2") (.var "m2"))) (.var "I1")
     offCutComplex := []
     conditions := [.int (.var "m1"), .int (.var "m2")] }
