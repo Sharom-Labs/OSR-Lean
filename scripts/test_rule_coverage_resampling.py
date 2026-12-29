@@ -33,6 +33,14 @@ class DirectedSampling(unittest.TestCase):
         env = assignment({}, seed, recipes, True, coupled=True)
         self.assertTrue(all(holds(c, env, True, {}) for c in (same, fixed)))
 
+    def test_constructs_a_point_inside_a_narrow_quadratic_sign_region(self):
+        p = ('var', 'p')
+        q = ('app2', 'sub', ('int', 1), ('app2', 'mul', ('int', 100), ('pow', p, ('int', 2))))
+        condition = ('gt', q, ('int', 0))
+        seed = Sample({'p': '3'}, {}, '0')
+        repaired = assignment({}, seed, [(Projection(condition, 'p', 0, 4),)], True)
+        self.assertTrue(holds(condition, repaired, True, {}))
+
     def test_refinement_repairs_one_disjunct_not_two_incompatible_equalities(self):
         a = ('var', 'a')
         left, right = (('eq', a, ('int', v)) for v in (0, 1))
@@ -62,6 +70,17 @@ class DirectedSampling(unittest.TestCase):
         self.assertFalse(state(d, Sample({}, {'u': linear, 'v': linear}, '1'), True))
         self.assertTrue(state(d, Sample({}, {'u': linear, 'v': quadratic}, '1'), True))
 
+    def test_constructs_polynomial_coefficients_jointly_with_its_degree(self):
+        from range_sampling import state
+        from rule_coverage_samples import assignments_agree, seeds
+        d = numerical_translation(('Int[u_, x_symbol]',
+            '{PolyQ[u,x], EqQ[Expon[u,x],4], EqQ[Coeff[u,x,2],7]}', 'Int[u,x]'))
+        d.update(excluded=[], offCutReal=[], offCutComplex=[])
+        seed, recipes, _ = next(seeds(d, True, 1, refine=True, global_charts=True))
+        self.assertTrue(state(d, seed, True))
+        filled = assignments_agree(d, seed, recipes, True, seed.x)
+        self.assertFalse(state(d, filled, True))
+
     def test_constructs_a_nonintegral_order_of_the_required_denominator(self):
         from rule_coverage_samples import assignments_agree
         d = numerical_translation(('Int[Power[x_, n_], x_symbol]',
@@ -87,6 +106,17 @@ class DirectedSampling(unittest.TestCase):
             self.assertTrue(holds(c, aligned, True, fs))
             with self.assertRaises(Unsupported):
                 holds(c, {'n': aligned['n']}, True, {})
+
+    def test_constructs_an_open_chart_between_biquadratic_roots(self):
+        x = ('var', 'x')
+        rad = ('app2', 'sub', ('int', 1), ('pow', ('app2', 'sub', ('pow', x, ('int', 2)),
+                                                  ('int', 25)), ('int', 2)))
+        root = ('app2', 'root', rad, ('int', 2))
+        d = dict(x='x', body=('int', 1), result=root, conditions=[], integrals=[], substs=[],
+                 excluded=[], offCutReal=[], offCutComplex=[])
+        points = chart_points(d, Sample({}, {}, '1'), True, ('-1', '0', '1', '2'), 2, 0,
+                              refine=True, result_chart=True)
+        self.assertTrue(all(value(root, {'x': mp.mpf(p)}, True) > 0 for p in points))
 
     def test_concrete_disequality_distinguishes_different_functions(self):
         from range_sampling import state

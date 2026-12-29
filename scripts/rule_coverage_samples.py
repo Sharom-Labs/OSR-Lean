@@ -1,5 +1,6 @@
 """Construct replayable parameters from the written conditions, then look for an open chart."""
 from dataclasses import dataclass
+from math import gcd
 import random
 
 import mpmath as mp
@@ -38,6 +39,65 @@ def difference(c):
     return c[1] if len(c) == 2 else ('app2', 'sub', c[1], c[2])
 
 
+def fold_coefficients(e):
+    """Expose symbolic coefficients of the constructed dense polynomial charts."""
+    if not isinstance(e, tuple) or not e:
+        return e
+    if e[:2] == ('bind', 'rubi1#Coeff') and e[4][0][0] == 'int':
+        _, _, x, (body,), ((_, j),) = e
+
+        def coeff(t):
+            if x not in variables(t):
+                return t if j == 0 else ('int', 0)
+            if t == ('var', x):
+                return ('int', int(j == 1))
+            if t[:2] == ('pow', ('var', x)) and t[2][0] == 'int' and t[2][1] >= 0:
+                return ('int', int(j == t[2][1]))
+            if t[0] == 'app2':
+                op, a, b = t[1:]
+                if op in ('add', 'sub'):
+                    return ('app2', op, coeff(a), coeff(b))
+                if op == 'mul':
+                    if x not in variables(a):
+                        return ('app2', 'mul', a, coeff(b))
+                    if x not in variables(b):
+                        return ('app2', 'mul', coeff(a), b)
+            raise Unsupported('coefficient is not of a constructed polynomial')
+
+        try:
+            return coeff(body)
+        except Unsupported:
+            pass
+    return tuple(fold_coefficients(a) for a in e)
+
+
+def polynomial_fibres(d, fs, i):
+    """Use independent coefficients where tests specify a polynomial degree."""
+    x = d['x']
+    arg = ('var', x)
+    degrees = {}
+    for c in walk(d['conditions']):
+        if c[0] == 'eq':
+            for lhs, rhs in (c[1:], c[:0:-1]):
+                lhs = freeze(lhs)
+                if lhs[:2] == ('bind', 'rubi1#Expon') and rhs[0] == 'int':
+                    b, = lhs[3]
+                    if b[0] == 'fn' and b[2] == (arg,) and 1 <= rhs[1] <= 12:
+                        degrees[b[1]] = rhs[1]
+    coeffs = set()
+    for name, degree in sorted(degrees.items()):
+        if name not in fs:
+            continue
+        body = ('app2', 'mul', ('int', (-1 if i % 3 == 1 else 1) * (1 + i % 3)),
+                ('pow', arg, ('int', degree)))
+        for j in range(degree):
+            coeffs.add(k := f'<chart-{name}:{j}>')
+            monomial = ('var', k) if j == 0 else ('app2', 'mul', ('var', k), ('pow', arg, ('int', j)))
+            body = ('app2', 'add', body, monomial)
+        fs[name] = Function(x, body)
+    return coeffs
+
+
 def project(proj, env, fs, real):
     """Solve an affine or quadratic slice; choose a signed offset for inequalities."""
     c, param = proj.condition, proj.parameter
@@ -53,35 +113,35 @@ def project(proj, env, fs, real):
                 if IRRATIONAL in env:
                     env[IRRATIONAL] -= {param}
                 return True
-    expr = inst(difference(c), fs)
+    expr = fold_coefficients(inst(difference(c), fs, total_vars=variables(c) | {
+        e[2] for e in walk(c) if e[0] == 'bind'}))
     p = polynomial(expr, param, env, real)
     if p is None or not 2 <= len(p) <= 3:
         return False
     if any(not mp.isfinite(z) for z in p) or near(p[-1]):
         return False
-    t = mp.mpf(proj.offset) / 2
-    if c[0] in ('int', 'nint'):
-        p = [p[0] - t, *p[1:]]
+    target = mp.mpf(proj.offset) / 2 if c[0] in ('gt', 'ne', 'int', 'nint') else 0
     if len(p) == 2:
         a, b = p
-        y = -a / b
+        candidates = [(target - a) / b]
     else:
         a, b, g = p
-        rad = b*b - 4*a*g
-        if real and rad < 0:
-            return False
-        y = (-b + (-1 if proj.route else 1)*mp.sqrt(rad)) / (2*g)
-    if c[0] in ('gt', 'ge', 'ne') and len(p) == 2:
-        y += t / b
-    elif c[0] in ('gt', 'ge', 'ne'):
-        y += t
-    trial = env | {param: mp.re(y) if real else y}
-    if not holds(c, trial, real, fs):
-        return False
-    env[param] = trial[param]
-    if IRRATIONAL in env:
-        env[IRRATIONAL] -= {param}
-    return True
+        rad = b*b - 4*(a - target)*g
+        candidates = []
+        if not real or rad >= 0:
+            candidates.append((-b + (-1 if proj.route else 1)*mp.sqrt(rad)) / (2*g))
+        if c[0] in ('gt', 'ge', 'ne'):
+            # A strict positive offset may be unreachable even though the
+            # polynomial is strictly positive near its vertex.
+            candidates.append(-b / (2*g))
+    for y in candidates:
+        trial = env | {param: mp.re(y) if real else y}
+        if holds(c, trial, real, fs):
+            env[param] = trial[param]
+            if IRRATIONAL in env:
+                env[IRRATIONAL] -= {param}
+            return True
+    return False
 
 
 def concrete(x):
@@ -183,7 +243,8 @@ def seeds(d, real, n, *, refine=False, coupled=False, global_charts=False):
                 fs = {f: Function(x, choices[(i + j) % len(choices)]) if isinstance(a, Function) else a
                       for j, (f, a) in enumerate(fs.items())}
             fs = function_charts(d, fs, i)
-        params0 = {p: ('1' if i < 2 else rng.choice(pool) if i % 5 else pool[i % len(pool)]) for p in params}
+        coeffs = polynomial_fibres(d, fs, i) if global_charts else set()
+        params0 = {p: ('1' if i < 2 else rng.choice(pool) if i % 5 else pool[i % len(pool)]) for p in [*params, *sorted(coeffs)]}
         if not real and (i % 11 == 1 if refine else i % 4 == 1):
             for p in params:
                 if p not in power_parameters and rng.randrange(3) == 0:
@@ -192,6 +253,18 @@ def seeds(d, real, n, *, refine=False, coupled=False, global_charts=False):
             for p in irrational:
                 params0[p] = 'sqrt(2)' if i % 2 else '-sqrt(2)'
         order = chosen_controls(d['conditions'], params, rng) if refine else list(constructive)
+        if coeffs:
+            known = {freeze(c): names0 for c, names0 in order}
+            for c, _ in controls(d['conditions'], params):
+                if c[0] != 'eq':
+                    continue
+                captured = variables(inst(c, fs)) & coeffs
+                if not captured:
+                    continue
+                if freeze(c) in known:
+                    known[freeze(c)].extend(sorted(captured))
+                else:
+                    order.append((c, sorted(captured)))
         if i % 3:
             rng.shuffle(order)
         if coupled:
@@ -291,7 +364,29 @@ def assignments_agree(d, seed, recipes, real, t, *, coupled=False):
                   seed.functions, t, seed.holes)
 
 
-def chart_points(d, sample, real, generic, limit, seed_index, *, refine=False):
+def boundary_preimages(p, level):
+    """Invert a linear or quadratic polynomial in a single monomial of x."""
+    powers = [j for j, a in enumerate(p) if j and not near(a)]
+    stride = gcd(*powers)
+    if not stride or powers[-1] > 2*stride:
+        return ()
+    a, b = p[0] - level, p[stride]
+    c = p[2*stride] if 2*stride < len(p) else 0
+    if near(c):
+        roots = [-a / b] if not near(b) else []
+    else:
+        rad = b*b - 4*a*c
+        roots = [(-b + sign*mp.sqrt(rad))/(2*c) for sign in (-1, 1)] if rad >= 0 else []
+    out = []
+    for z in roots:
+        if stride % 2 == 0 and z < 0:
+            continue
+        u = mp.sign(z) * mp.root(abs(z), stride)
+        out.extend((u, -u) if stride % 2 == 0 else (u,))
+    return out
+
+
+def chart_points(d, sample, real, generic, limit, seed_index, *, refine=False, result_chart=False):
     """Seed bounded real charts from polynomial arguments' boundary preimages.
 
     The local evaluator still checks every primitive and its neighborhood;
@@ -318,17 +413,11 @@ def chart_points(d, sample, real, generic, limit, seed_index, *, refine=False):
             p = polynomial(inst(a, sample.functions), x, env, real)
         except (NoValue, Unsupported, ValueError, ZeroDivisionError):
             continue
-        if p is None or not 2 <= len(p) <= 3 or any(mp.im(z) or not mp.isfinite(z) for z in p):
+        if p is None or len(p) < 2 or any(mp.im(z) or not mp.isfinite(z) for z in p):
             continue
         p = list(map(mp.re, p))
         for k in levels:
-            a0, b = p[0] - k, p[1]
-            if len(p) == 2 and not near(b):
-                boundaries.add(-a0 / b)
-            elif len(p) == 3 and not near(p[2]):
-                rad = b*b - 4*p[2]*a0
-                if rad >= 0:
-                    boundaries.update((-b + s*mp.sqrt(rad)) / (2*p[2]) for s in (-1, 1))
+            boundaries.update(boundary_preimages(p, k))
     if not boundaries and not refine:
         return generic[:limit]
     cuts = sorted(boundaries)
@@ -349,7 +438,16 @@ def chart_points(d, sample, real, generic, limit, seed_index, *, refine=False):
             continue
         t = spec_value(point)
         try:
-            value(d['body'], env | {x: t}, real, sample.functions, {x})
+            point_env = env | {x: t}
+            fs = sample.functions
+            value(d['body'], point_env, real, fs, {x})
+            if result_chart:
+                subst = dict(d['substs'])
+                for h, b in d['integrals']:
+                    at = value(subst[h], point_env, real, fs, {x}) if h in subst else t
+                    value(b, env | {x: at}, real, fs, {x})
+                anchors = {h: spec_value(sample.holes[h]) for h, _ in d['integrals']}
+                value(d['result'], point_env | anchors, real, fs, {x, *anchors})
         except (NoValue, Unsupported, ValueError, ZeroDivisionError):
             bad.append(point)
         else:
