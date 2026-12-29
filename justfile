@@ -61,11 +61,11 @@ check: gen
 
 # Elaborate one file with lean directly, without Lake's replay of every trace
 # (about 15 s): `just check-file OSR/Rubi/Chapter02/Section02_01/ProofsRules002To015OfLinearPower.lean`.  Builds the file's
-# imports with Lake first if one of them is older than its source.  --resident
+# imports with the chosen builder if one of them is older than its source.  --resident
 # keeps the imports loaded between runs and also rejects sorry, native_decide and
 # new axioms (--lenient: exit like lean); `just check-file --stop` frees it.  It
 # needs Angreal's angreal-check (CONTRIBUTING.md, "Checking one file").
-check-file file *options: gen
+check-file file *options: gen setup-builder
 	python3 scripts/check_file.py {{file}} {{options}}
 
 # Write a one-theorem scratch file for a rule, with its unit's imports, under

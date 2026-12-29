@@ -35,13 +35,13 @@ import rule_names  # noqa: E402
 ROOT = layout_mod.ROOT
 OUT = ROOT / ".scratch"
 IMPORT = re.compile(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(\S+)", re.M)
-HEADS = re.compile(r"^noncomputable def (\w+)\.heads :", re.M)
+HEADS = re.compile(r"^(?:noncomputable )?def (\w+)\.heads :", re.M)
 STATEMENT = {
     "v1": "{decl}.Holds .{domain}",
     "fractional": "{decl}.HoldsForAllExponents .{domain}",
     # core v2: the head list of the rule is generated next to it as `<rule>.heads`
-    "v2": "CalculusRule.HoldsForIntegerExponentsWithHeads {decl}.heads {decl} .{domain}",
-    "v2fractional": "CalculusRule.HoldsForAllExponentsWithHeads {decl}.heads {decl} .{domain}",
+    "v2": "{decl}.HoldsForIntegerExponentsWithHeads {decl}.heads .{domain}",
+    "v2fractional": "{decl}.HoldsForAllExponentsWithHeads {decl}.heads .{domain}",
 }
 
 V2_FORM = {"v1": "v2", "fractional": "v2fractional"}
