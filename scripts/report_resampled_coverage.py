@@ -58,11 +58,13 @@ def revised(row, result, reviews=None):
         row.update(verdict=ORIGINAL, witness='', reason='Certified original: ' + result['original'])
         return row
     why = blockers(result)
-    open_leads, covered = [], set()
+    open_leads, covered, rejected = [], set(), []
     for lead in candidates(row, result):
         review = (reviews or {}).get(lead_key(lead), {})
         if review.get('replay_120') == 'covered':
             covered.add(review['replay_detail'])
+        elif review.get('replay_120') == 'rejected lead':
+            rejected.append(review['replay_detail'])
         else:
             open_leads.append(lead)
     if open_leads:
@@ -82,6 +84,10 @@ def revised(row, result, reviews=None):
             row['proved variants'] = ', '.join(dict.fromkeys(filter(None, [row['proved variants'], *sorted(covered)])))
     elif result:
         row.update(verdict=UNKNOWN, reason=f'{why}. Previous audit: {row["reason"]}')
+    if rejected:
+        points = ', '.join(str(r['x']) for r in rejected)
+        row['reason'] += f' Discarded {len(rejected)} candidate(s): written derivative differs at 120 digits at x = {points}.'
+
     if row['verdict'] == NOT_FOUND and row['comparable samples'] < 20:
         row['reason'] += (f' Fewer than 20 comparable samples ({row["comparable samples"]}); '
                           f'directed pass evidence: {why}.')

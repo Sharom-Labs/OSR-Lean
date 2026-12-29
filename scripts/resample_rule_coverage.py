@@ -2,6 +2,7 @@
 """Resumable condition-directed comparison of Rubi prescriptions and proved unions."""
 import argparse
 from collections import Counter
+from dataclasses import replace
 import csv
 import json
 from pathlib import Path
@@ -11,7 +12,7 @@ import mpmath as mp
 
 from check_ranges import TimeBudget, time_budget
 from check_rule_coverage import NUMERICAL, union
-from range_sampling import local, state
+from range_sampling import local, notation, spec_value, state
 from range_values import NoValue
 from report_resampled_coverage import NOT_FOUND, ORIGINAL, UNKNOWN, baseline_count
 from rule_coverage_inventory import inventory, load_special_cases, proven, unrestricted_original
@@ -26,8 +27,8 @@ DIGITS = 44
 TARGET = 20
 POINTS_PER_SEED = 8
 STORE_SCHEMA = '2'
-BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0, 'charts': 3.0, 'global': 3.0, 'systems': 3.0, 'fibres': 3.0, 'domains': 2.0, 'programs': 1.5, 'auxiliary': 1.5, 'irrational': 1.5, 'predicates': 1.6, 'helpers': 1.8, 'coefficients': 1.8, 'result-charts': 2.0, 'rational-charts': 1.4, 'restored': 1.3, 'guards': 1.2}
-SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160, 'charts': 160, 'global': 160, 'systems': 160, 'fibres': 160, 'domains': 96, 'programs': 96, 'auxiliary': 96, 'irrational': 96, 'predicates': 128, 'helpers': 112, 'coefficients': 112, 'result-charts': 112, 'rational-charts': 96, 'restored': 96, 'guards': 96}
+BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0, 'charts': 3.0, 'global': 3.0, 'systems': 3.0, 'fibres': 3.0, 'domains': 2.0, 'programs': 1.5, 'auxiliary': 1.5, 'irrational': 1.5, 'predicates': 1.6, 'helpers': 1.8, 'coefficients': 1.8, 'result-charts': 2.0, 'rational-charts': 1.4, 'restored': 1.3, 'guards': 1.2, 'specialized': 1.1, 'zero-match': 1.2}
+SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160, 'charts': 160, 'global': 160, 'systems': 160, 'fibres': 160, 'domains': 96, 'programs': 96, 'auxiliary': 96, 'irrational': 96, 'predicates': 128, 'helpers': 112, 'coefficients': 112, 'result-charts': 112, 'rational-charts': 96, 'restored': 96, 'guards': 96, 'specialized': 96, 'zero-match': 96}
 
 
 def dump(obj):
@@ -92,11 +93,59 @@ def trial(d, sample, group, real, full=False, check_state=True):
     return ('outside', {'excluded': reason, 'values': detail}) if status == 'outside' else (status, reason)
 
 
+def lead_chart(d, sample, real):
+    """Reject accidental contact at a point before calling it a candidate chart."""
+    _, t = sample.at_precision(d, real)
+
+    def compare(at):
+        for h in (None, *(name for name, _ in d['integrals'])):
+            s = at if h is None else replace(at, holes=at.holes | {h: '1'})
+            k, detail = local(d, s, real, step_power=2, check_continuity=True)
+            if k != 'matches':
+                return k, detail
+            lhs = spec_value(detail['source'])
+            slopes = [spec_value(z) for z in detail['derivatives']]
+            scale = max(abs(lhs), *(abs(z) for z in slopes), mp.mpf('1e-6'))
+            if max(abs(z - lhs) for z in slopes) > mp.mpf('1e-16') * scale:
+                return 'mismatch', detail
+        return 'matches', detail
+
+    def evidence(at, detail):
+        return dict(x=at.x, values=detail,
+                    reason='120-digit derivative check fails in the written chart')
+
+    k, detail = compare(sample)
+    if k == 'mismatch':
+        return 'rejected lead', evidence(sample, detail)
+    if k != 'matches':
+        return 'replay unavailable', dict(reason=f'anchor: {k}', detail=detail)
+    last = {}
+    for exponent in (4, 6, 8, 10):
+        step = mp.mpf(10) ** -exponent
+        checks = {}
+        for sign in (1, -1):
+            other = replace(sample, x=notation(t + sign * step))
+            k, detail = compare(other)
+            checks[sign] = k, other, detail
+        if any(k == 'mismatch' for k, _, _ in checks.values()):
+            last, previous = checks, last
+            for sign, (k, other, detail) in checks.items():
+                # A distant comparison might be across a cut. Demand the
+                # same discrepancy at a second point closer on that side.
+                if k == 'mismatch' and previous.get(sign, (None,))[0] == 'mismatch':
+                    return 'rejected lead', evidence(other, detail)
+        elif any(k == 'matches' for k, _, _ in checks.values()):
+            return 'matches', None
+        else:
+            last = {}
+    return 'replay unavailable', dict(reason='no comparable independently displaced point')
+
+
 def scan(d, group, domain, result, seconds, n, phase, *, resume=False):
     real = domain == 'real'
     seen = set(result['seen'])
     observed, blocked = map(Counter, (result['observed'], result['blocked']))
-    refine = phase in ('refine', 'written', 'concrete', 'charts', 'global', 'systems', 'fibres', 'domains', 'programs', 'auxiliary', 'irrational', 'predicates', 'helpers', 'coefficients', 'result-charts', 'rational-charts', 'restored', 'guards')
+    refine = phase in ('refine', 'written', 'concrete', 'charts', 'global', 'systems', 'fibres', 'domains', 'programs', 'auxiliary', 'irrational', 'predicates', 'helpers', 'coefficients', 'result-charts', 'rational-charts', 'restored', 'guards', 'specialized', 'zero-match')
     coupled = phase in ('systems', 'coefficients', 'guards')
     # This pass has its own deterministic candidate order. Keep the evidence
     # and deduplication keys, but do not interpret an old cursor in this pool.
@@ -126,7 +175,7 @@ def scan(d, group, domain, result, seconds, n, phase, *, resume=False):
                     result['cursor'] = offset + POINTS_PER_SEED
                     continue
                 chosen = chart_points(d, sample, real, points, POINTS_PER_SEED, i, refine=refine,
-                                      result_chart=phase in ('result-charts', 'rational-charts', 'restored', 'guards'))
+                                      result_chart=phase in ('result-charts', 'rational-charts', 'restored', 'guards', 'specialized', 'zero-match'))
                 for j, t in enumerate(chosen):
                     cursor = offset + j
                     if cursor < start:
@@ -142,6 +191,10 @@ def scan(d, group, domain, result, seconds, n, phase, *, resume=False):
                             with mp.workdps(120):
                                 precise = bind_integer_parts(d, assignments_agree(d, seed, recipes, real, t, coupled=coupled))
                                 k2, detail = trial(d, precise, group, real, full=True)
+                                if k2 == 'outside':
+                                    chart, diagnostic = lead_chart(d, precise, real)
+                                    if chart != 'matches':
+                                        k2, detail = chart, diagnostic
                                 if k2 == 'outside':
                                     signature = (detail['excluded'], d['omitted_selectors'])
                                     if not any((a['excluded'], a['selectors']) == signature for a in result['leads']):

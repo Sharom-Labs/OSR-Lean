@@ -10,7 +10,7 @@ import mpmath as mp
 
 from check_ranges import TimeBudget, time_budget
 from range_sampling import Sample
-from resample_rule_coverage import NUMERICAL, build_source, trial
+from resample_rule_coverage import NUMERICAL, build_source, lead_chart, trial
 from rule_coverage_inventory import inventory, proven
 from rule_coverage_printed import Printed, bind_integer_parts
 from rule_coverage_terms import Compiled
@@ -57,6 +57,10 @@ def replay(lead, printed, family, records):
                 group.append((uid, compiled))
             real = domain == 'real'
             verdict, detail = trial(source, sample, group, real, full=True)
+            if verdict in ('covered', 'outside'):
+                quality, diagnostic = lead_chart(source, sample, real)
+                if quality != 'matches':
+                    return quality, diagnostic, source['omitted_selectors']
             if verdict == 'outside':
                 env, t = sample.at_precision(source, real)
                 failures = {}

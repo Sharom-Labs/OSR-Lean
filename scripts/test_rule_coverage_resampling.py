@@ -8,7 +8,7 @@ from range_conditions import holds, predicate
 from range_sampling import Sample
 from range_values import Function, value
 from report_resampled_coverage import NOT_FOUND, ORIGINAL, UNKNOWN, candidates, lead_key, revised
-from resample_rule_coverage import new_result
+from resample_rule_coverage import lead_chart, new_result
 from rule_coverage_printed import bind_integer_parts, numerical_translation
 from rule_coverage_samples import Projection, assignment, chart_points, chosen_controls, concrete, function_charts
 from rule_coverage_terms import Compiled, remap
@@ -16,6 +16,15 @@ from test_rule_coverage import app, fn, omi, omv
 
 
 class DirectedSampling(unittest.TestCase):
+    def test_lead_must_match_beyond_an_accidental_point_of_contact(self):
+        x = ('var', 'x')
+        d = dict(x='x', body=x, result=x, integrals=[], substs=[], conditions=[],
+                 excluded=[], offCutReal=[], offCutComplex=[])
+        with mp.workdps(120):
+            self.assertEqual(lead_chart(d, Sample({}, {}, '1'), True)[0], 'rejected lead')
+            d['body'] = ('int', 1)
+            self.assertEqual(lead_chart(d, Sample({}, {}, '1'), True)[0], 'matches')
+
     def test_constructs_a_nonzero_discriminant_equality_instance(self):
         a, b, c = map(lambda p: ('var', p), 'abc')
         condition = ('eq', ('pow', b, ('int', 2)), ('app2', 'mul', ('int', 4), ('app2', 'mul', a, c)))
@@ -58,6 +67,14 @@ class DirectedSampling(unittest.TestCase):
         self.assertFalse(state(d, Sample({}, {'u': Function('x', ratio)}, '1'), True))
         sine = Function('x', ('app1', 'sin', x))
         self.assertTrue(state(d, Sample({}, {'u': sine}, '1'), True))
+
+    def test_checks_written_zero_coefficient_despite_implicit_nonzero_match(self):
+        src = ('Int[Add[a_, Multiply[b_, x_]], x_symbol]', '{FreeQ[{a,b},x], EqQ[a,0]}',
+               'Int[Multiply[b,x],x]')
+        d = numerical_translation(src)
+        self.assertIn(['NeQ', 'a', 0], d['syntactic'])
+        self.assertTrue(all(holds(c, {'a': 0, 'b': 2}, True, {}) for c in d['conditions']))
+        self.assertFalse(all(holds(c, {'a': 1, 'b': 2}, True, {}) for c in d['conditions']))
 
     def test_written_rational_identity_does_not_certify_exported_total_identity(self):
         from range_statements import Unsupported
@@ -261,6 +278,21 @@ class DirectedSampling(unittest.TestCase):
         origin = ('x', ('app2', 'mul', ('app2', 'mul', ('var', 'u'), ('var', 'v')), ('var', 'x')))
         self.assertTrue(c.covers(origin, {None: {'u', 'v'}, 'u': 3, 'v': -2}, {}, True, 1))
         self.assertFalse(c.covers(origin, {None: {'u', 'v'}, 'u': 3, 'v': 2}, {}, True, 1))
+
+    def test_exported_pattern_uses_exact_specialization_of_source_coefficients(self):
+        from check_rule_coverage import union
+        x = omv('x')
+        square = app('arith1', 'power', x, omi(2))
+        integral = app('calculus1', 'int', fn('x', square))
+        rule = dict(pattern=integral, replacement=fn('x', integral), full=['complex'], integer=[], conditions=[])
+        c = Compiled(rule, align_roles=True)
+        t = ('var', 't')
+        source = ('t', ('app2', 'add', ('app2', 'mul', ('var', 'a'), ('app1', 'sin', t)),
+                        ('app2', 'mul', ('var', 'b'), ('fn', 'P', (t,)))))
+        fs = {'P': Function('t', ('pow', t, ('int', 2)))}
+        env = {None: {'a', 'b'}, 'a': 0, 'b': 1}
+        self.assertEqual(union([('candidate', c)], source, env, fs, False, 1)[0], 'covered')
+        self.assertEqual(union([('candidate', c)], source, env | {'a': mp.mpf('1e-90')}, fs, False, 1)[0], 'unknown')
 
     def test_exported_scalar_role_can_capture_a_product_of_constants(self):
         x, a = map(omv, ['x', 'a'])

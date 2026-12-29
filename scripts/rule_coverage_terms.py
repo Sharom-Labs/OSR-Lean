@@ -295,24 +295,38 @@ class Compiled:
             if unknown:
                 raise unknown
             return False
-        from rule_coverage_alignment import maps
+        from rule_coverage_alignment import maps, specialize
         independent = {v['variable'] for v in self.record.get('independent', ())}
-        for captures, functions in maps(origin, self.pat, env, fs, real, independent, max_matches=self.max_matches):
-            try:
-                aligned, aligned_fs = remap(env, fs, {}, functions, real)
-                literals = aligned[None]
-                aligned = {k: v for k, v in aligned.items() if k and k.startswith('<constant-')}
-                aligned[None] = (literals & aligned.keys()) | frozenset(
-                    name for name, expr in captures.items() if structurally_rational(expr, env))
-                aligned[IRRATIONAL] = frozenset(name for name, expr in captures.items()
-                                               if expr[0] == 'var' and expr[1] in env.get(IRRATIONAL, ()))
-                for name, expr in captures.items():
-                    aligned[name] = value(expr, env, real, fs)
-                if self.covers_at(aligned, aligned_fs, real, t, exclusions=exclusions):
-                    return True
-                failed = True
-            except (NoValue, Unsupported) as exc:
-                unknown = exc
+        def aligned_match(src, positive_only=False):
+            nonlocal failed, unknown
+            for captures, functions in maps(src, self.pat, env, fs, real, independent, max_matches=self.max_matches):
+                try:
+                    aligned, aligned_fs = remap(env, fs, {}, functions, real)
+                    literals = aligned[None]
+                    aligned = {k: v for k, v in aligned.items() if k and k.startswith('<constant-')}
+                    aligned[None] = (literals & aligned.keys()) | frozenset(
+                        name for name, expr in captures.items() if structurally_rational(expr, env))
+                    aligned[IRRATIONAL] = frozenset(name for name, expr in captures.items()
+                                                   if expr[0] == 'var' and expr[1] in env.get(IRRATIONAL, ()))
+                    for name, expr in captures.items():
+                        aligned[name] = value(expr, env, real, fs)
+                    if self.covers_at(aligned, aligned_fs, real, t, exclusions=None if positive_only else exclusions):
+                        return True
+                    if not positive_only:
+                        failed = True
+                except (NoValue, Unsupported) as exc:
+                    unknown = exc
+            return False
+
+        if aligned_match(origin):
+            return True
+        x, body = origin
+        try:
+            chart = specialize(body, x, env, fs)
+        except (NoValue, Unsupported):
+            chart = body
+        if chart != body and aligned_match((x, chart), positive_only=True):
+            return True
         if failed and (unknown is None or str(unknown) == 'variant pattern does not align with the sampled source'):
             return False
         raise Unsupported(str(unknown or 'no consistent parameter map for the exported pattern'))

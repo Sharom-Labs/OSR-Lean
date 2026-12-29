@@ -27,6 +27,32 @@ def normal(e):
     return e
 
 
+def specialize(e, x, env, fs):
+    """Expose a concrete chart's function bodies and exact neutral coefficients.
+
+    Dropping a zero factor only preserves values on the original chart's
+    domain. Use this after verifying a source neighborhood and only as a
+    positive match, not to infer a variant's exclusion.
+    """
+    e = inst(e, fs, total_vars={x})
+
+    def visit(e):
+        if not isinstance(e, tuple) or not e:
+            return e
+        if e[0] == 'var' and e[1] != x and e[1] in env.get(None, ()):
+            z = env[e[1]]
+            if z == 0 or z == 1:
+                return ('int', int(z.real))
+        e = tuple(map(visit, e))
+        if e[:2] == ('app2', 'mul') and ('int', 0) in e[2:]:
+            return ('int', 0)
+        if e[0] == 'pow' and e[2] == ('int', 1):
+            return e[1]
+        return e
+
+    return visit(e)
+
+
 def maps(origin, variant, env, fs, real, independent, *, max_matches=512):
     """Yield the actual captures relating two patterns, not guesses by spelling."""
     x, origin = origin
