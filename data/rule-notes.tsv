@@ -25235,3 +25235,4 @@ integration.rubi07_05_02Rule033ArcsechOfFunctionReductionOnComposedChart	=7164
 integration.rubi07_05_02Rule034ArccschOfFunctionReductionOnComposedChart	=7164
 integration.rubi07_05_02Rule035LinearPowerTimesLinearInArcsechOfFunctionReductionOnComposedChart	=7165
 integration.rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionOnComposedChart	=7165
+integration.rubi01_03_01Rule015UnsplitCardanoFactorsOnPrincipalConstants	strengthened: The two written Cardano factors are multiplied and divided by d² before the original power. A constant negative discriminant or a nonzero cube-root base on the negative axis requires no cut test. The denominators force d and the cube root to be nonzero. At a=d=e=f=m=1, b=−3, p=−1 and x=2 the discriminant is −81, both source bases are 3, and the constant principal Cardano root is nonzero.
