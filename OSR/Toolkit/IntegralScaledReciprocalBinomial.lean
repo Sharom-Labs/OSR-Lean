@@ -88,4 +88,26 @@ theorem scaled_reciprocal_binomial {𝕜 : Type} [RCLike 𝕜]
   field_simp [L.pow_ne hd, zpow_ne_zero k (L.pow_ne hn)]
 
 
+/-- Factor a stationary reciprocal binomial using the written scalar identity.
+The extracted constant may use its principal value even on the negative real axis. -/
+theorem scaled_reciprocal_binomial_of_written_scale {𝕜 : Type} [RCLike 𝕜]
+    {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
+    (J : PowerIdentities I P) {v d m n a b : 𝕜} (k : ℤ)
+    (hn : P.powDefined v⁻¹ n) (ha : a + b * P.pow v⁻¹ n ≠ 0)
+    (hscale : P.pow d (n*k) * P.pow (d*v) (m-n*k) * P.pow v (n*k) = P.pow (d*v) m) :
+    P.powDefined v n ∧ b + a * P.pow v n ≠ 0 ∧
+      P.pow d (n*k) * (P.pow (d*v) (m-n*k) * (b + a * P.pow v n)^k) =
+        P.pow (d*v) m * (a + b * P.pow v⁻¹ n)^k := by
+  obtain ⟨hn', he⟩ := L.pow_reciprocal J hn
+  rw [inv_inv] at hn' he
+  obtain ⟨_, hq⟩ := L.alg.mul_int v n k hn'
+  have hb : a + b * P.pow v⁻¹ n = (b + a * P.pow v n) * P.pow v⁻¹ n := by
+    rw [he]
+    linear_combination a * (mul_inv_cancel₀ (L.pow_ne hn)).symm
+  refine ⟨hn', left_ne_zero_of_mul (hb ▸ ha), ?_⟩
+  rw [← hscale, hq, hb, he, mul_zpow, inv_zpow]
+  have hw := zpow_ne_zero k (L.pow_ne hn)
+  generalize P.pow v⁻¹ n ^ k = w at hw ⊢
+  field_simp
+
 end OSR.Toolkit
