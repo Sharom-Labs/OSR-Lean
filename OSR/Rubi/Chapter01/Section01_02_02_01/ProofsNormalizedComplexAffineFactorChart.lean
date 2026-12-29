@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules010To022
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules003To011WithFunctionFactor
+public import OSR.Toolkit.GroupedTrinomialPower
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArbitraryFactor
 import OSR.Toolkit.BranchCuts
@@ -209,5 +210,91 @@ theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewri
     PowerExtension.complexWithHeads, PowerExtension.complex, Complex.mem_slitPlane_iff,
     Function.update, intValue?_eq_some_iff, Complex.cpow_two, Complex.I_sq]
   exact .inr (one_half_ne_int (𝕜 := ℂ))
+
+
+abbrev groupedQuarticCoordinate : Expr := .pow (.var "x") (.var "n")
+abbrev groupedQuarticWeight (W : Expr) : Expr :=
+  .app2 .mul W (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") groupedQuarticCoordinate)) (.var "q"))
+
+abbrev groupedQuarticConditions : List Condition :=
+  .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")) :: affineRootConditions
+
+private theorem grouped_quartic_reduction (E : HeadInterpretation ℂ) (W : Expr) :
+    ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) "x" groupedQuarticConditions
+      (groupedTrinomialSource (groupedQuarticWeight W) groupedQuarticCoordinate (.pow (.var "x") (.var "n2")))
+      (.var "I1") [("I1", groupedTrinomialResidual (groupedQuarticWeight W) groupedQuarticCoordinate)] :=
+  grouped_trinomial_reduction E groupedQuarticConditions _ _ _
+    (fun _ h => List.mem_cons_of_mem _ h) fun env hc x => grouped_monomial_square E env x (hc _ List.mem_cons_self)
+
+/-- Factor the trinomial in the written coordinate without changing the sheet of its power. -/
+def rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPower : CalculusRule := { rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting with
+  id := "integration.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPower"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m:10"
+  offCutComplex := []
+  integrals := [("I1", groupedTrinomialResidual (groupedQuarticWeight (.var "u")) groupedQuarticCoordinate)]
+  conditions := groupedQuarticConditions }
+
+def rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPower.heads : List HeadSemantics := []
+
+theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPower_holds_complex :
+    rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPower.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPower.heads .complex := by
+  apply holdsForAllExponentsWithHeads_of_holdsOffAllCutsWithHeads (by decide)
+  refine ⟨by simp [rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPower.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
+  exact grouped_quartic_reduction E (.var "u")
+
+/-- Factor the trinomial in the written coordinate without changing the sheet of its power. -/
+def rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPowerFunctionFactor : CalculusRule := { rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor with
+  id := "integration.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPowerFunctionFactor"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m:10"
+  offCutComplex := []
+  integrals := [("I1", groupedTrinomialResidual (groupedQuarticWeight (.fn "u" (.args [(.var "x")]))) groupedQuarticCoordinate)]
+  conditions := groupedQuarticConditions }
+
+def rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPowerFunctionFactor.heads : List HeadSemantics := []
+
+theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPowerFunctionFactor_holds_complex :
+    rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPowerFunctionFactor.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPowerFunctionFactor.heads .complex := by
+  apply holdsForAllExponentsWithHeads_of_holdsOffAllCutsWithHeads (by decide)
+  refine ⟨by simp [rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPowerFunctionFactor.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
+  exact grouped_quartic_reduction E (.fn "u" (.args [(.var "x")]))
+
+
+def groupedNormalizedComplexAffineFactorChartExample : String → ℂ
+  | "b" => 1
+  | "c" => 1
+  | "e" => Complex.I
+  | "p" => 1 / 2
+  | "n" => 1
+  | "n2" => 2
+  | "q" => 1
+  | "u" => 1
+  | _ => 0
+
+/-- On the regular source at `x = 1`, the nonreal slope is allowed even when `d = 0`. -/
+theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPower_instance_complex :
+    let E : HeadInterpretation ℂ := HeadInterpretation.none
+    let I := FieldInterpretation.complex.withHeadInterpretation E
+    let P := PowerExtension.complexWithHeads E
+    (∀ c ∈ rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPower.conditions, ConditionHoldsWithPowers I P groupedNormalizedComplexAffineFactorChartExample c) ∧
+      DefinedWithPowers I P (Function.update groupedNormalizedComplexAffineFactorChartExample "x" 1) rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPower.body := by
+  norm_num [rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPower, rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting, groupedQuarticConditions,
+    affineRootConditions, ConditionHoldsWithPowers, groupedNormalizedComplexAffineFactorChartExample, DefinedWithPowers, evalWithPowers,
+    DefinedArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
+    PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff, Function.update, Expr.closed,
+    Complex.cpow_two, Complex.I_sq]
+
+/-- On the regular source at `x = 1`, the nonreal slope is allowed even when `d = 0`. -/
+theorem rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPowerFunctionFactor_instance_complex :
+    let E : HeadInterpretation ℂ := { HeadInterpretation.none with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
+    let I := FieldInterpretation.complex.withHeadInterpretation E
+    let P := PowerExtension.complexWithHeads E
+    (∀ c ∈ rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPowerFunctionFactor.conditions, ConditionHoldsWithPowers I P groupedNormalizedComplexAffineFactorChartExample c) ∧
+      DefinedWithPowers I P (Function.update groupedNormalizedComplexAffineFactorChartExample "x" 1) rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPowerFunctionFactor.body := by
+  norm_num [rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPowerFunctionFactor, rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingFunctionFactor, groupedQuarticConditions,
+    affineRootConditions, ConditionHoldsWithPowers, groupedNormalizedComplexAffineFactorChartExample, DefinedWithPowers, evalWithPowers,
+    DefinedArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
+    PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff, Function.update, Expr.closed,
+    Complex.cpow_two, Complex.I_sq]
 
 end OSR.Rubi

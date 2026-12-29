@@ -652,8 +652,9 @@ def main(argv: list[str]) -> int:
         step(f"the export's checks of {len(anew)} rules")
         path = ROOT / ".lake" / "build" / "check_rows.lean"
         path.write_text(row_check(anew), encoding="utf-8")
-        if (run([*launcher, "lake", "build", "--log-level=error", "OSRExport.Discovery"]).returncode != 0
-                or builder.lean(path).returncode != 0):
+        # The row checker imports Discovery and loads the native OSRText library.
+        if (run([*launcher, "lake", "build", "--log-level=error", "OSRExport.Discovery",
+                 "OSRText:shared"]).returncode != 0 or builder.lean(path).returncode != 0):
             print("FAILED: the export would refuse these rules")
             return 1
 

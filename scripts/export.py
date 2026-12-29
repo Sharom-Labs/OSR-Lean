@@ -15,8 +15,8 @@ then writes every part anew in another place, and compares all parts and files. 
 wrongly: the export fails with the names of these parts, and forgets all stored parts.  Run it once a day and before
 every release.
 
-The exporter's code is the `OSRExport` library; this script builds it first, unless
-`--built` says that the caller just did (starting Lake to find nothing to do takes 5 s).  What it does with
+The exporter's code is the `OSRExport` library. This script builds it first; `--built` checks
+that the caller's build is up to date without rebuilding it. What it does with
 every node of the JSON is in `OSRText`, which imports core Lean only and is compiled to machine code; the
 rest runs in Lean's interpreter, since compiling it would mean compiling Mathlib's C code.
 `--interpreted` interprets `OSRText` too, with every part written anew: slower, with the same result
@@ -300,12 +300,22 @@ def main(argv: list[str]) -> int:
     digest = os.environ.get("OSR_SOURCE_DIGEST") or subprocess.run(
         ["bash", str(ROOT / "scripts" / "source-digest.sh")], check=True, capture_output=True,
         text=True).stdout.strip()
-    if "--built" not in argv and subprocess.run(["lake", "build", "OSRExport"], cwd=ROOT,
-                                    env={**os.environ, "LAKE_RESTORE_ARTIFACTS": "true"}).returncode != 0:
+    env = {**os.environ, "LAKE_RESTORE_ARTIFACTS": "true"}
+    targets = ["OSRExport"] if interpreted else ["OSRExport", "OSRText:shared"]
+    build = ["lake", "build", *targets]
+    if "--built" not in argv and subprocess.run(build, cwd=ROOT, env=env).returncode != 0:
         print("could not build the OSRExport library", file=sys.stderr)
         return 1
     if not restore():
         print("could not build the OSR library", file=sys.stderr)
+        return 1
+    if "--built" in argv and subprocess.run(
+            [*build, "--no-build", "--log-level=error"], cwd=ROOT, env=env).returncode != 0:
+        recovery = " ".join(build)
+        if (ROOT / ".lake/build/loial/log.jsonl").is_file():
+            recovery = "LAKE_ARTIFACT_CACHE=false " + recovery
+        print(f"export: --built requires up-to-date exporter files in .lake/build. "
+              f"Run `{recovery}` from the repository root, then retry.", file=sys.stderr)
         return 1
     ready = time.monotonic()
     # The interpreted export is a check of the compiled one: it neither uses nor replaces its parts.
