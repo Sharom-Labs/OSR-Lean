@@ -2,9 +2,8 @@
 
 OSR-Lean states the integration rules of Rubi, the rule-based integrator, as
 data, and proves or refutes each one in Lean 4 with Mathlib, over ℝ and over
-ℂ. Thousands of rules are stated but not yet proved. Each one is a small,
-self-contained theorem, and many people can work at once without getting in
-each other's way. You can prove one rule, or a few dozen.
+ℂ. Each proof belongs to one unit, so several people can work without editing
+the same file. A contribution can be as small as one variant of a rule.
 
 Most contributions are written by a coding agent that a person directs. If
 you use one, point it at [AGENTS.md](AGENTS.md); it is the order of work and
@@ -66,7 +65,7 @@ The unit of work is one **proofs module**: up to 25 consecutive rules of one
 Rubi section, in one file, `OSR/Rubi/Chapter<nn>/Section<nn_nn>/ProofsRules….lean`
 (a section of 25 rules or fewer has a single `Proofs.lean`, and a unit whose
 proofs are slow to check is split again: `Proofs5_1`, `Proofs5_2`, …). A unit is
-named without its `OSR/Rubi/` prefix: `Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004`.
+named without its `OSR.Rubi.` prefix: `Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004`.
 
 For an ordinary contribution, claim a unit before opening a pull request.
 For local practice, skip the claim and the pull request.
@@ -233,40 +232,18 @@ conditions hold, the residual integrand and the result are defined near `t`,
 and the result's derivative is the integrand, for every antiderivative `Φ`
 of the residual integrand.
 
-**2. Prove it.** Copy the shape of the closest proved rule that the work list
-names, then iterate on the scratch file:
-
-```lean
-theorem rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real_integer_exponents : rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.Holds .real := by
-  show ReductionHolds FieldInterpretation.real "x" rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.conditions rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.body rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.result rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.integrals
-  intro env hc t hF
-  -- n is an integer kn: v1 reads powers at integer exponents only
-  rcases hk_n : intValue? (env "n") with _ | kn
-  · exfalso; have h := hF.self_of_nhds; simp [rubi07_01_01Rule001PowerOfLinearInArcsinhReduction, Defined, eval, FieldInterpretation.real, hk_n] at h
-  have hn0 : 0 < kn := by
-    have h := hc (.gt (.var "n") (.int 0)) (by simp [rubi07_01_01Rule001PowerOfLinearInArcsinhReduction])
-    …
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · … -- the residual integrand is defined near t
-  · … -- the result is defined near t
-  · … -- the derivative: product rule, chain rule through Real.arsinh, then field_simp; ring
-```
-
-Here `n` is symbolic, so this proof covers integer `n` only. The full
-proof is `rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real : rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.HoldsForAllExponents .real`, with the same
-structure and the power lemmas of `OSR/FractionalPower/Toolkit.lean`.
+**2. Prove it.** Read the finished `…_holds_real` proof in the unit, and
+use [the worked example](docs/worked-example.md) to see how the proof is split.
+For a symbolic exponent, `HoldsForAllExponents` is the goal; an integer-only
+proof does not cover fractional exponents.
 
 **3. A counterexample.** Rule 2 divides by `b c (n + 1)`, and its conditions
 allow `b = 0`. It is false as transcribed. Keep it, and refute it:
 
-```lean
-/-- counterexample: at a = 1, n = -3 and the other metavariables 0 the
-conditions hold and the integrand is defined everywhere, but the result is not
-defined at x = 1. -/
-theorem rubi07_01_01Rule002PowerOfLinearInArcsinhReduction_not_holds_real_integer_exponents : ¬ rubi07_01_01Rule002PowerOfLinearInArcsinhReduction.Holds .real := by
-  show ¬ ReductionHolds FieldInterpretation.real "x" rubi07_01_01Rule002PowerOfLinearInArcsinhReduction.conditions rubi07_01_01Rule002PowerOfLinearInArcsinhReduction.body rubi07_01_01Rule002PowerOfLinearInArcsinhReduction.result rubi07_01_01Rule002PowerOfLinearInArcsinhReduction.integrals
-  refine not_reductionHolds_of_result_undefined (fun s => if s = "n" then -3 else if s = "a" then 1 else 0) (1 : ℝ) …
-```
+Read the theorem `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopy_not_holds_real_integer_exponents`
+in the unit. Its docstring gives the witness: with `a = 1`, `n = -3` and the
+other parameters zero, the conditions hold and the integrand is defined,
+but the result is not defined at `x = 1`.
 
 The docstring is the finding that the status page shows, and it is required.
 It names the witness and what goes wrong. `OSR/Calculus.lean` has the
@@ -275,7 +252,7 @@ whole family: `not_antiderivativeHoldsUnderConditions_of_result_not_defined`, `n
 
 **4. A strengthened variant.** Three additions:
 
-- In the unit, declare `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate`: a copy of `rubi07_01_01Rule002PowerOfLinearInArcsinhReduction` with the
+- In the unit, declare `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate`: a copy of `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopy` with the
   missing condition `b c (n + 1) ≠ 0` appended, the id
   `integration.rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate`, and the same `legacyId`.
 - In [`data/layout-v2.tsv`](data/layout-v2.tsv), below the parent's row, add a

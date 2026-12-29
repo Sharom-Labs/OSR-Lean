@@ -7,8 +7,9 @@ rule data, the Lean statement, proofs, a counterexample, and a strengthened
 variant. Copy the pattern from here.
 
 Everything is in one directory, [`OSR/Rubi/Chapter07/Section07_01_01/`](../OSR/Rubi/Chapter07/Section07_01_01/),
-in the namespace `OSR.Rubi.Section07_01_01`: the rules in `Stated.lean`, and their proofs
-and variants in `Proofs.lean`.
+in the namespace `OSR.Rubi`: the rules in `StatedRules001To003.lean`, and their proofs
+and variants in `ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean`.
+For the commands to check your own proof, follow [Contributing](../CONTRIBUTING.md).
 
 ## 1. The rule data
 
@@ -31,7 +32,7 @@ parts and leave a residual integral; rule 3 substitutes `u = a + b arcsinh(c x)`
 ## 2. The statement
 
 Each rule is a value of type `CalculusRule` (`OSR/Calculus.lean`). Rule 1 in
-[`Stated.lean`](../OSR/Rubi/Chapter07/Section07_01_01/StatedRules001To003.lean):
+[`StatedRules001To003.lean`](../OSR/Rubi/Chapter07/Section07_01_01/StatedRules001To003.lean):
 
 ```lean
 /-- RUBI 7.1.1 #1 -/
@@ -87,7 +88,7 @@ theorems          OSR.Rubi.rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_ho
 
 ## 3. A proof: rule 1 over ℝ
 
-`rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real_integer_exponents` in [`Proofs.lean`](../OSR/Rubi/Chapter07/Section07_01_01/ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean) has the
+`rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real_integer_exponents` in [the unit](../OSR/Rubi/Chapter07/Section07_01_01/ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean) has the
 standard shape of a by-parts proof:
 
 ```lean
@@ -175,7 +176,7 @@ Rule 3 is refuted with every metavariable `0`, where its residual integrand
 
 The refuted rule stays. Beside it, a strengthened variant adds the missing
 condition under its own name, with `Nondegenerate` appended. It is declared in
-`Proofs.lean`, copies the rule, and appends one condition:
+the proofs module, copies the rule, and appends one condition:
 
 ```lean
 def rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate : CalculusRule where
