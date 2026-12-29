@@ -20,6 +20,7 @@ fractions only invert sums or products containing that root. -/
 def rubi01_01_02_08Rule101SqrtXOverProductOfSqrtLinearAndQuadraticBinomialExpansionWithDefinedRoot : CalculusRule :=
   { rubi01_01_02_08Rule101SqrtXOverProductOfSqrtLinearAndQuadraticBinomialExpansionAnyCoefficients with
     id := "integration.rubi01_01_02_08Rule101SqrtXOverProductOfSqrtLinearAndQuadraticBinomialExpansionWithDefinedRoot"
+    legacyId := rubi01_01_02_08Rule101SqrtXOverProductOfSqrtLinearAndQuadraticBinomialExpansionAnyCoefficients.legacyId
     conditions := [.ne (.var "e") (.int 0), .ne (.var "d") (.int 0), .ne (.var "b") (.int 0),
       .defined (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int (-1)))) (.int 2))] }
 

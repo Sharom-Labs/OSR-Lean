@@ -71,16 +71,17 @@ private theorem unit_order_holds_107 {𝕜 : Type} [RCLike 𝕜] {I : FieldInter
 /-- Unit auxiliary order does not require a rational source exponent. -/
 def rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitutionAtUnitAuxiliaryOrder : CalculusRule := { rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitution with
   id := rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitution.id ++ "AtUnitAuxiliaryOrder"
+  legacyId := rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitution.legacyId
+  offCutReal := [.var "x",
+    (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))]
+  offCutComplex := [.var "x",
+    (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))]
   conditions := [.eq (.fn "k" (.args [(.var "p")])) (.int 1),
     .ne (.var "n") (.int 0),
     .gt (.var "a") (.int 0),
     .or (.ge (.var "b") (.int 0)) (.ge (.int 0) (.var "b")),
     .ge (.var "n") (.int (-1)),
-    .ge (.int 1) (.var "n")]
-  offCutReal := [.var "x",
-    (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))]
-  offCutComplex := [.var "x",
-    (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))] }
+    .ge (.int 1) (.var "n")] }
 
 def rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitutionAtUnitAuxiliaryOrder.heads : List HeadSemantics := []
 
@@ -191,6 +192,13 @@ private theorem unit_order_holds_108 {𝕜 : Type} [RCLike 𝕜] {I : FieldInter
 /-- Unit auxiliary order does not require a rational source exponent. -/
 def rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitutionAtUnitAuxiliaryOrder : CalculusRule := { rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitution with
   id := rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitution.id ++ "AtUnitAuxiliaryOrder"
+  legacyId := rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitution.legacyId
+  offCutReal := [.var "x",
+    (.app2 .add (.var "a1") (.app2 .mul (.var "b1") (.pow (.var "x") (.var "n")))),
+    (.app2 .add (.var "a2") (.app2 .mul (.var "b2") (.pow (.var "x") (.var "n"))))]
+  offCutComplex := [.var "x",
+    (.app2 .add (.var "a1") (.app2 .mul (.var "b1") (.pow (.var "x") (.var "n")))),
+    (.app2 .add (.var "a2") (.app2 .mul (.var "b2") (.pow (.var "x") (.var "n"))))]
   conditions := [.eq (.fn "k" (.args [(.var "p")])) (.int 1),
     .eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int 0),
     .ne (.var "n") (.int 0),
@@ -198,13 +206,7 @@ def rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitutionAtUn
     .gt (.var "a2") (.int 0),
     .or (.ge (.var "b1") (.int 0)) (.ge (.int 0) (.var "b1")),
     .ge (.app2 .mul (.int 2) (.var "n")) (.int (-1)),
-    .ge (.int 1) (.app2 .mul (.int 2) (.var "n"))]
-  offCutReal := [.var "x",
-    (.app2 .add (.var "a1") (.app2 .mul (.var "b1") (.pow (.var "x") (.var "n")))),
-    (.app2 .add (.var "a2") (.app2 .mul (.var "b2") (.pow (.var "x") (.var "n"))))]
-  offCutComplex := [.var "x",
-    (.app2 .add (.var "a1") (.app2 .mul (.var "b1") (.pow (.var "x") (.var "n")))),
-    (.app2 .add (.var "a2") (.app2 .mul (.var "b2") (.pow (.var "x") (.var "n"))))] }
+    .ge (.int 1) (.app2 .mul (.int 2) (.var "n"))] }
 
 def rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitutionAtUnitAuxiliaryOrder.heads : List HeadSemantics := []
 

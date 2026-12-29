@@ -49,6 +49,7 @@ set_option linter.unusedSimpArgs false
 def rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormOnPrincipalConstantChart : CalculusRule :=
   { rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate with
     id := "integration.rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormOnPrincipalConstantChart"
+    legacyId := rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.legacyId
     conditions := [.ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0)] }
 

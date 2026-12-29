@@ -34,6 +34,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi01_01_03_06Rule034XPowerTimesThreeBinomialPowersRewritingOnPositiveSourceChart : CalculusRule :=
   { rubi01_01_03_06Rule034XPowerTimesThreeBinomialPowersRewriting with
     id := "integration.rubi01_01_03_06Rule034XPowerTimesThreeBinomialPowersRewritingOnPositiveSourceChart"
+    legacyId := rubi01_01_03_06Rule034XPowerTimesThreeBinomialPowersRewriting.legacyId
     conditions := [.eq (.var "mn") (.app2 .mul (.int (-1)) (.var "n")),
       .nint (.var "n")] }
 

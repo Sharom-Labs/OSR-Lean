@@ -39,8 +39,9 @@ local notation "Q" E => PowerExtension.complexWithHeads E
 def rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormWithPrincipalCubeRoot : CalculusRule :=
   { rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate with
     id := rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.id ++ "WithPrincipalCubeRoot"
-    conditions := rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.conditions
-    description := "The written cubic fraction with the principal constant cube root and the original varying cuts" }
+    legacyId := rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.legacyId
+    description := "The written cubic fraction with the principal constant cube root and the original varying cuts"
+    conditions := rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.conditions }
 
 def rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormWithPrincipalCubeRoot.heads : List HeadSemantics := []
 

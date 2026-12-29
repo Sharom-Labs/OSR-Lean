@@ -49,6 +49,7 @@ set_option linter.unusedSimpArgs false
 def rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormOnPrincipalConstantChart : CalculusRule :=
   { rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate with
     id := "integration.rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormOnPrincipalConstantChart"
+    legacyId := rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.legacyId
     conditions := [.ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0)] }
 

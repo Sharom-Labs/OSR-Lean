@@ -50,6 +50,7 @@ set_option linter.unusedSimpArgs false
 def rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPrincipalConstantChart : CalculusRule :=
   { rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate with
     id := "integration.rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPrincipalConstantChart"
+    legacyId := rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.legacyId
     conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.var "b")) (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .gt (.var "c") (.int 0),
@@ -111,6 +112,7 @@ theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClo
 def rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPrincipalConstantChart : CalculusRule :=
   { rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate with
     id := "integration.rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPrincipalConstantChart"
+    legacyId := rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.legacyId
     conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.app2 .mul (.int 4) (.var "b")) (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .gt (.int 0) (.var "c"),
@@ -172,6 +174,7 @@ theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClo
 def rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormOnPrincipalConstantChart : CalculusRule :=
   { rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate with
     id := "integration.rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormOnPrincipalConstantChart"
+    legacyId := rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.legacyId
     conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),

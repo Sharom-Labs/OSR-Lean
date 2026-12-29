@@ -22,9 +22,10 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi01_01_02_07Rule023LinearPowerTimesQuadraticBinomialPowerRewritingOnPositiveFactors : CalculusRule :=
   { rubi01_01_02_07Rule023LinearPowerTimesQuadraticBinomialPowerRewriting with
     id := "integration.rubi01_01_02_07Rule023LinearPowerTimesQuadraticBinomialPowerRewritingOnPositiveFactors"
+    legacyId := rubi01_01_02_07Rule023LinearPowerTimesQuadraticBinomialPowerRewriting.legacyId
+    offCutReal := rubi01_01_02_07Rule023LinearPowerTimesQuadraticBinomialPowerRewriting.offCutComplex
     conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.pow (.var "c") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "d") (.int 2)))) (.int 0),
-      .gt (.var "b") (.int 0), .gt (.var "c") (.int 0), .ne (.var "d") (.int 0)]
-    offCutReal := rubi01_01_02_07Rule023LinearPowerTimesQuadraticBinomialPowerRewriting.offCutComplex }
+      .gt (.var "b") (.int 0), .gt (.var "c") (.int 0), .ne (.var "d") (.int 0)] }
 
 noncomputable def rubi01_01_02_07Rule023LinearPowerTimesQuadraticBinomialPowerRewritingOnPositiveFactors.heads : List HeadSemantics := rubi01_01_02_07Rule023LinearPowerTimesQuadraticBinomialPowerRewriting.heads
 

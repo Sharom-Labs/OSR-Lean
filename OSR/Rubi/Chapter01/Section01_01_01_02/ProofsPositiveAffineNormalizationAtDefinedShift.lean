@@ -30,6 +30,7 @@ def rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingWithPositiveWrittenScal
   { rubi01_01_01_02Rule047XPowerTimesLinearPowerRewriting with
     id := "integration.rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingWithPositiveWrittenScale"
     offCutComplex := []
+    legacyId := rubi01_01_01_02Rule047XPowerTimesLinearPowerRewriting.legacyId
     conditions := [.ne (.var "c") (.int 0),
       .gt (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c"))
         (.pow (.var "d") (.int (-1)))) (.int 0),

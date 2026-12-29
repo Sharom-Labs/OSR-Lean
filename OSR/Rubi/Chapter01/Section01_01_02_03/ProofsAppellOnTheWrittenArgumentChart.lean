@@ -46,13 +46,13 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 def rubi01_01_02_03Rule058TwoQuadraticBinomialPowersClosedFormOnWrittenAppellChart : CalculusRule := { rubi01_01_02_03Rule058TwoQuadraticBinomialPowersClosedFormNondegenerate with
   id := "integration.rubi01_01_02_03Rule058TwoQuadraticBinomialPowersClosedFormOnWrittenAppellChart"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.3 (a+b x^2)^p (c+d x^2)^q:69"
+  offCutReal := cuts
+  offCutComplex := cuts
   conditions := [
     .or (.int (.var "p")) (.gt (.var "a") (.int 0)),
     .or (.int (.var "q")) (.gt (.var "c") (.int 0)),
     .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0)]
-  offCutReal := cuts
-  offCutComplex := cuts }
+    .ne (.var "c") (.int 0)] }
 
 
 noncomputable def rubi01_01_02_03Rule058TwoQuadraticBinomialPowersClosedFormOnWrittenAppellChart.heads : List HeadSemantics := rubi01_01_02_03Rule058TwoQuadraticBinomialPowersClosedFormNondegenerate.heads

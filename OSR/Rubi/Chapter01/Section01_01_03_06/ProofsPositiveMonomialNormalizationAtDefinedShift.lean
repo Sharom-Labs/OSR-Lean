@@ -24,6 +24,7 @@ private theorem positive_monomial_split {d x m k : ℝ} (hd : 0 < d) (hx : 0 < x
 def rubi01_01_03_06Rule003TwoXPowersTimesTwoBinomialPowersRewritingWithPositiveMonomial : CalculusRule :=
   { rubi01_01_03_06Rule003TwoXPowersTimesTwoBinomialPowersRewriting with
     id := "integration.rubi01_01_03_06Rule003TwoXPowersTimesTwoBinomialPowersRewritingWithPositiveMonomial"
+    legacyId := rubi01_01_03_06Rule003TwoXPowersTimesTwoBinomialPowersRewriting.legacyId
     conditions := [.gt (.var "g") (.int 0),
       .or (.nint (.var "m")) (.nint (.var "n")),
       .defined (.fn "k" (.args [(.var "m")]))] }
@@ -79,6 +80,7 @@ theorem rubi01_01_03_06Rule003TwoXPowersTimesTwoBinomialPowersRewritingWithPosit
 def rubi01_01_03_06Rule027XPowerTimesThreeBinomialPowersRewritingWithPositiveMonomial : CalculusRule :=
   { rubi01_01_03_06Rule027XPowerTimesThreeBinomialPowersRewriting with
     id := "integration.rubi01_01_03_06Rule027XPowerTimesThreeBinomialPowersRewritingWithPositiveMonomial"
+    legacyId := rubi01_01_03_06Rule027XPowerTimesThreeBinomialPowersRewriting.legacyId
     conditions := [.gt (.var "g") (.int 0),
       .or (.nint (.var "m")) (.nint (.var "n")),
       .defined (.fn "k" (.args [(.var "m")]))] }
@@ -134,6 +136,7 @@ theorem rubi01_01_03_06Rule027XPowerTimesThreeBinomialPowersRewritingWithPositiv
 def rubi01_01_03_06Rule036XPowerTimesThreeBinomialPowersRewritingWithPositiveMonomial : CalculusRule :=
   { rubi01_01_03_06Rule036XPowerTimesThreeBinomialPowersRewriting with
     id := "integration.rubi01_01_03_06Rule036XPowerTimesThreeBinomialPowersRewritingWithPositiveMonomial"
+    legacyId := rubi01_01_03_06Rule036XPowerTimesThreeBinomialPowersRewriting.legacyId
     conditions := [.eq (.var "mn") (.app2 .mul (.int (-1)) (.var "n")),
       .gt (.var "g") (.int 0),
       .or (.nint (.var "m")) (.nint (.var "n")),

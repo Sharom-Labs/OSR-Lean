@@ -36,6 +36,7 @@ fractions only invert sums or products containing that root. -/
 def rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionWithDefinedRoot : CalculusRule :=
   { rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionAnyCoefficients with
     id := "integration.rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionWithDefinedRoot"
+    legacyId := rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionAnyCoefficients.legacyId
     conditions := [.ne (.var "c") (.int 0), .defined (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.pow (.var "c") (.int (-1)))) (.int 2))] }
 
 private theorem rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionWithDefinedRoot_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :

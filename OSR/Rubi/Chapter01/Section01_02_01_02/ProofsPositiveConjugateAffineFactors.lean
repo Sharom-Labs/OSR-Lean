@@ -47,6 +47,7 @@ private theorem split_on_positive_conjugates {d U V p m j : ℝ} (hd : 0 < d) (h
 def rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrectedOnPositiveConjugates : CalculusRule :=
   { rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected with
     id := "integration.rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrectedOnPositiveConjugates"
+    legacyId := rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected.legacyId
     conditions := positiveConjugateConditions }
 
 noncomputable def rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrectedOnPositiveConjugates.heads : List HeadSemantics := []
@@ -117,6 +118,7 @@ theorem rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenera
 def rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrectedOnPositiveConjugates : CalculusRule :=
   { rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected with
     id := "integration.rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrectedOnPositiveConjugates"
+    legacyId := rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected.legacyId
     conditions := positiveConjugateConditions }
 
 noncomputable def rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrectedOnPositiveConjugates.heads : List HeadSemantics := []

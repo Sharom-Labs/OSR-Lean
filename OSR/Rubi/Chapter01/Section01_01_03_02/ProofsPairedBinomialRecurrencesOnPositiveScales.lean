@@ -33,6 +33,7 @@ private theorem positive_paired_scale (c x n : ℂ) (hc : FieldInterpretation.co
 def rubi01_01_03_02Rule020XPowerTimesTwoBinomialPowersReductionOnPositiveScale : CalculusRule :=
   { rubi01_01_03_02Rule020XPowerTimesTwoBinomialPowersReduction with
     id := "integration.rubi01_01_03_02Rule020XPowerTimesTwoBinomialPowersReductionOnPositiveScale"
+    legacyId := rubi01_01_03_02Rule020XPowerTimesTwoBinomialPowersReduction.legacyId
     conditions := [.eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int 0),
     .gt (.var "c") (.int 0), .nint (.var "n"),
     .ne (.app2 .add (.var "m") (.int 1)) (.int 0)] }
@@ -116,6 +117,7 @@ theorem rubi01_01_03_02Rule020XPowerTimesTwoBinomialPowersReductionOnPositiveSca
 def rubi01_01_03_02Rule029XPowerTimesTwoBinomialPowersReductionOnPositiveScale : CalculusRule :=
   { rubi01_01_03_02Rule029XPowerTimesTwoBinomialPowersReduction with
     id := "integration.rubi01_01_03_02Rule029XPowerTimesTwoBinomialPowersReductionOnPositiveScale"
+    legacyId := rubi01_01_03_02Rule029XPowerTimesTwoBinomialPowersReduction.legacyId
     conditions := [.eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int 0),
     .gt (.var "c") (.int 0), .nint (.var "n"),
     .ne (.var "b1") (.int 0),

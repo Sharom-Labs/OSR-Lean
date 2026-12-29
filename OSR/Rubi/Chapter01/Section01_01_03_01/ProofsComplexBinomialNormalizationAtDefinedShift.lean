@@ -48,8 +48,9 @@ private theorem positive_scale_slit (a : ℝ) (ha : 0 < a) (z : ℂ) :
 def rubi01_01_03_01Rule045BinomialPowerRewritingWithPositiveScale : CalculusRule :=
   { rubi01_01_03_01Rule045BinomialPowerRewriting with
     id := "integration.rubi01_01_03_01Rule045BinomialPowerRewritingWithPositiveScale"
-    conditions := [.gt (.var "a") (.int 0), .nint (.var "p"), .defined (.fn "k" (.args [.var "p"]))],
-    offCutComplex := [] }
+    legacyId := rubi01_01_03_01Rule045BinomialPowerRewriting.legacyId
+    offCutComplex := []
+    conditions := [.gt (.var "a") (.int 0), .nint (.var "p"), .defined (.fn "k" (.args [.var "p"]))], }
 
 noncomputable def rubi01_01_03_01Rule045BinomialPowerRewritingWithPositiveScale.heads : List HeadSemantics :=
   rubi01_01_03_01Rule045BinomialPowerRewriting.heads
@@ -110,8 +111,9 @@ theorem rubi01_01_03_01Rule045BinomialPowerRewritingWithPositiveScale_instance_c
 def rubi01_01_03_01Rule045BinomialPowerRewritingWithPositiveScaleOnBinomialChart : CalculusRule :=
   { rubi01_01_03_01Rule045BinomialPowerRewriting with
     id := "integration.rubi01_01_03_01Rule045BinomialPowerRewritingWithPositiveScaleOnBinomialChart"
-    conditions := [.gt (.var "a") (.int 0), .ne (.var "n") (.int 0), .defined (.fn "k" (.args [.var "p"]))],
-    offCutComplex := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))] }
+    legacyId := rubi01_01_03_01Rule045BinomialPowerRewriting.legacyId
+    offCutComplex := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))]
+    conditions := [.gt (.var "a") (.int 0), .ne (.var "n") (.int 0), .defined (.fn "k" (.args [.var "p"]))], }
 
 noncomputable def rubi01_01_03_01Rule045BinomialPowerRewritingWithPositiveScaleOnBinomialChart.heads : List HeadSemantics :=
   rubi01_01_03_01Rule045BinomialPowerRewriting.heads

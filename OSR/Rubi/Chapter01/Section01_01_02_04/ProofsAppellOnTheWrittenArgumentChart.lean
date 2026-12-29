@@ -46,14 +46,14 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 def rubi01_01_02_04Rule066XPowerTimesTwoQuadraticBinomialPowersClosedFormOnWrittenAppellChart : CalculusRule := { rubi01_01_02_04Rule066XPowerTimesTwoQuadraticBinomialPowersClosedFormNondegenerate with
   id := "integration.rubi01_01_02_04Rule066XPowerTimesTwoQuadraticBinomialPowersClosedFormOnWrittenAppellChart"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q:84"
+  offCutReal := cuts
+  offCutComplex := cuts
   conditions := [
     .or (.int (.var "p")) (.gt (.var "a") (.int 0)),
     .or (.int (.var "q")) (.gt (.var "c") (.int 0)),
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0),
-    .or (.nint (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1))))) (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.int 0))]
-  offCutReal := cuts
-  offCutComplex := cuts }
+    .or (.nint (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1))))) (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.int 0))] }
 
 
 noncomputable def rubi01_01_02_04Rule066XPowerTimesTwoQuadraticBinomialPowersClosedFormOnWrittenAppellChart.heads : List HeadSemantics := rubi01_01_02_04Rule066XPowerTimesTwoQuadraticBinomialPowersClosedFormNondegenerate.heads

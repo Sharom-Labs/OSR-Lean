@@ -25,26 +25,28 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 /-- The same written formula on the positive monomial chart. -/
 def rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormOnPositiveAppellArgumentsComplement : CalculusRule := { rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts with
   id := "integration.rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormOnPositiveAppellArgumentsComplement"
+  legacyId := rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.legacyId
+  offCutReal := []
+  offCutComplex := []
   conditions := rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.conditions ++
     [.gt (.var "b") (.int 0),
       .nint (.var "m"),
       .gt (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.int 0),
-      .gt (.app2 .mul (.var "f") (.pow (.var "e") (.int (-1)))) (.int 0)]
-  offCutReal := []
-  offCutComplex := [] }
+      .gt (.app2 .mul (.var "f") (.pow (.var "e") (.int (-1)))) (.int 0)] }
 
 noncomputable def rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormOnPositiveAppellArgumentsComplement.heads := rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.heads
 
 /-- The same written formula on the positive monomial chart. -/
 def rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormOnPositiveAppellArgumentsComplement : CalculusRule := { rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts with
   id := "integration.rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormOnPositiveAppellArgumentsComplement"
+  legacyId := rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.legacyId
+  offCutReal := []
+  offCutComplex := []
   conditions := rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.conditions ++
     [.gt (.var "b") (.int 0),
       .nint (.var "m"),
       .gt (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.int 0),
-      .gt (.app2 .mul (.var "f") (.pow (.var "e") (.int (-1)))) (.int 0)]
-  offCutReal := []
-  offCutComplex := [] }
+      .gt (.app2 .mul (.var "f") (.pow (.var "e") (.int (-1)))) (.int 0)] }
 
 noncomputable def rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormOnPositiveAppellArgumentsComplement.heads := rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormNondegenerateOffAppellCuts.heads
 

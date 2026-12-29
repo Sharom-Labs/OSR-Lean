@@ -24,6 +24,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Fil
 def rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrectedOnPositiveCoordinate : CalculusRule :=
   { rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrected with
     id := "integration.rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrectedOnPositiveCoordinate"
+    legacyId := rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrected.legacyId
     conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []),
       .ne (.var "b") (.int 0),
       .ne (.var "c") (.int 0),

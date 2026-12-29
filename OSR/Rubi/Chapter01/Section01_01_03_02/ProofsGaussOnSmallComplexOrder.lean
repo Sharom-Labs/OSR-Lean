@@ -41,11 +41,12 @@ private abbrev smallOrder : Condition := .gt (.int 1) (.app2 .mul (.int 2) (.var
 def rubi01_01_03_02Rule103XPowerTimesBinomialPowerClosedFormOnSmallComplexOrder : CalculusRule :=
   { rubi01_01_03_02Rule103XPowerTimesBinomialPowerClosedFormAwayFromBranchCuts with
     id := rubi01_01_03_02Rule103XPowerTimesBinomialPowerClosedForm.id ++ "OnSmallComplexOrder"
+    legacyId := rubi01_01_03_02Rule103XPowerTimesBinomialPowerClosedFormAwayFromBranchCuts.legacyId
+    offCutComplex := []
+    offCutReal := []
     conditions := rubi01_01_03_02Rule103XPowerTimesBinomialPowerClosedFormAwayFromBranchCuts.conditions ++
       [.gt (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 0),
-        .gt (.var "n") (.int 0), .gt (.int 1) (.app2 .mul (.int 2) (.var "n"))]
-    offCutComplex := []
-    offCutReal := [] }
+        .gt (.var "n") (.int 0), .gt (.int 1) (.app2 .mul (.int 2) (.var "n"))] }
 
 noncomputable def rubi01_01_03_02Rule103XPowerTimesBinomialPowerClosedFormOnSmallComplexOrder.heads :=
   rubi01_01_03_02Rule103XPowerTimesBinomialPowerClosedFormAwayFromBranchCuts.heads

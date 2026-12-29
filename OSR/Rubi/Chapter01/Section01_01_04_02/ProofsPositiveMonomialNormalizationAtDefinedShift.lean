@@ -24,6 +24,7 @@ private theorem positive_monomial_split {d x m k : ℝ} (hd : 0 < d) (hx : 0 < x
 def rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial : CalculusRule :=
   { rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewriting with
     id := "integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial"
+    legacyId := rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewriting.legacyId
     conditions := [.gt (.var "c") (.int 0),
       .or (.nint (.var "m")) (.nint (.var "n")),
       .defined (.fn "k" (.args [(.var "m")]))] }
@@ -78,6 +79,7 @@ theorem rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewritingWithPositiveMo
 def rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial : CalculusRule :=
   { rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewriting with
     id := "integration.rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial"
+    legacyId := rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewriting.legacyId
     conditions := [.gt (.var "c") (.int 0),
       .or (.nint (.var "m")) (.nint (.var "n")),
       .defined (.fn "k" (.args [(.var "m")]))] }
@@ -132,6 +134,7 @@ theorem rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingWithPositiveMo
 def rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial : CalculusRule :=
   { rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewriting with
     id := "integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial"
+    legacyId := rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewriting.legacyId
     conditions := [.gt (.var "c") (.int 0),
       .or (.nint (.var "m")) (.nint (.var "n")),
       .defined (.fn "k" (.args [(.var "m")]))] }

@@ -39,8 +39,9 @@ local notation "Q" E => PowerExtension.complexWithHeads E
 def rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormWithPrincipalCubeRoot : CalculusRule :=
   { rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate with
     id := rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.id ++ "WithPrincipalCubeRoot"
-    conditions := rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.conditions
-    description := "The written cubic fraction with the principal constant cube root and the original varying cuts" }
+    legacyId := rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.legacyId
+    description := "The written cubic fraction with the principal constant cube root and the original varying cuts"
+    conditions := rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.conditions }
 
 def rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormWithPrincipalCubeRoot.heads : List HeadSemantics := []
 
@@ -155,8 +156,9 @@ theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialCl
 def rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormWithPrincipalCubeRoot : CalculusRule :=
   { rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate with
     id := rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm.id ++ "WithPrincipalCubeRoot"
-    conditions := rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm.conditions
-    description := "The written cubic fraction with the principal constant cube root and the original varying cuts" }
+    legacyId := rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAwayFromBranchCutsNondegenerate.legacyId
+    description := "The written cubic fraction with the principal constant cube root and the original varying cuts"
+    conditions := rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm.conditions }
 
 def rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormWithPrincipalCubeRoot.heads : List HeadSemantics := []
 

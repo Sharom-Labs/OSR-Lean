@@ -18,6 +18,7 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 /-- The corrected formula, with no sign test on the nonzero scale. -/
 def rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingCorrectedWithComplexScale : CalculusRule := { rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingCorrected with
   id := "integration.rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingCorrectedWithComplexScale"
+  legacyId := rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingCorrected.legacyId
   conditions := rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewriting.conditions }
 
 /-- Definedness of `x^n` suffices for `x^m` when `(m+1)/n` is integral.

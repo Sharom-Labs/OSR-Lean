@@ -40,6 +40,7 @@ private theorem positive_monomial_split {d x m k : ℝ} (hd : 0 < d) (hx : 0 < x
 def rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewritingWithPositiveMonomial : CalculusRule :=
   { rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewriting with
     id := "integration.rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewritingWithPositiveMonomial"
+    legacyId := rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewriting.legacyId
     conditions := [.gt (.var "e") (.int 0),
       .nint (.var "m"),
       .defined (.fn "k" (.args [(.var "m")]))] }

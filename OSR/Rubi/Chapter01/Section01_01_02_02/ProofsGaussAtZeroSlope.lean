@@ -42,10 +42,11 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAtZeroSlope : CalculusRule :=
   { rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts with
     id := rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm.id ++ "AtZeroSlope"
-    conditions := rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.conditions ++
-      [.eq (.var "b") (.int 0)]
+    legacyId := rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.legacyId
     offCutComplex := []
-    offCutReal := [] }
+    offCutReal := []
+    conditions := rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.conditions ++
+      [.eq (.var "b") (.int 0)] }
 
 noncomputable def rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAtZeroSlope.heads :=
   rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.heads

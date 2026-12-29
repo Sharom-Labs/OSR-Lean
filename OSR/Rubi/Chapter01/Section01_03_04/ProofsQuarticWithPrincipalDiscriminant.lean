@@ -36,8 +36,9 @@ set_option linter.unusedSimpArgs false
 def rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormWithPrincipalDiscriminant : CalculusRule :=
   { rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate with
     id := rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm.id ++ "WithPrincipalDiscriminant"
-    conditions := rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm.conditions
-    description := "The written quartic closed form with principal stationary square roots" }
+    legacyId := rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate.legacyId
+    description := "The written quartic closed form with principal stationary square roots"
+    conditions := rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm.conditions }
 
 def rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormWithPrincipalDiscriminant.heads : List HeadSemantics := []
 

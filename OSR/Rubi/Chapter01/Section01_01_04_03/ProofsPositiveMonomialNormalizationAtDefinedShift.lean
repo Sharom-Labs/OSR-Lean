@@ -39,6 +39,7 @@ private theorem positive_monomial_split {d x m k : ℝ} (hd : 0 < d) (hx : 0 < x
 def rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewritingWithPositiveMonomial : CalculusRule :=
   { rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting with
     id := "integration.rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewritingWithPositiveMonomial"
+    legacyId := rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting.legacyId
     conditions := [.gt (.var "e") (.int 0),
       .or (.nint (.var "m")) (.nint (.var "n")),
       .defined (.fn "k1" (.args [(.var "m")]))] }

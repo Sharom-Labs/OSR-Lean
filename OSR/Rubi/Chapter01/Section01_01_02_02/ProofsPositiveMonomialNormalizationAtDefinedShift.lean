@@ -24,6 +24,7 @@ private theorem positive_monomial_split {d x m k : ℝ} (hd : 0 < d) (hx : 0 < x
 def rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial : CalculusRule :=
   { rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting with
     id := "integration.rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial"
+    legacyId := rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewriting.legacyId
     conditions := [.gt (.var "c") (.int 0),
       .nint (.var "m"),
       .defined (.fn "k" (.args [(.var "m")]))] }
@@ -74,6 +75,7 @@ theorem rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPosi
 def rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial : CalculusRule :=
   { rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting with
     id := "integration.rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial"
+    legacyId := rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewriting.legacyId
     conditions := [.gt (.var "c") (.int 0),
       .nint (.var "m"),
       .defined (.fn "k" (.args [(.var "m")]))] }
@@ -124,6 +126,7 @@ theorem rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPosi
 def rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial : CalculusRule :=
   { rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting with
     id := "integration.rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial"
+    legacyId := rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewriting.legacyId
     conditions := [.gt (.var "c") (.int 0),
       .nint (.var "m"),
       .defined (.fn "k" (.args [(.var "m")]))] }

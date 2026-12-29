@@ -27,6 +27,7 @@ set_option linter.unusedSimpArgs false
 /-- A positive integral `p` removes the Gauss cut without changing the written prefactor. -/
 def rubi01_01_03_03Rule009TwoBinomialPowersClosedFormWithRealTerminatingSeries : CalculusRule := { rubi01_01_03_03Rule009TwoBinomialPowersClosedForm with
   id := "integration.rubi01_01_03_03Rule009TwoBinomialPowersClosedFormWithRealTerminatingSeries"
+  legacyId := rubi01_01_03_03Rule009TwoBinomialPowersClosedForm.legacyId
   conditions := rubi01_01_03_03Rule009TwoBinomialPowersClosedForm.conditions ++ [.int (.var "p"), .gt (.var "p") (.int 0),
     .or (.nint (.pow (.var "n") (.int (-1)))) (.gt (.pow (.var "n") (.int (-1))) (.int 0))] }
 

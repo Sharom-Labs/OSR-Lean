@@ -34,12 +34,12 @@ def twoAffinePowersGaussBase : Expr :=
 def rubi01_01_01_02Rule048TwoLinearPowersClosedFormOnWrittenGaussChart : CalculusRule := { rubi01_01_01_02Rule048TwoLinearPowersClosedFormNondegenerate with
   id := "integration.rubi01_01_01_02Rule048TwoLinearPowersClosedFormOnWrittenGaussChart"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m:48"
+  offCutReal := [twoAffinePowersGaussBase]
+  offCutComplex := [twoAffinePowersGaussBase]
   conditions := [.nint (.var "m"),
     .int (.var "n"),
     .ne (.var "b") (.int 0),
-    .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.var "a") (.var "d")))) (.int 0)]
-  offCutReal := [twoAffinePowersGaussBase]
-  offCutComplex := [twoAffinePowersGaussBase] }
+    .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.var "a") (.var "d")))) (.int 0)] }
 
 
 /-- The original Gauss head. -/
@@ -49,12 +49,12 @@ noncomputable def rubi01_01_01_02Rule048TwoLinearPowersClosedFormOnWrittenGaussC
 def rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormOnWrittenGaussChart : CalculusRule := { rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormNondegenerate with
   id := "integration.rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormOnWrittenGaussChart"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:30"
+  offCutReal := [twoAffinePowersGaussBase]
+  offCutComplex := [twoAffinePowersGaussBase]
   conditions := [.nint (.var "m"),
     .int (.var "n"),
     .ne (.var "b") (.int 0),
-    .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.var "a") (.var "d")))) (.int 0)]
-  offCutReal := [twoAffinePowersGaussBase]
-  offCutComplex := [twoAffinePowersGaussBase] }
+    .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.var "a") (.var "d")))) (.int 0)] }
 
 
 /-- The original Gauss head. -/

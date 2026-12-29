@@ -49,14 +49,14 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 def rubi01_01_03_03Rule066TwoBinomialPowersClosedFormOnWrittenAppellChart : CalculusRule := { rubi01_01_03_03Rule066TwoBinomialPowersClosedFormNondegenerate with
   id := "integration.rubi01_01_03_03Rule066TwoBinomialPowersClosedFormOnWrittenAppellChart"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q:51"
+  offCutReal := cuts
+  offCutComplex := cuts
   conditions := [.or (.int (.var "p")) (.gt (.var "a") (.int 0)),
     .or (.int (.var "q")) (.gt (.var "c") (.int 0)),
     .ne (.var "a") (.int 0),
     .ne (.var "n") (.int 0),
     .ne (.var "c") (.int 0),
-    .or (.nint (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1))))) (.gt (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.int 0))]
-  offCutReal := cuts
-  offCutComplex := cuts }
+    .or (.nint (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1))))) (.gt (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.int 0))] }
 
 noncomputable def rubi01_01_03_03Rule066TwoBinomialPowersClosedFormOnWrittenAppellChart.heads : List HeadSemantics := rubi01_01_03_03Rule066TwoBinomialPowersClosedFormNondegenerate.heads
 

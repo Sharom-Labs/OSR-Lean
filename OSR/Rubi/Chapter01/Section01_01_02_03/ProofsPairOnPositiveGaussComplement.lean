@@ -25,6 +25,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Fil
 /-- The Gauss complement is positive whenever `c>0`, `b/a≥0`, and the source is defined. -/
 def rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnPositiveGaussComplement : CalculusRule := { rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormNondegenerate with
   id := rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedForm.id ++ "OnPositiveGaussComplement"
+  legacyId := rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormNondegenerate.legacyId
   conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.int 2) (.app2 .add (.app2 .add (.var "p") (.var "q")) (.int 1))) (.int 1)) (.int 0),
     .int (.var "p"),

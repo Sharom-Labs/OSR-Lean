@@ -76,10 +76,11 @@ private theorem unit_order_holds_33 {𝕜 : Type} [RCLike 𝕜] {I : FieldInterp
 /-- Unit auxiliary order does not require a rational source exponent. -/
 def rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionAtUnitAuxiliaryOrder : CalculusRule := { rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution with
   id := rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution.id ++ "AtUnitAuxiliaryOrder"
-  conditions := [.eq (.fn "k" (.args [(.var "p")])) (.int 1),
-    .gt (.var "a") (.int 0)]
+  legacyId := rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution.legacyId
   offCutReal := [.var "x",
-    (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))))] }
+    (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))))]
+  conditions := [.eq (.fn "k" (.args [(.var "p")])) (.int 1),
+    .gt (.var "a") (.int 0)] }
 
 def rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionAtUnitAuxiliaryOrder.heads : List HeadSemantics := []
 
@@ -121,9 +122,10 @@ theorem rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionAtUni
 The quotient thus needs no fractional power of the new coordinate. -/
 def rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionWithLinearWeightAndConstantBase : CalculusRule := { rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution with
   id := "integration.rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionWithLinearWeightAndConstantBase"
+  legacyId := rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitution.legacyId
+  offCutComplex := [.var "x"]
   conditions := [.eq (.fn "k" (.args [(.var "p")])) (.int 1),
-    .gt (.var "a") (.int 0), .eq (.var "b") (.int 0), .eq (.var "m") (.int 1)]
-  offCutComplex := [.var "x"] }
+    .gt (.var "a") (.int 0), .eq (.var "b") (.int 0), .eq (.var "m") (.int 1)] }
 
 def rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionWithLinearWeightAndConstantBase.heads : List HeadSemantics := []
 

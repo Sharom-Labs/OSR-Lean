@@ -30,6 +30,7 @@ set_option maxHeartbeats 1000000
 /-- Keep the varying cuts, but use the principal value of the constant cube root. -/
 def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPositiveRatioWithPrincipalCubeRoot : CalculusRule := { rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate with
   id := rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "OnPositiveRatioWithPrincipalCubeRoot"
+  legacyId := rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.legacyId
   conditions := rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.conditions ++ [.gt (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 0)] }
 
 def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPositiveRatioWithPrincipalCubeRoot.heads : List HeadSemantics := []
@@ -75,6 +76,7 @@ theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClo
 /-- Keep the varying cuts, but use the principal value of the constant cube root. -/
 def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPositiveRatioWithPrincipalCubeRoot : CalculusRule := { rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate with
   id := rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "OnPositiveRatioWithPrincipalCubeRoot"
+  legacyId := rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.legacyId
   conditions := rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.conditions ++ [.gt (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 0)] }
 
 def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPositiveRatioWithPrincipalCubeRoot.heads : List HeadSemantics := []

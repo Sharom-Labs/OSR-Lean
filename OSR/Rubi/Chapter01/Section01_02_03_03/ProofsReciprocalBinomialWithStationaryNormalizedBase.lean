@@ -22,6 +22,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 /-- The normalized base may be constant if its value avoids the cut. -/
 def rubi01_02_03_03Rule056TwoBinomialPowersRewritingWithStationaryNormalizedBase : CalculusRule := { rubi01_02_03_03Rule056TwoBinomialPowersRewriting with
   id := "integration.rubi01_02_03_03Rule056TwoBinomialPowersRewritingWithStationaryNormalizedBase"
+  legacyId := rubi01_02_03_03Rule056TwoBinomialPowersRewriting.legacyId
   conditions := rubi01_02_03_03Rule056TwoBinomialPowersRewriting.conditions.take 3 ++
     [.or (.ne (.var "a") (.int 0)) (.offCutComplex (.var "c"))] }
 

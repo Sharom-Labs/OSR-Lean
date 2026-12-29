@@ -50,14 +50,14 @@ def rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormOnWrittenAppellC
   { rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormNondegenerate with
     id := "integration.rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormOnWrittenAppellChart"
     legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:65"
+    offCutReal := cuts
+    offCutComplex := cuts
     conditions := [.or (.int (.var "p")) (.gt (.var "a") (.int 0)),
       .or (.int (.var "q")) (.gt (.var "c") (.int 0)),
       .ne (.var "a") (.int 0),
       .ne (.var "n") (.int 0),
       .ne (.var "c") (.int 0),
-      .or (.nint (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0))]
-    offCutReal := cuts
-    offCutComplex := cuts }
+      .or (.nint (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.int 0))] }
 
 noncomputable def rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormOnWrittenAppellChart.heads : List HeadSemantics :=
   rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormNondegenerate.heads

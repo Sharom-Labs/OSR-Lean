@@ -84,10 +84,11 @@ private theorem linear_pair {E : HeadInterpretation ℂ} {a₁ b₁ a₂ b₂ n 
 /-- Integral remaining orders suffice when the paired binomial product has order one. -/
 def rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedWithLinearProduct : CalculusRule := { rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrected with
   id := "integration.rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedWithLinearProduct"
+  legacyId := rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrected.legacyId
+  offCutComplex := []
   conditions := [.eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int 0),
     .eq (.app2 .mul (.int 2) (.var "n")) (.int 1),
-    .int (.var "p"), .int (.var "m"), .ne (.var "a1") (.int 0), .ne (.var "a2") (.int 0)]
-  offCutComplex := [] }
+    .int (.var "p"), .int (.var "m"), .ne (.var "a1") (.int 0), .ne (.var "a2") (.int 0)] }
 
 def rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedWithLinearProduct.heads : List HeadSemantics := []
 
@@ -115,10 +116,11 @@ theorem rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedW
 /-- Integral remaining orders suffice when the paired binomial product has order one. -/
 def rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrectedWithLinearProduct : CalculusRule := { rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrected with
   id := "integration.rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrectedWithLinearProduct"
+  legacyId := rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrected.legacyId
+  offCutComplex := []
   conditions := [.eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int 0),
     .eq (.app2 .mul (.int 2) (.var "n")) (.int 1),
-    .int (.var "p"), .int (.var "m"), .ne (.var "a1") (.int 0), .ne (.var "a2") (.int 0)]
-  offCutComplex := [] }
+    .int (.var "p"), .int (.var "m"), .ne (.var "a1") (.int 0), .ne (.var "a2") (.int 0)] }
 
 def rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrectedWithLinearProduct.heads : List HeadSemantics := []
 
@@ -195,6 +197,7 @@ theorem rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrectedW
 /-- If both factors are identically one, the substitution is the identity for any source weight. -/
 def rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrectedWithUnitFactors : CalculusRule := { rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrected with
   id := "integration.rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrectedWithUnitFactors"
+  legacyId := rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrected.legacyId
   conditions := [.eq (.var "a1") (.int 1), .eq (.var "a2") (.int 1),
     .eq (.var "b1") (.int 0), .eq (.var "b2") (.int 0),
     .eq (.app2 .mul (.int 2) (.var "n")) (.int 1)] }

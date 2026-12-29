@@ -59,10 +59,11 @@ def proportionalLowerMask : Expr :=
 def rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCaseOnLowerChart : CalculusRule :=
   { rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCaseWithCompatibleScale with
     id := rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCase.id ++ "OnLowerChart"
-    conditions := [.eq (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d")),
-      .ne (.var "b") (.int 0), .eq (.var "d") (.app2 .mul (.int (-1)) (.var "b"))]
+    legacyId := rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCaseWithCompatibleScale.legacyId
     body := .app2 .mul (.app2 .div proportionalLowerMask proportionalLowerMask)
-      rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCase.body }
+      rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCase.body
+    conditions := [.eq (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d")),
+      .ne (.var "b") (.int 0), .eq (.var "d") (.app2 .mul (.int (-1)) (.var "b"))] }
 
 local notation "R" => rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCaseOnLowerChart
 

@@ -24,6 +24,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Fil
 /-- Allow positive integral affine order, preserving the written real Gauss formula. -/
 def rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormWithRegularAffineOrder : CalculusRule := { rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormNondegenerate with
   id := rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm.id ++ "WithRegularAffineOrder"
+  legacyId := rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormNondegenerate.legacyId
   conditions := [.eq (.app2 .add (.app2 .add (.var "n") (.app2 .mul (.int 2) (.var "p"))) (.int 2)) (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
