@@ -5,9 +5,7 @@ public import OSR.Rubi.Chapter04.Section04_05_01_03.StatedLocallyConstantFactor
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerNewPowers
-import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.LocallyConstantSquares
-
 
 @[expose] public section
 

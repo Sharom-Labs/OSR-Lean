@@ -1,11 +1,11 @@
 module
 
-public import OSR.FractionalPower.LiteralPowers
 public import OSR.FractionalPower.PrincipalValues.Statement
-import OSR.FractionalPower.PrincipalValues.Transfer
 public import OSR.Heads.Identity
 public import OSR.Rubi.Chapter09.Section09_01.StatedRules009To021
-public import OSR.Toolkit.SubstitutionDomain
+import OSR.FractionalPower.LiteralPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section
