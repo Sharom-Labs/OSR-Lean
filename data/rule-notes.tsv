@@ -7233,6 +7233,7 @@
 =58f784ad6f	range: Keep the printed tests. The source is regular at a = c = x = 1, b = 0 and d = −1, but the written result divides by a zero scale.
 =ffb1987124	range: The printed degree bound implies positive polynomial degree; the leading coefficient is nonzero and the preceding coefficient index is a natural number. The shift exists. The remaining selectors only control when Rubi chooses this substitution.
 =a130dc1495	range: The conditions already require a and b to be nonzero by the pattern. The constant complex square root of their quotient is defined and nonzero.
+=e4a0f8c0fa	range: A nonzero square root at the source forces d > 0 because its radicand is d (1 + c² x²). No test of Log[d] is needed. The printed Not[GtQ[d, 0]] is a rule-selection test; on that selected real slice the source is empty.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25587,3 +25588,5 @@ integration.rubi01_04_03Rule036OneOverProductOfLinearAndSqrtCubicBinomialExpansi
 integration.rubi01_04_03Rule045LinearOverProductOfLinearAndSqrtCubicBinomialExpansionAsPrinted	=a130dc1495
 integration.rubi01_04_03Rule036OneOverProductOfLinearAndSqrtCubicBinomialExpansionWithSignedCubeRoot	corrected: corrects integration.rubi01_04_03Rule036OneOverProductOfLinearAndSqrtCubicBinomialExpansion: Use a signed cube root in the residual and coefficient; the written fractional power has no real value for b/a < 0.
 integration.rubi01_04_03Rule045LinearOverProductOfLinearAndSqrtCubicBinomialExpansionWithSignedCubeRoot	corrected: corrects integration.rubi01_04_03Rule045LinearOverProductOfLinearAndSqrtCubicBinomialExpansion: Use a signed cube root in the residual and coefficient; the written fractional power has no real value for b/a < 0.
+integration.rubi05_03_04Rule028PowerOfLinearInArccotOverSqrtQuadraticBinomialRewritingOnRealSource	=e4a0f8c0fa
+integration.rubi05_03_04Rule096PowerOfLinearInArccotOverProductOfXAndSqrtQuadraticBinomialRewritingOnRealSource	=e4a0f8c0fa
