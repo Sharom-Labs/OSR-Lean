@@ -61,11 +61,11 @@ check: gen
 
 # Elaborate one file with lean directly, without Lake's replay of every trace
 # (about 15 s): `just check-file OSR/Rubi/Chapter02/Section02_01/ProofsRules002To015OfLinearPower.lean`.  Builds the file's
-# imports with Lake first if one of them is older than its source.  --resident
+# imports with the chosen builder if one of them is older than its source.  --resident
 # keeps the imports loaded between runs and also rejects sorry, native_decide and
 # new axioms (--lenient: exit like lean); `just check-file --stop` frees it.  It
 # needs Angreal's angreal-check (CONTRIBUTING.md, "Checking one file").
-check-file file *options: gen
+check-file file *options: gen setup-builder
 	python3 scripts/check_file.py {{file}} {{options}}
 
 # Write a one-theorem scratch file for a rule, with its unit's imports, under
@@ -88,6 +88,7 @@ work out="generated/work":
 # Check that a change touches only units its author has claimed:
 # `just scope HANDLE [BASE]` on the branch to check.
 scope handle base="sharom/main":
+	@git rev-parse --verify --quiet "{{base}}^{commit}" >/dev/null || { echo "scope: no revision {{base}}; run git branch -r, then just scope {{handle}} origin/main (or your main ref)" >&2; exit 2; }
 	git diff --name-status {{base}}...HEAD | python3 scripts/work/claims.py scope {{handle}} - --base {{base}}
 
 # Check your change while you work and before you hand it in: builds only the modules that you

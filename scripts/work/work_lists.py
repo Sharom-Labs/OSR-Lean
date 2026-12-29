@@ -320,6 +320,9 @@ def main(argv: list[str]) -> int:
     write(data, first, args.out)
     n = sum(len(u["items"]) for u in data["units"].values())
     print(f"work lists: {len(data['units'])} units, {n} open rules, {len(first)} good first proofs -> {args.out}")
+    if not n and not any(OPEN & {row["R"], row["C"]} for row in status["rows"]):
+        print(f"No open rules in {args.status}. For a local variant, choose a rule in "
+              f"{args.layout} and run `just scratch RULE_ID real fractional`.")
     return 0
 
 
