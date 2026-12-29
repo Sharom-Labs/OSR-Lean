@@ -49,6 +49,7 @@ from pathlib import Path
 
 import aggregate
 import rule_names
+import rule_notes
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / ".lake" / "build" / "lib" / "lean"
@@ -60,7 +61,8 @@ STORE = Path(os.environ.get("OSR_EXPORT_STORE") or ROOT / ".lake" / "export-part
 DIGEST_MARK = "@@SOURCE_DIGEST@@".ljust(64, "_")
 FIELD, RECORD = b"\x1f", b"\x1e"
 TOOLCHAIN = ("Init", "Std", "Lean", "Lake")
-CODE = ("scripts/export.py", "scripts/export_parts.py", "scripts/rule_names.py", "scripts/Export.lean", "lean-toolchain",
+CODE = ("scripts/export.py", "scripts/export_parts.py", "scripts/rule_names.py", "scripts/rule_notes.py",
+        "scripts/Export.lean", "lean-toolchain",
         "lake-manifest.json", "lakefile.toml")
 TABLES = ("data/rule-notes.tsv", "data/no-instance.tsv", "data/no-common-domain.tsv", "data/not-migrated.tsv")
 
@@ -215,9 +217,7 @@ def candidate_names(rule: str) -> list[str]:
 def read_sections() -> list[Section]:
     """The sections in the order of the export: by the first row of each."""
     sections: dict[str, Section] = {}
-    notes, shared = {}, {}
-    for head, *cells in table_rows(ROOT / "data/rule-notes.tsv"):
-        (shared if head.startswith("=") else notes)[head] = cells
+    shared, notes = rule_notes.split_table(ROOT / "data/rule-notes.tsv")
     others = []
     for name in ("no-instance", "no-common-domain"):
         by_id: dict[str, list[list[str]]] = {}
@@ -230,8 +230,9 @@ def read_sections() -> list[Section]:
         s = sections.setdefault(row[2], Section(row[2]))
         s.rows.append(row)
         # A shared text that is not defined is an error in the exporter.
-        s.facts.append([json.dumps([[shared.get(c, ["undefined", c]) if c.startswith("=") else c
-                                     for c in notes.get(row[0], [])]] + [o.get(row[0], []) for o in others])])
+        texts = [([shared[c]] if c in shared else ["undefined", c]) if c.startswith("=") else c
+                 for c in notes.get(row[0], [])]
+        s.facts.append([json.dumps([texts, *(o.get(row[0], []) for o in others)])])
     return list(sections.values())
 
 

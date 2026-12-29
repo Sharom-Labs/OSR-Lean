@@ -110,15 +110,19 @@ def readLayout (path : System.FilePath) : IO (Array LayoutRow) := do
 
 /-- Parse the notes file (format in `scripts/rule_notes.py`): the notes of each rule id. -/
 def parseNotes (text : String) : Except String (Std.HashMap String (List String)) := do
+  let rows := OSRText.tableRows text
   let mut shared : Std.HashMap String String := {}
-  let mut out : Std.HashMap String (List String) := {}
-  for row in OSRText.tableRows text do
-    match row.toList with
-    | head :: cells =>
+  for row in rows do
+    if let some head := row[0]? then
       if head.startsWith "=" then
-        let [t] := cells | throw s!"notes: a shared text needs two columns: {row}"
+        let #[_, t] := row | throw s!"notes: a shared text needs two columns: {row}"
+        if let some old := shared[head]? then
+          unless old == t do throw s!"notes: {head} defines two different notes"
         shared := shared.insert head t
-      else
+  let mut out : Std.HashMap String (List String) := {}
+  for row in rows do
+    if let head :: cells := row.toList then
+      unless head.startsWith "=" do
         if out.contains head then throw s!"notes: rule {head} is listed twice"
         out := out.insert head (← cells.mapM fun c =>
           if c.startsWith "=" then
@@ -126,7 +130,6 @@ def parseNotes (text : String) : Except String (Std.HashMap String (List String)
             | some t => pure t
             | none => throw s!"notes: {head} uses undefined text {c}"
           else pure c)
-    | [] => pure ()
   return out
 
 /-- The layout's rows with their notes; notes of a rule the layout does not have are an error. -/

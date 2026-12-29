@@ -234,8 +234,7 @@ the result instead. Give it a distinct Lean name and the matching id.
   the same section, put that new module in both columns.
 - Add `ID<TAB>strengthened: …` or `ID<TAB>corrected: …` to
   [`data/rule-notes.tsv`](data/rule-notes.tsv). Say what changed, why, and
-  name the parent. Write the note in full. `=123` refers to an explicit key
-  defined earlier in the file, not to line 123. Add lines only; never reorder
+  name the parent. Write the note in full. `=123` refers to a shared text, not a line number. Add lines only; never reorder
   the file by hand.
 
 **5. Paste and check once.** Move the finished theorem into the unit, then
