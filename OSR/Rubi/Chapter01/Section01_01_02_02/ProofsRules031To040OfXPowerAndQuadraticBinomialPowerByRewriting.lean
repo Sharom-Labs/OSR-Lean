@@ -167,6 +167,7 @@ def rubi01_01_02_02Rule040XPowerTimesQuadraticBinomialPowerRewritingWithPossibly
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p:41"
   offCutComplex := []
   conditions := [.int (.fn "k" (.args [(.var "p")])),
+    .int (.fn "k" (.args [(.var "p")])),
     .or (.int (.var "p")) (.defined (.app1 .ln (.var "a"))),
     .ne (.var "a") (.int 0)] }
 
