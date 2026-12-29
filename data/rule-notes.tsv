@@ -25223,33 +25223,33 @@ integration.rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormNonde
 integration.rubi04_01_02_01Rule083OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormOnPrincipalSineMobiusChart	=7161	range: the statement has EqQ[Power[d, 2], 1], NeQ[f, 0], Or[EqQ[Multiply[b, d], 0], GtQ[Power[Multiply[b, d], 2], 0]], and Or[EqQ[Multiply[b, d], 0], GtQ[Add[a, Multiply[b, d]], 0]] in place of RUBI's tests (LtQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Power[d, 2], 1]; GtQ[Multiply[b, d], 0]) and of the nonzero parameters of its pattern. Multiply[b, d] is the slope in the sine coordinate. A constant affine base has its existing principal root. Otherwise the slope is real, the written endpoint is positive, and the principal root of the Möbius ratio is the ratio of the roots. The squared comparison is not needed; a=b=d=1 gives modulus zero.	added over ℂ: b d = 0 or (b d)^2 > 0, RUBI's rule can fail without it	added over ℂ: b d = 0 or a + b d > 0, RUBI's rule can fail without it	=6164
 integration.rubi04_01_02_03Rule004SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedFormOnPrincipalSineMobiusChart	=7161	range: the statement has EqQ[d, c], NeQ[f, 0], Or[EqQ[b, 0], GtQ[Power[b, 2], 0]], Or[EqQ[b, 0], GtQ[Add[a, b], 0]], and NeQ[Add[a, b], 0] in place of RUBI's tests (EqQ[d, c]; GtQ[Add[Power[b, 2], Multiply[-1, Power[a, 2]]], 0]; GtQ[b, 0]) and of the nonzero parameters of its pattern. b is the slope in the sine coordinate. A constant affine base has its existing principal root. Otherwise the slope is real, the written endpoint is positive, and the principal root of the Möbius ratio is the ratio of the roots. The squared comparison is not needed; a=b=d=1 gives modulus zero.	added over ℂ: b = 0 or b^2 > 0, RUBI's rule can fail without it	added over ℂ: b = 0 or a + b > 0, RUBI's rule can fail without it	added over ℂ: a + b ≠ 0, RUBI's rule can have no value without it	=6164
 integration.rubi01_01_02_07Rule023LinearPowerTimesQuadraticBinomialPowerRewritingOnPositiveFactors	strengthened: This variant uses the chart conditions written in Lean. On the positive chart the normalized affine factors have their written real powers even when the quadratic constant term is negative.
-integration.rubi01_01_02_08Rule101SqrtXOverProductOfSqrtLinearAndQuadraticBinomialExpansionWithDefinedRoot	=7186
-integration.rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionWithDefinedRoot	=7186
-integration.rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionWithDefinedRoot	=7186
-integration.rubi01_01_02_03Rule058TwoQuadraticBinomialPowersClosedFormOnWrittenAppellChart	=7187
-integration.rubi01_01_02_04Rule066XPowerTimesTwoQuadraticBinomialPowersClosedFormOnWrittenAppellChart	=7187
-integration.rubi01_01_03_03Rule066TwoBinomialPowersClosedFormOnWrittenAppellChart	=7187
-integration.rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormOnWrittenAppellChart	=7187
-integration.rubi01_01_01_02Rule048TwoLinearPowersClosedFormOnWrittenGaussChart	=7188
-integration.rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormOnWrittenGaussChart	=7188
+integration.rubi01_01_02_08Rule101SqrtXOverProductOfSqrtLinearAndQuadraticBinomialExpansionWithDefinedRoot	=7162
+integration.rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionWithDefinedRoot	=7162
+integration.rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionWithDefinedRoot	=7162
+integration.rubi01_01_02_03Rule058TwoQuadraticBinomialPowersClosedFormOnWrittenAppellChart	=7163
+integration.rubi01_01_02_04Rule066XPowerTimesTwoQuadraticBinomialPowersClosedFormOnWrittenAppellChart	=7163
+integration.rubi01_01_03_03Rule066TwoBinomialPowersClosedFormOnWrittenAppellChart	=7163
+integration.rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormOnWrittenAppellChart	=7163
+integration.rubi01_01_01_02Rule048TwoLinearPowersClosedFormOnWrittenGaussChart	=7164
+integration.rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormOnWrittenGaussChart	=7164
 integration.rubi01_01_01_02Rule045XPowerTimesLinearPowerClosedFormWithTerminatingOrOffCutGauss	strengthened: This variant uses the chart conditions written in Lean. A nonnegative integer m terminates the Gauss series. At nonintegral m the positive scale and source domain put the argument off the cut. In both cases n+1 must avoid nonpositive integers.
 integration.rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingWithPositiveWrittenScale	strengthened: This variant uses the chart conditions written in Lean. The positive written scale and the nonintegral source order force both monomial bases positive. The auxiliary split order need only have a value.
 integration.rubi01_01_03_01Rule045BinomialPowerRewritingWithPositiveScale	strengthened: This variant uses the chart conditions written in Lean. On the stated principal chart a positive real scale leaves the argument unchanged. The auxiliary split order need only have a value.
 integration.rubi01_01_03_06Rule034XPowerTimesThreeBinomialPowersRewritingOnPositiveSourceChart	strengthened: This variant uses the chart conditions written in Lean. A nonintegral real order forces the reciprocal source coordinate positive. The reciprocal-power identity then holds without an integer order.
-integration.rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial	=7189
-integration.rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial	=7189
-integration.rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial	=7189
-integration.rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewritingWithPositiveMonomial	=7189
-integration.rubi01_01_03_04Rule003TwoXPowersTimesBinomialPowerRewritingWithPositiveMonomial	=7190
-integration.rubi01_01_03_04Version4_16Rule071XPowerTimesTwoBinomialPowersRewritingWithPositiveMonomial	=7190
-integration.rubi01_01_03_04Rule081XPowerTimesTwoBinomialPowersRewritingWithPositiveMonomial	=7190
-integration.rubi01_01_03_06Rule003TwoXPowersTimesTwoBinomialPowersRewritingWithPositiveMonomial	=7190
-integration.rubi01_01_03_06Rule027XPowerTimesThreeBinomialPowersRewritingWithPositiveMonomial	=7190
-integration.rubi01_01_03_06Rule036XPowerTimesThreeBinomialPowersRewritingWithPositiveMonomial	=7190
-integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial	=7190
-integration.rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial	=7190
-integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial	=7190
-integration.rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewritingWithPositiveMonomial	=7190
+integration.rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial	=7165
+integration.rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial	=7165
+integration.rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial	=7165
+integration.rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewritingWithPositiveMonomial	=7165
+integration.rubi01_01_03_04Rule003TwoXPowersTimesBinomialPowerRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_03_04Version4_16Rule071XPowerTimesTwoBinomialPowersRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_03_04Rule081XPowerTimesTwoBinomialPowersRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_03_06Rule003TwoXPowersTimesTwoBinomialPowersRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_03_06Rule027XPowerTimesThreeBinomialPowersRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_03_06Rule036XPowerTimesThreeBinomialPowersRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewritingWithPositiveMonomial	=7166
 integration.rubi01_01_03_02Rule020XPowerTimesTwoBinomialPowersReductionOnPositiveScale	=7167
 integration.rubi01_01_03_02Rule029XPowerTimesTwoBinomialPowersReductionOnPositiveScale	=7167
 integration.rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrectedOnPositiveCoordinate	strengthened: This variant uses the chart conditions written in Lean. When n is nonintegral the real source forces x positive; with c positive, the written powers of c, x and c x split without an integral order n.
