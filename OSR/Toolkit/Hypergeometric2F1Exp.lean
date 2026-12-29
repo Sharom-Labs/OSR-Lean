@@ -23,9 +23,22 @@ theorem isNonpositiveInteger_of_neg {j : ℤ} (h : j < 0) : IsNonpositiveInteger
       Int.toNat_of_nonneg (by omega)]
     push_cast; ring⟩
 
-/-- The derivative of `e^(j w) F^(c (a + b x)) ₂F₁(j, κ; κ + 1; σ e^(2 w))`. -/
-theorem Hypergeometric2F1DerivativeLaws.hasDerivAt_exp_mul_pow_mul_hypergeometric (H : Hypergeometric2F1DerivativeLaws I P F Off) (A : PowerAlgebraLaws I P) (C : TrigAndExpLaws I)
-    {j : ℤ} (hj : j < 0) {κ γ σ ε Fb a b c t : 𝕜} {w : 𝕜 → 𝕜} (hκ : ¬IsNonpositiveInteger κ)
+/-- In the written family `₂F₁(a, β; β + 1; z)`, the alternate symmetric
+branch does not fill a pole or extend the argument domain. -/
+theorem hypergeometric2F1Domain_add_one_iff {a β z : 𝕜} :
+    Hypergeometric2F1Domain Off a β (β + 1) z ↔
+      ¬IsNonpositiveInteger β ∧ (Off z ∨ IsNonpositiveInteger a) := by
+  constructor
+  · rintro (⟨_, hb, hz⟩ | ⟨he, hb, hz⟩)
+    · exact ⟨hb, hz⟩
+    · have hEq : β = a := add_right_cancel he
+      simpa only [hEq] using And.intro hb hz
+  · exact fun ⟨hb, hz⟩ => .inl ⟨rfl, hb, hz⟩
+
+/-- The derivative of `e^(j w) F^(c (a + b x)) ₂F₁(j, κ; κ + 1; σ e^(2 w))`, on its hypergeometric domain. -/
+theorem Hypergeometric2F1DerivativeLaws.hasDerivAt_exp_mul_pow_mul_hypergeometric_on_domain (H : Hypergeometric2F1DerivativeLaws I P F Off) (A : PowerAlgebraLaws I P) (C : TrigAndExpLaws I)
+    {j : ℤ} {κ γ σ ε Fb a b c t : 𝕜} {w : 𝕜 → 𝕜} (hκ : ¬IsNonpositiveInteger κ)
+    (hcut : Off (σ * I.exp (2 * w t)) ∨ IsNonpositiveInteger (j : 𝕜))
     (hγ : γ = κ + 1) (hw : HasDerivAt w ε t) (lF : I.lnDefined Fb)
     (e : ε * j + b * c * I.ln Fb = κ * (2 * ε)) :
     HasDerivAt (fun v => I.exp (j * w v) * P.pow Fb (c * (a + b * v)) *
@@ -37,11 +50,23 @@ theorem Hypergeometric2F1DerivativeLaws.hasDerivAt_exp_mul_pow_mul_hypergeometri
   have d2 := ((C.exp (2 * w t)).comp t (hw.const_mul (2 : 𝕜))).const_mul σ
   have d3 := (A.const_base Fb (c * (a + b * t)) lF).comp t
     ((((hasDerivAt_id' t).const_mul b).const_add a).const_mul c)
-  obtain ⟨F', h1, h2⟩ := H.deriv (j : 𝕜) κ (σ * I.exp (2 * w t)) hκ (.inr (isNonpositiveInteger_of_neg hj))
+  obtain ⟨F', h1, h2⟩ := H.deriv (j : 𝕜) κ (σ * I.exp (2 * w t)) hκ hcut
   refine ((d1.fun_mul d3).fun_mul (h1.comp t d2)).congr_deriv ?_
   simp only [Function.comp]
   linear_combination 2 * ε * (I.exp (j * w t) * P.pow Fb (c * (a + b * t))) * h2 +
     I.exp (j * w t) * P.pow Fb (c * (a + b * t)) * F j κ (κ + 1) (σ * I.exp (2 * w t)) * e
+
+/-- The derivative of `e^(j w) F^(c (a + b x)) ₂F₁(j, κ; κ + 1; σ e^(2 w))`. -/
+theorem Hypergeometric2F1DerivativeLaws.hasDerivAt_exp_mul_pow_mul_hypergeometric (H : Hypergeometric2F1DerivativeLaws I P F Off) (A : PowerAlgebraLaws I P) (C : TrigAndExpLaws I)
+    {j : ℤ} (hj : j < 0) {κ γ σ ε Fb a b c t : 𝕜} {w : 𝕜 → 𝕜} (hκ : ¬IsNonpositiveInteger κ)
+    (hγ : γ = κ + 1) (hw : HasDerivAt w ε t) (lF : I.lnDefined Fb)
+    (e : ε * j + b * c * I.ln Fb = κ * (2 * ε)) :
+    HasDerivAt (fun v => I.exp (j * w v) * P.pow Fb (c * (a + b * v)) *
+        F j κ γ (σ * I.exp (2 * w v)))
+      (κ * (2 * ε) * (I.exp (j * w t) * P.pow Fb (c * (a + b * t))) *
+        P.pow (1 - σ * I.exp (2 * w t)) (-j)) t := by
+  exact H.hasDerivAt_exp_mul_pow_mul_hypergeometric_on_domain A C hκ
+    (.inr (isNonpositiveInteger_of_neg hj)) hγ hw lF e
 
 theorem Hypergeometric2F1DerivativeLaws.domain_of_negative_integer_parameter {j : ℤ} (hj : j < 0) {κ γ z : 𝕜} (hκ : ¬IsNonpositiveInteger κ)
     (hγ : γ = κ + 1) : Hypergeometric2F1Domain Off (j : 𝕜) κ γ z :=
