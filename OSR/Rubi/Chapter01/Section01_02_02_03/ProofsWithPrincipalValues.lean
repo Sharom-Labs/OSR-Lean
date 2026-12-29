@@ -15,6 +15,7 @@ import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules015To081AndUnreleasedRul
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules026To050OfQuadraticBinomial
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules051To060WithPowersOfQuadraticBinomial
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules081To098ByExpansion
+import OSR.Toolkit.ComplexSquareRoots
 
 @[expose] public section
 
@@ -167,5 +168,32 @@ theorem rubi01_02_02_03UnreleasedRule095OneOverProductOfQuadraticBinomialAndSqrt
 theorem rubi01_02_02_03UnreleasedRule095OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionNondegenerate_holds_complex :
     rubi01_02_02_03UnreleasedRule095OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionNondegenerate.HoldsForAllExponents .complex :=
   holdsForAllExponents_of_turned (by decide) fun δ h0 h1 => rubi01_02_02_03UnreleasedRule095OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionNondegenerate_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+
+/-- The printed formula tested with the unmodified original selectors. -/
+def rubi01_02_02_03Rule026QuadraticBinomialPowerOverQuarticTrinomialExpansionAsPrinted : CalculusRule :=
+  {rubi01_02_02_03Rule026QuadraticBinomialPowerOverQuarticTrinomialExpansion with
+    id := rubi01_02_02_03Rule026QuadraticBinomialPowerOverQuarticTrinomialExpansion.id ++ "AsPrinted"
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p:69"
+    conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
+      .ne (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
+      .nint (.var "q"),
+      .ne (.var "d") (.int 0),
+      .ne (.var "e") (.int 0),
+      .ne (.var "a") (.int 0),
+      .ne (.var "b") (.int 0),
+      .ne (.var "c") (.int 0)] }
+
+/-- The square root of a nonzero constant discriminant is nonzero over `ℂ`. -/
+theorem rubi01_02_02_03Rule026QuadraticBinomialPowerOverQuarticTrinomialExpansionAsPrinted_holds_complex :
+    rubi01_02_02_03Rule026QuadraticBinomialPowerOverQuarticTrinomialExpansionAsPrinted.HoldsForAllExponents .complex := by
+  have hw := rubi01_02_02_03Rule026QuadraticBinomialPowerOverQuarticTrinomialExpansionAnyCoefficients_holds_complex
+  simp only [CalculusRule.HoldsForAllExponents, CalculusRule.HoldsOnDomain, rubi01_02_02_03Rule026QuadraticBinomialPowerOverQuarticTrinomialExpansionAsPrinted, rubi01_02_02_03Rule026QuadraticBinomialPowerOverQuarticTrinomialExpansion, rubi01_02_02_03Rule026QuadraticBinomialPowerOverQuarticTrinomialExpansionAnyCoefficients] at hw ⊢
+  intro env hc
+  apply hw env
+  simp only [List.forall_mem_cons, List.not_mem_nil, and_true,
+    ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, PrincipalDomain.complex,
+    Expr.variesWith, intValue?_eq_some_iff, FieldInterpretation.complex, complex_sqrt_eq_zero] at hc ⊢
+  norm_num [Expr.varList, complex_sqrt_eq_zero] at hc ⊢
+  tauto
 
 end OSR.Rubi
