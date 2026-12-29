@@ -121,7 +121,7 @@ theorem rubi01_02_02_03Rule045QuadraticBinomialOverSqrtQuarticTrinomialClosedFor
   have hdm : ∀ᶠ v in 𝓝 t, Heads.RealEllipticDomain (Real.arcsin (√n' * v)) (-(p * n'⁻¹)) :=
     (hle.and hP).mono fun v hv => realEllipticDomain_arcsin hv.1.1 hv.1.2 (by rw [e6]; exact hv.2)
   have dq : HasDerivAt (fun v => √n' * v) √n' t := by simpa using (hasDerivAt_id t).const_mul √n'
-  have dF := hasDerivAt_realEllipticE_comp (g := fun v => Real.arcsin (√n' * v)) 
+  have dF := hasDerivAt_realEllipticE_comp (g := fun v => Real.arcsin (√n' * v))
     (hasDerivAt_arcsin_of_sq (w := fun v => √n' * v) dq rfl (by rw [e5]; exact hN.self_of_nhds))
     (by rw [Real.sin_arcsin hl1.self_of_nhds hl2.self_of_nhds, e6])
   have hr' : r ^ 2 = b ^ 2 + -(4 * a * c) := hr2
