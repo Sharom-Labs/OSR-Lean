@@ -113,7 +113,7 @@ integration.rubi01_01_01_02Rule022TwoLinearPowersUnevaluated	*	-	exact	exact
 integration.rubi01_01_01_03Rule003LinearTimesXPowerTimesLinearPowerUnevaluated	all	-	-	-	RUBI's tests only choose between rules.
 integration.rubi01_01_01_03Rule003LinearTimesXPowerTimesLinearPowerUnevaluated	*	-	exact	exact	
 integration.rubi01_01_01_03Rule006LinearTimesTwoLinearPowersReduction	all	NeQ[Add[p, 1], 0]; NeQ[f, 0]; NeQ[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi01_01_01_03Rule006LinearTimesTwoLinearPowersReduction	added	NeQ[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], 0]	has no value	has no value	
+integration.rubi01_01_01_03Rule006LinearTimesTwoLinearPowersReduction	added	NeQ[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], 0]	has no value	has no value	The written coefficient has no value on the coincident-root example. The affine-weight split proves the whole release range without this determinant.
 integration.rubi01_01_01_03Rule006LinearTimesTwoLinearPowersReduction	*	-	exact	exact	
 integration.rubi01_01_01_04Rule004TwoLinearPowersTimesTwoLinearsReduction	all	NeQ[Add[m, 1], 0]; NeQ[b, 0]; NeQ[Add[m, 2], 0]; NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi01_01_01_04Rule004TwoLinearPowersTimesTwoLinearsReduction	added	NeQ[Add[m, 1], 0]	has no value	has no value	
@@ -135,7 +135,7 @@ integration.rubi01_01_01_02Version4_16Rule014TwoLinearPowersReduction	*	-	exact	
 integration.rubi01_01_01_03Version4_16Rule003LinearTimesXPowerTimesLinearPowerUnevaluated	all	-	-	-	RUBI's tests only choose between rules.
 integration.rubi01_01_01_03Version4_16Rule003LinearTimesXPowerTimesLinearPowerUnevaluated	*	-	exact	exact	
 integration.rubi01_01_01_03Version4_16Rule006LinearTimesTwoLinearPowersReduction	all	NeQ[Add[p, 1], 0]; NeQ[f, 0]; NeQ[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi01_01_01_03Version4_16Rule006LinearTimesTwoLinearPowersReduction	added	NeQ[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], 0]	has no value	has no value	
+integration.rubi01_01_01_03Version4_16Rule006LinearTimesTwoLinearPowersReduction	added	NeQ[Add[Multiply[c, f], Multiply[Multiply[-1, d], e]], 0]	has no value	has no value	The written coefficient has no value on the coincident-root example. The affine-weight split proves the whole release range without this determinant.
 integration.rubi01_01_01_03Version4_16Rule006LinearTimesTwoLinearPowersReduction	*	-	exact	exact	
 integration.rubi01_01_01_04Version4_16Rule004TwoLinearPowersTimesTwoLinearsReduction	all	NeQ[Add[m, 1], 0]; NeQ[b, 0]; NeQ[Add[m, 2], 0]; NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi01_01_01_04Version4_16Rule004TwoLinearPowersTimesTwoLinearsReduction	added	NeQ[Add[m, 1], 0]	has no value	has no value	
