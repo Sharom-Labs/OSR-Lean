@@ -5,7 +5,7 @@ import random
 
 import mpmath as mp
 
-from range_conditions import holds, inst, polynomial
+from range_conditions import holds, inst, polynomial, rational_quotient
 from range_sampling import Sample, spec_value, symbols, walk
 from range_statements import Unsupported
 from range_values import IRRATIONAL, Function, NoValue, fraction, freeze, near, variables
@@ -29,8 +29,10 @@ def controls(conditions, params):
 def chosen_controls(conditions, params, rng):
     """Repair a single disjunct per clause; still check the original condition."""
     def choose(c):
-        while c[0] == 'or':
-            c = rng.choice(c[1:])
+        if c[0] == 'or':
+            return choose(rng.choice(c[1:]))
+        if c[0] == 'and':
+            return ('and', *map(choose, c[1:]))
         return c
     return [(c, names) for c, names in controls([choose(c) for c in conditions], params) if names]
 
@@ -102,7 +104,7 @@ def project(proj, env, fs, real):
     """Solve an affine or quadratic slice; choose a signed offset for inequalities."""
     c, param = proj.condition, proj.parameter
     expr = difference(c)
-    target = mp.mpf(proj.offset) / 2 if c[0] in ('gt', 'ne', 'int', 'nint') else 0
+    target = mp.mpf(proj.offset) / 2 if c[0] in ('gt', 'ge', 'ne', 'int', 'nint') else 0
     if c[0] in ('eq', 'ge', 'gt'):
         for lhs, rhs in (c[1:], c[:0:-1]) if c[0] == 'eq' else (c[1:],):
             if freeze(lhs) == ('head', 'rubi1#Denominator', (('var', param),)) and rhs[0] == 'int':
@@ -115,32 +117,62 @@ def project(proj, env, fs, real):
                 if IRRATIONAL in env:
                     env[IRRATIONAL] -= {param}
                 return True
+    root_index = 1
     if c[0] in ('int', 'nint') and freeze(expr)[:2] == ('app2', 'root'):
         radicand, index = expr[2:]
         if index[0] == 'int' and 1 <= index[1] <= 8 and target > 0:
             # Build a positive root of the desired order rather than trying
             # mostly nonsquare radicands. Check the actual written root below.
-            expr, target = radicand, target ** index[1]
+            root_index = index[1]
+            expr, target = radicand, target ** root_index
     expr = fold_coefficients(inst(expr, fs, total_vars=variables(c) | {
         e[2] for e in walk(c) if e[0] == 'bind'}))
     p = polynomial(expr, param, env, real)
-    if p is None or not 2 <= len(p) <= 3:
+    if p is None and c[0] in ('eq', 'int', 'nint'):
+        # Solve the numerator after bringing a rational condition to one side.
+        # A root at a pole is rejected by the original predicate below.
+        if c[0] != 'eq':
+            shift = ('app2', 'div', ('int', proj.offset ** root_index), ('int', 2 ** root_index))
+            expr = ('app2', 'sub', expr, shift)
+        p, _ = rational_quotient(expr, param, env, real)
+        target = 0
+    if p is None or not p or any(not mp.isfinite(z) for z in p):
         return False
-    if any(not mp.isfinite(z) for z in p) or near(p[-1]):
+    powers = [i for i, z in enumerate(p) if i and not near(z)]
+    if not powers:
         return False
-    if len(p) == 2:
-        a, b = p
-        candidates = [(target - a) / b]
-    else:
-        a, b, g = p
+    # A quadratic in p^k is a quadratic in one monomial, not a generic
+    # high-degree numerical root-finding problem.
+    stride = gcd(*powers)
+    if powers[-1] > 2 * stride:
+        return False
+    a, b = p[0], p[stride]
+    g = p[2 * stride] if 2 * stride < len(p) else 0
+    fibres = []
+    if not near(g):
         rad = b*b - 4*(a - target)*g
-        candidates = []
         if not real or rad >= 0:
-            candidates.append((-b + (-1 if proj.route else 1)*mp.sqrt(rad)) / (2*g))
+            fibres.extend((-b + sign * mp.sqrt(rad)) / (2*g) for sign in ((-1, 1) if proj.route else (1, -1)))
         if c[0] in ('gt', 'ge', 'ne'):
-            # A strict positive offset may be unreachable even though the
-            # polynomial is strictly positive near its vertex.
-            candidates.append(-b / (2*g))
+            # The requested offset can be unreachable even when the vertex
+            # satisfies the original strict or non-strict inequality.
+            fibres.append(-b / (2*g))
+    elif not near(b):
+        fibres.append((target - a) / b)
+    if real and stride % 2 == 0 and c[0] in ('gt', 'ge', 'ne'):
+        # A real even power ranges over [0, ∞); the endpoint may be the only
+        # viable fallback when the requested offset lies beyond that range.
+        fibres.append(mp.mpf(0))
+    candidates = []
+    for z in fibres:
+        if stride == 1:
+            candidates.append(z)
+        elif not real:
+            candidates.extend(mp.root(z, stride, (k + proj.route) % stride) for k in range(stride))
+        elif stride % 2 or z >= 0:
+            w = mp.sign(z) * mp.root(abs(z), stride)
+            candidates.extend((-w, w) if stride % 2 == 0 and proj.route else
+                              (w, -w) if stride % 2 == 0 else (w,))
     for y in candidates:
         trial = env | {param: mp.re(y) if real else y}
         if holds(c, trial, real, fs):
@@ -347,7 +379,7 @@ def seeds(d, real, n, *, refine=False, coupled=False, global_charts=False):
             start = (i // 5) % len(names0)
             names0 = names0[start:] + names0[:start]
             ints = (-8, -6, -4, -2, 0, 2, 4, 6, 8, 10, 12) if refine else (-2, 0, 2, 4, 6)
-            delta = {'gt': (2, 4, 1, 8)[i % 4] if refine else 2, 'ge': 0,
+            delta = {'gt': (2, 4, 1, 8)[i % 4] if refine else 2, 'ge': (0, 1, 2, 4)[i % 4] if refine else 0,
                      'ne': 1, 'int': ints[i % len(ints)], 'nint': (-3, -1, 1, 3)[i % 4]}.get(c[0], i % 7 - 3)
             recipes.append(tuple(Projection(c, p, i % 2, delta) for p in names0))
         holes = {h: '0' for h, _ in d['integrals']}

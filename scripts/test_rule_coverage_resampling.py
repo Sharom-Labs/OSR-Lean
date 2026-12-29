@@ -33,6 +33,27 @@ class DirectedSampling(unittest.TestCase):
         self.assertEqual(env['c'], mp.mpf('4.5'))
         self.assertTrue(holds(condition, env, True, {}))
 
+    def test_constructs_rational_equality_and_monomial_fibres(self):
+        p = ('var', 'p')
+        den = ('app2', 'add', p, ('int', 2))
+        ratio = ('app2', 'div', p, den)
+        rational = ('eq', ratio, ('app2', 'div', ('int', 3), ('int', 5)))
+        fourth = ('eq', ('pow', p, ('int', 4)), ('int', 16))
+        seed = Sample({'p': '1'}, {}, '0')
+        for c, expected in ((rational, 3), (fourth, -2)):
+            with self.subTest(condition=c):
+                env = assignment({}, seed, [(Projection(c, 'p', 1, 0),)], True)
+                self.assertTrue(holds(c, env, True, {}))
+                self.assertAlmostEqual(env['p'], expected)
+
+    def test_constructs_interior_to_a_non_strict_sign_constraint(self):
+        a = ('var', 'a')
+        sign = ('ge', ('int', 0), a)
+        seed = Sample({'a': '2'}, {}, '0')
+        env = assignment({}, seed, [(Projection(sign, 'a', 0, 2),)], True)
+        self.assertLess(env['a'], 0)
+        self.assertTrue(holds(sign, env, True, {}))
+
     def test_constructs_integer_square_root_and_denominator_region(self):
         a = ('var', 'a')
         root = ('int', ('app2', 'root', ('app2', 'sub', a, ('int', 1)), ('int', 2)))
