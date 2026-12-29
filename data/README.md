@@ -77,6 +77,13 @@ regenerate them with that script.
   `=123` is a legacy shared-text key, not a line number. New shared keys
   come from the text, and definitions can appear anywhere in the file. Never reorder this file by hand.
 
+Condition work on the board also reads `condition-work-holds.tsv`. The
+rows reserve rule/domain pairs already under review; release (`r`), 4.16.1
+(`o`), and later-list (`l`) locators refer to the same families as the status
+inventory. The board hides the affected proof units because claims cover
+whole files. Maintainers remove a reservation when the work is handed back.
+Contributors use `claims.tsv` for the actual proof-module claim.
+
 ## Settled instances
 
 `settled-instances.tsv` has four tab-separated fields: rule id, domain

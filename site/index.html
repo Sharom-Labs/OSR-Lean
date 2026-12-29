@@ -264,7 +264,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status+' '+r.statusText);
   $('chart').innerHTML=d.chapters.map(c=>chartRow(`${c.num} ${c.title}`,`${fmt(c.rubi.total)} rules`,c.rubi)).join('')+`<div class="total"></div>`+chartRow('All chapters',`${fmt(m.rubi.total)} rules`,m.rubi);
   const commit=m.commit?`commit <a href="${esc(m.repo)}/commit/${esc(m.commit)}"><code>${esc(m.commit)}</code></a>`:'the latest export';
   $('snap').innerHTML=`Statuses from the export of the main line at ${commit} (Lean ${esc(m.lean_toolchain.split(':').pop())}, Mathlib <code>${esc(m.mathlib_revision.slice(0,7))}</code>), ${fmt(m.records)} rule records. Proofs on the working branches appear after the next export.`;
-  $('links').innerHTML=[[m.tracking,'Chapter tracking issues'],[m.contributing,'CONTRIBUTING.md'],[m.repo,'Repository']].map(([h,l])=>`<a href="${esc(h)}">${l}</a>`).join('');
+  $('links').innerHTML=[['work/','Work board'],[m.tracking,'Chapter tracking issues'],[m.contributing,'CONTRIBUTING.md'],[m.repo,'Repository']].map(([h,l])=>`<a href="${esc(h)}">${l}</a>`).join('');
   $('ch').innerHTML='<option value="">All</option>'+d.chapters.map(c=>`<option value="${c.num}">${c.num} ${esc(c.title)}</option>`).join('');
   const opts=k=>'<option value="">Any</option>'+ORDER.filter(s=>rows.some(r=>r[k]===s)).map(s=>`<option value="${s}">${esc(L[s])}</option>`).join('');
   $('fr').innerHTML=opts('R');$('fc').innerHTML=opts('C');

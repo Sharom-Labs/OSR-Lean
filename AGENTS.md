@@ -108,6 +108,17 @@ whole library. Save the full audit for a finished change.
 If a proof does not go through in reasonable time, leave the rule as it is
 and report it. Never weaken or edit a statement to make it provable.
 
+## Make a condition exact
+
+Choose an unheld condition task from `just work` and work in the listed unit.
+Keep the written expressions. Follow the
+[condition review](CONTRIBUTING.md#make-a-condition-exact) and run the usual checks.
+In §5.1.2 #4 over ℝ, prove the written residual is undefined at `c = 0`:
+`arccos(0) = π/2`, where `tan` has no value. The existing real proof covers
+`c ≠ 0`. Report the whole obstruction and the concrete example from the guide;
+ask the maintainer to record `exact` for ℝ. Do not edit the shared range table
+in a claim-scoped contribution.
+
 ## 7. Definition of done
 
 Follow [Definition of done](CONTRIBUTING.md#definition-of-done) in order.

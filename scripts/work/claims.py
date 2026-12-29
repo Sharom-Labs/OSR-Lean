@@ -56,6 +56,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import condition_work  # noqa: E402
 import layout as layout_mod  # noqa: E402
 
 ROOT = layout_mod.ROOT
@@ -178,7 +179,8 @@ def date_of(stamp: str) -> dt.date:
 
 
 def sync(claims: dict[str, Claim], issues: list[dict], prs: list[dict], today: dt.date,
-         merged: set[str], units: set[str] | None, open_in: dict[str, int] | None = None) -> tuple[dict[str, Claim], list[str]]:
+         merged: set[str], units: set[str] | None, open_in: dict[str, int] | None = None,
+         reserved: frozenset[str] | set[str] = frozenset()) -> tuple[dict[str, Claim], list[str]]:
     actions: list[str] = []
     prs_by_unit: dict[str, list[dict]] = {}
     for pr in prs:
@@ -231,6 +233,9 @@ def sync(claims: dict[str, Claim], issues: list[dict], prs: list[dict], today: d
         if units is not None and unit not in units:
             actions.append(f"refuse #{issue['number']} ({who}): unknown unit {unit}")
             continue
+        if unit in reserved:
+            actions.append(f"refuse #{issue['number']} ({who}): {unit} is already under review; suggest another unit")
+            continue
         if unit in out:
             actions.append(f"refuse #{issue['number']} ({who}): {unit} is held by {out[unit].handle}"
                            f" (#{out[unit].issue}); suggest another unit")
@@ -250,7 +255,13 @@ def cmd_sync(args) -> int:
     issues = json.loads(Path(args.issues).read_text())
     prs = json.loads(Path(args.prs).read_text())
     today = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
-    new, actions = sync(claims, issues, prs, today, set(args.merged or []), known_units(), open_rules())
+    status = ROOT / "site" / "data.json"
+    reserved = set()
+    if status.exists():
+        data = json.loads(status.read_text())
+        holds = condition_work.read_holds(ROOT / "data" / "condition-work-holds.tsv")
+        reserved = condition_work.reserved_units(data, layout_mod.load(data), holds)
+    new, actions = sync(claims, issues, prs, today, set(args.merged or []), known_units(), open_rules(), reserved)
     text = render(new)
     if args.write:
         args.claims.write_text(text)

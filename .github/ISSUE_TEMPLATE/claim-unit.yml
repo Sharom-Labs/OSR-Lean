@@ -25,6 +25,7 @@ body:
         - Prove or refute unproved rules over ℂ
         - Prove rules proved for integer exponents only under fractional_powers/1
         - Add strengthened or corrected variants of refuted rules
+        - Make a condition exact in a proved rule
     validations:
       required: true
   - type: checkboxes
