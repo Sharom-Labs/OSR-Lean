@@ -20,6 +20,19 @@ namespace OSR.Toolkit
 
 open OSR OSR.FractionalPower Filter Topology
 
+/-- A small positive real exponent sends nonzero points into the right half-plane. -/
+theorem cpow_re_pos_of_small_order {v n : ℂ} (hv : v ≠ 0) (hi : n.im = 0)
+    (hn : 0 < n.re) (hn' : 2 * n.re < 1) : 0 < (v ^ n).re := by
+  have hc : ((n.re : ℝ) : ℂ) = n := Complex.ext rfl (by simpa using hi.symm)
+  rw [Complex.cpow_def_of_ne_zero hv, Complex.exp_re]
+  refine mul_pos (Real.exp_pos _) (Real.cos_pos_of_mem_Ioo ?_)
+  rw [← hc, Complex.im_mul_ofReal, Complex.log_im]
+  have hπ := Real.pi_pos
+  have h1 := Complex.neg_pi_lt_arg v
+  have h2 := Complex.arg_le_pi v
+  constructor <;> nlinarith [mul_lt_mul_of_pos_right h1 hn, mul_le_mul_of_nonneg_right h2 hn.le,
+    mul_lt_mul_of_pos_right hn' hπ]
+
 /-- The Möbius chart for a pair of binomial powers. Its only head cut is at
 `c*(a+bX)/(a*(c+dX))` on the nonpositive real axis. -/
 theorem one_sub_binomial_pair_argument {a b c d X : ℂ} (ha : a ≠ 0) (hC : c + d * X ≠ 0) :
