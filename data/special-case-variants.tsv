@@ -171,3 +171,6 @@ integration.rubi01_01_02_09Rule074TwoLinearPowersTimesQuadraticBinomialPowerRedu
 integration.rubi01_02_01_03Rule080TwoLinearPowersTimesQuadraticPowerReductionAtResonantPairOrder	n + p + 2 = 0
 integration.rubi01_02_01_04Version4_16Rule036TwoLinearPowersTimesQuadraticPowerReductionAtResonantPairOrder	n + p + 2 = 0
 integration.rubi01_02_01_04Version4_16Rule037TwoLinearPowersTimesQuadraticBinomialPowerReductionAtResonantPairOrder	n + p + 2 = 0
+integration.rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionAtReciprocalMonomial	m = −1
+integration.rubi01_01_03_02Rule062XPowerTimesBinomialPowerReductionAtReciprocalMonomial	m = −1
+integration.rubi01_01_03_02Rule064XPowerTimesTwoBinomialPowersReductionAtReciprocalMonomial	m = −1
