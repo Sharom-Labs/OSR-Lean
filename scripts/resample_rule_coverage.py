@@ -26,8 +26,8 @@ DIGITS = 44
 TARGET = 20
 POINTS_PER_SEED = 8
 STORE_SCHEMA = '2'
-BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0, 'charts': 3.0, 'global': 3.0, 'systems': 3.0, 'fibres': 3.0, 'domains': 2.0, 'programs': 1.5, 'auxiliary': 1.5, 'irrational': 1.5, 'predicates': 1.6, 'helpers': 1.8, 'coefficients': 1.8, 'result-charts': 2.0}
-SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160, 'charts': 160, 'global': 160, 'systems': 160, 'fibres': 160, 'domains': 96, 'programs': 96, 'auxiliary': 96, 'irrational': 96, 'predicates': 128, 'helpers': 112, 'coefficients': 112, 'result-charts': 112}
+BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0, 'charts': 3.0, 'global': 3.0, 'systems': 3.0, 'fibres': 3.0, 'domains': 2.0, 'programs': 1.5, 'auxiliary': 1.5, 'irrational': 1.5, 'predicates': 1.6, 'helpers': 1.8, 'coefficients': 1.8, 'result-charts': 2.0, 'rational-charts': 1.4, 'restored': 1.3, 'guards': 1.2}
+SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160, 'charts': 160, 'global': 160, 'systems': 160, 'fibres': 160, 'domains': 96, 'programs': 96, 'auxiliary': 96, 'irrational': 96, 'predicates': 128, 'helpers': 112, 'coefficients': 112, 'result-charts': 112, 'rational-charts': 96, 'restored': 96, 'guards': 96}
 
 
 def dump(obj):
@@ -96,8 +96,8 @@ def scan(d, group, domain, result, seconds, n, phase, *, resume=False):
     real = domain == 'real'
     seen = set(result['seen'])
     observed, blocked = map(Counter, (result['observed'], result['blocked']))
-    refine = phase in ('refine', 'written', 'concrete', 'charts', 'global', 'systems', 'fibres', 'domains', 'programs', 'auxiliary', 'irrational', 'predicates', 'helpers', 'coefficients', 'result-charts')
-    coupled = phase in ('systems', 'coefficients')
+    refine = phase in ('refine', 'written', 'concrete', 'charts', 'global', 'systems', 'fibres', 'domains', 'programs', 'auxiliary', 'irrational', 'predicates', 'helpers', 'coefficients', 'result-charts', 'rational-charts', 'restored', 'guards')
+    coupled = phase in ('systems', 'coefficients', 'guards')
     # This pass has its own deterministic candidate order. Keep the evidence
     # and deduplication keys, but do not interpret an old cursor in this pool.
     start = 0 if refine and not resume else result['cursor']
@@ -106,7 +106,7 @@ def scan(d, group, domain, result, seconds, n, phase, *, resume=False):
     try:
         with time_budget(seconds), mp.workdps(DIGITS):
             for i, (seed, recipes, points) in enumerate(seeds(d, real, n, refine=refine, coupled=coupled,
-                                                          global_charts=phase in ('predicates', 'coefficients'))):
+                                                          global_charts=phase in ('predicates', 'coefficients', 'guards'))):
                 offset = i * POINTS_PER_SEED
                 if offset + POINTS_PER_SEED <= start:
                     continue
@@ -126,7 +126,7 @@ def scan(d, group, domain, result, seconds, n, phase, *, resume=False):
                     result['cursor'] = offset + POINTS_PER_SEED
                     continue
                 chosen = chart_points(d, sample, real, points, POINTS_PER_SEED, i, refine=refine,
-                                      result_chart=phase == 'result-charts')
+                                      result_chart=phase in ('result-charts', 'rational-charts', 'restored', 'guards'))
                 for j, t in enumerate(chosen):
                     cursor = offset + j
                     if cursor < start:

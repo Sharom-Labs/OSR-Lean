@@ -191,10 +191,13 @@ def literal(lit, ctx: Ctx) -> tuple:
             raise Unsupported("PiecewiseLinearQ", "the readings write one condition per function")
         return ("pred", rubi_readings.PREDICATES[h], ctx.x, [c(f) for f in fs], [])
     if h == "ConstQ":
-        return ("pred", "osr1#constant", ctx.x, [c(a[0])], [])
+        name = "audit#RationalConstant" if ctx.numerical_checks else "osr1#constant"
+        return ("pred", name, ctx.x, [c(a[0])], [])
     if ctx.v2 and h in ("EqQ", "NeQ"):
         l, r = c(a[0]), c(a[1])
         if ctx.x in expr_vars(l) + expr_vars(r):
+            if h == "EqQ" and ctx.numerical_checks:
+                return ("pred", "audit#RationalIdentity", ctx.x, [l, r], [])
             if h == "EqQ" and ctx.agree and not (total(l, ctx.x, set()) and total(r, ctx.x, set())):
                 return ("pred", "osr1#agree", ctx.x, [l, r], [])
             if h == "EqQ":

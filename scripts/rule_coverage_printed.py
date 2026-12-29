@@ -27,12 +27,17 @@ STRUCTURAL = ('shape: ', 'polynomial in a power: ', 'replacement: ', 'sum: ', 'u
 # printed expression by a corrected one. A DerivativeDivides chart binds its
 # quotient to a scalar and supplies the exact multiple of the derivative.
 DIVIDES = ("derivative: RUBI's DerivativeDivides[",)
+# These readings substitute equal wildcards, normalize an exact arithmetic
+# expression, or restore derivative order information lost in the vendor TSV.
+EXACT_READINGS = ("equal terms: RUBI's EqQ[", "expansion: RUBI's PolynomialDivide returns an equal term",
+                  "factorial: RUBI's z! is Gamma[z + 1]",
+                  "restated: derivative of a function: the converted rule list lost RUBI's Derivative[")
 
 
 def numerical_translation(src, legacy=None):
     attempts = [({}, ()), ({'shapes': True}, STRUCTURAL)]
     if legacy:
-        attempts.append(({'readings': legacy}, STRUCTURAL + DIVIDES))
+        attempts.append(({'readings': legacy}, STRUCTURAL + DIVIDES + EXACT_READINGS))
     errors = []
     for kwargs, allowed in attempts:
         try:
@@ -86,7 +91,7 @@ class Printed:
             raise Unsupported('printed formula has unmodeled syntactic or heuristic tests')
         # The structured FunctionOfQ reading exposes a concrete composition,
         # but Rubi's syntactic recognizer need not accept that composition.
-        omitted += [note for note in d['shapes'] if note.startswith(('function of a term: ', *DIVIDES))]
+        omitted += [note for note in d['shapes'] if note.startswith(('function of a term: ', *DIVIDES, EXACT_READINGS[-1]))]
         return dict(d, excluded=[], offCutReal=[], offCutComplex=[], omitted_selectors=omitted)
 
 

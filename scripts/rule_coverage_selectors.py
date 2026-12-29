@@ -24,7 +24,10 @@ def relax(t, omitted, extra, neg=False):
             return [head, *arms]
         known = isinstance(head, str) and head in TESTS | FORM_TESTS | GUARDS | INTEGRABILITY | MATCH_TESTS | extra
         option = head == 'TrueQ' and len(args) == 1 and isinstance(args[0], str) and args[0] in OPTIONS
-        if known or option or is_heuristic(t):
+        # A negative independence test only asks that Rubi avoid an earlier
+        # branch: the point evaluator still treats the wildcard as a function.
+        moving = neg and head == 'FreeQ' and len(args) == 2 and all(isinstance(a, str) for a in args)
+        if known or option or moving or is_heuristic(t):
             omitted.append(['Not', t] if neg else t)
             return 'True'
     return ['Not', t] if neg else t

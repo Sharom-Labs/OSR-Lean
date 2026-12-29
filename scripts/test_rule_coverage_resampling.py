@@ -59,6 +59,41 @@ class DirectedSampling(unittest.TestCase):
         sine = Function('x', ('app1', 'sin', x))
         self.assertTrue(state(d, Sample({}, {'u': sine}, '1'), True))
 
+    def test_written_rational_identity_does_not_certify_exported_total_identity(self):
+        from range_statements import Unsupported
+        x = ('var', 'x')
+        rx = ('app2', 'div', x, x)
+        self.assertTrue(predicate('audit#RationalIdentity', 'x', [rx, ('int', 1)], [], {}, True, {}))
+        with self.assertRaises(Unsupported):
+            predicate('osr1#identity', 'x', [rx, ('int', 1)], [], {}, True, {})
+        self.assertFalse(predicate('audit#RationalIdentity', 'x', [rx, x], [], {}, True, {}))
+        self.assertFalse(predicate('audit#RationalConstant', 'x',
+            [('app2', 'div', x, ('int', 0))], [], {}, True, {}))
+
+    def test_global_transcendental_guards_can_be_refuted_on_concrete_functions(self):
+        x = ('var', 'x')
+        f = ('fn', 'u', (x,))
+        sine = ('app1', 'sin', x)
+        fs = {'u': Function('x', sine)}
+        for real in (True, False):
+            self.assertFalse(predicate('osr1#constant', 'x', [f], [], {}, real, fs))
+            for name in ('osr1#identity', 'osr1#agree'):
+                self.assertTrue(predicate(name, 'x', [f, sine], [], {}, real, fs))
+                self.assertFalse(predicate(name, 'x', [f, ('app1', 'exp', x)], [], {}, real, fs))
+
+    def test_constructs_rational_charts_from_a_squared_equality(self):
+        x = ('var', 'x')
+        f = ('fn', 'u', (x,))
+        reciprocal = ('app2', 'div', ('int', 2), ('app2', 'add', x, ('int', 1)))
+        square = lambda v: ('pow', v, ('int', 2))
+        test = ('pred', 'audit#RationalIdentity', 'x',
+                [square(('app2', 'sub', ('int', 1), f)), square(reciprocal)], [])
+        seed = {'u': Function('x', x)}
+        pos, neg = [function_charts(dict(x='x', conditions=[test]), seed.copy(), i) for i in (0, 1)]
+        for fs in (pos, neg):
+            self.assertTrue(holds(test, {}, True, fs))
+        self.assertNotEqual(value(f, {'x': mp.mpf(2)}, True, pos), value(f, {'x': mp.mpf(2)}, True, neg))
+
     def test_inert_trig_test_supplies_a_concrete_sine(self):
         from rule_coverage_selectors import numerical_inputs
         src, omitted = numerical_inputs(('Int[F_[Add[a_, x_]], x_symbol]',

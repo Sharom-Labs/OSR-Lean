@@ -152,6 +152,47 @@ def concrete(x):
             add(sq(('app2', 'sub', v, ('int', 1))), ('int', 2)))
 
 
+def rational_chart_equations(name, a, b, i):
+    """A choice of fibre for written equality/constancy, not a test simplifier."""
+    if name == 'audit#RationalConstant':
+        return a, ('int', (i % 5) + 1)
+    if b == ('int', 0) and a[:2] == ('app2', 'add') and a[3][:3] == ('app2', 'mul', ('int', -1)):
+        a, b = a[2], a[3][3]
+    if a[0] == b[0] == 'pow' and a[2] == b[2] == ('int', 2):
+        return a[1], b[1] if i % 2 == 0 else ('app1', 'neg', b[1])
+    return a, b
+
+
+def solve_unary_chart(a, b, x, fs):
+    """Solve for one occurrence of f(x) through the four field operations."""
+    at_x = ('var', x)
+    terms = [e for e in walk(a) if e[0] == 'fn']
+    if len(terms) != 1 or terms[0][2] != (at_x,) or any(e[0] in ('fn','bind') for e in walk(b)):
+        return None
+    target = terms[0]
+    f = target[1]
+    if f not in fs:
+        return None
+    while a != target:
+        if a[:2] == ('app1', 'neg'):
+            a, b = a[2], ('app1', 'neg', b)
+            continue
+        if a[0] == 'pow' and a[2] == ('int', -1):
+            a, b = a[1], ('app2', 'div', ('int', 1), b)
+            continue
+        if a[0] != 'app2' or a[1] not in ('add', 'sub', 'mul', 'div'):
+            return None
+        op, u, v = a[1:]
+        if any(e == target for e in walk(u)):
+            a, b = u, ('app2', {'add': 'sub', 'sub': 'add', 'mul': 'div', 'div': 'mul'}[op], b, v)
+        else:
+            a = v
+            b = (('app2', 'sub', b, u) if op == 'add' else
+                 ('app2', 'sub', u, b) if op == 'sub' else
+                 ('app2', 'div', b, u) if op == 'mul' else ('app2', 'div', u, b))
+    return f, Function(x, b)
+
+
 def function_charts(d, fs, i):
     """Construct function samples demanded by an explicit identity or degree test."""
     x = d['x']
@@ -162,10 +203,20 @@ def function_charts(d, fs, i):
         return e[1] if e[0] == 'fn' and e[2] == (at_x,) and isinstance(fs.get(e[1]), Function) else None
 
     for c in d['conditions']:
-        if c[:2] in (('pred', 'osr1#identity'), ('pred', 'osr1#agree'), ('pred', 'osr1#rewrites')):
+        if c[:2] in (('pred', 'audit#RationalIdentity'), ('pred', 'audit#RationalConstant')):
+            a, *rest = map(freeze, c[3])
+            b = rest[0] if rest else ('int', 0)
+            lhs, rhs = rational_chart_equations(c[1], a, b, i)
+            chart = solve_unary_chart(lhs, rhs, x, fs) or solve_unary_chart(rhs, lhs, x, fs)
+            if chart:
+                f, formula = chart
+                fs[f] = formula
+                continue
+        if c[:2] in (('pred', 'osr1#identity'), ('pred', 'osr1#agree'), ('pred', 'osr1#rewrites'),
+                     ('pred', 'audit#RationalIdentity')):
             a, b = map(freeze, c[3])
             for lhs, rhs in ((a, b), (b, a)):
-                if (c[1] == 'osr1#identity' and rhs == ('int', 0) and
+                if (c[1] in ('osr1#identity', 'audit#RationalIdentity') and rhs == ('int', 0) and
                         lhs[:2] == ('bind', 'rubi1#PolynomialRemainder') and
                         lhs[2] == x and lhs[4] == (at_x,)):
                     numerator, divisor = lhs[3]
