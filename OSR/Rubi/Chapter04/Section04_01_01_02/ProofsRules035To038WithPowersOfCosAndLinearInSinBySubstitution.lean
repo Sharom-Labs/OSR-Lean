@@ -212,24 +212,24 @@ theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscr
   · cases hr
 
 /-- Equal affine coefficients give a zero discriminant, with nonzero denominators at zero. -/
-def defined_discriminant_rule035_sample {K : Type} [Zero K] [One K] (s : String) : K :=
+def definedDiscriminantRule035Sample {K : Type} [Zero K] [One K] (s : String) : K :=
   if s = "e" then 0 else 1
 
 theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_instance_real :
     let r := rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot
-    (∀ c ∈ r.conditions, ConditionHoldsWithPowers .real PowerExtension.real defined_discriminant_rule035_sample c) ∧
-      DefinedWithPowers .real PowerExtension.real (Function.update defined_discriminant_rule035_sample "x" 0)
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers .real PowerExtension.real definedDiscriminantRule035Sample c) ∧
+      DefinedWithPowers .real PowerExtension.real (Function.update definedDiscriminantRule035Sample "x" 0)
         (undefinedAtZerosOf r.body r.excluded) := by
-  norm_num [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate, defined_discriminant_rule035_sample, undefinedAtZerosOf,
+  norm_num [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate, definedDiscriminantRule035Sample, undefinedAtZerosOf,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real, PowerExtension.real,
     Function.update, Toolkit.intValue_real_two]
 
 theorem rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot_instance_complex :
     let r := rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot
-    (∀ c ∈ r.conditions, ConditionHoldsWithPowers .complex PowerExtension.complex defined_discriminant_rule035_sample c) ∧
-      DefinedWithPowers .complex PowerExtension.complex (Function.update defined_discriminant_rule035_sample "x" 0)
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers .complex PowerExtension.complex definedDiscriminantRule035Sample c) ∧
+      DefinedWithPowers .complex PowerExtension.complex (Function.update definedDiscriminantRule035Sample "x" 0)
         (undefinedAtZerosOf r.body r.excluded) := by
-  norm_num [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate, defined_discriminant_rule035_sample, undefinedAtZerosOf,
+  norm_num [rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionWithDefinedDiscriminantRoot, rubi04_01_01_02Rule035SqrtCosOverLinearInSinSubstitutionNonzeroConjugate, definedDiscriminantRule035Sample, undefinedAtZerosOf,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex,
     Function.update, Toolkit.intValue_complex_two]
 
