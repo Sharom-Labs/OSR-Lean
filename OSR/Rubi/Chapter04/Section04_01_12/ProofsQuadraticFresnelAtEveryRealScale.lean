@@ -7,6 +7,7 @@ public import OSR.Toolkit.SquareRootCalc
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsWithPrincipalValuesByRotation
+import OSR.Toolkit.ConstantPrimitive
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegralFunctionsAffine
 import OSR.Toolkit.UndefinedWrittenResult
@@ -37,28 +38,6 @@ local macro "sample_complex" "[" ts:Lean.Parser.Tactic.simpLemma,* "]"
     FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, Expr.variesWith, Expr.varList,
     CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, PrincipalDomain.complex,
     PowerExtension.complexWithHeads, PowerExtension.complex, Complex.cpow_natCast, Complex.cpow_neg_one] $[$l]?)
-
-private theorem holds_constant_body_primitive {𝕜 : Type} [NontriviallyNormedField 𝕜]
-    {I : FieldInterpretation 𝕜} {P : PowerExtension I}
-    {D : (String → 𝕜) → Expr → Prop} {C : (String → 𝕜) → Condition → Prop}
-    {r : CalculusRule} (hr : r.shape = .antideriv)
-    (hG : ∀ env t, D (Function.update env r.x t) r.body →
-      D (Function.update env r.x t) r.result)
-    (he : ∀ env, (∀ c ∈ r.conditions, C env c) → ∀ v t,
-      evalWithPowers I P (Function.update env r.x v) r.body =
-        evalWithPowers I P (Function.update env r.x t) r.body)
-    (hR : ∀ env v, evalWithPowers I P (Function.update env r.x v) r.result =
-      v * evalWithPowers I P (Function.update env r.x v) r.body) :
-    r.HoldsOnDomain I P D C r.body := by
-  simp only [CalculusRule.HoldsOnDomain, hr]
-  intro env hc t hD
-  refine ⟨hD.mono (hG env), ?_⟩
-  have h : HasDerivAt (fun v : 𝕜 => v * evalWithPowers I P (Function.update env r.x t) r.body)
-      (evalWithPowers I P (Function.update env r.x t) r.body) t := by
-    simpa only [one_mul] using (hasDerivAt_id' t).mul_const
-      (evalWithPowers I P (Function.update env r.x t) r.body)
-  refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun v => ?_)
-  exact (hR env v).trans (congrArg (v * ·) (he env hc v t))
 
 /-- The printed rule has no restrictions on the affine coefficients. -/
 def rubi04_01_12Rule001SinOfLinearSquaredClosedFormAsPrinted : CalculusRule := { rubi04_01_12Rule001SinOfLinearSquaredClosedForm with
