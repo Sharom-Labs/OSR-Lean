@@ -19,41 +19,46 @@ the fast inner loop. This file is the reference both of you can rely on.
 
 Pull requests target `main`.
 
-## Start in ten minutes
+## Set up a checkout
 
-1. Install [elan](https://github.com/leanprover/elan) (it reads
-   `lean-toolchain` and installs the right Lean) and
-   [just](https://github.com/casey/just).
-2. Clone and fetch Mathlib's prebuilt cache. Never build Mathlib from source.
+Install [elan](https://github.com/leanprover/elan), [just](https://github.com/casey/just),
+[Python 3.11 or later](https://www.python.org/), [Rust](https://rustup.rs), and
+[uv](https://docs.astral.sh/uv/). Make sure `lake` is on your `PATH`.
 
-   ```bash
-   git clone https://github.com/Sharom-Labs/OSR-Lean.git
-   cd OSR-Lean
-   lake exe cache get
-   lake build Mathlib --no-build    # fails if any Mathlib file would be compiled
-   ```
+```bash
+git clone https://github.com/Sharom-Labs/OSR-Lean.git
+cd OSR-Lean
+export LOIAL_JOBS=2 LEAN_NUM_THREADS=2
+just setup
+lake build Mathlib --no-build
+just work
+```
 
-   If the second command fails, run `lake exe cache get` again.
-3. Install [Rust](https://rustup.rs), and build the unit you will work on:
+`just setup` fetches the pinned Mathlib cache. If the cache check fails, rerun
+`just setup` and check again; do not build Mathlib from source. `LOIAL_JOBS`
+also limits the Loial builds started by the checks below.
 
-   ```bash
-   just build OSR/Rubi/Chapter07/Section07_01_01/ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean
-   ```
+Open `generated/work/good-first-proofs.md` and pick an unclaimed unit.
+If `just work` reports zero open units, there are no ordinary proofs to pick
+from that snapshot. To practice locally, choose an unheld unit from
+`data/layout-v2.tsv` and try a small variant of one of its rules; this does not
+reserve the unit. Check `data/claims.tsv` for the unit name (without `OSR.Rubi.`).
 
-   The first time, this also installs [Loial](https://github.com/Sharom-Labs/Loial),
-   which builds the library faster than Lake. The first build compiles the OSR
-   modules that the unit imports. After that, a changed proof usually takes a few
-   seconds at most. `-j 4` limits it to four cores. Without Rust, set
-   `OSR_BUILDER=lake`, and `just build` uses Lake. If a maintainer offers a prebuilt `.lake/build` for the
-   current `main`, unpack it first, and the first build takes seconds.
-4. Optional, and strongly recommended: install the resident checker, which
-   re-checks a one-theorem file in about 0.3 s instead of about 15 s.
+Build the unit's file. The first build installs the pinned Loial.
+`loial.toml` sets `strict = true`: a build rejects incomplete proofs and
+additional axioms. For example:
 
-   ```bash
-   git clone https://github.com/Sharom-Labs/Angreal.git
-   (cd Angreal && just build-checker)
-   export ANGREAL_CHECK=$PWD/Angreal/checker/.lake/build/bin/angreal-check
-   ```
+```bash
+just build -j 2 OSR/Rubi/Chapter07/Section07_01_01/ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean
+```
+
+For quick scratch checks, install the resident checker once:
+
+```bash
+git clone https://github.com/Sharom-Labs/Angreal.git ../Angreal
+(cd ../Angreal && just build-checker)
+export ANGREAL_CHECK="$PWD/../Angreal/checker/.lake/build/bin/angreal-check"
+```
 
 ## Claim a unit
 
@@ -62,6 +67,9 @@ Rubi section, in one file, `OSR/Rubi/Chapter<nn>/Section<nn_nn>/ProofsRules….l
 (a section of 25 rules or fewer has a single `Proofs.lean`, and a unit whose
 proofs are slow to check is split again: `Proofs5_1`, `Proofs5_2`, …). A unit is
 named without its `OSR/Rubi/` prefix: `Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004`.
+
+For an ordinary contribution, claim a unit before opening a pull request.
+For local practice, skip the claim and the pull request.
 
 Every rule's proofs live in exactly one unit, and only the holder of a unit
 edits its file, so two contributors never edit the same file.
@@ -163,8 +171,8 @@ then by what it does:
 | A rule that only the later rule list has, or only 4.16.1 | `rubi04_07_04UnreleasedRule…`, `rubi04_07_04Version4_16Rule…` |
 | What it does, the last words | `ClosedForm`, `Reduction` (to integrals of the same kind), `Expansion` (a sum of integrals), `Rewriting`, `Substitution`, `ByParts`, `Unevaluated` |
 | A variant | the whole name of its rule, and how it differs: `…ReductionNondegenerate`, `…ReductionCorrected`, `…ReductionAwayFromBranchCuts` |
-| Proof, for every exponent | `<rule>_holds_real`, `<rule>_holds_complex`: `<rule>.HoldsForAllExponents .real`, or `CalculusRule.HoldsForAllExponentsWithHeads <rule>.heads <rule> .real` for a rule with open heads |
-| Proof, only for integer exponents | `<rule>_holds_real_integer_exponents`: `<rule>.Holds .real`, or `CalculusRule.HoldsForIntegerExponentsWithHeads <rule>.heads <rule> .real` |
+| Proof, for every exponent | `<rule>_holds_real`, `<rule>_holds_complex`: `<rule>.HoldsForAllExponents .real`, or `<rule>.HoldsForAllExponentsWithHeads <rule>.heads .real` for a rule with open heads |
+| Proof, only for integer exponents | `<rule>_holds_real_integer_exponents`: `<rule>.Holds .real`, or `<rule>.HoldsForIntegerExponentsWithHeads <rule>.heads .real` |
 | Counterexample | the same with `_not_holds_`: `<rule>_not_holds_real_integer_exponents` |
 
 | Good | Bad | Why |
@@ -183,6 +191,14 @@ statement for you. `data/names/` has every old name with its new one.
 
 ## Which statement to prove
 
+For open heads, write `rubiX.HoldsForAllExponentsWithHeads rubiX.heads .real`
+without parentheses around `rubiX.heads`.
+
+Over ℂ the interpretations use principal values, not freely chosen branches.
+Use the domain of the expressions as written. Check branch cuts before using
+identities that split powers or roots or add logarithms. A needed parameter
+restriction belongs in `conditions`, never in a modified integrand.
+
 | The rule | Prove |
 |---|---|
 | uses only the original symbols, and its exponents are integers (constants, or forced by conditions such as `IGtQ[m, 0]`) | `Holds` |
@@ -200,7 +216,7 @@ Section 7.1.1 has three rules, so its unit is the whole section,
 
 **The rule.** Rule 1 reads `∫(a + b arcsinh(c x))^n dx = x (a + b
 arcsinh(c x))^n − b c n ∫x (a + b arcsinh(c x))^(n−1)/√(1 + c² x²) dx` when
-`n > 0`. `Stated.lean` declares it as `OSR.Rubi.rubi07_01_01Rule001PowerOfLinearInArcsinhReduction`: its integrand,
+`n > 0`. The unit’s `StatedRules…` import declares it as `OSR.Rubi.rubi07_01_01Rule001PowerOfLinearInArcsinhReduction`: its integrand,
 result, the residual integral `I1`, and the condition, transcribed from Rubi
 without simplification. Read it, but don't edit it.
 
@@ -272,18 +288,15 @@ whole family: `not_antiderivativeHoldsUnderConditions_of_result_not_defined`, `n
   condition b*c*(n + 1) ≠ 0 is appended. It excludes the degenerate case of the
   counterexample to integration.rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopy, which stays refuted.`
 
-Add lines only: `just scope` refuses any change to an existing line of the two
-data files. Then prove `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate_holds_real_integer_exponents` like any rule. A corrected
+Add lines only. Never reorder `data/rule-notes.tsv` by hand. `=123` refers to
+an explicit shared-text key defined earlier in that file, not to line 123.
+Write a new variant's note in full; don't allocate a shared key. Copy every
+theorem name in the parent's layout row with the variant suffix added to the
+rule declaration within each name, even if you prove only one of them. Then prove `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate_holds_real_integer_exponents` like any rule. A corrected
 variant (`…Corrected`, note starting `corrected:`) changes the result instead.
 
-**5. Paste and check once.** Move the finished theorems from the scratch
-files into `OSR/Rubi/Chapter07/Section07_01_01/ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean`, then:
-
-```bash
-just check-file OSR/Rubi/Chapter07/Section07_01_01/ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean --resident
-just check-mine                # build only your modules; says how many old proofs your change rechecks
-just verify-changed            # before the pull request: build, scan, and the export audit that finds your theorems by name
-```
+**5. Paste and check once.** Move the finished theorem into the unit, then
+run the commands under [Definition of done](#definition-of-done).
 
 ## Soundness rules
 
@@ -293,17 +306,17 @@ A proof of the wrong statement is worse than no proof. These are hard rules:
   `extern`, `unsafe`, `macro`, `elab`, or `#eval`. Every theorem depends only on
   `propext`, `Classical.choice`, and `Quot.sound`. The resident checker and the
   export audit enforce it.
-- Never change a rule's statement: pattern, result, conditions, id, or
-  `legacyId`, in `Stated….lean`, or anywhere. If a rule is false, refute it and
-  add a variant. If the transcription is wrong, open a
-  [rule problem](https://github.com/Sharom-Labs/OSR-Lean/issues/new?template=rule-problem.yml).
-  Only the conditions can change: a theorem should say exactly when the formula holds, and
-  RUBI's tests often only choose between rules. `data/condition-ranges.tsv` lists the rules
-  whose statement has other conditions than RUBI's tests, or whose range was examined, and
-  `python3 scripts/state_rubi_rules.py --write` brings the statement and its note in step.
-  A condition of the statement that does not follow from RUBI's tests needs a row `added` there; the
-  status page then counts the rule as proved only with an extra condition. Never call a range
-  `exact` if `scripts/check_ranges.py` finds no sample outside it.
+- Leave the parent statement and its `legacyId` unchanged. A strengthened
+  variant keeps the exact integrand and result and adds conditions; a
+  corrected variant changes the result. Never put a restriction in the
+  integrand. A change to the parent or its transcription needs separate review.
+- `data/condition-ranges.tsv` records what the formula needs beyond Rubi's
+  selection tests. In its `test` column, `+` introduces an extra condition;
+  `written` preserves a strengthened variant's hand-written Lean conditions
+  when they refer to the source expression itself. For `written`, give the
+  condition and reason and keep the variant's `strengthened:` note. This table
+  is maintained separately from a claimed proof; do not include edits to it in
+  a normal claim-scoped change. See [data/README.md](data/README.md).
 - No vacuous proofs. A proof that works because the hypotheses can never hold
   proves nothing. Examples are a variant whose added condition contradicts the
   others, or a v1 proof of a rule whose conditions no integer exponent meets
@@ -319,23 +332,31 @@ A proof of the wrong statement is worse than no proof. These are hard rules:
 
 ## Definition of done
 
-A pull request is ready for review when:
+Run these from the checkout root, with the unit path in `FILE`:
 
-1. It edits only files of units you hold, plus new `Lemmas/<Name>.lean` or
-   `OSR/Toolkit/<Name>.lean` files, new `Proofs<Topic>.lean` files in the folder of such a unit,
-   and the rows and notes of new variants. `just scope YOUR_HANDLE` checks this.
-2. `just verify-changed` passes. It builds what changed, scans the added
-   lines, and runs the export audit, which finds each new theorem by name in
-   its unit and checks its type and axioms.
-3. Statuses only move forward: unproved becomes proved or refuted, "integer
-   exponents only" becomes fully proved, and variants are added.
-4. The description lists each rule with its status before and after, per
-   domain, each new theorem with its `#print axioms`, the commands you ran,
-   and the rules you tried and left open, with the reason.
-5. No commit lists Claude, or any other AI tool, as a co-author. You are the
-   author of what you submit, whether or not a tool helped you write it. Claude
-   Code adds a `Co-Authored-By: Claude …` line on its own; to turn that off, put
-   `"attribution": {"commit": "", "pr": ""}` in `~/.claude/settings.json`.
+```bash
+just fix-imports "$FILE"
+just check-file "$FILE" --resident
+just check-mine origin/main
+just verify-changed origin/main
+```
+
+Use the remote-tracking ref for the main branch you started from; `origin/main`
+is the one in a fresh clone. `verify-changed` scans for incomplete proofs,
+builds, exports, validates, and runs `scripts/check_instances.py`. Check that
+`generated/integration.osr.json` or `generated/integration.fractional_powers.json`
+names your theorem. If not, compare its name, type, and file with the layout row.
+
+If the instance search misses your rule, check its conditions first. A real
+witness must satisfy the conditions at parameters and a point where the
+integrand is defined and nonzero. See [settled instances](data/README.md#settled-instances)
+for a witness the search cannot find. The search is not a proof.
+
+For a pull request, commit the proof and run `just scope YOUR_HANDLE origin/main`.
+It needs a real claim; skip it for local practice. Report the before and after
+status per domain, each new theorem's `#print axioms`, the commands run, and
+any rules you tried but left open. No `sorry` in a hand-in. Do not add attribution
+lines to commits.
 
 ## What reviewers check
 

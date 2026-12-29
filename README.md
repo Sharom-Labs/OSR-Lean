@@ -30,11 +30,9 @@ A rule counts as proved if it, or a strengthened or corrected variant of it, is 
 
 ## How to help
 
-Thousands of rules are stated and still unproved. The unit of work is one proofs module of up to
-25 rules: pick one on the [work board](https://sharom-labs.github.io/OSR-Lean/work/),
-claim it with the "Claim a unit" issue form, then follow
-[CONTRIBUTING.md](CONTRIBUTING.md) (with a coding agent, [AGENTS.md](AGENTS.md)).
-Pull requests target `main`.
+Start with [Contributing](CONTRIBUTING.md#set-up-a-checkout), then choose a
+unit on the [work board](https://sharom-labs.github.io/OSR-Lean/work/).
+[AGENTS.md](AGENTS.md) gives the proof-writing loop. Pull requests target `main`.
 
 ## Origin
 
@@ -138,9 +136,7 @@ Requires [elan](https://github.com/leanprover/elan) and
 ```bash
 just setup        # fetch Mathlib (pinned) and its build cache
 just gen          # write the generated module lists (OSR/Generated/)
-just build        # compile registry, rules and proofs with Loial
-just build FILE   # compile one file and what it imports
-OSR_BUILDER=lake just build  # the same with Lake, without Rust
+just build -j 2 FILE   # compile one file and what it imports with Loial
 just test         # #guard tests and examples
 just doc          # HTML documentation and LLM text exports in docs/build/
 just check        # replay modules with leanchecker (OSR_CHECK_JOBS=N runs N
@@ -148,8 +144,7 @@ just check        # replay modules with leanchecker (OSR_CHECK_JOBS=N runs N
 just check-file FILE  # elaborate one file with lean directly, skipping
                   #   Lake's replay of every job (about 15 s); --resident
                   #   keeps imports loaded between runs (CONTRIBUTING.md)
-just verify-changed [base]  # build what changed since base (default
-                  #   sharom/main), export, validate; --replay adds leanchecker
+just verify-changed origin/main  # build, export, validate, and check instances
 just export       # audit rule and termination proofs, write generated/
                   #   <set>.osr.json, <set>.report.{json,md}, registry.json,
                   #   conformance/<set>.cases.json for set in trigonometry,
