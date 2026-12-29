@@ -7246,6 +7246,7 @@
 =83447b6d32	range: The printed denominator vanishes when m + n + 2 is zero, even on a regular source neighborhood.
 =d65530fb8c	range: Among integer orders satisfying the published selectors, m + n = 1 makes a written divisor zero at ordinary source points.
 =4fca3729af	range: Among integer orders satisfying the published selectors, m + n = 0 makes a written divisor zero at ordinary source points.
+=4dcc93cb5a	strengthened: The written residual uses the derivative of the inner function. Restrict the differentiability test to points where the printed power weight and the inverse function both have a value; do not change the integrand.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -18253,10 +18254,10 @@ integration.rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReduction
 integration.rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionDifferentiableFunction	=4488	=4492	=4483
 integration.rubi05_01_06Rule040LinearPowerTimesLinearInArcsinOfFunctionReductionDifferentiableFunction	=4488	=4492	=4487
 integration.rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionDifferentiableFunction	=4488	=4492	=4487
-integration.rubi07_01_06Rule018LinearPowerTimesLinearInArcsinhOfFunctionReductionDifferentiableFunction	=4488	=4492
+integration.rubi07_01_06Rule018LinearPowerTimesLinearInArcsinhOfFunctionReductionDifferentiableFunction	=4488	condition: it is sufficient; integration.rubi07_01_06Rule018LinearPowerTimesLinearInArcsinhOfFunctionReductionDifferentiableOnSource restricts the test to the source domain.
 integration.rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction	=4488	=4492	=4487
-integration.rubi07_03_07Rule069LinearPowerTimesLinearInArctanhOfFunctionReductionDifferentiableFunction	=4488	=4492
-integration.rubi07_03_07Rule070LinearPowerTimesLinearInArccothOfFunctionReductionDifferentiableFunction	=4488	=4492
+integration.rubi07_03_07Rule069LinearPowerTimesLinearInArctanhOfFunctionReductionDifferentiableFunction	=4488	condition: it is sufficient; integration.rubi07_03_07Rule069LinearPowerTimesLinearInArctanhOfFunctionReductionDifferentiableOnSource restricts the test to the source domain.
+integration.rubi07_03_07Rule070LinearPowerTimesLinearInArccothOfFunctionReductionDifferentiableFunction	=4488	condition: it is sufficient; integration.rubi07_03_07Rule070LinearPowerTimesLinearInArccothOfFunctionReductionDifferentiableOnSource restricts the test to the source domain.
 integration.rubi03_05Rule039TwoFactorsOfLogOfFunctionReductionDifferentiableFunction	=4488	=4492	=4480
 integration.rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionDifferentiableFunction	=4488	=4492	=4486
 integration.rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionDifferentiableFunction	=4488	=4492	=4486
@@ -25674,3 +25675,6 @@ integration.rubi04_07_07Rule021ExpTimesSecPowerClosedFormUnsplitExponentialRecip
 integration.rubi04_07_07Rule022ExpTimesSecPowerClosedFormUnsplitExponentialReciprocal	corrected: corrects integration.rubi04_07_07Rule022ExpTimesSecPowerClosedForm: The exponential identity preserves the reciprocal trigonometric base exactly, before raising it to the original exponent. No hypergeometric parameter or additional cut is needed.
 integration.rubi04_07_07Rule023ExpTimesCscPowerClosedFormUnsplitExponentialReciprocal	corrected: corrects integration.rubi04_07_07Rule023ExpTimesCscPowerClosedForm: The exponential identity preserves the reciprocal trigonometric base exactly, before raising it to the original exponent. No hypergeometric parameter or additional cut is needed.
 integration.rubi04_07_07Rule024ExpTimesCscPowerClosedFormUnsplitExponentialReciprocal	corrected: corrects integration.rubi04_07_07Rule024ExpTimesCscPowerClosedForm: The exponential identity preserves the reciprocal trigonometric base exactly, before raising it to the original exponent. No hypergeometric parameter or additional cut is needed.
+integration.rubi07_01_06Rule018LinearPowerTimesLinearInArcsinhOfFunctionReductionDifferentiableOnSource	=4dcc93cb5a	condition: it is exact on a nonempty source domain (proved in Lean: OSR.Rubi.rubi07_01_06Rule018LinearPowerTimesLinearInArcsinhOfFunctionReductionDifferentiableOnSource_condition_necessary).
+integration.rubi07_03_07Rule069LinearPowerTimesLinearInArctanhOfFunctionReductionDifferentiableOnSource	=4dcc93cb5a	condition: it is exact on a nonempty source domain (proved in Lean: OSR.Rubi.rubi07_03_07Rule069LinearPowerTimesLinearInArctanhOfFunctionReductionDifferentiableOnSource_condition_necessary).
+integration.rubi07_03_07Rule070LinearPowerTimesLinearInArccothOfFunctionReductionDifferentiableOnSource	=4dcc93cb5a	condition: it is exact on a nonempty source domain (proved in Lean: OSR.Rubi.rubi07_03_07Rule070LinearPowerTimesLinearInArccothOfFunctionReductionDifferentiableOnSource_condition_necessary).

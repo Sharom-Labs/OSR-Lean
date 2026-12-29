@@ -1,8 +1,7 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter07.Section07_01_06.StatedRules017To018
+public import OSR.Rubi.Chapter07.Section07_01_06.ProofsArcsinhAtADiscontinuousArgument -- shake: keep
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReductionDerivative
 import Mathlib.Data.String.Basic

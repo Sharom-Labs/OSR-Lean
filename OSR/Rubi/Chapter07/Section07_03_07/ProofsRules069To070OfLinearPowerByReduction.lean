@@ -1,17 +1,11 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.LiteralPowers
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Registry
-public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules069To070
+public import OSR.Rubi.Chapter07.Section07_03_07.ProofsArctanhAtADiscontinuousArgument -- shake: keep
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionDerivative
-public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.LiteralPowers
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 
