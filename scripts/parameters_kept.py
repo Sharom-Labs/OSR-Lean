@@ -221,7 +221,8 @@ def rules(texts: list[str]) -> dict[str, dict]:
             if (parent := parent.split(".")[-1]) in by_name:
                 own, inherited = fields.get("conditions", ""), by_name[parent]
                 if more := re.match(r"\S+\.conditions \+\+\s*\[([\s\S]*)", own):
-                    fields["conditions"] = inherited["conditions"].rstrip().removesuffix("]") + ", " + more[1]
+                    base = inherited["conditions"].rstrip().removesuffix("}").rstrip()
+                    fields["conditions"] = base.removesuffix("]") + ", " + more[1]
                 fields = inherited | fields
             by_name[name] = fields
     out = {}

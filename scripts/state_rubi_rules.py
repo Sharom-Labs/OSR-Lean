@@ -4498,7 +4498,7 @@ def open_math(t) -> dict:
         return {"kind": "OMV", "name": f"{t[1]}'"}
     if t[1:] == ["x"] or (len(h) == 1 and ff(t[1]) == "Power[x, 2]"):  # a function metavariable: f(x) or f(x^2)
         return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
-    if h in ("Expon", "Coeff", "Sum") or re.fullmatch(r"[a-z]\d?", h):  # or a constant of the result, e[a, b, p]
+    if h in ("Expon", "Coeff", "Sum", "ff") or re.fullmatch(r"[a-z]\d?", h):  # or a constant of the result, e[a, b, p]
         return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
     if h in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ"):
         return om(h[:-1].lower(), *args)
@@ -4507,7 +4507,8 @@ def open_math(t) -> dict:
     return om({"NeQ": "neq", "ApartQ": "neq", "EqQ": "eq", "GtQ": "gt", "AboveQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
                "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",
                "Log": "ln", "RewritesQ": "rewrites", "PolyLog": "PolyLog", "Gamma": "Gamma", "LogGamma": "LogGamma",
-               "Sinh": "sinh", "GCD": "gcd", "Atan2": "Atan2", "Atan": "arctan"}[h], *args)
+               "Sin": "sin", "Cos": "cos", "Abs": "abs", "Csc": "csc", "Sinh": "sinh",
+               "GCD": "gcd", "Atan2": "Atan2", "Atan": "arctan"}[h], *args)
 
 
 # What RUBI's rule does without an added condition: for all parameters that the condition excludes,
@@ -4670,6 +4671,14 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
         if i not in rows:
             raise ValueError(f"{RANGES_PATH.name}: no such rule: {i}")
         path, text, old = stated_rule(rows[i])
+        if any(r[0] == "written" for r in rs):
+            # Some variants use a source-domain predicate with the exact written body as
+            # an argument. Keep that Lean statement rather than regenerating it from RUBI.
+            if (not any(x.startswith("strengthened:") for x in notes.get(i, []))
+                    or not all(r[0] == "written" and r[1] != "-" and r[4] for r in rs)
+                    or old == "[]" or "legacyId" not in text):
+                raise ValueError(f"{RANGES_PATH.name}: invalid written conditions for {i}")
+            continue
         main = text if "legacyId" in text else stated_rule(rows[i.removesuffix("Nondegenerate")])[1]
         legacy = legacy_id(rows[i], main)
         where, n = legacy.split(":", 1)[1].rsplit(":", 1)
