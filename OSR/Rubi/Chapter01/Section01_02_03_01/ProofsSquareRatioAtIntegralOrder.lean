@@ -1,10 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedLocallyConstantFactor
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedLocallyConstantFactor
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ConstantFactor
-import OSR.Toolkit.PowerIdentities
 
 @[expose] public section
 

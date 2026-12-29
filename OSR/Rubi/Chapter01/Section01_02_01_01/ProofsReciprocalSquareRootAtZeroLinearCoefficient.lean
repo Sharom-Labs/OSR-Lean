@@ -1,9 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_01.ProofsLocallyConstantFactor
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Toolkit.ExpressionAbbreviations
+public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.LocallyConstantQuotients
-import OSR.Toolkit.LocallyConstantRatios
+import OSR.Toolkit.LocallyConstantSlope
 
 @[expose] public section
 

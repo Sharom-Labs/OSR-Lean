@@ -5,9 +5,9 @@ public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.RetainedComplexCuts
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantRatios
+import OSR.Toolkit.RetainedComplexCuts
 
 @[expose] public section
 

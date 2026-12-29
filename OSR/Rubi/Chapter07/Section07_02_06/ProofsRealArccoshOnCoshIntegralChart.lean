@@ -3,14 +3,12 @@ module
 public import OSR.Rubi.Chapter07.Section07_02_06.ProofsComplexArccoshOnCoshIntegralChart
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.BranchCuts
 import OSR.Rubi.Chapter07.Section07_02_06.ArccoshClosedFormCharts
 import OSR.Rubi.Chapter08.Section08_05.Lemmas
-import OSR.Toolkit.HalfAnglePairExamples
-import OSR.Toolkit.PowerSubstitution
 import OSR.Rubi.Stated.Common
-import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

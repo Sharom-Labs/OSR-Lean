@@ -7,7 +7,6 @@ import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
-import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.PowerSubstitution
 

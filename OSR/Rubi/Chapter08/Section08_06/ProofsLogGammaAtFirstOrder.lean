@@ -2,15 +2,12 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_06.StatedRules001To025
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.LawsWithHeads
 import OSR.Rubi.Chapter08.Section08_06.Lemmas
-import OSR.Toolkit.BranchCutPoints
 import OSR.Toolkit.LocallyConstantBases
-import OSR.Toolkit.LocallyConstantSlope
 
 @[expose] public section
 

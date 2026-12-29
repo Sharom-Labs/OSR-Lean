@@ -1,6 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules013To050BySubstitution
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter06.Section06_07_08.StatedRules001To054
+public import OSR.Toolkit.PowerWeight
+import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.DefinedPowerWeight

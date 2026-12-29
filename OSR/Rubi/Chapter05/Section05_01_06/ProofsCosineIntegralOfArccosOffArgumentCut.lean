@@ -2,14 +2,13 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules014To025
-public import OSR.FractionalPower.Toolkit
 public import OSR.Toolkit.HalfPowerLaws
 public import OSR.Toolkit.IntegralFunctions
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_04.Lemmas
 import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.HalfAngleIntegralFunctions
 import OSR.Toolkit.HalfAnglePairExamples
 import OSR.Toolkit.LocallyConstantBases

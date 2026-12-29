@@ -5,8 +5,6 @@ import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_04.Lemmas
 import OSR.Toolkit.BranchCuts
-import OSR.Toolkit.ExcludedPoints
-import OSR.Toolkit.HalfAnglePairExamples
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PowerSubstitution
 import OSR.Toolkit.VariableExcludedPoints

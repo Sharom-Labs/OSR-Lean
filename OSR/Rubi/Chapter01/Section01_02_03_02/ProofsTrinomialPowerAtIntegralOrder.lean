@@ -1,9 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedLocallyConstantFactor
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedLocallyConstantFactor
 import OSR.FractionalPower.PrincipalValues.RootAsParameter
-import OSR.Toolkit.PowerIdentities
 import OSR.Toolkit.ConstantFactor
 import OSR.Toolkit.LocallyConstantSlope
 

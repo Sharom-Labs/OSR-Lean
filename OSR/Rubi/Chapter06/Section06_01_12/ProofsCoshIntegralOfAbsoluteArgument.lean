@@ -1,12 +1,12 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule020CoshOfXPowerOverXClosedForm
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules019To020
 import Mathlib.Analysis.Calculus.Deriv.Abs
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_05.Lemmas
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.PowerSubstitution
-import OSR.Toolkit.ElementaryDerivatives
 
 @[expose] public section
 noncomputable section

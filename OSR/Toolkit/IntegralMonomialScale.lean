@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.HeadSemantics
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ConstantFactor
 
