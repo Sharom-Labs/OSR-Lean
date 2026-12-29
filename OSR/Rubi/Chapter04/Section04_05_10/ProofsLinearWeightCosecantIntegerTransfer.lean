@@ -48,7 +48,7 @@ theorem rubi04_05_10Rule012LinearPowerTimesPowerOfLinearInCscRewritingAtAnyCofac
   have z2 : ∀ x, I.sin (e + f * x) ≠ 0 → I.sin (e + f * x) ≠ 0 := by
     intro x s0
     exact s0
-  have e1 : ∀ x, I.sin (e + f * x) ≠ 0 → 
+  have e1 : ∀ x, I.sin (e + f * x) ≠ 0 →
       b + a * I.sin (e + f * x) = (a + b * I.fn .csc (e + f * x)) * I.sin (e + f * x) := by
     intro x s0
     simp only [fc.csc_eq]
