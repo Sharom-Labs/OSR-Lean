@@ -33,6 +33,28 @@ class DirectedSampling(unittest.TestCase):
         self.assertEqual(env['c'], mp.mpf('4.5'))
         self.assertTrue(holds(condition, env, True, {}))
 
+    def test_constructs_integer_square_root_and_denominator_region(self):
+        a = ('var', 'a')
+        root = ('int', ('app2', 'root', ('app2', 'sub', a, ('int', 1)), ('int', 2)))
+        denominator = ('gt', ('head', 'rubi1#Denominator', (a,)), ('int', 3))
+        seed = Sample({'a': '2/3'}, {}, '0')
+        for c, offset in ((root, 6), (denominator, -1)):
+            with self.subTest(condition=c):
+                env = assignment({}, seed, [(Projection(c, 'a', 0, offset),)], True)
+                self.assertTrue(holds(c, env, True, {}))
+
+    def test_constancy_chart_uses_other_concrete_functions(self):
+        x = ('var', 'x')
+        u, v, w = [('fn', name, (x,)) for name in ('u', 'v', 'w')]
+        diff = ('bind', 'calculus1#diff', 'x', (w,), (x,))
+        den = ('app2', 'mul', v, diff)
+        c = ('pred', 'audit#RationalConstant', 'x', [('app2', 'div', u, den)], [])
+        seed = {'u': Function('x', x), 'v': Function('x', ('int', 3)),
+                'w': Function('x', ('pow', x, ('int', 3)))}
+        fs = function_charts(dict(x='x', conditions=[c]), seed, 2)
+        self.assertTrue(holds(c, {}, True, fs))
+        self.assertEqual(value(u, {'x': mp.mpf(2)}, True, fs), 108)
+
     def test_coupled_equalities_try_another_parameter_instead_of_undoing_a_constraint(self):
         a, b = ('var', 'a'), ('var', 'b')
         same, fixed = ('eq', a, b), ('eq', b, ('int', 2))

@@ -26,7 +26,9 @@ def inst(e, fs, stack=frozenset(), total_vars=frozenset()):
         if isinstance(f, Function):
             if len(args) != 1:
                 raise Unsupported(f'non-unary function sample {name}')
-            body = substitute(inst(f.body, fs, stack | {name}, total_vars), f.x, args[0])
+            body = inst(f.body, fs, stack | {name}, total_vars)
+            if args[0] != ('var', f.x):
+                body = substitute(body, f.x, args[0])
         else:
             try:
                 q = Fraction(f)

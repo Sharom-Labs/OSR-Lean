@@ -101,10 +101,12 @@ def polynomial_fibres(d, fs, i):
 def project(proj, env, fs, real):
     """Solve an affine or quadratic slice; choose a signed offset for inequalities."""
     c, param = proj.condition, proj.parameter
-    if c[0] == 'eq':
-        for lhs, rhs in (c[1:], c[:0:-1]):
+    expr = difference(c)
+    target = mp.mpf(proj.offset) / 2 if c[0] in ('gt', 'ne', 'int', 'nint') else 0
+    if c[0] in ('eq', 'ge', 'gt'):
+        for lhs, rhs in (c[1:], c[:0:-1]) if c[0] == 'eq' else (c[1:],):
             if freeze(lhs) == ('head', 'rubi1#Denominator', (('var', param),)) and rhs[0] == 'int':
-                denominator = rhs[1]
+                denominator = rhs[1] + (0 if c[0] == 'eq' else proj.route + int(c[0] == 'gt'))
                 if not 1 <= denominator <= 1000:
                     return False
                 # Every congruent numerator is coprime to the chosen denominator.
@@ -113,14 +115,19 @@ def project(proj, env, fs, real):
                 if IRRATIONAL in env:
                     env[IRRATIONAL] -= {param}
                 return True
-    expr = fold_coefficients(inst(difference(c), fs, total_vars=variables(c) | {
+    if c[0] in ('int', 'nint') and freeze(expr)[:2] == ('app2', 'root'):
+        radicand, index = expr[2:]
+        if index[0] == 'int' and 1 <= index[1] <= 8 and target > 0:
+            # Build a positive root of the desired order rather than trying
+            # mostly nonsquare radicands. Check the actual written root below.
+            expr, target = radicand, target ** index[1]
+    expr = fold_coefficients(inst(expr, fs, total_vars=variables(c) | {
         e[2] for e in walk(c) if e[0] == 'bind'}))
     p = polynomial(expr, param, env, real)
     if p is None or not 2 <= len(p) <= 3:
         return False
     if any(not mp.isfinite(z) for z in p) or near(p[-1]):
         return False
-    target = mp.mpf(proj.offset) / 2 if c[0] in ('gt', 'ne', 'int', 'nint') else 0
     if len(p) == 2:
         a, b = p
         candidates = [(target - a) / b]
@@ -164,15 +171,26 @@ def rational_chart_equations(name, a, b, i):
 
 
 def solve_unary_chart(a, b, x, fs):
-    """Solve for one occurrence of f(x) through the four field operations."""
+    """Isolate one function value, holding the other concrete functions fixed."""
     at_x = ('var', x)
-    terms = [e for e in walk(a) if e[0] == 'fn']
-    if len(terms) != 1 or terms[0][2] != (at_x,) or any(e[0] in ('fn','bind') for e in walk(b)):
-        return None
-    target = terms[0]
-    f = target[1]
-    if f not in fs:
-        return None
+    targets = [e for e in walk(a) if e[0] == 'fn' and e[2] == (at_x,) and e[1] in fs]
+    for target in dict.fromkeys(targets):
+        f = target[1]
+        if sum(e[:2] == target[:2] for e in walk((a, b))) != 1:
+            continue
+        if (body := isolate_value(a, b, target)) is None:
+            continue
+        try:
+            # Freeze the other function samples so that assigning a later
+            # chart cannot make this one recursive.
+            body = inst(body, {k: v for k, v in fs.items() if k != f}, total_vars={x})
+        except Unsupported:
+            continue
+        return f, Function(x, body)
+
+
+def isolate_value(a, b, target):
+    """Solve for a syntactically unique occurrence through field operations."""
     while a != target:
         if a[:2] == ('app1', 'neg'):
             a, b = a[2], ('app1', 'neg', b)
@@ -190,7 +208,7 @@ def solve_unary_chart(a, b, x, fs):
             b = (('app2', 'sub', b, u) if op == 'add' else
                  ('app2', 'sub', u, b) if op == 'sub' else
                  ('app2', 'div', b, u) if op == 'mul' else ('app2', 'div', u, b))
-    return f, Function(x, b)
+    return b
 
 
 def function_charts(d, fs, i):
