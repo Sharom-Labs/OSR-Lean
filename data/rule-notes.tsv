@@ -7211,6 +7211,20 @@
 =7210	added: p = -1, RUBI's rule can fail without it
 =7211	range: the statement has NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], NeQ[d, 0], NeQ[m, 0], NeQ[a, 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]) and of the nonzero parameters of its pattern. Keep the original selectors. The constant principal square root is nonzero for every nonzero discriminant over ℂ. A negative discriminant makes the written real residual undefined even on a regular source neighborhood.
 =7212	refutation: The written resultant is zero for d = e = a = 1, b = 3, c = 2, though the source is regular at x = 0.
+=7213	widened: remove the pointwise logarithm-cut exclusion when the exponent of the new coordinate in the Jacobian prefactor is integral. The logarithm is read as a value, not differentiated.
+=7214	Use the positive component of the written CosIntegral argument, rather than a global sign of the shift. The original integrand is unchanged.
+=7215	strengthened: on the real line, use the positive component of the written CosIntegral argument and the interior inverse-function chart.
+=7216	range over ℝ: NeQ[b, 0]. Necessary for the written result: it divides by 2b in the shift and in the integral argument. At a=d=1, b=0, x=1/2 the source has a value, so its domain does not force b≠0.
+=7217	range over ℝ: GtQ[d, 0]. Follows on the written real source domain: the inherited d≠0 and x≠0, together with the domain of Arccos(−1 + d x²), force d x²≥0 and hence d>0. The isolated x=0 for d<0 gives no source neighborhood.
+=7218	range over ℝ: GtQ[Multiply[a, Power[b, -1]], Multiply[-1, Pi]]. Necessary for a nonempty chart of the written result, not implied by the source. The CosIntegral argument is (a/b+arccos(−1+d x²))/2, which cannot be positive if a/b≤−π. At a=−4, b=d=1, x=1/2 the source is defined but this argument is negative.
+=7219	Use the positive component of the written CoshIntegral argument, rather than a global sign of the shift. The original integrand is unchanged.
+=7220	strengthened: on the real line, use the positive component of the written CoshIntegral argument and the interior inverse-function chart.
+=7221	range over ℝ: GtQ[d, 0]. Follows on the written real source domain: the inherited d≠0 and x≠0, together with the domain of Arccosh(1 + d x²), force d x²≥0 and hence d>0. The isolated x=0 for d<0 gives no source neighborhood.
+=7222	For an integral monomial order the scale comes out as a constant power. No cut of the coordinate is required. The original integrand is unchanged.
+=7223	range: restore the release selection tests without changing the integrand or the result. The release matching equations allow proportional radicands, at which the written prefactor divides by zero.
+=7224	range: restore the release selection tests without changing the integrand or the result. The release alternative n = 1 allows m = −2, at which the written prefactor divides by zero.
+=7225	strengthened: When the determinant is nonzero, the rational inverse of the written square-root quotient recovers x. Its Jacobian divides by neither slope nor the quadratic coefficient; the zero-determinant case uses a separate result.
+=7226	strengthened: When the determinant is zero, the square-root quotient is locally constant throughout the source domain. Factor the original weight outside the integral. The nonzero-determinant case uses a separate result.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25478,3 +25492,55 @@ integration.rubi01_02_01_03Rule049LinearPowerTimesLinearTimesQuadraticPowerReduc
 integration.rubi01_02_01_03Rule058LinearPowerTimesLinearTimesQuadraticPowerReductionAsPrinted	=7212	range: the statement has IntegerQ[Add[m, Multiply[2, p], 3]], LtQ[Add[m, Multiply[2, p], 3], 0], NeQ[m, -1], NeQ[e, 0], NeQ[m, 0], NeQ[g, 0], NeQ[b, 0], NeQ[c, 0], and NeQ[p, 0] in place of RUBI's tests (ILtQ[Simplify[Add[m, Multiply[2, p], 3]], 0]; NeQ[m, -1]) and of the nonzero parameters of its pattern. Keep the original selectors. The written reduction divides by the resultant; it vanishes at a shared root even though the source has regular points.
 integration.rubi01_02_01_03Rule109LinearPowerTimesSqrtLinearOverSqrtQuadraticReductionAsPrinted	=7212	range: the statement has IntegerQ[Multiply[2, m]], LeQ[m, -2], NeQ[e, 0], NeQ[g, 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (IntegerQ[Multiply[2, m]]; LeQ[m, -2]) and of the nonzero parameters of its pattern. Keep the original selectors. The written reduction divides by the resultant; it vanishes at a shared root even though the source has regular points.
 integration.rubi01_02_01_03Rule111LinearPowerTimesQuadraticPowerOverLinearExpansionAsPrinted	=7212	range: the statement has Not[IntegerQ[n]], Not[IntegerQ[p]], LtQ[p, -1], GtQ[n, 0], NeQ[g, 0], NeQ[b, 0], NeQ[c, 0], and NeQ[e, 0] in place of RUBI's tests (Not[IntegerQ[n]]; Not[IntegerQ[p]]; LtQ[p, -1]; GtQ[n, 0]) and of the nonzero parameters of its pattern. Keep the original selectors. The written reduction divides by the resultant; it vanishes at a shared root even though the source has regular points.
+integration.rubi01_02_01_01Version4_16Rule002OneOverSqrtQuadraticRewritingAtNonzeroQuadraticCoefficient	widened: retain the discriminant equation and c ≠ 0, but permit the linear or constant coefficient to vanish. The written repeated-root factor is locally constant throughout the domain of the source.
+integration.rubi06_07_08Rule013PowerOfSinhOfLinearInLogOfXPowerSubstitutionAtIntegralJacobianWeight	=7213
+integration.rubi06_07_08Rule014PowerOfCoshOfLinearInLogOfXPowerSubstitutionAtIntegralJacobianWeight	=7213
+integration.rubi06_07_08Rule025XPowerTimesPowerOfSinhOfLinearInLogOfXPowerSubstitutionAtIntegralJacobianWeight	=7213
+integration.rubi06_07_08Rule026XPowerTimesPowerOfCoshOfLinearInLogOfXPowerSubstitutionAtIntegralJacobianWeight	=7213
+integration.rubi06_07_08Rule033PowerOfTanhOfLinearInLogOfXPowerSubstitutionAtIntegralJacobianWeight	=7213
+integration.rubi06_07_08Rule034PowerOfCothOfLinearInLogOfXPowerSubstitutionAtIntegralJacobianWeight	=7213
+integration.rubi06_07_08Rule037XPowerTimesPowerOfTanhOfLinearInLogOfXPowerSubstitutionAtIntegralJacobianWeight	=7213
+integration.rubi06_07_08Rule038XPowerTimesPowerOfCothOfLinearInLogOfXPowerSubstitutionAtIntegralJacobianWeight	=7213
+integration.rubi06_07_08Rule043PowerOfSechOfLinearInLogOfXPowerSubstitutionAtIntegralJacobianWeight	=7213
+integration.rubi06_07_08Rule044PowerOfCschOfLinearInLogOfXPowerSubstitutionAtIntegralJacobianWeight	=7213
+integration.rubi06_07_08Rule049XPowerTimesPowerOfSechOfLinearInLogOfXPowerSubstitutionAtIntegralJacobianWeight	=7213
+integration.rubi06_07_08Rule050XPowerTimesPowerOfCschOfLinearInLogOfXPowerSubstitutionAtIntegralJacobianWeight	=7213
+integration.rubi06_01_12Rule020CoshOfXPowerOverXClosedFormWithAbsoluteArgument	For the real rule, use the absolute argument of CoshIntegral. This agrees on the positive component, and removes only the locally constant imaginary part on the negative component. The integrand and original parameter tests are unchanged.
+integration.rubi08_09Rule033OneOverProductOfXAndLinearInProductLogOfXPowerClosedFormWithAbsoluteArgument	Use the real logarithm of the absolute value of ProductLog. This agrees on its positive component and differs by a locally constant imaginary term on the negative component. Original integrand and conditions are unchanged.
+integration.rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormOnRealCosIntegralChart	=7214	=7215	=7216	=7217	=7218
+integration.rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormOnRealCosIntegralChart	=7214	=7215	=7216	=7217	=7218
+integration.rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedFormOnRealCoshIntegralChart	=7219	=7220	=7216	=7221
+integration.rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormOnRealCoshIntegralChart	=7219	=7220	=7216	=7221
+integration.rubi06_03_11Rule015XPowerTimesPowerOfLinearInTanhOfBinomialRewritingAtIntegralMonomialOrder	=7222
+integration.rubi06_03_11Rule016XPowerTimesPowerOfLinearInCothOfBinomialRewritingAtIntegralMonomialOrder	=7222
+integration.rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAtIntegralMonomialOrder	=7222
+integration.rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAtIntegralMonomialOrder	=7222
+integration.rubi01_02_03_01Version4_16Rule003TrinomialPowerRewritingAtIntegralOrder	At an integral order the double-root cofactor is a constant power of 1/(4c), including across the cut of the linear factor.
+integration.rubi01_02_01_03Rule030TwoLinearPowersTimesQuadraticPowerRewritingAtIntegralProductOrder	For integral p the cofactor is 1, by the linear-times-quadratic polynomial identity. No cut is imposed on the integrand.
+integration.rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewritingAtIntegralDoubledOrder	When 2*p is integral, the cut of the squared quadratic factor is unnecessary. Only the original quadratic base cut is retained.
+integration.rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingAtIntegralOrder	For integral p the normalized split has cofactor a^p. The square root of the discriminant may be on the negative-real axis.
+integration.rubi08_03Rule006XPowerTimesExpIntegralEClosedFormAtReciprocalWeight	For m = -1, use the real Ei representation of the second term, also where its argument comes from the negative real axis.
+integration.rubi08_03Rule006XPowerTimesExpIntegralEClosedFormOffArgumentCut	Off the common argument cut, ExpIntegralE admits both orders without the earlier order compatibility tests.
+integration.rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitutionAtIntegralQuadraticOrder	For integer m and p, the reciprocal substitution uses the transformed quadratic directly, without its discriminant or factored branch cuts.
+integration.rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm	Use log(-x) for the elementary term on the complementary cut chart. The derivative and both residual integrals are unchanged.
+integration.rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionAtIntegralMonomialOrder	Integral monomial order removes the cut of the reciprocal coordinate, leaving the original integrand and residual unchanged.
+integration.rubi08_06Rule021IncompleteGammaOfLinearInLogOfXPowerReductionAtFirstOrder	With p = n = b*d = 1, Gamma simplifies to exp(-a*d)/(c*x). Integrate on the reflected logarithm chart without changing the source.
+integration.rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReductionAtFirstOrder	With m = p = n = b*d = 1, the weighted Gamma integrand is constant, also across the negative axis.
+integration.rubi07_03_03Rule004LinearInArccothOverLinearReductionWithReflectedLogarithms	Reflect both logarithmic arguments when both lie on the opposite cut chart; the source and the logarithmic derivatives are unchanged.
+integration.rubi02_03Rule108PowerOfLinearInExpOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted	=7223
+integration.rubi03_02_03Rule015PowerOfLinearInLogOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted	=7223
+integration.rubi05_01_04Rule019XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReductionAsPrinted	=7224
+integration.rubi05_01_04Rule020XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReductionAsPrinted	=7224
+integration.rubi07_01_04Rule010XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinhReductionAsPrinted	=7224
+integration.rubi07_02_04Rule015XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccoshReductionAsPrinted	=7224
+integration.rubi07_02_04Rule016XPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionAsPrinted	=7224
+integration.rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted	=7223
+integration.rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted	=7223
+integration.rubi02_03Rule108PowerOfLinearInExpOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionWithRationalInverse	=7225
+integration.rubi02_03Rule108PowerOfLinearInExpOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAtStationaryQuotient	=7226
+integration.rubi03_02_03Rule015PowerOfLinearInLogOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionWithRationalInverse	=7225
+integration.rubi03_02_03Rule015PowerOfLinearInLogOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAtStationaryQuotient	=7226
+integration.rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionWithRationalInverse	=7225
+integration.rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionWithRationalInverse	=7225
+integration.rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAtStationaryQuotient	=7226
+integration.rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAtStationaryQuotient	=7226
