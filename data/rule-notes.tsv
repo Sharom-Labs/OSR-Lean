@@ -7193,6 +7193,7 @@
 =7192	strengthened: A nonintegral real source power has a positive product base. Magnitudes split it without requiring either signed factor to be positive. The integrand is unchanged.
 =7193	refutation: At p = -1 the source is regular on a neighborhood, but the written result still divides by p + 1.
 =7194	strengthened: factor only the base of the principal power, retaining the written source and original weight. The nonzero slope permits the quotient without dividing by d.
+=7195	strengthened: when the quartic is a square, use a locally constant branch factor and a rational residual instead of the elliptic primitive. The source is unchanged.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25392,3 +25393,5 @@ integration.rubi04_01_01_02Rule034CosPowerTimesPowerOfLinearInSinReductionAsPrin
 integration.rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithGroupedQuadraticPower	=7194
 integration.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPower	=7194
 integration.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPowerFunctionFactor	strengthened: factor only the base of the principal power and retain the arbitrary function weight; use division by the nonzero slope instead of by d.
+integration.rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAtRepeatedQuartic	=7195
+integration.rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAtRepeatedQuartic	=7195
