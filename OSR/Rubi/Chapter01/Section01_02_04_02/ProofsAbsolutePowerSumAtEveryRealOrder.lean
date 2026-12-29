@@ -2,12 +2,12 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_04_02.StatedAbsoluteValues
-public import OSR.Rubi.Chapter01.Section01_02_04_01.ProofsAbsolutePowerSumAtEveryRealOrder
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRule
 import OSR.Toolkit.RealRootSigns
+import OSR.Toolkit.SignedPowerSum
 
 @[expose] public section
 noncomputable section
