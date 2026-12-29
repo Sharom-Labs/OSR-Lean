@@ -32,6 +32,61 @@ private theorem cardano_resolvent_principal (a b d s : ℂ)
   linear_combination (d ^ 2 * s ^ 2) * h3 + 3 * d ^ 2 * hs
 
 
+/-- Principal Cardano constants give the cubic product, even when the stationary
+square root or cube root lies on its cut. -/
+theorem principal_cardano_product (E : HeadInterpretation ℂ) (env : String → ℂ) (v : ℂ)
+    (hz : (-9 * env "a" * env "d" ^ 2 + ComplexFunctions.sqrt 3 * env "d" *
+      ComplexFunctions.sqrt (4 * env "b" ^ 3 * env "d" + 27 * env "a" ^ 2 * env "d" ^ 2)) ≠ 0) :
+    let value := evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) (Function.update env "x" v)
+    value (cardanoLinear (cardanoPrincipalRoot cardanoSquareRoot)) *
+      value (cardanoQuadratic (cardanoPrincipalRoot cardanoSquareRoot)) = env "d" ^ 2 * value cardanoCubic := by
+  obtain ⟨pr, _, _, sq, _⟩ := root_quadratic_readings_complex E
+  let u := (-9 * env "a" * env "d" ^ 2 + ComplexFunctions.sqrt 3 * env "d" *
+      ComplexFunctions.sqrt (4 * env "b" ^ 3 * env "d" + 27 * env "a" ^ 2 * env "d" ^ 2)) ^ (3 : ℂ)⁻¹
+  have hu : u ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl hz)
+  have hres := cardano_resolvent_principal (env "a") (env "b") (env "d") _
+    (Complex.cpow_ofNat_inv_pow (4 * env "b" ^ 3 * env "d" + 27 * env "a" ^ 2 * env "d" ^ 2) 2)
+  change (u ^ 3) ^ 2 + 18 * env "a" * env "d" ^ 2 * u ^ 3 = _ at hres
+  obtain ⟨_, h2, h3, h12, h18⟩ := cube_roots_of_numerals (InterpretationLaws.complexWithHeads E)
+    (fun n hn => by refine ⟨?_, ?_, ?_⟩ <;> simp [hn])
+  simp only [pr, one_mul] at h2 h3 h12 h18
+  have prod := cardano_factorization h2 h3 h12 h18 hu hres
+  dsimp only
+  simp only [cardanoLinear, cardanoQuadratic, cardanoPrincipalRoot, cardanoCube, cardanoSquareRoot,
+    cardanoDiscriminant, cardanoCubic, cubeRootOfNumeral, evalWithPowers, pr, sq, Complex.cpow_neg_one, Complex.cpow_ofNat,
+    Function.update_apply, String.reduceEq, ite_false, ite_true, Int.cast_ofNat, Int.cast_neg, Int.cast_one,
+    one_mul]
+  exact prod v
+
+set_option maxRecDepth 1024 in
+/-- The constant cube root occurs in denominators, but its base need not avoid its cut. -/
+theorem principal_cardano_factors_defined (E : HeadInterpretation ℂ) (env : String → ℂ) (v : ℂ)
+    (hz : (-9 * env "a" * env "d" ^ 2 + ComplexFunctions.sqrt 3 * env "d" *
+      ComplexFunctions.sqrt (4 * env "b" ^ 3 * env "d" + 27 * env "a" ^ 2 * env "d" ^ 2)) ≠ 0) :
+    let D := HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) .complex ["x"] (Function.update env "x" v)
+    D (cardanoLinear (cardanoPrincipalRoot cardanoSquareRoot)) ∧
+      D (cardanoQuadratic (cardanoPrincipalRoot cardanoSquareRoot)) := by
+  obtain ⟨pr, _, ti, sq, _⟩ := root_quadratic_readings_complex E
+  let u := (-9 * env "a" * env "d" ^ 2 + ComplexFunctions.sqrt 3 * env "d" *
+      ComplexFunctions.sqrt (4 * env "b" ^ 3 * env "d" + 27 * env "a" ^ 2 * env "d" ^ 2)) ^ (3 : ℂ)⁻¹
+  have hu : u ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl hz)
+  have h2n : (2 : ℂ) ^ (3 : ℂ)⁻¹ ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (by norm_num))
+  have h3n : (3 : ℂ) ^ (3 : ℂ)⁻¹ ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (by norm_num))
+  have h12n : (12 : ℂ) ^ (3 : ℂ)⁻¹ ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (by norm_num))
+  have h18n : (18 : ℂ) ^ (3 : ℂ)⁻¹ ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (by norm_num))
+  simp (config := {decide := true}) only [cardanoLinear, cardanoQuadratic, cardanoPrincipalRoot, cardanoCube,
+    cardanoSquareRoot, cardanoDiscriminant, cubeRootOfNumeral, HasValueOffCuts, Expr.variesWith, Expr.varList,
+    List.any_cons, List.any_nil, Expr.closed, PrincipalDomain.complex, evalWithPowers, pr, sq, ti,
+    Complex.cpow_neg_one, Complex.cpow_ofNat, Int.cast_ofNat, Int.cast_neg, Int.cast_one, intValue?_eq_some_iff,
+    exists_int_eq_neg_one_iff, exists_int_eq_two_iff, exists_int_eq_three_iff, Function.update_apply,
+    String.reduceEq, ite_false, ite_true, one_mul, true_and, and_true, false_and, false_or, true_or]
+  have hu' := hu
+  dsimp [u] at hu'
+  simp only [neg_mul] at hz hu'
+  simp [hz, hu', h2n, h3n, h12n, h18n]
+
 set_option maxRecDepth 1024 in
 theorem rubi01_03_01Rule015UnsplitCardanoFactorsOnPrincipalConstants_holds_complex :
     rubi01_03_01Rule015UnsplitCardanoFactorsOnPrincipalConstants.HoldsForAllExponentsWithHeads
@@ -63,45 +118,23 @@ theorem rubi01_03_01Rule015UnsplitCardanoFactorsOnPrincipalConstants_holds_compl
     rcases hc.2 with ⟨n, hn, _⟩ | h
     · exact (inv_three_ne_int n (by simpa using hn)).elim
     · simpa only [neg_mul] using h
-  let u := (-9 * env "a" * env "d" ^ 2 + ComplexFunctions.sqrt 3 * env "d" *
-      ComplexFunctions.sqrt (4 * env "b" ^ 3 * env "d" + 27 * env "a" ^ 2 * env "d" ^ 2)) ^ (3 : ℂ)⁻¹
-  have hu : u ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl hz)
-  have hres := cardano_resolvent_principal (env "a") (env "b") (env "d") _
-    (Complex.cpow_ofNat_inv_pow (4 * env "b" ^ 3 * env "d" + 27 * env "a" ^ 2 * env "d" ^ 2) 2)
-  change (u ^ 3) ^ 2 + 18 * env "a" * env "d" ^ 2 * u ^ 3 = _ at hres
-  obtain ⟨_, h2, h3, h12, h18⟩ := cube_roots_of_numerals (InterpretationLaws.complexWithHeads E)
-    (fun n hn => by refine ⟨?_, ?_, ?_⟩ <;> simp [hn])
-  simp only [pr, one_mul] at h2 h3 h12 h18
-  have prod := cardano_factorization h2 h3 h12 h18 hu hres
-  have h2n : (2 : ℂ) ^ (3 : ℂ)⁻¹ ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (by norm_num))
-  have h3n : (3 : ℂ) ^ (3 : ℂ)⁻¹ ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (by norm_num))
-  have h12n : (12 : ℂ) ^ (3 : ℂ)⁻¹ ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (by norm_num))
-  have h18n : (18 : ℂ) ^ (3 : ℂ)⁻¹ ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (by norm_num))
   have base (v : ℂ) : evalWithPowers _ (PowerExtension.complexWithHeads E) (Function.update env "x" v)
       (.app2 .mul (.pow (.pow (.var "d") (.int 2)) (.int (-1)))
         (.app2 .mul (cardanoLinear (cardanoPrincipalRoot cardanoSquareRoot))
           (cardanoQuadratic (cardanoPrincipalRoot cardanoSquareRoot)))) = env "a" + env "b" * v + env "d" * v ^ 3 := by
-    simp only [cardanoLinear, cardanoQuadratic, cardanoPrincipalRoot, cardanoCube, cardanoSquareRoot,
-      cardanoDiscriminant, cubeRootOfNumeral, evalWithPowers, pr, sq, Complex.cpow_neg_one, Complex.cpow_ofNat,
-      Function.update_apply, String.reduceEq, ite_false, ite_true, Int.cast_ofNat, Int.cast_neg, Int.cast_one,
-      one_mul]
-    rw [prod]
-    rw [← mul_assoc, inv_mul_cancel₀ (pow_ne_zero 2 hd), one_mul]
+    simp only [evalWithPowers, pr, Complex.cpow_neg_one, Complex.cpow_ofNat, Int.cast_ofNat, Int.cast_neg,
+      Int.cast_one, Function.update_apply, String.reduceEq, ite_false]
+    rw [principal_cardano_product E env v hz, ← mul_assoc, inv_mul_cancel₀ (pow_ne_zero 2 hd), one_mul]
+    simp only [cardanoCubic, evalWithPowers, pr, Complex.cpow_ofNat, Int.cast_ofNat, Function.update_apply,
+      String.reduceEq, ite_false, ite_true]
   refine ⟨hF.mono fun v hv => ?_, ?_⟩
   · simp (config := {decide := true}) only [unsplitCardano, HasValueOffCuts, Expr.variesWith, Expr.varList,
       List.any_cons, List.any_nil, Expr.closed, base, true_and, and_true, false_or, false_and]
     refine ⟨?_, ?_, ?_⟩
     · exact hv.1
-    · simp (config := {decide := true}) only [cardanoLinear, cardanoQuadratic, cardanoPrincipalRoot, cardanoCube,
-        cardanoSquareRoot, cardanoDiscriminant, cubeRootOfNumeral, HasValueOffCuts, Expr.variesWith, Expr.varList,
-        List.any_cons, List.any_nil, Expr.closed, PrincipalDomain.complex, evalWithPowers, pr, sq, ti,
-        Complex.cpow_neg_one, Complex.cpow_ofNat, Int.cast_ofNat, Int.cast_neg, Int.cast_one, intValue?_eq_some_iff,
-        exists_int_eq_neg_one_iff, exists_int_eq_two_iff, exists_int_eq_three_iff, Function.update_apply,
-        String.reduceEq, ite_false, ite_true, one_mul, true_and, and_true, false_and, false_or, true_or]
-      have hu' := hu
-      dsimp [u] at hu'
-      simp only [neg_mul] at hz hu'
-      simp [hz, hu', hd, h2n, h3n, h12n, h18n]
+    · refine ⟨?_, principal_cardano_factors_defined E env v hz⟩
+      simp (config := {decide := true}) [evalWithPowers, pr, ti, Complex.cpow_ofNat,
+        intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, PrincipalDomain.complex, hd]
     · have hv' := hv.2.2.2.resolve_left (by simp [Expr.closed])
       change (PowerExtension.complexWithHeads E).powDefined
         (evalWithPowers _ (PowerExtension.complexWithHeads E) (Function.update env "x" v) cardanoCubic) (env "p") at hv'
@@ -123,6 +156,17 @@ theorem rubi01_03_01Rule015UnsplitCardanoFactorsOnPrincipalConstants_holds_compl
       simp only [evalWithPowers, pr, Complex.cpow_ofNat, Function.update_apply, String.reduceEq,
         ite_false, ite_true, Int.cast_ofNat, cardanoWeight]
 
+/-- The Cardano base is nonzero even when the discriminant is `-81`. -/
+theorem principal_cardano_sample_base_nonzero :
+    (-9 : ℂ) + ComplexFunctions.sqrt 3 * ComplexFunctions.sqrt (-81) ≠ 0 := by
+  have h3 : ComplexFunctions.sqrt (3 : ℂ) ^ 2 = 3 := Complex.cpow_ofNat_inv_pow _ 2
+  have h81 : ComplexFunctions.sqrt (-81 : ℂ) ^ 2 = -81 := Complex.cpow_ofNat_inv_pow _ 2
+  intro h
+  have hh := congrArg (· ^ (2 : ℕ)) (show ComplexFunctions.sqrt (3 : ℂ) * ComplexFunctions.sqrt (-81) = 9 by
+    linear_combination h)
+  rw [mul_pow, h3, h81] at hh
+  norm_num at hh
+
 /-- The written discriminant is `-81` at `a=d=1`, `b=-3`. The cubic and the affine weight
 are positive at `x=2`, while the principal cube-root base has nonzero imaginary part. -/
 theorem rubi01_03_01Rule015UnsplitCardanoFactorsOnPrincipalConstants_instance_complex (E : HeadInterpretation ℂ) :
@@ -133,14 +177,7 @@ theorem rubi01_03_01Rule015UnsplitCardanoFactorsOnPrincipalConstants_instance_co
     (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues I P .complex env c) ∧
       ∀ᶠ v in 𝓝 (2 : ℂ), HasValueOffCuts I P .complex r.varyingVariables (Function.update env r.x v) r.body := by
   obtain ⟨pr, pn, ti, sq, sr, _⟩ := root_quadratic_readings_complex E
-  have h3 : ComplexFunctions.sqrt (3 : ℂ) ^ 2 = 3 := Complex.cpow_ofNat_inv_pow _ 2
-  have h81 : ComplexFunctions.sqrt (-81 : ℂ) ^ 2 = -81 := Complex.cpow_ofNat_inv_pow _ 2
-  have hz : (-9 : ℂ) + ComplexFunctions.sqrt 3 * ComplexFunctions.sqrt (-81) ≠ 0 := by
-    intro h
-    have hh := congrArg (· ^ (2 : ℕ)) (show ComplexFunctions.sqrt (3 : ℂ) * ComplexFunctions.sqrt (-81) = 9 by
-      linear_combination h)
-    rw [mul_pow, h3, h81] at hh
-    norm_num at hh
+  have hz := principal_cardano_sample_base_nonzero
   refine ⟨?_, ?_⟩
   · simp only [rubi01_03_01Rule015UnsplitCardanoFactorsOnPrincipalConstants,
       rubi01_03_01Rule015UnsplitCardanoFactors, List.mem_cons, List.mem_nil_iff, or_false, forall_eq_or_imp, forall_eq]
