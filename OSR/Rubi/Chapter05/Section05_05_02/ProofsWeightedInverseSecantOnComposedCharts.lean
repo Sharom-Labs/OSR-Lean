@@ -1,8 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_05_02.ProofsInverseSecantOnComposedCharts
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter05.Section05_05_02.StatedRules019To022
+public import OSR.Toolkit.ComposedReductionSlopes
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter05.Section05_05_02.ProofsInverseSecantOnComposedCharts
 
 @[expose] public section
 noncomputable section
@@ -15,69 +18,7 @@ the integer-power derivative binder. -/
 
 namespace OSR.Rubi
 
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology Section05_05_02
-
-namespace Section05_05_02
-
-abbrev base : Expr := .app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))
-abbrev up : Expr := .app2 .add (.var "m") (.int 1)
-abbrev scale : Expr := .app2 .mul (.var "d") up
-abbrev weight : Expr := .pow base (.var "m")
-abbrev raisedWeight : Expr := .pow base up
-abbrev recipScale : Expr := .pow scale (.int (-1))
-abbrev weightedResult (V : Expr) : Expr := .app2 .mul (.app2 .mul raisedWeight V) recipScale
-abbrev weightedSlope (V C J : Expr) : Expr :=
-  .app2 .add (weightedResult (diffX V)) (.app2 .mul C J)
-
-private theorem holds_weighted_on_slopes {𝕜 : Type} [NontriviallyNormedField 𝕜]
-    {I : FieldInterpretation 𝕜} {P : PowerExtension I} {V C J : Expr} {cs : List Condition}
-    (K : PowerDerivativeLaws I P) (rd : DerivativeHeadHasItsMeaning I) (rw : ReadsRewrites I)
-    (ha : zeroOnSource (.app2 .mul weight V) (weightedSlope V C J) ∈ cs)
-    (hc : zeroOnSource (.app2 .mul weight V) (diffX C) ∈ cs)
-    (hm : .ne up (.int 0) ∈ cs) (hd : .ne (.var "d") (.int 0) ∈ cs)
-    (hlV : hasOnlyIntegerLiteralExponents V = true) (hlC : hasOnlyIntegerLiteralExponents C = true)
-    (hnA : "I1" ∉ (weightedResult V).varList) (hnC : "I1" ∉ C.varList) :
-    ReductionHoldsForAllExponents I P "x" cs (.app2 .mul weight V)
-      (.app2 .add (weightedResult V) (.app2 .mul C (.var "I1"))) [("I1", J)] := by
-  refine reduction_of_derivative_data hnA hnC fun env hcs t hF => ?_
-  let e := Function.update env "x"
-  let val v := evalWithPowers I P (e v)
-  have hA := zero_on_source rw (hcs _ ha) hF
-  have hC := zero_on_source rw (hcs _ hc) hF
-  have hJ : ∀ᶠ v in 𝓝 t, DefinedWithPowers I P (e v) J := hA.mono fun _ h => h.1.2.2
-  have hAt := hA.self_of_nhds
-  have hCt := hC.self_of_nhds
-  obtain ⟨dV, sV⟩ := read_slope K hlV rd hAt.1.1.1.2 rfl
-  obtain ⟨dC, sC⟩ := read_slope K hlC rd hCt.1 hCt.2
-  have dA : ∀ᶠ v in 𝓝 t, DefinedWithPowers I P (e v) (weightedResult V) :=
-    hA.mp (dV.mono fun v hV h => ⟨⟨h.1.1.1.1, hV⟩, h.1.1.2⟩)
-  refine ⟨hJ, dA, dC, ?_, sC⟩
-  have hM : env "m" + 1 ≠ 0 := by simpa [up, ConditionHoldsWithPowers, evalWithPowers] using (hcs _ hm).2.2
-  have hD : env "d" ≠ 0 := by simpa [ConditionHoldsWithPowers, evalWithPowers] using (hcs _ hd).2.2
-  have hS := mul_ne_zero hD hM
-  let U (v : 𝕜) := env "c" + env "d" * v
-  have hU : HasDerivAt U (env "d") t := by simpa [U] using ((hasDerivAt_id' t).const_mul (env "d")).const_add (env "c")
-  have hP : P.powDefined (U t) (env "m" + 1) := by
-    simpa [U, raisedWeight, up, base, e, DefinedWithPowers, evalWithPowers] using hAt.1.1.1.1.2.2
-  have dW : HasDerivAt (fun v => P.pow (U v) (env "m" + 1))
-      ((env "m" + 1) * P.pow (U t) (env "m") * env "d") t := by
-    simpa only [Function.comp_def, add_sub_cancel_right] using (K.deriv _ _ hP).comp t hU
-  have slope : P.pow (U t) (env "m" + 1) * val t (diffX V) * (env "d" * (env "m" + 1))⁻¹ +
-      val t C * val t J = 0 := by
-    simpa [weightedSlope, weightedResult, raisedWeight, recipScale, scale, up, base, U, val, e, evalWithPowers,
-      K.pow_neg_one] using hAt.2
-  refine (((dW.fun_mul sV).mul_const (env "d" * (env "m" + 1))⁻¹).congr_deriv ?_).congr_of_eventuallyEq
-    (.of_forall fun v => ?_)
-  · change (((env "m" + 1) * P.pow (U t) (env "m") * env "d") * val t V +
-      P.pow (U t) (env "m" + 1) * val t (diffX V)) * (env "d" * (env "m" + 1))⁻¹ =
-      P.pow (U t) (env "m") * val t V - val t C * val t J
-    have eq₁ : ((env "m" + 1) * P.pow (U t) (env "m") * env "d") * val t V *
-        (env "d" * (env "m" + 1))⁻¹ = P.pow (U t) (env "m") * val t V := by field_simp
-    rw [add_mul, eq₁, eq_neg_of_add_eq_zero_left slope, sub_eq_add_neg]
-  · change evalWithPowers I P (e v) raisedWeight * val v V * evalWithPowers I P (e v) recipScale = _
-    simp [raisedWeight, up, base, recipScale, scale, U, e, val, evalWithPowers, K.pow_neg_one]
-
-end Section05_05_02
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology Section05_05_02 OSR.Toolkit.ComposedReductionSlopes
 
 /-- The weighted reduction uses the composed angle and keeps its literal residual divisor. -/
 def rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionOnComposedChart : CalculusRule :=

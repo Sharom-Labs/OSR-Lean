@@ -7146,6 +7146,9 @@
 =7145	added over ℂ: rewrites(0 u(x) ln(v(x)) ln(w(x)), ['Multiply', ['Log', ['v', 'x']], ['Log', ['w', 'x']]]' - (ln(w(x)) ['v', 'x']'/v(x) + ln(v(x)) ['w', 'x']'/w(x))), RUBI's rule can be wrong without it
 =7146	strengthened: The literal explicit term and residual coefficient need only have their printed slopes on the source. This allows locally constant u(x)=2 over either field; the written residual and both reciprocals still need a value.
 =7147	strengthened: The written slope uses the composed affine function of the inverse angle. It is tested only on the literal source and retains every term of the residual, including the reciprocal root. The coefficient of the residual primitive must have derivative zero.
+=7148	strengthened: Require the displayed slope on the source, including the literal residual domain. A locally constant argument is allowed where its written heads and denominators have values.
+=7149	strengthened: The affine angle needs the written weighted slope on the source. The affine power is differentiated with the exponent extension; no nonconstancy condition is needed.
+=7150	strengthened: The explicit product, rather than each inverse function or logarithm separately, must have the written slope where the source is defined. The guard retains both residual domains.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25141,3 +25144,33 @@ integration.rubi05_05_02UnreleasedRule023FunctionTimesLinearInArcsecOfFunctionBy
 integration.rubi05_05_02UnreleasedRule024FunctionTimesLinearInArccscOfFunctionByPartsOnComposedChart	=7147
 integration.rubi05_05_02Rule021LinearPowerTimesLinearInArcsecOfFunctionReductionOnComposedChart	=7147
 integration.rubi05_05_02Rule022LinearPowerTimesLinearInArccscOfFunctionReductionOnComposedChart	=7147
+integration.rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart	=7148
+integration.rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart	=7148
+integration.rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart	=7148
+integration.rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart	=7148
+integration.rubi05_01_06Rule038ArcsinOfFunctionReductionOnComposedChart	=7148
+integration.rubi05_01_06Rule039ArccosOfFunctionReductionOnComposedChart	=7148
+integration.rubi05_01_06Rule040LinearPowerTimesLinearInArcsinOfFunctionReductionOnComposedChart	=7149
+integration.rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart	=7149
+integration.rubi05_03_07Rule073FunctionTimesLinearInArctanOfFunctionByPartsOnComposedChart	=7148
+integration.rubi05_03_07Rule074FunctionTimesLinearInArccotOfFunctionByPartsOnComposedChart	=7148
+integration.rubi05_03_07UnreleasedRule076FunctionTimesLinearInArctanOfFunctionByPartsOnComposedChart	=7148
+integration.rubi05_03_07UnreleasedRule077FunctionTimesLinearInArccotOfFunctionByPartsOnComposedChart	=7148
+integration.rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposedChart	=7150
+integration.rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposedChart	=7150
+integration.rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7150
+integration.rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7150
+integration.rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7150
+integration.rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart	=7150
+integration.rubi05_03_07Rule069ArctanOfFunctionReductionOnComposedChart	=7148
+integration.rubi05_03_07Rule070ArccotOfFunctionReductionOnComposedChart	=7148
+integration.rubi05_03_07Rule071LinearPowerTimesLinearInArctanOfFunctionReductionOnComposedChart	=7149
+integration.rubi05_03_07Rule072LinearPowerTimesLinearInArccotOfFunctionReductionOnComposedChart	=7149
+integration.rubi07_05_02Rule037FunctionTimesLinearInArcsechOfFunctionByPartsOnComposedChart	=7148
+integration.rubi07_05_02Rule038FunctionTimesLinearInArccschOfFunctionByPartsOnComposedChart	=7148
+integration.rubi07_05_02UnreleasedRule035FunctionTimesLinearInArcsechOfFunctionByPartsOnComposedChart	=7148
+integration.rubi07_05_02UnreleasedRule036FunctionTimesLinearInArccschOfFunctionByPartsOnComposedChart	=7148
+integration.rubi07_05_02Rule033ArcsechOfFunctionReductionOnComposedChart	=7148
+integration.rubi07_05_02Rule034ArccschOfFunctionReductionOnComposedChart	=7148
+integration.rubi07_05_02Rule035LinearPowerTimesLinearInArcsechOfFunctionReductionOnComposedChart	=7149
+integration.rubi07_05_02Rule036LinearPowerTimesLinearInArccschOfFunctionReductionOnComposedChart	=7149
