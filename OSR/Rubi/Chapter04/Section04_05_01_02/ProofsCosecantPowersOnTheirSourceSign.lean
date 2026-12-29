@@ -1,11 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.Comparison
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.FractionalPower.WithExt
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 public import OSR.Toolkit.RealPowers
+import OSR.FractionalPower.WithExt
 import OSR.Toolkit.WeightedIntegral
 
 @[expose] public section
