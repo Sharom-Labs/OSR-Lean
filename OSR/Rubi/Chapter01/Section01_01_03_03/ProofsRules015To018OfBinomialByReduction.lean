@@ -6,6 +6,7 @@ public import OSR.Toolkit.BinomialRuleCopies
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsAtExponentMinusOne -- shake: keep (export discovers the refutations here)
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.WeakerConditions
 

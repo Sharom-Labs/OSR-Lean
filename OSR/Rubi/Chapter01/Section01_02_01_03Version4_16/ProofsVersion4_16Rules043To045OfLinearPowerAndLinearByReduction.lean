@@ -7,6 +7,7 @@ import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.UndefinedWrittenResult
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
@@ -282,6 +283,61 @@ theorem rubi01_02_01_03Version4_16Rule044LinearPowerTimesLinearTimesQuadraticPow
 theorem rubi01_02_01_03Version4_16Rule044LinearPowerTimesLinearTimesQuadraticPowerReductionNondegenerate_holds_complex : rubi01_02_01_03Version4_16Rule044LinearPowerTimesLinearTimesQuadraticPowerReductionNondegenerate.HoldsForAllExponents
   .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_03Version4_16Rule044LinearPowerTimesLinearTimesQuadraticPowerReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.FractionalPower.RealCounterexample Filter Topology
+
+local macro "complex_result_domain" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
+  `(tactic| norm_num [$ts,*, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
+    Function.update, evalWithPowers, FieldInterpretation.complex, ComplexFunctions.sqrt,
+    intValue?_eq_some_iff, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+    CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex,
+    assignmentWithIntegralValues])
+
+/-- The literal term is undefined at `1` with `p = -1`, although the source is regular. -/
+theorem rubi01_02_01_03Version4_16Rule044LinearPowerTimesLinearTimesQuadraticPowerReduction_not_holds_complex :
+    ¬ rubi01_02_01_03Version4_16Rule044LinearPowerTimesLinearTimesQuadraticPowerReduction.HoldsForAllExponents .complex := by
+  let r := rubi01_02_01_03Version4_16Rule044LinearPowerTimesLinearTimesQuadraticPowerReduction
+  let env : String → ℂ := fun s => if s = "p" ∨ s = "m" then -1 else 1
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ env (1 : ℂ) ?_ ?_ ?_
+  · intro i hi
+    simp [r, rubi01_02_01_03Version4_16Rule044LinearPowerTimesLinearTimesQuadraticPowerReduction] at hi
+    subst i; rfl
+  · complex_result_domain [r, rubi01_02_01_03Version4_16Rule044LinearPowerTimesLinearTimesQuadraticPowerReduction, env]
+  · have hQ : ∀ᶠ v : ℂ in 𝓝 1, 1 + v + v ^ 2 ∈ Complex.slitPlane :=
+      (show ContinuousAt (fun v : ℂ => 1 + v + v ^ 2) 1 by fun_prop).eventually
+        (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+    have hL : ∀ᶠ v : ℂ in 𝓝 1, 1 + v ∈ Complex.slitPlane :=
+      (show ContinuousAt (fun v : ℂ => 1 + v) 1 by fun_prop).eventually
+        (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+    filter_upwards [hQ, hL] with v hQ hL
+    complex_result_domain [r, rubi01_02_01_03Version4_16Rule044LinearPowerTimesLinearTimesQuadraticPowerReduction, env, hQ, hL, Complex.slitPlane_ne_zero hQ, Complex.slitPlane_ne_zero hL]
+  · intro Φ
+    complex_result_domain [r, rubi01_02_01_03Version4_16Rule044LinearPowerTimesLinearTimesQuadraticPowerReduction, env]
+
+/-- The literal term is undefined at `1` with `p = -1`, although the source is regular. -/
+theorem rubi01_02_01_03Version4_16Rule045LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_not_holds_complex :
+    ¬ rubi01_02_01_03Version4_16Rule045LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction.HoldsForAllExponents .complex := by
+  let r := rubi01_02_01_03Version4_16Rule045LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction
+  let env : String → ℂ := fun s => if s = "p" ∨ s = "m" then -1 else if s = "a" then 2 else 1
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ env (1 : ℂ) ?_ ?_ ?_
+  · intro i hi
+    simp [r, rubi01_02_01_03Version4_16Rule045LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction] at hi
+    subst i; rfl
+  · complex_result_domain [r, rubi01_02_01_03Version4_16Rule045LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction, env]
+  · have hQ : ∀ᶠ v : ℂ in 𝓝 1, 2 + v ^ 2 ∈ Complex.slitPlane :=
+      (show ContinuousAt (fun v : ℂ => 2 + v ^ 2) 1 by fun_prop).eventually
+        (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+    have hL : ∀ᶠ v : ℂ in 𝓝 1, 1 + v ∈ Complex.slitPlane :=
+      (show ContinuousAt (fun v : ℂ => 1 + v) 1 by fun_prop).eventually
+        (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+    filter_upwards [hQ, hL] with v hQ hL
+    complex_result_domain [r, rubi01_02_01_03Version4_16Rule045LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction, env, hQ, hL, Complex.slitPlane_ne_zero hQ, Complex.slitPlane_ne_zero hL]
+  · intro Φ
+    complex_result_domain [r, rubi01_02_01_03Version4_16Rule045LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction, env]
 
 end
 

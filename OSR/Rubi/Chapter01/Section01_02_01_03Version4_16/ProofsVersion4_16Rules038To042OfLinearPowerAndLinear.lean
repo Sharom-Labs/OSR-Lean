@@ -4,7 +4,9 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules027To054OfLinear
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 noncomputable section
@@ -257,6 +259,89 @@ theorem rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBin
 theorem rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormNondegenerate_holds_complex : rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormNondegenerate.HoldsForAllExponents
   .complex := .of_off_all_cuts (by decide) <|
   rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+end
+
+/-! ## Refutations at exponent minus one -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.FractionalPower.RealCounterexample Filter Topology
+
+local macro "complex_result_domain" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
+  `(tactic| norm_num [$ts,*, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
+    Function.update, evalWithPowers, FieldInterpretation.complex, ComplexFunctions.sqrt,
+    intValue?_eq_some_iff, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+    CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex,
+    assignmentWithIntegralValues])
+
+/-- The literal term is undefined at `1` with `p = -1`, although the source is regular. -/
+theorem rubi01_02_01_03Version4_16Rule040LinearPowerTimesLinearTimesQuadraticPowerClosedForm_not_holds_real :
+    ¬ rubi01_02_01_03Version4_16Rule040LinearPowerTimesLinearTimesQuadraticPowerClosedForm.HoldsForAllExponents .real := by
+  let r := rubi01_02_01_03Version4_16Rule040LinearPowerTimesLinearTimesQuadraticPowerClosedForm
+  let env : String → ℝ := fun s => if s = "p" then -1 else if s = "m" then -1 else if s = "d" then 2 else if s = "a" then 3 else if s = "b" then 2 else if s = "f" then -1 else 1
+  refine not_holdsOnDomain_of_closed_form_undefined (r := r) rfl env (1 : ℝ) ?_ ?_ ?_
+  · real_defined [r, rubi01_02_01_03Version4_16Rule040LinearPowerTimesLinearTimesQuadraticPowerClosedForm, env]
+  · have hQ : ∀ᶠ v : ℝ in 𝓝 1, 0 < 3 + 2 * v + v ^ 2 :=
+      (show ContinuousAt (fun v : ℝ => 3 + 2 * v + v ^ 2) 1 by fun_prop).eventually
+        (lt_mem_nhds (by norm_num))
+    have hL : ∀ᶠ v : ℝ in 𝓝 1, 0 < 2 + v :=
+      (show ContinuousAt (fun v : ℝ => 2 + v) 1 by fun_prop).eventually
+        (lt_mem_nhds (by norm_num))
+    filter_upwards [hQ, hL] with v hQ hL
+    real_defined [r, rubi01_02_01_03Version4_16Rule040LinearPowerTimesLinearTimesQuadraticPowerClosedForm, env, hQ, hL, hQ.ne', hL.ne']
+  · real_defined [r, rubi01_02_01_03Version4_16Rule040LinearPowerTimesLinearTimesQuadraticPowerClosedForm, env]
+
+/-- The literal term is undefined at `1` with `p = -1`, although the source is regular. -/
+theorem rubi01_02_01_03Version4_16Rule040LinearPowerTimesLinearTimesQuadraticPowerClosedForm_not_holds_complex :
+    ¬ rubi01_02_01_03Version4_16Rule040LinearPowerTimesLinearTimesQuadraticPowerClosedForm.HoldsForAllExponents .complex := by
+  let r := rubi01_02_01_03Version4_16Rule040LinearPowerTimesLinearTimesQuadraticPowerClosedForm
+  let env : String → ℂ := fun s => if s = "p" then -1 else if s = "m" then -1 else if s = "d" then 2 else if s = "a" then 3 else if s = "b" then 2 else if s = "f" then -1 else 1
+  refine not_holdsOnDomain_of_closed_form_undefined (r := r) rfl env (1 : ℂ) ?_ ?_ ?_
+  · complex_result_domain [r, rubi01_02_01_03Version4_16Rule040LinearPowerTimesLinearTimesQuadraticPowerClosedForm, env]
+  · have hQ : ∀ᶠ v : ℂ in 𝓝 1, 3 + 2 * v + v ^ 2 ∈ Complex.slitPlane :=
+      (show ContinuousAt (fun v : ℂ => 3 + 2 * v + v ^ 2) 1 by fun_prop).eventually
+        (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+    have hL : ∀ᶠ v : ℂ in 𝓝 1, 2 + v ∈ Complex.slitPlane :=
+      (show ContinuousAt (fun v : ℂ => 2 + v) 1 by fun_prop).eventually
+        (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+    filter_upwards [hQ, hL] with v hQ hL
+    complex_result_domain [r, rubi01_02_01_03Version4_16Rule040LinearPowerTimesLinearTimesQuadraticPowerClosedForm, env, hQ, hL, Complex.slitPlane_ne_zero hQ, Complex.slitPlane_ne_zero hL]
+  · complex_result_domain [r, rubi01_02_01_03Version4_16Rule040LinearPowerTimesLinearTimesQuadraticPowerClosedForm, env]
+
+/-- The literal term is undefined at `1` with `p = -1`, although the source is regular. -/
+theorem rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm_not_holds_real :
+    ¬ rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm.HoldsForAllExponents .real := by
+  let r := rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm
+  let env : String → ℝ := fun s => if s = "p" then -1 else if s = "m" then -1 else if s = "a" then 2 else if s = "f" then -2 else 1
+  refine not_holdsOnDomain_of_closed_form_undefined (r := r) rfl env (1 : ℝ) ?_ ?_ ?_
+  · real_defined [r, rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm, env]
+  · have hQ : ∀ᶠ v : ℝ in 𝓝 1, 0 < 2 + v ^ 2 :=
+      (show ContinuousAt (fun v : ℝ => 2 + v ^ 2) 1 by fun_prop).eventually
+        (lt_mem_nhds (by norm_num))
+    have hL : ∀ᶠ v : ℝ in 𝓝 1, 0 < 1 + v :=
+      (show ContinuousAt (fun v : ℝ => 1 + v) 1 by fun_prop).eventually
+        (lt_mem_nhds (by norm_num))
+    filter_upwards [hQ, hL] with v hQ hL
+    real_defined [r, rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm, env, hQ, hL, hQ.ne', hL.ne']
+  · real_defined [r, rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm, env]
+
+/-- The literal term is undefined at `1` with `p = -1`, although the source is regular. -/
+theorem rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm_not_holds_complex :
+    ¬ rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm.HoldsForAllExponents .complex := by
+  let r := rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm
+  let env : String → ℂ := fun s => if s = "p" then -1 else if s = "m" then -1 else if s = "a" then 2 else if s = "f" then -2 else 1
+  refine not_holdsOnDomain_of_closed_form_undefined (r := r) rfl env (1 : ℂ) ?_ ?_ ?_
+  · complex_result_domain [r, rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm, env]
+  · have hQ : ∀ᶠ v : ℂ in 𝓝 1, 2 + v ^ 2 ∈ Complex.slitPlane :=
+      (show ContinuousAt (fun v : ℂ => 2 + v ^ 2) 1 by fun_prop).eventually
+        (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+    have hL : ∀ᶠ v : ℂ in 𝓝 1, 1 + v ∈ Complex.slitPlane :=
+      (show ContinuousAt (fun v : ℂ => 1 + v) 1 by fun_prop).eventually
+        (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+    filter_upwards [hQ, hL] with v hQ hL
+    complex_result_domain [r, rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm, env, hQ, hL, Complex.slitPlane_ne_zero hQ, Complex.slitPlane_ne_zero hL]
+  · complex_result_domain [r, rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm, env]
 
 end
 
