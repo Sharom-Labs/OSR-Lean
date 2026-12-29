@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
 public import OSR.FractionalPower.PrincipalValues.Statement
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.UndefinedResults
+import OSR.Toolkit.UndefinedWrittenResult
 import OSR.Toolkit.RealPowerValues
 
 @[expose] public section
@@ -106,6 +106,49 @@ theorem rubi01_01_01_02Rule020TwoLinearPowersReduction_not_holds_complex :
       PowerExtension.complex, hv]
   · intro Φ
     norm_num [r, rubi01_01_01_02Rule020TwoLinearPowersReduction, env, HasValueOffCuts, evalWithPowers, Function.update, Expr.variesWith,
+      Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, FieldInterpretation.complex,
+      PrincipalDomain.complex, intValue?_eq_some_iff, PowerExtension.complex, assignmentWithIntegralValues]
+
+/-- With m = −2 and n = −3, proportional positive factors meet the printed tests;
+its reduction coefficient still divides by zero. -/
+theorem rubi01_01_01_02Rule023TwoLinearPowersReduction_not_holds_real :
+    ¬ rubi01_01_01_02Rule023TwoLinearPowersReduction.HoldsForAllExponents .real := by
+  let r := rubi01_01_01_02Rule023TwoLinearPowersReduction
+  let env : String → ℝ := fun s => if s = "m" then -2 else if s = "n" then -3 else 1
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ env 0 ?_ ?_ ?_
+  · intro i hi
+    simp [r, rubi01_01_01_02Rule023TwoLinearPowersReduction] at hi
+    subst i; rfl
+  · intro c hc
+    simp only [r, rubi01_01_01_02Rule023TwoLinearPowersReduction, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      real_defined [env, FieldInterpretation.real, intValue?_eq_some_iff]
+  · filter_upwards [affine_sample_real] with v hv
+    real_defined [r, rubi01_01_01_02Rule023TwoLinearPowersReduction, env, hv, FieldInterpretation.real]
+  · intro Φ
+    real_defined [r, rubi01_01_01_02Rule023TwoLinearPowersReduction, env]
+
+/-- The same parameters also refute the complex principal-value reduction. -/
+theorem rubi01_01_01_02Rule023TwoLinearPowersReduction_not_holds_complex :
+    ¬ rubi01_01_01_02Rule023TwoLinearPowersReduction.HoldsForAllExponents .complex := by
+  let r := rubi01_01_01_02Rule023TwoLinearPowersReduction
+  let env : String → ℂ := fun s => if s = "m" then -2 else if s = "n" then -3 else 1
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ env 0 ?_ ?_ ?_
+  · intro i hi
+    simp [r, rubi01_01_01_02Rule023TwoLinearPowersReduction] at hi
+    subst i; rfl
+  · intro c hc
+    simp only [r, rubi01_01_01_02Rule023TwoLinearPowersReduction, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      norm_num [env, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers,
+      FieldInterpretation.complex, intValue?_eq_some_iff, Complex.div_re, Complex.div_im,
+      Complex.normSq_apply]
+  · filter_upwards [affine_sample_complex] with v hv
+    norm_num [r, rubi01_01_01_02Rule023TwoLinearPowersReduction, env, HasValueOffCuts, evalWithPowers, Function.update, Expr.variesWith,
+      Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, FieldInterpretation.complex,
+      PowerExtension.complex, hv]
+  · intro Φ
+    norm_num [r, rubi01_01_01_02Rule023TwoLinearPowersReduction, env, HasValueOffCuts, evalWithPowers, Function.update, Expr.variesWith,
       Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, FieldInterpretation.complex,
       PrincipalDomain.complex, intValue?_eq_some_iff, PowerExtension.complex, assignmentWithIntegralValues]
 

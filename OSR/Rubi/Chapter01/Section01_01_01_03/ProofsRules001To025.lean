@@ -1,5 +1,7 @@
 module
 
+public import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsExpansionsRefutedAtProportionalFactors
+
 public import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rules049To069
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To024WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules025To056WithPowersOfLinear
