@@ -7235,6 +7235,8 @@
 =a130dc1495	range: The conditions already require a and b to be nonzero by the pattern. The constant complex square root of their quotient is defined and nonzero.
 =e4a0f8c0fa	range: A nonzero square root at the source forces d > 0 because its radicand is d (1 + c² x²). No test of Log[d] is needed. The printed Not[GtQ[d, 0]] is a rule-selection test; on that selected real slice the source is empty.
 =40dc70b848	range: The written noninteger and integer-order selectors imply half-integer q. Definedness of the real power in the source then forces a positive quadratic base; real arctanh forces 1 − c²x² > 0. Hence d > 0 without a logarithm test. The printed selector excluding positive d has no real source.
+=ae8a28282d	range: The quadratic is d times a nonnegative factor: 1 + c² x² is positive. A defined real power of that quadratic either has integer exponent or forces d > 0. No separate scale test is needed. The printed half-integer selector with Not[GtQ[d, 0]] has no real source.
+=62ba856332	range: The quadratic is d times a nonnegative factor: 1 − c² x² is nonnegative on the real inverse-sine or inverse-cosine domain. A defined real power of that quadratic either has integer exponent or forces d > 0. No separate scale test is needed. The printed half-integer selector with Not[GtQ[d, 0]] has no real source.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25597,3 +25599,9 @@ integration.rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanh
 integration.rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewritingOnHalfIntegerRealSource	=40dc70b848
 integration.rubi04_01_02_02Rule076SqrtCosOverProductOfSqrtSinAndLinearInSinRewritingAsPrinted	range: At d = −1, e = 0 and x = −1, the original sine radicand is positive but the written residual sine is negative.
 integration.rubi04_01_02_02Rule076SqrtCosOverProductOfSqrtSinAndLinearInSinRewritingWithPositiveNormalizer	corrected: corrects integration.rubi04_01_02_02Rule076SqrtCosOverProductOfSqrtSinAndLinearInSinRewriting: Normalize the residual radicand by |d|, a positive constant; extract 1/sqrt(|d|). The source domain is unchanged.
+integration.rubi05_01_05Rule039LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingOnRealSource	=62ba856332
+integration.rubi05_01_05Rule040LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingOnRealSource	=62ba856332
+integration.rubi05_01_05Rule043LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingOnRealSource	=62ba856332
+integration.rubi05_01_05Rule044LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingOnRealSource	=62ba856332
+integration.rubi07_01_05Rule020LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingOnRealSource	=ae8a28282d
+integration.rubi07_01_05Rule022LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingOnRealSource	=ae8a28282d
