@@ -89,8 +89,17 @@ def function_charts(d, fs, i):
 
     for c in d['conditions']:
         if c[:2] in (('pred', 'osr1#identity'), ('pred', 'osr1#agree'), ('pred', 'osr1#rewrites')):
-            a, b = c[3]
+            a, b = map(freeze, c[3])
             for lhs, rhs in ((a, b), (b, a)):
+                if (c[1] == 'osr1#identity' and rhs == ('int', 0) and
+                        lhs[:2] == ('bind', 'rubi1#PolynomialRemainder') and
+                        lhs[2] == x and lhs[4] == (at_x,)):
+                    numerator, divisor = lhs[3]
+                    f = name(numerator)
+                    if f and not any(e[:2] == ('fn', f) for e in walk(divisor)):
+                        factor = ('app2', 'add', ('pow', at_x, ('int', 1 + (i % 3))), ('int', i % 5 + 1))
+                        fs[f] = Function(x, ('app2', 'mul', divisor, factor))
+                        break
                 f = name(lhs)
                 if f and not any(e[0] in ('fn', 'bind') for e in walk(rhs)):
                     fs[f] = Function(x, freeze(rhs))

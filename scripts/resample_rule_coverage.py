@@ -26,8 +26,8 @@ DIGITS = 44
 TARGET = 20
 POINTS_PER_SEED = 8
 STORE_SCHEMA = '2'
-BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0, 'charts': 3.0, 'global': 3.0, 'systems': 3.0, 'fibres': 3.0}
-SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160, 'charts': 160, 'global': 160, 'systems': 160, 'fibres': 160}
+BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0, 'charts': 3.0, 'global': 3.0, 'systems': 3.0, 'fibres': 3.0, 'domains': 2.0}
+SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160, 'charts': 160, 'global': 160, 'systems': 160, 'fibres': 160, 'domains': 96}
 
 
 def dump(obj):
@@ -96,7 +96,7 @@ def scan(d, group, domain, result, seconds, n, phase):
     real = domain == 'real'
     seen = set(result['seen'])
     observed, blocked = map(Counter, (result['observed'], result['blocked']))
-    refine = phase in ('refine', 'written', 'concrete', 'charts', 'global', 'systems', 'fibres')
+    refine = phase in ('refine', 'written', 'concrete', 'charts', 'global', 'systems', 'fibres', 'domains')
     coupled = phase == 'systems'
     # This pass has its own deterministic candidate order. Keep the evidence
     # and deduplication keys, but do not interpret an old cursor in this pool.

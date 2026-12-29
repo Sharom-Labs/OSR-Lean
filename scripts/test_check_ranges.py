@@ -153,6 +153,14 @@ class TestRanges(unittest.TestCase):
             with self.assertRaises(NoValue):
                 value(bessel(half, -2), {}, real)
 
+    def test_atan2_and_polygamma_follow_exported_domains(self):
+        atan2 = ('head', 'rubi1#Atan2', (('int', -1), ('int', 0)))
+        self.assertTrue(near(value(atan2, {}, True), mp.pi))
+        with self.assertRaises(NoValue):
+            value(atan2, {}, False)
+        gamma = ('head', 'rubi1#PolyGamma', (('int', 0), ('int', 1)))
+        self.assertTrue(near(value(gamma, {}, False), -mp.euler))
+
     def test_principal_branches(self):
         expr = ('var', 'z')
         z = mp.mpc(-1, 0)

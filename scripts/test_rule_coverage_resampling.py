@@ -100,6 +100,30 @@ class DirectedSampling(unittest.TestCase):
         with self.assertRaises(Unsupported):
             predicate('osr1#nonconstant', 'x', [zero_multiple], [], {}, True, {})
 
+    def test_constructs_a_polynomial_divisible_by_the_written_divisor(self):
+        from range_sampling import state
+        x = ('var', 'x')
+        src = ('Int[Multiply[Px_, Power[Add[a_, x_], 2]], x_symbol]',
+               '{FreeQ[a,x], PolyQ[Px,x], EqQ[PolynomialRemainder[Px,Add[a,x],x],0]}',
+               'Int[Multiply[Px, Power[Add[a,x], 2]], x]')
+        d = numerical_translation(src)
+        d.update(excluded=[], offCutReal=[], offCutComplex=[])
+        wrong = {'Px': Function('x', x)}
+        self.assertTrue(state(d, Sample({'a': '3'}, wrong, '1'), True))
+        chart = function_charts(d, dict(wrong), 2)
+        self.assertFalse(state(d, Sample({'a': '3'}, chart, '1'), True))
+
+    def test_global_differentiability_does_not_skip_branch_endpoints(self):
+        from range_statements import Unsupported
+        x = ('var', 'x')
+        safe = ('app1', 'arctanh', ('pow', x, ('int', -1)))
+        cusp = ('app2', 'root', ('pow', x, ('int', 2)), ('int', 2))
+        self.assertTrue(predicate('osr1#differentiable', 'x', [safe], [], {}, True, {}))
+        with self.assertRaises(Unsupported):
+            predicate('osr1#differentiable', 'x', [cusp], [], {}, True, {})
+        with self.assertRaises(Unsupported):
+            predicate('osr1#differentiable', 'x', [('app1', 'ln', x)], [], {}, False, {})
+
     def test_pattern_map_aligns_nested_commuted_products(self):
         x, t, a, b = map(omv, ['x', 't', 'a', 'b'])
         expr = app('arith1', 'times', b, app('arith1', 'times', t, a))

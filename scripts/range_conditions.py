@@ -52,6 +52,19 @@ def substitute(e, x, replacement):
     return e
 
 
+def polynomial_division(p, q):
+    """Return coefficient lists (quotient, remainder) without sampling at points."""
+    if not q or near(q[-1]):
+        return None
+    p = list(p)
+    quotient = [0] * max(0, len(p) - len(q) + 1)
+    for i in reversed(range(len(quotient))):
+        quotient[i] = p.pop() / q[-1]
+        for j, c in enumerate(q[:-1]):
+            p[i + j] -= quotient[i] * c
+    return quotient or [0], p or [0]
+
+
 def polynomial(e, x, env, real):
     """Coefficient list for a small, everywhere-defined polynomial in x, or None."""
     if x not in variables(e):
@@ -80,6 +93,23 @@ def polynomial(e, x, env, real):
         while len(out) > 1 and out[-1] == 0:
             out.pop()
         return out
+
+    if e[0] == 'bind':
+        _, op, binder, bodies, args = e
+        if args == (('var', x),) and op in ('rubi1#PolynomialRemainder',
+                                            'rubi1#PolynomialQuotient', 'calculus1#diff'):
+            ps = [polynomial(b, binder, env, real) for b in bodies]
+            if any(p is None for p in ps):
+                return None
+            if op == 'calculus1#diff':
+                return [i * a for i, a in enumerate(ps[0]) if i] or [0]
+            qr = polynomial_division(*ps)
+            if qr is not None:
+                coeffs = qr[op.endswith('Remainder')]
+                while len(coeffs) > 1 and coeffs[-1] == 0:
+                    coeffs.pop()
+                return coeffs
+        return None
 
     if e[:1] == ('app2',) and e[1] in ('add', 'sub', 'mul'):
         return combine(polynomial(e[2], x, env, real), polynomial(e[3], x, env, real), e[1])
@@ -149,6 +179,52 @@ def entire(e, x, env, real):
         return all(entire(a, x, env, real) for a in e[2:])
     if e[0] == 'pow' and e[2][0] == 'int' and e[2][1] >= 0:
         return entire(e[1], x, env, real)
+    return False
+
+
+def simple_crossing(e, x, env, real):
+    """A nonconstant affine function or its reciprocal crosses a real endpoint."""
+    if e[:3] == ('app2', 'add', ('int', 0)):
+        return simple_crossing(e[3], x, env, real)
+    if e[:2] in (('app2', 'add'), ('app2', 'sub')) and e[3][:3] == ('app2', 'mul', ('int', 0)):
+        return simple_crossing(e[2], x, env, real)
+    if e[0] == 'pow' and e[2] == ('int', -1):
+        return simple_crossing(e[1], x, env, real)
+    p = polynomial(e, x, env, real)
+    return p is not None and len(p) == 2 and not near(p[1])
+
+
+def has_open_smooth_chart(e, x, env, real):
+    """All neighborhoods on which e is defined are smooth, structurally.
+
+    A real branch endpoint may have a neighborhood in the source domain
+    (sqrt(x²) is the standard counterexample). Only admit an affine inner
+    term at such endpoints, where crossing the boundary excludes a neighborhood.
+    """
+    if x not in variables(e) or polynomial(e, x, env, real) is not None:
+        return True
+    if e[0] == 'app1':
+        _, op, a = e
+        if op == 'abs' or (op == 'ln' and not real) or (op == 'tan' and real):
+            return False
+        if real and op in ('arcsin', 'arccos', 'arccosh'):
+            return simple_crossing(a, x, env, real)
+        if op in {'ln', 'neg', 'exp', 'sin', 'cos', 'tan', 'cot', 'sec', 'csc',
+                  'sinh', 'cosh', 'tanh', 'coth', 'sech', 'csch', 'arctan',
+                  'arcsin', 'arccos', 'arcsinh', 'arccosh', 'arctanh'}:
+            return has_open_smooth_chart(a, x, env, real)
+    if e[0] == 'pow' and x not in variables(e[2]):
+        return has_open_smooth_chart(e[1], x, env, real)
+    if e[0] == 'app2':
+        op, a, b = e[1:]
+        if op in ('add', 'sub') and b[:3] == ('app2', 'mul', ('int', 0)):
+            # This term restricts where the first summand is defined and never
+            # changes its value there. Do not assume b's own differentiability.
+            return has_open_smooth_chart(a, x, env, real)
+        if op in ('add', 'sub', 'mul', 'div'):
+            return all(has_open_smooth_chart(t, x, env, real) for t in (a, b))
+        if op == 'root' and b == ('int', 2):
+            return simple_crossing(a, x, env, real)
     return False
 
 
@@ -247,7 +323,8 @@ def predicate(name, x, bodies, args, env, real, fs):
         if a == b and (name != 'osr1#identity' or entire(a, x, env, real)):
             return True
         if all(p is not None for p in polys):
-            return polys[0] == polys[1]
+            from itertools import zip_longest
+            return all(near(c, d) for c, d in zip_longest(*polys, fillvalue=0))
         # An everywhere-defined polynomial source gives an open neighborhood at each probe.
         # A mismatch there refutes rewrites (unlike agreement, which allows gaps in its target).
         if polys[0] is not None:
@@ -281,7 +358,7 @@ def predicate(name, x, bodies, args, env, real, fs):
             if name == 'osr1#apart':
                 return discriminant < 0 and not near(discriminant)
             return c > 0 and discriminant < 0 and not near(discriminant)
-    elif name == 'osr1#differentiable' and (polys[0] is not None or entire(bodies[0], x, env, real)):
+    elif name == 'osr1#differentiable' and has_open_smooth_chart(bodies[0], x, env, real):
         return True
     elif name == 'rubi1#RationalFunctionQ':
         if rational_function(bodies[0], x, env, real):
