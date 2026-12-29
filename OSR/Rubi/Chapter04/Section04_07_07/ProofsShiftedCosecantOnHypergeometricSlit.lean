@@ -1,6 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
+
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules021To024
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.AddedTerm
@@ -189,6 +192,18 @@ theorem rubi04_07_07Rule023ExpTimesCscPowerClosedFormAtTerminatingOrder_holds_of
       (fun k u => Complex.exp_int_mul u k) env (fun c hm => hc c (by
         simp only [rubi04_07_07Rule023ExpTimesCscPowerClosedFormOnHypergeometricSlit, rubi04_07_07Rule023ExpTimesCscPowerClosedFormAtTerminatingOrder, List.mem_cons, List.mem_singleton] at hm ⊢
         tauto)) t (hF.mono fun v hv => ⟨hv, .inr hterm⟩)⟩
+
+theorem rubi04_07_07Rule023ExpTimesCscPowerClosedFormOnHypergeometricSlit_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule023ExpTimesCscPowerClosedFormOnHypergeometricSlit.heads rubi04_07_07Rule023ExpTimesCscPowerClosedFormOnHypergeometricSlit .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["c", "n"]
+    [("F", [(["#e"], 1)]), ("a", [(["#i"], 1)]), ("b", [(["#i"], 1)])]
+    rubi04_07_07Rule023ExpTimesCscPowerClosedFormOnHypergeometricSlit_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
+
+theorem rubi04_07_07Rule023ExpTimesCscPowerClosedFormAtTerminatingOrder_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule023ExpTimesCscPowerClosedFormAtTerminatingOrder.heads rubi04_07_07Rule023ExpTimesCscPowerClosedFormAtTerminatingOrder .complex :=
+  holdsForAllExponentsWithHeads_of_rotated ["c", "n"]
+    [("F", [(["#e"], 1)]), ("a", [(["#i"], 1)]), ("b", [(["#i"], 1)])]
+    rubi04_07_07Rule023ExpTimesCscPowerClosedFormAtTerminatingOrder_holds_off_all_cuts (by decide) (.inl (by decide)) (.inl rfl)
 
 /-- At order one, the hypergeometric argument is nonreal on this source chart. -/
 private theorem checked_instance_23 :

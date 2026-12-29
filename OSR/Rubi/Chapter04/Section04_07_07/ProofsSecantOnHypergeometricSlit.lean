@@ -1,6 +1,9 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
+
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules021To024
+import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.AddedTerm
@@ -180,6 +183,14 @@ theorem rubi04_07_07Rule022ExpTimesSecPowerClosedFormAtTerminatingOrder_holds_of
       (fun k u => Complex.exp_int_mul u k) env (fun c hm => hc c (by
         simp only [rubi04_07_07Rule022ExpTimesSecPowerClosedFormOnHypergeometricSlit, rubi04_07_07Rule022ExpTimesSecPowerClosedFormAtTerminatingOrder, List.mem_cons, List.mem_singleton] at hm ⊢
         tauto)) t (hF.mono fun v hv => ⟨hv, .inr hterm⟩)⟩
+
+theorem rubi04_07_07Rule022ExpTimesSecPowerClosedFormOnHypergeometricSlit_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule022ExpTimesSecPowerClosedFormOnHypergeometricSlit.heads rubi04_07_07Rule022ExpTimesSecPowerClosedFormOnHypergeometricSlit .complex :=
+  holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) rubi04_07_07Rule022ExpTimesSecPowerClosedFormOnHypergeometricSlit_holds_off_all_cuts
+
+theorem rubi04_07_07Rule022ExpTimesSecPowerClosedFormAtTerminatingOrder_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule022ExpTimesSecPowerClosedFormAtTerminatingOrder.heads rubi04_07_07Rule022ExpTimesSecPowerClosedFormAtTerminatingOrder .complex :=
+  holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) rubi04_07_07Rule022ExpTimesSecPowerClosedFormAtTerminatingOrder_holds_off_all_cuts
 
 /-- At order one, the hypergeometric argument is nonreal on this source chart. -/
 private theorem checked_instance_22 :
