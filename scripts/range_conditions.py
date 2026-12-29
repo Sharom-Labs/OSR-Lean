@@ -1,0 +1,314 @@
+"""Global parameter predicates and metadata-to-statement condition matching.
+
+A numerical check at x is not a proof of a predicate quantified over x. Decide such
+predicates only on supported concrete function families, or from an explicit violation.
+"""
+from fractions import Fraction
+from itertools import product
+
+import mpmath as mp
+
+from range_labels import read_infix
+from range_statements import Unsupported
+from range_values import Function, NoValue, fraction, freeze, integer, near, slit, tol, value, variables
+
+
+def inst(e, fs, stack=frozenset()):
+    """Inline concrete functions without forgetting the arguments' definedness."""
+    if not isinstance(e, (tuple, list)) or not e:
+        return e
+    if e[0] == 'fn' and len(e) == 3 and e[1] in fs:
+        name, args = e[1:]
+        if name in stack:
+            raise Unsupported(f'recursive function sample {name}')
+        f = fs[name]
+        args = tuple(inst(a, fs, stack) for a in args)
+        if isinstance(f, Function):
+            if len(args) != 1:
+                raise Unsupported(f'non-unary function sample {name}')
+            body = substitute(inst(f.body, fs, stack | {name}), f.x, args[0])
+        else:
+            try:
+                q = Fraction(f)
+            except (ValueError, TypeError, ZeroDivisionError) as exc:
+                raise Unsupported(f'unsupported value for sample function {name}') from exc
+            body = ('int', q.numerator)
+            if q.denominator != 1:
+                body = ('app2', 'div', body, ('int', q.denominator))
+        # Lean requires *all* arguments to be defined, even if f ignores them.
+        for a in args:
+            body = ('app2', 'add', body, ('app2', 'mul', ('int', 0), a))
+        return body
+    return tuple(inst(a, fs, stack) for a in e)
+
+
+def substitute(e, x, replacement):
+    if isinstance(e, (list, tuple)) and e:
+        if e == ('var', x):
+            return replacement
+        if e[0] == 'bind':
+            raise Unsupported('substitution through a binder')
+        return tuple(substitute(a, x, replacement) for a in e)
+    return e
+
+
+def polynomial(e, x, env, real):
+    """Coefficient list for a small, everywhere-defined polynomial in x, or None."""
+    if x not in variables(e):
+        try:
+            return [value(e, env, real)]
+        except (NoValue, Unsupported):
+            return None
+    if e == ('var', x):
+        return [0, 1]
+
+    def combine(p, q, op):
+        if p is None or q is None:
+            return None
+        if op == 'mul':
+            out = [0] * (len(p) + len(q) - 1)
+            if len(out) > 17:
+                return None
+            for i, j in product(range(len(p)), range(len(q))):
+                out[i + j] += p[i] * q[j]
+        else:
+            out = [0] * max(len(p), len(q))
+            for i, a in enumerate(p):
+                out[i] = a
+            for i, b in enumerate(q):
+                out[i] += b if op == 'add' else -b
+        while len(out) > 1 and out[-1] == 0:
+            out.pop()
+        return out
+
+    if e[:1] == ('app2',) and e[1] in ('add', 'sub', 'mul'):
+        return combine(polynomial(e[2], x, env, real), polynomial(e[3], x, env, real), e[1])
+    if e[:2] == ('app1', 'neg'):
+        p = polynomial(e[2], x, env, real)
+        return None if p is None else [-a for a in p]
+    if e[0] == 'pow' and e[2][0] == 'int' and 0 <= e[2][1] <= 16:
+        p = polynomial(e[1], x, env, real)
+        out = [1] if p is not None else None
+        for _ in range(e[2][1]):
+            out = combine(out, p, 'mul')
+        return out
+    return None
+
+
+def open_domain(e, x, env, real):
+    """True if structural continuity/open-primitive criteria apply; None otherwise."""
+    if x not in variables(e) or polynomial(e, x, env, real) is not None:
+        return True
+    if e[0] in ('app1', 'app2', 'pow'):
+        if e[:2] in (('app2', 'root'), ('app1', 'arcsin'), ('app1', 'arccos'), ('app1', 'arccosh')):
+            # A sqrt or real inverse-trig boundary may belong to a nonopen domain.
+            return None
+        if e[:2] == ('app1', 'abs') or e[:2] == ('app1', 'ln') and not real:
+            # Domains open, but the values need not be continuous on an open domain.
+            return None
+        if e[0] == 'pow' and x in variables(e[2]):
+            return None
+        a = e[1:] if e[0] == 'pow' else e[2:]
+        return True if all(open_domain(v, x, env, real) for v in a) else None
+    return None
+
+
+def affine_root(e, x, env, real):
+    """An affine radicand in the square-root primitive, with nonzero slope."""
+    # The inliner retains `0*x` for the domain of an ignored argument. For
+    # an everywhere-defined argument it does not change the domain.
+    if e[:2] == ('app2', 'add') and e[3][:3] == ('app2', 'mul', ('int', 0)):
+        if polynomial(e[3][3], x, env, real) is not None:
+            e = e[2]
+    if e[:2] == ('app2', 'root') and e[3] == ('int', 2):
+        p = polynomial(e[2], x, env, real)
+        if p is not None and len(p) == 2:
+            return p
+    return None
+
+
+def predicate(name, x, bodies, args, env, real, fs):
+    if name == 'osr1#off_cut_complex' and real:
+        return True
+    bodies = [inst(e, fs) for e in bodies]
+    params = [value(a, env, real, fs) for a in args]
+    polys = [polynomial(e, x, env, real) for e in bodies]
+
+    if name in ('osr1#defined_near', 'osr1#open_domain'):
+        if open_domain(bodies[0], x, env, real):
+            return True
+        if rad := affine_root(bodies[0], x, env, real):
+            if name == 'osr1#open_domain':
+                # The zero is in the primitive domain, yet arbitrarily close
+                # points have negative real radicand.
+                return False
+            if real and (p := polys[1]) is not None and len(p) == 3:
+                q = [rad[0] + rad[1] * p[0], rad[1] * p[1], rad[1] * p[2]]
+                if q[2] > 0 and q[1] ** 2 == 4 * q[0] * q[2]:
+                    return False
+    elif name == 'osr1#nonconstant':
+        if polys[0] is not None:
+            return len(polys[0]) > 1
+    elif name in ('osr1#rewrites', 'osr1#identity', 'osr1#agree'):
+        a, b = bodies
+        if a == b and (name != 'osr1#identity' or polys[0] is not None):
+            return True
+        if all(p is not None for p in polys):
+            return polys[0] == polys[1]
+        # An everywhere-defined polynomial source gives an open neighborhood at each probe.
+        # A mismatch there refutes rewrites (unlike agreement, which allows gaps in its target).
+        if polys[0] is not None:
+            for t in map(mp.mpf, ('-1.23', '0', '1.37')):
+                local = env | {x: t}
+                try:
+                    if not near(value(a, local, real, varying={x}), value(b, local, real, varying={x})):
+                        return False
+                except NoValue:
+                    if name != 'osr1#agree':
+                        return False
+    elif name == 'osr1#off_cut_complex':
+        a, = bodies
+        if x not in variables(a):
+            try:
+                return slit(value(a, env, real))
+            except NoValue:
+                return False
+    elif name in ('osr1#apart', 'osr1#above') and all(p is not None for p in polys):
+        p = polynomial(('app2', 'sub', *bodies), x, env, real)
+        if len(p) == 1:
+            return not near(p[0]) if name == 'osr1#apart' else near(mp.im(p[0])) and mp.re(p[0]) > 0
+        if name == 'osr1#apart' and len(p) == 2:
+            return real and not near(mp.im(-p[0] / p[1]))
+        if name == 'osr1#above' and len(p) == 2:
+            return False
+    elif name == 'osr1#differentiable' and polys[0] is not None:
+        return True
+    elif name == 'osr1#piecewiseLinear' and polys[0] is not None:
+        return len(polys[0]) == 2
+    elif name in ('osr1#constant', 'rubi1#PolyQ'):
+        if polys[0] is not None:
+            return (len(polys[0]) == 1 if name == 'osr1#constant'
+                    else not params or len(polys[0]) - 1 <= mp.re(params[0]))
+    raise Unsupported(f'global predicate {name} for this function sample')
+
+
+def holds(c, env, real, fs):
+    kind, *args = c
+    if kind == 'or':
+        unknown = None
+        for branch in args:
+            try:
+                if holds(branch, env, real, fs):
+                    return True
+            except Unsupported as exc:
+                unknown = exc
+        if unknown is not None:
+            raise unknown
+        return False
+    if kind == 'pred':
+        return predicate(*args, env, real, fs)
+    if kind == 'offCutComplex' and real:
+        return True
+    try:
+        u, *rest = [value(a, env, real, fs) for a in args]
+    except NoValue:
+        return False
+    if kind == 'offCutComplex':
+        return slit(u)
+    if kind == 'defined':
+        return True
+    if kind in ('int', 'nint'):
+        return integer(u) == (kind == 'int')
+    if kind in ('rat', 'nrat'):
+        if not near(mp.im(u)):
+            return kind == 'nrat'
+        if fraction(u) is not None:
+            if structurally_rational(args[0], env):
+                return kind == 'rat'
+        raise Unsupported('rationality of a real approximation is not evidence')
+    v, = rest
+    if kind == 'eq':
+        return near(u, v)
+    if kind == 'ne':
+        return not near(u, v)
+    if kind in ('gt', 'ge'):
+        return (near(mp.im(u)) and near(mp.im(v)) and
+                (mp.re(u - v) > tol() or kind == 'ge' and near(u, v)))
+    raise Unsupported(f'condition constructor {kind}')
+
+
+def structurally_rational(e, env):
+    k, *a = e
+    if k == 'int':
+        return True
+    if k == 'var':
+        # The input pool consists of rational and Gaussian rational literals. We do
+        # not assume this for numbers obtained by solving an equation.
+        return a[0] in env.get(None, ())
+    if k == 'app2' and a[0] in ('add', 'sub', 'mul', 'div'):
+        return all(structurally_rational(t, env) for t in a[1:])
+    if k == 'pow' and a[1][0] == 'int':
+        return structurally_rational(a[0], env)
+    return False
+
+
+PRED = {'DefinedNearQ': 'defined_near', 'OpenDomainQ': 'open_domain', 'NonconstantQ': 'nonconstant',
+        'RewritesQ': 'rewrites', 'ConstQ': 'constant'}
+
+
+def read_condition(text, rule):
+    """Read FullForm range labels with the same expression translator as the generator."""
+    import state_rubi_rules as st
+
+    ctx = st.Ctx(rule['x'])
+    ctx.v2, ctx.shapes = True, True
+    ctx.funcs = st.function_names([rule['body'], rule['result'], rule['integrals'], rule['conditions']])
+
+    def cond(t):
+        if not isinstance(t, list):
+            raise Unsupported('condition label is not FullForm (see the written statement)')
+        h, *args = t
+        if h == 'Or' and len(args) >= 2:
+            return ('or', cond(args[0]), cond(['Or', *args[1:]]) if len(args) > 2 else cond(args[1]))
+        if h == 'Not' and isinstance(args[0], list) and args[0][0] in ('IntegerQ', 'RationalQ'):
+            return ('nint' if args[0][0] == 'IntegerQ' else 'nrat', st.conv(args[0][1], ctx, False))
+        if h in PRED:
+            return ('pred', 'osr1#' + PRED[h], ctx.x, [st.conv(a, ctx, False) for a in args], [])
+        if h == 'DefinedQ':
+            h = 'Defined'
+        if h == 'NonintegerQ':
+            h = 'NotIntegerQ'
+        return st.literal([h, *args], ctx)
+
+    try:
+        return cond(st.si.parse_full_form(text))
+    except (Unsupported, st.Unsupported, IndexError, KeyError, TypeError, ValueError, AssertionError) as exc:
+        try:
+            a, = read_infix(text)
+            return a
+        except (Unsupported, ValueError):
+            raise Unsupported(f'cannot read condition label {text!r}: {exc}') from exc
+
+
+def key(e):
+    """Ignore association/order of commutative operands, not definedness or branch choices."""
+    if not isinstance(e, (list, tuple)) or not e:
+        return e
+    if e[0] == 'pred' and e[1] == 'osr1#off_cut_complex' and len(e[3]) == 1 and not e[4]:
+        return ('offCutComplex', key(e[3][0]))
+    prefix = tuple(e[:2]) if isinstance(e[0], str) and e[0] == 'app2' else (e[0],)
+    if prefix in (('app2', 'add'), ('app2', 'mul'), ('or',), ('eq',), ('ne',)):
+        children = []
+        for a in e[len(prefix):]:
+            k = key(a)
+            children.extend(k[len(prefix):] if prefix not in (('eq',), ('ne',)) and k[:len(prefix)] == prefix else [k])
+        return (*prefix, *sorted(children, key=repr))
+    return freeze([key(a) for a in e])
+
+
+def condition_indices(text, rule):
+    wanted = {key(read_condition(t, rule)) for t in text.split('; ')}
+    actual = [key(c) for c in rule['conditions']]
+    if wanted - set(actual):
+        raise Unsupported('range label does not identify literal parameter conditions in the Lean declaration')
+    return frozenset(i for i, c in enumerate(actual) if c in wanted)
