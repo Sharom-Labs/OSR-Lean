@@ -4,8 +4,8 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 public import OSR.Toolkit.BasePowers
 public import OSR.Toolkit.PowerSubstitution
-import OSR.Toolkit.IntegerLiterals
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.WeightedIntegral
 

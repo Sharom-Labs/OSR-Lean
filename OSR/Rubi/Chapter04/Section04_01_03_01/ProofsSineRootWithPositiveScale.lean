@@ -1,9 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Calculus
 public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules026To046WithPowersOfLinearInSinOrCos
-public import OSR.Toolkit.TrigReduction
-import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.Semantics
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section

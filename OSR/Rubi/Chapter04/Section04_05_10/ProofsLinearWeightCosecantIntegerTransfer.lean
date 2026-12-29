@@ -4,7 +4,6 @@ public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_10.StatedRules005To016
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Rubi.Stated.Common
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section

@@ -2,10 +2,10 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.PrincipalValues.Statement
-import OSR.Toolkit.IntegerLiterals
 public import OSR.Rubi.Chapter04.Section04_05_09.StatedRules019To020
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.TanCarry
 

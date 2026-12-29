@@ -1,17 +1,17 @@
 module
 
+public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_04_01.StatedRules001To019
-public import OSR.Toolkit.IntegerExponents
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.MonomialCarry
-import OSR.Toolkit.TrigReduction
-import OSR.Toolkit.Trigonometric
 
 @[expose] public section
 noncomputable section
 
 /-! # Cosine substitution for a quadratic-weighted odd sine power
+
+A negative odd order is allowed whenever the original sine base is nonzero.
 
 The residual exponent `(m - 1) / 2` can be a negative integer. The
 nonzero sine on the source chart makes the squared residual base nonzero

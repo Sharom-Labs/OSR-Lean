@@ -2,12 +2,10 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules083To088
-public import OSR.Toolkit.SlitRoots
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
+import OSR.Toolkit.Elliptic
 import OSR.Toolkit.EllipticReal
-
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section

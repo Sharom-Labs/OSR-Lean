@@ -2,13 +2,11 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedOffCutFactor
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantTrigonometric
 import OSR.Toolkit.PowerSubstitution
-import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsOffCutFactor
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.LocallyConstantSlope
 
 @[expose] public section
 
@@ -21,7 +19,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi04_05_01_02Rule086CosPowerTimesPowerOfLinearInSecRewritingWithArbitraryShiftOffCut : CalculusRule :=
   { rubi04_05_01_02Rule086CosPowerTimesPowerOfLinearInSecRewritingAwayFromBranchCuts with
     id := "integration.rubi04_05_01_02Rule086CosPowerTimesPowerOfLinearInSecRewritingWithArbitraryShiftOffCut"
-  legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:85"
+    legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:85"
     conditions := [.eq (.fn "k" (.args [(.var "m")])) (.fn "k" (.args [(.var "m")])), .ne (.var "d") (.int 0), .ne (.var "f") (.int 0)] }
 
 noncomputable def rubi04_05_01_02Rule086CosPowerTimesPowerOfLinearInSecRewritingWithArbitraryShiftOffCut.heads : List HeadSemantics := []

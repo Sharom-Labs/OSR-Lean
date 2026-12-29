@@ -1,10 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules001To014OfLinearPower
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_09.ProofsRule004LinearPowerTimesSinhOverLinearInCoshReduction
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.LocallyConstantSlope
+import OSR.FractionalPower.Toolkit
 
 @[expose] public section
 
