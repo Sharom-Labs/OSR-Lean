@@ -45,7 +45,8 @@ def rubi01_01_02_09Rule010TwoLinearPowersTimesQuadraticBinomialPowerRewritingWit
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p:92"
   conditions := [.eq (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.var "c") (.var "f"))) (.int 0),
     .eq (.var "m") (.var "n"),
-    .defined (.fn "k" (.args [.var "m"])), .or (.int (.fn "k" (.args [.var "m"]))) (.nint (.var "m"))] }
+    .defined (.fn "k" (.args [(.var "m")])),
+    .or (.int (.fn "k" (.args [(.var "m")]))) (.nint (.var "m"))] }
 
 noncomputable def rubi01_01_02_09Rule010TwoLinearPowersTimesQuadraticBinomialPowerRewritingWithDefinedRealSplit.heads : List HeadSemantics := []
 

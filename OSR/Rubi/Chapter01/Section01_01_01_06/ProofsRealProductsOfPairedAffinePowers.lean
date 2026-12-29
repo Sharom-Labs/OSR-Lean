@@ -69,7 +69,8 @@ def rubi01_01_01_06Rule002PolynomialTimesThreeLinearPowersRewritingWithDefinedRe
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.6 P(x) (a+b x)^m (c+d x)^n (e+f x)^p:2"
   conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
     .eq (.var "m") (.var "n"),
-    .defined (.fn "k" (.args [.var "m"])), .or (.int (.fn "k" (.args [.var "m"]))) (.nint (.var "m"))] }
+    .defined (.fn "k" (.args [(.var "m")])),
+    .or (.int (.fn "k" (.args [(.var "m")]))) (.nint (.var "m"))] }
 
 noncomputable def rubi01_01_01_06Rule002PolynomialTimesThreeLinearPowersRewritingWithDefinedRealSplit.heads : List HeadSemantics := []
 

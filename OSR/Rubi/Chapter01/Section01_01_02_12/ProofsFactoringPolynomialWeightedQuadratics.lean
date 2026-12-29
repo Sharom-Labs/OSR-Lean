@@ -23,7 +23,10 @@ def rubi01_01_02_12Rule009LinearPowerTimesPolynomialTimesQuadraticBinomialPowerR
   id := "integration.rubi01_01_02_12Rule009LinearPowerTimesPolynomialTimesQuadraticBinomialPowerRewritingCorrectedWithAnyDefinedSplit"
   legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.9 P(x) (d+e x)^m (a+b x+c x^2)^p:14"
   conditions := [.eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .nint (.var "p"), .ne (.var "d") (.int 0), .ne (.var "e") (.int 0), .defined (.fn "k" (.args [.var "p"]))] }
+    .nint (.var "p"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .defined (.fn "k" (.args [(.var "p")]))] }
 
 noncomputable def rubi01_01_02_12Rule009LinearPowerTimesPolynomialTimesQuadraticBinomialPowerRewritingCorrectedWithAnyDefinedSplit.heads : List HeadSemantics := []
 
