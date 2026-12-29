@@ -10,7 +10,7 @@ import mpmath as mp
 
 from range_labels import read_infix
 from range_statements import Unsupported
-from range_values import Function, NoValue, fraction, freeze, integer, near, slit, tol, value, variables
+from range_values import IRRATIONAL, Function, NoValue, fraction, freeze, integer, near, slit, tol, value, variables
 
 
 def inst(e, fs, stack=frozenset()):
@@ -419,6 +419,8 @@ def holds(c, env, real, fs):
         return integer(u) == (kind == 'int')
     if kind in ('rat', 'nrat'):
         if not near(mp.im(u)):
+            return kind == 'nrat'
+        if args[0][0] == 'var' and args[0][1] in env.get(IRRATIONAL, ()):
             return kind == 'nrat'
         if fraction(u) is not None:
             if structurally_rational(args[0], env):

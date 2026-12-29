@@ -1,12 +1,13 @@
 """Translate compiled patterns and guards; unsupported data must stay unknown."""
 from dataclasses import dataclass
+from itertools import product
 
 import mpmath as mp
 
 from range_conditions import holds, structurally_rational, substitute
 from range_sampling import notation, point_passes, walk
 from range_statements import Unsupported
-from range_values import Function, NoValue, closed, integer, value, variables
+from range_values import IRRATIONAL, Function, NoValue, closed, integer, value, variables
 
 
 BIN = {'plus': 'add', 'minus': 'sub', 'times': 'mul', 'divide': 'div', 'root': 'root'}
@@ -187,6 +188,7 @@ def remap(env, fs, names, functions, real):
     out = dict(env)
     out[None] = set(env[None])
     sf = dict(fs)
+    irr = set(env.get(IRRATIONAL, ()))
     for dest, src in names.items():
         if isinstance(src, tuple):
             name, _ = src
@@ -198,9 +200,13 @@ def remap(env, fs, names, functions, real):
                     raise Unsupported(f'cannot align function {name} with a scalar')
                 f = value(f.body, env, real, fs)
             out[dest] = mp.mpf(f)
+            irr.discard(dest)
         elif src in env:
             out[dest] = env[src]
             out[None].discard(dest)
+            irr.discard(dest)
+            if src in env.get(IRRATIONAL, ()):
+                irr.add(dest)
             if src in env[None]:
                 out[None].add(dest)
     for dest, (src, from_scalar) in functions.items():
@@ -227,6 +233,10 @@ def remap(env, fs, names, functions, real):
                 f = Function(f.x, body)
             sf[dest] = f
     out[None] = frozenset(out[None])
+    if irr:
+        out[IRRATIONAL] = frozenset(irr)
+    else:
+        out.pop(IRRATIONAL, None)
     return out, sf
 
 
@@ -293,6 +303,8 @@ class Compiled:
                 aligned = {k: v for k, v in aligned.items() if k and k.startswith('<constant-')}
                 aligned[None] = (literals & aligned.keys()) | frozenset(
                     name for name, expr in captures.items() if structurally_rational(expr, env))
+                aligned[IRRATIONAL] = frozenset(name for name, expr in captures.items()
+                                               if expr[0] == 'var' and expr[1] in env.get(IRRATIONAL, ()))
                 for name, expr in captures.items():
                     aligned[name] = value(expr, env, real, fs)
                 if self.covers_at(aligned, aligned_fs, real, t, exclusions=exclusions):
@@ -305,6 +317,33 @@ class Compiled:
         raise Unsupported(str(unknown or 'no consistent parameter map for the exported pattern'))
 
     def covers_at(self, env, fs, real, t, *, exclusions=None):
+        if not self.align_roles:
+            return self._covers_fixed(env, fs, real, t, exclusions=exclusions)
+        source_functions = {e[1] for e in walk(self.pat[1]) if e[0] == 'fn'}
+        unused = {e[1] for e in walk(self.guards) if e[0] == 'fn'} - source_functions
+        if not unused:
+            return self._covers_fixed(env, fs, real, t, exclusions=exclusions)
+        fixed = {k: v for k, v in fs.items() if k not in unused}
+        try:
+            # A witness-independent failed guard excludes the instance outright.
+            return self._covers_fixed(env, fixed, real, t, exclusions=exclusions)
+        except Unsupported:
+            pass
+        missing = sorted(unused)
+        if len(missing) <= 2:
+            choices = [(fs[k], 1, -1, 2, 0) if k in fs else (1, -1, 2, 0) for k in missing]
+            for constants in product(*choices):
+                trial = fixed | dict(zip(missing, constants))
+                try:
+                    if self._covers_fixed(env, trial, real, t):
+                        return True
+                except (NoValue, Unsupported):
+                    continue
+        # These metavariables aren't fixed by a match of the source pattern.
+        # An unsuccessful finite search cannot rule out another instantiation.
+        raise Unsupported('no certified assignment found for exported auxiliary functions: ' + ', '.join(missing))
+
+    def _covers_fixed(self, env, fs, real, t, *, exclusions=None):
         x, body = self.pat
         point_env = env | {x: t}
         domain = 'real' if real else 'complex'

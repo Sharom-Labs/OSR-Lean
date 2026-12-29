@@ -5,9 +5,9 @@ import random
 import mpmath as mp
 
 from range_conditions import holds, inst, polynomial
-from range_sampling import Sample, symbols, walk
+from range_sampling import Sample, spec_value, symbols, walk
 from range_statements import Unsupported
-from range_values import Function, NoValue, fraction, freeze, near, variables
+from range_values import IRRATIONAL, Function, NoValue, fraction, freeze, near, variables
 
 
 @dataclass(frozen=True)
@@ -50,6 +50,8 @@ def project(proj, env, fs, real):
                 # Every congruent numerator is coprime to the chosen denominator.
                 candidate = mp.mpf(proj.offset * denominator + 1) / denominator
                 env[param] = candidate
+                if IRRATIONAL in env:
+                    env[IRRATIONAL] -= {param}
                 return True
     expr = inst(difference(c), fs)
     p = polynomial(expr, param, env, real)
@@ -77,6 +79,8 @@ def project(proj, env, fs, real):
     if not holds(c, trial, real, fs):
         return False
     env[param] = trial[param]
+    if IRRATIONAL in env:
+        env[IRRATIONAL] -= {param}
     return True
 
 
@@ -154,6 +158,7 @@ def seeds(d, real, n, *, refine=False, coupled=False):
         # More signed rational values without turning an exact condition into
         # an approximate one. Prefer real scalars even in a complex chart.
         all_points += ('-1/100', '-1/8', '-4', '4', '8', '-8', '1/3', '-1/3')
+    irrational = sorted({c[1][1] for c in walk(d['conditions']) if c[0] == 'nrat' and c[1][0] == 'var'})
     for i in range(n):
         v = choices[i % 5]
         fs = {f: (Function(x, v) if arities.get(f) == 1 and f not in forced and i % 8 != 0 else 1)
@@ -170,6 +175,9 @@ def seeds(d, real, n, *, refine=False, coupled=False):
             for p in params:
                 if p not in power_parameters and rng.randrange(3) == 0:
                     params0[p] = [str(rng.choice((-2, -1, 1, 2))), str(rng.choice((-1, 1)))]
+        if refine and i % 3 != 2:
+            for p in irrational:
+                params0[p] = 'sqrt(2)' if i % 2 else '-sqrt(2)'
         order = chosen_controls(d['conditions'], params, rng) if refine else list(constructive)
         if i % 3:
             rng.shuffle(order)
@@ -263,7 +271,11 @@ def assignments_agree(d, seed, recipes, real, t, *, coupled=False):
             # Sample.at_precision expects decimal components for complex rationals.
             return [mp.nstr(mp.re(z), mp.mp.dps), mp.nstr(mp.im(z), mp.mp.dps)]
         return serial_scalar(mp.re(z))
-    return Sample({p: serial(z) for p,z in env.items() if p is not None}, seed.functions, t, seed.holes)
+    def spec(p, z):
+        original = seed.params[p]
+        return original if p in env.get(IRRATIONAL, ()) and z == spec_value(original) else serial(z)
+    return Sample({p: spec(p, z) for p, z in env.items() if p not in (None, IRRATIONAL)},
+                  seed.functions, t, seed.holes)
 
 
 def chart_points(d, sample, real, generic, limit, seed_index, *, refine=False):

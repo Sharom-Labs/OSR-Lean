@@ -9,6 +9,10 @@ import mpmath as mp
 from range_statements import Unsupported
 
 
+IRRATIONAL = '<exact-irrational-literals>'
+IRRATIONAL_LITERALS = {'sqrt(2)': lambda: mp.sqrt(2), '-sqrt(2)': lambda: -mp.sqrt(2)}
+
+
 class NoValue(Exception):
     """A supported primitive was outside its defined domain."""
 
@@ -355,6 +359,20 @@ def value(e, env, real, functions=None, varying=frozenset(), principal=True):
         return mp.mpf(f)
     if kind == 'head':
         actual = [ev(a) for a in args[1]]
+        if args[0].startswith('audit#'):
+            from range_conditions import structurally_rational
+            if not all(structurally_rational(a, env) for a in args[1]):
+                raise Unsupported(f'{args[0]} needs rational sample literals')
+            qs = [fraction(z) for z in actual]
+            if any(q is None for q in qs):
+                raise Unsupported(f'{args[0]} could not recover its rational arguments')
+            if args[0] == 'audit#Floor':
+                return mp.mpf(qs[0] // 1)
+            if args[0] == 'audit#Mod':
+                require(qs[1] != 0, 'Mod by zero')
+                q = qs[0] % qs[1]
+                return mp.mpf(q.numerator) / q.denominator
+            raise Unsupported(f'unknown audit operation {args[0]}')
         if args[0] in ('rubi1#Denominator', 'rubi1#Numerator'):
             from range_conditions import structurally_rational
             z, = actual

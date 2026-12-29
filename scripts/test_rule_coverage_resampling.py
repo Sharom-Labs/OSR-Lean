@@ -75,6 +75,19 @@ class DirectedSampling(unittest.TestCase):
         self.assertEqual(fixed.params['n'], '-21/11')
         self.assertFalse(state(d, fixed, True))
 
+    def test_irrational_order_survives_precise_sampling_and_role_alignment(self):
+        from rule_coverage_samples import assignments_agree
+        from range_statements import Unsupported
+        c = ('nrat', ('var', 'n'))
+        seed = Sample({'p': 'sqrt(2)'}, {}, '1')
+        with mp.workdps(120):
+            sample = assignments_agree({}, seed, [], True, '1')
+            env, _ = sample.at_precision({}, True)
+            aligned, fs = remap(env, {}, {'n': 'p'}, {}, True)
+            self.assertTrue(holds(c, aligned, True, fs))
+            with self.assertRaises(Unsupported):
+                holds(c, {'n': aligned['n']}, True, {})
+
     def test_concrete_disequality_distinguishes_different_functions(self):
         from range_sampling import state
         x = ('var', 'x')
@@ -211,6 +224,12 @@ class DirectedSampling(unittest.TestCase):
         self.assertFalse(all(holds(c, {'a': 0}, True, {}) for c in conditions))
         self.assertTrue(all(holds(c, {'a': 1}, True, {}) for c in conditions))
 
+    def test_written_mod_uses_the_sample_order_and_modulus_sign(self):
+        d = numerical_translation(('Int[Power[x_, n_], x_symbol]', '{FreeQ[n,x]}',
+                                    'Mod[n, -3]'))
+        env, _ = Sample({'n': '7/2'}, {}, '1').at_precision({}, True)
+        self.assertEqual(value(d['result'], env, True), -mp.mpf('2.5'))
+
     def test_printed_split_is_recomputed_without_rounding_to_an_integer(self):
         order = ('app2', 'mul', ('int', -1), ('var', 'p'))
         sample = Sample({'p': '1.9999999999999999999999999999999999999999999'}, {'k': -2}, '1')
@@ -226,6 +245,15 @@ class DirectedSampling(unittest.TestCase):
         c = Compiled(rule, align_roles=True)
         origin = ('t', ('app2', 'add', ('var', 'a'), ('pow', ('var', 't'), ('int', 2))))
         self.assertTrue(c.covers(origin, {'a': 2, None: {'a'}}, {}, True, 1))
+
+    def test_auxiliary_function_assignment_requires_a_satisfying_witness(self):
+        from check_rule_coverage import union
+        from test_rule_coverage import rule
+        witness = {'kind': 'OMA', 'applicant': omv('f'), 'arguments': [omv('p')]}
+        for target, expected in [(2, 'covered'), (13, 'unknown')]:
+            c = Compiled(rule([app('relation1', 'eq', witness, omi(target))]), align_roles=True)
+            result, _ = union([('candidate', c)], c.pat, {None: {'p'}, 'p': 2}, {}, True, 2)
+            self.assertEqual(result, expected)
 
     def test_parameter_renaming_preserves_parameters_captured_by_a_function(self):
         env = {'a': 5, 'b': 2, None: {'a', 'b'}}

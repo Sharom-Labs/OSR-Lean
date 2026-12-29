@@ -26,8 +26,8 @@ DIGITS = 44
 TARGET = 20
 POINTS_PER_SEED = 8
 STORE_SCHEMA = '2'
-BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0, 'charts': 3.0, 'global': 3.0, 'systems': 3.0, 'fibres': 3.0, 'domains': 2.0, 'programs': 1.5}
-SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160, 'charts': 160, 'global': 160, 'systems': 160, 'fibres': 160, 'domains': 96, 'programs': 96}
+BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0, 'charts': 3.0, 'global': 3.0, 'systems': 3.0, 'fibres': 3.0, 'domains': 2.0, 'programs': 1.5, 'auxiliary': 1.5, 'irrational': 1.5}
+SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160, 'charts': 160, 'global': 160, 'systems': 160, 'fibres': 160, 'domains': 96, 'programs': 96, 'auxiliary': 96, 'irrational': 96}
 
 
 def dump(obj):
@@ -92,15 +92,15 @@ def trial(d, sample, group, real, full=False, check_state=True):
     return ('outside', {'excluded': reason, 'values': detail}) if status == 'outside' else (status, reason)
 
 
-def scan(d, group, domain, result, seconds, n, phase):
+def scan(d, group, domain, result, seconds, n, phase, *, resume=False):
     real = domain == 'real'
     seen = set(result['seen'])
     observed, blocked = map(Counter, (result['observed'], result['blocked']))
-    refine = phase in ('refine', 'written', 'concrete', 'charts', 'global', 'systems', 'fibres', 'domains', 'programs')
+    refine = phase in ('refine', 'written', 'concrete', 'charts', 'global', 'systems', 'fibres', 'domains', 'programs', 'auxiliary', 'irrational')
     coupled = phase == 'systems'
     # This pass has its own deterministic candidate order. Keep the evidence
     # and deduplication keys, but do not interpret an old cursor in this pool.
-    start = 0 if refine else result['cursor']
+    start = 0 if refine and not resume else result['cursor']
     result['cursor'] = start
     result['status'] = 'sampling'
     try:
@@ -204,6 +204,8 @@ def main():
     p.add_argument('--pass', dest='phase', choices=tuple(BUDGETS), default='first')
     p.add_argument('--seconds', type=float)
     p.add_argument('--limit', type=int)
+    p.add_argument('--resume-budget', action='store_true',
+                   help='resume the same pool after its most recent budget exhaustion')
     p.add_argument('--family-file', type=Path)
     p.add_argument('--below-samples', type=int, metavar='N',
                    help='skip baseline rows with at least N comparable samples')
@@ -233,7 +235,10 @@ def main():
                 if old['verdict'] in ('gap', ORIGINAL) or (old['verdict'] == NOT_FOUND and baseline_count(old) >= TARGET):
                     continue
             d = store.get(g.name, domain)
-            if d['status'] in ('target', 'original') or any(k[0] == a.phase for k in d['passes']):
+            resume = bool(a.resume_budget and d['passes'] and
+                          d['passes'][-1][:2] == [a.phase, 'budget exhausted'])
+            if d['status'] in ('target', 'original') or (
+                    any(k[0] == a.phase for k in d['passes']) and not resume):
                 continue
             if a.phase != 'first' and not d['passes']:
                 continue
@@ -255,7 +260,7 @@ def main():
                         compiled = str(exc)
                     group.append((uid, compiled))
                 scan(build_source(printed, g, records), group, domain, d, budget,
-                     SEEDS[a.phase], a.phase)
+                     SEEDS[a.phase], a.phase, resume=resume)
             except NUMERICAL as exc:
                 d['status'], d['blocked'] = 'no written evaluator', {str(exc): 1}
                 d['passes'].append([a.phase, d['status'], 0, 0])

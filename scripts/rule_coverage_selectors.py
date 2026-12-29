@@ -95,6 +95,9 @@ def numerical_inputs(src):
         if (t[0] in {'RationalFunctionExpand', 'FunctionExpand', 'NormalizeIntegrand'} and
                 len(t) >= 2 and not heads(t[1]) & {'Int', 'IntHide', 'Subst'}):
             return VALUES[t[0]](*t[1:])
+        if t[0] in ('IntegerPart', 'FractionalPart', 'Numer', 'Denom') and len(t) == 2:
+            return [dict(IntegerPart='IntPart', FractionalPart='FracPart',
+                         Numer='Numerator', Denom='Denominator')[t[0]], t[1]]
         if t[0] == 'Identity' and len(t) == 2:
             return t[1]
         if t[0] == 'Condition' and len(t) == 3:

@@ -19,7 +19,8 @@ from status_inventory import parse_legacy
 # value-preserving program. A free factor or integer quotient witness is not
 # the program's actual result, and a dropped global test isn't a certificate.
 STRUCTURAL = ('shape: ', 'polynomial in a power: ', 'replacement: ', 'sum: ', 'unevaluated integral: ',
-              'function of a term: ', 'nonzero: ')
+              'function of a term: ', 'nonzero: ', 'sum of integrals: ',
+              'piecewise linear: ')
 
 
 # Wider structural readings are not accepted indiscriminately: some replace a

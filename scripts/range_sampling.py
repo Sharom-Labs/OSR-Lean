@@ -9,7 +9,7 @@ import mpmath as mp
 
 from range_conditions import holds
 from range_statements import Unsupported
-from range_values import Function, NoValue, near, slit, value, variables
+from range_values import IRRATIONAL, IRRATIONAL_LITERALS, Function, NoValue, near, slit, value, variables
 
 
 POINTS = ('0.37', '-0.63', '1.71', '-2.3', '4.4', '0.019', '0.8')
@@ -35,6 +35,8 @@ def symbols(d):
 
 
 def spec_value(spec):
+    if isinstance(spec, str) and spec in IRRATIONAL_LITERALS:
+        return IRRATIONAL_LITERALS[spec]()
     if isinstance(spec, list):
         return mp.mpc(*(mp.mpf(p) for p in spec))
     if isinstance(spec, str) and '/' in spec:
@@ -65,7 +67,10 @@ class Sample:
         if real:
             env = {k: mp.re(z) for k, z in env.items()}
             t = mp.re(t)
-        env[None] = frozenset(env)
+        irr = frozenset(k for k, v in self.params.items() if isinstance(v, str) and v in IRRATIONAL_LITERALS)
+        env[None] = frozenset(env) - irr
+        if irr:
+            env[IRRATIONAL] = irr
         if self.boundary is not None:
             i = self.boundary
             c = d['conditions'][abs(i) - 1]
@@ -108,6 +113,8 @@ def solve(c, env, fs, real):
                 if near(value(a, trial, real, fs), value(b, trial, real, fs)):
                     env[v] = root
                     env[None] -= {v}
+                    if IRRATIONAL in env:
+                        env[IRRATIONAL] -= {v}
                     return
             except NoValue:
                 continue

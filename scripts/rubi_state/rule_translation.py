@@ -189,7 +189,9 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         expr_heads(e, heads)
     head_order = list(HEADS)
     if numerical_checks:
-        heads.difference_update(("rubi1#RationalFunctionQ", "rubi1#DifferentFunctions"))  # audit-only predicates
+        # Audit-only operations have no exported head or Lean semantics.
+        heads = {h for h in heads if not h.startswith("audit#") and
+                 h not in ("rubi1#RationalFunctionQ", "rubi1#DifferentFunctions")}
 
     heads_used = sorted(heads, key=head_order.index)
     if v2 and not nonzero:
