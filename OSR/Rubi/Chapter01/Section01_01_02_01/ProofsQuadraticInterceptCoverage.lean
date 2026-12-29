@@ -119,4 +119,44 @@ theorem rubi01_01_02_01Rule003QuadraticBinomialPowerReduction_covered_by_variant
       simp [CoverageReading.real, rubi01_01_02_01Rule003QuadraticBinomialPowerReductionNondegenerate,
         ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, hn, hn']
 
+/-- The same zero-intercept split covers the complex reduction on the source branches. -/
+theorem rubi01_01_02_01Rule003QuadraticBinomialPowerReduction_covered_by_variants_complex :
+    CalculusRule.CoveredByVariants reduction [] [zeroReduction, nonzeroReduction] .complex := by
+  refine ⟨by simp, ?_, ?_, ?_⟩
+  · intro v hv
+    rcases List.mem_cons.mp hv with rfl | hv
+    · exact ⟨rfl, rfl, rfl⟩
+    · obtain rfl := List.mem_singleton.mp hv
+      exact ⟨rfl, rfl, rfl⟩
+  · refine ⟨HeadInterpretation.none, fun n => if n = "a" then 1 else if n = "p" then -5/2 else 0,
+      1, by simp [HeadInterpretation.Admits], ?_⟩
+    refine ⟨?_, Eventually.of_forall fun x => ?_⟩
+    · norm_num [CoverageReading.complex, rubi01_01_02_01Rule003QuadraticBinomialPowerReduction,
+        ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, FieldInterpretation.complex,
+        PowerExtension.complexWithHeads, Complex.cpow_neg_one, FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, Expr.closed, Expr.varList]
+    · simp [CoverageReading.complex, rubi01_01_02_01Rule003QuadraticBinomialPowerReduction,
+        HasValueOffCuts, evalWithPowers, PowerExtension.complexWithHeads, Function.update_of_ne,
+        Expr.variesWith, Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+        Expr.closed, PrincipalDomain.complex, Complex.slitPlane]
+  · intro E _
+    refine CoverageReading.coversAt_of_eq_or_ne (fun env => env "a") ?_ ?_
+    · intro env t ht hz
+      refine ⟨?_, ht.2⟩
+      exact fun c hm => (List.mem_cons.mp hm).elim (fun he => by
+        subst c
+        simpa [CoverageReading.complex, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers] using hz) (ht.1 c)
+    · intro env t ht hn
+      have hp := ht.1 _ (by simp [rubi01_01_02_01Rule003QuadraticBinomialPowerReduction] : Condition.gt (.int 0)
+        (.app2 .add (.var "p") (.app2 .mul (.int 3) (.pow (.int 2) (.int (-1))))) ∈ rubi01_01_02_01Rule003QuadraticBinomialPowerReduction.conditions)
+      refine ⟨?_, ht.2⟩
+      have hn' : env "p" + 1 ≠ 0 := by
+        intro h
+        have h' : env "p" = -1 := eq_neg_of_add_eq_zero_left h
+        have hp' := hp.2.2
+        norm_num [CoverageReading.complex, ConditionHoldsWithPrincipalValues, evalWithPowers,
+          PowerExtension.complexWithHeads, FieldInterpretation.withHeadInterpretation,
+          FieldInterpretation.complex, Complex.cpow_neg_one, h'] at hp'
+      simp [CoverageReading.complex, rubi01_01_02_01Rule003QuadraticBinomialPowerReductionNondegenerate,
+        ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, hn, hn']
+
 end OSR.Rubi
