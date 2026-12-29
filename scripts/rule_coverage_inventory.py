@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 import json
 
 from extra_conditions import added_text, head, is_strengthened, variables
-from range_statements import ROOT, Statements
+from range_statements import ROOT, Statements, tsv
 from rule_names import variant_of
 from status_inventory import exponent_class, load_rules, load_special_cases, parse_legacy, section_key, split_section
 
@@ -71,9 +71,9 @@ def certified(records):
     return {v['domain'] for v in records if v['status'] == 'proved' and v.get('certified')}
 
 
-def inventory(directory, overlay=None):
+def inventory(directory, overlay=None, layout_path=None):
     """An overlay is a focused compiled export, not inferred theorem availability."""
-    layout = Statements().layout
+    layout = Statements().layout if layout_path is None else {r[0]: r for r in tsv(layout_path) if r[0] != "id"}
     by_locator, families = vendor_families()
     rules, full = {}, {}
     for path in filter(None, (directory, overlay)):

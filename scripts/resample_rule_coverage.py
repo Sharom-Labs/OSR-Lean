@@ -191,6 +191,7 @@ def main():
     p.add_argument('previous', type=Path)
     p.add_argument('store', type=Path)
     p.add_argument('--overlay', type=Path)
+    p.add_argument('--layout', type=Path, help='layout saved with an older export snapshot')
     p.add_argument('--shard', choices=('1/2', '2/2'))
     p.add_argument('--pass', dest='phase', choices=('first', 'second'), default='first')
     p.add_argument('--seconds', type=float)
@@ -201,7 +202,7 @@ def main():
     budget = a.seconds if a.seconds is not None else (.55 if a.phase == 'first' else 2.5)
     if not 0 < budget <= 5:
         p.error('per-domain budget must be positive and at most five seconds')
-    families, _, records = inventory(a.export, a.overlay)
+    families, _, records = inventory(a.export, a.overlay, a.layout)
     with a.previous.open(newline='') as f:
         prev = {(r['original rule'], r['domain']): r for r in csv.DictReader(f, delimiter='\t')}
     special = load_special_cases()
