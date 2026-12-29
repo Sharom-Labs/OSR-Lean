@@ -2,6 +2,7 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
+public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules013To115
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules043To060WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules093To118WithPowersOfLinear
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
@@ -350,4 +351,50 @@ theorem weighted_shared_root_order_nonresonant_complex {m : ℂ}
 
 end
 
+/-- The written resultant vanishes at a shared root even though the source is regular near `0`. -/
+def rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted : CalculusRule :=
+  {rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReduction with
+    id := rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReduction.id ++ "AsPrinted"
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:175"
+    conditions := [.int (.var "n"), .gt (.var "n") (.int 1), .gt (.int (-1)) (.var "m"),
+      .ne (.var "e") (.int 0), .ne (.var "g") (.int 0), .ne (.var "b") (.int 0),
+      .ne (.var "c") (.int 0), .ne (.var "p") (.int 0)] }
+
+noncomputable def rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted.heads : List HeadSemantics := rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReduction.heads
+
+/-- The written inverse resultant has no value on this regular source neighborhood. -/
+theorem rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted_not_holds_real :
+    ¬ rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted.heads .real := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let r := rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted
+  let env : String → ℝ := fun s => if s = "m" then -2 else if s = "n" then 2 else if s = "b" then 3 else if s = "c" then 2 else 1
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ env 0 ?_ ?_ ?_ (h.2 E hE)
+  · intro i hi
+    simp [r, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReduction] at hi
+    subst i; rfl
+  · real_defined [r, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReduction, env, FieldInterpretation.real, PowerExtension.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads]
+  · filter_upwards [sample_real, affine_real] with v hv hl
+    real_defined [r, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReduction, env, Function.update, hv, hl, hv.ne', hl.ne', Real.sqrt_pos.2 hv, Real.sqrt_pos.2 hl, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads]
+  · intro Φ
+    real_defined [r, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReduction, env, FieldInterpretation.real, PowerExtension.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads]
+
+/-- The written inverse resultant has no value on this regular source neighborhood. -/
+theorem rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted_not_holds_complex :
+    ¬ rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted.heads .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let r := rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted
+  let env : String → ℂ := fun s => if s = "m" then -2 else if s = "n" then 2 else if s = "b" then 3 else if s = "c" then 2 else 1
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ env 0 ?_ ?_ ?_
+    (by simpa only [r, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReduction,
+      undefinedOnBranchCutsOf, undefinedAtZerosOf] using (h.2 E hE).2.2)
+  · intro i hi
+    simp [r, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReduction] at hi
+    subst i; rfl
+  · complex_defined [r, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReduction, env, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads]
+  · filter_upwards [sample_complex, affine_complex] with v hv hl
+    complex_defined [r, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReduction, env, hv, hl, Complex.slitPlane_ne_zero hv, Complex.slitPlane_ne_zero hl, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads]
+  · intro Φ
+    complex_defined [r, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReductionAsPrinted, rubi01_02_01_03Rule115TwoLinearPowersTimesQuadraticPowerReduction, env, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads]
 end OSR.Rubi
