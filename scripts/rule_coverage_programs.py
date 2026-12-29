@@ -1,5 +1,6 @@
 """Exact, restricted readings of printed Rubi programs for the numerical audit."""
 from rubi_shapes import heads, names, rewrite, walk
+from rubi_state.bindings import subst_pattern
 from rubi_state.terms import subst_term
 
 
@@ -114,6 +115,68 @@ def finite_program(result, x):
     indices = {k for u in walk(flat) if (k := sum_index(u)) is not None}
     flat = rewrite(rewrite(flat, constrain), linearize)
     return flat, [g for j, g in enumerate(guards) if g not in guards[:j]]
+
+
+def conditional_divisions(t, x):
+    """Read two side-effect-free successful division tests on rational charts."""
+    if (not isinstance(t, list) or t[:1] != ['Module'] or len(t) != 3 or
+            not isinstance(t[1], list) or t[1][:1] != ['List'] or
+            not isinstance(t[2], list) or t[2][:1] != ['Condition'] or len(t[2]) != 3):
+        return t, []
+    locals0 = t[1][1:]
+    _, body, tests = t[2]
+    if (not isinstance(tests, list) or tests[:1] != ['And'] or
+            not all(isinstance(v, str) for v in locals0) or
+            heads(body) & {'Module', 'With', 'Block', 'Set', 'CompoundExpression'}):
+        return t, []
+    env, guards, selectors = {}, [], []
+    for c in tests[1:]:
+        if not (isinstance(c, list) and c[:1] == ['Not'] and len(c) == 2 and
+                isinstance(c[1], list) and c[1][:1] == ['FalseQ'] and len(c[1]) == 2 and
+                isinstance(a := c[1][1], list) and a[:1] == ['Set'] and len(a) == 3):
+            return t, []
+        _, k, rhs = a
+        if (not isinstance(k, str) or k not in locals0 or k in env or not isinstance(rhs, list) or
+                len(rhs) != 4 or rhs[0] not in ('Divides', 'DerivativeDivides') or rhs[3] != x or
+                names(rhs).intersection(locals0)):
+            return t, []
+        h, v, u, _ = rhs
+        denominator = ['D', v, x] if h == 'DerivativeDivides' else v
+        ratio = ['Multiply', u, ['Power', denominator, -1]]
+        env[k] = ratio
+        guards.append(['FreeQ', ratio, x])
+        selectors.append(c)
+    if set(env) != set(locals0):
+        return t, []
+    # Leave binding to the core translator so each occurrence uses the
+    # exact, globally checked quotient instead of a sampled point value.
+    assigns = ['List', *(['Set', k, v] for k, v in env.items())]
+    return ['With', assigns, ['Condition', body, ['And', *guards]]], selectors
+
+
+def equal_function_roles(pattern, tests, result, x):
+    """Identify the plain aliases of the differentiation argument, on EqQ's fibre."""
+    if not isinstance(tests, list) or tests[:1] != ['List']:
+        return pattern, tests, result
+    targets = {u[1] for u in walk(result) if isinstance(u, list) and u[:1] == ['D'] and
+               len(u) == 3 and isinstance(u[1], str) and u[2] == x}
+    fixed = {a for c in tests[1:] if isinstance(c, list) and c[:1] == ['FreeQ'] for a in names(c[1])}
+    atoms = {u for u in walk(pattern) if isinstance(u, str)}
+    kept = ['List']
+    env = {}
+    for c in tests[1:]:
+        if isinstance(c, list) and c[:1] == ['EqQ'] and len(c) == 3 and all(isinstance(u, str) for u in c[1:]):
+            for alias, target in (c[1:], c[:0:-1]):
+                if target in targets and alias not in targets | fixed and target not in fixed and \
+                        {alias + '_', target + '_'} <= atoms and alias not in env:
+                    pattern = subst_pattern(pattern, alias, target + '_')
+                    env[alias] = target
+                    break
+            else:
+                kept.append(c)
+        else:
+            kept.append(c)
+    return pattern, subst_term(kept, env), subst_term(result, env)
 
 
 def binary_log_chart(t):

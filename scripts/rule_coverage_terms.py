@@ -295,9 +295,9 @@ class Compiled:
             if unknown:
                 raise unknown
             return False
-        from rule_coverage_alignment import maps, specialize
+        from rule_coverage_alignment import maps, rational_roles, specialize
         independent = {v['variable'] for v in self.record.get('independent', ())}
-        def aligned_match(src, positive_only=False):
+        def aligned_match(src, positive_only=False, *, fs=fs):
             nonlocal failed, unknown
             for captures, functions in maps(src, self.pat, env, fs, real, independent, max_matches=self.max_matches):
                 try:
@@ -327,6 +327,10 @@ class Compiled:
             chart = body
         if chart != body and aligned_match((x, chart), positive_only=True):
             return True
+        if any(e[0] == 'pow' and e[1][0] == 'fn' and e[2] == ('int', -1) for e in walk(self.pat[1])):
+            split, new_fs = rational_roles(body, x, fs)
+            if split != body and aligned_match((x, split), positive_only=True, fs=new_fs):
+                return True
         if failed and (unknown is None or str(unknown) == 'variant pattern does not align with the sampled source'):
             return False
         raise Unsupported(str(unknown or 'no consistent parameter map for the exported pattern'))

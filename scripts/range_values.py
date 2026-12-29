@@ -443,17 +443,17 @@ def value(e, env, real, functions=None, varying=frozenset(), principal=True):
         if any(abs(j - slopes[0]) > mp.sqrt(step) * (1 + abs(slopes[0])) for j in slopes[1:]):
             raise Unsupported('cannot evaluate calculus1#diff near a possible cusp or cut')
         return mp.fsum(slopes) / len(slopes)
-    if kind == 'bind' and args[0] in ('rubi1#Coeff', 'rubi1#Expon',
+    if kind == 'bind' and args[0] in ('rubi1#Coeff', 'rubi1#Expon', 'audit#ExponMin',
                                          'rubi1#PolynomialQuotient', 'rubi1#PolynomialRemainder'):
         from range_conditions import inst, polynomial
         sym, x, bodies, params = args
         polys = [polynomial(inst(b, functions), x, env, real) for b in bodies]
         if any(p is None for p in polys):
             raise Unsupported(f'{sym}: function sample not recognized as a polynomial')
-        if sym.endswith('#Expon'):
+        if sym in ('rubi1#Expon', 'audit#ExponMin'):
             p, = polys
             require(any(p), 'Expon is undefined for the zero polynomial')
-            return mp.mpf(len(p) - 1)
+            return mp.mpf(next(j for j, z in enumerate(p) if z) if sym == 'audit#ExponMin' else len(p) - 1)
         if sym.endswith('#Coeff'):
             p, = polys
             k, = map(ev, params)

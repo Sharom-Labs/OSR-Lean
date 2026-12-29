@@ -1,6 +1,6 @@
 """Numerical comparison may ignore rule-selection tests, never arithmetic tests."""
 from rubi_reading.context import TESTS, VALUES
-from rule_coverage_programs import binary_log_chart, finite_program
+from rule_coverage_programs import binary_log_chart, conditional_divisions, equal_function_roles, finite_program
 from rubi_shapes import MATCH_TESTS, SHAPES, heads, rewrite, walk
 from rubi_state.boolean_tests import is_heuristic
 from rubi_state.lean_terms import ff
@@ -132,6 +132,10 @@ def numerical_inputs(src, *, program_charts=False):
     chart = []
     if program_charts and x is not None:
         result, chart = finite_program(result, x)
+        result, guessed_recognizers = conditional_divisions(result, x)
+        omitted.extend(guessed_recognizers)
+        if guessed_recognizers:
+            p, tests, result = equal_function_roles(p, tests, result, x)
         if isinstance(tests, list) and tests[:1] == ['List']:
             tests = ['List', *map(binary_log_chart, tests[1:])]
     c = relax(tests, omitted, extra)

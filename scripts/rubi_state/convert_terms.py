@@ -272,6 +272,9 @@ def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
         return ("bind", "rubi1#Coeff", ctx.x, [c(args[0])], [c(args[2])])
     if head in ("Expon", "Exponent") and len(args) == 2 and is_x(args[1], ctx):
         return ("bind", "rubi1#Expon", ctx.x, [c(args[0])], [])
+    if (ctx.numerical_checks and head in ("Expon", "Exponent") and len(args) == 3 and
+            is_x(args[1], ctx) and args[2] == "Min"):
+        return ("bind", "audit#ExponMin", ctx.x, [c(args[0])], [])
     if head in EXPANSIONS:
         ctx.expansions.add(head)
         vals = [a for a in args if not is_x(a, ctx)]

@@ -31,6 +31,8 @@ DIVIDES = ("derivative: RUBI's DerivativeDivides[",)
 # expression, or restore derivative order information lost in the vendor TSV.
 EXACT_READINGS = ("equal terms: RUBI's EqQ[", "expansion: RUBI's PolynomialDivide returns an equal term",
                   "factorial: RUBI's z! is Gamma[z + 1]",
+                  "proportional terms: RUBI's LinearPairQ[",
+                  "function: RUBI's F stands for any function; it is stated as a function metavariable F.",
                   "restated: derivative of a function: the converted rule list lost RUBI's Derivative[")
 
 
@@ -69,6 +71,7 @@ class Printed:
         # No rule-specific correction or extra condition from Lean is used.
         # Only the numerical audit may validate totality on concrete samples.
         relaxed = []
+        restricted_program = False
         legacy = f'rubi@{rubi.RELEASE}:{path}:{n}' if release else f'rubi:{path}:{n}'
         try:
             if allow_selectors:
@@ -84,6 +87,7 @@ class Printed:
                     except rubi.Unsupported as chart_exc:
                         raise rubi.Unsupported(exc.what, f'{exc.detail}; concrete program chart: {chart_exc}') from chart_exc
                     relaxed = chart_relaxed
+                    restricted_program = True
             else:
                 d = rubi.translate(*src, v2=True)
         except rubi.Unsupported as exc:
@@ -104,7 +108,8 @@ class Printed:
         # The structured FunctionOfQ reading exposes a concrete composition,
         # but Rubi's syntactic recognizer need not accept that composition.
         omitted += [note for note in d['shapes'] if note.startswith(('function of a term: ', *DIVIDES, EXACT_READINGS[-1]))]
-        return dict(d, excluded=[], offCutReal=[], offCutComplex=[], omitted_selectors=omitted)
+        return dict(d, excluded=[], offCutReal=[], offCutComplex=[], omitted_selectors=omitted,
+                    restricted_program=restricted_program)
 
 
 def rebase(src, dst, sample, real):

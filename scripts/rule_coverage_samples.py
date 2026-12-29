@@ -256,6 +256,16 @@ def function_charts(d, fs, i):
         if c[:2] in (('pred', 'audit#RationalIdentity'), ('pred', 'audit#RationalConstant')):
             a, *rest = map(freeze, c[3])
             b = rest[0] if rest else ('int', 0)
+            if c[1] == 'audit#RationalConstant' and a[:2] == ('app2', 'mul') and a[3][0] == 'pow':
+                p, inv = a[2:]
+                q, order = inv[1:]
+                if p[0] == q[0] == 'pow' and p[2] == q[2] and order == ('int', -1):
+                    f, g = name(p[1]), name(q[1])
+                    if f and g:
+                        # The same base makes the quotient 1 for every order
+                        # where the original powers and quotient are defined.
+                        fs[f] = fs[g]
+                        continue
             lhs, rhs = rational_chart_equations(c[1], a, b, i)
             chart = solve_unary_chart(lhs, rhs, x, fs) or solve_unary_chart(rhs, lhs, x, fs)
             if chart:
@@ -285,17 +295,30 @@ def function_charts(d, fs, i):
                 j = sorted(fs).index(f) + 1
                 fs[f] = Function(x, ('app2', 'add', ('int', i % 5 + j*j),
                     ('app2', 'mul', ('int', j if i % 2 else -j), at_x)))
-        elif c[0] == 'eq':
-            for lhs, rhs in (c[1:], c[:0:-1]):
-                if freeze(lhs)[:2] != ('bind', 'rubi1#Expon') or rhs[0] != 'int' or not 0 <= rhs[1] <= 16:
+        elif c[0] in ('eq', 'ge', 'gt'):
+            pairs = (c[1:], c[:0:-1]) if c[0] == 'eq' else (c[1:],)
+            for lhs, rhs in pairs:
+                lhs = freeze(lhs)
+                if (lhs[:2] not in (('bind', 'rubi1#Expon'), ('bind', 'audit#ExponMin')) or
+                        rhs[0] != 'int' or not 0 <= rhs[1] <= 12):
                     continue
-                f = name(lhs[3][0])
-                if f:
-                    degree = rhs[1]
-                    leading = ('pow', at_x, ('int', degree)) if degree else ('int', 1)
+                b, = lhs[3]
+                if b[0] != 'fn' or not isinstance(fs.get(b[1]), Function) or len(b[2]) != 1:
+                    continue
+                arg, = b[2]
+                stride = (arg[2][1] if arg[:2] == ('pow', at_x) and arg[2][0] == 'int' else
+                          1 if arg == at_x else 0)
+                degree = rhs[1] + (int(c[0] == 'gt') + i % 3 if c[0] != 'eq' else 0)
+                if not 1 <= stride <= 16 or degree % stride:
+                    continue
+                degree //= stride
+                monomial = lambda j: ('pow', at_x, ('int', j)) if j else ('int', 1)
+                if lhs[1] == 'audit#ExponMin':
+                    tail = monomial(degree + 1 + i % 2)
+                else:
                     tail = ('int', 1 + i % 3) if degree < 2 or i % 2 else at_x
-                    fs[f] = Function(x, ('app2', 'add', leading, tail))
-                    break
+                fs[b[1]] = Function(x, ('app2', 'add', monomial(degree), tail))
+                break
     return fs
 
 
