@@ -127,6 +127,25 @@ def affine_root(e, x, env, real):
     return None
 
 
+def entire(e, x, env, real):
+    """A structural certificate for an everywhere-analytic elementary sample."""
+    if x not in variables(e):
+        try:
+            value(e, env, real)
+            return True
+        except (NoValue, Unsupported):
+            return False
+    if e == ('var', x):
+        return True
+    if e[0] == 'app1' and e[1] in ('sin', 'cos', 'exp', 'sinh', 'cosh', 'neg'):
+        return entire(e[2], x, env, real)
+    if e[0] == 'app2' and e[1] in ('add', 'sub', 'mul'):
+        return all(entire(a, x, env, real) for a in e[2:])
+    if e[0] == 'pow' and e[2][0] == 'int' and e[2][1] >= 0:
+        return entire(e[1], x, env, real)
+    return False
+
+
 def predicate(name, x, bodies, args, env, real, fs):
     if name == 'osr1#off_cut_complex' and real:
         return True
@@ -135,7 +154,7 @@ def predicate(name, x, bodies, args, env, real, fs):
     polys = [polynomial(e, x, env, real) for e in bodies]
 
     if name in ('osr1#defined_near', 'osr1#open_domain'):
-        if open_domain(bodies[0], x, env, real):
+        if entire(bodies[0], x, env, real) or open_domain(bodies[0], x, env, real):
             return True
         if rad := affine_root(bodies[0], x, env, real):
             if name == 'osr1#open_domain':
@@ -149,6 +168,12 @@ def predicate(name, x, bodies, args, env, real, fs):
     elif name == 'osr1#nonconstant':
         if polys[0] is not None:
             return len(polys[0]) > 1
+        if entire(bodies[0], x, env, real):
+            # A separated pair of values disproves global constancy. An
+            # everywhere-analytic function on R or C then cannot be locally constant.
+            vals = [value(bodies[0], env | {x: mp.mpf(t)}, real) for t in (0, 1, -1, 2)]
+            if any(not near(v, vals[0]) for v in vals[1:]):
+                return True
     elif name in ('osr1#rewrites', 'osr1#identity', 'osr1#agree'):
         a, b = bodies
         if a == b and (name != 'osr1#identity' or polys[0] is not None):
@@ -181,7 +206,7 @@ def predicate(name, x, bodies, args, env, real, fs):
             return real and not near(mp.im(-p[0] / p[1]))
         if name == 'osr1#above' and len(p) == 2:
             return False
-    elif name == 'osr1#differentiable' and polys[0] is not None:
+    elif name == 'osr1#differentiable' and (polys[0] is not None or entire(bodies[0], x, env, real)):
         return True
     elif name == 'osr1#piecewiseLinear' and polys[0] is not None:
         return len(polys[0]) == 2

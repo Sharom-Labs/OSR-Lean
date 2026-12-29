@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import mpmath as mp
 
-from range_conditions import holds
+from range_conditions import holds, structurally_rational
 from range_sampling import notation, point_passes, walk
 from range_statements import Unsupported
 from range_values import Function, NoValue, closed, integer, value, variables
@@ -244,6 +244,7 @@ def junction(tests, want=False):
 @dataclass
 class Compiled:
     record: dict
+    align_roles: bool = False
 
     def __post_init__(self):
         self.pat = pattern(self.record)
@@ -255,8 +256,39 @@ class Compiled:
                 self.guards.append(('unsupported', str(exc)))
 
     def covers(self, origin, env, fs, real, t):
-        names, functions = rename(origin, self.pat)
-        env, fs = remap(env, fs, names, functions, real)
+        failed, unknown = False, None
+        try:
+            names, functions = rename(origin, self.pat)
+            old_env, old_fs = remap(env, fs, names, functions, real)
+            if self.covers_at(old_env, old_fs, real, t):
+                return True
+            failed = True
+        except Unsupported as exc:
+            unknown = exc
+        if not self.align_roles:
+            if unknown:
+                raise unknown
+            return False
+        from rule_coverage_alignment import maps
+        independent = {v['variable'] for v in self.record.get('independent', ())}
+        for captures, functions in maps(origin, self.pat, env, fs, real, independent):
+            try:
+                aligned, aligned_fs = remap(env, fs, {}, functions, real)
+                aligned = {k: v for k, v in aligned.items() if k and k.startswith('<constant-')}
+                aligned[None] = frozenset(name for name, expr in captures.items()
+                                          if structurally_rational(expr, env))
+                for name, expr in captures.items():
+                    aligned[name] = value(expr, env, real, fs)
+                if self.covers_at(aligned, aligned_fs, real, t):
+                    return True
+                failed = True
+            except (NoValue, Unsupported) as exc:
+                unknown = exc
+        if failed and (unknown is None or str(unknown) == 'variant pattern does not align with the sampled source'):
+            return False
+        raise Unsupported(str(unknown or 'no consistent parameter map for the exported pattern'))
+
+    def covers_at(self, env, fs, real, t):
         x, body = self.pat
         point_env = env | {x: t}
         domain = 'real' if real else 'complex'
@@ -283,6 +315,9 @@ class Compiled:
         if d['substs']:
             raise Unsupported('integer proof with a changed residual coordinate')
         for e in walk([body, d['result'], [e for _, e in d['integrals']]]):
-            if e[0] == 'pow' and not integer(value(e[2], point_env, real, fs, {x})):
-                return False
+            if e[0] == 'pow':
+                if x in variables(e[2]):
+                    raise Unsupported('integer proof has a varying exponent')
+                if not integer(value(e[2], point_env, real, fs, {x})):
+                    return False
         return True

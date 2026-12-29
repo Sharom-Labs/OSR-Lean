@@ -7,6 +7,7 @@ import state_rubi_rules as rubi
 from range_conditions import key
 from range_sampling import Sample, local, state, symbols
 from range_statements import ROOT, Unsupported
+from rule_coverage_selectors import numerical_inputs
 from rule_coverage_terms import remap, rename
 from status_inventory import parse_legacy
 
@@ -17,18 +18,36 @@ class Printed:
                       [(True, 'rubi-release-rules.tsv'), (False, 'rubi-rules.tsv')]}
 
     @lru_cache(256)
-    def statement(self, legacy):
+    def statement(self, legacy, allow_selectors=False):
         path, n, release = parse_legacy(legacy)
+        return self.statement_at(path, n, release, allow_selectors)
+
+    @lru_cache(256)
+    def statement_at(self, path, n, release, allow_selectors=False):
         src = self.lists[release][path, n][1:]
         # Use the direct v2 reading only. A fallback with altered conditions
         # or a rewritten result is useful in OSR, but isn't the printed test.
+        relaxed = []
+        if allow_selectors:
+            src, relaxed = numerical_inputs(src)
         try:
             d = rubi.translate(*src, v2=True)
         except rubi.Unsupported as exc:
-            raise Unsupported(f'printed formula: {exc}') from exc
-        if d['syntactic'] or d['form_tests'] or d['undecided'] or d['integrability'] or d['heuristics']:
+            detail = f': {exc.detail}' if exc.detail else ''
+            raise Unsupported(f'printed formula: {exc}{detail}') from exc
+        selectors = [d[k] for k in ('syntactic', 'form_tests', 'integrability', 'heuristics', 'options')]
+        # Sign/ordering flags record that Rubi's symbolic sign heuristic need
+        # not agree with the actual ordered value; clauses still contain the
+        # mathematical comparison. Refuse readings that drop any other test.
+        signs = {'PosQ', 'NegQ', 'GtQ', 'GeQ', 'LtQ', 'LeQ'}
+        def sign(test):
+            return test[1][0] in signs if test[0] == 'Not' else test[0] in signs
+        if d['undecided'] and (not allow_selectors or not all(map(sign, d['undecided']))):
+            raise Unsupported(f'undecided mathematical test: {d["undecided"]!r}')
+        omitted = relaxed + [test for group in selectors for test in group] + d['undecided']
+        if omitted and not allow_selectors:
             raise Unsupported('printed formula has unmodeled syntactic or heuristic tests')
-        return dict(d, excluded=[], offCutReal=[], offCutComplex=[])
+        return dict(d, excluded=[], offCutReal=[], offCutComplex=[], omitted_selectors=omitted)
 
 
 def rebase(src, dst, sample, real):
