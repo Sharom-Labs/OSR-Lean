@@ -7184,6 +7184,7 @@
 =7178	strengthened: Positive normalized slopes and 0<n<1/2 keep both normalized bases in the open right half-plane. Two right-half-plane factors never wrap their principal logarithms; the scale conditions use the equivalent comparisons of distances to −1 and 1.
 =7179	strengthened: The stationary chart checks just the written residual power domain and the scalar identity at the fixed phase, instead of requiring a positive real scale or an integral combined order.
 =7180	strengthened: The composed powered logarithm is locally constant if the inner order is zero or the quotient has zero derivative on the written source neighborhoods. This includes constant negative logarithm arguments; the written residual denominators still have values.
+=7181	strengthened: keep the printed primitive on the complex slit charts of its two written factors. Constant roots use their written domains rather than real inequalities.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25339,3 +25340,5 @@ integration.rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPol
 integration.rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionAtStationaryLogarithm	=7180
 integration.rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsAtStationaryLogarithm	=7180
 integration.rubi03_05Rule007PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialOverLinearReductionAtStationaryLogarithm	=7180
+integration.rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerateOnComplexArcsinChart	=7181
+integration.rubi01_02_02_03Rule045QuadraticBinomialOverSqrtQuarticTrinomialClosedFormNondegenerateOnComplexArcsinChart	=7181
