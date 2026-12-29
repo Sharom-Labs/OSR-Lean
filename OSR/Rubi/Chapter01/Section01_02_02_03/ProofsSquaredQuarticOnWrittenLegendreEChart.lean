@@ -39,7 +39,7 @@ noncomputable def rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomia
 
 private abbrev chart := rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormNondegenerateOnWrittenLegendreChart
 
-private theorem squared_quartic_E_leaves_point (E : HeadInterpretation ℝ)
+private theorem squared_quartic_e_leaves_point (E : HeadInterpretation ℝ)
     (hE : E.Admits HeadSemantics.real rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormNondegenerateOnWrittenLegendreChart.heads) :
     BranchCutsLeaveAPoint (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
       chart.x chart.conditions chart.body chart.offCutReal := by
@@ -76,7 +76,7 @@ private theorem squared_quartic_E_leaves_point (E : HeadInterpretation ℝ)
 
 theorem rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormNondegenerateOnWrittenLegendreChart_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormNondegenerateOnWrittenLegendreChart.heads rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormNondegenerateOnWrittenLegendreChart .real := .of_off_all_cuts_real <| by
-  refine ⟨ellipticE_allHeadsHaveMeaning_real, fun E hE => ⟨squared_quartic_E_leaves_point E hE, ?_⟩⟩
+  refine ⟨ellipticE_allHeadsHaveMeaning_real, fun E hE => ⟨squared_quartic_e_leaves_point E hE, ?_⟩⟩
   simp only [CalculusRule.HoldsAwayFromExcludedPointsWithPowers, CalculusRule.awayFromBranchCuts,
     CalculusRule.HoldsForIntegrandWithPowers, chart, rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormNondegenerateOnWrittenLegendreChart, rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormNondegenerate]
   intro env hcs t hFt
@@ -141,7 +141,7 @@ theorem rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredCl
 
 
 /-- The positive central chart persists for the quartic with parameter `5/4`. -/
-theorem squared_quartic_E_central_chart_instance (E : HeadInterpretation ℝ)
+theorem squared_quartic_e_central_chart_instance (E : HeadInterpretation ℝ)
     (hE : E.Admits HeadSemantics.real rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormNondegenerateOnWrittenLegendreChart.heads) :
     let env : String → ℝ := fun k => if k = "b" then -3 else if k = "x" then 0 else 1
     let I := FieldInterpretation.real.withHeadInterpretation E

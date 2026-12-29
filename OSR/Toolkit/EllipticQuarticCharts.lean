@@ -66,7 +66,7 @@ theorem real_elliptic_domain_two_arctan_iff (y m : ℝ) :
       exact realEllipticDomain_of_abs_le hlo.le hhi.le hk
 
 /-- For E the parameter-one boundary is allowed, including at the zero of its continuous kernel. -/
-theorem real_elliptic_E_domain_two_arctan_iff (y m : ℝ) :
+theorem real_elliptic_e_domain_two_arctan_iff (y m : ℝ) :
     RealEllipticEDomain (2 * Real.arctan y) m ↔
       m ≤ 1 ∨ (|y| < 1 ∧ 0 < 1 - m * Real.sin (2 * Real.arctan y) ^ 2) := by
   rw [RealEllipticEDomain, real_elliptic_domain_two_arctan_iff]
@@ -138,7 +138,7 @@ theorem quartic_central_and_outer_legendre_points :
         ¬RealEllipticDomain (2 * Real.arctan 2) (5 / 4) ∧
         ¬RealEllipticEDomain (2 * Real.arctan 2) (5 / 4)) := by
   rw [real_elliptic_domain_two_arctan_iff, real_elliptic_domain_two_arctan_iff,
-    real_elliptic_E_domain_two_arctan_iff]
+    real_elliptic_e_domain_two_arctan_iff]
   norm_num
 
 /-- The written third-kind head is regular in a neighborhood of amplitude zero for all finite parameters. -/

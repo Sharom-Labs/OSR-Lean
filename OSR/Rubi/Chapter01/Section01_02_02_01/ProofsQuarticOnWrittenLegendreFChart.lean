@@ -35,7 +35,7 @@ noncomputable def rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormNon
 
 private abbrev chart := rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart
 
-private theorem quartic_F_leaves_point (E : HeadInterpretation ℝ)
+private theorem quartic_f_leaves_point (E : HeadInterpretation ℝ)
     (hE : E.Admits HeadSemantics.real rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart.heads) :
     BranchCutsLeaveAPoint (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
       chart.x chart.conditions chart.body chart.offCutReal := by
@@ -63,7 +63,7 @@ private theorem quartic_F_leaves_point (E : HeadInterpretation ℝ)
 
 theorem rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart.heads rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart .real := .of_off_all_cuts_real <| by
-  refine ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => ⟨quartic_F_leaves_point E hE, ?_⟩⟩
+  refine ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => ⟨quartic_f_leaves_point E hE, ?_⟩⟩
   simp only [CalculusRule.HoldsAwayFromExcludedPointsWithPowers, CalculusRule.awayFromBranchCuts,
     CalculusRule.HoldsForIntegrandWithPowers, chart, rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart, rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormNondegenerate]
   intro env hcs t hFt
@@ -103,7 +103,7 @@ theorem rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormNondegenerate
 
 
 /-- The positive central chart persists for the quartic with parameter `5/4`. -/
-theorem quartic_F_central_chart_instance (E : HeadInterpretation ℝ)
+theorem quartic_f_central_chart_instance (E : HeadInterpretation ℝ)
     (hE : E.Admits HeadSemantics.real rubi01_02_02_01Rule041OneOverSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart.heads) :
     let env : String → ℝ := fun k => if k = "b" then -3 else if k = "x" then 0 else 1
     let I := FieldInterpretation.real.withHeadInterpretation E

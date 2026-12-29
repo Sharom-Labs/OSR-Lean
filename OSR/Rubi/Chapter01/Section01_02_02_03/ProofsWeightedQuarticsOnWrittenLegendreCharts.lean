@@ -45,7 +45,7 @@ def rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTri
 
 noncomputable def rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart.heads : List HeadSemantics := rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerate.heads
 
-private theorem weighted_F_leaves_point (E : HeadInterpretation ℝ)
+private theorem weighted_f_leaves_point (E : HeadInterpretation ℝ)
     (hE : E.Admits HeadSemantics.real rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart.heads) :
     BranchCutsLeaveAPoint (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
       rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart.x rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart.conditions rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart.body rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart.offCutReal := by
@@ -73,7 +73,7 @@ private theorem weighted_F_leaves_point (E : HeadInterpretation ℝ)
 
 theorem rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart.heads rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart .real := .of_off_all_cuts_real <| by
-  refine ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => ⟨weighted_F_leaves_point E hE, ?_⟩⟩
+  refine ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => ⟨weighted_f_leaves_point E hE, ?_⟩⟩
   simp only [CalculusRule.HoldsAwayFromExcludedPointsWithPowers, CalculusRule.awayFromBranchCuts,
     CalculusRule.HoldsForIntegrandWithPowers, rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart, rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerate]
   intro env hcs t hFt
@@ -149,7 +149,7 @@ def rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFor
 
 noncomputable def rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFormNondegenerateOnWrittenLegendreChart.heads : List HeadSemantics := rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFormNondegenerate.heads
 
-private theorem weighted_E_leaves_point (E : HeadInterpretation ℝ)
+private theorem weighted_e_leaves_point (E : HeadInterpretation ℝ)
     (hE : E.Admits HeadSemantics.real rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFormNondegenerateOnWrittenLegendreChart.heads) :
     BranchCutsLeaveAPoint (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
       rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFormNondegenerateOnWrittenLegendreChart.x rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFormNondegenerateOnWrittenLegendreChart.conditions rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFormNondegenerateOnWrittenLegendreChart.body rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFormNondegenerateOnWrittenLegendreChart.offCutReal := by
@@ -177,7 +177,7 @@ private theorem weighted_E_leaves_point (E : HeadInterpretation ℝ)
 
 theorem rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFormNondegenerateOnWrittenLegendreChart_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFormNondegenerateOnWrittenLegendreChart.heads rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFormNondegenerateOnWrittenLegendreChart .real := .of_off_all_cuts_real <| by
-  refine ⟨ellipticE_allHeadsHaveMeaning_real, fun E hE => ⟨weighted_E_leaves_point E hE, ?_⟩⟩
+  refine ⟨ellipticE_allHeadsHaveMeaning_real, fun E hE => ⟨weighted_e_leaves_point E hE, ?_⟩⟩
   simp only [CalculusRule.HoldsAwayFromExcludedPointsWithPowers, CalculusRule.awayFromBranchCuts,
     CalculusRule.HoldsForIntegrandWithPowers, rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFormNondegenerateOnWrittenLegendreChart, rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFormNondegenerate]
   intro env hcs t hFt
@@ -238,7 +238,7 @@ theorem rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClose
 
 
 /-- At `a=d=1, b=-5, c=5, e=-1`, the parameter is `5/4` and the central chart is nonempty. -/
-theorem weighted_F_central_chart_instance (E : HeadInterpretation ℝ)
+theorem weighted_f_central_chart_instance (E : HeadInterpretation ℝ)
     (hE : E.Admits HeadSemantics.real rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerateOnWrittenLegendreChart.heads) :
     let env : String → ℝ := fun k => if k = "b" then -5 else if k = "c" then 5 else if k = "e" then -1 else if k = "x" then 0 else 1
     let I := FieldInterpretation.real.withHeadInterpretation E
@@ -257,7 +257,7 @@ theorem weighted_F_central_chart_instance (E : HeadInterpretation ℝ)
     PowerExtension.real, Heads.RealEllipticDomain, Heads.RealEllipticEDomain]
 
 /-- At `a=d=1, b=-5, c=5, e=-1`, the parameter is `5/4` and the central chart is nonempty. -/
-theorem weighted_E_central_chart_instance (E : HeadInterpretation ℝ)
+theorem weighted_e_central_chart_instance (E : HeadInterpretation ℝ)
     (hE : E.Admits HeadSemantics.real rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFormNondegenerateOnWrittenLegendreChart.heads) :
     let env : String → ℝ := fun k => if k = "b" then -5 else if k = "c" then 5 else if k = "e" then -1 else if k = "x" then 0 else 1
     let I := FieldInterpretation.real.withHeadInterpretation E
