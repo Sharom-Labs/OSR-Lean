@@ -36,7 +36,7 @@ def rubi01_02_01_03Rule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClose
 
 def rubi01_02_01_03Rule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedFormWithPrincipalConstantRoots.heads : List HeadSemantics := rubi01_02_01_03Rule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedForm.heads
 
-private theorem principalDerivative (E : HeadInterpretation ℂ) (hE : E.Admits HeadSemantics.complex rubi01_02_01_03Rule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedFormWithPrincipalConstantRoots.heads) :
+private theorem principal_derivative (E : HeadInterpretation ℂ) (hE : E.Admits HeadSemantics.complex rubi01_02_01_03Rule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedFormWithPrincipalConstantRoots.heads) :
     ({ rubi01_02_01_03Rule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedFormWithPrincipalConstantRoots with offCutComplex := [] } : CalculusRule).HoldsOnDomain
       (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
       (HasValueOffCuts _ (PowerExtension.complexWithHeads E) .complex ["x"])
@@ -136,7 +136,7 @@ private theorem principalDerivative (E : HeadInterpretation ℂ) (hE : E.Admits 
           ((ComplexFunctions.sqrt (d + e * v))⁻¹ * (ComplexFunctions.sqrt (2 * c * f + -(g * (b + s))))⁻¹)))
         ((b * d + s * d + -(2 * a * e)) * (2 * c * f + -(g * (b + s))) * ((2 * c * d + -(e * (b + s)))⁻¹ * (b * f + s * f + -(2 * a * g))⁻¹))) * h4
 
-private theorem principalCuts (E : HeadInterpretation ℂ) (env : String → ℂ)
+private theorem principal_cuts (E : HeadInterpretation ℂ) (env : String → ℂ)
     (hcs : ∀ c ∈ rubi01_02_01_03Rule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedFormWithPrincipalConstantRoots.conditions,
       ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c)
     (t : ℂ) (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
@@ -218,9 +218,9 @@ private theorem principalCuts (E : HeadInterpretation ℂ) (env : String → ℂ
 
 theorem rubi01_02_01_03Rule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedFormWithPrincipalConstantRoots_holds_complex :
     rubi01_02_01_03Rule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedFormWithPrincipalConstantRoots.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedFormWithPrincipalConstantRoots.heads .complex := by
-  refine ⟨ellipticPi_allHeadsHaveMeaning_complex, fun E hE => ⟨?_, ?_, principalDerivative E hE⟩⟩
+  refine ⟨ellipticPi_allHeadsHaveMeaning_complex, fun E hE => ⟨?_, ?_, principal_derivative E hE⟩⟩
   · intro _ env hc t hF
-    exact principalCuts E env hc t hF
+    exact principal_cuts E env hc t hF
   · intro env hc t hF e he
     exact False.elim (List.not_mem_nil he)
 
