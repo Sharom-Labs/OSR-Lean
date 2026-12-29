@@ -7136,41 +7136,23 @@
 =7135	added over ℝ: k(p) ∈ ℤ or a > 0, RUBI's rule can have no value without it
 =7136	added over ℝ: k(p) ∈ ℤ or d > 0, RUBI's rule can have no value without it
 =7137	strengthened: the written real Legendre head must have a value along its amplitude path. The point x=0 supplies a nonempty source chart even when the parameter is greater than one, and the outer component past the first zero of the elliptic kernel is not included.
-=7137	strengthened: This variant uses the chart conditions written in Lean. Only the two written partial-fraction denominators must be nonzero; a defined constant square root can be zero.
 =7138	strengthened: the written real Legendre head must have a value along its amplitude path. The point x=0 is in the chart for m=5/4, but an outer source component past a zero of the kernel is not.
-=7138	strengthened: This variant uses the chart conditions written in Lean. The Appell arguments stay off their cuts on this chart, so neither source order needs to be nonnegative when it is an integer. The written prefactors and bottom parameter keep their domain restrictions.
 =7139	strengthened: the written split function must have a value, but its value can be nonintegral on the positive-scale chart.
-=7139	strengthened: This variant uses the chart conditions written in Lean. The determinant and b are written divisors. On the chart where one minus the Gauss argument is off its cut, the integer n need not be nonnegative and no normalized-slope sign is needed.
 =7140	strengthened: use the written interior inverse-sine chart. The central component is nonempty without a global sign selector on c or a strict discriminant test.
-=7140	strengthened: This variant uses the chart conditions written in Lean. The nonintegral source order and positive scale force a positive coordinate. The auxiliary split order need only have a value.
 =7141	strengthened: keep the written third-kind path and endpoint pole tests.
-=7141	strengthened: This variant uses the chart conditions written in Lean. The source powers force a positive coordinate. A positive scale lets the split powers recombine for any defined auxiliary split order.
 =7142	strengthened: For d<0 and nonintegral q the written first factor stays off the principal cut wherever the source is defined. Away from the real line the factors have opposite imaginary parts; on the real line their product and the first factor force the second positive.
-=7142	strengthened: This variant uses the chart conditions written in Lean. The source domain and positive scale justify the complex power normalization, with the written recurrence divisors still nonzero.
 =7143	strengthened: The positive scale and the nonintegral quadratic order force the normalized factors positive when their affine relation has a nonnegative intercept and a negative slope. The literal split order only has to be defined.
-=7143	strengthened: This variant uses the chart conditions written in Lean. The written constant cube-root base is nonzero by the coefficient conditions. Its principal value exists on the negative real axis as well; the varying cuts and the written antiderivative are unchanged.
 =7144	added over ℝ: p ∉ ℤ, RUBI's rule can have no value without it
-=7144	strengthened: This variant uses the chart conditions written in Lean. The unit auxiliary order need not be the denominator of a rational source exponent. The coordinate and base keep their written domain restrictions.
 =7145	strengthened: Require differentiability of the composed principal logarithm on the written source only. The exponential identity forces the inner derivative where the written log exists.
-=7145	strengthened: This variant uses the chart conditions written in Lean. The product is linear in x, so the substitution only uses powers of order one and the remaining integral powers are defined on the source domain.
 =7146	range: RewritesQ[Multiply[0, Log[u[x]]], Multiply[0, D[Log[u[x]], x]]] is not one of RUBI's tests. Require differentiability of the composed principal logarithm on the written source only. The exponential identity forces the inner derivative where the written log exists.
-=7146	strengthened: This variant uses the chart conditions written in Lean. A positive integral p terminates the Gauss series and makes the written normalization ratio power integral. The ratio may be negative; the source and all printed divisors must still be defined.
 =7147	added over ℂ: rewrites(0 ln(u(x)), 0 ['Log', ['u', 'x']]'), RUBI's rule can be wrong without it
-=7147	strengthened: This variant uses the chart conditions written in Lean. The nonzero principal scale root cancels between the prefactor and the elliptic amplitude derivative; no sign restriction on −b/d is needed over ℂ.
 =7148	range: RewritesQ[Multiply[0, Multiply[v[x], Log[u[x]]]], Multiply[0, D[Log[u[x]], x]]] is not one of RUBI's tests. Require differentiability of the composed principal logarithm on the written source only. The exponential identity forces the inner derivative where the written log exists.
-=7148	strengthened: This variant uses the chart conditions written in Lean. For positive b/a and 0<n<1/2, the Gauss argument complement has positive real part throughout the complex source slit, including when p is a negative integer.
 =7149	added over ℂ: rewrites(0 v(x) ln(u(x)), 0 ['Log', ['u', 'x']]'), RUBI's rule can be wrong without it
-=7149	strengthened: This variant uses the chart conditions written in Lean. For c>0 and b/a≥0 the Gauss complement is positive wherever the real source is defined, independently of the determinant sign. The integral order p can be negative.
 =7150	strengthened: Require the derivative of the whole displayed explicit factor to equal the written product-rule slope, on the source neighborhoods only. The slope also requires each written residual to have a value.
-=7150	strengthened: This variant uses the chart conditions written in Lean. Positive normalized slopes and a positive coordinate keep both Appell argument complements positive. Neither upper exponent is required to avoid negative integers.
 =7151	range: RewritesQ[Multiply[0, Multiply[Multiply[u[x], Log[v[x]]], Log[w[x]]]], Add[D[Multiply[Log[v[x]], Log[w[x]]], x], Multiply[-1, Add[Multiply[Log[w[x]], Multiply[D[v[x], x], Power[v[x], -1]]], Multiply[Log[v[x]], Multiply[D[w[x], x], Power[w[x], -1]]]]]]] is not one of RUBI's tests. Require the derivative of the whole displayed explicit factor to equal the written product-rule slope, on the source neighborhoods only. The slope also requires each written residual to have a value.
-=7151	strengthened: This variant uses the chart conditions written in Lean. On the positive ratio chart, coefficient rotation allows the principal cube root of b/a, including negative real b/a. The varying cut exclusions are unchanged.
 =7152	added over ℂ: rewrites(0 u(x) ln(v(x)) ln(w(x)), ['Multiply', ['Log', ['v', 'x']], ['Log', ['w', 'x']]]' - (ln(w(x)) ['v', 'x']'/v(x) + ln(v(x)) ['w', 'x']'/w(x))), RUBI's rule can be wrong without it
-=7152	strengthened: This variant uses the chart conditions written in Lean. For d<0 and nonintegral q the written first factor stays off the principal cut wherever the source is defined. Away from the real line the factors have opposite imaginary parts; on the real line their product and the first factor force the second positive.
 =7153	added over ℝ: b^2 > a^2, RUBI's rule can have no value without it
-=7153	strengthened: This variant uses the chart conditions written in Lean. The positive scale and the nonintegral quadratic order force the normalized factors positive when their affine relation has a nonnegative intercept and a negative slope. The literal split order only has to be defined.
 =7154	strengthened: The printed real elliptic E result holds on the nonempty exterior ratio chart of its own radicals, without global signs or discriminants of the individual affine bases.
-=7154	strengthened: This variant uses the chart conditions written in Lean. Use the principal cube root of b, including negative real b. The derivative and the thinness of the listed varying cuts use only its cube and nonvanishing.
 =7155	strengthened: The printed real elliptic Π result is proved on its written radical and head chart; the old global affine sign and discriminant selectors are not needed.
 =7156	strengthened: The real written EllipticPi primitive holds where its shifted half-angle path and printed scalar prefactor have values.
 =7157	strengthened: The real elliptic primitive holds on the written interior sine ratio chart, including modulus zero.
@@ -7178,6 +7160,23 @@
 =7159	strengthened: The real written hypergeometric split allows any defined k on the positive trigonometric component forced by the source.
 =7160	added: defined(k((n - 1)/2)), RUBI's rule has no value without it
 =7161	strengthened: The complex sine Möbius chart allows the written endpoint to equal or exceed the slope, and includes constant affine bases with principal roots.
+=7162	strengthened: This variant uses the chart conditions written in Lean. Only the two written partial-fraction denominators must be nonzero; a defined constant square root can be zero.
+=7163	strengthened: This variant uses the chart conditions written in Lean. The Appell arguments stay off their cuts on this chart, so neither source order needs to be nonnegative when it is an integer. The written prefactors and bottom parameter keep their domain restrictions.
+=7164	strengthened: This variant uses the chart conditions written in Lean. The determinant and b are written divisors. On the chart where one minus the Gauss argument is off its cut, the integer n need not be nonnegative and no normalized-slope sign is needed.
+=7165	strengthened: This variant uses the chart conditions written in Lean. The nonintegral source order and positive scale force a positive coordinate. The auxiliary split order need only have a value.
+=7166	strengthened: This variant uses the chart conditions written in Lean. The source powers force a positive coordinate. A positive scale lets the split powers recombine for any defined auxiliary split order.
+=7167	strengthened: This variant uses the chart conditions written in Lean. The source domain and positive scale justify the complex power normalization, with the written recurrence divisors still nonzero.
+=7168	strengthened: This variant uses the chart conditions written in Lean. The written constant cube-root base is nonzero by the coefficient conditions. Its principal value exists on the negative real axis as well; the varying cuts and the written antiderivative are unchanged.
+=7169	strengthened: This variant uses the chart conditions written in Lean. The unit auxiliary order need not be the denominator of a rational source exponent. The coordinate and base keep their written domain restrictions.
+=7170	strengthened: This variant uses the chart conditions written in Lean. The product is linear in x, so the substitution only uses powers of order one and the remaining integral powers are defined on the source domain.
+=7171	strengthened: This variant uses the chart conditions written in Lean. A positive integral p terminates the Gauss series and makes the written normalization ratio power integral. The ratio may be negative; the source and all printed divisors must still be defined.
+=7172	strengthened: This variant uses the chart conditions written in Lean. The nonzero principal scale root cancels between the prefactor and the elliptic amplitude derivative; no sign restriction on −b/d is needed over ℂ.
+=7173	strengthened: This variant uses the chart conditions written in Lean. For positive b/a and 0<n<1/2, the Gauss argument complement has positive real part throughout the complex source slit, including when p is a negative integer.
+=7174	strengthened: This variant uses the chart conditions written in Lean. For c>0 and b/a≥0 the Gauss complement is positive wherever the real source is defined, independently of the determinant sign. The integral order p can be negative.
+=7175	strengthened: This variant uses the chart conditions written in Lean. Positive normalized slopes and a positive coordinate keep both Appell argument complements positive. Neither upper exponent is required to avoid negative integers.
+=7176	strengthened: This variant uses the chart conditions written in Lean. On the positive ratio chart, coefficient rotation allows the principal cube root of b/a, including negative real b/a. The varying cut exclusions are unchanged.
+=7177	strengthened: This variant uses the chart conditions written in Lean. Use the principal cube root of b, including negative real b. The derivative and the thinness of the listed varying cuts use only its cube and nonvanishing.
+=7178	strengthened: Positive normalized slopes and 0<n<1/2 keep both normalized bases in the open right half-plane. Two right-half-plane factors never wrap their principal logarithms; the scale conditions use the equivalent comparisons of distances to −1 and 1.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25211,73 +25210,75 @@ integration.rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormNonde
 integration.rubi04_01_02_01Rule083OneOverProductOfSqrtOfLinearInSinAndSqrtSinClosedFormOnPrincipalSineMobiusChart	=7161	range: the statement has EqQ[Power[d, 2], 1], NeQ[f, 0], Or[EqQ[Multiply[b, d], 0], GtQ[Power[Multiply[b, d], 2], 0]], and Or[EqQ[Multiply[b, d], 0], GtQ[Add[a, Multiply[b, d]], 0]] in place of RUBI's tests (LtQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Power[d, 2], 1]; GtQ[Multiply[b, d], 0]) and of the nonzero parameters of its pattern. Multiply[b, d] is the slope in the sine coordinate. A constant affine base has its existing principal root. Otherwise the slope is real, the written endpoint is positive, and the principal root of the Möbius ratio is the ratio of the roots. The squared comparison is not needed; a=b=d=1 gives modulus zero.	added over ℂ: b d = 0 or (b d)^2 > 0, RUBI's rule can fail without it	added over ℂ: b d = 0 or a + b d > 0, RUBI's rule can fail without it	=6164
 integration.rubi04_01_02_03Rule004SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedFormOnPrincipalSineMobiusChart	=7161	range: the statement has EqQ[d, c], NeQ[f, 0], Or[EqQ[b, 0], GtQ[Power[b, 2], 0]], Or[EqQ[b, 0], GtQ[Add[a, b], 0]], and NeQ[Add[a, b], 0] in place of RUBI's tests (EqQ[d, c]; GtQ[Add[Power[b, 2], Multiply[-1, Power[a, 2]]], 0]; GtQ[b, 0]) and of the nonzero parameters of its pattern. b is the slope in the sine coordinate. A constant affine base has its existing principal root. Otherwise the slope is real, the written endpoint is positive, and the principal root of the Möbius ratio is the ratio of the roots. The squared comparison is not needed; a=b=d=1 gives modulus zero.	added over ℂ: b = 0 or b^2 > 0, RUBI's rule can fail without it	added over ℂ: b = 0 or a + b > 0, RUBI's rule can fail without it	added over ℂ: a + b ≠ 0, RUBI's rule can have no value without it	=6164
 integration.rubi01_01_02_07Rule023LinearPowerTimesQuadraticBinomialPowerRewritingOnPositiveFactors	strengthened: This variant uses the chart conditions written in Lean. On the positive chart the normalized affine factors have their written real powers even when the quadratic constant term is negative.
-integration.rubi01_01_02_08Rule101SqrtXOverProductOfSqrtLinearAndQuadraticBinomialExpansionWithDefinedRoot	=7137
-integration.rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionWithDefinedRoot	=7137
-integration.rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionWithDefinedRoot	=7137
-integration.rubi01_01_02_03Rule058TwoQuadraticBinomialPowersClosedFormOnWrittenAppellChart	=7138
-integration.rubi01_01_02_04Rule066XPowerTimesTwoQuadraticBinomialPowersClosedFormOnWrittenAppellChart	=7138
-integration.rubi01_01_03_03Rule066TwoBinomialPowersClosedFormOnWrittenAppellChart	=7138
-integration.rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormOnWrittenAppellChart	=7138
-integration.rubi01_01_01_02Rule048TwoLinearPowersClosedFormOnWrittenGaussChart	=7139
-integration.rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormOnWrittenGaussChart	=7139
+integration.rubi01_01_02_08Rule101SqrtXOverProductOfSqrtLinearAndQuadraticBinomialExpansionWithDefinedRoot	=7162
+integration.rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionWithDefinedRoot	=7162
+integration.rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionWithDefinedRoot	=7162
+integration.rubi01_01_02_03Rule058TwoQuadraticBinomialPowersClosedFormOnWrittenAppellChart	=7163
+integration.rubi01_01_02_04Rule066XPowerTimesTwoQuadraticBinomialPowersClosedFormOnWrittenAppellChart	=7163
+integration.rubi01_01_03_03Rule066TwoBinomialPowersClosedFormOnWrittenAppellChart	=7163
+integration.rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormOnWrittenAppellChart	=7163
+integration.rubi01_01_01_02Rule048TwoLinearPowersClosedFormOnWrittenGaussChart	=7164
+integration.rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormOnWrittenGaussChart	=7164
 integration.rubi01_01_01_02Rule045XPowerTimesLinearPowerClosedFormWithTerminatingOrOffCutGauss	strengthened: This variant uses the chart conditions written in Lean. A nonnegative integer m terminates the Gauss series. At nonintegral m the positive scale and source domain put the argument off the cut. In both cases n+1 must avoid nonpositive integers.
 integration.rubi01_01_01_02Rule047XPowerTimesLinearPowerRewritingWithPositiveWrittenScale	strengthened: This variant uses the chart conditions written in Lean. The positive written scale and the nonintegral source order force both monomial bases positive. The auxiliary split order need only have a value.
 integration.rubi01_01_03_01Rule045BinomialPowerRewritingWithPositiveScale	strengthened: This variant uses the chart conditions written in Lean. On the stated principal chart a positive real scale leaves the argument unchanged. The auxiliary split order need only have a value.
 integration.rubi01_01_03_06Rule034XPowerTimesThreeBinomialPowersRewritingOnPositiveSourceChart	strengthened: This variant uses the chart conditions written in Lean. A nonintegral real order forces the reciprocal source coordinate positive. The reciprocal-power identity then holds without an integer order.
-integration.rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial	=7140
-integration.rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial	=7140
-integration.rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial	=7140
-integration.rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewritingWithPositiveMonomial	=7140
-integration.rubi01_01_03_04Rule003TwoXPowersTimesBinomialPowerRewritingWithPositiveMonomial	=7141
-integration.rubi01_01_03_04Version4_16Rule071XPowerTimesTwoBinomialPowersRewritingWithPositiveMonomial	=7141
-integration.rubi01_01_03_04Rule081XPowerTimesTwoBinomialPowersRewritingWithPositiveMonomial	=7141
-integration.rubi01_01_03_06Rule003TwoXPowersTimesTwoBinomialPowersRewritingWithPositiveMonomial	=7141
-integration.rubi01_01_03_06Rule027XPowerTimesThreeBinomialPowersRewritingWithPositiveMonomial	=7141
-integration.rubi01_01_03_06Rule036XPowerTimesThreeBinomialPowersRewritingWithPositiveMonomial	=7141
-integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial	=7141
-integration.rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial	=7141
-integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial	=7141
-integration.rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewritingWithPositiveMonomial	=7141
-integration.rubi01_01_03_02Rule020XPowerTimesTwoBinomialPowersReductionOnPositiveScale	=7142
-integration.rubi01_01_03_02Rule029XPowerTimesTwoBinomialPowersReductionOnPositiveScale	=7142
+integration.rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial	=7165
+integration.rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingWithPositiveMonomial	=7165
+integration.rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingWithPositiveMonomial	=7165
+integration.rubi01_01_02_04Rule013TwoXPowersTimesQuadraticBinomialPowerRewritingWithPositiveMonomial	=7165
+integration.rubi01_01_03_04Rule003TwoXPowersTimesBinomialPowerRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_03_04Version4_16Rule071XPowerTimesTwoBinomialPowersRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_03_04Rule081XPowerTimesTwoBinomialPowersRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_03_06Rule003TwoXPowersTimesTwoBinomialPowersRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_03_06Rule027XPowerTimesThreeBinomialPowersRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_03_06Rule036XPowerTimesThreeBinomialPowersRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewritingWithPositiveMonomial	=7166
+integration.rubi01_01_03_02Rule020XPowerTimesTwoBinomialPowersReductionOnPositiveScale	=7167
+integration.rubi01_01_03_02Rule029XPowerTimesTwoBinomialPowersReductionOnPositiveScale	=7167
 integration.rubi01_01_04_04Rule006XPowerTimesPolynomialTimesPowerOfXPowerSumReductionCorrectedOnPositiveCoordinate	strengthened: This variant uses the chart conditions written in Lean. When n is nonintegral the real source forces x positive; with c positive, the written powers of c, x and c x split without an integral order n.
-integration.rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormOnPrincipalConstantChart	=7143
-integration.rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormOnPrincipalConstantChart	=7143
-integration.rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormOnPrincipalConstantChart	=7143
-integration.rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormOnPrincipalConstantChart	=7143
-integration.rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedFormOnPrincipalConstantChart	=7143
-integration.rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormOnPrincipalConstantChart	=7143
-integration.rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormOnPrincipalConstantChart	=7143
-integration.rubi01_01_03_03Rule005OneOverProductOfCubeRootOfCubicBinomialAndCubicBinomialClosedFormOnPrincipalConstantChart	=7143
-integration.rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPrincipalConstantChart	=7143
-integration.rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPrincipalConstantChart	=7143
-integration.rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormOnPrincipalConstantChart	=7143
-integration.rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionAtUnitAuxiliaryOrder	=7144
+integration.rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormOnPrincipalConstantChart	=7168
+integration.rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormOnPrincipalConstantChart	=7168
+integration.rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormOnPrincipalConstantChart	=7168
+integration.rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormOnPrincipalConstantChart	=7168
+integration.rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedFormOnPrincipalConstantChart	=7168
+integration.rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormOnPrincipalConstantChart	=7168
+integration.rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedFormOnPrincipalConstantChart	=7168
+integration.rubi01_01_03_03Rule005OneOverProductOfCubeRootOfCubicBinomialAndCubicBinomialClosedFormOnPrincipalConstantChart	=7168
+integration.rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPrincipalConstantChart	=7168
+integration.rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPrincipalConstantChart	=7168
+integration.rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormOnPrincipalConstantChart	=7168
+integration.rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionAtUnitAuxiliaryOrder	=7169
 integration.rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionWithLinearWeightAndConstantBase	strengthened: This variant uses the chart conditions written in Lean. At unit auxiliary order the linear source weight and the constant quadratic make the order of the transformed coordinate zero. No rationality requirement on the source exponent is needed.
-integration.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitutionAtUnitAuxiliaryOrder	=7144
-integration.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitutionAtUnitAuxiliaryOrder	=7144
-integration.rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedWithLinearProduct	=7145
-integration.rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrectedWithLinearProduct	=7145
+integration.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitutionAtUnitAuxiliaryOrder	=7169
+integration.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitutionAtUnitAuxiliaryOrder	=7169
+integration.rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedWithLinearProduct	=7170
+integration.rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrectedWithLinearProduct	=7170
 integration.rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrectedWithUnitFactors	strengthened: This variant uses the chart conditions written in Lean. With constant unit factors the new coordinate is x itself and the coefficient is one; the source weight need not be integral.
 integration.rubi01_01_03_01Rule045BinomialPowerRewritingWithPositiveScaleOnBinomialChart	strengthened: This variant uses the chart conditions written in Lean. Off the cut of the written binomial, the positive real scale preserves its argument, so neither the source order nor the split order needs an integrality restriction.
-integration.rubi01_01_03_03Rule009TwoBinomialPowersClosedFormWithRealTerminatingSeries	=7146
-integration.rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormWithRealTerminatingSeries	=7146
-integration.rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale	=7147
-integration.rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale	=7147
-integration.rubi01_01_03_01Rule043BinomialPowerClosedFormOnSmallComplexOrder	=7148
-integration.rubi01_01_03_02Rule103XPowerTimesBinomialPowerClosedFormOnSmallComplexOrder	=7148
-integration.rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnPositiveGaussComplement	=7149
-integration.rubi01_01_03_03Rule008TwoBinomialPowersClosedFormOnPositiveGaussComplement	=7149
+integration.rubi01_01_03_03Rule009TwoBinomialPowersClosedFormWithRealTerminatingSeries	=7171
+integration.rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormWithRealTerminatingSeries	=7171
+integration.rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale	=7172
+integration.rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormNondegenerateWithPrincipalComplexScale	=7172
+integration.rubi01_01_03_01Rule043BinomialPowerClosedFormOnSmallComplexOrder	=7173
+integration.rubi01_01_03_02Rule103XPowerTimesBinomialPowerClosedFormOnSmallComplexOrder	=7173
+integration.rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnPositiveGaussComplement	=7174
+integration.rubi01_01_03_03Rule008TwoBinomialPowersClosedFormOnPositiveGaussComplement	=7174
 integration.rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAtZeroSlope	strengthened: This variant uses the chart conditions written in Lean. At zero quadratic slope the Gauss argument is identically zero. The original bottom-parameter and prefactor requirements still apply, but the source order may be a negative integer.
 integration.rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormWithRegularAffineOrder	strengthened: This variant uses the chart conditions written in Lean. Positive integral affine order gives a regular Gauss lower parameter. The literal integral power is differentiable on both signs of its nonzero base; the quadratic and Gauss normalization requirements are unchanged.
-integration.rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormOnPositiveAppellArgumentsComplement	=7150
-integration.rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormOnPositiveAppellArgumentsComplement	=7150
-integration.rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPositiveRatioWithPrincipalCubeRoot	=7151
-integration.rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPositiveRatioWithPrincipalCubeRoot	=7151
+integration.rubi01_01_01_03Rule073XPowerTimesTwoLinearPowersClosedFormOnPositiveAppellArgumentsComplement	=7175
+integration.rubi01_01_01_03Version4_16Rule061XPowerTimesTwoLinearPowersClosedFormOnPositiveAppellArgumentsComplement	=7175
+integration.rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPositiveRatioWithPrincipalCubeRoot	=7176
+integration.rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormOnPositiveRatioWithPrincipalCubeRoot	=7176
 integration.rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCaseOnLowerChart	strengthened: This variant uses the chart conditions written in Lean. For d/b = -1, combine the proportional factors on the lower half-plane of the first binomial. The mask M/M is 1 there and undefined on the opposite chart, where the principal logs differ by 2πi.
 integration.rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant	strengthened: This variant uses the chart conditions written in Lean. The three constant square roots take their principal values. Their radicands may be negative real, but the written divisors must be nonzero and the four varying kernel cuts remain excluded.
 integration.rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingCorrectedWithComplexScale	strengthened: This variant uses the chart conditions written in Lean. The written powers (f x)^m and x^m have equal logarithmic derivatives where defined. The source defines x^n, which defines x^m when (m+1)/n is integral, so the complex scale f needs no sign guard.
-integration.rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormWithPrincipalCubeRoot	=7154
-integration.rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormWithPrincipalCubeRoot	=7154
-integration.rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormWithPrincipalCubeRoot	=7154
+integration.rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormWithPrincipalCubeRoot	=7177
+integration.rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormWithPrincipalCubeRoot	=7177
+integration.rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormWithPrincipalCubeRoot	=7177
 integration.rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormWithPrincipalDiscriminant	strengthened: This variant uses the chart conditions written in Lean. Use the principal stationary square roots, even on their cuts. The written quartic and inverse-function cuts still specify the varying chart.
+integration.rubi01_01_03_03Rule066TwoBinomialPowersClosedFormWithRightHalfPlaneScales	=7178
+integration.rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormWithRightHalfPlaneScales	=7178
