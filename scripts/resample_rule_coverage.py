@@ -27,8 +27,8 @@ DIGITS = 44
 TARGET = 20
 POINTS_PER_SEED = 8
 STORE_SCHEMA = '2'
-BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0, 'charts': 3.0, 'global': 3.0, 'systems': 3.0, 'fibres': 3.0, 'domains': 2.0, 'programs': 1.5, 'auxiliary': 1.5, 'irrational': 1.5, 'predicates': 1.6, 'helpers': 1.8, 'coefficients': 1.8, 'result-charts': 2.0, 'rational-charts': 1.4, 'restored': 1.3, 'guards': 1.2, 'specialized': 1.1, 'zero-match': 1.2, 'piecewise': 1.2, 'closed-helpers': 1.2, 'projected': 1.8, 'rational-fibres': 1.5}
-SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160, 'charts': 160, 'global': 160, 'systems': 160, 'fibres': 160, 'domains': 96, 'programs': 96, 'auxiliary': 96, 'irrational': 96, 'predicates': 128, 'helpers': 112, 'coefficients': 112, 'result-charts': 112, 'rational-charts': 96, 'restored': 96, 'guards': 96, 'specialized': 96, 'zero-match': 96, 'piecewise': 96, 'closed-helpers': 96, 'projected': 128, 'rational-fibres': 128}
+BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0, 'concrete': 3.0, 'charts': 3.0, 'global': 3.0, 'systems': 3.0, 'fibres': 3.0, 'domains': 2.0, 'programs': 1.5, 'auxiliary': 1.5, 'irrational': 1.5, 'predicates': 1.6, 'helpers': 1.8, 'coefficients': 1.8, 'result-charts': 2.0, 'rational-charts': 1.4, 'restored': 1.3, 'guards': 1.2, 'specialized': 1.1, 'zero-match': 1.2, 'piecewise': 1.2, 'closed-helpers': 1.2, 'projected': 1.8, 'rational-fibres': 1.5, 'finite-programs': 1.5}
+SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160, 'concrete': 160, 'charts': 160, 'global': 160, 'systems': 160, 'fibres': 160, 'domains': 96, 'programs': 96, 'auxiliary': 96, 'irrational': 96, 'predicates': 128, 'helpers': 112, 'coefficients': 112, 'result-charts': 112, 'rational-charts': 96, 'restored': 96, 'guards': 96, 'specialized': 96, 'zero-match': 96, 'piecewise': 96, 'closed-helpers': 96, 'projected': 128, 'rational-fibres': 128, 'finite-programs': 128}
 
 
 def dump(obj):
@@ -175,7 +175,7 @@ def scan(d, group, domain, result, seconds, n, phase, *, resume=False):
                     result['cursor'] = offset + POINTS_PER_SEED
                     continue
                 chosen = chart_points(d, sample, real, points, POINTS_PER_SEED, i, refine=refine,
-                                      result_chart=phase in ('result-charts', 'rational-charts', 'restored', 'guards', 'specialized', 'zero-match', 'piecewise', 'closed-helpers', 'projected', 'rational-fibres'))
+                                      result_chart=phase in ('result-charts', 'rational-charts', 'restored', 'guards', 'specialized', 'zero-match', 'piecewise', 'closed-helpers', 'projected', 'rational-fibres', 'finite-programs'))
                 for j, t in enumerate(chosen):
                     cursor = offset + j
                     if cursor < start:

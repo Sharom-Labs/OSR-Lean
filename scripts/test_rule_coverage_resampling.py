@@ -415,6 +415,29 @@ class DirectedSampling(unittest.TestCase):
         self.assertTrue(all(holds(c, {'a': 1, 'b': 2}, False, {}) for c in d['conditions']))
         self.assertFalse(all(holds(c, {'a': 1, 'b': -2}, False, {}) for c in d['conditions']))
 
+    def test_finite_module_uses_the_printed_root_on_the_unit_fibre(self):
+        from rule_coverage_selectors import numerical_inputs
+        from resample_rule_coverage import lead_chart
+        src = ('Int[Multiply[a_, x_], x_symbol]', '{FreeQ[a, x]}',
+               'Module[{Set[r, Numerator[Rt[a, 2]]], k, u}, '
+               'CompoundExpression[Set[u, Int[Multiply[r, k, x], x]], '
+               'Multiply[Power[3, -1], Sum[u, {k, 1, 2}]]]]')
+        prepared, omitted = numerical_inputs(src, program_charts=True)
+        self.assertFalse(omitted)
+        d = numerical_translation(prepared)
+        d.update(excluded=[], offCutReal=[], offCutComplex=[])
+        with mp.workdps(120):
+            seed = Sample({'a': '1'}, {}, '2', {h: '0' for h, _ in d['integrals']})
+            self.assertTrue(all(holds(c, {'a': 1}, True, {}) for c in d['conditions']))
+            self.assertFalse(all(holds(c, {'a': 4}, True, {}) for c in d['conditions']))
+            self.assertEqual(lead_chart(d, seed, True)[0], 'matches')
+
+    def test_module_chart_leaves_a_free_summation_index_unsupported(self):
+        from rule_coverage_programs import locally_initialized_module
+        from status_inventory import parse_full_form
+        module = parse_full_form('Module[{k, u}, CompoundExpression[Set[u, k], Add[u, Sum[u, {k, 1, 2}]]]]')
+        self.assertEqual(locally_initialized_module(module), module)
+
     def test_rhs_condition_relaxes_only_the_selector(self):
         from rule_coverage_selectors import numerical_inputs
         src = ('Int[Multiply[a_, x_], x_symbol]', '{FreeQ[a, x]}',

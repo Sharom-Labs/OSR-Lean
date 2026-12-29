@@ -69,11 +69,23 @@ class Printed:
         # No rule-specific correction or extra condition from Lean is used.
         # Only the numerical audit may validate totality on concrete samples.
         relaxed = []
-        if allow_selectors:
-            src, relaxed = numerical_inputs(src)
+        legacy = f'rubi@{rubi.RELEASE}:{path}:{n}' if release else f'rubi:{path}:{n}'
         try:
-            legacy = f'rubi@{rubi.RELEASE}:{path}:{n}' if release else f'rubi:{path}:{n}'
-            d = numerical_translation(src, legacy) if allow_selectors else rubi.translate(*src, v2=True)
+            if allow_selectors:
+                prepared, relaxed = numerical_inputs(src)
+                try:
+                    d = numerical_translation(prepared, legacy)
+                except rubi.Unsupported as exc:
+                    chart, chart_relaxed = numerical_inputs(src, program_charts=True)
+                    if chart == prepared:
+                        raise
+                    try:
+                        d = numerical_translation(chart, legacy)
+                    except rubi.Unsupported as chart_exc:
+                        raise rubi.Unsupported(exc.what, f'{exc.detail}; concrete program chart: {chart_exc}') from chart_exc
+                    relaxed = chart_relaxed
+            else:
+                d = rubi.translate(*src, v2=True)
         except rubi.Unsupported as exc:
             detail = f': {exc.detail}' if exc.detail else ''
             raise Unsupported(f'printed formula: {exc}{detail}') from exc

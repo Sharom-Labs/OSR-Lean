@@ -1,5 +1,6 @@
 """Numerical comparison may ignore rule-selection tests, never arithmetic tests."""
 from rubi_reading.context import TESTS, VALUES
+from rule_coverage_programs import binary_log_chart, finite_program
 from rubi_shapes import MATCH_TESTS, SHAPES, heads, rewrite, walk
 from rubi_state.boolean_tests import is_heuristic
 from rubi_state.lean_terms import ff
@@ -104,8 +105,8 @@ def inert_sine_chart(pattern, conditions, result):
     return rewrite(pattern, specialize), rewrite(['List', *remaining], specialize), rewrite(rewrite(result, specialize), activate)
 
 
-def numerical_inputs(src):
-    """Read the same pattern and RHS, peeling only inert Identity wrappers."""
+def numerical_inputs(src, *, program_charts=False):
+    """Read the printed expression, optionally on exact fibres of helpers."""
     omitted = []
     p, tests, result = inert_sine_chart(*(parse_full_form(v) for v in src))
     # FunctionOfQ is structural when a substitution depends on the
@@ -127,9 +128,13 @@ def numerical_inputs(src):
             else:
                 kept.append(c)
         tests = kept
-    c = relax(tests, omitted, extra)
     x = p[2].split('_')[0] if isinstance(p, list) and len(p) == 3 and isinstance(p[2], str) else None
     chart = []
+    if program_charts and x is not None:
+        result, chart = finite_program(result, x)
+        if isinstance(tests, list) and tests[:1] == ['List']:
+            tests = ['List', *map(binary_log_chart, tests[1:])]
+    c = relax(tests, omitted, extra)
 
     def embedded(t):
         if not isinstance(t, list):
