@@ -1,79 +1,82 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedLocallyConstantFactor
-public import OSR.Toolkit.IntegralCutPointInstances
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.IntegralNormalizedSquares
+public import OSR.FractionalPower.PrincipalValues.Statement
+import OSR.FractionalPower.PrincipalValues.RootAsParameter
+import OSR.Toolkit.PowerIdentities
+import OSR.Toolkit.ConstantFactor
 import OSR.Toolkit.LocallyConstantSlope
 
 @[expose] public section
 
-/-! # Removing the cuts of factored trinomial powers -/
-
 namespace OSR.Rubi
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-/-- The normalized linear factor powers need no slit when their order is integral. -/
-def rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewritingIntegralLinearOrder : CalculusRule :=
-  { rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting with
-    id := "integration.rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewritingIntegralLinearOrder"
-    conditions := [.int (.app2 .mul (.int 2) (.var "p")),
-      .int (.fn "k" (.args [(.var "p")])),
-      .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-      .eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-      .ne (.var "b") (.int 0)]
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+/-- At integral order, the factor outside the normalized linear powers is `a^p`. -/
+def rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingAtIntegralOrder : CalculusRule :=
+  { rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting with
+    id := "integration.rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingAtIntegralOrder"
+    conditions := [.int (.var "p"), .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+      .ne (.var "a") (.int 0), .ne (.var "c") (.int 0)]
+    result := .app2 .mul (.pow (.var "a") (.var "p")) (.var "I1")
     offCutComplex := [] }
 
-noncomputable def rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewritingIntegralLinearOrder.heads : List HeadSemantics := rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting.heads
+def rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingAtIntegralOrder.heads : List HeadSemantics := []
 
-set_option maxHeartbeats 800000 in
-theorem rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewritingIntegralLinearOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewritingIntegralLinearOrder.heads rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewritingIntegralLinearOrder .complex := .of_off_all_cuts (by decide) <| by
-  refine ⟨by simp [rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewritingIntegralLinearOrder.heads, rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
-  let I := FieldInterpretation.complex.withHeadInterpretation E
-  let P := PowerExtension.complexWithHeads E
-  have L : InterpretationLaws I P := InterpretationLaws.complexWithHeads E
-  refine L.rewriting_holds_of_logarithmic_derivative _ (by rfl) (by decide) fun env hc x hN => ?_
-  have hF := hN.self_of_nhds
-  slope_values [rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewritingIntegralLinearOrder] at hc hF ⊢
-  slope_values [rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting] at hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "n2"
-      = n2, env "p" = p at *
-  generalize I.ext.fn "k" [p] = K at *
-  obtain ⟨ho, ⟨_, j, hj⟩, q1, q2, q3⟩ := hc
-  obtain rfl : (2 * n) = n2 := q1.symm
-  have hx : P.powDefined x n := by grind
-  have hx2 := L.pow_two_mul hx
-  have hx3 := L.powDefined_two_mul hx
-  have x0 := L.pow.ne_zero _ _ hx
-  have x1 := L.pow_sub_one (p := n) x0
-  have x2 : P.pow x (2 * n + -1) = P.pow x n * P.pow x (n + -1) := by
-    rw [L.pow_sub_one (p := 2 * n) x0, x1, hx2]
-    ring
-  have h1 : P.powDefined ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) p := by grind
-  have e0 : ((a + (b * P.pow (x) (n))) + (c * P.pow (x) ((2 * n)))) = (a) *
-      ((1 + (((2 * c) * P.pow (x) (n)) * (b)⁻¹))) ^ 2 := by grind
-  have hz0 := L.squared_normalization_defined_of_int ho h1 e0
-  obtain ⟨u0, w0, d1, d2, d3, d4, h5⟩ := L.pow_eq_scaled_pow_div_square_pow (K := K) hj h1 hz0 (by grind) e0
-  have l := logDeriv_of_eq_const_mul_sq (u' := ((b * (n * P.pow x (n + -1))) +
-      (c * ((2 * n) * P.pow x ((2 * n) + -1))))) (w' := (((2 * c) * (n * P.pow x (n + -1))) *
-      (b)⁻¹)) u0 w0 e0 (by
-    simp only [x2, hx2]
-    generalize P.pow x n = y, P.pow x (n + -1) = y' at *
-    clear * - q2 q3
-    grind)
-  refine ⟨by grind, by grind, ?_, ?_⟩
-  · linear_combination (p + -1 * K) * l
-  · linear_combination (P.pow ((d * x)) (m)) * h5
+private def discriminant := Expr.app2 .add (.pow (.var "b") (.int 2))
+  (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))
 
-noncomputable def halfIntegralScaledQuadraticSample (s : String) : ℂ := if s = "b" then -4 else if s = "c" then 4 else if s = "n2" then 2 else if s = "p" then 1 / 2 else 1
-
-theorem rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewritingIntegralLinearOrder_instance :
-    IntegralCutPointInstance rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewritingIntegralLinearOrder rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting.offCutComplex.head! halfIntegralScaledQuadraticSample 1 := by
-  apply integral_cut_point_instance_of_defined (by analytic_power_expression)
-  all_goals integral_cut_point_values [rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewritingIntegralLinearOrder, rubi01_02_03_02Version4_16Rule005XPowerTimesTrinomialPowerRewriting]
-  all_goals norm_num [halfIntegralScaledQuadraticSample, intValue?_eq_some_iff]
-  exact ⟨1, by norm_num⟩
+theorem rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingAtIntegralOrder_holds_complex :
+    rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingAtIntegralOrder.HoldsForAllExponentsWithHeads rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingAtIntegralOrder.heads .complex := by
+  refine holdsForAllExponentsWithHeads_of_root_as_parameter discriminant "S" (by decide) ?_ ?_
+  · intro E env _
+    simp [discriminant, HasValueOffCuts, Expr.closed, evalWithPowers,
+      (intValue?_eq_some_iff (2 : ℂ) 2).2 rfl]
+  · refine ⟨by trivial, fun E _ => ?_⟩
+    let I := FieldInterpretation.complex.withHeadInterpretation E
+    let P := PowerExtension.complexWithHeads E
+    have L : InterpretationLaws I P := InterpretationLaws.complexWithHeads E
+    have h : ReductionHoldsForAllExponents I P "x"
+        (rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingAtIntegralOrder.withRootAsParameter discriminant "S").conditions
+        (rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingAtIntegralOrder.withRootAsParameter discriminant "S").body
+        (rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingAtIntegralOrder.withRootAsParameter discriminant "S").result
+        (rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingAtIntegralOrder.withRootAsParameter discriminant "S").integrals := by
+      refine L.reduction_holds_of_constant_quotient (by decide) ?_ (by intros; rfl)
+      intro env hc x hF
+      simp only [CalculusRule.withRootAsParameter, CalculusRule.mapExpressions] at hc hF ⊢
+      simp [rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingAtIntegralOrder,
+        rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting, discriminant, Expr.replaceConstant, Condition.replaceConstant] at hc hF ⊢
+      simp only [AllIntegrandsDefined]
+      slope_values [rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting] at hc hF ⊢
+      obtain ⟨hs2, ⟨j, hj⟩, hn, ha, hc⟩ := hc
+      generalize env "a" = a, env "b" = b, env "c" = c, env "n" = n, env "n2" = n2, env "p" = p, env "S" = s at *
+      obtain rfl := hn
+      subst p
+      obtain ⟨hW, ⟨hn, -⟩, hT⟩ := hF
+      have hX := L.pow_two_mul hn
+      let U := 1 + 2 * c * P.pow x n * (b + s)⁻¹
+      let V := 1 + 2 * c * P.pow x n * (b + -1 * s)⁻¹
+      have pr : (b + s) * (b + -1 * s) = 4 * a * c := by linear_combination -hs2
+      have pn : (b + s) * (b + -1 * s) ≠ 0 := pr ▸ mul_ne_zero (mul_ne_zero (by norm_num) ha) hc
+      have b1 := left_ne_zero_of_mul pn
+      have b2 := right_ne_zero_of_mul pn
+      have h1 := mul_inv_cancel₀ b1
+      have h2 := mul_inv_cancel₀ b2
+      have p1 : 4 * a * c * ((b + s)⁻¹ * (b + -1 * s)⁻¹) = 1 := by
+        linear_combination (b + s) * (b + s)⁻¹ * h2 + h1 - (b + s)⁻¹ * (b + -1 * s)⁻¹ * pr
+      have p2 : 2 * a * c * ((b + s)⁻¹ + (b + -1 * s)⁻¹) = b := by
+        linear_combination -2 * a * c * (b + s)⁻¹ * h2 - 2 * a * c * (b + -1 * s)⁻¹ * h1 + b * p1
+      have ev : a + b * P.pow x n + c * P.pow x (2 * n) = a * U * V := by
+        rw [hX]
+        dsimp [U, V]
+        linear_combination -P.pow x n * p2 - c * P.pow x n ^ 2 * p1
+      have hn0 : a * U * V ≠ 0 := ev ▸ L.pow.ne_zero _ _ hT
+      refine ⟨⟨⟨hW, ⟨hn, b1⟩, L.pow.int_defined U j (right_ne_zero_of_mul (left_ne_zero_of_mul hn0))⟩,
+          ⟨hn, b2⟩, L.pow.int_defined V j (right_ne_zero_of_mul hn0)⟩,
+        L.pow.int_defined a j ha, ?_⟩
+      simp only [ev, L.pow.pow_int, mul_zpow, U, V]
+      ring
+    exact h
 
 end OSR.Rubi

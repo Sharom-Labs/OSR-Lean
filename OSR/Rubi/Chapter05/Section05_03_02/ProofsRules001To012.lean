@@ -98,6 +98,50 @@ theorem rubi05_03_02Rule002LinearInArccotOverXReduction_holds_complex : Calculus
       simp
       ring
 
+
+/-- Reflect the elementary logarithm to use the complementary side of its cut. -/
+def rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm : CalculusRule :=
+  { rubi05_03_02Rule002LinearInArccotOverXReduction with
+    id := "integration.rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm"
+    result := (.app2 .add (.app2 .add (.app2 .mul (.var "a") (.app1 .ln (.app1 .neg (.var "x")))) (.app2 .mul (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "b")) (.pow (.int 2) (.int (-1)))) (.var "I1"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "b")) (.pow (.int 2) (.int (-1)))) (.var "I2")))
+    offCutComplex := [(.app1 .neg (.var "x")), (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))] }
+
+noncomputable def rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm.heads : List HeadSemantics := [Heads.imaginaryUnit]
+
+theorem rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm.heads rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts_several_integrals_at_point (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm.heads, Heads.imaginaryUnit])
+    (fun E hE => by
+      obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm.heads) (by simp [rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm.heads]) hE
+      refine branchCutsAreThin_cons_of_deriv ((branchCutsAreThin_arctan_of_varying_or_constant_argument fun env _ => .inl ⟨[], by simp, fun env _ t ht => ?_⟩).2 hi hi') ?_
+      · simp only [rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm, rubi05_03_02Rule002LinearInArccotOverXReduction] at ht
+        read_rule at ht ⊢
+        have w0 := ht.1.1
+        have h1 := (((hasDerivAt_id' t).const_mul (env "c")).fun_inv w0)
+        exact ⟨_, w0, h1, div_ne_zero (by simpa using left_ne_zero_of_mul w0) (pow_ne_zero _ w0)⟩
+      · refine fun env _ t _ => ⟨fun _ => -1, .of_forall fun v => ?_⟩
+        read_rule
+        exact ⟨(hasDerivAt_id' v).neg, neg_ne_zero.mpr one_ne_zero⟩) fun E hE env _ t ht hcut => by
+    obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm.heads) (by simp [rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm.heads]) hE
+    replace hi : (FieldInterpretation.complex.withHeadInterpretation E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
+    replace hi' : (FieldInterpretation.complex.withHeadInterpretation E).ext.headDefined ⟨"nums1", "i"⟩ [] := hi'
+    simp only [rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm, rubi05_03_02Rule002LinearInArccotOverXReduction, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at ht hcut
+    simp only [SeveralIntegralsReductionAt, rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm, rubi05_03_02Rule002LinearInArccotOverXReduction, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false, List.map_cons, List.map_nil,
+      List.sum_cons, List.sum_nil]
+    read_rule at ht hcut ⊢
+    simp only [hi] at hcut ⊢
+    obtain ⟨⟨w0, hA⟩, x0⟩ := ht
+    obtain ⟨g1, g2, e⟩ := arctan_eq_half_I_ln_sub_ln_of_defined hA hcut.2
+    refine ⟨fun v => env "a" * Complex.log (-v), fun n => if n = "I1" then Complex.I * env "b" * 2⁻¹ else -1 * Complex.I * env "b" * 2⁻¹, env "a" * t⁻¹,
+      fun v z => ?_, (((Complex.hasStrictDerivAt_log hcut.1).hasDerivAt.comp t (hasDerivAt_id' t).neg).const_mul _).congr_deriv (by simp [mul_comm]), ?_, ?_, ?_⟩
+    · simp
+      ring_nf
+      rfl
+    · have c0 := left_ne_zero_of_mul w0; tauto
+    · exact ⟨⟨neg_ne_zero.mpr x0, hi'⟩, hi'⟩
+    · simp only [e]
+      simp
+      ring
+
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value. -/
 theorem rubi05_03_02Rule011XPowerTimesPowerOfLinearInArctanOfXPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_02Rule011XPowerTimesPowerOfLinearInArctanOfXPowerRewriting.heads rubi05_03_02Rule011XPowerTimesPowerOfLinearInArctanOfXPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   holdsOffAllCutsWithHeads_awayFromBranchCuts_rewriting (n := "I1") (by decide) ⟨rfl, rfl, by decide⟩ (by simp [AllHeadsHaveMeaning, rubi05_03_02Rule011XPowerTimesPowerOfLinearInArctanOfXPowerRewriting.heads, Heads.imaginaryUnit])

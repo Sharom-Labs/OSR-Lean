@@ -5,6 +5,7 @@ public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.RetainedComplexCuts
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantRatios
 
@@ -109,13 +110,15 @@ theorem rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBin
   holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting.heads]) rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_02_03Rule086OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialRewriting]))
 
-theorem rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
-    Expr}
-    (hB : RestrictedIntegrandHasValueAndPowers I P rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.conditions rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.body F'
+private theorem rule004_holds_of_conditions {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
+    Expr} {cs : List Condition}
+    (hC : ∀ env, AllConditionsHold I P env cs → AllConditionsHold I P env rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.conditions)
+    (hB : RestrictedIntegrandHasValueAndPowers I P cs rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.body F'
       [((.var "x"), (.app2 .mul (.int 2) (.var "p"))), ((.app2 .add (.var "b")
         (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))), (.var "p"))]) :
-    ReductionHoldsForAllExponents I P "x" rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.conditions F' rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.result rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.integrals := by
+    ReductionHoldsForAllExponents I P "x" cs F' rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.result rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.integrals := by
   refine L.rewriting_holds_of_equal_logarithmic_derivatives hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hc := hC env hc
   have hF := hN.self_of_nhds
   simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
     and_true] at hz
@@ -174,6 +177,13 @@ theorem rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_h
     try generalize P.pow u0b (p) = yv1 at *
     first | (field_simp; done) | (field_simp; ring1)
 
+theorem rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
+    Expr}
+    (hB : RestrictedIntegrandHasValueAndPowers I P rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.conditions rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.body F'
+      [((.var "x"), (.app2 .mul (.int 2) (.var "p"))), ((.app2 .add (.var "b")
+        (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))), (.var "p"))]) :
+    ReductionHoldsForAllExponents I P "x" rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.conditions F' rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.result rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.integrals := rule004_holds_of_conditions L (fun _ h => h) hB
+
 theorem rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_branch_cuts_thin_complex (E : HeadInterpretation ℂ) : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
     rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.conditions rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.body rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.offCutComplex := by
   refine branchCutsAreThin_of_varying_bases fun env hc t t0 hF e he => ?_
@@ -199,5 +209,45 @@ theorem rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_b
 theorem rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.heads rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.heads]) rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting]))
+
+def rule004QuadraticBase : Expr := .app2 .add (.var "b") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))
+
+/-- If `2*p` is integral, only the quadratic factor still needs its cut. -/
+def rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewritingAtIntegralDoubledOrder : CalculusRule :=
+  { rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting with
+    id := "integration.rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewritingAtIntegralDoubledOrder"
+    conditions := .int (.app2 .mul (.int 2) (.var "p")) ::
+      rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting.conditions
+    offCutComplex := [rule004QuadraticBase] }
+
+noncomputable def rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewritingAtIntegralDoubledOrder.heads : List HeadSemantics := []
+
+theorem rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewritingAtIntegralDoubledOrder_holds_complex :
+    rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewritingAtIntegralDoubledOrder.HoldsForAllExponentsWithHeads
+      rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewritingAtIntegralDoubledOrder.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by trivial) ?_ (.inl rfl) ?_
+  · intro E
+    exact branchCutsAreThin_of_subset (by decide) (fun env h c hc => h c (List.mem_cons_of_mem _ hc))
+      (rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewriting_branch_cuts_thin_complex E)
+  · intro E
+    let L := InterpretationLaws.complexWithHeads E
+    refine rule004_holds_of_conditions L (fun _ hc => hc.2) ?_
+    let r := rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewritingAtIntegralDoubledOrder
+    have hB := restrictedIntegrandHasValueAndPowers_complex E r.conditions r.body [rule004QuadraticBase] []
+      [(rule004QuadraticBase, .var "p")] (by simp)
+    intro env hc t ht
+    obtain ⟨hF, he, hv⟩ := hB env hc t ht
+    refine ⟨hF, he, fun z hz => ?_⟩
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
+    rcases hz with rfl | rfl
+    · have hp := hF.self_of_nhds.2
+      have hi := hc.1
+      slope_values [rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewritingAtIntegralDoubledOrder] at hp hi ⊢
+      have hn := L.pow.ne_zero _ _ hp
+      have ht0 : t ≠ 0 := by intro h; subst t; simp at hn
+      obtain ⟨j, hj⟩ := hi
+      rw [hj]
+      exact L.pow.int_defined _ _ ht0
+    · exact hv _ (by simp [rule004QuadraticBase])
 
 end OSR.Rubi

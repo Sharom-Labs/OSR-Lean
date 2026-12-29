@@ -25408,3 +25408,11 @@ integration.rubi06_03_11Rule016XPowerTimesPowerOfLinearInCothOfBinomialRewriting
 integration.rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAtIntegralMonomialOrder	=7195
 integration.rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAtIntegralMonomialOrder	=7195
 integration.rubi01_02_03_01Version4_16Rule003TrinomialPowerRewritingAtIntegralOrder	At an integral order the double-root cofactor is a constant power of 1/(4c), including across the cut of the linear factor.
+integration.rubi01_02_01_03Rule030TwoLinearPowersTimesQuadraticPowerRewritingAtIntegralProductOrder	For integral p the cofactor is 1, by the linear-times-quadratic polynomial identity. No cut is imposed on the integrand.
+integration.rubi01_02_02_03Rule004QuadraticBinomialPowerTimesQuarticPowerRewritingAtIntegralDoubledOrder	When 2*p is integral, the cut of the squared quadratic factor is unnecessary. Only the original quadratic base cut is retained.
+integration.rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewritingAtIntegralOrder	For integral p the normalized split has cofactor a^p. The square root of the discriminant may be on the negative-real axis.
+integration.rubi08_03Rule006XPowerTimesExpIntegralEClosedFormAtReciprocalWeight	For m = -1, use the real Ei representation of the second term, also where its argument comes from the negative real axis.
+integration.rubi08_03Rule006XPowerTimesExpIntegralEClosedFormOffArgumentCut	Off the common argument cut, ExpIntegralE admits both orders without the earlier order compatibility tests.
+integration.rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitutionAtIntegralQuadraticOrder	For integer m and p, the reciprocal substitution uses the transformed quadratic directly, without its discriminant or factored branch cuts.
+integration.rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm	Use log(-x) for the elementary term on the complementary cut chart. The derivative and both residual integrals are unchanged.
+integration.rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionAtIntegralMonomialOrder	Integral monomial order removes the cut of the reciprocal coordinate, leaving the original integrand and residual unchanged.
