@@ -270,12 +270,12 @@ class Compiled:
             except (Unsupported, KeyError, ValueError, IndexError) as exc:
                 self.guards.append(('unsupported', str(exc)))
 
-    def covers(self, origin, env, fs, real, t):
+    def covers(self, origin, env, fs, real, t, *, exclusions=None):
         failed, unknown = False, None
         try:
             names, functions = rename(origin, self.pat)
             old_env, old_fs = remap(env, fs, names, functions, real)
-            if self.covers_at(old_env, old_fs, real, t):
+            if self.covers_at(old_env, old_fs, real, t, exclusions=exclusions):
                 return True
             failed = True
         except Unsupported as exc:
@@ -295,7 +295,7 @@ class Compiled:
                     name for name, expr in captures.items() if structurally_rational(expr, env))
                 for name, expr in captures.items():
                     aligned[name] = value(expr, env, real, fs)
-                if self.covers_at(aligned, aligned_fs, real, t):
+                if self.covers_at(aligned, aligned_fs, real, t, exclusions=exclusions):
                     return True
                 failed = True
             except (NoValue, Unsupported) as exc:
@@ -304,7 +304,7 @@ class Compiled:
             return False
         raise Unsupported(str(unknown or 'no consistent parameter map for the exported pattern'))
 
-    def covers_at(self, env, fs, real, t):
+    def covers_at(self, env, fs, real, t, *, exclusions=None):
         x, body = self.pat
         point_env = env | {x: t}
         domain = 'real' if real else 'complex'
@@ -312,13 +312,18 @@ class Compiled:
         def check(c):
             if c[0] == 'unsupported':
                 raise Unsupported(c[1])
-            return guard(c, env, fs, real, t)
+            passed = guard(c, env, fs, real, t)
+            if not passed and exclusions is not None:
+                exclusions.append({"false guard": c})
+            return passed
 
         def source():
             try:
                 value(body, point_env, real, fs, {x})
                 return True
-            except NoValue:
+            except NoValue as exc:
+                if exclusions is not None:
+                    exclusions.append({"source undefined": str(exc) or repr(body)})
                 return False
 
         if not junction([*(lambda c=c: check(c) for c in self.guards), source]):
@@ -335,5 +340,7 @@ class Compiled:
                 if x in variables(e[2]):
                     raise Unsupported('integer proof has a varying exponent')
                 if not integer(value(e[2], point_env, real, fs, {x})):
+                    if exclusions is not None:
+                        exclusions.append({"noninteger order": e[2]})
                     return False
         return True

@@ -55,7 +55,18 @@ def replay(lead, printed, family, records):
                 except NUMERICAL as exc:
                     compiled = str(exc)
                 group.append((uid, compiled))
-            verdict, detail = trial(source, sample, group, domain == 'real', full=True)
+            real = domain == 'real'
+            verdict, detail = trial(source, sample, group, real, full=True)
+            if verdict == 'outside':
+                env, t = sample.at_precision(source, real)
+                failures = {}
+                for uid, compiled in group:
+                    exclusions = []
+                    if compiled.covers((source['x'], source['body']), env, sample.functions,
+                                       real, t, exclusions=exclusions):
+                        raise ValueError(f'inconsistent exclusion for {uid}')
+                    failures[uid] = list({json.dumps(c): c for c in exclusions}.values())
+                detail['failed_exported_tests'] = failures
             return verdict, detail, source['omitted_selectors']
     except TimeBudget:
         return 'replay unavailable', 'four-second replay budget exhausted', lead.get('selectors', [])
