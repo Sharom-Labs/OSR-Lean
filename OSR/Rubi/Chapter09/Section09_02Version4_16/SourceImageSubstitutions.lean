@@ -1,7 +1,6 @@
 module
 
 public import OSR.Toolkit.SubstitutionDomain
-import OSR.Toolkit.ReductionDerivative
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

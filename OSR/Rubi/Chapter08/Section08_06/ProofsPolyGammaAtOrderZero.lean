@@ -2,15 +2,13 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_06.StatedRules012To019
+public import OSR.Toolkit.AffineBranchCutDomain
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
-import OSR.Heads.LogGamma
 import OSR.Rubi.Chapter08.Section08_06.ProofsRules001To017
-public import OSR.Toolkit.AffineBranchCutDomain
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.ElementaryDerivatives
 import OSR.Toolkit.IntegralFunctionsAffine
-import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

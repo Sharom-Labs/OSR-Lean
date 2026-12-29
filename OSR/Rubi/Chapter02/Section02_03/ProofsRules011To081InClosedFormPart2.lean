@@ -14,8 +14,8 @@ import OSR.Rubi.Chapter02.Section02_03.ProofsAffinePowerRaisingBesideExponential
 import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.ElementaryDerivatives
 import OSR.Toolkit.IntegralFunctionsAffine
-import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

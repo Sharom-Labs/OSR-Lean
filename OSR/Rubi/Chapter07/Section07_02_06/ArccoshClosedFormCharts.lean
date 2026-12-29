@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_06.StatedRules008To015
 public import OSR.Toolkit.ExcludedPoints
 public import OSR.Toolkit.HalfPowerLaws

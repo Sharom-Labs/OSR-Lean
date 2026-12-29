@@ -1,7 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_05_11.StatedRules013To014
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter06.Section06_05_11.StatedRules013To014
 import OSR.Toolkit.RealArbitraryScaleSplit
 
 @[expose] public section

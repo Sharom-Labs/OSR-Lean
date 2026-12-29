@@ -1,8 +1,8 @@
 module
 
-public import OSR.Toolkit.ConstantFactor
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ConstantFactor
 import OSR.Toolkit.RealPowerValues
-import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 

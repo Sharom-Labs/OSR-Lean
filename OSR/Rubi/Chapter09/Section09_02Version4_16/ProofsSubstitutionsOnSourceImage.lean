@@ -3,8 +3,6 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_02Version4_16.StatedVersion4_16Rules001To018
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.ReadsDerivative
-import OSR.FractionalPower.Toolkit
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter09.Section09_02Version4_16.SourceImageSubstitutions
 
