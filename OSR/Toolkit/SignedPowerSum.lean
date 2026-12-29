@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.Semantics
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.RealRule
 

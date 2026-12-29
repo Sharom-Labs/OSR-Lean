@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_01_03_08.StatedRules005To030AndVersion4_16Rule008
 public import OSR.Rubi.Chapter01.Section01_01_03_08.StatedLocallyConstantFactor
+public import OSR.Rubi.Chapter01.Section01_01_03_08.StatedRules005To030AndVersion4_16Rule008
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.RealRule

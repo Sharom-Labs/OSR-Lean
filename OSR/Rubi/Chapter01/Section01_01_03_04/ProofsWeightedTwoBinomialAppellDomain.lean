@@ -2,10 +2,10 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRule074
-public import OSR.Toolkit.AppellF1Calc
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
+import OSR.Toolkit.AppellF1Calc
 import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section

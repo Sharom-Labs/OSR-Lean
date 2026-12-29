@@ -3,9 +3,8 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedRules001To039
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.RealRule
-import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.RealRule
 
 @[expose] public section
 noncomputable section

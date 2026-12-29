@@ -3,8 +3,8 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_06.StatedLocallyConstantFactor
 import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.LocallyConstantRatios
+import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.RealRule
 

@@ -5,7 +5,7 @@ public import OSR.Rubi.Chapter01.Section01_02_03_05.StatedRules009To024AndVersio
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.RootLeaves
+import OSR.Toolkit.RootSubstitution
 
 @[expose] public section
 

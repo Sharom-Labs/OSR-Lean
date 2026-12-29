@@ -5,7 +5,6 @@ public import OSR.Rubi.Chapter01.Section01_02_04_04.StatedAbsoluteValues
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.RealPowerValues
-import OSR.Toolkit.RealRule
 import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.SignedPowerSum
 
