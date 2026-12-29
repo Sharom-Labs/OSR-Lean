@@ -81,7 +81,7 @@ fix-imports *options: gen setup-builder
 	python3 scripts/fix_imports.py {{options}}
 
 # Write the work lists (index, one page per unit, good first proofs, work.json)
-# under generated/work from site/data.json, data/layout-v2.tsv and data/claims.tsv.
+# under generated/work from site/data.json and the layout, claims and range tables.
 work out="generated/work":
 	python3 scripts/work/work_lists.py --out {{out}}
 
