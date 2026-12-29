@@ -1,0 +1,35 @@
+# Chapter01.Section01_02_04_01.ProofsQuotientBySquareRoot: 1.2.4.1 (a x^q+b x^n+c x^(2 n-q))^p
+
+File: `OSR/Rubi/Chapter01/Section01_02_04_01/ProofsQuotientBySquareRoot.lean`. Claimed by: nobody (open).
+Worked examples: [prove a rule](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn) or [make a condition exact](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#make-a-condition-exact).
+
+2 open tasks, easiest first.
+### 1.2.4.1 #4 (release), real — make the condition exact (easy)
+
+- Rule: `integration.rubi01_02_04_01Rule004OneOverSqrtOfXPowerSumSubstitution`. Current proof: `OSR.Rubi.rubi01_02_04_01Rule004OneOverSqrtOfXPowerSumSubstitution_holds_real`.
+- Review: `EqQ[r, Add[Multiply[2, n], Multiply[-1, 2]]]`; `NeQ[n, 2]`; `NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]`.
+- Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
+- Range note: For c = 0 the formula holds for every r.
+- Closest exact range: 1.1.4.1 #9, `OSR.Rubi.rubi01_01_04_01Rule009OneOverSqrtOfXPowerSumSubstitution_holds_real` in `OSR.Rubi.Chapter01.Section01_01_04_01.ProofsQuotientBySquareRoot` (same family).
+  Reason: For all other parameters the result has no value or is not an antiderivative of the integrand.
+
+```
+pattern:    Int[Multiply[1, Power[Sqrt[Add[Multiply[a., Power[x_, 2]], Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, r.]]]], -1]], x_symbol]
+Rubi tests: {FreeQ[{a, b, c, n, r}, x], EqQ[r, Add[Multiply[2, n], Multiply[-1, 2]]], PosQ[Add[n, Multiply[-1, 2]]], NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]}
+result:     Star[Multiply[-2, Power[Add[n, Multiply[-1, 2]], -1]], Subst[Int[Multiply[1, Power[Add[Multiply[4, a], Multiply[-1, Power[x, 2]]], -1]], x], x, Multiply[x, Add[Multiply[2, a], Multiply[b, Power[x, Add[n, Multiply[-1, 2]]]]], Power[Sqrt[Add[Multiply[a, Power[x, 2]], Multiply[b, Power[x, n]], Multiply[c, Power[x, r]]]], -1]]]]
+```
+
+### 1.2.4.1 #4 (release), complex — make the condition exact (easy)
+
+- Rule: `integration.rubi01_02_04_01Rule004OneOverSqrtOfXPowerSumSubstitution`. Current proof: `OSR.Rubi.rubi01_02_04_01Rule004OneOverSqrtOfXPowerSumSubstitution_holds_complex`.
+- Review: `EqQ[r, Add[Multiply[2, n], Multiply[-1, 2]]]`; `NeQ[n, 2]`; `NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]`.
+- Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
+- Range note: For c = 0 the formula holds for every r.
+- Closest exact range: 1.1.4.1 #9, `OSR.Rubi.rubi01_01_04_01Rule009OneOverSqrtOfXPowerSumSubstitution_holds_complex` in `OSR.Rubi.Chapter01.Section01_01_04_01.ProofsQuotientBySquareRoot` (same family).
+  Reason: For all other parameters the result has no value or is not an antiderivative of the integrand.
+
+```
+pattern:    Int[Multiply[1, Power[Sqrt[Add[Multiply[a., Power[x_, 2]], Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, r.]]]], -1]], x_symbol]
+Rubi tests: {FreeQ[{a, b, c, n, r}, x], EqQ[r, Add[Multiply[2, n], Multiply[-1, 2]]], PosQ[Add[n, Multiply[-1, 2]]], NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]}
+result:     Star[Multiply[-2, Power[Add[n, Multiply[-1, 2]], -1]], Subst[Int[Multiply[1, Power[Add[Multiply[4, a], Multiply[-1, Power[x, 2]]], -1]], x], x, Multiply[x, Add[Multiply[2, a], Multiply[b, Power[x, Add[n, Multiply[-1, 2]]]]], Power[Sqrt[Add[Multiply[a, Power[x, 2]], Multiply[b, Power[x, n]], Multiply[c, Power[x, r]]]], -1]]]]
+```
