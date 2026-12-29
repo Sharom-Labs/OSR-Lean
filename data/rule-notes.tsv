@@ -7178,6 +7178,12 @@
 =7177	strengthened: This variant uses the chart conditions written in Lean. Use the principal cube root of b, including negative real b. The derivative and the thinness of the listed varying cuts use only its cube and nonvanishing.
 =7178	strengthened: Positive normalized slopes and 0<n<1/2 keep both normalized bases in the open right half-plane. Two right-half-plane factors never wrap their principal logarithms; the scale conditions use the equivalent comparisons of distances to −1 and 1.
 =7179	strengthened: The stationary chart checks just the written residual power domain and the scalar identity at the fixed phase, instead of requiring a positive real scale or an integral combined order.
+=7180	strengthened: At zero outer order integrate the weight without relating the trinomial orders or factoring its base. The integrand and its domain are unchanged.
+=7181	strengthened: At zero order omit the powered factor in the residual. No relation between its inner coefficients or orders is needed; the integrand and its domain are unchanged.
+=7182	strengthened: For integral m or positive f, extract the combined scale f^m without k(m) or a relation between the other orders; the original integrand is unchanged.
+=7183	strengthened: On a positively normalized real perfect square, use the magnitude of the half-factor so the residual is valid on both signed components. The integrand does not change.
+=7184	strengthened: Combine the scale as d^m for integral m or positive d, leaving the inverse hyperbolic weight and the integrand unchanged.
+=7185	strengthened: A nonintegral real source power has a positive product base. Magnitudes split it without requiring either signed factor to be positive. The integrand is unchanged.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25287,3 +25293,30 @@ integration.rubi04_05_02_01Rule048PowerOfLinearInCscTimesCscPowerRewritingOnPosi
 integration.rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedFormAtTerminatingFirstOrder	strengthened: The direct form on a terminating first-order Appell chart works for either sign of the affine scale, without the routing tests on the separate source orders.	range: the statement has EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0], NeQ[e, 0], NeQ[d, 0], NeQ[a, 0], IntegerQ[Add[m, n]], GeQ[0, Add[m, n]], and Or[Not[IntegerQ[Multiply[Add[m, 1], Power[2, -1]]]], GtQ[Multiply[Add[m, 1], Power[2, -1]], 0]] in place of RUBI's tests (EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; Not[IntegerQ[n]]) and of the nonzero parameters of its pattern. The literal direct form allows either sign of a when m+n is a nonpositive integer. Then its first Appell argument may exceed 1 and the printed power of a/X has integral order. The second argument stays below 1 because b*csc and X have the same sign wherever the source cotangent power has a value. The written scalar divisors and regular first Appell parameter are retained. A checked instance has a=-1,b=d=e=1,c=π/6,m=-1/2,n=1/2,x=0 and first argument 3.
 integration.rubi04_03_07Rule017CotPowerTimesPowerOfBinomialInTanRewritingAtStationaryReciprocalScale	=7179
 integration.rubi04_05_07Rule017CosPowerTimesPowerOfBinomialInSecRewritingAtStationaryReciprocalScale	=7179
+integration.rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingAtZeroOrder	=7180
+integration.rubi09_03Rule048FunctionTimesTrinomialPowerRewritingAtZeroOrder	=7180
+integration.rubi07_03_06Rule021QuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder	=7181
+integration.rubi07_03_06Rule032XPowerTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder	=7181
+integration.rubi07_03_06Rule034FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder	=7181
+integration.rubi07_03_06Rule035FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingAtZeroOrder	=7181
+integration.rubi07_03_06Rule081FunctionTimesBinomialPowerTimesExpOfArccothRewritingAtZeroOrder	=7181
+integration.rubi01_02_02_01Rule005FunctionTimesBinomialPowerTimesPowerOfXPowerSumRewritingCorrectedAtZeroOrder	=7181
+integration.rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingAtZeroOrder	=7181
+integration.rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingAtZeroOrder	=7181
+integration.rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAtZeroOrder	=7181
+integration.rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingAtZeroOrder	=7181
+integration.rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingAtZeroOrder	=7181
+integration.rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingWithCombinedScale	=7182
+integration.rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingWithCombinedScale	=7182
+integration.rubi01_02_03_04Rule111XPowerTimesTwoBinomialPowersRewritingWithCombinedScale	=7182
+integration.rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingWithCombinedScale	=7182
+integration.rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithCombinedScale	=7182
+integration.rubi09_01Version4_16Rule027FunctionTimesTrinomialPowerRewritingWithAbsoluteSquareFactor	=7183
+integration.rubi09_03Rule048FunctionTimesTrinomialPowerRewritingWithAbsoluteSquareFactor	=7183
+integration.rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingWithCombinedScale	=7184
+integration.rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingWithCombinedScale	=7184
+integration.rubi08_03Rule023XPowerTimesExpIntegralEiOfLinearInLogOfXPowerReductionWithUnshiftedResidual	strengthened: Integration by parts uses the unshifted monomial and retains the exponential in the residual, so no additional coordinate powers must be defined. The integrand is unchanged.
+integration.rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithPositiveSquareScale	strengthened: The square of the written monomial gives a positive scale on both components, so the factor stays separate from the source monomial and no nonintegrality test is needed. The integrand is unchanged.
+integration.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithAffineMagnitudes	=7185
+integration.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithAffineMagnitudesFunctionFactor	=7185
+integration.rubi01_02_03_03Rule056TwoBinomialPowersRewritingWithPositiveSquareScale	strengthened: The square of the written monomial gives a positive scale without an order selector or a nonzero coefficient in the normalized base. The integrand is unchanged.
