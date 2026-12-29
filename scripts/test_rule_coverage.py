@@ -119,6 +119,16 @@ class Tests(unittest.TestCase):
         with mp.workdps(100):
             self.assertEqual(replay(d, d, Sample({}, {}, '2', {}), True)[0], 'printed mismatch')
 
+    def test_polylog_non_dilogarithm_orders_keep_the_head_domain(self):
+        def polylog(s, z, real):
+            return value(('head', 'rubi1#PolyLog', (('int', s), ('int', z))), {}, real)
+
+        with mp.workdps(60):
+            self.assertTrue(mp.almosteq(polylog(1, -2, True), -mp.log(3)))
+            self.assertTrue(mp.almosteq(polylog(0, -2, False), -mp.mpf(2) / 3))
+            with self.assertRaises(NoValue):
+                polylog(0, 2, False)
+
     def test_nonpositive_order_expintegral_on_negative_axis(self):
         e = ('head', 'rubi1#ExpIntegralE', (('int', -1), ('int', -2)))
         self.assertAlmostEqual(value(e, {}, True), -mp.exp(2) / 4)

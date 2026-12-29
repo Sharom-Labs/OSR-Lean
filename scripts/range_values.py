@@ -238,10 +238,16 @@ def head(symbol, a, real):
         return mp.lambertw(z)
     if name == 'PolyLog':
         s, z = a
-        if not near(s, 2):
-            raise Unsupported('PolyLog order other than 2')
-        require(slit(1 - z))
-        return mp.polylog(s, z)
+        require(slit(1 - z), 'PolyLog argument on [1, ∞)')
+        try:
+            w = mp.polylog(s, z)
+        except NotImplementedError as exc:
+            raise Unsupported('PolyLog continuation unavailable at this order and argument') from exc
+        if real:
+            if not near(mp.im(w)):
+                raise Unsupported('PolyLog real evaluation has a nonreal residual')
+            return mp.re(w)
+        return w
     raise Unsupported(f'point head {symbol}')
 
 
