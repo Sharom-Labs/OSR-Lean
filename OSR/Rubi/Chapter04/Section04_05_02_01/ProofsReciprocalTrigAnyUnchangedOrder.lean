@@ -4,7 +4,6 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedRules002To046
 import OSR.FractionalPower.Functions
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.FractionalPower.Toolkit
 
 @[expose] public section
 noncomputable section

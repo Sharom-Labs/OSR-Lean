@@ -2,11 +2,8 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_02_03.StatedRules001To008
-import OSR.FractionalPower.Functions
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.FractionalPower.Toolkit
 import OSR.Toolkit.PowerSubstitution
-import OSR.Toolkit.Tangent
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section

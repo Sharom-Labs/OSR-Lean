@@ -3,8 +3,6 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_11.StatedRules001To024
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.FractionalPower.Functions
-import OSR.Toolkit.Tangent
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section

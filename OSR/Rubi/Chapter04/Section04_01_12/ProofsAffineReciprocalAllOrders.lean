@@ -3,10 +3,8 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules003To022OfPowersOfSinOrCosOfBinomialInLinear
 import OSR.FractionalPower.Functions
-import OSR.FractionalPower.WithExt
-import OSR.Toolkit.PowerSubstitution
-import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

@@ -2,9 +2,9 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_03.StatedRules001To006
-public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section
@@ -77,5 +77,28 @@ private theorem tangent_denominator_applies_real :
   norm_num [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, tangentDenominatorSample,
     FieldInterpretation.toInt?_cast, RealCounterexample.real_powDefined_iff, htan, hs', hc', hc'.ne',
     PowerDerivativeLaws.real.pow_one, PowerDerivativeLaws.real.pow_neg_one, RealCounterexample.real_lt]
+
+private noncomputable def tangentNegativeCosineSample (s : String) : ℝ :=
+  if s = "e" then 3 * Real.pi / 4 else if s = "n" then -1 / 2 else if s = "a" ∨ s = "m" then 1 else 0
+
+/-- Without the denominator-order condition the transferred base can be negative. -/
+private theorem tangent_denominator_requires_order_real :
+    let r := rubi04_03_01_03Rule003SinPowerTimesPowerOfLinearInTanRewritingAtAnySineOrder
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real tangentNegativeCosineSample r.body ∧
+    ¬ DefinedWithPowers FieldInterpretation.real PowerExtension.real tangentNegativeCosineSample r.integrals.head!.2 := by
+  have hs : 0 < FieldInterpretation.real.sin (3 * Real.pi / 4) :=
+    Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
+  have hc : FieldInterpretation.real.cos (3 * Real.pi / 4) < 0 :=
+    Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
+  have htan := TrigAndExpLaws.real.tan_of (3 * Real.pi / 4) hc.ne
+  have hHalf : ¬ ∃ j : ℤ, -(1 / 2 : ℝ) = j := by
+    rintro ⟨j, hj⟩
+    have h₁ : (-1 : ℝ) < (j : ℝ) := by linarith
+    have h₂ : (j : ℝ) < 0 := by linarith
+    exact (not_lt_of_ge (Int.add_one_le_of_lt (show -1 < j by exact_mod_cast h₁))) (by exact_mod_cast h₂)
+  simp only [rubi04_03_01_03Rule003SinPowerTimesPowerOfLinearInTanRewritingAtAnySineOrder,
+    rubi04_03_01_03Rule003SinPowerTimesPowerOfLinearInTanRewriting, List.head!_cons]
+  norm_num [DefinedWithPowers, evalWithPowers, tangentNegativeCosineSample, htan,
+    RealCounterexample.real_powDefined_iff, hs, hc.not_gt, hHalf]
 
 end OSR.Rubi

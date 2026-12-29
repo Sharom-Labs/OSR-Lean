@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_09.StatedRules009To026
 import OSR.FractionalPower.PrincipalValues.Transfer
@@ -11,7 +10,11 @@ import OSR.Toolkit.SubstitutionRule
 @[expose] public section
 noncomputable section
 
-/-! # Cosine substitution for a sine-weighted tangent trinomial -/
+/-! # Cosine substitution for a sine-weighted tangent trinomial
+
+The shifted sine factor supplies the Jacobian; the common cosine power
+clears the two tangent denominators at the written integer orders.
+-/
 
 namespace OSR.Rubi
 
