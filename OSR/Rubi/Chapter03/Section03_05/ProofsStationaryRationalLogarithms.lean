@@ -11,9 +11,7 @@ import OSR.Toolkit.RewrittenFunctions
 @[expose] public noncomputable section
 
 /-! By-parts reductions for stationary logarithms of a powered polynomial quotient. -/
-
 namespace OSR.Rubi
-
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 abbrev rationalLogQuotientExpr : Expr := .app2 .mul (.fn "P" (.args [.var "x"]))
@@ -51,7 +49,6 @@ private theorem quotient_stationary_at {𝕜 : Type} [RCLike 𝕜] {I : FieldInt
     (fun x hx => (hb hx).deriv) hv ht
 
 variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
-
 private theorem log_pow_stationary_at {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
     {P : PowerExtension I} {u : 𝕜 → 𝕜} {c p t : 𝕜} (K : PowerDerivativeLaws I P)
     (h : p = 0 ∨ (HasDerivAt u 0 t ∧ ∀ᶠ v in 𝓝 t, u v = u t)) :
@@ -60,8 +57,6 @@ private theorem log_pow_stationary_at {𝕜 : Type} [NontriviallyNormedField �
   · have h0 : ∀ z, P.pow z 0 = 1 := fun z => by simpa using K.pow_int z 0
     exact .of_forall fun v => by simp only [h0]
   · exact hu.mono fun _ hv => by rw [hv]
-
-
 
 /-- With stationary order or quotient, the written logarithm is locally constant. -/
 def rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionAtStationaryLogarithm : CalculusRule := { rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReduction with
@@ -123,7 +118,6 @@ private theorem rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialB
     · have hz := hu.deriv
       simp [hz]
   simpa only [one_mul, add_zero] using hA.fun_add hJ
-
 
 theorem rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionAtStationaryLogarithm_holds_complex :
     rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionAtStationaryLogarithm.HoldsForAllExponentsWithHeads rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionAtStationaryLogarithm.heads .complex := .of_off_all_cuts (by decide) <|
@@ -266,7 +260,6 @@ private theorem rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOver
       simp [hz]
   simpa only [add_zero, mul_comm] using hA.fun_add hJ
 
-
 theorem rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsAtStationaryLogarithm_holds_complex :
     rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsAtStationaryLogarithm.HoldsForAllExponentsWithHeads rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsAtStationaryLogarithm.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsAtStationaryLogarithm.heads, rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByParts.heads, Heads.isPolynomial, Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE =>
@@ -366,27 +359,42 @@ private def constantQuotientHeads : HeadInterpretation ℂ :=
 private noncomputable def constantQuotientEnv (name : String) : ℂ :=
   if name = "c" then -1 else 1
 
-/-- A nonzero order and a constant quotient are admitted even when the powered log argument is negative. -/
+/-- The four sources admit a nonzero order with constant negative log argument. -/
 example :
     let I := FieldInterpretation.complex.withHeadInterpretation constantQuotientHeads
     let P := PowerExtension.complexWithHeads constantQuotientHeads
-    let r := rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionAtStationaryLogarithm
-    AllConditionsHold I P constantQuotientEnv r.conditions ∧ TermIsDefined I P constantQuotientEnv r.body := by
+    ∀ r ∈ [
+      rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionAtStationaryLogarithm,
+      rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionAtStationaryLogarithm,
+      rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsAtStationaryLogarithm,
+      rubi03_05Rule007PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialOverLinearReductionAtStationaryLogarithm],
+      AllConditionsHold I P constantQuotientEnv r.conditions ∧ TermIsDefined I P constantQuotientEnv r.body := by
   have hlog : (1 : ℂ) + Complex.log (-1) ≠ 0 := by
-    intro h
-    have hr := congrArg Complex.re h
-    simp [Complex.log_neg_one] at hr
-  norm_num [constantQuotientEnv, constantQuotientHeads,
-    rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionAtStationaryLogarithm,
-    rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReduction,
-    AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, TermIsDefined, exprValue,
-    DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers,
-    Expr.args, DefinedSomewhereWithPowers, evalBodiesAsFunctionsWithPowers, evalBodiesAsFunctions,
-    evalBodies, Defined, DefinedArguments, DefinedSomewhere, eval, evalArguments, HeadInterpretation.ofList,
-    Heads.isPolynomialMeaning, Heads.IsPolynomialFunction, FieldInterpretation.complex,
-    FieldInterpretation.withHeadInterpretation, rationalLogStationaryChart, rationalLogQuotientExpr,
-    lookupMeaning, Heads.rewritesSymbol, Heads.rewritesMeaning, Heads.derivativeMeaning,
-    PowerExtension.complexWithHeads, Complex.cpow_natCast, Complex.cpow_one, intValue?_eq_some_iff, hlog]
-  exact ⟨⟨1, by simp⟩, .inr ⟨1, by simp⟩⟩
+    intro h; simpa [Complex.log_neg_one] using congrArg Complex.re h
+  simp only [List.mem_cons, List.not_mem_nil, or_false]
+  intro r hr
+  rcases hr with rfl | rfl | rfl | rfl <;>
+    norm_num [constantQuotientEnv, constantQuotientHeads,
+      rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionAtStationaryLogarithm,
+      rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionAtStationaryLogarithm,
+      rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsAtStationaryLogarithm,
+      rubi03_05Rule007PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialOverLinearReductionAtStationaryLogarithm,
+      rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReduction,
+      rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReduction,
+      rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByParts,
+      rubi03_05Rule007PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialOverLinearReduction,
+      AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, TermIsDefined, exprValue,
+      DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers,
+      Expr.args, DefinedSomewhereWithPowers, evalBodiesAsFunctionsWithPowers, evalBodiesAsFunctions,
+      evalBodies, Defined, DefinedArguments, DefinedSomewhere, eval, evalArguments, HeadInterpretation.ofList,
+      Heads.isPolynomialMeaning, Heads.IsPolynomialFunction, FieldInterpretation.complex,
+      FieldInterpretation.withHeadInterpretation, rationalLogStationaryChart, rationalLogQuotientExpr,
+      lookupMeaning, Heads.rewritesSymbol, Heads.rewritesMeaning, Heads.derivativeMeaning,
+      PowerExtension.complexWithHeads, Complex.cpow_natCast, Complex.cpow_one, intValue?_eq_some_iff, hlog]
+  all_goals repeat' apply And.intro
+  all_goals first
+    | exact Or.inr (show ∃ k : ℤ, (1 : ℂ) = ↑k from ⟨1, by simp⟩)
+    | exact ⟨(1 : Polynomial ℂ), by simp⟩
+    | exact ⟨(0 : ℂ), by norm_num [Complex.slitPlane]⟩
 
 end OSR.Rubi
