@@ -1,11 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsLocallyConstantFactorVersion4_16Rule051LinearPowerTimesQuadraticBinomialPowerRewriting
-import OSR.Toolkit.BranchCuts
-import OSR.Toolkit.EllipticRoot
 import OSR.FractionalPower.WithExt
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.LocallyConstantRatios
+import OSR.Toolkit.EllipticRoot
 
 @[expose] public noncomputable section
 

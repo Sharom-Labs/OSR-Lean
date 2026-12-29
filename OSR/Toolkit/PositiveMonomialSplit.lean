@@ -1,6 +1,5 @@
 module
 public import OSR.Toolkit.LocallyConstantScale
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 @[expose] public section
 

@@ -6,9 +6,7 @@ import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.Elliptic
-import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.EllipticQuarticCharts
-import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 @[expose] public section
 
