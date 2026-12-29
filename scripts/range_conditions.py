@@ -180,6 +180,38 @@ def simple_transcendental(e, x):
     return e in (('app1', 'sin', ('var', x)), ('app1', 'exp', ('var', x)))
 
 
+def countable_fibres(e, x, env, real):
+    """Certify concrete compositions that cannot be constant on any open set.
+
+    Every fibre of each admitted nonconstant primitive is at most countable;
+    countable fibres compose, independently of any cuts or missing domain.
+    """
+    if p := polynomial(e, x, env, real):
+        return len(p) > 1
+    if e[0] == 'app1' and e[1] in {
+            'neg', 'exp', 'ln', 'sin', 'cos', 'tan', 'cot', 'sec', 'csc',
+            'sinh', 'cosh', 'tanh', 'coth', 'sech', 'csch',
+            'arcsin', 'arccos', 'arctan', 'arcsinh', 'arccosh', 'arctanh'}:
+        return countable_fibres(e[2], x, env, real)
+    if e[0] == 'pow':
+        p = polynomial(e[2], x, env, real)
+        return p is not None and len(p) == 1 and not near(p[0]) and countable_fibres(e[1], x, env, real)
+    if e[0] == 'app2':
+        op, a, b = e[1:]
+        if op in ('add', 'sub') and b[:3] == ('app2', 'mul', ('int', 0)):
+            # Only restrict the domain, including the inliner's 0*argument.
+            return countable_fibres(a, x, env, real)
+        if op in ('add', 'sub', 'mul', 'div'):
+            for c, w in ((a, b), (b, a)):
+                p = polynomial(c, x, env, real)
+                if p is not None and len(p) == 1 and (op in ('add', 'sub') or not near(p[0])):
+                    return countable_fibres(w, x, env, real)
+        if op == 'root':
+            p = polynomial(b, x, env, real)
+            return p is not None and len(p) == 1 and integer(p[0]) and mp.re(p[0]) > 0 and countable_fibres(a, x, env, real)
+    return False
+
+
 def predicate(name, x, bodies, args, env, real, fs):
     if name == 'osr1#off_cut_complex' and real:
         return True
@@ -202,6 +234,8 @@ def predicate(name, x, bodies, args, env, real, fs):
     elif name == 'osr1#nonconstant':
         if polys[0] is not None:
             return len(polys[0]) > 1
+        if countable_fibres(bodies[0], x, env, real):
+            return True
         if entire(bodies[0], x, env, real):
             # A separated pair of values disproves global constancy. An
             # everywhere-analytic function on R or C then cannot be locally constant.

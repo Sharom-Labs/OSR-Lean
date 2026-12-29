@@ -90,6 +90,16 @@ class DirectedSampling(unittest.TestCase):
                 self.assertTrue(predicate('osr1#defined_near', x, [f, f], [], env, real, fs))
             self.assertFalse(predicate('osr1#nonconstant', x, [f], [], env, real, {'u': 2}))
 
+    def test_nonconstant_composition_is_certified_without_an_entire_domain(self):
+        x = ('var', 'x')
+        sq = ('pow', x, ('int', 2))
+        expr = ('app1', 'arccosh', ('pow', sq, ('int', -1)))
+        self.assertTrue(predicate('osr1#nonconstant', 'x', [expr], [], {}, True, {}))
+        zero_multiple = ('app2', 'mul', ('int', 0), expr)
+        from range_statements import Unsupported
+        with self.assertRaises(Unsupported):
+            predicate('osr1#nonconstant', 'x', [zero_multiple], [], {}, True, {})
+
     def test_pattern_map_aligns_nested_commuted_products(self):
         x, t, a, b = map(omv, ['x', 't', 'a', 'b'])
         expr = app('arith1', 'times', b, app('arith1', 'times', t, a))
