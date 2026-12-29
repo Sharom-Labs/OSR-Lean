@@ -165,3 +165,52 @@ integration.rubi05_01_04Rule020XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinea
 integration.rubi07_01_04Rule010XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinhReductionAtZeroRadicand	an identically zero radicand gives a zero integrand
 integration.rubi07_02_04Rule015XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccoshReductionAtZeroRadicand	an identically zero radicand gives a zero integrand
 integration.rubi07_02_04Rule016XPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionAtZeroRadicand	an identically zero radicand gives a zero integrand
+integration.rubi01_02_01_02Rule049LinearPowerOverQuadraticReductionAtSharedRoot	c d² − b d e + a e² = 0
+integration.rubi01_02_01_02Rule051LinearPowerOverQuadraticReductionAtSharedRoot	c d² − b d e + a e² = 0
+integration.rubi01_02_01_03Rule018LinearPowerTimesLinearOverQuadraticReductionAtSharedRoot	c d² − b d e + a e² = 0
+integration.rubi01_02_01_03Rule104OneOverProductOfLinearToThreeHalvesAndSqrtLinearAndSqrtQuadraticExpansionAtProportionalFactors	d g − e f = 0
+integration.rubi01_02_01_03Rule093QuadraticPowerOverTwoLinearsExpansionAtProportionalFactors	d g − e f = 0
+integration.rubi01_02_01_03Rule098LinearPowerTimesSqrtQuadraticOverSqrtLinearReductionAtProportionalFactors	d g − e f = 0
+integration.rubi01_02_01_03Rule110LinearPowerTimesQuadraticPowerOverLinearExpansionAtProportionalFactors	d g − e f = 0
+integration.rubi01_01_02_09Rule074TwoLinearPowersTimesQuadraticBinomialPowerReductionAtResonantPairOrder	n + p + 2 = 0
+integration.rubi01_02_01_03Rule080TwoLinearPowersTimesQuadraticPowerReductionAtResonantPairOrder	n + p + 2 = 0
+integration.rubi01_02_01_04Version4_16Rule036TwoLinearPowersTimesQuadraticPowerReductionAtResonantPairOrder	n + p + 2 = 0
+integration.rubi01_02_01_04Version4_16Rule037TwoLinearPowersTimesQuadraticBinomialPowerReductionAtResonantPairOrder	n + p + 2 = 0
+integration.rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionAtReciprocalMonomial	m = −1
+integration.rubi01_01_03_02Rule062XPowerTimesBinomialPowerReductionAtReciprocalMonomial	m = −1
+integration.rubi01_01_03_02Rule064XPowerTimesTwoBinomialPowersReductionAtReciprocalMonomial	m = −1
+integration.rubi01_01_02_09Rule064TwoLinearPowersTimesQuadraticBinomialPowerClosedFormAtTwoAffineRoots	d g + e f = 0
+integration.rubi01_01_02_09Rule064TwoLinearPowersTimesQuadraticBinomialPowerClosedFormAtReciprocalOrderAwayFromSecondRoot	p = −1
+integration.rubi01_01_02_09Rule068TwoLinearPowersTimesQuadraticBinomialPowerReductionAtTwoAffineRoots	d g + e f = 0
+integration.rubi01_01_02_09Rule070TwoLinearPowersTimesQuadraticBinomialPowerReductionAtTwoAffineRoots	d g + e f = 0
+integration.rubi01_01_02_09Rule073TwoLinearPowersTimesQuadraticBinomialPowerReductionAtTwoAffineRoots	d g + e f = 0
+integration.rubi01_02_01_03Rule070TwoLinearPowersTimesQuadraticPowerClosedFormAtTwoAffineRoots	b e g − c d g − c e f = 0
+integration.rubi01_02_01_03Rule070TwoLinearPowersTimesQuadraticPowerClosedFormAtReciprocalOrderAwayFromSecondRoot	p = −1
+integration.rubi01_02_01_03Rule074TwoLinearPowersTimesQuadraticPowerReductionAtTwoAffineRoots	b e g − c d g − c e f = 0
+integration.rubi01_02_01_03Rule076TwoLinearPowersTimesQuadraticPowerReductionAtTwoAffineRoots	b e g − c d g − c e f = 0
+integration.rubi01_02_01_03Rule079TwoLinearPowersTimesQuadraticPowerReductionAtTwoAffineRoots	b e g − c d g − c e f = 0
+integration.rubi01_02_01_04Version4_16Rule016TwoLinearPowersTimesQuadraticPowerClosedFormAtTwoAffineRoots	b e g − c d g − c e f = 0
+integration.rubi01_02_01_04Version4_16Rule017TwoLinearPowersTimesQuadraticBinomialPowerClosedFormAtTwoAffineRoots	d g + e f = 0
+integration.rubi01_02_01_04Version4_16Rule024TwoLinearPowersTimesQuadraticPowerReductionAtTwoAffineRoots	b e g − c d g − c e f = 0
+integration.rubi01_02_01_04Version4_16Rule025TwoLinearPowersTimesQuadraticBinomialPowerReductionAtTwoAffineRoots	d g + e f = 0
+integration.rubi01_02_01_04Version4_16Rule028TwoLinearPowersTimesQuadraticPowerReductionAtTwoAffineRoots	b e g − c d g − c e f = 0
+integration.rubi01_02_01_04Version4_16Rule029TwoLinearPowersTimesQuadraticBinomialPowerReductionAtTwoAffineRoots	d g + e f = 0
+integration.rubi01_02_01_04Version4_16Rule034TwoLinearPowersTimesQuadraticPowerReductionAtTwoAffineRoots	b e g − c d g − c e f = 0
+integration.rubi01_02_01_04Version4_16Rule035TwoLinearPowersTimesQuadraticBinomialPowerReductionAtTwoAffineRoots	d g + e f = 0
+integration.rubi01_01_01_03Rule025ThreeLinearPowersClosedFormAtCommonAffineRoot	b c − a d = 0; b e − a f = 0
+integration.rubi01_01_01_03Rule026ThreeLinearPowersReductionAtCommonAffineRoot	b c − a d = 0; b e − a f = 0
+integration.rubi01_01_01_03Version4_16Rule022ThreeLinearPowersClosedFormAtCommonAffineRoot	b c − a d = 0; b e − a f = 0
+integration.rubi01_01_01_03Version4_16Rule023ThreeLinearPowersReductionAtCommonAffineRoot	b c − a d = 0; b e − a f = 0
+integration.rubi01_01_01_03Rule026ThreeLinearPowersReductionByRaisingFirstAffinePower	m ≠ −1
+integration.rubi01_01_01_03Rule026ThreeLinearPowersReductionByRaisingSecondAffinePower	n ≠ −1
+integration.rubi01_01_01_03Version4_16Rule023ThreeLinearPowersReductionByRaisingFirstAffinePower	m ≠ −1
+integration.rubi01_01_01_03Version4_16Rule023ThreeLinearPowersReductionByRaisingSecondAffinePower	n ≠ −1
+integration.rubi01_01_01_03Rule066TwoLinearPowersOverLinearExpansionAtCoincidentDenominatorRoot	c f - d e = 0
+integration.rubi01_01_01_03Version4_16Rule058TwoLinearPowersOverLinearExpansionAtCoincidentDenominatorRoot	c f - d e = 0
+integration.rubi01_01_01_04Rule015TwoLinearPowersTimesLinearOverLinearExpansionAtCoincidentDenominatorRoot	c f - d e = 0
+integration.rubi01_01_01_04Version4_16Rule015TwoLinearPowersTimesLinearOverLinearExpansionAtCoincidentDenominatorRoot	c f - d e = 0
+integration.rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept	a = 0
+integration.rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept	a = 0
+integration.rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept	a = 0
+integration.rubi01_02_03_04Rule066XPowerTimesBinomialPowerOverBinomialExpansionAtZeroDenominatorIntercept	d = 0
+integration.rubi01_02_03_04Rule067XPowerTimesTrinomialPowerOverBinomialExpansionAtZeroDenominatorIntercept	d = 0

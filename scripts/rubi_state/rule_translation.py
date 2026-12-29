@@ -20,13 +20,17 @@ from .terms import Ctx, _add, _mul, subst_term, vname
 
 def translate(pattern: str, conditions: str, result: str, v2: bool = False,
               shapes: bool = False, earlier: tuple | None = None, nonzero: bool = False,
-              readings: str = "", tests: bool = True) -> dict:
+              readings: str = "", tests: bool = True, numerical_checks: bool = False) -> dict:
     """One rule of the vendored lists -> rule data, or Unsupported.  With `v2`, the core v2
     readings (docs/core-v2.md) are used as well; with `shapes`, also those of Rubi's structural
     tests (scripts/rubi_shapes.py), and with `readings`, the rule's legacy id, those of
     scripts/rubi_readings.py.  Every rule gets the conditions of `rubi_shapes.nonzero`
     (`nonzero`, set here), and `earlier`, its `case_condition`.  (The older rules that were
-    proved without these conditions keep their stronger statements: scripts/nonzero.)"""
+    proved without these conditions keep their stronger statements: scripts/nonzero.)
+
+    `numerical_checks` defers the static totality, polynomial and rationality
+    checks to an evaluator of an actual sample; it is not for generating rules.
+    """
     P = si.parse_full_form(pattern)
     C = si.parse_full_form(conditions)
     R = si.parse_full_form(result)
@@ -38,6 +42,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
     ctx.used = atoms([P, C, R], set())
     st = CondState()
     st.v2 = v2
+    ctx.numerical_checks = st.numerical_checks = numerical_checks
     constraints = list(C[1:]) if isinstance(C, list) and C and C[0] == "List" else [C]
     rubi_constraints = constraints
     shaped = (rubi_readings.apply(P, constraints, R, x, Unsupported, readings, tests) if readings
@@ -153,13 +158,15 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
             raise Unsupported("Subst", "a substitution together with shared residual integrals")
         shape = "antiderivShared"
     if v2:
-        check_total(conds, x)
-        check_polynomials(conds, [res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs], x)
+        if not numerical_checks:
+            check_total(conds, x)
+            check_polynomials(conds, [res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs], x)
         for h, _ in ctx.substs:
-            if fn_at(dict(ctx.holes)[h], x, shaped.functions if shaped else ()):
+            if not numerical_checks and fn_at(dict(ctx.holes)[h], x, shaped.functions if shaped else ()):
                 raise Unsupported("Subst", "a wildcard that may depend on x inside a substituted "
                                   "integral (RUBI's rule has no FreeQ test for it)")
-        check_rational(conds, [res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs])
+        if not numerical_checks:
+            check_rational(conds, [res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs])
     # optional wildcards, in pattern order
     optional = []
 
@@ -181,10 +188,15 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
             e for c in conds for e in cond_exprs(c)]:
         expr_heads(e, heads)
     head_order = list(HEADS)
+    if numerical_checks:
+        # Audit-only operations have no exported head or Lean semantics.
+        heads = {h for h in heads if not h.startswith("audit#") and
+                 h not in ("rubi1#RationalFunctionQ", "rubi1#DifferentFunctions")}
+
     heads_used = sorted(heads, key=head_order.index)
     if v2 and not nonzero:
         return translate(pattern, conditions, result, v2, shapes, earlier, nonzero=True, readings=readings,
-                         tests=tests)
+                         tests=tests, numerical_checks=numerical_checks)
     domains = [d for d in ("real", "complex") if all(d in HEADS[h][2] for h in heads_used)]
     if not domains:
         raise Unsupported("domains", "heads with no domain in common: " + ", ".join(heads_used))

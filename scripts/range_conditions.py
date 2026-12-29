@@ -4,16 +4,16 @@ A numerical check at x is not a proof of a predicate quantified over x. Decide s
 predicates only on supported concrete function families, or from an explicit violation.
 """
 from fractions import Fraction
-from itertools import product
+from itertools import product, zip_longest
 
 import mpmath as mp
 
 from range_labels import read_infix
 from range_statements import Unsupported
-from range_values import Function, NoValue, fraction, freeze, integer, near, slit, tol, value, variables
+from range_values import IRRATIONAL, Function, NoValue, fraction, freeze, integer, near, slit, tol, value, variables
 
 
-def inst(e, fs, stack=frozenset()):
+def inst(e, fs, stack=frozenset(), total_vars=frozenset()):
     """Inline concrete functions without forgetting the arguments' definedness."""
     if not isinstance(e, (tuple, list)) or not e:
         return e
@@ -22,11 +22,11 @@ def inst(e, fs, stack=frozenset()):
         if name in stack:
             raise Unsupported(f'recursive function sample {name}')
         f = fs[name]
-        args = tuple(inst(a, fs, stack) for a in args)
+        args = tuple(inst(a, fs, stack, total_vars) for a in args)
         if isinstance(f, Function):
             if len(args) != 1:
                 raise Unsupported(f'non-unary function sample {name}')
-            body = substitute(inst(f.body, fs, stack | {name}), f.x, args[0])
+            body = substitute(inst(f.body, fs, stack | {name}, total_vars), f.x, args[0])
         else:
             try:
                 q = Fraction(f)
@@ -37,9 +37,11 @@ def inst(e, fs, stack=frozenset()):
                 body = ('app2', 'div', body, ('int', q.denominator))
         # Lean requires *all* arguments to be defined, even if f ignores them.
         for a in args:
+            if a[0] == 'int' or (a[0] == 'var' and a[1] in total_vars):
+                continue
             body = ('app2', 'add', body, ('app2', 'mul', ('int', 0), a))
         return body
-    return tuple(inst(a, fs, stack) for a in e)
+    return tuple(inst(a, fs, stack, total_vars) for a in e)
 
 
 def substitute(e, x, replacement):
@@ -50,6 +52,19 @@ def substitute(e, x, replacement):
             raise Unsupported('substitution through a binder')
         return tuple(substitute(a, x, replacement) for a in e)
     return e
+
+
+def polynomial_division(p, q):
+    """Return coefficient lists (quotient, remainder) without sampling at points."""
+    if not q or near(q[-1]):
+        return None
+    p = list(p)
+    quotient = [0] * max(0, len(p) - len(q) + 1)
+    for i in reversed(range(len(quotient))):
+        quotient[i] = p.pop() / q[-1]
+        for j, c in enumerate(q[:-1]):
+            p[i + j] -= quotient[i] * c
+    return quotient or [0], p or [0]
 
 
 def polynomial(e, x, env, real):
@@ -81,15 +96,38 @@ def polynomial(e, x, env, real):
             out.pop()
         return out
 
+    if e[0] == 'bind':
+        _, op, binder, bodies, args = e
+        if args == (('var', x),) and op in ('rubi1#PolynomialRemainder',
+                                            'rubi1#PolynomialQuotient', 'calculus1#diff'):
+            ps = [polynomial(b, binder, env, real) for b in bodies]
+            if any(p is None for p in ps):
+                return None
+            if op == 'calculus1#diff':
+                return [i * a for i, a in enumerate(ps[0]) if i] or [0]
+            qr = polynomial_division(*ps)
+            if qr is not None:
+                coeffs = qr[op.endswith('Remainder')]
+                while len(coeffs) > 1 and coeffs[-1] == 0:
+                    coeffs.pop()
+                return coeffs
+        return None
+
     if e[:1] == ('app2',) and e[1] in ('add', 'sub', 'mul'):
         return combine(polynomial(e[2], x, env, real), polynomial(e[3], x, env, real), e[1])
+    if e[:2] == ('app2', 'div') and x not in variables(e[3]):
+        p, q = (polynomial(t, x, env, real) for t in e[2:])
+        return [a / q[0] for a in p] if p is not None and q is not None and q[0] != 0 else None
     if e[:2] == ('app1', 'neg'):
         p = polynomial(e[2], x, env, real)
         return None if p is None else [-a for a in p]
-    if e[0] == 'pow' and e[2][0] == 'int' and 0 <= e[2][1] <= 16:
+    if e[0] == 'pow' and x not in variables(e[2]):
+        q = polynomial(e[2], x, env, real)
+        if q is None or not integer(q[0]) or not 0 < mp.re(q[0]) <= 16:
+            return None
         p = polynomial(e[1], x, env, real)
         out = [1] if p is not None else None
-        for _ in range(e[2][1]):
+        for _ in range(int(mp.nint(mp.re(q[0])))):
             out = combine(out, p, 'mul')
         return out
     return None
@@ -127,15 +165,140 @@ def affine_root(e, x, env, real):
     return None
 
 
+def entire(e, x, env, real):
+    """A structural certificate for an everywhere-analytic elementary sample."""
+    if x not in variables(e):
+        try:
+            value(e, env, real)
+            return True
+        except (NoValue, Unsupported):
+            return False
+    if e == ('var', x):
+        return True
+    if e[0] == 'app1' and e[1] in ('sin', 'cos', 'exp', 'sinh', 'cosh', 'neg'):
+        return entire(e[2], x, env, real)
+    if e[0] == 'app2' and e[1] in ('add', 'sub', 'mul'):
+        return all(entire(a, x, env, real) for a in e[2:])
+    if e[0] == 'pow' and e[2][0] == 'int' and e[2][1] >= 0:
+        return entire(e[1], x, env, real)
+    return False
+
+
+def simple_crossing(e, x, env, real):
+    """A nonconstant affine function or its reciprocal crosses a real endpoint."""
+    if e[:3] == ('app2', 'add', ('int', 0)):
+        return simple_crossing(e[3], x, env, real)
+    if e[:2] in (('app2', 'add'), ('app2', 'sub')) and e[3][:3] == ('app2', 'mul', ('int', 0)):
+        return simple_crossing(e[2], x, env, real)
+    if e[0] == 'pow' and e[2] == ('int', -1):
+        return simple_crossing(e[1], x, env, real)
+    p = polynomial(e, x, env, real)
+    return p is not None and len(p) == 2 and not near(p[1])
+
+
+def has_open_smooth_chart(e, x, env, real):
+    """All neighborhoods on which e is defined are smooth, structurally.
+
+    A real branch endpoint may have a neighborhood in the source domain
+    (sqrt(x²) is the standard counterexample). Only admit an affine inner
+    term at such endpoints, where crossing the boundary excludes a neighborhood.
+    """
+    if x not in variables(e) or polynomial(e, x, env, real) is not None:
+        return True
+    if e[0] == 'app1':
+        _, op, a = e
+        if op == 'abs' or (op == 'ln' and not real) or (op == 'tan' and real):
+            return False
+        if real and op in ('arcsin', 'arccos', 'arccosh'):
+            return simple_crossing(a, x, env, real)
+        if op in {'ln', 'neg', 'exp', 'sin', 'cos', 'tan', 'cot', 'sec', 'csc',
+                  'sinh', 'cosh', 'tanh', 'coth', 'sech', 'csch', 'arctan',
+                  'arcsin', 'arccos', 'arcsinh', 'arccosh', 'arctanh'}:
+            return has_open_smooth_chart(a, x, env, real)
+    if e[0] == 'pow' and x not in variables(e[2]):
+        return has_open_smooth_chart(e[1], x, env, real)
+    if e[0] == 'app2':
+        op, a, b = e[1:]
+        if op in ('add', 'sub') and b[:3] == ('app2', 'mul', ('int', 0)):
+            # This term restricts where the first summand is defined and never
+            # changes its value there. Do not assume b's own differentiability.
+            return has_open_smooth_chart(a, x, env, real)
+        if op in ('add', 'sub', 'mul', 'div'):
+            return all(has_open_smooth_chart(t, x, env, real) for t in (a, b))
+        if op == 'root' and b == ('int', 2):
+            return simple_crossing(a, x, env, real)
+    return False
+
+
+def rational_function(e, x, env, real):
+    """Certify quotients built from polynomials; never infer this from local values."""
+    if polynomial(e, x, env, real) is not None:
+        return True
+    if e[:2] == ('app1', 'neg'):
+        return rational_function(e[2], x, env, real)
+    if e[:1] == ('app2',) and e[1] in ('add', 'sub', 'mul'):
+        return all(rational_function(a, x, env, real) for a in e[2:])
+    if e[:2] == ('app2', 'div'):
+        den = polynomial(e[3], x, env, real)
+        return den is not None and any(den) and rational_function(e[2], x, env, real)
+    if e[0] == 'pow' and x not in variables(e[2]):
+        n = polynomial(e[2], x, env, real)
+        if n is not None and integer(n[0]):
+            if mp.re(n[0]) > 0:
+                return rational_function(e[1], x, env, real)
+            base = polynomial(e[1], x, env, real)
+            return base is not None and any(base)
+    return False
+
+
+def simple_transcendental(e, x):
+    """The concrete sin/exp charts (possibly with the inliner's domain guard)."""
+    if e[:2] == ('app2', 'add') and e[3] == ('app2', 'mul', ('int', 0), ('var', x)):
+        e = e[2]
+    return e in (('app1', 'sin', ('var', x)), ('app1', 'exp', ('var', x)))
+
+
+def countable_fibres(e, x, env, real):
+    """Certify concrete compositions that cannot be constant on any open set.
+
+    Every fibre of each admitted nonconstant primitive is at most countable;
+    countable fibres compose, independently of any cuts or missing domain.
+    """
+    if p := polynomial(e, x, env, real):
+        return len(p) > 1
+    if e[0] == 'app1' and e[1] in {
+            'neg', 'exp', 'ln', 'sin', 'cos', 'tan', 'cot', 'sec', 'csc',
+            'sinh', 'cosh', 'tanh', 'coth', 'sech', 'csch',
+            'arcsin', 'arccos', 'arctan', 'arcsinh', 'arccosh', 'arctanh'}:
+        return countable_fibres(e[2], x, env, real)
+    if e[0] == 'pow':
+        p = polynomial(e[2], x, env, real)
+        return p is not None and len(p) == 1 and not near(p[0]) and countable_fibres(e[1], x, env, real)
+    if e[0] == 'app2':
+        op, a, b = e[1:]
+        if op in ('add', 'sub') and b[:3] == ('app2', 'mul', ('int', 0)):
+            # Only restrict the domain, including the inliner's 0*argument.
+            return countable_fibres(a, x, env, real)
+        if op in ('add', 'sub', 'mul', 'div'):
+            for c, w in ((a, b), (b, a)):
+                p = polynomial(c, x, env, real)
+                if p is not None and len(p) == 1 and (op in ('add', 'sub') or not near(p[0])):
+                    return countable_fibres(w, x, env, real)
+        if op == 'root':
+            p = polynomial(b, x, env, real)
+            return p is not None and len(p) == 1 and integer(p[0]) and mp.re(p[0]) > 0 and countable_fibres(a, x, env, real)
+    return False
+
+
 def predicate(name, x, bodies, args, env, real, fs):
     if name == 'osr1#off_cut_complex' and real:
         return True
-    bodies = [inst(e, fs) for e in bodies]
+    bodies = [inst(e, fs, total_vars={x}) for e in bodies]
     params = [value(a, env, real, fs) for a in args]
     polys = [polynomial(e, x, env, real) for e in bodies]
 
     if name in ('osr1#defined_near', 'osr1#open_domain'):
-        if open_domain(bodies[0], x, env, real):
+        if entire(bodies[0], x, env, real) or open_domain(bodies[0], x, env, real):
             return True
         if rad := affine_root(bodies[0], x, env, real):
             if name == 'osr1#open_domain':
@@ -149,12 +312,36 @@ def predicate(name, x, bodies, args, env, real, fs):
     elif name == 'osr1#nonconstant':
         if polys[0] is not None:
             return len(polys[0]) > 1
+        if countable_fibres(bodies[0], x, env, real):
+            return True
+        if entire(bodies[0], x, env, real):
+            # A separated pair of values disproves global constancy. An
+            # everywhere-analytic function on R or C then cannot be locally constant.
+            vals = [value(bodies[0], env | {x: mp.mpf(t)}, real) for t in (0, 1, -1, 2)]
+            if any(not near(v, vals[0]) for v in vals[1:]):
+                return True
+    elif name == 'rubi1#DifferentFunctions':
+        if all(p is not None for p in polys):
+            return any(not near(a, b) for a, b in zip_longest(*polys, fillvalue=0))
+        a, b = bodies
+        for t in ('-2', '-0.7', '0', '0.6', '2'):
+            point = env | {x: mp.mpf(t)}
+            try:
+                if not near(value(a, point, real, varying={x}), value(b, point, real, varying={x})):
+                    return True
+            except NoValue:
+                pass
     elif name in ('osr1#rewrites', 'osr1#identity', 'osr1#agree'):
         a, b = bodies
-        if a == b and (name != 'osr1#identity' or polys[0] is not None):
+        if (name == 'osr1#rewrites' and polys[1] is not None and all(near(c) for c in polys[1]) and
+                a[:3] == ('app2', 'mul', ('int', 0))):
+            # Wherever the incomplete source has a neighborhood, its value
+            # is zero. A total zero target suffices; the source need not be total.
+            return True
+        if a == b and (name != 'osr1#identity' or entire(a, x, env, real)):
             return True
         if all(p is not None for p in polys):
-            return polys[0] == polys[1]
+            return all(near(c, d) for c, d in zip_longest(*polys, fillvalue=0))
         # An everywhere-defined polynomial source gives an open neighborhood at each probe.
         # A mismatch there refutes rewrites (unlike agreement, which allows gaps in its target).
         if polys[0] is not None:
@@ -177,16 +364,34 @@ def predicate(name, x, bodies, args, env, real, fs):
         p = polynomial(('app2', 'sub', *bodies), x, env, real)
         if len(p) == 1:
             return not near(p[0]) if name == 'osr1#apart' else near(mp.im(p[0])) and mp.re(p[0]) > 0
-        if name == 'osr1#apart' and len(p) == 2:
-            return real and not near(mp.im(-p[0] / p[1]))
-        if name == 'osr1#above' and len(p) == 2:
+        if not real:
+            # A nonconstant complex polynomial takes every complex value.
             return False
-    elif name == 'osr1#differentiable' and polys[0] is not None:
+        if len(p) == 2:
+            return False
+        if len(p) == 3:
+            a, b, c = p
+            discriminant = b*b - 4*a*c
+            if name == 'osr1#apart':
+                return discriminant < 0 and not near(discriminant)
+            return c > 0 and discriminant < 0 and not near(discriminant)
+    elif name == 'osr1#differentiable' and has_open_smooth_chart(bodies[0], x, env, real):
         return True
+    elif name == 'rubi1#RationalFunctionQ':
+        if rational_function(bodies[0], x, env, real):
+            return not params[0]
+        if simple_transcendental(bodies[0], x):
+            return bool(params[0])
     elif name == 'osr1#piecewiseLinear' and polys[0] is not None:
         return len(polys[0]) == 2
     elif name in ('osr1#constant', 'rubi1#PolyQ'):
-        if polys[0] is not None:
+        if name == 'rubi1#PolyQ' and len(params) == 2:
+            stride, negated = params
+            if integer(stride) and mp.re(stride) > 0 and polys[0] is not None:
+                n = int(mp.re(stride))
+                in_power = all(k % n == 0 or a == 0 for k, a in enumerate(polys[0]))
+                return in_power != bool(negated)
+        elif polys[0] is not None:
             return (len(polys[0]) == 1 if name == 'osr1#constant'
                     else not params or len(polys[0]) - 1 <= mp.re(params[0]))
     raise Unsupported(f'global predicate {name} for this function sample')
@@ -221,6 +426,8 @@ def holds(c, env, real, fs):
         return integer(u) == (kind == 'int')
     if kind in ('rat', 'nrat'):
         if not near(mp.im(u)):
+            return kind == 'nrat'
+        if args[0][0] == 'var' and args[0][1] in env.get(IRRATIONAL, ()):
             return kind == 'nrat'
         if fraction(u) is not None:
             if structurally_rational(args[0], env):
