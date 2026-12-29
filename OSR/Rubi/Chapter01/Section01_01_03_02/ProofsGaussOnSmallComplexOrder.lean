@@ -2,7 +2,7 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRule103NegativeExponents
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsGaussOnSmallComplexOrder
+import OSR.Toolkit.BinomialHypergeometric
 import OSR.Toolkit.LawsWithHeads
 
 @[expose] public noncomputable section
@@ -25,7 +25,10 @@ not regularize a singular Gauss parameter.
 A constant binomial and terminating series can also avoid the cut for
 other reasons; this variant concerns the genuinely varying Gauss argument.
 The instance takes a negative binomial order to exercise that case.
-The monomial weight does not change the Gauss argument.
+The monomial weight does not change the Gauss argument. In particular,
+it is the order `n`, not the exponent of the monomial weight, whose
+size controls the argument of `x^n` throughout the complex slit.
+The weight's order still appears in the unchanged lower parameter.
 -/
 
 namespace OSR.Rubi

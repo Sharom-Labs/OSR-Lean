@@ -2,6 +2,7 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsRule043NegativeExponents
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BinomialHypergeometric
 import OSR.Toolkit.LawsWithHeads
 
 @[expose] public noncomputable section
@@ -24,22 +25,16 @@ not regularize a singular Gauss parameter.
 A constant binomial and terminating series can also avoid the cut for
 other reasons; this variant concerns the genuinely varying Gauss argument.
 The instance takes a negative binomial order to exercise that case.
+
+Both the domain proof and the derivative use the actual written argument.
+In particular this variant does not silently substitute a regularized or
+analytically continued hypergeometric function at a singular parameter.
+The proof establishes the stronger chart property before calling the
+existing derivative theorem.
 -/
 
 namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
-
-theorem cpow_re_pos_of_small_order {v n : ℂ} (hv : v ≠ 0) (hi : n.im = 0)
-    (hn : 0 < n.re) (hn' : 2 * n.re < 1) : 0 < (v ^ n).re := by
-  have hc : ((n.re : ℝ) : ℂ) = n := Complex.ext rfl (by simpa using hi.symm)
-  rw [Complex.cpow_def_of_ne_zero hv, Complex.exp_re]
-  refine mul_pos (Real.exp_pos _) (Real.cos_pos_of_mem_Ioo ?_)
-  rw [← hc, Complex.im_mul_ofReal, Complex.log_im]
-  have hπ := Real.pi_pos
-  have h1 := Complex.neg_pi_lt_arg v
-  have h2 := Complex.arg_le_pi v
-  constructor <;> nlinarith [mul_lt_mul_of_pos_right h1 hn, mul_le_mul_of_nonneg_right h2 hn.le,
-    mul_lt_mul_of_pos_right hn' hπ]
 
 private abbrev positiveSlope : Condition := .gt (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 0)
 private abbrev smallOrder : Condition := .gt (.int 1) (.app2 .mul (.int 2) (.var "n"))
