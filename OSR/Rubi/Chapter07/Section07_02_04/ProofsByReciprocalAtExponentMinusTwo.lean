@@ -20,7 +20,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi07_02_04Rule015XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccoshReductionByReciprocalAtMinusTwo : CalculusRule :=
   { rubi07_02_04Rule015XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccoshReduction with
     id := rubi07_02_04Rule015XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccoshReduction.id ++ "ByReciprocalAtMinusTwo"
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m:15"
+    legacyId := some "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:12"
     shape := .antiderivSubst
     result := .app2 .mul (.int (-1)) (.var "I1")
     integrals := [("I1",
@@ -52,7 +52,7 @@ theorem rubi07_02_04Rule015XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInA
 def rubi07_02_04Rule016XPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionByReciprocalAtMinusTwo : CalculusRule :=
   { rubi07_02_04Rule016XPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReduction with
     id := rubi07_02_04Rule016XPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReduction.id ++ "ByReciprocalAtMinusTwo"
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m:16"
+    legacyId := some "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:13"
     shape := .antiderivSubst
     result := .app2 .mul (.int (-1)) (.var "I1")
     integrals := [("I1",
