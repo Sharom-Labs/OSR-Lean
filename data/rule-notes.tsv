@@ -7247,6 +7247,9 @@
 =d65530fb8c	range: Among integer orders satisfying the published selectors, m + n = 1 makes a written divisor zero at ordinary source points.
 =4fca3729af	range: Among integer orders satisfying the published selectors, m + n = 0 makes a written divisor zero at ordinary source points.
 =4dcc93cb5a	strengthened: The written residual uses the derivative of the inner function. Restrict the differentiability test to points where the printed power weight and the inverse function both have a value; do not change the integrand.
+=ee75a966b7	strengthened: On a nonempty source neighborhood with a=0 the sum in the source is 2*d*x^n. The replacement leaves the integrand unchanged and extracts 1/(2*d) from the reciprocal-monomial residual.
+=ab78682cdb	as printed: keep the original release tests and the written residual, without the added nonzero radicand constant.
+=2c629c8310	strengthened: The original tests are sufficient when the result uses the real logarithm of |x|; reflection covers negative x, without changing the integrand.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25678,3 +25681,12 @@ integration.rubi04_07_07Rule024ExpTimesCscPowerClosedFormUnsplitExponentialRecip
 integration.rubi07_01_06Rule018LinearPowerTimesLinearInArcsinhOfFunctionReductionDifferentiableOnSource	=4dcc93cb5a	condition: it is exact on a nonempty source domain (proved in Lean: OSR.Rubi.rubi07_01_06Rule018LinearPowerTimesLinearInArcsinhOfFunctionReductionDifferentiableOnSource_condition_necessary).
 integration.rubi07_03_07Rule069LinearPowerTimesLinearInArctanhOfFunctionReductionDifferentiableOnSource	=4dcc93cb5a	condition: it is exact on a nonempty source domain (proved in Lean: OSR.Rubi.rubi07_03_07Rule069LinearPowerTimesLinearInArctanhOfFunctionReductionDifferentiableOnSource_condition_necessary).
 integration.rubi07_03_07Rule070LinearPowerTimesLinearInArccothOfFunctionReductionDifferentiableOnSource	=4dcc93cb5a	condition: it is exact on a nonempty source domain (proved in Lean: OSR.Rubi.rubi07_03_07Rule070LinearPowerTimesLinearInArccothOfFunctionReductionDifferentiableOnSource_condition_necessary).
+integration.rubi01_04_03Rule004FunctionOverSumOfXPowerAndSqrtBinomialExpansionAtZeroIntercept	=ee75a966b7
+integration.rubi01_04_03Rule004FunctionOverSumOfXPowerAndSqrtBinomialExpansionAtZeroInterceptFunctionFactor	=ee75a966b7
+integration.rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionAsPrinted	=ab78682cdb
+integration.rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyAsPrinted	=ab78682cdb
+integration.rubi08_03Rule003ExpIntegralEOverXClosedFormWithLogAbs	=2c629c8310
+integration.rubi08_03Rule005XPowerTimesExpIntegralEClosedFormWithLogAbs	=2c629c8310
+integration.rubi08_05Rule004CoshIntegralOverXClosedFormWithLogAbs	=2c629c8310
+integration.rubi08_06Rule002IncompleteGammaOverXClosedFormWithLogAbs	=2c629c8310
+integration.rubi08_06Rule006IncompleteGammaOverXClosedFormWithLogAbs	=2c629c8310
