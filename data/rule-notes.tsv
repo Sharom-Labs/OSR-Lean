@@ -7230,6 +7230,7 @@
 =7229	refutation: The written determinant is zero for d = e = f = g = a = 1, b = 3, c = 2, though the source is regular at x = 0.
 =c2ca04f939	added: d g - e f = 0, RUBI's rule can fail without it
 =f3eb6645f1	result: Integrate by parts on the proportional affine locus to remove the determinant divisor while retaining the original integrand.
+=5d86422fc8	refutation: At x = 0 the first two affine factors can both be 1+x and the third 1+2x. The source is regular and the written denominator is zero.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -8317,7 +8318,7 @@ integration.rubi01_02_02_03Version4_16Rule039QuadraticBinomialPowerOverSqrtQuart
 integration.rubi01_02_03_04Rule034XPowerTimesBinomialTimesBinomialPowerReduction	=374	=13	=694	=389	=3404
 integration.rubi01_02_03_02Rule012XPowerTimesTrinomialPowerReductionListCopy	=409	=13	conditions: RUBI's EqQ[n2, Multiply[2, n]]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IGtQ[n, 0]; IGtQ[p, 0]; GtQ[m, Add[n, Multiply[-1, 1]]]; NeQ[Add[m, Multiply[2, n, p], 1], 0]; NeQ[Add[m, Multiply[n, Add[Multiply[2, p], Multiply[-1, 1]]], 1], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=376	=3393
 integration.rubi07_02_05Rule016LinearPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReduction	=558	=104	=13	conditions: RUBI's EqQ[Add[e1, Multiply[-1, c, d1]], 0]; EqQ[Add[e2, Multiply[c, d2]], 0]; ILtQ[m, 0]; GtQ[d1, 0]; LtQ[d2, 0]; IGtQ[n, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	matching: the optional wildcards g., e1., e2., a., b., c. and n. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with f = 0 or g = 0 or e1 = 0 or e2 = 0 or b = 0 or c = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions f ≠ 0, g ≠ 0, e1 ≠ 0, e2 ≠ 0, b ≠ 0, c ≠ 0, which RUBI's rule leaves to its pattern.	range over ℝ: sufficient; not known to be necessary. Over ℝ the conditions d1 > 0 and d2 < 0 follow where the integrand has a value, because ArcCosh needs c x ≥ 1. Over ℂ they can't be weaker: the integrand contains √(d1 (1 + c x)) and √(-d2 (c x - 1)), and the derivative of the result needs √(-d1 d2) √(c x + 1) √(c x - 1) in their place. For d1 or -d2 not positive, the first root changes its sign on a ray from c x = -1, and the second on a ray from c x = 1, which are not the cuts of √(c x + 1) √(c x - 1); so the signs differ on an open set of x.	=4495
-integration.rubi01_01_01_04Version4_16Rule010ThreeLinearPowersTimesLinearReduction	=85	=13	=695	=650	=3457
+integration.rubi01_01_01_04Version4_16Rule010ThreeLinearPowersTimesLinearReduction	=85	=13	=695	=650	=3457	=5d86422fc8
 integration.rubi01_01_01_07Rule011QuadraticOverFourSqrtsOfLinearReduction	=13	matching: the optional wildcards A., B., C., a., b., c., d., e., f., g. and h. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with B = 0 or C = 0 or b = 0 or d = 0 or f = 0 or h = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions B ≠ 0, C ≠ 0, b ≠ 0, d ≠ 0, f ≠ 0, h ≠ 0, which RUBI's rule leaves to its pattern.
 integration.rubi01_01_01_03Version4_16Rule027ThreeLinearPowersReduction	=85	=13	=696	=42	=3311
 integration.rubi01_01_03_05Rule007TwoBinomialPowersTimesBinomialReduction	=74	=13	=697	=698	nonzero: RUBI's pattern cannot match with a = 0 or b = 0 or n = 0 or p = 0 or c = 0 or d = 0 or e = 0 or f = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions a ≠ 0, b ≠ 0, n ≠ 0, p ≠ 0, c ≠ 0, d ≠ 0, e ≠ 0, f ≠ 0, which RUBI's rule leaves to its pattern.
@@ -11463,8 +11464,8 @@ integration.rubi01_01_01_03Rule026ThreeLinearPowersReduction	=1650	=13	=1685	=16
 integration.rubi01_01_01_03Rule028ThreeLinearPowersReduction	=1650	=13	=1105	=104	=1682	=198	=3590
 integration.rubi01_01_01_03Rule030ThreeLinearPowersReduction	=1650	=13	=696	=85	=1682	=198	=3311
 integration.rubi01_01_01_03Rule032ThreeLinearPowersReduction	=1650	=13	=1686	=85	=1682	=198	=3311
-integration.rubi01_01_01_03Rule033ThreeLinearPowersReduction	=1650	=13	=1088	=85	=1682	=198	=3311
-integration.rubi01_01_01_03Rule034ThreeLinearPowersReduction	=1650	=13	=1687	=85	=1682	=198	=3311
+integration.rubi01_01_01_03Rule033ThreeLinearPowersReduction	=1650	=13	=1088	=85	=1682	=198	=3311	=5d86422fc8
+integration.rubi01_01_01_03Rule034ThreeLinearPowersReduction	=1650	=13	=1687	=85	=1682	=198	=3311	=5d86422fc8
 integration.rubi01_01_01_03Rule035OneOverProductOfLinearAndSqrtLinearAndFourthRootOfLinearSubstitution	=1650	=13	=1689	=198	=5443	=4493	=4494
 integration.rubi01_01_01_03Rule036OneOverProductOfLinearAndSqrtLinearAndFourthRootOfLinearRewriting	=1650	=13	=1689	=198	=4843	=4980	=4981	=4982	=4983	=4495
 integration.rubi01_01_01_03Rule037OneOverProductOfLinearAndSqrtLinearAndLinearToThreeFourthsSubstitution	=1650	=13	=1691	=198	=5443	=4493	=4494
@@ -11507,7 +11508,7 @@ integration.rubi01_01_01_03Version4_16Rule021ThreeLinearPowersReduction	=1650	=1
 integration.rubi01_01_01_03Version4_16Rule022ThreeLinearPowersClosedForm	=1650	=1684	=1657	=42	=3718
 integration.rubi01_01_01_03Version4_16Rule023ThreeLinearPowersReduction	=1650	=13	=1685	=1668	=1657	=42	=3718
 integration.rubi01_01_01_03Version4_16Rule029ThreeLinearPowersReduction	=1650	=13	=1686	=85	=1682	=42	=3311
-integration.rubi01_01_01_03Version4_16Rule031ThreeLinearPowersReduction	=1650	=13	=1687	=85	=1682	=42	=3311
+integration.rubi01_01_01_03Version4_16Rule031ThreeLinearPowersReduction	=1650	=13	=1687	=85	=1682	=42	=3311	=5d86422fc8
 integration.rubi01_01_01_03Version4_16Rule032OneOverProductOfLinearAndSqrtLinearAndFourthRootOfLinearSubstitution	=1650	=13	=1689	=198	=5443	=4493	=4494
 integration.rubi01_01_01_03Version4_16Rule033OneOverProductOfLinearAndSqrtLinearAndFourthRootOfLinearRewriting	=1650	=13	=1689	=198	=4843	=4980	=4981	=4982	=4983	=4495
 integration.rubi01_01_01_03Version4_16Rule034OneOverProductOfLinearAndSqrtLinearAndLinearToThreeFourthsSubstitution	=1650	=13	=1691	=198	=5443	=4493	=4494
@@ -11536,8 +11537,8 @@ integration.rubi01_01_01_04Rule007ThreeLinearPowersTimesLinearUnevaluated	=1650	
 integration.rubi01_01_01_04Rule007ThreeLinearPowersTimesLinearUnevaluatedPartialFractions	corrected: the integral of integration.rubi01_01_01_04Rule007ThreeLinearPowersTimesLinearUnevaluated is its own integrand, because RUBI's result only names the expansion. Here the integral has the partial fractions of (c + d x)^n (e + f x)^p for negative integers n and p. There are two sums, one for c + d x and one for e + f x, with binomial coefficients from the binomial theorem for negative exponents.	=5824	=5825
 integration.rubi01_01_01_04Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected	corrected: the integral of integration.rubi01_01_01_04Rule007ThreeLinearPowersTimesLinearUnevaluated is its own integrand, because RUBI's result only names the expansion. Here the integral has it: (c + d x)^n (e + f x)^p (g + h x) written as the sum of its coefficients times powers of x. The sum is over Coeff[p, x, k] x^k, with k from 0 to Expon[p, x].	=5792	scope: RUBI also uses this rule for negative integer exponents, where its expansion is one in partial fractions. The statement leaves that case out. For n and p negative integers, and d e - c f ≠ 0 it is integration.rubi01_01_01_04Rule007ThreeLinearPowersTimesLinearUnevaluatedPartialFractions.
 integration.rubi01_01_01_04Rule009ThreeLinearPowersTimesLinearReduction	=1650	=13	=1712	=104	=1682	=650	=3465
-integration.rubi01_01_01_04Rule010ThreeLinearPowersTimesLinearReduction	=1650	=13	=695	=85	=1682	=650	=3457
-integration.rubi01_01_01_04Rule011ThreeLinearPowersTimesLinearReduction	=1650	=13	=1687	=85	=1682	=650	=3457
+integration.rubi01_01_01_04Rule010ThreeLinearPowersTimesLinearReduction	=1650	=13	=695	=85	=1682	=650	=3457	=5d86422fc8
+integration.rubi01_01_01_04Rule011ThreeLinearPowersTimesLinearReduction	=1650	=13	=1687	=85	=1682	=650	=3457	=5d86422fc8
 integration.rubi01_01_01_04Rule012ThreeLinearPowersTimesLinearReduction	=1650	=13	=724	=85	=1682	=650	=3457
 integration.rubi01_01_01_04Rule013ThreeLinearPowersTimesLinearReduction	=1650	=13	=1713	=85	=1682	=650	=3457
 integration.rubi01_01_01_04Rule014ThreeLinearPowersTimesLinearReduction	=1650	=13	=58	=85	=1668	=1704	=1670	=650	=3719
@@ -11576,7 +11577,7 @@ integration.rubi01_01_01_04Version4_16Rule005TwoLinearPowersTimesTwoLinearsReduc
 integration.rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluated	=1650	=13	=1711	=127	=1664	=650
 integration.rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluatedCorrected	corrected: the integral of integration.rubi01_01_01_04Version4_16Rule007ThreeLinearPowersTimesLinearUnevaluated is its own integrand, because RUBI's result only names the expansion. Here the integral has it: (c + d x)^n (e + f x)^p (g + h x) written as the sum of its coefficients times powers of x. The sum is over Coeff[p, x, k] x^k, with k from 0 to Expon[p, x].	=5792	=5802
 integration.rubi01_01_01_04Version4_16Rule009ThreeLinearPowersTimesLinearReduction	=1650	=13	=1712	=104	=1682	=650	=3465
-integration.rubi01_01_01_04Version4_16Rule011ThreeLinearPowersTimesLinearReduction	=1650	=13	=1687	=85	=1682	=650	=3457
+integration.rubi01_01_01_04Version4_16Rule011ThreeLinearPowersTimesLinearReduction	=1650	=13	=1687	=85	=1682	=650	=3457	=5d86422fc8
 integration.rubi01_01_01_04Version4_16Rule013ThreeLinearPowersTimesLinearReduction	=1650	=13	=1713	=85	=1682	=650	=3457
 integration.rubi01_01_01_04Version4_16Rule014ThreeLinearPowersTimesLinearReduction	=1650	=13	conditions: RUBI's ILtQ[Add[m, n, p, 2], 0]; NeQ[m, -1]; Or[SumSimplerQ[m, 1], And[Not[And[NeQ[n, -1], SumSimplerQ[n, 1]]], Not[And[NeQ[p, -1], SumSimplerQ[p, 1]]]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=85	=1668	=1682	=650	=3719
 integration.rubi01_01_01_04Version4_16Rule015TwoLinearPowersTimesLinearOverLinearExpansion	=1650	=13	=1714	=104	=1668	=1700	=1715	=3720
