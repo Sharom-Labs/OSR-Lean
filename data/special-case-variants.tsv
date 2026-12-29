@@ -159,3 +159,4 @@ integration.rubi06_01_11Rule005BinomialPowerTimesSinhRewritingWithQuadraticPoleS
 integration.rubi06_01_11Rule006BinomialPowerTimesCoshRewritingWithQuadraticPoleSums	n = 2: this covers the quadratic branch, not the separate p = −1 branch of arbitrary degree
 integration.rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingWithQuadraticPoleSums	n = 2: this covers the quadratic branch, not the separate p = −1 branch of arbitrary degree
 integration.rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingWithQuadraticPoleSums	n = 2: this covers the quadratic branch, not the separate p = −1 branch of arbitrary degree
+integration.rubi04_01_01_01Rule010SinPowerRewritingAtStationaryPhase	d = 0	complex
