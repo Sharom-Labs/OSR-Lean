@@ -24,6 +24,7 @@ set_option maxRecDepth 4000
 /-- Keep only the scalar divisors and use the principal constant roots. -/
 def rubi01_02_01_03Rule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedFormWithPrincipalConstantRoots : CalculusRule := { rubi01_02_01_03Rule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedForm with
   id := "integration.rubi01_02_01_03Rule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedFormWithPrincipalConstantRoots"
+  legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:161"
   conditions := [.ne (.var "e") (.int 0),
     .ne (.var "g") (.int 0),
     .ne (.var "c") (.int 0),

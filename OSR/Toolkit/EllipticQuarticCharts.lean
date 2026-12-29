@@ -140,4 +140,14 @@ theorem quartic_central_and_outer_legendre_points :
     real_elliptic_E_domain_two_arctan_iff]
   norm_num
 
+/-- The interior component selected by the written inverse-sine argument. -/
+def quarticArcsinCut : Expr :=
+  .app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .add (.var "b") (.app2 .mul (.int (-1)) (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2)))) (.pow (.var "x") (.int 2))) (.pow (.app2 .mul (.int 2) (.var "a")) (.int (-1))))
+
+/-- On the interior component, the second written kernel is positive whenever the source is. -/
+theorem pos_second_quartic_arcsin_factor {a u v q : ℝ} (ha : 0 < a) (hu : 0 < u) (hq : 0 < q)
+    (h : q = a * (u * v)) : 0 < v := by
+  rw [h] at hq
+  exact pos_of_mul_pos_right (pos_of_mul_pos_right hq ha.le) hu.le
+
 end OSR.Toolkit

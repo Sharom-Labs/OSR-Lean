@@ -29,7 +29,17 @@ set_option maxRecDepth 4000
 
 /-- Read the constant discriminant and the two nonzero constant prefactor roots at their principal values. -/
 def rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant : CalculusRule := { rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm with
-  id := rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm.id ++ "WithPrincipalDiscriminant" }
+  id := "integration.rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant"
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p:162"
+  conditions := [.ne (.var "e") (.int 0),
+    .ne (.var "g") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0),
+    .defined (.app2 .root (.app2 .mul (.app2 .mul (.int (-4)) (.var "a")) (.var "c")) (.int 2)),
+    .ne (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "g")) (.app2 .root (.app2 .mul (.app2 .mul (.int (-4)) (.var "a")) (.var "c")) (.int 2)))) (.int 2)) (.int 0),
+    .ne (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.app2 .root (.app2 .mul (.app2 .mul (.int (-4)) (.var "a")) (.var "c")) (.int 2)))) (.int 2)) (.int 0),
+    .ne (.app2 .add (.app2 .mul (.app2 .root (.app2 .mul (.app2 .mul (.int (-4)) (.var "a")) (.var "c")) (.int 2)) (.var "f")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "a")) (.var "g"))) (.int 0),
+    .ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)] }
 
 def rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithPrincipalDiscriminant.heads : List HeadSemantics := rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm.heads
 
