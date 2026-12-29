@@ -31,14 +31,16 @@ def rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOve
     .eq (.app2 .add (.app2 .mul (.app2 .mul (.var "B") (.var "e")) (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "C")) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))))) (.int 0),
       .int (.var "n"), .gt (.var "n") (.int 0)] }
 
+def rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted.heads : List HeadSemantics := []
+
 /-- The literal prefactor is undefined near `x = 1` although the source is regular. -/
 theorem rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted_not_holds_real :
-    ¬ rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted.HoldsForAllExponentsWithHeads [] .real := by
+    ¬ rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted.HoldsForAllExponentsWithHeads rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted.heads .real := by
   let r := rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted
   let env : String → ℝ := fun s => if s = "b" then 0 else if s = "B" then 2 else 1
   let E : HeadInterpretation ℝ := { HeadInterpretation.none with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
   intro H
-  have HH := H.2 E (by simp [HeadInterpretation.Admits])
+  have HH := H.2 E (by simp [HeadInterpretation.Admits, rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted.heads])
   refine (not_holdsOnDomain_of_substitution_result_undefined (r := r) (I := FieldInterpretation.real.withHeadInterpretation E) (P := PowerExtension.realWithHeads E) (D := DefinedWithPowers _ _) (C := ConditionHoldsWithPowers _ _) rfl ?_ env 1 ?_ ?_ ?_) HH
   · intro i hi
     simp [r, rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted, rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitution] at hi
@@ -57,12 +59,12 @@ theorem rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinea
 
 /-- The literal prefactor is undefined near `x = 1` although the source is regular. -/
 theorem rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted_not_holds_complex :
-    ¬ rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted.HoldsForAllExponentsWithHeads [] .complex := by
+    ¬ rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted.HoldsForAllExponentsWithHeads rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted.heads .complex := by
   let r := rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted
   let env : String → ℂ := fun s => if s = "b" then 0 else if s = "B" then 2 else 1
   let E : HeadInterpretation ℂ := { HeadInterpretation.none with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
   intro H
-  have HH := H.2 E (by simp [HeadInterpretation.Admits])
+  have HH := H.2 E (by simp [HeadInterpretation.Admits, rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted.heads])
   refine (not_holdsOnDomain_of_substitution_result_undefined (r := r) (I := FieldInterpretation.complex.withHeadInterpretation E) (P := PowerExtension.complexWithHeads E) (D := HasValueOffCuts _ _ .complex r.varyingVariables) (C := ConditionHoldsWithPrincipalValues _ _ .complex) rfl ?_ env 1 ?_ ?_ ?_) HH.2.2
   · intro i hi
     simp [r, rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitutionAsPrinted, rubi09_03Rule001PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticSubstitution] at hi
@@ -90,14 +92,16 @@ def rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOve
     .eq (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))) (.int 0),
       .int (.var "n"), .gt (.var "n") (.int 0)] }
 
+def rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted.heads : List HeadSemantics := []
+
 /-- The literal prefactor is undefined near `x = 1` although the source is regular. -/
 theorem rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted_not_holds_real :
-    ¬ rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted.HoldsForAllExponentsWithHeads [] .real := by
+    ¬ rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted.HoldsForAllExponentsWithHeads rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted.heads .real := by
   let r := rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted
   let env : String → ℝ := fun s => if s = "b" ∨ s = "d" ∨ s = "f" ∨ s = "A" then 0 else 1
   let E : HeadInterpretation ℝ := { HeadInterpretation.none with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
   intro H
-  have HH := H.2 E (by simp [HeadInterpretation.Admits])
+  have HH := H.2 E (by simp [HeadInterpretation.Admits, rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted.heads])
   refine (not_holdsOnDomain_of_substitution_result_undefined (r := r) (I := FieldInterpretation.real.withHeadInterpretation E) (P := PowerExtension.realWithHeads E) (D := DefinedWithPowers _ _) (C := ConditionHoldsWithPowers _ _) rfl ?_ env 1 ?_ ?_ ?_) HH
   · intro i hi
     simp [r, rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted, rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitution] at hi
@@ -116,12 +120,12 @@ theorem rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinea
 
 /-- The literal prefactor is undefined near `x = 1` although the source is regular. -/
 theorem rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted_not_holds_complex :
-    ¬ rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted.HoldsForAllExponentsWithHeads [] .complex := by
+    ¬ rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted.HoldsForAllExponentsWithHeads rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted.heads .complex := by
   let r := rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted
   let env : String → ℂ := fun s => if s = "b" ∨ s = "d" ∨ s = "f" ∨ s = "A" then 0 else 1
   let E : HeadInterpretation ℂ := { HeadInterpretation.none with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
   intro H
-  have HH := H.2 E (by simp [HeadInterpretation.Admits])
+  have HH := H.2 E (by simp [HeadInterpretation.Admits, rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted.heads])
   refine (not_holdsOnDomain_of_substitution_result_undefined (r := r) (I := FieldInterpretation.complex.withHeadInterpretation E) (P := PowerExtension.complexWithHeads E) (D := HasValueOffCuts _ _ .complex r.varyingVariables) (C := ConditionHoldsWithPrincipalValues _ _ .complex) rfl ?_ env 1 ?_ ?_ ?_) HH.2.2
   · intro i hi
     simp [r, rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted, rubi09_03Rule002PowerOfLinearInFunctionOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitution] at hi
