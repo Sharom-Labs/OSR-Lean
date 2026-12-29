@@ -485,6 +485,11 @@ class DirectedSampling(unittest.TestCase):
         self.assertEqual(got['verdict'], NOT_FOUND)
         self.assertEqual(got['comparable samples'], 1)
         self.assertIn('cut-free-variant', got['reason'])
+        outside = {'replay_120': 'outside', 'replay_detail': {'failed_exported_tests': {
+            'signed-variant': [{'false guard': ['gt', ['var', 'p'], ['int', 0]]}]}}}
+        got = revised(old, None, {lead_key(lead): outside})
+        self.assertEqual(got['verdict'], UNKNOWN)
+        self.assertIn('signed-variant: {"false guard":["gt",["var","p"],["int",0]]}', got['reason'])
 
     def test_finite_search_does_not_claim_original_coverage(self):
         old = dict(verdict=UNKNOWN, reason='old budget', witness='', domain='real', section='1.1',

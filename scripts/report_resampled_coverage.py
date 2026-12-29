@@ -46,6 +46,22 @@ def candidates(row, result):
         yield dict(base, source='directed scan', qualification=qualification, **lead)
 
 
+def replay_reason(review):
+    verdict = review.get('replay_120')
+    if verdict is None:
+        return '120-digit replay not recorded'
+    detail = review['replay_detail']
+    if verdict == 'outside' and isinstance(detail, dict):
+        checks = []
+        for variant, failures in detail.get('failed_exported_tests', {}).items():
+            if failures:
+                diagnostic = json.dumps(failures[0], separators=(',', ':'))
+                checks.append(f'{variant}: {diagnostic}')
+        if checks:
+            return '120-digit replay outside the certified union; failing export tests: ' + '; '.join(checks)
+    return f'120-digit replay: {verdict}; {detail}'
+
+
 def revised(row, result, reviews=None):
     row = dict(row)
     old = baseline_count(row)
@@ -58,7 +74,7 @@ def revised(row, result, reviews=None):
         row.update(verdict=ORIGINAL, witness='', reason='Certified original: ' + result['original'])
         return row
     why = blockers(result)
-    open_leads, covered, rejected = [], set(), []
+    open_leads, replay_reasons, covered, rejected = [], [], set(), []
     for lead in candidates(row, result):
         review = (reviews or {}).get(lead_key(lead), {})
         if review.get('replay_120') == 'covered':
@@ -67,11 +83,13 @@ def revised(row, result, reviews=None):
             rejected.append(review['replay_detail'])
         else:
             open_leads.append(lead)
+            replay_reasons.append(replay_reason(review))
     if open_leads:
         first = open_leads[0]
         witness = first.get('evidence') or json.dumps(first['sample'], separators=(',', ':'))
         row.update(verdict=UNKNOWN, witness=witness,
-                   reason=f'{len(open_leads)} candidate(s) still require a disposition. {why}')
+                   reason=f'{len(open_leads)} candidate(s) still require a disposition. {why}. '
+                          + ' | '.join(dict.fromkeys(replay_reasons)))
         if any(a.get('qualification') for a in open_leads):
             row['reason'] += ' Rubi may not use the rule at a candidate with an omitted selector.'
     elif row['comparable samples'] or covered:
