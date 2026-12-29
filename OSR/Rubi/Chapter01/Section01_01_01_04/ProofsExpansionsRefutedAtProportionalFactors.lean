@@ -2,6 +2,7 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules001To016WithPowersOfLinear
+public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules017To036WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules038To050AndVersion4_16Rules001To007WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedVersion4_16Rules008To024WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedVersion4_16Rules025To042WithPowersOfLinear
@@ -168,6 +169,58 @@ theorem rubi01_01_01_04Version4_16Rule038TwoLinearPowersOverTwoLinearsExpansion_
       CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex, hv, hn, mul_ne_zero hn hn]
   · intro Φ
     norm_num [r, rubi01_01_01_04Version4_16Rule038TwoLinearPowersOverTwoLinearsExpansion, env, HasValueOffCuts, Function.update, evalWithPowers, FieldInterpretation.complex,
+      intValue?_eq_some_iff, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+      CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex, assignmentWithIntegralValues]
+
+/-- With all affine factors equal to `1+x`, the principal radicals are regular
+near zero and the displayed result still divides by a zero determinant. -/
+theorem rubi01_01_01_04Rule032OneOverProductOfLinearToThreeHalvesAndThreeSqrtsOfLinearExpansion_not_holds_complex :
+    ¬ rubi01_01_01_04Rule032OneOverProductOfLinearToThreeHalvesAndThreeSqrtsOfLinearExpansion.HoldsForAllExponents .complex := by
+  let r := rubi01_01_01_04Rule032OneOverProductOfLinearToThreeHalvesAndThreeSqrtsOfLinearExpansion
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ (fun _ => 1) (0 : ℂ) ?_ ?_ ?_
+  · intro i hi
+    simp [r, rubi01_01_01_04Rule032OneOverProductOfLinearToThreeHalvesAndThreeSqrtsOfLinearExpansion] at hi
+    rcases hi with rfl | rfl <;> rfl
+  · norm_num [r, rubi01_01_01_04Rule032OneOverProductOfLinearToThreeHalvesAndThreeSqrtsOfLinearExpansion, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers,
+      FieldInterpretation.complex, intValue?_eq_some_iff]
+  · filter_upwards [affine_sample_complex] with v hv
+    have hn := Complex.slitPlane_ne_zero hv
+    have hs : (1 + v) ^ (1 / 2 : ℂ) ≠ 0 := Complex.cpow_ne_zero_iff.2 (.inl hn)
+    have hp : (1 + v) ^ (3 / 2 : ℂ) ≠ 0 := Complex.cpow_ne_zero_iff.2 (.inl hn)
+    have h := mul_ne_zero (mul_ne_zero (mul_ne_zero hp hs) hs) hs
+    norm_num [r, rubi01_01_01_04Rule032OneOverProductOfLinearToThreeHalvesAndThreeSqrtsOfLinearExpansion, HasValueOffCuts, Function.update, evalWithPowers, FieldInterpretation.complex,
+      intValue?_eq_some_iff, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+      CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex,
+      ComplexFunctions.sqrt, hv, div_eq_mul_inv] at h ⊢
+    exact Or.inl h
+  · intro Φ
+    norm_num [r, rubi01_01_01_04Rule032OneOverProductOfLinearToThreeHalvesAndThreeSqrtsOfLinearExpansion, HasValueOffCuts, Function.update, evalWithPowers, FieldInterpretation.complex,
+      intValue?_eq_some_iff, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+      CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex, assignmentWithIntegralValues]
+
+/-- With all affine factors equal to `1+x`, the principal radicals are regular
+near zero and the displayed result still divides by a zero determinant. -/
+theorem rubi01_01_01_04Version4_16Rule031OneOverProductOfLinearToThreeHalvesAndThreeSqrtsOfLinearExpansion_not_holds_complex :
+    ¬ rubi01_01_01_04Version4_16Rule031OneOverProductOfLinearToThreeHalvesAndThreeSqrtsOfLinearExpansion.HoldsForAllExponents .complex := by
+  let r := rubi01_01_01_04Version4_16Rule031OneOverProductOfLinearToThreeHalvesAndThreeSqrtsOfLinearExpansion
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ (fun _ => 1) (0 : ℂ) ?_ ?_ ?_
+  · intro i hi
+    simp [r, rubi01_01_01_04Version4_16Rule031OneOverProductOfLinearToThreeHalvesAndThreeSqrtsOfLinearExpansion] at hi
+    rcases hi with rfl | rfl <;> rfl
+  · norm_num [r, rubi01_01_01_04Version4_16Rule031OneOverProductOfLinearToThreeHalvesAndThreeSqrtsOfLinearExpansion, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers,
+      FieldInterpretation.complex, intValue?_eq_some_iff]
+  · filter_upwards [affine_sample_complex] with v hv
+    have hn := Complex.slitPlane_ne_zero hv
+    have hs : (1 + v) ^ (1 / 2 : ℂ) ≠ 0 := Complex.cpow_ne_zero_iff.2 (.inl hn)
+    have hp : (1 + v) ^ (3 / 2 : ℂ) ≠ 0 := Complex.cpow_ne_zero_iff.2 (.inl hn)
+    have h := mul_ne_zero (mul_ne_zero (mul_ne_zero hp hs) hs) hs
+    norm_num [r, rubi01_01_01_04Version4_16Rule031OneOverProductOfLinearToThreeHalvesAndThreeSqrtsOfLinearExpansion, HasValueOffCuts, Function.update, evalWithPowers, FieldInterpretation.complex,
+      intValue?_eq_some_iff, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+      CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex,
+      ComplexFunctions.sqrt, hv, div_eq_mul_inv] at h ⊢
+    exact Or.inl h
+  · intro Φ
+    norm_num [r, rubi01_01_01_04Version4_16Rule031OneOverProductOfLinearToThreeHalvesAndThreeSqrtsOfLinearExpansion, HasValueOffCuts, Function.update, evalWithPowers, FieldInterpretation.complex,
       intValue?_eq_some_iff, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
       CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex, assignmentWithIntegralValues]
 

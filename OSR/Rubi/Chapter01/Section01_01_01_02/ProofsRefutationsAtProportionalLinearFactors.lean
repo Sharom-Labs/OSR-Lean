@@ -54,6 +54,44 @@ theorem rubi01_01_01_02Rule015OneOverTwoLinearsExpansion_not_holds_complex :
       PowerExtension.complex, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
       CalculusRule.residualIntegralHoles, assignmentWithIntegralValues, Function.update]
 
+/-- The release's six tests, without the determinant guard already present
+in the catalogue's proved statement. Neither term of the formula is changed. -/
+def rubi01_01_01_02Rule016TwoLinearPowersClosedFormAsPrinted : CalculusRule :=
+  { rubi01_01_01_02Rule016TwoLinearPowersClosedForm with
+    id := rubi01_01_01_02Rule016TwoLinearPowersClosedForm.id ++ "AsPrinted"
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m:16"
+    conditions := [.eq (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2)) (.int 0),
+      .ne (.var "m") (.int (-1)), .ne (.var "b") (.int 0), .ne (.var "m") (.int 0),
+      .ne (.var "d") (.int 0), .ne (.var "n") (.int 0)] }
+
+/-- With m = 1 and n = −3 the source is regular at zero, but the
+proportional affine factors make the printed coefficient singular. -/
+theorem rubi01_01_01_02Rule016TwoLinearPowersClosedFormAsPrinted_not_holds_real :
+    ¬ rubi01_01_01_02Rule016TwoLinearPowersClosedFormAsPrinted.HoldsForAllExponents .real := by
+  let r := rubi01_01_01_02Rule016TwoLinearPowersClosedFormAsPrinted
+  let env : String → ℝ := fun s => if s = "n" then -3 else 1
+  refine not_holdsOnDomain_of_closed_form_undefined (r := r) rfl env 0 ?_ ?_ ?_
+  · real_defined [r, rubi01_01_01_02Rule016TwoLinearPowersClosedFormAsPrinted, rubi01_01_01_02Rule016TwoLinearPowersClosedForm, env]
+  · filter_upwards [affine_sample_real] with v hv
+    real_defined [r, rubi01_01_01_02Rule016TwoLinearPowersClosedFormAsPrinted, rubi01_01_01_02Rule016TwoLinearPowersClosedForm, env, hv, hv.ne']
+  · real_defined [r, rubi01_01_01_02Rule016TwoLinearPowersClosedFormAsPrinted, rubi01_01_01_02Rule016TwoLinearPowersClosedForm, env]
+
+/-- The proportional factors also make the release's complex result singular. -/
+theorem rubi01_01_01_02Rule016TwoLinearPowersClosedFormAsPrinted_not_holds_complex :
+    ¬ rubi01_01_01_02Rule016TwoLinearPowersClosedFormAsPrinted.HoldsForAllExponents .complex := by
+  let r := rubi01_01_01_02Rule016TwoLinearPowersClosedFormAsPrinted
+  let env : String → ℂ := fun s => if s = "n" then -3 else 1
+  refine not_holdsOnDomain_of_closed_form_undefined (r := r) rfl env 0 ?_ ?_ ?_
+  · norm_num [r, rubi01_01_01_02Rule016TwoLinearPowersClosedFormAsPrinted, rubi01_01_01_02Rule016TwoLinearPowersClosedForm, env, ConditionHoldsWithPrincipalValues,
+      HasValueOffCuts, evalWithPowers, FieldInterpretation.complex]
+  · filter_upwards [affine_sample_complex] with v hv
+    norm_num [r, rubi01_01_01_02Rule016TwoLinearPowersClosedFormAsPrinted, rubi01_01_01_02Rule016TwoLinearPowersClosedForm, env, HasValueOffCuts, evalWithPowers,
+      FieldInterpretation.complex, Function.update, intValue?_eq_some_iff, Expr.variesWith, Expr.varList,
+      CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex, hv]
+  · norm_num [r, rubi01_01_01_02Rule016TwoLinearPowersClosedFormAsPrinted, rubi01_01_01_02Rule016TwoLinearPowersClosedForm, env, HasValueOffCuts, evalWithPowers,
+      FieldInterpretation.complex, Function.update, intValue?_eq_some_iff, Expr.variesWith, Expr.varList,
+      CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex]
+
 private theorem negative_half_not_integer : ¬ ∃ k : ℤ, -(1 / 2 : ℝ) = k := by
   rintro ⟨k, hk⟩
   have h : (2 : ℝ) * k = -1 := by linarith

@@ -113,4 +113,54 @@ theorem Section01_01_01_02.real_sqrt_ratio_residual_nonzero_iff
     · linarith [mul_neg_of_neg_of_pos hd' hu, mul_pos hb' hv]
     · linarith [mul_pos hd' hu, mul_neg_of_neg_of_pos hb' hv]
 
+private theorem exists_complex_regular_radicals_of_proportional {a b c d : ℂ}
+    (hb : b ≠ 0) (hd : d ≠ 0) (hdet : b * c = a * d) :
+    ∃ t : ℂ, a + b * t ∈ Complex.slitPlane ∧ c + d * t ∈ Complex.slitPlane := by
+  have hformula (u : ℂ) : a + b * ((u - c) / d) = (b / d) * u := by
+    field_simp [hd]
+    linear_combination -hdet
+  have hsource (u : ℂ) : c + d * ((u - c) / d) = u := by field_simp [hd]; ring
+  have hpair (u : ℂ) (hu : u ∈ Complex.slitPlane) (hbu : (b / d) * u ∈ Complex.slitPlane) :
+      ∃ t : ℂ, a + b * t ∈ Complex.slitPlane ∧ c + d * t ∈ Complex.slitPlane :=
+    ⟨(u - c) / d, by rwa [hformula], by rwa [hsource]⟩
+  let w := (b / d) * Complex.I
+  have hI : Complex.I ∈ Complex.slitPlane := by simp [Complex.mem_slitPlane_iff]
+  have hnI : -Complex.I ∈ Complex.slitPlane := by simp [Complex.mem_slitPlane_iff]
+  by_cases hw : w ∈ Complex.slitPlane
+  · exact hpair Complex.I hI hw
+  · apply hpair (-Complex.I) hnI
+    rw [mul_neg]
+    change -w ∈ Complex.slitPlane
+    have hne : w ≠ 0 := mul_ne_zero (div_ne_zero hb hd) Complex.I_ne_zero
+    rw [Complex.mem_slitPlane_iff, not_or, not_lt, not_not] at hw
+    have hRe : w.re ≠ 0 := by
+      intro hz
+      apply hne
+      apply Complex.ext <;> simp [hz, hw.2]
+    exact Complex.mem_slitPlane_iff.2 (Or.inl (by simpa using lt_of_le_of_ne hw.1 hRe))
+
+/-- The complex source has regular points even at determinant zero: one may
+choose the second radicand to be either i or −i. Hence the single determinant
+condition is exact on the written source's nonzero slopes. -/
+theorem Section01_01_01_02.complex_sqrt_ratio_residual_nonzero_iff
+    (a b c d : ℂ) (hb : b ≠ 0) (hd : d ≠ 0) :
+    (∀ t : ℂ, a + b * t ∈ Complex.slitPlane → c + d * t ∈ Complex.slitPlane →
+      b - d * (ComplexFunctions.sqrt (a + b * t) / ComplexFunctions.sqrt (c + d * t)) ^ 2 ≠ 0) ↔
+    b * c ≠ a * d := by
+  have hs (z : ℂ) : ComplexFunctions.sqrt z ^ 2 = z := Complex.cpow_ofNat_inv_pow z 2
+  have numerator (t : ℂ) (hv : c + d * t ∈ Complex.slitPlane) :
+      b - d * (ComplexFunctions.sqrt (a + b * t) / ComplexFunctions.sqrt (c + d * t)) ^ 2 =
+        (b * c - a * d) / (c + d * t) := by
+    rw [div_pow, hs, hs]
+    field_simp [Complex.slitPlane_ne_zero hv]
+    ring
+  constructor
+  · intro h hdet
+    obtain ⟨t, hu, hv⟩ := exists_complex_regular_radicals_of_proportional hb hd hdet
+    apply h t hu hv
+    rw [numerator t hv, hdet, sub_self, zero_div]
+  · intro h t _ hv
+    rw [numerator t hv]
+    exact div_ne_zero (sub_ne_zero.mpr h) (Complex.slitPlane_ne_zero hv)
+
 end OSR.Rubi
