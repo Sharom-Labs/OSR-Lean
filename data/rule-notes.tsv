@@ -7259,6 +7259,19 @@
 =775427dc83	refutation: At n = 1, n2 = 2, the source is regular near x = 1 with 2 + x and 4 − x², but the written result inverts the zero resultant.
 =af5153ac5f	refutation: The source is regular near x = 0 for d + e x = 1 + x and a + c x² = 1 − x², but the written result inverts the zero resultant.
 =356cbf5d5c	strengthened: Split the affine weight in d + e x while retaining the original quadratic power. This requires only the nonzero slope already present in the source pattern.
+=832a221c2a	range: the statement has EqQ[Add[Add[Multiply[Multiply[Multiply[2, b], d], e], Multiply[Multiply[Multiply[-1, b], c], f]], Multiply[Multiply[Multiply[-1, a], d], f]], 0], IntegerQ[m], GtQ[-1, m], NeQ[b, 0], NeQ[d, 0], and NeQ[f, 0] in place of RUBI's tests (EqQ[Add[Multiply[2, b, d, e], Multiply[-1, b, c, f], Multiply[-1, a, d, f]], 0]; ILtQ[m, -1]) and of the nonzero parameters of its pattern. The source is regular near x = 0 at coincident affine roots, but the written result inverts a zero affine divisor.
+=fa78b31ed0	range: the statement has GtQ[-1, m], GtQ[-1, n], NeQ[b, 0], NeQ[d, 0], NeQ[e, 0], NeQ[f, 0], and NeQ[h, 0] in place of RUBI's tests (LtQ[m, -1]; LtQ[n, -1]) and of the nonzero parameters of its pattern. The source is regular near x = 0 at coincident affine roots, but the written result inverts a zero affine divisor.
+=47fa411dd3	range: the statement has GtQ[Multiply[d, Power[b, -1]], 0], GtQ[Multiply[f, Power[b, -1]], 0], GeQ[Multiply[Multiply[a, d], Power[b, -1]], c], GeQ[Multiply[Multiply[a, f], Power[b, -1]], e], NeQ[a, 0], NeQ[b, 0], NeQ[c, 0], NeQ[d, 0], NeQ[e, 0], and NeQ[f, 0] in place of RUBI's tests (GtQ[Multiply[d, Power[b, -1]], 0]; GtQ[Multiply[f, Power[b, -1]], 0]; LeQ[c, Multiply[a, d, Power[b, -1]]]; LeQ[e, Multiply[a, f, Power[b, -1]]]) and of the nonzero parameters of its pattern. The source is regular near x = 0 when the first and third radicands coincide, but the written elliptic coefficient divides by a square root of zero.
+=9b814930ef	range: the statement has IntegerQ[Add[Add[m, n], 1]], GtQ[Add[Add[m, n], 1], 0], NeQ[b, 0], NeQ[m, 0], NeQ[d, 0], NeQ[n, 0], NeQ[h, 0], and NeQ[f, 0] in place of RUBI's tests (IGtQ[Add[m, n, 1], 0]; Or[Or[LtQ[m, 0], SumSimplerQ[m, 1]], Not[SumSimplerQ[n, 1]]]) and of the nonzero parameters of its pattern. The source is regular near x = 0 with c + d x = e + f x = 1 + x, but the written result contains a variable power of the zero determinant.
+=7d04cb6524	range: the statement has IntegerQ[Add[Add[m, n], 1]], GtQ[Add[Add[m, n], 1], 0], NeQ[b, 0], NeQ[m, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[f, 0] in place of RUBI's tests (IGtQ[Add[m, n, 1], 0]; Or[Or[LtQ[m, 0], SumSimplerQ[m, 1]], Not[Or[LtQ[n, 0], SumSimplerQ[n, 1]]]]) and of the nonzero parameters of its pattern. The source is regular near x = 0 with c + d x = e + f x = 1 + x, but the written result contains a variable power of the zero determinant.
+=9d7a829f28	range: the statement has IntegerQ[Multiply[2, m]], GeQ[-2, m], NeQ[b, 0], NeQ[d, 0], NeQ[f, 0], and NeQ[h, 0] in place of RUBI's tests (IntegerQ[Multiply[2, m]]; LeQ[m, -2]) and of the nonzero parameters of its pattern. The source is regular near x = 0 at coincident affine roots, but the written result inverts a zero affine divisor.
+=6d7ac3965b	range: the statement has IntegerQ[Multiply[2, m]], GtQ[-1, m], NeQ[b, 0], NeQ[f, 0], NeQ[h, 0], and NeQ[d, 0] in place of RUBI's tests (IntegerQ[Multiply[2, m]]; LtQ[m, -1]) and of the nonzero parameters of its pattern. The source is regular near x = 0 at coincident affine roots, but the written result inverts a zero affine divisor.
+=256469e07e	range: the statement has Or[GtQ[-1, n], EqQ[Add[Add[n, p], 3], 0]], Or[GtQ[-1, n], NeQ[n, -1]], NeQ[b, 0], NeQ[d, 0], NeQ[n, 0], NeQ[f, 0], and NeQ[p, 0] in place of RUBI's tests (Or[LtQ[n, -1], And[And[EqQ[Add[n, p, 3], 0], NeQ[n, -1]], Or[SumSimplerQ[n, 1], Not[SumSimplerQ[p, 1]]]]]) and of the nonzero parameters of its pattern. The source is regular near x = 0 at coincident affine roots, but the written result inverts a zero affine divisor.
+=ad101c6274	range: the statement has Or[GtQ[-2, m], EqQ[Add[Add[m, n], 3], 0]], Or[GtQ[-2, m], GeQ[n, -2]], NeQ[b, 0], NeQ[m, 0], NeQ[d, 0], NeQ[n, 0], NeQ[e, 0], NeQ[f, 0], and NeQ[h, 0] in place of RUBI's tests (Or[LtQ[m, -2], And[EqQ[Add[m, n, 3], 0], Not[LtQ[n, -2]]]]) and of the nonzero parameters of its pattern. The source is regular near x = 0 at coincident affine roots, but the written result inverts a zero affine divisor.
+=f0aba11c98	refutation: The source is regular near x = 0 at coincident affine roots, but the written result inverts a zero affine divisor.
+=70d02127a9	refutation: The source is regular near x = 0 when the first and third radicands coincide, but the written elliptic coefficient divides by a square root of zero.
+=0aed349a11	refutation: The source is regular near x = 0 with c + d x = e + f x = 1 + x, but the written result contains a variable power of the zero determinant.
+=f05f02a203	strengthened: Cover the coincident denominator root by shifting the order of the coincident powered factor, without combining distinct powers or choosing new branches.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25703,3 +25716,27 @@ integration.rubi01_01_02_09Rule017LinearPowerTimesLinearOverQuadraticBinomialRed
 integration.rubi01_01_02_09Rule049LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionBySplittingAffineWeight	=356cbf5d5c
 integration.rubi01_01_02_09Rule051LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionBySplittingAffineWeight	=356cbf5d5c
 integration.rubi01_01_02_09Rule052LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionBySplittingAffineWeight	=356cbf5d5c
+integration.rubi01_01_01_03Rule019LinearSquaredTimesTwoLinearPowersReductionAsPrinted	=f0aba11c98	=256469e07e
+integration.rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionAsPrinted	=f0aba11c98	=832a221c2a
+integration.rubi01_01_01_03Version4_16Rule018LinearSquaredTimesTwoLinearPowersReductionAsPrinted	=f0aba11c98	=256469e07e
+integration.rubi01_01_01_03Version4_16Rule049LinearPowerOverTwoCubeRootsOfLinearReductionAsPrinted	=f0aba11c98	=832a221c2a
+integration.rubi01_01_01_03Rule049OneOverThreeSqrtsOfLinearClosedFormAsPrinted	=70d02127a9	=47fa411dd3
+integration.rubi01_01_01_03Version4_16Rule044OneOverThreeSqrtsOfLinearClosedFormAsPrinted	=70d02127a9	=47fa411dd3
+integration.rubi01_01_01_04Rule003TwoLinearPowersTimesTwoLinearsReductionAsPrinted	=f0aba11c98	=fa78b31ed0
+integration.rubi01_01_01_04Rule004TwoLinearPowersTimesTwoLinearsReductionAsPrinted	=f0aba11c98	=ad101c6274
+integration.rubi01_01_01_04Version4_16Rule003TwoLinearPowersTimesTwoLinearsReductionAsPrinted	=f0aba11c98	=fa78b31ed0
+integration.rubi01_01_01_04Version4_16Rule004TwoLinearPowersTimesTwoLinearsReductionAsPrinted	=f0aba11c98	=ad101c6274
+integration.rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionAsPrinted	=f0aba11c98	=6d7ac3965b
+integration.rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionAsPrinted	=f0aba11c98	=9d7a829f28
+integration.rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionAsPrinted	=f0aba11c98	=9d7a829f28
+integration.rubi01_01_01_04Version4_16Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionAsPrinted	=f0aba11c98	=6d7ac3965b
+integration.rubi01_01_01_04Version4_16Rule032LinearPowerOverThreeSqrtsOfLinearReductionAsPrinted	=f0aba11c98	=9d7a829f28
+integration.rubi01_01_01_04Version4_16Rule037LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionAsPrinted	=f0aba11c98	=9d7a829f28
+integration.rubi01_01_01_03Rule066TwoLinearPowersOverLinearExpansionAsPrinted	=0aed349a11	=7d04cb6524
+integration.rubi01_01_01_03Rule066TwoLinearPowersOverLinearExpansionAtCoincidentDenominatorRoot	=f05f02a203
+integration.rubi01_01_01_03Version4_16Rule058TwoLinearPowersOverLinearExpansionAsPrinted	=0aed349a11	=7d04cb6524
+integration.rubi01_01_01_03Version4_16Rule058TwoLinearPowersOverLinearExpansionAtCoincidentDenominatorRoot	=f05f02a203
+integration.rubi01_01_01_04Rule015TwoLinearPowersTimesLinearOverLinearExpansionAsPrinted	=0aed349a11	=9b814930ef
+integration.rubi01_01_01_04Rule015TwoLinearPowersTimesLinearOverLinearExpansionAtCoincidentDenominatorRoot	=f05f02a203
+integration.rubi01_01_01_04Version4_16Rule015TwoLinearPowersTimesLinearOverLinearExpansionAsPrinted	=0aed349a11	=9b814930ef
+integration.rubi01_01_01_04Version4_16Rule015TwoLinearPowersTimesLinearOverLinearExpansionAtCoincidentDenominatorRoot	=f05f02a203
