@@ -1,16 +1,14 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsCubicBinomialLinearFractionsOverC
-public import OSR.Toolkit.BranchCuts
 import OSR.FractionalPower.PrincipalValues.ThinCuts
 import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules029To031WithSqrtOfSumWithSqrtQuadraticBinomial -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial -- shake: keep (proof discovery)
 import OSR.Toolkit.ComplexCubeRootPowers
 import OSR.Toolkit.ComplexCubicBinomialLinearFractions
 import OSR.Toolkit.CubeRootConstants
-import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.PowersOfXOutOfSums
+import OSR.Toolkit.PrincipalListedCuts
 import OSR.Toolkit.RootQuadraticReadings
 import OSR.Toolkit.SubstitutionDomain
 
@@ -21,6 +19,7 @@ The constant cube root of `b` need not avoid the negative real axis.
 The derivative and variation arguments use its cube and nonvanishing;
 all varying roots and inverse functions retain their written cuts.
 -/
+
 
 @[expose] public section
 noncomputable section
@@ -35,58 +34,6 @@ set_option linter.unusedSimpArgs false
 
 local notation "J" E => FieldInterpretation.complex.withHeadInterpretation E
 local notation "Q" E => PowerExtension.complexWithHeads E
-
-theorem hasValueOffCuts_listed {E : HeadInterpretation ℂ} {ρ : String → ℂ} {F : Expr} {es : List Expr}
-    (hv : ∀ e ∈ es, e.variesWith ["x"] = true)
-    (h : HasValueOffCuts (J E) (Q E) .complex ["x"] ρ (undefinedOnBranchCutsOf F es)) :
-    HasValueOffCuts (J E) (Q E) .complex ["x"] ρ F ∧
-      ∀ e ∈ es, HasValueOffCuts (J E) (Q E) .complex ["x"] ρ e ∧
-        evalWithPowers (J E) (Q E) ρ e ∈ Complex.slitPlane := by
-  induction es with
-  | nil => exact ⟨h, by simp⟩
-  | cons e es ih =>
-    have he := hv e (List.mem_cons_self ..)
-    simp only [undefinedOnBranchCutsOf, HasValueOffCuts, he, true_and, Expr.closed, Bool.false_and,
-      false_or, evalWithPowers] at h
-    obtain ⟨hF, h'⟩ := ih (fun a ha => hv a (List.mem_cons_of_mem _ ha)) h.1
-    refine ⟨hF, fun a ha => ?_⟩
-    rcases List.mem_cons.1 ha with rfl | ha
-    · have hp := h.2.2.2.resolve_left fun ⟨_, k, hk, _⟩ => two_inv_ne_int k (by
-        simpa [one_div] using (intValue?_eq_some_iff _ _).1 hk)
-      exact ⟨h.2.1, hp.resolve_right fun ⟨_, k, hk⟩ => two_inv_ne_int k (by simpa [one_div] using hk)⟩
-    · exact h' a ha
-
-theorem principal_cuts_of_varying {E : HeadInterpretation ℂ} (env : String → ℂ) {F : Expr}
-    {es : List Expr} (h : ∀ t, (∀ᶠ v in 𝓝 t, HasValueOffCuts (J E) (Q E) .complex ["x"] (Function.update env "x" v) F) →
-      ∀ e ∈ es, (∀ᶠ v in 𝓝[≠] t, HasValueOffCuts (J E) (Q E) .complex ["x"] (Function.update env "x" v) e) ∧
-        HasNonzeroDerivativeNear t (fun v => evalWithPowers (J E) (Q E) (Function.update env "x" v) e)) :
-    ∀ t, (∀ᶠ v in 𝓝 t, HasValueOffCuts (J E) (Q E) .complex ["x"] (Function.update env "x" v) F) →
-      ∃ᶠ s in 𝓝 t, ∀ᶠ v in 𝓝 s, HasValueOffCuts (J E) (Q E) .complex ["x"] (Function.update env "x" v) F ∧
-        ∀ e ∈ es, HasValueOffCuts (J E) (Q E) .complex ["x"] (Function.update env "x" v) e ∧
-          evalWithPowers (J E) (Q E) (Function.update env "x" v) e ∈ Complex.slitPlane := by
-  induction es with
-  | nil => exact fun t ht => (eventually_eventually_nhds.2 (ht.mono fun v hv => ⟨hv, by simp⟩)).frequently
-  | cons e es ih =>
-    intro t ht
-    refine frequently_nhds_iff.2 fun U hU hUo => ?_
-    obtain ⟨s, hsU, hs⟩ := frequently_nhds_iff.1 (ih (fun t hF a ha => h t hF a (List.mem_cons_of_mem _ ha)) t ht) U hU hUo
-    obtain ⟨hd, f', hf⟩ := h s (hs.mono fun _ hv => hv.1) e List.mem_cons_self
-    have h1 : ∀ᶠ p in 𝓝[≠] s, p ∈ U ∧ (∀ᶠ v in 𝓝 p, HasValueOffCuts (J E) (Q E) .complex ["x"] (Function.update env "x" v) F ∧
-        ∀ a ∈ es, HasValueOffCuts (J E) (Q E) .complex ["x"] (Function.update env "x" v) a ∧
-          evalWithPowers (J E) (Q E) (Function.update env "x" v) a ∈ Complex.slitPlane) ∧
-        ∀ᶠ v in 𝓝 p, HasValueOffCuts (J E) (Q E) .complex ["x"] (Function.update env "x" v) e ∧
-          HasDerivAt (fun v => evalWithPowers (J E) (Q E) (Function.update env "x" v) e) (f' v) v ∧ f' v ≠ 0 := by
-      filter_upwards [nhdsWithin_le_nhds (hUo.mem_nhds hsU), nhdsWithin_le_nhds (eventually_eventually_nhds.2 hs),
-        eventually_eventually_nhdsWithin.2 (hd.and hf), self_mem_nhdsWithin] with p h2 h3 h4 h5
-      rw [isOpen_compl_singleton.nhdsWithin_eq h5] at h4
-      exact ⟨h2, h3, h4⟩
-    obtain ⟨p, hpU, hpF, hp⟩ := h1.exists
-    obtain ⟨q, hq, hqU, hqF, hqd⟩ := (HasNonzeroDerivativeNear.frequently_slitPlane
-      ⟨f', (hp.mono fun _ hv => hv.2).filter_mono nhdsWithin_le_nhds⟩ |>.and_eventually
-        (Filter.Eventually.and (hUo.mem_nhds hpU) ((eventually_eventually_nhds.2 hpF).and (eventually_eventually_nhds.2 hp)))).exists
-    refine ⟨q, hqU, ?_⟩
-    filter_upwards [hq, hqF, hqd] with v h4 h5 h6
-    exact ⟨h5.1, fun a ha => (List.mem_cons.1 ha).elim (fun eq => eq ▸ ⟨h6.1, h4⟩) (h5.2 a)⟩
 
 /-- Keep the printed cubic fraction and its varying cuts, with the principal cube root of `b`. -/
 def rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormWithPrincipalCubeRoot : CalculusRule :=

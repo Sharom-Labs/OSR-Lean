@@ -2,13 +2,13 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsCubicBinomialLinearFractionsOverC
 import OSR.FractionalPower.PrincipalValues.ThinCuts
-import OSR.Rubi.Chapter01.Section01_04_03.ProofsPrincipalCubicReciprocal
 import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules029To031WithSqrtOfSumWithSqrtQuadraticBinomial -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial -- shake: keep (proof discovery)
 import OSR.Toolkit.ComplexCubeRootPowers
 import OSR.Toolkit.ComplexCubicBinomialLinearFractions
 import OSR.Toolkit.CubeRootConstants
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.PrincipalListedCuts
 import OSR.Toolkit.RootQuadraticReadings
 import OSR.Toolkit.SubstitutionDomain
 
@@ -19,6 +19,7 @@ The constant cube root of `b` need not avoid the negative real axis.
 The derivative and variation arguments use its cube and nonvanishing;
 all varying roots and inverse functions retain their written cuts.
 -/
+
 
 @[expose] public section
 noncomputable section
