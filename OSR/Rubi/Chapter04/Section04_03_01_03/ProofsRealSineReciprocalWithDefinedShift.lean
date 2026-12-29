@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_03.StatedRule004
 import OSR.Toolkit.AbsoluteRatios
+import OSR.Toolkit.PowerIdentities
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionDomain
 
@@ -32,12 +33,6 @@ def rubi04_03_01_03Rule004CscPowerTimesPowerOfLinearInTanRewritingWithDefinedShi
 
 def rubi04_03_01_03Rule004CscPowerTimesPowerOfLinearInTanRewritingWithDefinedShift.heads : List HeadSemantics := []
 
-private theorem reciprocal_real_power {u m : ℝ} (h : RealPowerIsDefined u m) :
-    RealPowerIsDefined u⁻¹ m ∧ (u⁻¹) ^ m = (u ^ m)⁻¹ := by
-  rcases h with hp | ⟨h0, j, rfl⟩
-  · exact ⟨.inl (inv_pos.2 hp), Real.inv_rpow hp.le _⟩
-  · exact ⟨.of_int_exponent (inv_ne_zero h0) j, by simp only [Real.rpow_intCast, inv_zpow]⟩
-
 set_option linter.unusedSimpArgs false in
 theorem rubi04_03_01_03Rule004CscPowerTimesPowerOfLinearInTanRewritingWithDefinedShift_holds_real :
     rubi04_03_01_03Rule004CscPowerTimesPowerOfLinearInTanRewritingWithDefinedShift.HoldsForAllExponentsWithHeads
@@ -65,8 +60,18 @@ theorem rubi04_03_01_03Rule004CscPowerTimesPowerOfLinearInTanRewritingWithDefine
       exact h.sub_int k
     · exact .inl (h.pos hnon)
   have er : Real.sin z * (env "d")⁻¹ = u⁻¹ := by rw [show u = env "d" * (Real.sin z)⁻¹ from rfl, mul_inv_rev, inv_inv]
-  obtain ⟨hm', hmval⟩ := reciprocal_real_power h
-  obtain ⟨he', heval⟩ := reciprocal_real_power he
+  -- The same inverse-power law supplies definedness and the value on either real sign.
+  let L := InterpretationLaws.realWithHeads E
+  let J := PowerIdentities.realWithHeads E
+  obtain ⟨dE, eE⟩ := J.inv u _ (L.pow_neg_defined he)
+  simp only [neg_neg, realWithHeads_pow] at dE eE
+  have he' : RealPowerIsDefined u⁻¹ (env "m" + -1 * j) := dE
+  have heval : (u⁻¹) ^ (env "m" + -1 * j) = (u ^ (env "m" + -1 * j))⁻¹ :=
+    eE.trans (L.pow_neg he)
+  obtain ⟨dM, eM⟩ := J.inv u _ (L.pow_neg_defined h)
+  simp only [neg_neg, realWithHeads_pow] at dM eM
+  have hm' : RealPowerIsDefined u⁻¹ (env "m") := dM
+  have hmval : (u⁻¹) ^ (env "m") = (u ^ (env "m"))⁻¹ := eM.trans (L.pow_neg h)
   change _ ∧ _ ∧ _ ∧ _
   rw [er]
   refine ⟨⟨hF.2, ⟨hd, hm'⟩, hm'.pow_ne⟩, ⟨⟨hF.1.1, hc.2, .inr he⟩, hd, hc.2, .inr he'⟩, ?_, ?_⟩
