@@ -4,7 +4,9 @@ public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules001To006OfXPower
 public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules007To008OfXPowerAndTwoQuadraticBinomialPowersAndQuadraticBinomialByReduction
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.Algebraic
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 noncomputable section
@@ -198,5 +200,57 @@ theorem rubi01_01_02_06Rule007XPowerTimesTwoQuadraticBinomialPowersTimesQuadrati
 
 theorem rubi01_01_02_06Rule007XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReductionNondegenerateDenominatorConditions_holds_complex : rubi01_01_02_06Rule007XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReductionNondegenerateDenominatorConditions.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi01_01_02_06Rule007XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReductionNondegenerateDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+open OSR.FractionalPower.RealCounterexample in
+section
+
+private theorem real_squares_sample : ∀ᶠ v : ℝ in 𝓝 1, 0 < 1 + v ^ 2 := by
+  have h : ContinuousAt (fun v : ℝ => 1 + v ^ 2) 1 := by fun_prop
+  exact h.eventually (lt_mem_nhds (by norm_num))
+
+private theorem complex_squares_sample :
+    ∀ᶠ v : ℂ in 𝓝 1, 1 + v ^ 2 ∈ Complex.slitPlane := by
+  have h : ContinuousAt (fun v : ℂ => 1 + v ^ 2) 1 := by fun_prop
+  exact h.eventually (Complex.isOpen_slitPlane.mem_nhds (by simp [Complex.mem_slitPlane_iff]))
+
+local macro "complex_defined" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
+  `(tactic| norm_num [$ts,*, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
+    Function.update, evalWithPowers, FieldInterpretation.complex, ComplexFunctions.sqrt,
+    intValue?_eq_some_iff, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+    CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex,
+    assignmentWithIntegralValues])
+
+/-- The source near one does not remove the printed determinant divisor. -/
+theorem rubi01_01_02_06Rule006XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReduction_not_holds_real :
+    ¬ rubi01_01_02_06Rule006XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReduction.HoldsForAllExponents .real := by
+  let r := rubi01_01_02_06Rule006XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReduction
+  let env : String → ℝ := fun s => if s = "p" then -2 else if s = "m" then 2 else 1
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ env (1 : ℝ) ?_ ?_ ?_
+  · intro i hi
+    simp [r, rubi01_01_02_06Rule006XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReduction] at hi
+    subst i; rfl
+  · real_defined [r, env, rubi01_01_02_06Rule006XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReduction, FieldInterpretation.real]
+  · filter_upwards [real_squares_sample, lt_mem_nhds (zero_lt_one : (0 : ℝ) < 1)] with v hv hx
+    real_defined [r, env, rubi01_01_02_06Rule006XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReduction, hx, hv, hv.ne', (mul_pos hv hv).ne']
+  · intro Φ
+    real_defined [r, env, rubi01_01_02_06Rule006XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReduction, FieldInterpretation.real, PowerExtension.real]
+
+/-- The source near one does not remove the printed determinant divisor. -/
+theorem rubi01_01_02_06Rule006XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReduction_not_holds_complex :
+    ¬ rubi01_01_02_06Rule006XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReduction.HoldsForAllExponents .complex := by
+  let r := rubi01_01_02_06Rule006XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReduction
+  let env : String → ℂ := fun s => if s = "p" then -2 else if s = "m" then 2 else 1
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ env (1 : ℂ) ?_ ?_ ?_
+  · intro i hi
+    simp [r, rubi01_01_02_06Rule006XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReduction] at hi
+    subst i; rfl
+  · complex_defined [r, env, rubi01_01_02_06Rule006XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReduction]
+  · filter_upwards [complex_squares_sample, Complex.isOpen_slitPlane.mem_nhds (by simp : (1 : ℂ) ∈ Complex.slitPlane)] with v hv hx
+    have hn := Complex.slitPlane_ne_zero hv
+    complex_defined [r, env, rubi01_01_02_06Rule006XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReduction, hx, hv, hn, mul_ne_zero hn hn]
+  · intro Φ
+    complex_defined [r, env, rubi01_01_02_06Rule006XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReduction]
+
+end
 
 end OSR.Rubi

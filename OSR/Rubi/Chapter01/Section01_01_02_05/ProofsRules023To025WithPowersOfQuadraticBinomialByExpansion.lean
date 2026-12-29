@@ -8,10 +8,11 @@ import OSR.Decide
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
+import OSR.Rubi.Chapter01.Section01_01_02_05.ProofsProportionalBinomials -- shake: keep (export discovers the refutations here)
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.RealPowerValues
-import OSR.Toolkit.SampleValues
+import OSR.Toolkit.RealPowerValues -- shake: keep (named in a real_defined tactic argument)
+import OSR.Toolkit.SampleValues -- shake: keep (named in a real_defined tactic argument)
 
 @[expose] public section
 noncomputable section
