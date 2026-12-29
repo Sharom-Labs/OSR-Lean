@@ -143,6 +143,22 @@ def build() -> None:
     must(run("lake", "build", "--log-level=error", "OSR", "OSRExport"), "the build")
 
 
+def check_stale_exporter() -> None:
+    for file in ("OSRExport/StandardForm.lean", "OSRText/StandardForm.lean"):
+        path = COPY / file
+        source = path.read_bytes()
+        # The compiled files still exist: a missing-file check would accept them.
+        try:
+            path.write_bytes(source + b"\n-- Change the source after the build.\n")
+            result = export("stale-exporter")
+            if (result.returncode != 1 or "lake build OSRExport OSRText:shared" not in result.stdout
+                    or "StandardForm" not in result.stdout or (COPY / "stale-exporter").exists()):
+                sys.exit(f"FAILED: --built used stale {file} or gave no recovery command\n{result.stdout}")
+        finally:
+            path.write_bytes(source)
+    say("--built refuses stale OSRExport and OSRText before writing files")
+
+
 def edit(file: str, old: str, new: str) -> None:
     p = COPY / file
     text = p.read_text(encoding="utf-8")
@@ -302,6 +318,7 @@ def main(argv: list[str]) -> int:
     say("copied " + ("the library" if whole else f"{len(SECTIONS)} sections"))
     build()
     say("built")
+    check_stale_exporter()
     must(export("full", "--full"), "the first export")
     compare("nothing changed", set())
     check_everything_stale()
