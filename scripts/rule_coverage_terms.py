@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import mpmath as mp
 
-from range_conditions import holds, structurally_rational
+from range_conditions import holds, structurally_rational, substitute
 from range_sampling import notation, point_passes, walk
 from range_statements import Unsupported
 from range_values import Function, NoValue, closed, integer, value, variables
@@ -208,9 +208,24 @@ def remap(env, fs, names, functions, real):
             # A complex constant is still a function; use a fresh parameter as its value.
             key = f'<constant-{dest}>'
             out[key] = env[src]
+            if src in env[None]:
+                out[None].add(key)
             sf[dest] = Function('<arg>', ('var', key))
         elif src in fs:
-            sf[dest] = fs[src]
+            f = fs[src]
+            if isinstance(f, Function):
+                free = variables(f.body) - {f.x}
+                body = f.body
+                for v in sorted(free):
+                    if v not in env:
+                        raise Unsupported(f'function {src} has an unbound parameter {v}')
+                    key = f'<constant-{dest}:{v}>'
+                    out[key] = env[v]
+                    if v in env[None]:
+                        out[None].add(key)
+                    body = substitute(body, v, ('var', key))
+                f = Function(f.x, body)
+            sf[dest] = f
     out[None] = frozenset(out[None])
     return out, sf
 
@@ -274,9 +289,10 @@ class Compiled:
         for captures, functions in maps(origin, self.pat, env, fs, real, independent):
             try:
                 aligned, aligned_fs = remap(env, fs, {}, functions, real)
+                literals = aligned[None]
                 aligned = {k: v for k, v in aligned.items() if k and k.startswith('<constant-')}
-                aligned[None] = frozenset(name for name, expr in captures.items()
-                                          if structurally_rational(expr, env))
+                aligned[None] = (literals & aligned.keys()) | frozenset(
+                    name for name, expr in captures.items() if structurally_rational(expr, env))
                 for name, expr in captures.items():
                     aligned[name] = value(expr, env, real, fs)
                 if self.covers_at(aligned, aligned_fs, real, t):

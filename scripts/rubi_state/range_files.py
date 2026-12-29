@@ -63,6 +63,13 @@ def with_heads(files: dict, path: pathlib.Path, name: str) -> None:
     files[path] = whole
 
 
+def inherited_statement(text: str, layout: dict[str, list[str]]) -> bool:
+    """Written variants can inherit their locator from a registered parent."""
+    parent = re.search(r"\{\s*([\w.]+) with", text)
+    return bool(parent and any(row[4].rsplit(".", 1)[-1] == parent[1].rsplit(".", 1)[-1]
+                               for row in layout.values()))
+
+
 def ranged_files(files: dict, layout: list[list[str]]) -> None:
     """Add to `files` the statements and notes that data/condition-ranges.tsv changes."""
     rows = {c[0]: c for c in layout}
@@ -81,7 +88,7 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
             # an argument. Keep that Lean statement rather than regenerating it from RUBI.
             if (not any(x.startswith("strengthened:") for x in notes.get(i, []))
                     or not all(r[0] == "written" and r[1] != "-" and r[4] for r in rs)
-                    or old == "[]" or "legacyId" not in text):
+                    or old == "[]" or not ("legacyId" in text or inherited_statement(text, rows))):
                 raise ValueError(f"{RANGES_PATH.name}: invalid written conditions for {i}")
             continue
         main = text if "legacyId" in text else stated_rule(rows[i.removesuffix("Nondegenerate")])[1]

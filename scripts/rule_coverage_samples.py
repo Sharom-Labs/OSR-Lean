@@ -7,7 +7,7 @@ import mpmath as mp
 from range_conditions import holds, inst, polynomial
 from range_sampling import Sample, symbols, walk
 from range_statements import Unsupported
-from range_values import Function, NoValue, fraction, near, variables
+from range_values import Function, NoValue, fraction, freeze, near, variables
 
 
 @dataclass(frozen=True)
@@ -78,6 +78,37 @@ def concrete(x):
             add(sq(('app2', 'sub', v, ('int', 1))), ('int', 2)))
 
 
+def function_charts(d, fs, i):
+    """Construct function samples demanded by an explicit identity or degree test."""
+    x = d['x']
+    at_x = ('var', x)
+
+    def name(e):
+        e = freeze(e)
+        return e[1] if e[0] == 'fn' and e[2] == (at_x,) and isinstance(fs.get(e[1]), Function) else None
+
+    for c in d['conditions']:
+        if c[:2] in (('pred', 'osr1#identity'), ('pred', 'osr1#agree'), ('pred', 'osr1#rewrites')):
+            a, b = c[3]
+            for lhs, rhs in ((a, b), (b, a)):
+                f = name(lhs)
+                if f and not any(e[0] in ('fn', 'bind') for e in walk(rhs)):
+                    fs[f] = Function(x, freeze(rhs))
+                    break
+        elif c[0] == 'eq':
+            for lhs, rhs in (c[1:], c[:0:-1]):
+                if lhs[:2] != ('bind', 'rubi1#Expon') or rhs[0] != 'int' or not 0 <= rhs[1] <= 16:
+                    continue
+                f = name(lhs[3][0])
+                if f:
+                    degree = rhs[1]
+                    leading = ('pow', at_x, ('int', degree)) if degree else ('int', 1)
+                    tail = ('int', 1 + i % 3) if degree < 2 or i % 2 else at_x
+                    fs[f] = Function(x, ('app2', 'add', leading, tail))
+                    break
+    return fs
+
+
 def seeds(d, real, n, *, refine=False):
     """Yield base assignments and repair recipes; replay recipes at higher precision."""
     params, names = symbols(d)
@@ -102,6 +133,8 @@ def seeds(d, real, n, *, refine=False):
         v = choices[i % 5]
         fs = {f: (Function(x, v) if arities.get(f) == 1 and f not in forced and i % 8 != 0 else 1)
               for f in names}
+        if refine:
+            fs = function_charts(d, fs, i)
         pool = ('1', '2', '1/2', '-1', '3/2', '3', '-2', '0', '-1/2', '1/4')
         if refine:
             pool += ('-5', '-4', '-3', '4', '5', '6', '-3/2', '-5/2', '5/2', '1/8', '-1/8')

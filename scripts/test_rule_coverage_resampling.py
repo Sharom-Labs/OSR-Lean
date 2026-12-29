@@ -6,12 +6,12 @@ import mpmath as mp
 
 from range_conditions import holds, predicate
 from range_sampling import Sample
-from range_values import Function
+from range_values import Function, value
 from report_resampled_coverage import NOT_FOUND, ORIGINAL, UNKNOWN, revised
 from resample_rule_coverage import new_result
 from rule_coverage_printed import bind_integer_parts, numerical_translation
-from rule_coverage_samples import Projection, assignment, chart_points, chosen_controls, concrete
-from rule_coverage_terms import Compiled
+from rule_coverage_samples import Projection, assignment, chart_points, chosen_controls, concrete, function_charts
+from rule_coverage_terms import Compiled, remap
 from test_rule_coverage import app, fn, omi, omv
 
 
@@ -87,6 +87,14 @@ class DirectedSampling(unittest.TestCase):
         self.assertTrue(holds(c, {}, True, {'u': Function('x', ('var', 'x'))}))
         self.assertFalse(holds(c, {}, True, {'u': 2}))
 
+    def test_concrete_sampler_constructs_the_degree_required_by_a_written_test(self):
+        x = ('var', 'x')
+        expo = ('bind', 'rubi1#Expon', 'x', [('fn', 'u', [x])], [])
+        c = ('eq', expo, ('int', 4))
+        sample = {'u': Function('x', x)}
+        self.assertFalse(holds(c, {}, True, sample))
+        self.assertTrue(holds(c, {}, True, function_charts({'x': 'x', 'conditions': [c]}, sample, 2)))
+
     def test_polynomial_in_x_squared_checks_the_concrete_exponents(self):
         x = ('var', 'x')
         condition = '{PolyQ[u, Power[x, 2]]}'
@@ -113,6 +121,13 @@ class DirectedSampling(unittest.TestCase):
         sample = Sample({'p': '1.9999999999999999999999999999999999999999999'}, {'k': -2}, '1')
         actual = bind_integer_parts({'integer_parts': [('k', order)]}, sample)
         self.assertEqual(actual.functions['k'], -1)
+
+    def test_parameter_renaming_preserves_parameters_captured_by_a_function(self):
+        env = {'a': 5, 'b': 2, None: {'a', 'b'}}
+        fs = {'u': Function('x', ('app2', 'add', ('var', 'a'), ('var', 'x')))}
+        mapped, functions = remap(env, fs, {'a': 'b', 'b': 'a'}, {'v': ('u', False)}, True)
+        self.assertEqual(mapped['a'], 2)
+        self.assertEqual(value(('fn', 'v', (('int', 1),)), mapped, True, functions), 6)
 
     def test_lead_is_routed_by_exact_edition_and_domain(self):
         from replay_coverage_leads import condition_families, owner

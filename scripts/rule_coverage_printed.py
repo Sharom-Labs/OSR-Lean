@@ -9,6 +9,7 @@ import state_rubi_rules as rubi
 from range_conditions import key
 from range_sampling import Sample, local, state, symbols
 from range_statements import ROOT, Unsupported
+from range_values import Function, variables
 from rule_coverage_selectors import numerical_inputs
 from rule_coverage_terms import remap, rename
 from status_inventory import parse_legacy
@@ -137,6 +138,11 @@ def replay(printed, src, sample, real):
     env, fs = env_fs
     params, functions = symbols(printed)
     functions = set(functions) - {k for k, _ in printed.get('integer_parts', ())}
+    params = set(params)
+    for name in functions & fs.keys():
+        f = fs[name]
+        if isinstance(f, Function):
+            params |= variables(f.body) - {f.x}
     missing = set(params) - env.keys() | (functions - fs.keys())
     if missing:
         raise Unsupported(f'missing parameter correspondence: {", ".join(sorted(missing))}')
