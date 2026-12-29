@@ -7,7 +7,7 @@ import mpmath as mp
 from range_conditions import holds, predicate
 from range_sampling import Sample
 from range_values import Function, value
-from report_resampled_coverage import NOT_FOUND, ORIGINAL, UNKNOWN, revised
+from report_resampled_coverage import NOT_FOUND, ORIGINAL, UNKNOWN, candidates, lead_key, revised
 from resample_rule_coverage import new_result
 from rule_coverage_printed import bind_integer_parts, numerical_translation
 from rule_coverage_samples import Projection, assignment, chart_points, chosen_controls, concrete, function_charts
@@ -150,8 +150,21 @@ class DirectedSampling(unittest.TestCase):
         self.assertEqual(task, {(later.name, 'complex'): {review['rule']}})
         self.assertEqual(owner(review['rule']), 'D')
 
+    def test_update_only_settles_a_lead_with_a_matching_replay_sample(self):
+        old = dict(verdict=UNKNOWN, reason='old budget', witness='{"x":"1"}', domain='real', section='1.1',
+                   **{'original rule': 'rule', 'proved variants': 'old'})
+        lead, = candidates(old, None)
+        review = {'replay_120': 'covered', 'replay_detail': 'cut-free-variant'}
+        wrong = lead | dict(evidence='{"x":"2"}')
+        self.assertEqual(revised(old, None, {lead_key(wrong): review})['verdict'], UNKNOWN)
+        got = revised(old, None, {lead_key(lead): review})
+        self.assertEqual(got['verdict'], NOT_FOUND)
+        self.assertEqual(got['comparable samples'], 1)
+        self.assertIn('cut-free-variant', got['reason'])
+
     def test_finite_search_does_not_claim_original_coverage(self):
-        old = dict(verdict=UNKNOWN, reason='old budget', witness='')
+        old = dict(verdict=UNKNOWN, reason='old budget', witness='', domain='real', section='1.1',
+                   **{'original rule': 'rule'})
         result = new_result() | dict(comparable=8, status='budget exhausted', passes=[['second', 'budget exhausted', 10, 23]])
         row = revised(old, result)
         self.assertEqual(row['verdict'], NOT_FOUND)

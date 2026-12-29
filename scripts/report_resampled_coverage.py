@@ -31,7 +31,22 @@ def blockers(result):
     return f'{observed}; {trail}' + (f'; {detail}' if detail else '')
 
 
-def revised(row, result):
+def lead_key(lead):
+    fields = ('rule', 'domain', 'source')
+    sample = lead.get('sample') or json.loads(lead['evidence'])
+    return (*[lead[k] for k in fields], json.dumps(sample, sort_keys=True, separators=(',', ':')))
+
+
+def candidates(row, result):
+    base = dict(rule=row['original rule'], domain=row['domain'], section=row['section'])
+    if row['witness'] and row['verdict'] == UNKNOWN:
+        yield dict(base, source='prior audit', evidence=row['witness'])
+    for lead in result['leads'] if result else ():
+        qualification = 'Rubi may not use the rule here' if lead.get('selectors') else ''
+        yield dict(base, source='directed scan', qualification=qualification, **lead)
+
+
+def revised(row, result, reviews=None):
     row = dict(row)
     old = baseline_count(row)
     new = result['comparable'] if result else 0
@@ -43,22 +58,33 @@ def revised(row, result):
         row.update(verdict=ORIGINAL, witness='', reason='Certified original: ' + result['original'])
         return row
     why = blockers(result)
-    if result and result['leads']:
-        row.update(verdict=UNKNOWN, witness=json.dumps(result['leads'][0]['sample'], separators=(',', ':')),
-                   reason=f"{len(result['leads'])} candidate(s) outside the certified union replayed at 120 digits; "
-                          f'analytic disposition required. {why}')
-        if any(a.get('selectors') for a in result['leads']):
-            row['reason'] += ' Rubi may not use this rule at a candidate with an omitted selector.'
-    elif row['witness'] and row['verdict'] == UNKNOWN:
-        row['reason'] += f'; prior witness still needs a disposition. Directed scan: {why}'
-    elif row['comparable samples']:
-        row['verdict'] = NOT_FOUND
+    open_leads, covered = [], set()
+    for lead in candidates(row, result):
+        review = (reviews or {}).get(lead_key(lead), {})
+        if review.get('replay_120') == 'covered':
+            covered.add(review['replay_detail'])
+        else:
+            open_leads.append(lead)
+    if open_leads:
+        first = open_leads[0]
+        witness = first.get('evidence') or json.dumps(first['sample'], separators=(',', ':'))
+        row.update(verdict=UNKNOWN, witness=witness,
+                   reason=f'{len(open_leads)} candidate(s) still require a disposition. {why}')
+        if any(a.get('qualification') for a in open_leads):
+            row['reason'] += ' Rubi may not use the rule at a candidate with an omitted selector.'
+    elif row['comparable samples'] or covered:
+        row.update(verdict=NOT_FOUND, witness='')
+        row['comparable samples'] = max(row['comparable samples'], int(bool(covered)))
         row['reason'] = (f'Finite numerical search, not a proof. Directed scan: {why}. '
                          f'Previous pool: {old} comparable; directed pool: {new} comparable.')
-        if row['comparable samples'] < 20:
-            row['reason'] += ' Fewer than 20 comparable samples; see the pass limits and outcomes above.'
+        if covered:
+            row['reason'] += ' The replayed candidates are covered by: ' + ', '.join(sorted(covered)) + '.'
+            row['proved variants'] = ', '.join(dict.fromkeys(filter(None, [row['proved variants'], *sorted(covered)])))
     elif result:
         row.update(verdict=UNKNOWN, reason=f'{why}. Previous audit: {row["reason"]}')
+    if row['verdict'] == NOT_FOUND and row['comparable samples'] < 20:
+        row['reason'] += (f' Fewer than 20 comparable samples ({row["comparable samples"]}); '
+                          f'directed pass evidence: {why}.')
     return row
 
 
@@ -67,7 +93,12 @@ def main():
     p.add_argument('previous', type=Path)
     p.add_argument('output_directory', type=Path)
     p.add_argument('stores', type=Path, nargs='+')
+    p.add_argument('--reviews', type=Path, help='120-digit replay against the updated certified union')
     a = p.parse_args()
+    reviews = {}
+    if a.reviews is not None:
+        with a.reviews.open() as f:
+            reviews = {lead_key(r): r for r in map(json.loads, f)}
     results = {}
     for path in a.stores:
         with sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True) as db:
@@ -90,20 +121,15 @@ def main():
         for baseline in reader:
             k, d = baseline['original rule'], baseline['domain']
             result = results.get((k, d))
-            row = revised(baseline, result)
+            row = revised(baseline, result, reviews)
             writer.writerow(row)
             verdicts[d, row['verdict']] += 1
             if row['comparable samples'] >= 20:
                 reached[d] += 1
                 reached_families.setdefault(k, set()).add(d)
-            if baseline['witness'] and baseline['verdict'] == UNKNOWN:
-                leads.write(json.dumps(dict(rule=k, domain=d, section=baseline['section'],
-                                            source='prior audit', evidence=baseline['witness'])) + '\n')
+            for lead in candidates(baseline, result):
+                leads.write(json.dumps(lead) + '\n')
             if result:
-                for lead in result['leads']:
-                    qualification = ('Rubi may not use this rule at this sample' if lead.get('selectors') else '')
-                    leads.write(json.dumps(dict(rule=k, domain=d, section=baseline['section'],
-                                                source='directed scan', qualification=qualification, **lead)) + '\n')
                 emitted.add((k, d))
         if results.keys() - emitted:
             raise ValueError(f'store contains {len(results.keys() - emitted)} rows not found in the baseline')
