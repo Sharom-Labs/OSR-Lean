@@ -17,8 +17,8 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi04_05_01_03Rule006CosPowerTimesPowerOfLinearInCscRewritingAtIntegralOrder : CalculusRule :=
   { rubi04_05_01_03Rule006CosPowerTimesPowerOfLinearInCscRewriting with
     id := "integration.rubi04_05_01_03Rule006CosPowerTimesPowerOfLinearInCscRewritingAtIntegralOrder"
-    conditions := .int (.var "m") :: rubi04_05_01_03Rule006CosPowerTimesPowerOfLinearInCscRewriting.conditions
-    offCutComplex := [] }
+    offCutComplex := []
+    conditions := .int (.var "m") :: rubi04_05_01_03Rule006CosPowerTimesPowerOfLinearInCscRewriting.conditions }
 
 def rubi04_05_01_03Rule006CosPowerTimesPowerOfLinearInCscRewritingAtIntegralOrder.heads : List HeadSemantics := []
 

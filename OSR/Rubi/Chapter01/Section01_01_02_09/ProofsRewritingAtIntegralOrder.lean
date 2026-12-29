@@ -18,8 +18,8 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAtIntegralFirstOrder : CalculusRule :=
   { rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewriting with
     id := "integration.rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAtIntegralFirstOrder"
-    conditions := .int (.var "m") :: rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewriting.conditions
-    offCutComplex := [] }
+    offCutComplex := []
+    conditions := .int (.var "m") :: rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewriting.conditions }
 
 def rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAtIntegralFirstOrder.heads : List HeadSemantics := []
 

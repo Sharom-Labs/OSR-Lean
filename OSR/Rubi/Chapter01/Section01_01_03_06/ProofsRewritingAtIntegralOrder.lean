@@ -17,8 +17,8 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi01_01_03_06Rule002TwoXPowersTimesTwoBinomialPowersRewritingAtIntegralProductOrder : CalculusRule :=
   { rubi01_01_03_06Rule002TwoXPowersTimesTwoBinomialPowersRewriting with
     id := "integration.rubi01_01_03_06Rule002TwoXPowersTimesTwoBinomialPowersRewritingAtIntegralProductOrder"
-    conditions := .int (.app2 .mul (.var "n") (.var "p")) :: rubi01_01_03_06Rule002TwoXPowersTimesTwoBinomialPowersRewriting.conditions
-    offCutComplex := [] }
+    offCutComplex := []
+    conditions := .int (.app2 .mul (.var "n") (.var "p")) :: rubi01_01_03_06Rule002TwoXPowersTimesTwoBinomialPowersRewriting.conditions }
 
 def rubi01_01_03_06Rule002TwoXPowersTimesTwoBinomialPowersRewritingAtIntegralProductOrder.heads : List HeadSemantics := []
 
