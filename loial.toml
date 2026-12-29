@@ -1,0 +1,3 @@
+# Settings of Loial for this project.
+# `sorry` and additional axioms are errors here, in builds and in checks.
+strict = true
