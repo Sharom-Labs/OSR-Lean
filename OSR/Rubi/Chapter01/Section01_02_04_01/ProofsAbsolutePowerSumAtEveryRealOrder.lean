@@ -50,7 +50,6 @@ theorem abs_power_sum_magnitude (a b c x q n p : ℝ)
     dsimp [V]
     rw [e1, e2, e3]
     field_simp
-    <;> ring
   have hv : V ≠ 0 := fun h => hQ (by rw [he, h, mul_zero])
   have hx := ne_zero_of_rpow_defined hq
   refine ⟨h1, h3, hv, ?_⟩
@@ -105,6 +104,6 @@ theorem rubi01_02_04_01Rule008PowerOfXPowerSumRewritingCorrectedAtEveryRealOrder
   refine ⟨⟨.inl hx, ⟨h1, h2⟩, .inl hv⟩, ⟨⟨⟨⟨hq, hn⟩, hr⟩, hp⟩, ⟨.inl hx, ⟨h1, h2⟩, .inl hv⟩, hd⟩, ?_, ?_⟩
   · rw [show Q x ^ p = S * (|x| ^ (p*q) * |a + b*x^(n + -1*q) + c*x^(2*(n + -1*q))| ^ p) from hs]
     rw [mul_assoc, mul_inv_cancel₀ hd, mul_one]
-  · rw [show Q x ^ p = S * (|x| ^ (p*q) * |a + b*x^(n + -1*q) + c*x^(2*(n + -1*q))| ^ p) from hs] <;> ring
+  · rw [show Q x ^ p = S * (|x| ^ (p*q) * |a + b*x^(n + -1*q) + c*x^(2*(n + -1*q))| ^ p) from hs]
 
 end OSR.Rubi

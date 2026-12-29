@@ -57,6 +57,7 @@ theorem rubi01_02_04_04Rule017XPowerTimesBinomialTimesPowerOfXPowerSumRewritingC
   refine ⟨⟨⟨⟨hm, hAB⟩, .inl hx⟩, ⟨h1, h2⟩, .inl hv⟩, ⟨⟨⟨⟨hq, hn⟩, hr⟩, hp⟩, ⟨.inl hx, ⟨h1, h2⟩, .inl hv⟩, hd⟩, ?_, ?_⟩
   · rw [show Q x ^ p = S * (|x| ^ (j*p) * |a + b*x^(k + -1*j) + c*x^(2*(k + -1*j))| ^ p) from hs]
     rw [mul_assoc, mul_inv_cancel₀ hd, mul_one]
-  · rw [show Q x ^ p = S * (|x| ^ (j*p) * |a + b*x^(k + -1*j) + c*x^(2*(k + -1*j))| ^ p) from hs] <;> ring
+  · rw [show Q x ^ p = S * (|x| ^ (j*p) * |a + b*x^(k + -1*j) + c*x^(2*(k + -1*j))| ^ p) from hs]
+    ring
 
 end OSR.Rubi

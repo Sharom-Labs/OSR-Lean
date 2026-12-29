@@ -55,6 +55,7 @@ theorem rubi01_02_04_02Rule020XPowerTimesPowerOfXPowerSumRewritingCorrectedAtEve
   refine ⟨⟨⟨hm, .inl hx⟩, ⟨h1, h2⟩, .inl hv⟩, ⟨⟨⟨⟨hq, hn⟩, hr⟩, hp⟩, ⟨.inl hx, ⟨h1, h2⟩, .inl hv⟩, hd⟩, ?_, ?_⟩
   · rw [show Q x ^ p = S * (|x| ^ (p*q) * |a + b*x^(n + -1*q) + c*x^(2*(n + -1*q))| ^ p) from hs]
     rw [mul_assoc, mul_inv_cancel₀ hd, mul_one]
-  · rw [show Q x ^ p = S * (|x| ^ (p*q) * |a + b*x^(n + -1*q) + c*x^(2*(n + -1*q))| ^ p) from hs] <;> ring
+  · rw [show Q x ^ p = S * (|x| ^ (p*q) * |a + b*x^(n + -1*q) + c*x^(2*(n + -1*q))| ^ p) from hs]
+    ring
 
 end OSR.Rubi
