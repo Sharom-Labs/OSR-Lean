@@ -7209,6 +7209,7 @@
 =7208	strengthened: When the determinant is zero, the square-root quotient is locally constant throughout the source domain. Factor the original weight outside the integral. The nonzero-determinant case uses a separate result.
 =7209	strengthened: The substitution y = 1/x absorbs the inverse square of x in the Jacobian. The domain of the source already implies f x is nonzero, and no matching equation is needed on this exponent chart.
 =7210	strengthened: An identically zero radicand in the matched product gives the zero primitive on the source domain.
+=7211	range: restore the release selection tests without changing the integrand, the result, or the residual. A repeated quadratic leaves the source regular but makes the written residual undefined.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25460,3 +25461,7 @@ integration.rubi07_02_04Rule015XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinea
 integration.rubi07_02_04Rule016XPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionByReciprocalAtMinusTwo	=7209
 integration.rubi07_02_04Rule015XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccoshReductionAtZeroRadicand	=7210
 integration.rubi07_02_04Rule016XPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionAtZeroRadicand	=7210
+integration.rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionAsPrinted	=7211
+integration.rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted	=7211
+integration.rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionAsPrinted	=7211
+integration.rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionAsPrinted	=7211
