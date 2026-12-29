@@ -99,12 +99,12 @@ class DirectedSampling(unittest.TestCase):
         self.assertFalse(all(holds(c, {'a': 1, 'b': 2}, True, {}) for c in d['conditions']))
 
     def test_written_rational_identity_does_not_certify_exported_total_identity(self):
-        from range_statements import Unsupported
         x = ('var', 'x')
         rx = ('app2', 'div', x, x)
-        self.assertTrue(predicate('audit#RationalIdentity', 'x', [rx, ('int', 1)], [], {}, True, {}))
-        with self.assertRaises(Unsupported):
-            predicate('osr1#identity', 'x', [rx, ('int', 1)], [], {}, True, {})
+        for real in (True, False):
+            for name, expected in [('audit#RationalIdentity', True), ('osr1#agree', True), ('osr1#identity', False)]:
+                with self.subTest(domain=real, predicate=name):
+                    self.assertEqual(predicate(name, 'x', [rx, ('int', 1)], [], {}, real, {}), expected)
         self.assertFalse(predicate('audit#RationalIdentity', 'x', [rx, x], [], {}, True, {}))
         self.assertFalse(predicate('audit#RationalConstant', 'x',
             [('app2', 'div', x, ('int', 0))], [], {}, True, {}))

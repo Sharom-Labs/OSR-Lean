@@ -262,6 +262,7 @@ def main():
     p.add_argument('--resume-budget', action='store_true',
                    help='resume the same pool after its most recent budget exhaustion')
     p.add_argument('--family-file', type=Path)
+    p.add_argument('--focus', type=Path, help='only unevaluable domains in this newer coverage table')
     p.add_argument('--below-samples', type=int, metavar='N',
                    help='skip baseline rows with at least N comparable samples')
     p.add_argument('--weak-only', action='store_true', help='prioritize baseline rows with no evaluation')
@@ -272,6 +273,11 @@ def main():
     families, _, records = inventory(a.export, a.overlay, a.layout)
     with a.previous.open(newline='') as f:
         prev = {(r['original rule'], r['domain']): r for r in csv.DictReader(f, delimiter='\t')}
+    focus = None
+    if a.focus is not None:
+        with a.focus.open(newline='') as f:
+            focus = {(r['original rule'], r['domain']) for r in csv.DictReader(f, delimiter='\t')
+                     if r['verdict'] == UNKNOWN}
     special = load_special_cases()
     store, printed = Store(a.store, a.export, a.overlay), Printed()
     if a.shard:
@@ -282,6 +288,8 @@ def main():
     outcomes, handled = Counter(), 0
     for g in families:
         for domain in ('real', 'complex'):
+            if focus is not None and (g.name, domain) not in focus:
+                continue
             if a.weak_only and prev.get((g.name, domain), {}).get('verdict') != UNKNOWN:
                 continue
             if old := prev.get((g.name, domain)):

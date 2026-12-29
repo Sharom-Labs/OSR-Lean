@@ -346,6 +346,28 @@ def countable_fibres(e, x, env, real):
     return False
 
 
+def has_polynomial_pole(e, x, env, real):
+    """Find a denominator forced to vanish, without relying on a near-zero probe."""
+    if e[:2] == ('app2', 'div'):
+        den = e[3]
+    elif e[0] == 'pow' and e[2][0] == 'int' and e[2][1] < 0:
+        den = e[1]
+    else:
+        den = None
+    if den is not None:
+        p = polynomial(den, x, env, real)
+        if p is not None:
+            while len(p) > 1 and p[-1] == 0:
+                p.pop()
+            # A nonconstant complex polynomial, or an odd-degree real one,
+            # has a root. The strict inverse is undefined at that root even
+            # when the surrounding rational expression cancels the factor.
+            if p == [0] or (len(p) > 1 and not near(p[-1]) and (not real or len(p) % 2 == 0)):
+                return True
+    children = {'app1': e[2:], 'app2': e[2:], 'pow': e[1:]}.get(e[0], ())
+    return any(has_polynomial_pole(t, x, env, real) for t in children)
+
+
 def global_probes(real):
     values = [mp.mpf(n) / d for n, d in ((0, 1), (1, 2), (-1, 2), (2, 1))]
     if not real:
@@ -353,7 +375,7 @@ def global_probes(real):
     return values
 
 
-def predicate(name, x, bodies, args, env, real, fs):
+def predicate(name, x, bodies, args, env, real, fs, *, check_totality=True):
     if name == 'osr1#off_cut_complex' and real:
         return True
     bodies = [inst(e, fs, total_vars={x}) for e in bodies]
@@ -371,7 +393,7 @@ def predicate(name, x, bodies, args, env, real, fs):
             if name == 'audit#RationalConstant':
                 return predicate('osr1#constant', x, bodies, (), env, real, {})
             try:
-                return predicate('osr1#identity', x, bodies, (), env, real, {})
+                return predicate('osr1#identity', x, bodies, (), env, real, {}, check_totality=False)
             except Unsupported:
                 raise Unsupported('written EqQ not resolved by rational identities or total formulas') from None
         if other:
@@ -425,6 +447,18 @@ def predicate(name, x, bodies, args, env, real, fs):
             return True
         if all(p is not None for p in polys):
             return all(near(c, d) for c, d in zip_longest(*polys, fillvalue=0))
+        if name == 'osr1#identity' and check_totality and any(has_polynomial_pole(e, x, env, real) for e in bodies):
+            return False
+        if name == 'osr1#agree':
+            try:
+                (p, q), (r, s) = [rational_quotient(e, x, env, real) for e in bodies]
+                return all(near(u, v) for u, v in zip_longest(multiply_polynomials(p, s),
+                           multiply_polynomials(r, q), fillvalue=0))
+            except NoValue:
+                # An identically zero divisor leaves no common domain.
+                return True
+            except Unsupported:
+                pass
         # One unequal pair refutes identity and agreement, without needing
         # either formula to be polynomial. For rewrites the source must have
         # an open neighborhood, which a polynomial source supplies.
