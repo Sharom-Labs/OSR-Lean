@@ -26,7 +26,7 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-private theorem Section06_07_08.weightDefined {E : HeadInterpretation ℂ} {r : ℂ}
+private theorem Section06_07_08.weight_defined {E : HeadInterpretation ℂ} {r : ℂ}
     (hr : ∃ z : ℤ, r = z) (u : ℂ)
     (hu : (FieldInterpretation.complex.withHeadInterpretation E).lnDefined u) :
     (PowerExtension.complexWithHeads E).powDefined u r := by
@@ -60,7 +60,7 @@ theorem rubi06_07_08Rule013PowerOfSinhOfLinearInLogOfXPowerSubstitutionAtIntegra
     (fun _ h => h) (by decide) fun _ _ hv hl => .pow
     (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide)))
       (.app2 _ (.var (hv _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide)
-  apply Section06_07_08.weightDefined
+  apply Section06_07_08.weight_defined
   have hi := exists_int_eq_of_int_condition (hc _ (List.mem_append_right _ (List.mem_singleton_self _)))
   change ∃ z : ℤ, evalWithPowers _ _ env (.app2 .mul (.int 1) (inverseVar "n")) = z at hi
   simpa only [evalWithPowers_mul, evalWithPowers_int, evalWithPowers_add, evalWithPowers_inv K,
@@ -93,7 +93,7 @@ theorem rubi06_07_08Rule014PowerOfCoshOfLinearInLogOfXPowerSubstitutionAtIntegra
     (fun _ h => h) (by decide) fun _ _ hv hl => .pow
     (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide)))
       (.app2 _ (.var (hv _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide)
-  apply Section06_07_08.weightDefined
+  apply Section06_07_08.weight_defined
   have hi := exists_int_eq_of_int_condition (hc _ (List.mem_append_right _ (List.mem_singleton_self _)))
   change ∃ z : ℤ, evalWithPowers _ _ env (.app2 .mul (.int 1) (inverseVar "n")) = z at hi
   simpa only [evalWithPowers_mul, evalWithPowers_int, evalWithPowers_add, evalWithPowers_inv K,
@@ -127,7 +127,7 @@ theorem rubi06_07_08Rule025XPowerTimesPowerOfSinhOfLinearInLogOfXPowerSubstituti
     (fun _ h => h.2) (by decide) fun _ _ hv hl => .pow
     (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide)))
       (.app2 _ (.var (hv _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide)
-  apply Section06_07_08.weightDefined
+  apply Section06_07_08.weight_defined
   have hi := exists_int_eq_of_int_condition (hc _ (List.mem_append_right _ (List.mem_singleton_self _)))
   change ∃ z : ℤ, evalWithPowers _ _ env (.app2 .mul (.app2 .add (.var "m") (.int 1)) (inverseVar "n")) = z at hi
   simpa only [evalWithPowers_mul, evalWithPowers_int, evalWithPowers_add, evalWithPowers_inv K,
@@ -161,7 +161,7 @@ theorem rubi06_07_08Rule026XPowerTimesPowerOfCoshOfLinearInLogOfXPowerSubstituti
     (fun _ h => h.2) (by decide) fun _ _ hv hl => .pow
     (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide)))
       (.app2 _ (.var (hv _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide)
-  apply Section06_07_08.weightDefined
+  apply Section06_07_08.weight_defined
   have hi := exists_int_eq_of_int_condition (hc _ (List.mem_append_right _ (List.mem_singleton_self _)))
   change ∃ z : ℤ, evalWithPowers _ _ env (.app2 .mul (.app2 .add (.var "m") (.int 1)) (inverseVar "n")) = z at hi
   simpa only [evalWithPowers_mul, evalWithPowers_int, evalWithPowers_add, evalWithPowers_inv K,
@@ -194,7 +194,7 @@ theorem rubi06_07_08Rule033PowerOfTanhOfLinearInLogOfXPowerSubstitutionAtIntegra
     (fun _ h => h) (by decide) fun _ _ hv hl => .pow
     (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide)))
       (.app2 _ (.var (hv _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide)
-  apply Section06_07_08.weightDefined
+  apply Section06_07_08.weight_defined
   have hi := exists_int_eq_of_int_condition (hc _ (List.mem_append_right _ (List.mem_singleton_self _)))
   change ∃ z : ℤ, evalWithPowers _ _ env (.app2 .mul (.int 1) (inverseVar "n")) = z at hi
   simpa only [evalWithPowers_mul, evalWithPowers_int, evalWithPowers_add, evalWithPowers_inv K,
@@ -227,7 +227,7 @@ theorem rubi06_07_08Rule034PowerOfCothOfLinearInLogOfXPowerSubstitutionAtIntegra
     (fun _ h => h) (by decide) fun _ _ hv hl => .pow
     (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide)))
       (.app2 _ (.var (hv _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide)
-  apply Section06_07_08.weightDefined
+  apply Section06_07_08.weight_defined
   have hi := exists_int_eq_of_int_condition (hc _ (List.mem_append_right _ (List.mem_singleton_self _)))
   change ∃ z : ℤ, evalWithPowers _ _ env (.app2 .mul (.int 1) (inverseVar "n")) = z at hi
   simpa only [evalWithPowers_mul, evalWithPowers_int, evalWithPowers_add, evalWithPowers_inv K,
@@ -261,7 +261,7 @@ theorem rubi06_07_08Rule037XPowerTimesPowerOfTanhOfLinearInLogOfXPowerSubstituti
     (fun _ h => h.2) (by decide) fun _ _ hv hl => .pow
     (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide)))
       (.app2 _ (.var (hv _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide)
-  apply Section06_07_08.weightDefined
+  apply Section06_07_08.weight_defined
   have hi := exists_int_eq_of_int_condition (hc _ (List.mem_append_right _ (List.mem_singleton_self _)))
   change ∃ z : ℤ, evalWithPowers _ _ env (.app2 .mul (.app2 .add (.var "m") (.int 1)) (inverseVar "n")) = z at hi
   simpa only [evalWithPowers_mul, evalWithPowers_int, evalWithPowers_add, evalWithPowers_inv K,
@@ -295,7 +295,7 @@ theorem rubi06_07_08Rule038XPowerTimesPowerOfCothOfLinearInLogOfXPowerSubstituti
     (fun _ h => h.2) (by decide) fun _ _ hv hl => .pow
     (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide)))
       (.app2 _ (.var (hv _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide)
-  apply Section06_07_08.weightDefined
+  apply Section06_07_08.weight_defined
   have hi := exists_int_eq_of_int_condition (hc _ (List.mem_append_right _ (List.mem_singleton_self _)))
   change ∃ z : ℤ, evalWithPowers _ _ env (.app2 .mul (.app2 .add (.var "m") (.int 1)) (inverseVar "n")) = z at hi
   simpa only [evalWithPowers_mul, evalWithPowers_int, evalWithPowers_add, evalWithPowers_inv K,
@@ -328,7 +328,7 @@ theorem rubi06_07_08Rule043PowerOfSechOfLinearInLogOfXPowerSubstitutionAtIntegra
     (fun _ h => h) (by decide) fun _ _ hv hl => .pow
     (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide)))
       (.app2 _ (.var (hv _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide)
-  apply Section06_07_08.weightDefined
+  apply Section06_07_08.weight_defined
   have hi := exists_int_eq_of_int_condition (hc _ (List.mem_append_right _ (List.mem_singleton_self _)))
   change ∃ z : ℤ, evalWithPowers _ _ env (.app2 .mul (.int 1) (inverseVar "n")) = z at hi
   simpa only [evalWithPowers_mul, evalWithPowers_int, evalWithPowers_add, evalWithPowers_inv K,
@@ -361,7 +361,7 @@ theorem rubi06_07_08Rule044PowerOfCschOfLinearInLogOfXPowerSubstitutionAtIntegra
     (fun _ h => h) (by decide) fun _ _ hv hl => .pow
     (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide)))
       (.app2 _ (.var (hv _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide)
-  apply Section06_07_08.weightDefined
+  apply Section06_07_08.weight_defined
   have hi := exists_int_eq_of_int_condition (hc _ (List.mem_append_right _ (List.mem_singleton_self _)))
   change ∃ z : ℤ, evalWithPowers _ _ env (.app2 .mul (.int 1) (inverseVar "n")) = z at hi
   simpa only [evalWithPowers_mul, evalWithPowers_int, evalWithPowers_add, evalWithPowers_inv K,
@@ -395,7 +395,7 @@ theorem rubi06_07_08Rule049XPowerTimesPowerOfSechOfLinearInLogOfXPowerSubstituti
     (fun _ h => h.2) (by decide) fun _ _ hv hl => .pow
     (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide)))
       (.app2 _ (.var (hv _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide)
-  apply Section06_07_08.weightDefined
+  apply Section06_07_08.weight_defined
   have hi := exists_int_eq_of_int_condition (hc _ (List.mem_append_right _ (List.mem_singleton_self _)))
   change ∃ z : ℤ, evalWithPowers _ _ env (.app2 .mul (.app2 .add (.var "m") (.int 1)) (inverseVar "n")) = z at hi
   simpa only [evalWithPowers_mul, evalWithPowers_int, evalWithPowers_add, evalWithPowers_inv K,
@@ -429,7 +429,7 @@ theorem rubi06_07_08Rule050XPowerTimesPowerOfCschOfLinearInLogOfXPowerSubstituti
     (fun _ h => h.2) (by decide) fun _ _ hv hl => .pow
     (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide)))
       (.app2 _ (.var (hv _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide)
-  apply Section06_07_08.weightDefined
+  apply Section06_07_08.weight_defined
   have hi := exists_int_eq_of_int_condition (hc _ (List.mem_append_right _ (List.mem_singleton_self _)))
   change ∃ z : ℤ, evalWithPowers _ _ env (.app2 .mul (.app2 .add (.var "m") (.int 1)) (inverseVar "n")) = z at hi
   simpa only [evalWithPowers_mul, evalWithPowers_int, evalWithPowers_add, evalWithPowers_inv K,
