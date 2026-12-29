@@ -63,7 +63,7 @@ private theorem real_positive_factors_leave_point (E : HeadInterpretation ℝ) :
     ⟨.inl hd0, ht.mono fun _ h => h.2.2.1⟩, ⟨.inl hd0, .inl he⟩, ht.mono fun _ h => h.2.2.2⟩
 
 theorem rubi01_02_01_02Version4_16Rule051LinearPowerTimesQuadraticBinomialPowerRewritingOnWrittenPositiveFactors_holds_real :
-    rubi01_02_01_02Version4_16Rule051LinearPowerTimesQuadraticBinomialPowerRewritingOnWrittenPositiveFactors.HoldsOffAllCutsWithHeads rubi01_02_01_02Version4_16Rule051LinearPowerTimesQuadraticBinomialPowerRewritingOnWrittenPositiveFactors.heads .real := by
+    rubi01_02_01_02Version4_16Rule051LinearPowerTimesQuadraticBinomialPowerRewritingOnWrittenPositiveFactors.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule051LinearPowerTimesQuadraticBinomialPowerRewritingOnWrittenPositiveFactors.heads .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule051LinearPowerTimesQuadraticBinomialPowerRewritingOnWrittenPositiveFactors.heads, rubi01_02_01_02Version4_16Rule051LinearPowerTimesQuadraticBinomialPowerRewriting.heads],
     fun E _ => ⟨real_positive_factors_leave_point E, ?_⟩⟩
   simp only [CalculusRule.HoldsAwayFromExcludedPointsWithPowers, CalculusRule.HoldsForIntegrandWithPowers,
