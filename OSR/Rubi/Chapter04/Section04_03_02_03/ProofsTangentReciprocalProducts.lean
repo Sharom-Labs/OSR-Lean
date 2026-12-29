@@ -51,13 +51,13 @@ private theorem rubi04_03_02_03Rule002CotPowerTimesTwoPowersOfLinearInTanRewriti
   have z1 : ∀ x, I.sin (e + f * x) ≠ 0 → I.cos (e + f * x) ≠ 0 → I.fn .cot (e + f * x) ≠ 0 := by
     intro x s0 c0
     simp [fc.cot_eq, *]
-  have e1 : ∀ x, I.sin (e + f * x) ≠ 0 → I.cos (e + f * x) ≠ 0 → 
+  have e1 : ∀ x, I.sin (e + f * x) ≠ 0 → I.cos (e + f * x) ≠ 0 →
       b + a * I.fn .cot (e + f * x) = (a + b * I.tan (e + f * x)) * I.fn .cot (e + f * x) := by
     intro x s0 c0
     simp only [fc.tan_eq, fc.cot_eq]
     field_simp
     ring
-  have e2 : ∀ x, I.sin (e + f * x) ≠ 0 → I.cos (e + f * x) ≠ 0 → 
+  have e2 : ∀ x, I.sin (e + f * x) ≠ 0 → I.cos (e + f * x) ≠ 0 →
       d + c * I.fn .cot (e + f * x) = (c + d * I.tan (e + f * x)) * I.fn .cot (e + f * x) := by
     intro x s0 c0
     simp only [fc.tan_eq, fc.cot_eq]
@@ -137,13 +137,13 @@ private theorem rubi04_03_02_03Rule003TanPowerTimesTwoPowersOfLinearInCotRewriti
   have z1 : ∀ x, I.sin (e + f * x) ≠ 0 → I.cos (e + f * x) ≠ 0 → I.tan (e + f * x) ≠ 0 := by
     intro x s0 c0
     simp [fc.tan_eq, *]
-  have e1 : ∀ x, I.sin (e + f * x) ≠ 0 → I.cos (e + f * x) ≠ 0 → 
+  have e1 : ∀ x, I.sin (e + f * x) ≠ 0 → I.cos (e + f * x) ≠ 0 →
       b + a * I.tan (e + f * x) = (a + b * I.fn .cot (e + f * x)) * I.tan (e + f * x) := by
     intro x s0 c0
     simp only [fc.tan_eq, fc.cot_eq]
     field_simp
     ring
-  have e2 : ∀ x, I.sin (e + f * x) ≠ 0 → I.cos (e + f * x) ≠ 0 → 
+  have e2 : ∀ x, I.sin (e + f * x) ≠ 0 → I.cos (e + f * x) ≠ 0 →
       d + c * I.tan (e + f * x) = (c + d * I.fn .cot (e + f * x)) * I.tan (e + f * x) := by
     intro x s0 c0
     simp only [fc.tan_eq, fc.cot_eq]
@@ -222,7 +222,7 @@ private theorem rubi04_03_02_03Rule006TanPowerTimesPowerOfLinearInTanTimesPowerO
   have z1 : ∀ x, I.sin (e + f * x) ≠ 0 → I.cos (e + f * x) ≠ 0 → I.fn .cot (e + f * x) ≠ 0 := by
     intro x s0 c0
     simp [fc.cot_eq, *]
-  have e1 : ∀ x, I.sin (e + f * x) ≠ 0 → I.cos (e + f * x) ≠ 0 → 
+  have e1 : ∀ x, I.sin (e + f * x) ≠ 0 → I.cos (e + f * x) ≠ 0 →
       b + a * I.fn .cot (e + f * x) = (a + b * I.tan (e + f * x)) * I.fn .cot (e + f * x) := by
     intro x s0 c0
     simp only [fc.tan_eq, fc.cot_eq]

@@ -42,13 +42,13 @@ private theorem rubi04_05_02_01Rule045PowerOfLinearInSecTimesPowerOfOneOverSecRe
   have z1 : ∀ x, I.cos (e + f * x) ≠ 0 → I.cos (e + f * x) ≠ 0 := by
     intro x c0
     exact c0
-  have e1 : ∀ x, I.cos (e + f * x) ≠ 0 → 
+  have e1 : ∀ x, I.cos (e + f * x) ≠ 0 →
       b + a * I.cos (e + f * x) = (a + b * I.fn .sec (e + f * x)) * I.cos (e + f * x) := by
     intro x c0
     simp only [fc.sec_eq]
     field_simp
     ring
-  have e2 : ∀ x, I.cos (e + f * x) ≠ 0 → 
+  have e2 : ∀ x, I.cos (e + f * x) ≠ 0 →
       d * I.cos (e + f * x) = d * (I.fn .sec (e + f * x))⁻¹ := by
     intro x c0
     simp only [fc.sec_eq]
@@ -115,13 +115,13 @@ private theorem rubi04_05_02_01Rule046PowerOfLinearInCscTimesPowerOfOneOverCscRe
   have z2 : ∀ x, I.sin (e + f * x) ≠ 0 → I.sin (e + f * x) ≠ 0 := by
     intro x s0
     exact s0
-  have e1 : ∀ x, I.sin (e + f * x) ≠ 0 → 
+  have e1 : ∀ x, I.sin (e + f * x) ≠ 0 →
       b + a * I.sin (e + f * x) = (a + b * I.fn .csc (e + f * x)) * I.sin (e + f * x) := by
     intro x s0
     simp only [fc.csc_eq]
     field_simp
     ring
-  have e2 : ∀ x, I.sin (e + f * x) ≠ 0 → 
+  have e2 : ∀ x, I.sin (e + f * x) ≠ 0 →
       d * I.sin (e + f * x) = d * (I.fn .csc (e + f * x))⁻¹ := by
     intro x s0
     simp only [fc.csc_eq]
