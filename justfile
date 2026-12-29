@@ -88,6 +88,7 @@ work out="generated/work":
 # Check that a change touches only units its author has claimed:
 # `just scope HANDLE [BASE]` on the branch to check.
 scope handle base="sharom/main":
+	@git rev-parse --verify --quiet "{{base}}^{commit}" >/dev/null || { echo "scope: no revision {{base}}; run git branch -r, then just scope {{handle}} origin/main (or your main ref)" >&2; exit 2; }
 	git diff --name-status {{base}}...HEAD | python3 scripts/work/claims.py scope {{handle}} - --base {{base}}
 
 # Check your change while you work and before you hand it in: builds only the modules that you

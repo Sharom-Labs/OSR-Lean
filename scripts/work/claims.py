@@ -329,7 +329,7 @@ def variant_problems(texts: dict[str, tuple[str, str]], held_units: set[str]) ->
         for line in added:
             rid, _, note = line.partition("\t")
             if rid not in new:
-                problems.append(f"{NOTES_PATH}: {rid[:80]!r} is not a variant this change adds")
+                problems.append(f"{NOTES_PATH}: {rid!r} is not a variant this change adds")
             elif not re.fullmatch(r"(strengthened|corrected): [^\x00-\x1f\x7f]+", note):
                 problems.append(f"{NOTES_PATH}: the note of {rid} must be one text starting "
                                 f"`strengthened:` or `corrected:`")
@@ -391,6 +391,10 @@ def cmd_scope(args) -> int:
     for p in problems:
         print(p)
     print("in scope" if not problems else f"{len(problems)} change(s) out of scope")
+    if problems:
+        print("See CONTRIBUTING.md (Claim a unit and Worked example). After fixing the listed "
+              "files, commit the changes and rerun `just scope HANDLE origin/main`. "
+              "A local trial without a claim does not need this check.")
     return 1 if problems else 0
 
 
