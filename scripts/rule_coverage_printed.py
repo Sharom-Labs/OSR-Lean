@@ -1,4 +1,6 @@
 """Independent checks against the vendored formula, not an OSR variant's RHS."""
+from dataclasses import replace
+from fractions import Fraction
 from functools import lru_cache
 
 import mpmath as mp
@@ -10,6 +12,26 @@ from range_statements import ROOT, Unsupported
 from rule_coverage_selectors import numerical_inputs
 from rule_coverage_terms import remap, rename
 from status_inventory import parse_legacy
+
+
+# Structural readings that parameterize the written expression or evaluate a
+# value-preserving program. A free factor or integer quotient witness is not
+# the program's actual result, and a dropped global test isn't a certificate.
+STRUCTURAL = ('shape: ', 'polynomial in a power: ', 'replacement: ', 'sum: ', 'unevaluated integral: ')
+
+
+def numerical_translation(src):
+    try:
+        return rubi.translate(*src, v2=True, numerical_checks=True)
+    except rubi.Unsupported as direct:
+        try:
+            d = rubi.translate(*src, v2=True, shapes=True, numerical_checks=True)
+        except rubi.Unsupported:
+            raise direct from None
+        unsafe = next((note for note in d['shapes'] if not note.startswith(STRUCTURAL)), None)
+        if unsafe is not None:
+            raise rubi.Unsupported(direct.what, f'{direct.detail}; structural reading unavailable: {unsafe}') from None
+        return d
 
 
 class Printed:
@@ -25,13 +47,13 @@ class Printed:
     @lru_cache(256)
     def statement_at(self, path, n, release, allow_selectors=False):
         src = self.lists[release][path, n][1:]
-        # Use the direct v2 reading only. A fallback with altered conditions
-        # or a rewritten result is useful in OSR, but isn't the printed test.
+        # No rule-specific correction or extra condition from Lean is used.
+        # Only the numerical audit may validate totality on concrete samples.
         relaxed = []
         if allow_selectors:
             src, relaxed = numerical_inputs(src)
         try:
-            d = rubi.translate(*src, v2=True)
+            d = numerical_translation(src) if allow_selectors else rubi.translate(*src, v2=True)
         except rubi.Unsupported as exc:
             detail = f': {exc.detail}' if exc.detail else ''
             raise Unsupported(f'printed formula: {exc}{detail}') from exc
@@ -70,12 +92,48 @@ def serial(z):
     return [mp.nstr(mp.re(z), mp.mp.dps), mp.nstr(mp.im(z), mp.mp.dps)] if mp.im(z) else scalar(mp.re(z))
 
 
+def rational_argument(e, params):
+    """Evaluate a substituted rational argument exactly, before truncating it."""
+    try:
+        if e[0] == 'int':
+            return Fraction(e[1])
+        if e[0] == 'var':
+            return Fraction(params[e[1]])
+        if e[0] == 'app1' and e[1] == 'neg':
+            return -rational_argument(e[2], params)
+        if e[0] == 'app2' and e[1] in ('add', 'sub', 'mul', 'div'):
+            a, b = (rational_argument(t, params) for t in e[2:])
+            match e[1]:
+                case 'add': return a + b
+                case 'sub': return a - b
+                case 'mul': return a * b
+                case 'div': return a / b
+        if e[0] == 'pow':
+            a, b = (rational_argument(t, params) for t in e[1:])
+            if b.denominator == 1 and abs(b) <= 32:
+                return a ** int(b)
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        pass
+    raise Unsupported(f'cannot determine the written IntPart/FracPart of {e!r} as a rational number')
+
+
+def bind_integer_parts(d, sample):
+    """Use Rubi's split for concrete rational orders, not an arbitrary integer witness."""
+    if not d.get('integer_parts'):
+        return sample
+    fs = dict(sample.functions)
+    for name, expr in d['integer_parts']:
+        fs[name] = int(rational_argument(expr, sample.params))
+    return replace(sample, functions=fs)
+
+
 def replay(printed, src, sample, real):
     """Replay a local OSR lead in the actual RHS, with independent residual jets."""
     env_fs, t = rebase(src, printed, sample, real)
     env, fs = env_fs
     params, functions = symbols(printed)
-    missing = set(params) - env.keys() | (set(functions) - fs.keys())
+    functions = set(functions) - {k for k, _ in printed.get('integer_parts', ())}
+    missing = set(params) - env.keys() | (functions - fs.keys())
     if missing:
         raise Unsupported(f'missing parameter correspondence: {", ".join(sorted(missing))}')
     ps = {p: serial(env[p]) for p in params}
@@ -86,7 +144,7 @@ def replay(printed, src, sample, real):
         # anchor values. Otherwise variable coefficients of different
         # primitives can cancel each other in every trial.
         holes = {h: str(int(i == j)) for j, (h, _) in enumerate(d['integrals'], 1)}
-        s = Sample(ps, fs, serial(t), holes)
+        s = bind_integer_parts(d, Sample(ps, fs, serial(t), holes))
         if failed := state(d, s, real):
             return 'excluded by printed tests', sorted(failed), s
         k, evidence = local(d, s, real, check_continuity=True)

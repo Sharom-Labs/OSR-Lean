@@ -9,6 +9,7 @@ from range_sampling import Sample
 from range_values import Function
 from report_resampled_coverage import NOT_FOUND, ORIGINAL, UNKNOWN, revised
 from resample_rule_coverage import new_result
+from rule_coverage_printed import bind_integer_parts, numerical_translation
 from rule_coverage_samples import Projection, assignment, chart_points, chosen_controls, concrete
 from rule_coverage_terms import Compiled
 from test_rule_coverage import app, fn, omi, omv
@@ -79,6 +80,18 @@ class DirectedSampling(unittest.TestCase):
         origin = ('t', ('app2', 'mul', ('var', 'b'), ('app2', 'mul', ('var', 't'), ('var', 'd'))))
         self.assertTrue(c.covers(origin, {None: {'b', 'd'}, 'b': 2, 'd': 3}, {}, True, 1))
         self.assertFalse(c.covers(origin, {None: {'b', 'd'}, 'b': 2, 'd': 4}, {}, True, 1))
+
+    def test_global_check_accepts_a_concrete_total_sample_not_an_arbitrary_function(self):
+        d = numerical_translation(('Int[u_, x_symbol]', '{EqQ[u, x]}', 'Int[x, x]'))
+        c, = d['conditions']
+        self.assertTrue(holds(c, {}, True, {'u': Function('x', ('var', 'x'))}))
+        self.assertFalse(holds(c, {}, True, {'u': 2}))
+
+    def test_printed_split_is_recomputed_without_rounding_to_an_integer(self):
+        order = ('app2', 'mul', ('int', -1), ('var', 'p'))
+        sample = Sample({'p': '1.9999999999999999999999999999999999999999999'}, {'k': -2}, '1')
+        actual = bind_integer_parts({'integer_parts': [('k', order)]}, sample)
+        self.assertEqual(actual.functions['k'], -1)
 
     def test_finite_search_does_not_claim_original_coverage(self):
         old = dict(verdict=UNKNOWN, reason='old budget', witness='')

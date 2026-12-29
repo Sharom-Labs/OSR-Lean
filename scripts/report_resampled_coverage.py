@@ -47,6 +47,8 @@ def revised(row, result):
         row.update(verdict=UNKNOWN, witness=json.dumps(result['leads'][0]['sample'], separators=(',', ':')),
                    reason=f"{len(result['leads'])} candidate(s) outside the certified union replayed at 120 digits; "
                           f'analytic disposition required. {why}')
+        if any(a.get('selectors') for a in result['leads']):
+            row['reason'] += ' Rubi may not use this rule at a candidate with an omitted selector.'
     elif row['witness'] and row['verdict'] == UNKNOWN:
         row['reason'] += f'; prior witness still needs a disposition. Directed scan: {why}'
     elif row['comparable samples']:
@@ -99,8 +101,9 @@ def main():
                                             source='prior audit', evidence=baseline['witness'])) + '\n')
             if result:
                 for lead in result['leads']:
+                    qualification = ('Rubi may not use this rule at this sample' if lead.get('selectors') else '')
                     leads.write(json.dumps(dict(rule=k, domain=d, section=baseline['section'],
-                                                source='directed scan', **lead)) + '\n')
+                                                source='directed scan', qualification=qualification, **lead)) + '\n')
                 emitted.add((k, d))
         if results.keys() - emitted:
             raise ValueError(f'store contains {len(results.keys() - emitted)} rows not found in the baseline')

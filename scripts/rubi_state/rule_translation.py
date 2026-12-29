@@ -20,13 +20,17 @@ from .terms import Ctx, _add, _mul, subst_term, vname
 
 def translate(pattern: str, conditions: str, result: str, v2: bool = False,
               shapes: bool = False, earlier: tuple | None = None, nonzero: bool = False,
-              readings: str = "", tests: bool = True) -> dict:
+              readings: str = "", tests: bool = True, numerical_checks: bool = False) -> dict:
     """One rule of the vendored lists -> rule data, or Unsupported.  With `v2`, the core v2
     readings (docs/core-v2.md) are used as well; with `shapes`, also those of Rubi's structural
     tests (scripts/rubi_shapes.py), and with `readings`, the rule's legacy id, those of
     scripts/rubi_readings.py.  Every rule gets the conditions of `rubi_shapes.nonzero`
     (`nonzero`, set here), and `earlier`, its `case_condition`.  (The older rules that were
-    proved without these conditions keep their stronger statements: scripts/nonzero.)"""
+    proved without these conditions keep their stronger statements: scripts/nonzero.)
+
+    `numerical_checks` defers the static totality, polynomial and rationality
+    checks to an evaluator of an actual sample; it is not for generating rules.
+    """
     P = si.parse_full_form(pattern)
     C = si.parse_full_form(conditions)
     R = si.parse_full_form(result)
@@ -153,13 +157,15 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
             raise Unsupported("Subst", "a substitution together with shared residual integrals")
         shape = "antiderivShared"
     if v2:
-        check_total(conds, x)
-        check_polynomials(conds, [res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs], x)
+        if not numerical_checks:
+            check_total(conds, x)
+            check_polynomials(conds, [res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs], x)
         for h, _ in ctx.substs:
             if fn_at(dict(ctx.holes)[h], x, shaped.functions if shaped else ()):
                 raise Unsupported("Subst", "a wildcard that may depend on x inside a substituted "
                                   "integral (RUBI's rule has no FreeQ test for it)")
-        check_rational(conds, [res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs])
+        if not numerical_checks:
+            check_rational(conds, [res] + [H for _, H in ctx.holes] + [g for _, g in ctx.substs])
     # optional wildcards, in pattern order
     optional = []
 

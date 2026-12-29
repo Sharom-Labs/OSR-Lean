@@ -15,7 +15,7 @@ from range_sampling import local, state
 from range_values import NoValue
 from report_resampled_coverage import NOT_FOUND, ORIGINAL, UNKNOWN, baseline_count
 from rule_coverage_inventory import inventory, load_special_cases, proven, unrestricted_original
-from rule_coverage_printed import Printed
+from rule_coverage_printed import Printed, bind_integer_parts
 from rule_coverage_samples import assignments_agree, chart_points, seeds
 from rule_coverage_terms import Compiled
 
@@ -26,6 +26,8 @@ DIGITS = 44
 TARGET = 20
 POINTS_PER_SEED = 8
 STORE_SCHEMA = '2'
+BUDGETS = {'first': .55, 'second': 2.5, 'refine': 3.0, 'written': 3.0}
+SEEDS = {'first': 18, 'second': 96, 'refine': 160, 'written': 160}
 
 
 def dump(obj):
@@ -94,7 +96,7 @@ def scan(d, group, domain, result, seconds, n, phase):
     real = domain == 'real'
     seen = set(result['seen'])
     observed, blocked = map(Counter, (result['observed'], result['blocked']))
-    refine = phase == 'refine'
+    refine = phase in ('refine', 'written')
     # This pass has its own deterministic candidate order. Keep the evidence
     # and deduplication keys, but do not interpret an old cursor in this pool.
     start = 0 if refine else result['cursor']
@@ -108,6 +110,7 @@ def scan(d, group, domain, result, seconds, n, phase):
                     continue
                 sample = assignments_agree(d, seed, recipes, real, seed.x)
                 try:
+                    sample = bind_integer_parts(d, sample)
                     failed = state(d, sample, real)
                 except NUMERICAL as exc:
                     blocked[str(exc)] += 1
@@ -134,7 +137,7 @@ def scan(d, group, domain, result, seconds, n, phase):
                         status, reason = trial(d, sample, group, real, full=True, check_state=False)
                         if status == 'outside':
                             with mp.workdps(120):
-                                precise = assignments_agree(d, seed, recipes, real, t)
+                                precise = bind_integer_parts(d, assignments_agree(d, seed, recipes, real, t))
                                 k2, detail = trial(d, precise, group, real, full=True)
                                 if k2 == 'outside':
                                     signature = (detail['excluded'], d['omitted_selectors'])
@@ -197,13 +200,13 @@ def main():
     p.add_argument('--overlay', type=Path)
     p.add_argument('--layout', type=Path, help='layout saved with an older export snapshot')
     p.add_argument('--shard', choices=('1/2', '2/2'))
-    p.add_argument('--pass', dest='phase', choices=('first', 'second', 'refine'), default='first')
+    p.add_argument('--pass', dest='phase', choices=tuple(BUDGETS), default='first')
     p.add_argument('--seconds', type=float)
     p.add_argument('--limit', type=int)
     p.add_argument('--family-file', type=Path)
     p.add_argument('--weak-only', action='store_true', help='prioritize baseline rows with no evaluation')
     a = p.parse_args()
-    budget = a.seconds if a.seconds is not None else {'first': .55, 'second': 2.5, 'refine': 3.0}[a.phase]
+    budget = a.seconds if a.seconds is not None else BUDGETS[a.phase]
     if not 0 < budget <= 5:
         p.error('per-domain budget must be positive and at most five seconds')
     families, _, records = inventory(a.export, a.overlay, a.layout)
@@ -229,6 +232,8 @@ def main():
                 continue
             if a.phase != 'first' and not d['passes']:
                 continue
+            if a.phase == 'written' and d['comparable'] and not d['leads']:
+                continue
             variants = [uid for uid in g.records if proven(records[uid], domain)]
             if not variants:
                 continue
@@ -245,7 +250,7 @@ def main():
                         compiled = str(exc)
                     group.append((uid, compiled))
                 scan(build_source(printed, g, records), group, domain, d, budget,
-                     {'first': 18, 'second': 96, 'refine': 160}[a.phase], a.phase)
+                     SEEDS[a.phase], a.phase)
             except NUMERICAL as exc:
                 d['status'], d['blocked'] = 'no written evaluator', {str(exc): 1}
                 d['passes'].append([a.phase, d['status'], 0, 0])
