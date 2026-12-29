@@ -9,6 +9,10 @@ import mpmath as mp
 from range_statements import Unsupported
 
 
+IRRATIONAL = '<exact-irrational-literals>'
+IRRATIONAL_LITERALS = {'sqrt(2)': lambda: mp.sqrt(2), '-sqrt(2)': lambda: -mp.sqrt(2)}
+
+
 class NoValue(Exception):
     """A supported primitive was outside its defined domain."""
 
@@ -188,6 +192,10 @@ def head(symbol, a, real):
         u, w, n = a
         require(integer(n) and mp.re(n) >= 0, 'binomial sum needs a natural order')
         return (u + w) ** int(mp.re(n))
+    if symbol == 'hypergeo0#gamma':
+        z, = a
+        require(not (integer(z) and mp.re(z) <= 0), 'Gamma pole')
+        return mp.gamma(z)
     if cd != 'rubi1':
         raise Unsupported(f'point head {symbol}')
     if name in ENTIRE:
@@ -207,6 +215,38 @@ def head(symbol, a, real):
             return mp.exp(-z) * mp.fsum(mp.factorial(k) * comb(int(-mp.re(n)), k) / z ** (k + 1)
                                         for k in range(int(-mp.re(n)) + 1))
         return z ** (n - 1) * mp.gammainc(1 - n, z)
+    if name == 'Atan2':
+        x, y = a
+        if real:
+            require(not near(x*x + y*y), 'Atan2 at the origin')
+            return mp.atan2(y, x)
+        q = x*x + y*y
+        require(slit(q), 'Atan2 radius on its square-root cut')
+        w = (x + mp.j*y) / mp.sqrt(q)
+        require(slit(w), 'Atan2 angle on its logarithm cut')
+        return -mp.j * mp.log(w)
+    if name == 'Zeta':
+        s, a0 = a
+        require(not near(s, 1) and mp.re(a0) > tol(), 'Hurwitz zeta pole or parameter outside the right half-plane')
+        return mp.zeta(s, a0)
+    if name == 'PolyGamma':
+        n, z = a
+        require(integer(n), 'PolyGamma requires an integer order')
+        m = int(mp.nint(mp.re(n)))
+        if m < 0:
+            require(z > tol() if real else slit(z), 'negative-order PolyGamma argument outside its domain')
+            if m == -1:
+                return mp.loggamma(z)
+            raise Unsupported('PolyGamma below order -1 uses the repeated primitive based at 1')
+        require(not (integer(z) and mp.re(z) <= 0), 'PolyGamma pole')
+        if m > 64:
+            raise Unsupported('PolyGamma order exceeds the numerical budget')
+        return mp.polygamma(m, z)
+    if name == 'BesselJ':
+        n, z = a
+        require(integer(n) or (z > tol() if real else slit(z)),
+                'BesselJ argument on its cut at nonintegral order')
+        return mp.besselj(int(mp.nint(mp.re(n))) if integer(n) else n, z)
     if name == 'Gamma':
         s, *zs = a
         if not zs:
@@ -319,6 +359,20 @@ def value(e, env, real, functions=None, varying=frozenset(), principal=True):
         return mp.mpf(f)
     if kind == 'head':
         actual = [ev(a) for a in args[1]]
+        if args[0].startswith('audit#'):
+            from range_conditions import structurally_rational
+            if not all(structurally_rational(a, env) for a in args[1]):
+                raise Unsupported(f'{args[0]} needs rational sample literals')
+            qs = [fraction(z) for z in actual]
+            if any(q is None for q in qs):
+                raise Unsupported(f'{args[0]} could not recover its rational arguments')
+            if args[0] == 'audit#Floor':
+                return mp.mpf(qs[0] // 1)
+            if args[0] == 'audit#Mod':
+                require(qs[1] != 0, 'Mod by zero')
+                q = qs[0] % qs[1]
+                return mp.mpf(q.numerator) / q.denominator
+            raise Unsupported(f'unknown audit operation {args[0]}')
         if args[0] in ('rubi1#Denominator', 'rubi1#Numerator'):
             from range_conditions import structurally_rational
             z, = actual
@@ -366,17 +420,12 @@ def value(e, env, real, functions=None, varying=frozenset(), principal=True):
         p, q = polys
         require(any(q), 'polynomial division by the zero polynomial')
         t, = map(ev, params)
-        quotient = [0] * max(0, len(p) - len(q) + 1)
-        # A vanishing leading coefficient can arise by cancellation, not just
-        # syntactically. Never invert one below the evaluator's tolerance.
-        if near(q[-1]):
+        from range_conditions import polynomial_division
+        qr = polynomial_division(p, q)
+        if qr is None:
             raise Unsupported(f'{sym}: leading coefficient not separated from zero')
-        for i in reversed(range(len(quotient))):
-            quotient[i] = p.pop() / q[-1]
-            for j, c in enumerate(q[:-1]):
-                p[i + j] -= quotient[i] * c
         result = 0
-        for c in reversed(quotient if sym.endswith('Quotient') else p):
+        for c in reversed(qr[sym.endswith('Remainder')]):
             result = result * t + c
         return result
     if kind == 'bind' and args[0] == 'arith1#sum':
