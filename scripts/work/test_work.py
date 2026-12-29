@@ -15,6 +15,7 @@ sys.path.insert(1, str(Path(__file__).resolve().parent.parent))
 import check_mine  # noqa: E402
 import parameters_kept  # noqa: E402
 import claims  # noqa: E402
+import condition_work  # noqa: E402
 import extra_conditions  # noqa: E402
 import fullform as ff  # noqa: E402
 import implied  # noqa: E402
@@ -387,6 +388,45 @@ def issue(n, who, title, day):
 def pr(n, who, unit, day):
     return {"number": n, "author": {"login": who}, "title": f"Proofs of {unit}", "body": "",
             "updatedAt": f"2027-01-{day:02d}T10:00:00Z", "files": []}
+
+
+class ConditionWork(unittest.TestCase):
+    def test_domain_specific_review_and_existing_claim(self):
+        def place(n, suffix):
+            name = f"rubi01Rule{n:03d}{suffix}"
+            unit = f"Chapter01.Section01_01_01_02.Proofs{n}"
+            return layout.Placement(f"integration.{name}", "1.1.1.2", "Stated", f"OSR.Rubi.{unit}", name, ())
+
+        sine, cosine = place(1, "ArcsinReduction"), place(2, "ArccosReduction")
+        places = {p.id: p for p in (sine, cosine)}
+        sec = {"num": "1.1.1.2", "path": "test", "title": "Test", "ch": 1}
+        rows = [{"s": 0, "n": n, "R": "p", "C": "p", "recs": [
+            {"id": p.rule_declaration, "R": "p", "C": "p", "tR": "holds_real", "tC": "holds_complex"}]}
+            for n, p in enumerate((sine, cosine), 1)]
+        rows[1]["a"] = [["o", 0, 4]]
+        status = {"sections": [sec], "rows": rows, "meta": {}}
+        table = {sine.id: [["*", "-", "exact", "exact", "example reason"]],
+                 cosine.id: [["added", "NeQ[a, 0]", "-", "can fail", ""],
+                             ["*", "-", "exact", "sufficient", ""]]}
+        import collections
+        source = work_lists.Rule(pattern="source", features=collections.Counter({"p:ArcCos": 1}))
+        rules = {("r", "test", n): source for n in (1, 2)}
+        with mock.patch.object(work_lists, "read_rules", return_value=rules):
+            result = work_lists.build(status, places, {}, table)
+            (item,) = result["units"][cosine.unit]["items"]
+            self.assertEqual((item["kind"], item["domain"], item["difficulty"]), ("condition", "complex", "easy"))
+            self.assertEqual(item["conditions_under_review"], ["NeQ[a, 0]"])
+            self.assertEqual(item["similar"]["theorem"], "holds_complex")
+            self.assertEqual(work_lists.good_first(result)[0]["unit"], cosine.unit)
+            self.assertIn("Rubi tests:", work_lists.md_rule(item))
+            holds = {("o:1.1.1.2:4", "R")}
+            self.assertEqual(work_lists.build(status, places, {}, table, holds)["units"], {})
+            claim_issues = [issue(1, "contributor", f"Claim {cosine.unit}", 1)]
+            accepted, _ = claims.sync({}, claim_issues, [], D(2027, 1, 1), set(), {cosine.unit})
+            self.assertIn(cosine.unit, accepted)
+            accepted, _ = claims.sync({}, claim_issues, [], D(2027, 1, 1), set(), {cosine.unit},
+                                      reserved=condition_work.reserved_units(status, places, holds))
+            self.assertEqual(accepted, {})
 
 
 class Claims(unittest.TestCase):

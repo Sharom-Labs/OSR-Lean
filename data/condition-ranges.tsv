@@ -5729,8 +5729,8 @@ integration.rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduct
 integration.rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction	all	EqQ[Multiply[Power[b, 2], c], 1]; Or[NeQ[a, 0], OffCut[Multiply[Power[b, 2], d]]]	-	-	RUBI's test is the first condition. For a = 0 the root in the result is the constant Sqrt[b^2 d]. The statement over ℂ leaves out the points where b^2 d is on the cut.
 integration.rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction	*	-	-	sufficient	
 integration.rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
-integration.rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution	all	NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The exponent n can be any number. For c = 0 the new integrand has a value although nothing is substituted, and the formula fails.
-integration.rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution	*	-	sufficient	sufficient	
+integration.rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution	all	NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The exponent n can be any number. Over ℝ, c = 0 makes the residual tangent undefined at the substituted point.
+integration.rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution	*	-	exact	sufficient	Over ℝ, at c = 0 the written substitution is arccos(0) = π/2, where its residual tangent is undefined. The proof covers every c ≠ 0 wherever the source has a value.
 integration.rubi05_05_01Rule011LinearInArcsecOverLinearReduction	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi05_05_01Rule011LinearInArcsecOverLinearReduction	all	NeQ[d, 0]; NeQ[e, 0]; Defined[Rt[Add[Multiply[-1, Power[c, 2], Power[d, 2]], Power[e, 2]], 2]]	-	-	RUBI's tests only choose between rules. For d = 0 or e = 0 the result has no value, and neither if the root in it has none.
 integration.rubi05_05_01Rule011LinearInArcsecOverLinearReduction	added	NeQ[d, 0]	has no value	has no value	
