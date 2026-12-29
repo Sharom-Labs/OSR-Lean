@@ -8284,7 +8284,7 @@ integration.rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritin
 integration.rubi01_02_03_02Rule019XPowerTimesTrinomialPowerReduction	=377	=13	=670	=379	=3224
 integration.rubi05_01_04Rule051XTimesQuadraticBinomialPowerTimesLinearInArcsinReduction	=13	=671	=553	=3433
 integration.rubi06_07_08Rule053XPowerTimesSinhOfProductOfXPowerAndLogTimesLogReduction	=2397	=2398	=4593	=13	=328	=4950
-integration.rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction	=558	=13	=672	=673	=3426
+integration.rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction	=13	=672	=673	=3426	range: the written divisor is nonzero on the original selectors. The original m≠-1 test and the pattern f≠0 already imply f*(m+1)≠0.
 integration.rubi01_01_02_08Rule042LinearOverProductOfSqrtXAndSqrtQuadraticBinomialRewriting	=13	=247	=5085	=4963	=4964	=4495
 integration.rubi01_02_01_05Rule041LinearOverProductOfQuadraticAndSqrtQuadraticExpansion	=13	=674	=675	=3451
 integration.rubi01_02_02_07Version4_16Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewriting	=13	=676	range: the statement has EqQ[Add[Multiply[c, Power[A, 2]], Multiply[-1, b, A, B], Multiply[a, Power[B, 2]]], 0], NeQ[B, 0], NeQ[A, 0], and NeQ[c, 0] in place of RUBI's tests (NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[Multiply[c, Power[A, 2]], Multiply[-1, b, A, B], Multiply[a, Power[B, 2]]], 0]) and of the nonzero parameters of its pattern. RUBI's other tests only choose between rules.	=4495
@@ -8536,7 +8536,7 @@ integration.rubi04_01_04_02Rule001TwoPowersOfLinearInSinTimesQuadraticInSinRewri
 integration.rubi04_01_04_02Rule014TwoPowersOfLinearInSinTimesQuadraticBinomialInSinReduction	=85	=13	=810	=883	=3527
 integration.rubi04_01_04_02Rule031QuadraticInSinOverProductOfSqrtOfLinearInSinAndLinearInSinExpansionListCopy	=13	=763	=884	=3528
 integration.rubi04_01_04_02Rule036SinPowerTimesQuadraticBinomialInSinOverLinearInSinExpansion	=13	=812	=885	nonzero: RUBI's pattern cannot match with d = 0 or f = 0 or n = 0 or C = 0 or a = 0 or b = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions d ≠ 0, f ≠ 0, n ≠ 0, C ≠ 0, a ≠ 0, b ≠ 0, which RUBI's rule leaves to its pattern.
-integration.rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm	=886	=766	=3529
+integration.rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm	=886	=766	=3529	range: the written divisor is nonzero on the original selectors. At m=-1 the original balance equation becomes a*d=0, forbidden by the written pattern. The pattern also requires f≠0.
 integration.rubi04_01_02_01Rule023PowerOfLinearInSinTimesLinearInSinExpansion	=13	=850	=815	=3503
 integration.rubi04_01_02_01Rule044SqrtOfLinearInSinOverSqrtOfLinearInSinExpansion	=455	=13	=851	range: the statement has NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0], Or[NeQ[f, 0], NeQ[Add[c, Multiply[d, Sin[e]]], 0]], and NeQ[b, 0] in place of RUBI's tests (NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules.	=4692	=4693
 integration.rubi04_01_02_01Rule056SinPowerTimesSquareOfLinearInSinExpansion	=13	=766	=3502
@@ -8690,7 +8690,7 @@ integration.rubi04_03_03_01Rule004PowerOfLinearInTanTimesTwoFactorsOfLinearInTan
 integration.rubi04_03_09Rule021CotPowerTimesPowerOfTrinomialInTanRewriting	=371	=13	=757	=970	=3258
 integration.rubi04_05_09Rule011SecPowerTimesPowerOfTrinomialInSecRewriting	=371	=13	=757	=758	=3258
 integration.rubi04_05_10Rule006LinearTimesCscPowerReduction	=77	=13	=971	=770	=3480
-integration.rubi04_05_03_01Rule004CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm	=972	=927	=3566
+integration.rubi04_05_03_01Rule004CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm	=972	=927	=3566	range: the written divisor is nonzero on the original selectors. At m=-1 the original balance equation becomes a*B=0, forbidden by the written pattern. The pattern also requires f≠0.
 integration.rubi04_05_03_01Rule012CscTimesPowerOfLinearInCscTimesLinearInCscExpansion	=13	=944	=927	=3566
 integration.rubi04_05_01_02Rule001LinearInCscTimesCscPowerExpansion	=13	=954	=3549
 integration.rubi04_05_01_02Rule007CscTimesPowerOfLinearInCscReduction	=85	=13	=973	=908	=3487
