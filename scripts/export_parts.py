@@ -64,7 +64,8 @@ TOOLCHAIN = ("Init", "Std", "Lean", "Lake")
 CODE = ("scripts/export.py", "scripts/export_parts.py", "scripts/rule_names.py", "scripts/rule_notes.py",
         "scripts/Export.lean", "lean-toolchain",
         "lake-manifest.json", "lakefile.toml")
-TABLES = ("data/rule-notes.tsv", "data/no-instance.tsv", "data/no-common-domain.tsv", "data/not-migrated.tsv")
+TABLES = ("data/rule-notes.tsv", "data/no-instance.tsv", "data/no-common-domain.tsv", "data/not-migrated.tsv",
+          "data/variant-coverage-sources.tsv", "data/condition-ranges.tsv")
 
 IMPORT = re.compile(r"^(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(.+?)\s*$")
 
@@ -211,13 +212,17 @@ class Section:
 # `offCutThinName`, `noCommonDomainName`, `heads`).
 def candidate_names(rule: str) -> list[str]:
     return rule_names.proof_names(rule) + [
-        f"{rule}_branch_cuts_thin_real", f"{rule}_no_common_real_domain", f"{rule}.heads"]
+        f"{rule}_branch_cuts_thin_real", f"{rule}_no_common_real_domain", f"{rule}.heads",
+        f"{rule}_covered_by_variants_real", f"{rule}_covered_by_variants_complex",
+        f"{rule}_condition_range_exact_real", f"{rule}_condition_range_exact_complex"]
 
 
 def read_sections() -> list[Section]:
     """The sections in the order of the export: by the first row of each."""
     sections: dict[str, Section] = {}
     shared, notes = rule_notes.split_table(ROOT / "data/rule-notes.tsv")
+    exact_ranges = {rid: [r, c] for rid, kind, _, r, c, _ in table_rows(ROOT / "data/condition-ranges.tsv")
+                    if kind == "*" and "exact, proved" in (r, c)}
     others = []
     for name in ("no-instance", "no-common-domain"):
         by_id: dict[str, list[list[str]]] = {}
@@ -232,7 +237,7 @@ def read_sections() -> list[Section]:
         # A shared text that is not defined is an error in the exporter.
         texts = [([shared[c]] if c in shared else ["undefined", c]) if c.startswith("=") else c
                  for c in notes.get(row[0], [])]
-        s.facts.append([json.dumps([texts, *(o.get(row[0], []) for o in others)])])
+        s.facts.append([json.dumps([texts, *(o.get(row[0], []) for o in others), exact_ranges.get(row[0], [])])])
     return list(sections.values())
 
 
@@ -413,7 +418,8 @@ class Plan:
             self.keys["rules/" + s.stated] = digest(
                 self.engine, ids, rules, [self.module_key(m) for m in sorted(declaring | {s.stated})])
             self.keys["status/" + s.stated] = digest(
-                self.engine, s.rows, s.facts, rules, found, [self.module_key(m) for m in sorted(own)])
+                self.engine, s.rows, s.facts, rules, found, [self.module_key(m) for m in sorted(own)],
+                self.tables if any("_covered_by_variants_" in f[0] for f in found) else [])
 
     def all_imports(self, modules: set[str]) -> set[str]:
         """These modules and all modules of the library that they import, directly or indirectly."""
@@ -520,6 +526,8 @@ def assemble(plan: Plan, out: Path, source_digest: str) -> tuple[int, int]:
         if name.startswith("files/"):
             write(name[len("files/"):], data)
 
+    coverage: list[dict] = []
+    exact_ranges: list[dict] = []
     rules: list[bytes] = []
     ids: list[bytes] = []
     used: dict[bytes, None] = {}
@@ -532,6 +540,8 @@ def assemble(plan: Plan, out: Path, source_digest: str) -> tuple[int, int]:
         last_section = s is plan.sections[-1]
         records = plan.records("rules", s)
         for i, (r, st, c) in enumerate(zip(records, plan.records("status", s), plan.records("cases", s), strict=True)):
+            coverage.extend(json.loads(st[12]))
+            exact_ranges.extend(json.loads(st[13]))
             thin = st[1] == b"1"
             at = (10 if last_section and i + 1 == len(records) else 6) + (2 if thin else 0)
             if not r[at] or not r[at + 1]:
@@ -595,7 +605,12 @@ def assemble(plan: Plan, out: Path, source_digest: str) -> tuple[int, int]:
     cases = pattern_cases + renamed_cases + [e[0] for e in extras[:-1]] + [extras[-1][1]]
     write("conformance/integration.cases.json", fill(base["shell.cases.json"], "cases", cases))
     numbers = [len(rules), len(findings), len(cases), *counts]
-    write("integration.report.json", fill_numbers(base["shell.report.json"], numbers, 16))
+    report_json = fill_numbers(base["shell.report.json"], numbers, 16)
+    for field, entries in (("variant_coverage", coverage), ("exact_condition_ranges", exact_ranges)):
+        if entries:
+            member = f',\n  "{field}": {json.dumps(entries)}\n}}\n'
+            report_json = report_json.rstrip()[:-1] + member.encode()
+    write("integration.report.json", report_json)
     report = fill_numbers(base["shell.report.md"], numbers, 11)
     write("integration.report.md", fill_text(fill_text(report, "rows", b"\n".join(rows)),
                                              "findings", b"\n\n".join(findings)))

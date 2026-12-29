@@ -16,6 +16,7 @@
 #   real, complex   only with *: "exact" if the formula fails for all other parameters, by the
 #            samples of scripts/check_ranges.py; this is not proved in Lean
 #            (apart from those that make the integrand 0 everywhere, or leave it without a value),
+#            "exact, proved" if the exporter checks an exact-range theorem and its sufficiency proof;
 #            "sufficient" if that is not known, - if not examined
 #            "sufficient, no sample outside" if the samples had no case outside the condition.
 #            With "added": what RUBI's rule does without the condition in that domain, "fails" or
@@ -5730,7 +5731,7 @@ integration.rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduct
 integration.rubi05_01_06Rule037ArccosOfSumOfXPowerAndSqrtQuadraticBinomialReduction	*	-	-	sufficient	
 integration.rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution	all	NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The exponent n can be any number. Over ℝ, c = 0 makes the residual tangent undefined at the substituted point.
-integration.rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution	*	-	exact	sufficient	Over ℝ, at c = 0 the written substitution is arccos(0) = π/2, where its residual tangent is undefined. The proof covers every c ≠ 0 wherever the source has a value.
+integration.rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution	*	-	exact, proved	sufficient	Over ℝ, at c = 0 the written substitution is arccos(0) = π/2, where its residual tangent is undefined. The proof covers every c ≠ 0 wherever the source has a value.
 integration.rubi05_05_01Rule011LinearInArcsecOverLinearReduction	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi05_05_01Rule011LinearInArcsecOverLinearReduction	all	NeQ[d, 0]; NeQ[e, 0]; Defined[Rt[Add[Multiply[-1, Power[c, 2], Power[d, 2]], Power[e, 2]], 2]]	-	-	RUBI's tests only choose between rules. For d = 0 or e = 0 the result has no value, and neither if the root in it has none.
 integration.rubi05_05_01Rule011LinearInArcsecOverLinearReduction	added	NeQ[d, 0]	has no value	has no value	

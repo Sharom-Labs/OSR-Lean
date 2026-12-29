@@ -1,5 +1,7 @@
 import OSRExport.Catalogues
 import OSRExport.Integration
+import OSRExport.VariantCoverage
+import OSRExport.ExactConditionRange
 
 /-!
 # Writing the parts that `scripts/export.py` asks for
@@ -50,6 +52,9 @@ def runRequest (evalRule : Name → MetaM Rule) (evalBRule : Name → MetaM Logi
   let start ← IO.monoMsNow
   let mut sections : Std.HashMap Name (Array Discovery.LayoutRow) := {}
   let rows ← readLayoutRowsWithNotes
+  let exactRanges := exactConditionRanges (← IO.FS.readFile "data/condition-ranges.tsv")
+  let writtenSources := (OSRText.tableRows (← IO.FS.readFile "data/variant-coverage-sources.tsv")).map (·[0]!)
+  let byDecl := rows.foldl (fun (m : Std.HashMap Name Discovery.LayoutRow) r => m.insert r.ruleDecl r) {}
   for r in rows do
     sections := sections.alter r.statedModule fun rs => some ((rs.getD #[]).push r)
   let lineOf (kind : String) := lines.filterMap fun l =>
@@ -71,7 +76,11 @@ def runRequest (evalRule : Name → MetaM Rule) (evalBRule : Name → MetaM Logi
     for row in ← sectionOf l[0]! do
       let d ← withCurrHeartbeats (discover row)
       if d.found.any (·.claim == ⟨.holds, false, .real⟩) then proved := proved.insert row.id
-      out := out.push (← withCurrHeartbeats (statusRecord build env d))
+      let receipt ← withCurrHeartbeats (auditVariantCoverage discover byDecl writtenSources d)
+      let record ← withCurrHeartbeats (statusRecord build env d)
+      let exact ← withCurrHeartbeats (auditExactConditionRanges (exactRanges.getD row.id []) d)
+      let sep := OSRText.fieldSeparator.toString
+      out := out.push (record ++ sep ++ (Json.arr receipt).compress ++ sep ++ (Json.arr exact).compress)
     write l[1]! out
   let now ← IO.monoMsNow; times := times.push ("status", now - last); last := now
   for l in lineOf "rules" do

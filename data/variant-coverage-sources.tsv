@@ -1,0 +1,4 @@
+# Rule IDs whose Lean source and tests are the written Rubi source and tests.
+# Register only rows checked against the original pattern and tests, never a strengthened variant.
+integration.rubi01_01_02_01Rule002OneOverQuadraticBinomialToThreeHalvesClosedForm
+integration.rubi01_01_02_01Rule003QuadraticBinomialPowerReduction

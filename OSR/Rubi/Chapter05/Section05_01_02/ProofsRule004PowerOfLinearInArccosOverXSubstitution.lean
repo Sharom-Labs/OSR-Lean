@@ -4,6 +4,7 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_02.StatedRules003To016
 public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.ExactConditionRange
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.InverseSecantSubstitution
@@ -72,6 +73,22 @@ theorem rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution_residual_undef
       (rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution.integrals[0]!).2 := by
   simp [rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution, substitutedValueAtWithPowers,
     DefinedWithPowers, evalWithPowers, FieldInterpretation.real, hc, Real.arccos_zero, Real.cos_pi_div_two]
+
+/-- The written residual tangent has a value only at a nonzero scale. -/
+theorem rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution_condition_range_exact_real :
+    rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution.ExactConditionRange [] .real := by
+  intro E _ env x _ hout c hc
+  simp only [rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution, List.mem_singleton] at hc
+  subst c
+  refine ⟨trivial, trivial, ?_⟩
+  simp only [evalWithPowers, Int.cast_zero]
+  intro hz
+  obtain ⟨_, _, _, h⟩ := hout
+  have ht := h ("I1", (rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution.integrals[0]!).2)
+    (by simp [rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution])
+  simp [rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution, CoverageReading.real, DefinedWithPowers,
+    evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real, hz,
+    Real.arccos_zero, Real.cos_pi_div_two] at ht
 
 end
 

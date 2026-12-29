@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_01.ProofsRules008To009WithPowersOfQuadraticBinomial
+import OSR.Rubi.Chapter01.Section01_01_02_01.ProofsQuadraticInterceptCoverage
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_02.Lemmas
