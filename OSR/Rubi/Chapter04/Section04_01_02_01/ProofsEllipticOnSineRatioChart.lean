@@ -306,30 +306,30 @@ theorem rubi04_01_02_01Rule081SqrtOfLinearInSinOverSqrtOfLinearInSinClosedFormOn
     field_simp
 
 /-- Equal squared coefficients in the opposite pair give elliptic parameter zero. -/
-def sine_ratio_rule081_sample (s : String) : ℝ :=
+def sineRatioRule081Sample (s : String) : ℝ :=
   if s = "e" then 0 else if s = "c" then 2 else if s = "d" then 3 else 1
 
 theorem rubi04_01_02_01Rule081SqrtOfLinearInSinOverSqrtOfLinearInSinClosedFormOnWrittenRatioChart_instance :
     let r := rubi04_01_02_01Rule081SqrtOfLinearInSinOverSqrtOfLinearInSinClosedFormOnWrittenRatioChart
-    (∀ c ∈ r.conditions, ConditionHoldsWithPowers .real PowerExtension.real sine_ratio_rule081_sample c) ∧
-      DefinedWithPowers .real PowerExtension.real (Function.update sine_ratio_rule081_sample "x" 0)
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers .real PowerExtension.real sineRatioRule081Sample c) ∧
+      DefinedWithPowers .real PowerExtension.real (Function.update sineRatioRule081Sample "x" 0)
         (undefinedAtZerosOf r.body r.excluded) := by
   have hs : (Real.sqrt 2 : ℝ) ≠ 0 := Real.sqrt_ne_zero'.2 (by norm_num)
-  norm_num [rubi04_01_02_01Rule081SqrtOfLinearInSinOverSqrtOfLinearInSinClosedFormOnWrittenRatioChart, rubi04_01_02_01Rule081SqrtOfLinearInSinOverSqrtOfLinearInSinClosedFormNondegenerate, sine_ratio_rule081_sample, undefinedAtZerosOf,
+  norm_num [rubi04_01_02_01Rule081SqrtOfLinearInSinOverSqrtOfLinearInSinClosedFormOnWrittenRatioChart, rubi04_01_02_01Rule081SqrtOfLinearInSinOverSqrtOfLinearInSinClosedFormNondegenerate, sineRatioRule081Sample, undefinedAtZerosOf,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real, PowerExtension.real,
     Function.update, intValue?_two_real, hs]
 
 /-- Equal squared coefficients in the opposite pair give elliptic parameter zero. -/
-def sine_ratio_rule088_sample (s : String) : ℝ :=
+def sineRatioRule088Sample (s : String) : ℝ :=
   if s = "e" then 0 else if s = "a" then 2 else if s = "b" then 3 else 1
 
 theorem rubi04_01_02_01Rule088OneOverTwoSqrtsOfLinearInSinClosedFormOnWrittenRatioChart_instance :
     let r := rubi04_01_02_01Rule088OneOverTwoSqrtsOfLinearInSinClosedFormOnWrittenRatioChart
-    (∀ c ∈ r.conditions, ConditionHoldsWithPowers .real PowerExtension.real sine_ratio_rule088_sample c) ∧
-      DefinedWithPowers .real PowerExtension.real (Function.update sine_ratio_rule088_sample "x" 0)
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers .real PowerExtension.real sineRatioRule088Sample c) ∧
+      DefinedWithPowers .real PowerExtension.real (Function.update sineRatioRule088Sample "x" 0)
         (undefinedAtZerosOf r.body r.excluded) := by
   have hs : (Real.sqrt 2 : ℝ) ≠ 0 := Real.sqrt_ne_zero'.2 (by norm_num)
-  norm_num [rubi04_01_02_01Rule088OneOverTwoSqrtsOfLinearInSinClosedFormOnWrittenRatioChart, rubi04_01_02_01Rule088OneOverTwoSqrtsOfLinearInSinClosedFormNondegenerate, sine_ratio_rule088_sample, undefinedAtZerosOf,
+  norm_num [rubi04_01_02_01Rule088OneOverTwoSqrtsOfLinearInSinClosedFormOnWrittenRatioChart, rubi04_01_02_01Rule088OneOverTwoSqrtsOfLinearInSinClosedFormNondegenerate, sineRatioRule088Sample, undefinedAtZerosOf,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real, PowerExtension.real,
     Function.update, intValue?_two_real, hs]
 

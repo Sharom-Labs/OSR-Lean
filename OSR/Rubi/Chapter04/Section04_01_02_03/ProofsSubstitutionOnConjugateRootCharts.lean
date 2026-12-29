@@ -193,23 +193,23 @@ theorem rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitutionOff
       (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitutionOffConjugateCuts]))
 
 /-- The order m=1 is not a half-integer; both conjugates are positive at x=0. -/
-noncomputable def sine_conjugate_rule024_sample (s : String) : ℝ :=
+noncomputable def sineConjugateRule024Sample (s : String) : ℝ :=
   if s = "e" then Real.pi / 6 else if s = "c" then 2 else 1
 
 theorem rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitutionWithPositiveConjugateRoots_instance :
     let r := rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitutionWithPositiveConjugateRoots
-    let env : String → ℝ := sine_conjugate_rule024_sample
+    let env : String → ℝ := sineConjugateRule024Sample
     (∀ c ∈ r.conditions, ConditionHoldsWithPowers .real PowerExtension.real env c) ∧
       DefinedWithPowers .real PowerExtension.real (Function.update env "x" 0) r.body := by
-  norm_num [rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitutionWithPositiveConjugateRoots, rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitution, sine_conjugate_rule024_sample, ConditionHoldsWithPowers,
+  norm_num [rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitutionWithPositiveConjugateRoots, rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitution, sineConjugateRule024Sample, ConditionHoldsWithPowers,
     DefinedWithPowers, evalWithPowers, FieldInterpretation.real, PowerExtension.real, Function.update, Real.sin_pi_div_six]
 
 theorem rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitutionOffConjugateCuts_instance :
     let r := rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitutionOffConjugateCuts
-    let env : String → ℂ := fun s => (sine_conjugate_rule024_sample s : ℂ)
+    let env : String → ℂ := fun s => (sineConjugateRule024Sample s : ℂ)
     (∀ c ∈ r.conditions, ConditionHoldsWithPowers .complex PowerExtension.complex env c) ∧
       DefinedWithPowers .complex PowerExtension.complex (Function.update env "x" 0) (undefinedOnBranchCutsOf r.body r.offCutComplex) := by
-  norm_num [rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitutionOffConjugateCuts, rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitution, sine_conjugate_rule024_sample, ConditionHoldsWithPowers,
+  norm_num [rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitutionOffConjugateCuts, rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitution, sineConjugateRule024Sample, ConditionHoldsWithPowers,
     DefinedWithPowers, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex, Function.update, rubi04_01_02_03Rule024SinPowerTimesTwoPowersOfLinearInSinSubstitutionAwayFromBranchCuts, undefinedOnBranchCutsOf,
       ← Complex.ofReal_div, ← Complex.ofReal_sin, Real.sin_pi_div_six, Complex.mem_slitPlane_iff, Complex.div_re]
 
