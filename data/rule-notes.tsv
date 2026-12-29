@@ -25610,3 +25610,5 @@ integration.rubi04_07_07Rule041XPowerTimesExpTimesSinReductionBySubtractingThePo
 integration.rubi04_07_07Rule042XPowerTimesExpTimesCosReductionBySubtractingThePole	corrected: corrects integration.rubi04_07_07Rule042XPowerTimesExpTimesCosReduction: At m = −1, separate the simple pole with the constant numerator at x = 0. Subtract that constant from the exponential-trigonometric numerator of the other residual. Both residuals have a value on the whole original source.
 integration.rubi04_07_07Rule041XPowerTimesExpTimesSinReductionAsPrinted	=0fd0b1911a
 integration.rubi04_07_07Rule042XPowerTimesExpTimesCosReductionAsPrinted	=0fd0b1911a
+integration.rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionAsPrinted	range: The printed coefficients divide by m + 1 at m = −1, even on a regular source.
+integration.rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionAtExponentMinusOne	corrected: corrects integration.rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReduction: Integrate the linear logarithmic factor against 1/(d x) by parts at m = −1 instead of dividing by m + 1.
