@@ -7194,6 +7194,19 @@
 =7193	Use the positive component of the written CosIntegral argument, rather than a global sign of the shift. The original integrand is unchanged.
 =7194	Use the positive component of the written CoshIntegral argument, rather than a global sign of the shift. The original integrand is unchanged.
 =7195	For an integral monomial order the scale comes out as a constant power. No cut of the coordinate is required. The original integrand is unchanged.
+=7196	added over ℝ: √(b^2 - 4 a c) ≠ 0, RUBI's rule has no value without it
+=7197	range: √(b^2 - 4 a c) ≠ 0 follows from RUBI's tests over ℂ. The complex constant principal square root vanishes if and only if the radicand vanishes.
+=7198	range over ℝ: sufficient; not known to be necessary. The real partial fractions need a positive discriminant; the complex ones take the principal square root of any nonzero discriminant. Both decompositions use a nonzero quadratic coefficient.
+=7199	range over ℂ: sufficient; not known to be necessary. The real partial fractions need a positive discriminant; the complex ones take the principal square root of any nonzero discriminant. Both decompositions use a nonzero quadratic coefficient.
+=7200	range: The constant principal square roots in the complex result have values for every release b ≠ 0, including negative real b.
+=7201	strengthened: For the written real formula the constant square root requires b > 0 on a defined source neighborhood. The unchanged complex formula now has a proof for every b ≠ 0, so this variant adds no effective condition over ℂ.
+=7202	strengthened: The composed powered logarithm is locally constant if the inner order is zero or the quotient has zero derivative on the written source neighborhoods. This includes constant negative logarithm arguments; the written residual denominators still have values.
+=7203	strengthened: keep the printed primitive on the complex slit charts of its two written factors. Constant roots use their written domains rather than real inequalities.
+=7204	strengthened: factor only the base of the principal power, retaining the written source and original weight. The nonzero slope permits the quotient without dividing by d.
+=7205	strengthened: when the quartic is a square, use a locally constant branch factor and a rational residual instead of the elliptic primitive. The source is unchanged.
+=7206	range: the statement has EqQ[n2, Multiply[2, n]], NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], NeQ[b, 0], NeQ[e, 0], NeQ[n, 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[n2, Multiply[2, n]]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]) and of the nonzero parameters of its pattern. Keep all release tests. The constant principal square root is defined over ℂ, but a negative discriminant makes the real residual undefined.
+=7207	range: the statement has NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], NeQ[A, 0], NeQ[B, 0], NeQ[e, 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]) and of the nonzero parameters of its pattern. Keep all release tests. The constant principal square root is defined over ℂ, but a negative discriminant makes the real residual undefined.
+=7208	refutation: At a repeated root, the source can be regular near zero but the written result divides by zero.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -15392,8 +15405,8 @@ integration.rubi04_01_07Rule069TanPowerTimesPowerOfBinomialInSinUnevaluatedCorre
 integration.rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewriting	=2397	=2398	=2402	=13	=1746	=2656	=4567
 integration.rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewriting	=2397	=2398	=2402	=13	=1746	=2656	=4567
 integration.rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewriting	=2397	=2398	=2402	=13	=1746	=2656	=4567
-integration.rubi04_01_09Rule005OneOverTrinomialInSinExpansion	=2397	=2398	=13	=360	=1670	=1671	=2657	=5561	=5562	=5563	=5564
-integration.rubi04_01_09Rule006OneOverTrinomialInCosExpansion	=2397	=2398	=13	=360	=1670	=1671	=2657	=5561	=5562	=5563	=5564
+integration.rubi04_01_09Rule005OneOverTrinomialInSinExpansion	=2397	=2398	=13	=360	=1670	=1671	=2657	=5561	=7196	=7197	=7198	=7199
+integration.rubi04_01_09Rule006OneOverTrinomialInCosExpansion	=2397	=2398	=13	=360	=1670	=1671	=2657	=5561	=7196	=7197	=7198	=7199
 integration.rubi04_01_09Rule013SinPowerTimesPowerOfTrinomialInSinRewriting	=2397	=2398	=2640	=13	=2658	=409	=758	=3258
 integration.rubi04_01_09Rule014CosPowerTimesPowerOfTrinomialInCosRewriting	=2397	=2398	=2640	=13	=2658	=409	=758	=3258
 integration.rubi04_01_09Rule023CosPowerTimesPowerOfTrinomialInSinRewriting	=2397	=2398	=2640	=13	=2659	=409	=970	=3258
@@ -15402,8 +15415,8 @@ integration.rubi04_01_09Rule033TanPowerTimesPowerOfTrinomialInSinRewriting	=2397
 integration.rubi04_01_09Rule034CotPowerTimesPowerOfTrinomialInCosRewriting	=2397	=2398	=2640	=13	=2659	=409	=970	=3258
 integration.rubi04_01_09Rule043CotPowerTimesPowerOfTrinomialInSinRewriting	=2397	=2398	=2640	=13	=2659	=409	=970	=3258
 integration.rubi04_01_09Rule044TanPowerTimesPowerOfTrinomialInCosRewriting	=2397	=2398	=2640	=13	=2659	=409	=970	=3258
-integration.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion	=2397	=2398	=13	=1670	=1671	=2660	=5565	=5562	=5566	=5567
-integration.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion	=2397	=2398	=13	=1670	=1671	=2660	=5565	=5562	=5566	=5567
+integration.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion	=2397	=2398	=13	=1670	=1671	=2660	=5565	=7196	=7197	=5566	=5567
+integration.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion	=2397	=2398	=13	=1670	=1671	=2660	=5565	=7196	=7197	=5566	=5567
 integration.rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluated	=2397	=2398	=2640	=13	=2661	=77	=2660
 integration.rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion	=5817	=5815
 integration.rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluated	=2397	=2398	=2640	=13	=2661	=77	=2660
@@ -15490,10 +15503,10 @@ integration.rubi04_03_07Rule018CotPowerTimesPowerOfBinomialInTanRewriting	=2397	
 integration.rubi04_03_07Rule022SecPowerTimesPowerOfBinomialInTanUnevaluated	=2397	=2398	=2640	=13	=91	=71	=2069
 integration.rubi04_03_07Rule022SecPowerTimesPowerOfBinomialInTanUnevaluatedCorrected	corrected: the integral of integration.rubi04_03_07Rule022SecPowerTimesPowerOfBinomialInTanUnevaluated is its own integrand, because RUBI's result only names the expansion. Here the integral has it: (a + b (c tan[e + f x])^n)^p multiplied out by the binomial theorem. The sum is written with the head osr1#binomial_sum, because its terms have real exponents.	=5793
 integration.rubi04_03_07Rule025CscPowerTimesPowerOfBinomialInTanRewriting	=2397	=2398	=2402	=13	=1746	=2656	=4567
-integration.rubi04_03_09Rule005OneOverTrinomialInTanExpansion	=2397	=2398	=13	=360	=1670	=1671	=2657	=5561	=5562	=5563	=5564
-integration.rubi04_03_09Rule006OneOverTrinomialInCotExpansion	=2397	=2398	=13	=360	=1670	=1671	=2657	=5561	=5562	=5563	=5564
-integration.rubi04_03_09Rule031LinearInTanOverQuadraticInTanExpansion	=2397	=2398	=13	=1682	=1670	=1671	=2660	=5565	=5562	=5566	=5567
-integration.rubi04_03_09Rule032LinearInCotOverQuadraticInCotExpansion	=2397	=2398	=13	=1682	=1670	=1671	=2660	=5565	=5562	=5566	=5567
+integration.rubi04_03_09Rule005OneOverTrinomialInTanExpansion	=2397	=2398	=13	=360	=1670	=1671	=2657	=5561	=7196	=7197	=7198	=7199
+integration.rubi04_03_09Rule006OneOverTrinomialInCotExpansion	=2397	=2398	=13	=360	=1670	=1671	=2657	=5561	=7196	=7197	=7198	=7199
+integration.rubi04_03_09Rule031LinearInTanOverQuadraticInTanExpansion	=2397	=2398	=13	=1682	=1670	=1671	=2660	=5565	=7196	=7197	=5566	=5567
+integration.rubi04_03_09Rule032LinearInCotOverQuadraticInCotExpansion	=2397	=2398	=13	=1682	=1670	=1671	=2660	=5565	=7196	=7197	=5566	=5567
 integration.rubi04_03_09Rule033LinearInTanTimesPowerOfQuadraticInTanUnevaluated	=2397	=2398	=2640	=13	=2661	=77	=2660
 integration.rubi04_03_09Rule033LinearInTanTimesPowerOfQuadraticInTanUnevaluatedAssumedExpansion	=5817	=5815
 integration.rubi04_03_09Rule034LinearInCotTimesPowerOfQuadraticInCotUnevaluated	=2397	=2398	=2640	=13	=2661	=77	=2660
@@ -15544,12 +15557,12 @@ integration.rubi04_05_07Rule026CotPowerTimesPowerOfBinomialInSecRewriting	=2397	
 integration.rubi04_05_07Rule030SecPowerTimesPowerOfBinomialInSecUnevaluated	=2397	=2398	=2640	=13	conditions: RUBI's IntegersQ[m, n, p] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=117	=2382
 integration.rubi04_05_07Rule030SecPowerTimesPowerOfBinomialInSecUnevaluatedAssumedExpansion	=5817	=5815
 integration.rubi04_05_07Rule032CscPowerTimesPowerOfBinomialInSecRewriting	=2397	=2398	=2402	=13	=1746	=2656	=4567
-integration.rubi04_05_09Rule005OneOverTrinomialInSecExpansion	=2397	=2398	=13	=360	=1670	=1671	=2657	=5561	=5562	=5563	=5564
-integration.rubi04_05_09Rule006OneOverTrinomialInCscExpansion	=2397	=2398	=13	=360	=1670	=1671	=2657	=5561	=5562	=5563	=5564
+integration.rubi04_05_09Rule005OneOverTrinomialInSecExpansion	=2397	=2398	=13	=360	=1670	=1671	=2657	=5561	=7196	=7197	=7198	=7199
+integration.rubi04_05_09Rule006OneOverTrinomialInCscExpansion	=2397	=2398	=13	=360	=1670	=1671	=2657	=5561	=7196	=7197	=7198	=7199
 integration.rubi04_05_09Rule015SecPowerTimesPowerOfTrinomialInSecRewriting	=2397	=2398	=2640	=13	=2683	=409	=758	=3258
 integration.rubi04_05_09Rule016CscPowerTimesPowerOfTrinomialInCscRewriting	=2397	=2398	=2640	=13	=2683	=409	=758	=3258
-integration.rubi04_05_09Rule025LinearInSecOverQuadraticInSecExpansion	=2397	=2398	=13	=1670	=1671	=2660	=5565	=5562	=5566	=5567
-integration.rubi04_05_09Rule026LinearInCscOverQuadraticInCscExpansion	=2397	=2398	=13	=1670	=1671	=2660	=5565	=5562	=5566	=5567
+integration.rubi04_05_09Rule025LinearInSecOverQuadraticInSecExpansion	=2397	=2398	=13	=1670	=1671	=2660	=5565	=7196	=7197	=5566	=5567
+integration.rubi04_05_09Rule026LinearInCscOverQuadraticInCscExpansion	=2397	=2398	=13	=1670	=1671	=2660	=5565	=7196	=7197	=5566	=5567
 integration.rubi04_05_09Rule027LinearInSecTimesPowerOfQuadraticInSecUnevaluated	=2397	=2398	=2640	=13	=2661	=77	=2660
 integration.rubi04_05_09Rule027LinearInSecTimesPowerOfQuadraticInSecUnevaluatedAssumedExpansion	=5817	=5815
 integration.rubi04_05_09Rule028LinearInCscTimesPowerOfQuadraticInCscUnevaluated	=2397	=2398	=2640	=13	=2661	=77	=2660
@@ -16226,40 +16239,40 @@ integration.rubi04_01_12Rule002CosOfLinearSquaredClosedForm	=2397	=2844	=3156	=1
 integration.rubi04_01_12Rule002CosOfLinearSquaredClosedFormNondegenerate	=4857
 integration.rubi05_01_06Rule009SqrtOfLinearInArcsinOfQuadraticBinomialClosedForm	=2397	=2845	=3157	=2846	=279	=4399
 integration.rubi05_01_06Rule009SqrtOfLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate	strengthened: adds the condition c b > 0.  The result has Sqrt[c/b], which has no value over ℝ, or on the branch cut over ℂ, for c b < 0; its other steps hold for c b < 0 too.	=4399
-integration.rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedForm	=2397	=2845	=3158	=279	=4400
-integration.rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate	=4858	=4400
-integration.rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedForm	=2397	=2845	=3158	=279	=4400
-integration.rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate	=4858	=4400
+integration.rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedForm	=2397	=2845	=3158	=279	=4400	=7200
+integration.rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate	=7201	=4400
+integration.rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedForm	=2397	=2845	=3158	=279	=4400	=7200
+integration.rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate	=7201	=4400
 integration.rubi05_01_06Rule017OneOverSqrtOfLinearInArcsinOfQuadraticBinomialClosedForm	=2397	=2845	=3157	=2846	=279	=4399
 integration.rubi05_01_06Rule017OneOverSqrtOfLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate	strengthened: adds the condition c b > 0.  The result has Sqrt[b c], which has no value over ℝ, or on the branch cut over ℂ, for c b < 0; its other steps hold for c b < 0 too.	=4399
-integration.rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm	=2397	=2845	=3158	=279	=4400
-integration.rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate	=4859	=4400
-integration.rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm	=2397	=2845	=3158	=279	=4400
-integration.rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate	=4859	=4400
+integration.rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm	=2397	=2845	=3158	=279	=4400	=7200
+integration.rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate	=7201	=4400
+integration.rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm	=2397	=2845	=3158	=279	=4400	=7200
+integration.rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate	=7201	=4400
 integration.rubi05_01_06Rule020OneOverThreeHalvesPowerOfLinearInArcsinOfQuadraticBinomialClosedForm	=2397	=2845	=3157	=2846	=1663	=279	=4399
 integration.rubi05_01_06Rule020OneOverThreeHalvesPowerOfLinearInArcsinOfQuadraticBinomialClosedFormNondegenerate	strengthened: adds the condition c b > 0.  The result has (c/b)^(3/2), which has no value over ℝ, or on the branch cut over ℂ, for c b < 0; its other steps hold for c b < 0 too.	=4399
-integration.rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm	=2397	=2845	=3158	=1663	=279	=4400
-integration.rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate	=4860	=4400
-integration.rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm	=2397	=2845	=3158	=1663	=279	=4400
-integration.rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate	=4860	=4400
+integration.rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm	=2397	=2845	=3158	=1663	=279	=4400	=7200
+integration.rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate	=7201	=4400
+integration.rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm	=2397	=2845	=3158	=1663	=279	=4400	=7200
+integration.rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate	=7201	=4400
 integration.rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedForm	=2397	=2845	=3157	=2847	=279
 integration.rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormNondegenerate	strengthened: adds the condition b² > 0.  The result has Sqrt[-c/b], whose branch cut over ℂ some non-real b reach; b² > 0 says that b is real and not 0, and the rule holds for both signs of b.
-integration.rubi07_01_06Rule008OneOverSqrtOfLinearInArcsinhOfQuadraticBinomialClosedForm	=2397	=2848	=3157	=2847	=279
-integration.rubi07_01_06Rule008OneOverSqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormNondegenerate	strengthened: adds the condition that the square root of b has a value and is not 0: b > 0 over ℝ, and over ℂ every b that is not a negative real number or 0.  The result has Sqrt[b], which is on the branch cut over ℂ for b < 0.  Without the condition the result has no value, so it is exact.  Over ℂ no branch cut is left out: the other roots, logarithms, and inverse functions of the result are in the integrand, and the integral functions are analytic everywhere.
+integration.rubi07_01_06Rule008OneOverSqrtOfLinearInArcsinhOfQuadraticBinomialClosedForm	=2397	=2848	=3157	=2847	=279	=7200
+integration.rubi07_01_06Rule008OneOverSqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormNondegenerate	strengthened: The variant explicitly requires the square root of b to be defined and nonzero. For the constant principal square root over ℂ this follows from b ≠ 0, and the unchanged rule is now proved with just its original tests.
 integration.rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedForm	=2397	=2845	=3157	=2847	=1663	=279
 integration.rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormNondegenerate	strengthened: adds the condition b² > 0.  The result has (-c/b)^(3/2), whose branch cut over ℂ some non-real b reach; b² > 0 says that b is real and not 0, and the rule holds for both signs of b.
-integration.rubi07_02_06Rule005SqrtOfLinearInArccoshOfQuadraticBinomialClosedForm	=2397	=2848	=3158	=1258	=279	=4401
-integration.rubi07_02_06Rule005SqrtOfLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate	=4861	=4401
-integration.rubi07_02_06Rule006SqrtOfLinearInArccoshOfQuadraticBinomialClosedForm	=2397	=2848	=3158	=1258	=279
-integration.rubi07_02_06Rule006SqrtOfLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate	=4861
-integration.rubi07_02_06Rule010OneOverSqrtOfLinearInArccoshOfQuadraticBinomialClosedForm	=2397	=2848	=3158	=1258	=279	=4401
-integration.rubi07_02_06Rule010OneOverSqrtOfLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate	=4861	=4401
-integration.rubi07_02_06Rule011OneOverSqrtOfLinearInArccoshOfQuadraticBinomialClosedForm	=2397	=2848	=3158	=1258	=279
-integration.rubi07_02_06Rule011OneOverSqrtOfLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate	=4861
-integration.rubi07_02_06Rule012OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedForm	=2397	=2848	=3158	=1663	=1258	=279	=4401
-integration.rubi07_02_06Rule012OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate	=4862	=4401
-integration.rubi07_02_06Rule013OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedForm	=2397	=2848	=3158	=1663	=1258	=279
-integration.rubi07_02_06Rule013OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate	=4862
+integration.rubi07_02_06Rule005SqrtOfLinearInArccoshOfQuadraticBinomialClosedForm	=2397	=2848	=3158	=1258	=279	=4401	=7200
+integration.rubi07_02_06Rule005SqrtOfLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate	=7201	=4401
+integration.rubi07_02_06Rule006SqrtOfLinearInArccoshOfQuadraticBinomialClosedForm	=2397	=2848	=3158	=1258	=279	=7200
+integration.rubi07_02_06Rule006SqrtOfLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate	=7201
+integration.rubi07_02_06Rule010OneOverSqrtOfLinearInArccoshOfQuadraticBinomialClosedForm	=2397	=2848	=3158	=1258	=279	=4401	=7200
+integration.rubi07_02_06Rule010OneOverSqrtOfLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate	=7201	=4401
+integration.rubi07_02_06Rule011OneOverSqrtOfLinearInArccoshOfQuadraticBinomialClosedForm	=2397	=2848	=3158	=1258	=279	=7200
+integration.rubi07_02_06Rule011OneOverSqrtOfLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate	=7201
+integration.rubi07_02_06Rule012OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedForm	=2397	=2848	=3158	=1663	=1258	=279	=4401	=7200
+integration.rubi07_02_06Rule012OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate	=7201	=4401
+integration.rubi07_02_06Rule013OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedForm	=2397	=2848	=3158	=1663	=1258	=279	=7200
+integration.rubi07_02_06Rule013OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedFormNondegenerate	=7201
 integration.rubi08_01Rule001ErfClosedForm	=2397	=2842	=3155	=6
 integration.rubi08_01Rule002ErfcClosedForm	=2397	=2849	=3155	=6
 integration.rubi08_01Rule003ErfiClosedForm	=2397	=2841	=3155	=6
@@ -25416,3 +25429,37 @@ integration.rubi08_03Rule006XPowerTimesExpIntegralEClosedFormOffArgumentCut	Off 
 integration.rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitutionAtIntegralQuadraticOrder	For integer m and p, the reciprocal substitution uses the transformed quadratic directly, without its discriminant or factored branch cuts.
 integration.rubi05_03_02Rule002LinearInArccotOverXReductionWithReflectedLogarithm	Use log(-x) for the elementary term on the complementary cut chart. The derivative and both residual integrals are unchanged.
 integration.rubi07_03_06Rule059XPowerTimesLinearPowerTimesExpOfArccothSubstitutionAtIntegralMonomialOrder	Integral monomial order removes the cut of the reciprocal coordinate, leaving the original integrand and residual unchanged.
+integration.rubi03_05Rule006PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionAtStationaryLogarithm	=7202
+integration.rubi03_05Rule008LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialReductionAtStationaryLogarithm	=7202
+integration.rubi03_05Rule009LogOfPowerOfQuotientOfPolynomialByPolynomialOverQuadraticBinomialByPartsAtStationaryLogarithm	=7202
+integration.rubi03_05Rule007PowerOfLinearInLogOfPowerOfQuotientOfPolynomialByPolynomialOverLinearReductionAtStationaryLogarithm	=7202
+integration.rubi01_02_02_01Rule040OneOverSqrtQuarticTrinomialClosedFormNondegenerateOnComplexArcsinChart	=7203
+integration.rubi01_02_02_03Rule045QuadraticBinomialOverSqrtQuarticTrinomialClosedFormNondegenerateOnComplexArcsinChart	=7203
+integration.rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingWithGroupedQuadraticPower	=7204
+integration.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPower	=7204
+integration.rubi01_02_02_01Rule010FunctionTimesBinomialPowerTimesTrinomialPowerRewritingWithGroupedTrinomialPowerFunctionFactor	strengthened: factor only the base of the principal power and retain the arbitrary function weight; use division by the nonzero slope instead of by d.
+integration.rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAtRepeatedQuartic	=7205
+integration.rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAtRepeatedQuartic	=7205
+integration.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormAtTerminatingOrder	strengthened: The Gauss series is a polynomial for nonnegative integral p, so its written argument may lie on the generic branch cut. The source, result, and scalar inverses are unchanged.
+integration.rubi04_01_09Rule005OneOverTrinomialInSinExpansionAsPrinted	=7206
+integration.rubi04_01_09Rule006OneOverTrinomialInCosExpansionAsPrinted	=7206
+integration.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansionAsPrinted	=7207
+integration.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansionAsPrinted	=7207
+integration.rubi04_03_09Rule005OneOverTrinomialInTanExpansionAsPrinted	=7206
+integration.rubi04_03_09Rule006OneOverTrinomialInCotExpansionAsPrinted	=7206
+integration.rubi04_03_09Rule031LinearInTanOverQuadraticInTanExpansionAsPrinted	=7207
+integration.rubi04_03_09Rule032LinearInCotOverQuadraticInCotExpansionAsPrinted	=7207
+integration.rubi04_05_09Rule005OneOverTrinomialInSecExpansionAsPrinted	=7206
+integration.rubi04_05_09Rule006OneOverTrinomialInCscExpansionAsPrinted	=7206
+integration.rubi04_05_09Rule025LinearInSecOverQuadraticInSecExpansionAsPrinted	=7207
+integration.rubi04_05_09Rule026LinearInCscOverQuadraticInCscExpansionAsPrinted	=7207
+integration.rubi01_02_01_01Rule020OneOverSqrtQuadraticSubstitutionWhenDefined	strengthened: The written residual requires a nonzero discriminant on a defined real source. A downward-opening quadratic at a repeated root has no real source neighborhood, so it need not satisfy that test.
+integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAsPrinted	=7208	range: the statement has EqQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0], NeQ[Add[Add[m, Multiply[2, p]], 3], 0], GtQ[-1, p], GeQ[1, m], RationalQ[m], IntegerQ[Multiply[2, p]], NeQ[d, 0], NeQ[e, 0], NeQ[m, 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; NeQ[Add[m, Multiply[2, p], 3], 0]; LtQ[p, -1]; Not[GtQ[m, 1]]; RationalQ[m]; IntegerQ[Multiply[2, p]]) and of the nonzero parameters of its pattern. Keep the release tests. A repeated root can leave the integrand regular but the written result undefined.
+integration.rubi01_02_01_02Rule062OneOverProductOfLinearAndSqrtQuadraticSubstitutionAsPrinted	refutation: At a repeated root, the source can be regular near zero but the written residual integrand divides by zero.	range: the statement has NeQ[e, 0], NeQ[b, 0], and NeQ[c, 0] in place of the nonzero parameters of its pattern. Keep the release tests. A repeated root can leave the integrand regular but the written residual integrand undefined.
+integration.rubi01_02_01_02Rule061LinearPowerTimesQuadraticPowerReductionAsPrinted	=7208	range: the statement has EqQ[Add[Add[m, Multiply[2, p]], 2], 0], GtQ[-1, p], NeQ[e, 0], NeQ[m, 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[Add[m, Multiply[2, p], 2], 0]; LtQ[p, -1]) and of the nonzero parameters of its pattern. Keep the release tests. A repeated root can leave the integrand regular but the written result undefined.
+integration.rubi01_02_01_02Rule064LinearPowerTimesQuadraticPowerReductionAsPrinted	=7208	range: the statement has EqQ[Add[Add[m, Multiply[2, p]], 3], 0], GtQ[-1, p], NeQ[e, 0], NeQ[m, 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[Add[m, Multiply[2, p], 3], 0]; LtQ[p, -1]) and of the nonzero parameters of its pattern. Keep the release tests. A repeated root can leave the integrand regular but the written result undefined.
+integration.rubi01_02_01_02Rule066LinearOverQuadraticToThreeHalvesClosedFormAsPrinted	=7208	range: the statement has NeQ[e, 0], NeQ[b, 0], and NeQ[c, 0] in place of the nonzero parameters of its pattern. Keep the release tests. A repeated root can leave the integrand regular but the written result undefined.
+integration.rubi01_02_01_02Rule067LinearTimesQuadraticPowerReductionAsPrinted	=7208	range: the statement has GtQ[-1, p], NeQ[p, Multiply[-3, Power[2, -1]]], NeQ[e, 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (LtQ[p, -1]; NeQ[p, Multiply[-3, Power[2, -1]]]) and of the nonzero parameters of its pattern. Keep the release tests. A repeated root can leave the integrand regular but the written result undefined.
+integration.rubi01_02_01_03Rule044TwoLinearsTimesQuadraticPowerReductionAsPrinted	=7208	range: the statement has GtQ[-1, p], NeQ[e, 0], NeQ[g, 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (LtQ[p, -1]; Not[And[And[IntegerQ[p], NeQ[a, 0]], NiceSqrtQ[Add[Power[b, 2], Multiply[-1, 4, a, c]]]]]) and of the nonzero parameters of its pattern. Keep the release tests. A repeated root can leave the integrand regular but the written result undefined.
+integration.rubi01_02_01_03Rule047LinearPowerTimesLinearTimesQuadraticPowerReductionAsPrinted	=7208	range: the statement has EqQ[Add[Add[m, Multiply[2, p]], 3], 0], GtQ[-1, p], NeQ[e, 0], NeQ[m, 0], NeQ[g, 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (EqQ[Simplify[Add[m, Multiply[2, p], 3]], 0]; LtQ[p, -1]) and of the nonzero parameters of its pattern. Keep the release tests. A repeated root can leave the integrand regular but the written result undefined.
+integration.rubi01_02_01_03Rule053LinearPowerTimesLinearTimesQuadraticPowerReductionAsPrinted	=7208	range: the statement has GtQ[-1, p], GtQ[m, 1], Or[Or[EqQ[m, 2], Not[IntegerQ[Add[Add[m, Multiply[2, p]], 3]]]], GeQ[Add[Add[m, Multiply[2, p]], 3], 0]], Or[Or[EqQ[p, -3], Not[IntegerQ[Add[Add[m, Multiply[2, p]], 3]]]], GeQ[Add[Add[m, Multiply[2, p]], 3], 0]], Or[Or[RationalQ[a], Not[IntegerQ[Add[Add[m, Multiply[2, p]], 3]]]], GeQ[Add[Add[m, Multiply[2, p]], 3], 0]], Or[Or[RationalQ[b], Not[IntegerQ[Add[Add[m, Multiply[2, p]], 3]]]], GeQ[Add[Add[m, Multiply[2, p]], 3], 0]], Or[Or[RationalQ[c], Not[IntegerQ[Add[Add[m, Multiply[2, p]], 3]]]], GeQ[Add[Add[m, Multiply[2, p]], 3], 0]], Or[Or[RationalQ[d], Not[IntegerQ[Add[Add[m, Multiply[2, p]], 3]]]], GeQ[Add[Add[m, Multiply[2, p]], 3], 0]], Or[Or[RationalQ[e], Not[IntegerQ[Add[Add[m, Multiply[2, p]], 3]]]], GeQ[Add[Add[m, Multiply[2, p]], 3], 0]], Or[Or[RationalQ[f], Not[IntegerQ[Add[Add[m, Multiply[2, p]], 3]]]], GeQ[Add[Add[m, Multiply[2, p]], 3], 0]], Or[Or[RationalQ[g], Not[IntegerQ[Add[Add[m, Multiply[2, p]], 3]]]], GeQ[Add[Add[m, Multiply[2, p]], 3], 0]], NeQ[e, 0], NeQ[g, 0], NeQ[b, 0], and NeQ[c, 0] in place of RUBI's tests (LtQ[p, -1]; GtQ[m, 1]; Or[And[And[EqQ[m, 2], EqQ[p, -3]], RationalQ[a, b, c, d, e, f, g]], Not[ILtQ[Add[m, Multiply[2, p], 3], 0]]]) and of the nonzero parameters of its pattern. Keep the release tests. A repeated root can leave the integrand regular but the written result undefined.

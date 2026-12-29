@@ -1,9 +1,12 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Toolkit.EllipticSingleArctanQuartic
+import OSR.FractionalPower.PrincipalValues.ThinCuts
 import OSR.FractionalPower.WithExt
 import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.EllipticArc
+import OSR.Toolkit.EllipticPrincipalKernelCharts
 import OSR.Toolkit.RootQuotient
 
 @[expose] public section
@@ -154,5 +157,68 @@ theorem branchCutsAreThin_of_linear_arcsine_quartic {E : HeadInterpretation ℂ}
   rcases he with rfl | rfl
   · exact qab false
   · exact qab true
+
+/-- The normalized factors of the even quartic and the parameter of its linear arcsine. -/
+theorem linear_arcsine_quartic_coefficients_of_root {a b c s q : ℂ}
+    (ha : a ≠ 0) (hsq : s ^ 2 = b ^ 2 + -(4 * a * c))
+    (hq2 : q ^ 2 = -((b + s) * (a⁻¹ * 2⁻¹))) (hq0 : q ≠ 0) :
+    let r := -((b + -s) * (a⁻¹ * 2⁻¹))
+    b + s ≠ 0 ∧ b = -(a * (q ^ 2 + r)) ∧ c = a * q ^ 2 * r ∧
+      (b + -s) * (b + s)⁻¹ = r / q ^ 2 := by
+  dsimp only
+  have hb : b + s ≠ 0 := by
+    intro hb
+    apply pow_ne_zero 2 hq0
+    rw [hq2, hb]; simp
+  refine ⟨hb, ?_, ?_, ?_⟩
+  · rw [hq2]; field_simp [ha]; ring
+  · rw [hq2]; field_simp [ha]; linear_combination hsq
+  · rw [hq2]; field_simp [ha, hb]
+
+/-- Around each point where the source exists, both written factors avoid their cuts
+on points arbitrarily close by. Constant discriminant roots have their principal values. -/
+theorem principal_cuts_of_linear_arcsine_quartic (E : HeadInterpretation ℂ) (env : String → ℂ)
+    {F : Expr} {t : ℂ} (ha : env "a" ≠ 0)
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) .complex ["x"] (Function.update env "x" v) F) :
+    ∃ᶠ u in 𝓝 t, ∀ᶠ v in 𝓝 u, HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) .complex ["x"] (Function.update env "x" v)
+        (undefinedOnBranchCutsOf F [quarticArctanCut false, quarticArctanCut true]) := by
+  have K := PowerDerivativeLaws.complexWithHeads E
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  let s := I.root (env "b" ^ 2 + -(4 * env "a" * env "c")) 2
+  have h := frequently_on_kernel_chart (es := [quarticArctanCut false, quarticArctanCut true])
+    (A := fun e v => HasValueOffCuts I P .complex ["x"] (Function.update env "x" v) e)
+    (f := fun e v => evalWithPowers I P (Function.update env "x" v) e)
+  apply (h ?_ t |>.and_eventually hF.eventually_nhds).mono
+  · rintro u ⟨h1, h2⟩
+    filter_upwards [h1, h2] with v hv hw using hasValueOffCuts_undefinedOnBranchCutsOf hw hv
+  intro t₀
+  apply Eventually.of_forall
+  intro u e he
+  have q (neg : Bool) :
+      (∀ᶠ v in 𝓝 u, HasValueOffCuts I P .complex ["x"] (Function.update env "x" v) (quarticArctanCut neg)) ∧
+      (HasNonzeroDerivativeNear u (fun v => evalWithPowers I P (Function.update env "x" v) (quarticArctanCut neg)) ∨
+        ∀ᶠ v in 𝓝 u, evalWithPowers I P (Function.update env "x" v) (quarticArctanCut neg) ∈ Complex.slitPlane) := by
+    let z := if neg then -s else s
+    refine ⟨Eventually.of_forall (fun v => ?_), ?_⟩
+    · cases neg <;> simp [quarticArctanCut, quarticArctanFactor, quarticArctanCoefficient, quarticArctanDiscriminant,
+        HasValueOffCuts, PrincipalDomain.complex, Expr.variesWith, Expr.varList, Expr.closed, evalWithPowers,
+        I, P, intValue?_two_complex, intValue?_neg_one_complex, ha]
+    have ee (v : ℂ) : evalWithPowers I P (Function.update env "x" v) (quarticArctanCut neg) =
+          (env "b" + z) * ((env "a")⁻¹ * 2⁻¹) * v ^ 2 + 1 := by
+        cases neg <;> simp [quarticArctanCut, quarticArctanFactor, quarticArctanCoefficient, quarticArctanDiscriminant,
+          evalWithPowers, K.pow_two, K.pow_neg_one, I, P, s, z] <;> field_simp [ha] <;> ring
+    by_cases hz : env "b" + z = 0
+    · right
+      exact Eventually.of_forall fun v => by simp [ee, hz]
+    left
+    exact (((HasNonzeroDerivativeNear.sq u).const_mul (mul_ne_zero hz
+        (mul_ne_zero (inv_ne_zero ha) (by norm_num : (2 : ℂ)⁻¹ ≠ 0)))).const_add 1).congr fun v => by rw [ee, add_comm]
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl
+  · exact q false
+  · exact q true
 
 end OSR.Toolkit

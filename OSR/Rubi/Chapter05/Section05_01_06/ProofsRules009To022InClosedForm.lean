@@ -5,6 +5,8 @@ public import OSR.Expr
 public import OSR.Registry
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules009To022
 public import OSR.Toolkit.MathlibImports
+import OSR.Rubi.Chapter05.Section05_01_06.ProofsAtNegativeRootScale -- shake: keep (export discovers these proofs here)
+import OSR.Rubi.Chapter05.Section05_01_06.ProofsWithPrincipalValuesByRotation -- shake: keep (export discovers these proofs here)
 
 @[expose] public section
 noncomputable section

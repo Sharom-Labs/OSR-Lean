@@ -12,6 +12,7 @@ import OSR.Decide
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
+import OSR.Rubi.Chapter01.Section01_02_01_01.ProofsAtRepeatedQuadraticRoots -- shake: keep (export discovers the refutations here)
 import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers

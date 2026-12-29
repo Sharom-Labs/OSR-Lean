@@ -1,10 +1,11 @@
 module
 
 public import OSR.Rubi.Chapter05.Section05_01_06.ProofsFresnelWithDefinedScales
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.PrincipalValues.VaryingCuts
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter05.Section05_01_06.ProofsRules009To022InClosedFormPart2
+import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 
@@ -116,5 +117,131 @@ theorem rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBin
 theorem rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_complex :
     rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.HoldsForAllExponentsWithHeads rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.heads .complex :=
   fresnel_of_reciprocal_scale rfl rfl (by decide) (by decide) rfl rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_off_all_cuts
+
+/-- The release condition `b ≠ 0` suffices for the constant principal square root. -/
+theorem rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedForm_holds_complex :
+    rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedForm.HoldsForAllExponentsWithHeads rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedForm.heads .complex := by
+  have h := rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_complex
+  refine ⟨h.1, fun E hE => ?_⟩
+  obtain ⟨hcut, hzero, hbody⟩ := h.2 E hE
+  have himpl (env : String → ℂ)
+      (hc : ∀ c ∈ rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedForm.conditions,
+        ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c) :
+      ∀ c ∈ rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.conditions,
+        ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c := by
+    simp only [rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedForm, rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate, List.forall_mem_cons, List.not_mem_nil, and_true,
+      ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, PrincipalDomain.complex,
+      Expr.variesWith, Expr.varList, List.contains_nil, List.any_eq_false, FieldInterpretation.withHeadInterpretation,
+      FieldInterpretation.complex, intValue_complex_two, complex_sqrt_eq_zero, true_and] at hc ⊢
+    norm_num [intValue_complex_two, complex_sqrt_eq_zero] at hc ⊢
+    tauto
+  refine ⟨by simp [rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedForm], fun env hc => hzero env (himpl env hc), ?_⟩
+  intro env hc
+  exact hbody env (himpl env hc)
+
+/-- The release condition `b ≠ 0` suffices for the constant principal square root. -/
+theorem rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedForm_holds_complex :
+    rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedForm.HoldsForAllExponentsWithHeads rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedForm.heads .complex := by
+  have h := rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_complex
+  refine ⟨h.1, fun E hE => ?_⟩
+  obtain ⟨hcut, hzero, hbody⟩ := h.2 E hE
+  have himpl (env : String → ℂ)
+      (hc : ∀ c ∈ rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedForm.conditions,
+        ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c) :
+      ∀ c ∈ rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.conditions,
+        ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c := by
+    simp only [rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedForm, rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate, List.forall_mem_cons, List.not_mem_nil, and_true,
+      ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, PrincipalDomain.complex,
+      Expr.variesWith, Expr.varList, List.contains_nil, List.any_eq_false, FieldInterpretation.withHeadInterpretation,
+      FieldInterpretation.complex, intValue_complex_two, complex_sqrt_eq_zero, true_and] at hc ⊢
+    norm_num [intValue_complex_two, complex_sqrt_eq_zero] at hc ⊢
+    tauto
+  refine ⟨by simp [rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedForm], fun env hc => hzero env (himpl env hc), ?_⟩
+  intro env hc
+  exact hbody env (himpl env hc)
+
+/-- The release condition `b ≠ 0` suffices for the constant principal square root. -/
+theorem rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm_holds_complex :
+    rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm.HoldsForAllExponentsWithHeads rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm.heads .complex := by
+  have h := rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_complex
+  refine ⟨h.1, fun E hE => ?_⟩
+  obtain ⟨hcut, hzero, hbody⟩ := h.2 E hE
+  have himpl (env : String → ℂ)
+      (hc : ∀ c ∈ rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm.conditions,
+        ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c) :
+      ∀ c ∈ rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.conditions,
+        ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c := by
+    simp only [rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm, rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate, List.forall_mem_cons, List.not_mem_nil, and_true,
+      ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, PrincipalDomain.complex,
+      Expr.variesWith, Expr.varList, List.contains_nil, List.any_eq_false, FieldInterpretation.withHeadInterpretation,
+      FieldInterpretation.complex, intValue_complex_two, complex_sqrt_eq_zero, true_and] at hc ⊢
+    norm_num [intValue_complex_two, complex_sqrt_eq_zero] at hc ⊢
+    tauto
+  refine ⟨by simp [rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm], fun env hc => hzero env (himpl env hc), ?_⟩
+  intro env hc
+  exact hbody env (himpl env hc)
+
+/-- The release condition `b ≠ 0` suffices for the constant principal square root. -/
+theorem rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm_holds_complex :
+    rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm.HoldsForAllExponentsWithHeads rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm.heads .complex := by
+  have h := rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_complex
+  refine ⟨h.1, fun E hE => ?_⟩
+  obtain ⟨hcut, hzero, hbody⟩ := h.2 E hE
+  have himpl (env : String → ℂ)
+      (hc : ∀ c ∈ rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm.conditions,
+        ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c) :
+      ∀ c ∈ rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.conditions,
+        ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c := by
+    simp only [rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm, rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate, List.forall_mem_cons, List.not_mem_nil, and_true,
+      ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, PrincipalDomain.complex,
+      Expr.variesWith, Expr.varList, List.contains_nil, List.any_eq_false, FieldInterpretation.withHeadInterpretation,
+      FieldInterpretation.complex, intValue_complex_two, complex_sqrt_eq_zero, true_and] at hc ⊢
+    norm_num [intValue_complex_two, complex_sqrt_eq_zero] at hc ⊢
+    tauto
+  refine ⟨by simp [rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedForm], fun env hc => hzero env (himpl env hc), ?_⟩
+  intro env hc
+  exact hbody env (himpl env hc)
+
+/-- The release condition `b ≠ 0` suffices for the constant principal square root. -/
+theorem rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm_holds_complex :
+    rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm.HoldsForAllExponentsWithHeads rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm.heads .complex := by
+  have h := rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_complex
+  refine ⟨h.1, fun E hE => ?_⟩
+  obtain ⟨hcut, hzero, hbody⟩ := h.2 E hE
+  have himpl (env : String → ℂ)
+      (hc : ∀ c ∈ rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm.conditions,
+        ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c) :
+      ∀ c ∈ rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.conditions,
+        ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c := by
+    simp only [rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm, rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate, List.forall_mem_cons, List.not_mem_nil, and_true,
+      ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, PrincipalDomain.complex,
+      Expr.variesWith, Expr.varList, List.contains_nil, List.any_eq_false, FieldInterpretation.withHeadInterpretation,
+      FieldInterpretation.complex, intValue_complex_two, complex_sqrt_eq_zero, true_and] at hc ⊢
+    norm_num [intValue_complex_two, complex_sqrt_eq_zero] at hc ⊢
+    tauto
+  refine ⟨by simp [rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm], fun env hc => hzero env (himpl env hc), ?_⟩
+  intro env hc
+  exact hbody env (himpl env hc)
+
+/-- The release condition `b ≠ 0` suffices for the constant principal square root. -/
+theorem rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm_holds_complex :
+    rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm.HoldsForAllExponentsWithHeads rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm.heads .complex := by
+  have h := rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate_holds_complex
+  refine ⟨h.1, fun E hE => ?_⟩
+  obtain ⟨hcut, hzero, hbody⟩ := h.2 E hE
+  have himpl (env : String → ℂ)
+      (hc : ∀ c ∈ rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm.conditions,
+        ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c) :
+      ∀ c ∈ rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate.conditions,
+        ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex env c := by
+    simp only [rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm, rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormNondegenerate, List.forall_mem_cons, List.not_mem_nil, and_true,
+      ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, PrincipalDomain.complex,
+      Expr.variesWith, Expr.varList, List.contains_nil, List.any_eq_false, FieldInterpretation.withHeadInterpretation,
+      FieldInterpretation.complex, intValue_complex_two, complex_sqrt_eq_zero, true_and] at hc ⊢
+    norm_num [intValue_complex_two, complex_sqrt_eq_zero] at hc ⊢
+    tauto
+  refine ⟨by simp [rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedForm], fun env hc => hzero env (himpl env hc), ?_⟩
+  intro env hc
+  exact hbody env (himpl env hc)
 
 end OSR.Rubi
