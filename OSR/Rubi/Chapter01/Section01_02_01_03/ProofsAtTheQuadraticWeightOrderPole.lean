@@ -53,7 +53,7 @@ local macro "read_chart" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" loc:Lean.Pars
 def rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormAsWritten : CalculusRule :=
   { rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedForm with
     id := rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedForm.id ++ "AsWritten"
-    conditions := rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedForm.conditions.take 2 }
+    conditions := rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedForm.conditions.take 4 }
 
 /-- Lower the quadratic order, without ignoring the branches of the input powers. -/
 def rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormByLoweringQuadraticOrder : CalculusRule :=
@@ -108,5 +108,99 @@ theorem rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFor
     have hQn := Complex.slitPlane_ne_zero hq
     read_chart [r, rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormAsWritten, rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedForm, env, witness, hl, hq, hLn, hQn] at ⊢
   · read_chart [r, rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormAsWritten, rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedForm, env, witness] at ⊢
+
+
+local notation "written37" => rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormAsWritten
+local notation "base37" => rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedForm
+local notation "lower37" => rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormByLoweringQuadraticOrder
+
+private theorem covers37 {𝕜 : Type} [NontriviallyNormedField 𝕜] {S : CoverageReading 𝕜}
+    (e₀ : ∀ env, S.condition env (.ne (.var "e") (.int 0)) → env "e" ≠ 0)
+    (ord₀ : ∀ env, env "m" + 2 * env "p" + 2 ≠ 0 →
+      S.condition env (.ne (add (add (v "m") (mul (i 2) (v "p"))) (i 2)) (i 0)))
+    (ord₁ : ∀ env, env "e" * (env "m" + 2 * env "p" + 1) ≠ 0 → S.condition env regularTest)
+    (hCuts : S.cuts base37 = [] ∧ S.cuts lower37 = [])
+    (hBase : S.defined base37 = S.defined written37)
+    (hD : ∀ ρ, S.defined written37 ρ (written37).body → S.defined lower37 ρ (written37).body) :
+    S.CoversAt written37 [base37, lower37] := by
+  intro env t ht
+  by_cases ho : env "m" + 2 * env "p" + 2 = 0
+  · have he := e₀ env (ht.1 _ (by simp [rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormAsWritten,
+      rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedForm]))
+    have ho' : env "m" + 2 * env "p" + 1 ≠ 0 := by
+      intro hz
+      have hh : (1 : 𝕜) = 0 := by linear_combination ho - hz
+      exact one_ne_zero hh
+    refine ⟨lower37, by simp, ?_, ?_⟩
+    · intro g hg
+      have hg' : g = regularTest := List.mem_singleton.1 hg
+      subst g
+      exact ord₁ env (mul_ne_zero he ho')
+    · simp only [hCuts.2]
+      change ∀ᶠ v in 𝓝 t, S.defined lower37 (Function.update env "x" v) (written37).body
+      exact ht.2.mono fun _ hv => hD _ hv
+  · refine ⟨base37, by simp, ?_, ?_⟩
+    · intro g hg
+      have hg' : g ∈ (written37).conditions ∨ g = .ne (add (add (v "m") (mul (i 2) (v "p"))) (i 2)) (i 0) := by
+        have hs : (base37).conditions = (written37).conditions ++
+            [.ne (add (add (v "m") (mul (i 2) (v "p"))) (i 2)) (i 0)] := rfl
+        rwa [hs, List.mem_append, List.mem_singleton] at hg
+      rcases hg' with hh | rfl
+      · exact ht.1 g hh
+      · exact ord₀ env ho
+    · simp only [hCuts.1]
+      change ∀ᶠ v in 𝓝 t, S.defined base37 (Function.update env "x" v) (written37).body
+      rw [hBase]
+      exact ht.2
+
+/-- The printed rule works away from its order pole. The lowering recurrence covers the pole. -/
+theorem rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormAsWritten_covered_by_variants_real :
+    CalculusRule.CoveredByVariants written37 [] [base37, lower37] .real := by
+  refine ⟨by simp, ?_, ⟨.none, witness, 0, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
+  · simp only [List.mem_cons, List.not_mem_nil, or_false]
+    rintro r (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
+  · read_chart [rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormAsWritten,
+      rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedForm, witness] at ⊢
+  · filter_upwards [near_real] with t ht
+    obtain ⟨hl, hq⟩ := ht
+    have hLn := hl.ne'
+    have hQn := hq.ne'
+    read_chart [rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormAsWritten,
+      rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedForm,
+      witness, hl, hq, hLn, hQn] at ⊢
+  · intro E _
+    refine covers37 (fun _ h => ?_) (fun _ h => ?_) (fun _ h => ?_) ⟨rfl, rfl⟩ rfl (fun _ h => h)
+    · simpa [CoverageReading.real, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using h
+    all_goals simpa [CoverageReading.real, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      regularTest, divisor, order, add, mul, v, i] using h
+
+/-- The same split covers every written complex source point off the principal cuts. -/
+theorem rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormAsWritten_covered_by_variants_complex :
+    CalculusRule.CoveredByVariants written37 [] [base37, lower37] .complex := by
+  refine ⟨by simp, ?_, ⟨.none, witness, 0, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
+  · simp only [List.mem_cons, List.not_mem_nil, or_false]
+    rintro r (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
+  · read_chart [rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormAsWritten,
+      rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedForm, witness] at ⊢
+  · filter_upwards [near_complex] with t ht
+    obtain ⟨hl, hq⟩ := ht
+    have hLn := Complex.slitPlane_ne_zero hl
+    have hQn := Complex.slitPlane_ne_zero hq
+    read_chart [rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormAsWritten,
+      rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedForm,
+      witness, hl, hq, hLn, hQn] at ⊢
+  · intro E _
+    refine covers37 (fun _ h => ?_) (fun _ h => ?_) (fun _ h => ?_) ⟨rfl, rfl⟩ rfl ?_
+    · simpa [CoverageReading.complex, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers] using h
+    · simpa [CoverageReading.complex, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers,
+        regularTest, divisor, order, add, mul, v, i] using h
+    · simpa [CoverageReading.complex, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers,
+        regularTest, divisor, order, add, mul, v, i] using h
+    · intro ρ h
+      simpa [CoverageReading.complex, HasValueOffCuts, Expr.variesWith, Expr.varList,
+        CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, lowerRule,
+        rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormAsWritten,
+        rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedFormByLoweringQuadraticOrder,
+        rubi01_02_01_03Rule037LinearPowerTimesLinearTimesQuadraticPowerClosedForm] using h
 
 end OSR.Rubi
