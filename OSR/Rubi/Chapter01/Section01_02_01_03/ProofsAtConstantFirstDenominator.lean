@@ -26,15 +26,15 @@ open OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Toolkit.StationaryDenomina
 abbrev v := Expr.var
 abbrev z := Expr.int
 abbrev add := Expr.app2 .add
-abbrev A := add (v "d") (mul (v "e") (v "x"))
-abbrev B := add (v "f") (mul (v "g") (v "x"))
-abbrev Q := add (add (v "a") (mul (v "b") (v "x"))) (mul (v "c") (.pow (v "x") (z 2)))
+abbrev firstAffine := add (v "d") (mul (v "e") (v "x"))
+abbrev secondAffine := add (v "f") (mul (v "g") (v "x"))
+abbrev quadratic := add (add (v "a") (mul (v "b") (v "x"))) (mul (v "c") (.pow (v "x") (z 2)))
 abbrev sqrt (F : Expr) := Expr.app2 .root F (z 2)
 abbrev order := mul (z 3) (inv (z 2))
 
 private theorem first_affine_three_halves {𝕜 : Type} [RCLike 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} :
-    Transport (I := I) (P := P) [.eq (v "e") (z 0)] (.pow A order) (.pow (v "d") order) := by
+    Transport (I := I) (P := P) [.eq (v "e") (z 0)] (.pow firstAffine order) (.pow (v "d") order) := by
   constructor
   · intro env he x hd
     have he : env "e" = 0 := by
@@ -53,7 +53,7 @@ def rubi01_02_01_03Rule093QuadraticPowerOverTwoLinearsExpansionAtConstantFirstDe
   { rubi01_02_01_03Rule093QuadraticPowerOverTwoLinearsExpansion with
     id := "integration.rubi01_02_01_03Rule093QuadraticPowerOverTwoLinearsExpansionAtConstantFirstDenominator"
     result := mul (inv (v "d")) (v "I1")
-    integrals := [("I1", mul (.pow Q (v "p")) (inv B))]
+    integrals := [("I1", mul (.pow quadratic (v "p")) (inv secondAffine))]
     conditions := [.eq (v "e") (z 0)] }
 
 theorem rubi01_02_01_03Rule093QuadraticPowerOverTwoLinearsExpansionAtConstantFirstDenominator_holds_real :
@@ -70,7 +70,7 @@ def rubi01_02_01_03Rule104OneOverProductOfLinearToThreeHalvesAndSqrtLinearAndSqr
   { rubi01_02_01_03Rule104OneOverProductOfLinearToThreeHalvesAndSqrtLinearAndSqrtQuadraticExpansion with
     id := "integration.rubi01_02_01_03Rule104OneOverProductOfLinearToThreeHalvesAndSqrtLinearAndSqrtQuadraticExpansionAtConstantFirstDenominator"
     result := mul (inv (.pow (v "d") order)) (v "I1")
-    integrals := [("I1", mul (z 1) (inv (mul (sqrt B) (sqrt Q))))]
+    integrals := [("I1", mul (z 1) (inv (mul (sqrt secondAffine) (sqrt quadratic))))]
     conditions := [.eq (v "e") (z 0)] }
 
 theorem rubi01_02_01_03Rule104OneOverProductOfLinearToThreeHalvesAndSqrtLinearAndSqrtQuadraticExpansionAtConstantFirstDenominator_holds_real :
@@ -87,7 +87,7 @@ def rubi01_02_01_03Rule110LinearPowerTimesQuadraticPowerOverLinearExpansionAtCon
   { rubi01_02_01_03Rule110LinearPowerTimesQuadraticPowerOverLinearExpansion with
     id := "integration.rubi01_02_01_03Rule110LinearPowerTimesQuadraticPowerOverLinearExpansionAtConstantFirstDenominator"
     result := mul (inv (v "d")) (v "I1")
-    integrals := [("I1", mul (.pow B (v "n")) (.pow Q (v "p")))]
+    integrals := [("I1", mul (.pow secondAffine (v "n")) (.pow quadratic (v "p")))]
     conditions := [.eq (v "e") (z 0)] }
 
 theorem rubi01_02_01_03Rule110LinearPowerTimesQuadraticPowerOverLinearExpansionAtConstantFirstDenominator_holds_real :
