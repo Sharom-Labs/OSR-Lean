@@ -7405,6 +7405,7 @@
 =1710bb4f62	strengthened: the only additional condition is f ≠ 0. The two nonzero isotropic coefficients follow from the printed tests and the source domain.
 =e42674895a	result: Integrate the affine numerator, keeping the constant quadratic power.
 =492bd65b04	strengthened: Keep exactly the written selectors and the unchanged written formula.
+=7b48d54bbf	corrected: Integrate the affine numerator, keeping the constant quadratic power.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26622,15 +26623,15 @@ integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingAsPri
 integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummands	=bd1e85cd1c
 integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummandsFunctionFactor	=bd1e85cd1c
 integration.rubi01_02_01_02Rule008LinearTimesQuadraticPowerClosedFormAsWritten	=492bd65b04
-integration.rubi01_02_01_02Rule008LinearTimesQuadraticPowerClosedFormAtConstantQuadratic	=e42674895a
-integration.rubi01_02_01_02Rule008LinearTimesQuadraticPowerClosedFormAtAffineLogarithmicDerivative	result: At degree one and order minus one, extract d/b and leave the logarithmic derivative.
-integration.rubi01_02_01_02Rule008LinearTimesQuadraticPowerClosedFormAtQuadraticLogarithmicDerivative	result: At degree two and order minus one, extract e/(2c) and leave the logarithmic derivative.
-integration.rubi01_02_01_02Rule008LinearTimesQuadraticPowerClosedFormUsingQuadraticCoefficient	result: Use e/(2c) for the shifted-power primitive without dividing by the linear coefficient.
+integration.rubi01_02_01_02Rule008LinearTimesQuadraticPowerClosedFormAtConstantQuadratic	=7b48d54bbf
+integration.rubi01_02_01_02Rule008LinearTimesQuadraticPowerClosedFormAtAffineLogarithmicDerivative	corrected: At degree one and order minus one, extract d/b and leave the logarithmic derivative.
+integration.rubi01_02_01_02Rule008LinearTimesQuadraticPowerClosedFormAtQuadraticLogarithmicDerivative	corrected: At degree two and order minus one, extract e/(2c) and leave the logarithmic derivative.
+integration.rubi01_02_01_02Rule008LinearTimesQuadraticPowerClosedFormUsingQuadraticCoefficient	corrected: Use e/(2c) for the shifted-power primitive without dividing by the linear coefficient.
 integration.rubi01_02_01_02Rule003LinearTimesQuadraticPowerReductionAsWritten	=492bd65b04
-integration.rubi01_02_01_02Rule003LinearTimesQuadraticPowerReductionAtConstantQuadratic	=e42674895a
-integration.rubi01_02_01_02Rule003LinearTimesQuadraticPowerReductionAtRepeatedRootLogarithm	result: Use log of the absolute quadratic and the rational boundary term at order minus one.
-integration.rubi01_02_01_02Rule003LinearTimesQuadraticPowerReductionAtMinusOneWithLogarithmicDerivative	result: Keep the logarithmic derivative as a residual, without imposing a logarithm cut.
+integration.rubi01_02_01_02Rule003LinearTimesQuadraticPowerReductionAtConstantQuadratic	=7b48d54bbf
+integration.rubi01_02_01_02Rule003LinearTimesQuadraticPowerReductionAtRepeatedRootLogarithm	corrected: Use log of the absolute quadratic and the rational boundary term at order minus one.
+integration.rubi01_02_01_02Rule003LinearTimesQuadraticPowerReductionAtMinusOneWithLogarithmicDerivative	corrected: Keep the logarithmic derivative as a residual, without imposing a logarithm cut.
 integration.rubi01_02_01_02Rule026LinearPowerTimesQuadraticPowerClosedFormAsWritten	=492bd65b04
-integration.rubi01_02_01_02Rule026LinearPowerTimesQuadraticPowerClosedFormAtConstantAffinePower	result: Extract the stationary affine power.
-integration.rubi01_02_01_02Rule026LinearPowerTimesQuadraticPowerClosedFormAtMinusOneByCommonRootCancellation	result: Cancel the common root, leaving e squared times a constant or linear reciprocal.
-integration.rubi01_02_01_02Rule026LinearPowerTimesQuadraticPowerClosedFormAtProportionalLinearPowers	result: The proportional affine powers with opposite orders give a locally constant product.
+integration.rubi01_02_01_02Rule026LinearPowerTimesQuadraticPowerClosedFormAtConstantAffinePower	corrected: Extract the stationary affine power.
+integration.rubi01_02_01_02Rule026LinearPowerTimesQuadraticPowerClosedFormAtMinusOneByCommonRootCancellation	corrected: Cancel the common root, leaving e squared times a constant or linear reciprocal.
+integration.rubi01_02_01_02Rule026LinearPowerTimesQuadraticPowerClosedFormAtProportionalLinearPowers	corrected: The proportional affine powers with opposite orders give a locally constant product.

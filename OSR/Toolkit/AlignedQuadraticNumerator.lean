@@ -29,7 +29,7 @@ abbrev shiftedPrimitive := mul (mul logWeight (.pow (add p (z 1)) (z (-1)))) (.p
 
 variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-private theorem hRateReduction (law : InterpretationLaws I P) {cs : List Condition} {W : Expr}
+private theorem log_derivative_reduction (law : InterpretationLaws I P) {cs : List Condition} {W : Expr}
     (hW : isConstantCoefficient "x" [] W = true) (hHole : containsNoIntegral ["I1"] W = true)
     (hChart : ∀ env, AllConditionsHold I P env cs → ∀ t,
       env "p" = -1 ∧ TermIsDefined I P (Function.update env "x" t) W ∧
@@ -54,7 +54,7 @@ private theorem hRateReduction (law : InterpretationLaws I P) {cs : List Conditi
 theorem aligned_log_derivative (law : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" alignedAtMinusOne linearNumeratorBody
       (mul logWeight (v "I1")) [("I1", logarithmicDerivative)] := by
-  refine hRateReduction law (by decide) (by decide) fun env hc t => ?_
+  refine log_derivative_reduction law (by decide) (by decide) fun env hc t => ?_
   simp [alignedAtMinusOne, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue, Expr.closed] at hc
   have ha : env "b"*env "e" - 2*env "c"*env "d" = 0 := by linear_combination -hc.1
   have hz := mul_ne_zero (by norm_num : (2 : 𝕜) ≠ 0) hc.2.2
@@ -66,7 +66,7 @@ theorem aligned_log_derivative (law : InterpretationLaws I P) :
 theorem affine_log_derivative (law : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" affineAtMinusOne linearNumeratorBody
       (mul affineWeight (v "I1")) [("I1", logarithmicDerivative)] := by
-  refine hRateReduction law (by decide) (by decide) fun env hc t => ?_
+  refine log_derivative_reduction law (by decide) (by decide) fun env hc t => ?_
   simp [affineAtMinusOne, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue, Expr.closed] at hc
   refine ⟨hc.2.2.1, ?_, ?_⟩
   · simp [TermIsDefined, exprValue, Expr.closed, Function.update, hc.2.2.2]
