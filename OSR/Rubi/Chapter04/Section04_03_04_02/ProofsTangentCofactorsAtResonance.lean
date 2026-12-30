@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_04_02.StatedRules001To023
 public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.TangentCoordinate
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.ConstantPrimitive
@@ -22,28 +23,6 @@ local macro "principal_defined" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tact
 
 private def resonanceSample {𝕜 : Type} [Ring 𝕜] (s : String) : 𝕜 :=
   if s = "e" then 0 else if s = "a" then 2 else if s = "c" then 3 else if s = "n" then -2 else 1
-
-private theorem tangent_jacobian {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜}
-    {P : PowerExtension I} (L : InterpretationLaws I P) (u : 𝕜) (h : I.tanDefined u) :
-    1 + I.tan u ^ 2 = (I.cos u ^ 2)⁻¹ := by
-  have hc := L.fn.tan_ne _ h
-  rw [L.fn.tan_eq]
-  field_simp
-  linear_combination L.fn.sq u
-
-def tangentCoordinate : Expr :=
-  .app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))
-
-/-- Pull back the rational Jacobian by the tangent, leaving the two power bases intact. -/
-def tangentChart (R : CalculusRule) (B : Expr) : CalculusRule :=
-  { R with
-    id := R.id ++ "TangentCoordinate"
-    legacyId := none
-    shape := .antiderivSubst
-    conditions := [.ne (.var "f") (.int 0)]
-    result := .app2 .mul (.pow (.var "f") (.int (-1))) (.var "I1")
-    integrals := [("I1", .app2 .mul (.pow (.app2 .add (.int 1) (.pow (.var "x") (.int 2))) (.int (-1))) B)]
-    substs := [("I1", tangentCoordinate)] }
 
 /-- With `m = 1` and `n = -2`, the printed denominator vanishes at a regular source point. -/
 theorem rubi04_03_04_02Rule016TwoPowersOfLinearInTanTimesQuadraticInTanReduction_not_holds_real : ¬ rubi04_03_04_02Rule016TwoPowersOfLinearInTanTimesQuadraticInTanReduction.HoldsForAllExponents .real := by
