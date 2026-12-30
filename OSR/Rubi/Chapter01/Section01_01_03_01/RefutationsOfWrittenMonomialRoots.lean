@@ -1,9 +1,9 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsMonomialRootForEveryExponent
+public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.SubstitutionDomain
+import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsMonomialRootForEveryExponent
 
 /-! # The monomial-root substitution at integer inner order
 
