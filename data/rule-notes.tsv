@@ -7346,40 +7346,6 @@
 =d578d47d14	strengthened: The written noninteger and integer-order selectors imply half-integer q. Definedness of the real power in the source then forces a positive quadratic base; real arctanh forces 1 − c²x² > 0. Hence d > 0 without a logarithm test. The printed selector excluding positive d has no real source.
 =4dcc93cb5a	strengthened: The written residual uses the derivative of the inner function. Restrict the differentiability test to points where the printed power weight and the inverse function both have a value; do not change the integrand.
 =33e882579e	strengthened: for each constant under a root, or under a power whose exponent need not be an integer, in the integrand or in a condition, there is a condition that it is off the cut (-∞, 0]; for a root it may also be 0, and for a power the exponent may also be an integer. Over ℂ the root and the power have their principal value on the cut too, and the parent formula now also handles principal square roots there.
-=212221b8a3	refutation: At c = −1, other coefficients 1, x = 2, the source is defined on a neighborhood, but the residual integrand has no value. The shifted normalization places a zero or negative constant in a divisor or root of the residual integrand.
-=67ec96a5ca	refutation: At e = 2, other coefficients 1, x = 0, the source is defined on a neighborhood, but the residual integrand has no value. The shifted normalization places a zero or negative constant in a divisor or root of the residual integrand.
-=c51b905697	result: Normalize the selected affine factor by the positive magnitude of its slope d, preserving its zero set and its power or square-root domain. This changes the written normalization, but adds no restriction to the original affine pattern.
-=1d74e50e81	result: Normalize the selected affine factor by the positive magnitude of its slope f, preserving its zero set and its power or square-root domain. This changes the written normalization, but adds no restriction to the original affine pattern.
-=e444203f15	corrected: Normalize the selected affine factor by the positive magnitude of its slope d, preserving its zero set and its power or square-root domain. This changes the written normalization, but adds no restriction to the original affine pattern.
-=c688811dde	corrected: Normalize the selected affine factor by the positive magnitude of its slope f, preserving its zero set and its power or square-root domain. This changes the written normalization, but adds no restriction to the original affine pattern.
-=9bf11a7210	refutation: At c = −1, other coefficients 1, x = 2, the source is defined on a neighborhood, but the residual integrand has no value. The normalized radicand 1 − x is −1 at the witness.
-=665d3b9963	refutation: At e = 2, other coefficients 1, x = 0, the source is defined on a neighborhood, but the residual integrand has no value. The normalized radicand is −1 at the witness.
-=8c43eef13c	range: the statement has GeQ[0, Multiply[Multiply[-1, f], Power[Add[Multiply[d, e], Multiply[Multiply[-1, c], f]], -1]]], NeQ[b, 0], NeQ[d, 0], and NeQ[f, 0] in place of RUBI's tests (Not[GtQ[Multiply[-1, f, Power[Add[Multiply[d, e], Multiply[-1, c, f]], -1]], 0]]) and of the nonzero parameters of its pattern. The numerical selectors in the OSR translation of the release, with its coefficient pattern.
-=47f8a4c435	corrected: Divide the polynomial by the first affine base, raise only its exponent, and retain the other factors in the residual. No additional restriction on the source parameters is needed.
-=b3de82768e	refutation: At m = −2, the other exponents equal to 1, P(x) = 1, all affine coefficients 1 (or c = 2, e = 1 to isolate the second determinant), and x = 0, the source is defined on a neighborhood. The fixed zero determinant makes the written result undefined throughout that neighborhood.
-=41a92530cd	refutation: At m = −2, the other exponents equal to 1, P(x) = x³ + 1, a = b = c = d = 1, and x = 0, the source is defined on a neighborhood. The fixed zero determinant makes the written result undefined throughout that neighborhood.
-=22bded01e4	strengthened: Use the source selectors without the determinant guard.
-=4b95f93432	refutation: At m = −2, the other exponents equal to 1, P(x) = 1, all affine coefficients 1 except e = 2 for the first determinant or c = 2 for the second, and x = 0, the source is defined on a neighborhood. The fixed zero determinant makes the written result undefined throughout that neighborhood.
-=4367f11277	corrected: Differentiate the weight and reciprocals of all three roots after raising the first affine order. The replacement adds no restriction to the release pattern and selectors.
-=b599e05fb8	refutation: Take m = −2, A = 0, all slopes and the intercept a equal to 1, and exactly one of c, e, g equal to 1 and the other two equal to 2. At x = 0 all bases are positive and the integrand is defined on a neighborhood in either domain. The one vanishing determinant makes the written result undefined there.
-=b5686a0131	corrected: Split the affine weight in the coordinate e + f x. This works without additional source restrictions.
-=eaea12077a	refutation: At x = 0 with p = −1 − √2, b = 2 and all remaining coefficients and n equal to 1, the source integrand is regular near 0, but c f − d e is zero. Rubi also asks SumSimplerQ[p, 1]. This selector has no Lean interpretation; the refutation is of the translated rule, and does not certify Rubi’s selection.
-=3ed4a7564e	corrected: Normalize by the positive magnitude of d, keeping the source domain and eliminating any need for a determinant or intercept restriction.
-=55e0ce51be	refutation: At e = 2, all other coefficients 1, and x = 0, the source is regular but the residual takes the square root of −(1+x).
-=d928022075	corrected: Use the first square root as a real coordinate and integrate the two remaining factors as square roots of quadratic binomials. No sign or determinant condition is added to the source pattern.
-=b287070a53	refutation: At c = e = 2, all other coefficients 1, and x = 1, the numerical selector holds and the source is regular, but the result takes the square root of the fixed negative number −b/d = −1.
-=b45f596022	refutation: At c = e = 2, all other coefficients 1, and x = 1, the numerical selector holds and the source is regular, but the result takes the square root of the fixed negative number −b/d = −1. Rubi’s two SimplerQ tests have no Lean interpretation; this proves the failure of the algebraic translation but does not certify Rubi’s selection.
-=0f62c09c7f	corrected: Divide the selected affine by the positive magnitude of d and preserve the original powered bases. No new source restriction is required.
-=24cc35223f	corrected: Change the reduction to avoid determinant divisors while retaining the principal values of the original roots and powers.
-=704e94e27d	refutation: At x = 1 the source is regular while a written determinant divisor vanishes.
-=a88a4ff933	written: The positive written orders imply the degree denominator is strictly positive, so the unchanged result needs no additional guard.
-=a08c2e5f47	corrected: Split the quadratic order with no additional restriction.
-=9ff9480ec5	refutation: The written coefficient has a zero divisor near a regular source point.
-=41c44f7552	written: The source selectors already imply nonvanishing of the written divisor.
-=16e616022a	corrected: Split a nonclosed order without an additional domain restriction.
-=c70fb6c194	refutation: The printed coefficient has a zero divisor while the source stays regular.
-=b023de05e0	corrected: Replace the exceptional closed form by a two-integral affine-order split on the entire source domain.
-=98b24a8218	refutation: An affine divisor vanishes while the three source powers are regular.
 =e3906e99cd	corrected: At base one, the primitive is the coordinate wherever the original source is defined. The exponent is not evaluated across any original pole.
 =1031d077ef	corrected: At zero affine slope, pull the powered constant out of the residual integral. No additional condition on the intercept is needed on the unchanged source.
 =2b77e63174	corrected: Integrates the quadratic power at a repeated root before differentiating the affine factor.
@@ -7393,6 +7359,28 @@
 =bd51266762	strengthened: Removes nonzero parameter approximations without changing the printed result or residuals. The coverage proof uses a superset that omits Not[LtQ[q, -1]].
 =afd80ad26b	strengthened: Uses only the written coefficient and order selectors; the printed result and residuals are unchanged.
 =b6a8f1104e	strengthened: Uses the written degree bound instead of asking separately for a defined centering shift. The coverage proof works even without the remaining selection tests.
+=24cc35223f	corrected: Change the reduction to avoid determinant divisors while retaining the principal values of the original roots and powers.
+=4367f11277	corrected: Differentiate the weight and reciprocals of all three roots after raising the first affine order. The replacement adds no restriction to the release pattern and selectors.
+=47f8a4c435	corrected: Divide the polynomial by the first affine base, raise only its exponent, and retain the other factors in the residual. No additional restriction on the source parameters is needed.
+=0f62c09c7f	corrected: Divide the selected affine by the positive magnitude of d and preserve the original powered bases. No new source restriction is required.
+=3ed4a7564e	corrected: Normalize by the positive magnitude of d, keeping the source domain and eliminating any need for a determinant or intercept restriction.
+=e444203f15	corrected: Normalize the selected affine factor by the positive magnitude of its slope d, preserving its zero set and its power or square-root domain. This changes the written normalization, but adds no restriction to the original affine pattern.
+=c688811dde	corrected: Normalize the selected affine factor by the positive magnitude of its slope f, preserving its zero set and its power or square-root domain. This changes the written normalization, but adds no restriction to the original affine pattern.
+=b5686a0131	corrected: Split the affine weight in the coordinate e + f x. This works without additional source restrictions.
+=d928022075	corrected: Use the first square root as a real coordinate and integrate the two remaining factors as square roots of quadratic binomials. No sign or determinant condition is added to the source pattern.
+=8c43eef13c	range: the statement has GeQ[0, Multiply[Multiply[-1, f], Power[Add[Multiply[d, e], Multiply[Multiply[-1, c], f]], -1]]], NeQ[b, 0], NeQ[d, 0], and NeQ[f, 0] in place of RUBI's tests (Not[GtQ[Multiply[-1, f, Power[Add[Multiply[d, e], Multiply[-1, c, f]], -1]], 0]]) and of the nonzero parameters of its pattern. The numerical selectors in the OSR translation of the release, with its coefficient pattern.
+=b287070a53	refutation: At c = e = 2, all other coefficients 1, and x = 1, the numerical selector holds and the source is regular, but the result takes the square root of the fixed negative number −b/d = −1.
+=b45f596022	refutation: At c = e = 2, all other coefficients 1, and x = 1, the numerical selector holds and the source is regular, but the result takes the square root of the fixed negative number −b/d = −1. Rubi’s two SimplerQ tests have no Lean interpretation; this proves the failure of the algebraic translation but does not certify Rubi’s selection.
+=9bf11a7210	refutation: At c = −1, other coefficients 1, x = 2, the source is defined on a neighborhood, but the residual integrand has no value. The normalized radicand 1 − x is −1 at the witness.
+=55e0ce51be	refutation: At e = 2, all other coefficients 1, and x = 0, the source is regular but the residual takes the square root of −(1+x).
+=665d3b9963	refutation: At e = 2, other coefficients 1, x = 0, the source is defined on a neighborhood, but the residual integrand has no value. The normalized radicand is −1 at the witness.
+=4b95f93432	refutation: At m = −2, the other exponents equal to 1, P(x) = 1, all affine coefficients 1 except e = 2 for the first determinant or c = 2 for the second, and x = 0, the source is defined on a neighborhood. The fixed zero determinant makes the written result undefined throughout that neighborhood.
+=41a92530cd	refutation: At m = −2, the other exponents equal to 1, P(x) = x³ + 1, a = b = c = d = 1, and x = 0, the source is defined on a neighborhood. The fixed zero determinant makes the written result undefined throughout that neighborhood.
+=eaea12077a	refutation: At x = 0 with p = −1 − √2, b = 2 and all remaining coefficients and n equal to 1, the source integrand is regular near 0, but c f − d e is zero. Rubi also asks SumSimplerQ[p, 1]. This selector has no Lean interpretation; the refutation is of the translated rule, and does not certify Rubi’s selection.
+=704e94e27d	refutation: At x = 1 the source is regular while a written determinant divisor vanishes.
+=b599e05fb8	refutation: Take m = −2, A = 0, all slopes and the intercept a equal to 1, and exactly one of c, e, g equal to 1 and the other two equal to 2. At x = 0 all bases are positive and the integrand is defined on a neighborhood in either domain. The one vanishing determinant makes the written result undefined there.
+=22bded01e4	strengthened: Use the source selectors without the determinant guard.
+=a88a4ff933	written: The positive written orders imply the degree denominator is strictly positive, so the unchanged result needs no additional guard.
 =e60849ac14	corrected: corrects integration.rubi04_01_03_01Rule009TwoPowersOfLinearInSinTimesLinearInSinClosedForm: Use a signed rational half-angle coordinate that can have a pole only at a zero of the first powered base. The printed squared-coefficient test chooses one of the two signs. Neither power is split and the exponent is not a divisor.
 =f3daff42fd	corrected: corrects integration.rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewriting: On the equal-squares locus, the nonzero sum forces the two summands to agree. Double the first summand instead of dividing by their conjugate product.
 =8dcc1ad15e	corrected: corrects integration.rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewriting: On the equal-squares locus, the nonzero sum forces the two summands to agree. Double the first summand instead of dividing by their conjugate product.
@@ -7408,27 +7396,49 @@
 =ec794f771b	result: The written result divides by zero at zero slope on a regular source neighborhood.
 =fc80b27b03	result: the residual integrand has no real value when the positive source radicand is divided by a negative a + b.
 =1710bb4f62	strengthened: the only additional condition is f ≠ 0. The two nonzero isotropic coefficients follow from the printed tests and the source domain.
+=d722ae062a	range: The selector c²=1 admits a=d=−1, b=c=x=1; the written real cosine-integral argument is −1/2 at this interior source point.
+=20f869c76a	corrected: At a repeated root, raise the quadratic order using the nonvanishing slope and differentiate the affine weight in the residual.
+=3e8cdf97cf	corrected: At zero discriminant, raise the first quadratic order by integration by parts; the polynomial and second power remain unchanged in the source. This case adds no exclusion in the integration variable.
+=fde4b86c45	corrected: Complete the square in the reciprocal while leaving the polynomial weight unchanged.
+=36cf0a9289	corrected: Complete the square in the reciprocal without taking a square root of its discriminant.
+=2bdc505ff8	corrected: Extract the stationary affine power.
+=965c92f52e	corrected: Extract the stationary first affine power on the unchanged source.
+=21fb4fa8b2	corrected: Extract the stationary second affine power on the unchanged source.
+=044a565ddd	corrected: Factor the common magnitude of the variable, retaining both affine powers and the original weight.
+=7b48d54bbf	corrected: Integrate the affine numerator, keeping the constant quadratic power.
+=851ea7c0d3	corrected: Integrate the centered product with the affine order raised by one, without combining principal powers.
+=b550357670	corrected: On the repeated-root chart, use the quadratic slope divided by the original square root as a locally constant coefficient. The residual is rational and no extra point is excluded.
+=7df4ff11d5	corrected: Remove a stationary affine denominator factor by taking its constant inverse outside the residual integral.
+=84b54f7781	corrected: The source forces a positive scale on the proportional chart; its power replaces the integer-part coefficient.
+=d29db79616	corrected: When the second affine slope is zero, extract the stationary powered factor without a new intercept test.
+=81e947b722	refutation: Both constant terms can be zero even when both quadratic powers are defined on a neighborhood. The negative integer part makes the written prefactor undefined.
+=492bd65b04	strengthened: Keep exactly the written selectors and the unchanged written formula.
+=ddc48fbf3e	strengthened: Keep the literal list selectors, the written result, and the residuals without additional matching guards.
+=0a2757ac31	strengthened: On the nonzero-discriminant chart, the written tests imply the denominator and polynomial conditions of the ordinary reduction. The source and printed result are unchanged.
+=74ea43ddca	strengthened: Record the unchanged formula under its literal release tests without a nonzero slope or determinant guard.
 =432ea6300b	corrected: Full source pattern for the reduction; it does not preserve the original recurrence.
 =fe88e260e5	corrected: Full source pattern for the reduction; the written primitive requires p≠-1.
-=8aadab0cf0	refutation: The written result divides by zero on a regular source chart.
-=82da21b079	corrected: Split one binomial order without an added condition on the source domain.
-=a752f450f7	refutation: A divisor vanishes on a regular source neighborhood.
-=4ef365dc40	corrected: Split the quadratic order without evaluating auxiliary coefficient heads or adding a source-domain restriction.
-=877994481c	refutation: The translated auxiliary coefficient heads need not be defined on a regular source chart. This does not evaluate Mathematica’s polynomial functions.
-=29f935e6af	refutation: A negative constant square-root radicand leaves both real residuals undefined.
-=3e49b8d686	result: No extra constant-root guard is necessary over the complex numbers.
-=9b64b567d3	result: These are the written selectors, not a new guard.
 =f0e121443e	corrected: On the zero-evaluation chart with nonzero scale, transfer one power using the linear cofactor.
 =6735998b61	corrected: On the zero-scale chart, extract the constant binomial power without dividing by its scale.
+=b023de05e0	corrected: Replace the exceptional closed form by a two-integral affine-order split on the entire source domain.
+=16e616022a	corrected: Split a nonclosed order without an additional domain restriction.
+=82da21b079	corrected: Split one binomial order without an added condition on the source domain.
+=a08c2e5f47	corrected: Split the quadratic order with no additional restriction.
+=4ef365dc40	corrected: Split the quadratic order without evaluating auxiliary coefficient heads or adding a source-domain restriction.
 =962db6fca2	refutation of the release selector: at x=2 with n=1, p=1, q=-2 and e=0 the source is regular but the displayed result divides by zero. Independently, a=-1, b=0, c=d=e=1 makes the evaluation constant zero, which at p=1 is excluded only by the power convention. Both failures are parameter cases, not isolated integration points.
+=a752f450f7	refutation: A divisor vanishes on a regular source neighborhood.
+=29f935e6af	refutation: A negative constant square-root radicand leaves both real residuals undefined.
+=98b24a8218	refutation: An affine divisor vanishes while the three source powers are regular.
 =fafbe46c4c	refutation: At n=√2, n2=2n, p=−2, a=0, all remaining coefficients one and x=1, the written source is regular and the recurrence divides by a.
+=c70fb6c194	refutation: The printed coefficient has a zero divisor while the source stays regular.
+=877994481c	refutation: The translated auxiliary coefficient heads need not be defined on a regular source chart. This does not evaluate Mathematica’s polynomial functions.
+=9ff9480ec5	refutation: The written coefficient has a zero divisor near a regular source point.
+=8aadab0cf0	refutation: The written result divides by zero on a regular source chart.
+=3e49b8d686	result: No extra constant-root guard is necessary over the complex numbers.
+=9b64b567d3	result: These are the written selectors, not a new guard.
 =418d58b4ac	strengthened: The literal recurrence is defined with a nonzero intercept. The selector itself excludes n=0 and p+1=0.
 =42ba77e859	verification: The translated rule already requires a nonrational n, which excludes zero. Both domains are now proved without the redundant nonzero-order test.
-=d722ae062a	range: The selector c²=1 admits a=d=−1, b=c=x=1; the written real cosine-integral argument is −1/2 at this interior source point.
-=3e17a0f1c8	corrected: Cancel the common quadratic factor using its polynomial cofactor; lower the quartic order without adding a branch condition.
-=90300153ba	corrected: Extract the inverse of the constant denominator. The source already requires d to be nonzero.
-=92d21e5d84	refutation: Take x = -1, f = -1, m = 1/2, n = 2, mn = -2, n2 = 4 and the remaining parameters one. The source uses f x = 1 but the printed residual requires the real square root of -1.
-=3d9b3d6be8	refutation: With a = -1, c = 1, m = 6, p = -2, and all other parameters one, the source at x = 2 is regular but the coefficient divides by zero.
+=41c44f7552	written: The source selectors already imply nonvanishing of the written divisor.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26381,6 +26391,65 @@ integration.rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritin
 integration.rubi03_01_04Rule021XPowerTimesTwoLinearPowersTimesLinearInLogOfXPowerRewritingWithCombinedRealPower	=93cf69d0a6	corrected: The residual combines the two equal-order powers into one quadratic power without dividing by the intercept product. The outer factor is removed.
 integration.rubi03_03Rule018LinearInLogOfLinearPowerOverSqrtQuadraticBinomialRewritingWithLeadingScale	strengthened: This chart uses the printed selector f ≤ 0 in place of the converted parent’s positive-intercept test.	corrected: Divide the residual radicand by the leading coefficient g, which the regular real source makes positive. Move 1/√g outside the integral.
 integration.rubi03_01_04Rule020XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerRewritingWithLeadingScale	strengthened: The nonpositive intercept and nonintegral order give the chart containing the release’s half-integer orders; a nonzero intercept and an auxiliary split order are unnecessary.	corrected: Take the positive leading coefficient e out of the power. The residual uses d/e+x², and the prefactor is e^q. This keeps the original integrand.
+integration.rubi01_03_03Rule008PolynomialPowerSubstitutionOnWrittenDegree	=b6a8f1104e
+integration.rubi01_03_03Rule011PolynomialPowerTimesPolynomialSubstitutionOnWrittenDegree	=b6a8f1104e
+integration.rubi01_02_02_03Rule060QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionAsWritten	=1c2d6f6e6f
+integration.rubi01_02_02_03Rule060QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionAsWrittenByBinomialOrderSplitting	=d82743132b
+integration.rubi01_02_02_03Rule061QuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsWritten	=1c2d6f6e6f
+integration.rubi01_02_02_03Rule061QuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsWrittenByBinomialOrderSplitting	=d82743132b
+integration.rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionAsWritten	=bd51266762
+integration.rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionAsWrittenByBinomialOrderSplitting	=d82743132b
+integration.rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsWritten	=bd51266762
+integration.rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsWrittenByBinomialOrderSplitting	=d82743132b
+integration.rubi01_02_01_02Rule032LinearPowerTimesQuadraticPowerReductionAsWritten	=afd80ad26b
+integration.rubi01_02_01_02Rule032LinearPowerTimesQuadraticPowerReductionAsWrittenByBinomialOrderSplitting	=16d30dcb99
+integration.rubi01_02_01_02Rule033LinearPowerTimesQuadraticPowerReductionAsWritten	=afd80ad26b
+integration.rubi01_02_01_02Rule033LinearPowerTimesQuadraticPowerReductionAsWrittenByBinomialOrderSplitting	=16d30dcb99
+integration.rubi01_02_01_02Version4_16Rule031LinearPowerTimesQuadraticPowerReductionWithWrittenOrderTests	=705177c87c
+integration.rubi01_02_01_02Version4_16Rule032LinearPowerTimesQuadraticBinomialPowerReductionWithWrittenOrderTests	=705177c87c
+integration.rubi01_02_01_02Version4_16Rule031LinearPowerTimesQuadraticPowerReductionAsWritten	=afd80ad26b
+integration.rubi01_02_01_02Version4_16Rule031LinearPowerTimesQuadraticPowerReductionAsWrittenByBinomialOrderSplitting	=16d30dcb99
+integration.rubi01_02_01_02Version4_16Rule032LinearPowerTimesQuadraticBinomialPowerReductionAsWritten	=afd80ad26b
+integration.rubi01_02_01_02Version4_16Rule032LinearPowerTimesQuadraticBinomialPowerReductionAsWrittenByBinomialOrderSplitting	=16d30dcb99
+integration.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormWithUnitBase	=e3906e99cd
+integration.rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithUnitBase	=e3906e99cd
+integration.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormWithStationaryArgument	corrected: At zero slope the original power is constant, and the primitive is that power times the coordinate.
+integration.rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtConstantAffinePower	=1031d077ef
+integration.rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower	=1031d077ef
+integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower	=1031d077ef
+integration.rubi01_02_01_02Rule049LinearPowerOverQuadraticReductionAtConstantAffinePower	=1031d077ef
+integration.rubi01_02_01_02Rule051LinearPowerOverQuadraticReductionAtConstantAffinePower	=1031d077ef
+integration.rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAsWritten	=7bac8aaa66
+integration.rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
+integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
+integration.rubi01_02_01_02Rule049LinearPowerOverQuadraticReductionAsWritten	=7bac8aaa66
+integration.rubi01_02_01_02Rule051LinearPowerOverQuadraticReductionAsWritten	=7bac8aaa66
+integration.rubi01_02_01_03Rule018LinearPowerTimesLinearOverQuadraticReductionAtConstantAffinePower	=1031d077ef
+integration.rubi01_02_01_03Rule070TwoLinearPowersTimesQuadraticPowerClosedFormAtConstantAffinePower	=1031d077ef
+integration.rubi01_02_01_03Rule074TwoLinearPowersTimesQuadraticPowerReductionAtConstantAffinePower	=1031d077ef
+integration.rubi01_02_01_03Rule076TwoLinearPowersTimesQuadraticPowerReductionAtConstantAffinePower	=1031d077ef
+integration.rubi01_02_01_03Rule079TwoLinearPowersTimesQuadraticPowerReductionAtConstantAffinePower	=1031d077ef
+integration.rubi01_02_01_03Rule080TwoLinearPowersTimesQuadraticPowerReductionAtConstantAffinePower	=1031d077ef
+integration.rubi01_02_01_03Rule098LinearPowerTimesSqrtQuadraticOverSqrtLinearReductionAtConstantAffinePower	=1031d077ef
+integration.rubi01_02_01_03Rule018LinearPowerTimesLinearOverQuadraticReductionAsWritten	=7bac8aaa66
+integration.rubi01_02_01_03Rule070TwoLinearPowersTimesQuadraticPowerClosedFormAsWritten	=7bac8aaa66
+integration.rubi01_02_01_03Rule074TwoLinearPowersTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
+integration.rubi01_02_01_03Rule076TwoLinearPowersTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
+integration.rubi01_02_01_03Rule079TwoLinearPowersTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
+integration.rubi01_02_01_03Rule080TwoLinearPowersTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
+integration.rubi01_02_01_03Rule098LinearPowerTimesSqrtQuadraticOverSqrtLinearReductionAsWritten	=7bac8aaa66
+integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAtRepeatedQuadraticRoot	=2b77e63174
+integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAtConstantQuadratic	=87d9fa8f27
+integration.rubi01_02_01_02Rule061LinearPowerTimesQuadraticPowerReductionAtRepeatedQuadraticRoot	=2b77e63174
+integration.rubi01_02_01_02Rule061LinearPowerTimesQuadraticPowerReductionAtConstantQuadratic	=87d9fa8f27
+integration.rubi01_02_01_02Rule064LinearPowerTimesQuadraticPowerReductionAtRepeatedQuadraticRoot	=2b77e63174
+integration.rubi01_02_01_02Rule064LinearPowerTimesQuadraticPowerReductionAtConstantQuadratic	=87d9fa8f27
+integration.rubi01_02_01_02Rule073LinearPowerTimesQuadraticPowerReductionAtRepeatedQuadraticRoot	=2b77e63174
+integration.rubi01_02_01_02Rule073LinearPowerTimesQuadraticPowerReductionAtConstantQuadratic	=87d9fa8f27
+integration.rubi01_02_01_02Rule061LinearPowerTimesQuadraticPowerReductionAsWritten	=5045c90f0e
+integration.rubi01_02_01_02Rule064LinearPowerTimesQuadraticPowerReductionAsWritten	=5045c90f0e
+integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower	corrected: Pulls the defined stationary affine power out of an integral of the quadratic power.
+integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAsWritten	=5045c90f0e
 integration.rubi01_01_01_03Rule036OneOverProductOfLinearAndSqrtLinearAndFourthRootOfLinearRewritingAsPrinted	=665d3b9963	=8c43eef13c
 integration.rubi01_01_01_03Rule036OneOverProductOfLinearAndSqrtLinearAndFourthRootOfLinearRewritingAsPrintedBySlopeMagnitude	=e444203f15
 integration.rubi01_01_01_03Rule038OneOverProductOfLinearAndSqrtLinearAndLinearToThreeFourthsRewritingAsPrinted	=665d3b9963	=8c43eef13c
@@ -26468,94 +26537,6 @@ integration.rubi01_01_02_05Rule030OneOverProductOfQuadraticBinomialSquaredAndTwo
 integration.rubi01_01_03_01Rule003BinomialPowerReductionAsPrinted	=a88a4ff933
 integration.rubi01_01_03_01Rule048TwoBinomialPowersReductionAsPrinted	=a88a4ff933
 integration.rubi01_01_03_01Version4_16Rule007BinomialPowerReductionAsPrinted	=a88a4ff933
-integration.rubi01_01_02_07Rule009LinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	=9ff9480ec5
-integration.rubi01_01_02_07Rule009LinearPowerTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=a08c2e5f47
-integration.rubi01_01_02_07Rule036LinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	=9ff9480ec5
-integration.rubi01_01_02_07Rule036LinearPowerTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=a08c2e5f47
-integration.rubi01_01_01_02Rule004LinearPowerTimesLinearClosedFormAsPrinted	=41c44f7552
-integration.rubi01_01_01_02Rule018TwoLinearPowersReductionAsPrinted	=41c44f7552
-integration.rubi01_01_03_02Rule048XSquaredOverSqrtQuarticBinomialExpansionAsPrinted	=41c44f7552
-integration.rubi01_01_02_09Rule022TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted	=c70fb6c194
-integration.rubi01_01_02_09Rule022TwoLinearPowersOverQuadraticBinomialExpansionAsPrintedByBinomialOrderSplitting	=16e616022a
-integration.rubi01_01_02_09Rule042LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionAsPrinted	=c70fb6c194
-integration.rubi01_01_02_09Rule042LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=16e616022a
-integration.rubi01_01_02_09Rule081TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrinted	refutation: The translated auxiliary coefficients need not be defined on a regular source chart. The theorem is about those partial heads, not an evaluation of Mathematica.
-integration.rubi01_01_02_09Rule081TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=16e616022a
-integration.rubi01_01_02_09Rule103OneOverProductOfSqrtLinearAndLinearToThreeHalvesAndSqrtQuadraticBinomialExpansionAsPrinted	=c70fb6c194
-integration.rubi01_01_02_09Rule103OneOverProductOfSqrtLinearAndLinearToThreeHalvesAndSqrtQuadraticBinomialExpansionAsPrintedByLoweringThreeHalves	corrected: Lower the three-halves pole by differentiating the reciprocal root product without dividing by the determinant.
-integration.rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAsPrinted	=98b24a8218
-integration.rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAsPrintedByBinomialOrderSplitting	=b023de05e0
-integration.rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormAsPrinted	refutation: An affine divisor vanishes while the three source powers are regular. This refutes the translation only because the disjunction of SumSimplerQ selectors is not modeled.
-integration.rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormAsPrintedByBinomialOrderSplitting	=b023de05e0
-integration.rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedFormAsPrinted	=98b24a8218
-integration.rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedFormAsPrintedByBinomialOrderSplitting	=b023de05e0
-integration.rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormAsPrinted	=98b24a8218
-integration.rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormAsPrintedByBinomialOrderSplitting	=b023de05e0
-integration.rubi01_01_01_03Rule076ThreeLinearPowersClosedFormAsPrinted	=98b24a8218
-integration.rubi01_01_01_03Rule076ThreeLinearPowersClosedFormAsPrintedByBinomialOrderSplitting	=b023de05e0
-integration.rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormAsPrinted	=98b24a8218
-integration.rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormAsPrintedByBinomialOrderSplitting	=b023de05e0
-integration.rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedFormAsPrinted	=98b24a8218
-integration.rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedFormAsPrintedByBinomialOrderSplitting	=b023de05e0
-integration.rubi01_03_03Rule008PolynomialPowerSubstitutionOnWrittenDegree	=b6a8f1104e
-integration.rubi01_03_03Rule011PolynomialPowerTimesPolynomialSubstitutionOnWrittenDegree	=b6a8f1104e
-integration.rubi01_02_02_03Rule060QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionAsWritten	=1c2d6f6e6f
-integration.rubi01_02_02_03Rule060QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionAsWrittenByBinomialOrderSplitting	=d82743132b
-integration.rubi01_02_02_03Rule061QuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsWritten	=1c2d6f6e6f
-integration.rubi01_02_02_03Rule061QuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsWrittenByBinomialOrderSplitting	=d82743132b
-integration.rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionAsWritten	=bd51266762
-integration.rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionAsWrittenByBinomialOrderSplitting	=d82743132b
-integration.rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsWritten	=bd51266762
-integration.rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsWrittenByBinomialOrderSplitting	=d82743132b
-integration.rubi01_02_01_02Rule032LinearPowerTimesQuadraticPowerReductionAsWritten	=afd80ad26b
-integration.rubi01_02_01_02Rule032LinearPowerTimesQuadraticPowerReductionAsWrittenByBinomialOrderSplitting	=16d30dcb99
-integration.rubi01_02_01_02Rule033LinearPowerTimesQuadraticPowerReductionAsWritten	=afd80ad26b
-integration.rubi01_02_01_02Rule033LinearPowerTimesQuadraticPowerReductionAsWrittenByBinomialOrderSplitting	=16d30dcb99
-integration.rubi01_02_01_02Version4_16Rule031LinearPowerTimesQuadraticPowerReductionWithWrittenOrderTests	=705177c87c
-integration.rubi01_02_01_02Version4_16Rule032LinearPowerTimesQuadraticBinomialPowerReductionWithWrittenOrderTests	=705177c87c
-integration.rubi01_02_01_02Version4_16Rule031LinearPowerTimesQuadraticPowerReductionAsWritten	=afd80ad26b
-integration.rubi01_02_01_02Version4_16Rule031LinearPowerTimesQuadraticPowerReductionAsWrittenByBinomialOrderSplitting	=16d30dcb99
-integration.rubi01_02_01_02Version4_16Rule032LinearPowerTimesQuadraticBinomialPowerReductionAsWritten	=afd80ad26b
-integration.rubi01_02_01_02Version4_16Rule032LinearPowerTimesQuadraticBinomialPowerReductionAsWrittenByBinomialOrderSplitting	=16d30dcb99
-integration.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormWithUnitBase	=e3906e99cd
-integration.rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithUnitBase	=e3906e99cd
-integration.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormWithStationaryArgument	corrected: At zero slope the original power is constant, and the primitive is that power times the coordinate.
-integration.rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtConstantAffinePower	=1031d077ef
-integration.rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower	=1031d077ef
-integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower	=1031d077ef
-integration.rubi01_02_01_02Rule049LinearPowerOverQuadraticReductionAtConstantAffinePower	=1031d077ef
-integration.rubi01_02_01_02Rule051LinearPowerOverQuadraticReductionAtConstantAffinePower	=1031d077ef
-integration.rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAsWritten	=7bac8aaa66
-integration.rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
-integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
-integration.rubi01_02_01_02Rule049LinearPowerOverQuadraticReductionAsWritten	=7bac8aaa66
-integration.rubi01_02_01_02Rule051LinearPowerOverQuadraticReductionAsWritten	=7bac8aaa66
-integration.rubi01_02_01_03Rule018LinearPowerTimesLinearOverQuadraticReductionAtConstantAffinePower	=1031d077ef
-integration.rubi01_02_01_03Rule070TwoLinearPowersTimesQuadraticPowerClosedFormAtConstantAffinePower	=1031d077ef
-integration.rubi01_02_01_03Rule074TwoLinearPowersTimesQuadraticPowerReductionAtConstantAffinePower	=1031d077ef
-integration.rubi01_02_01_03Rule076TwoLinearPowersTimesQuadraticPowerReductionAtConstantAffinePower	=1031d077ef
-integration.rubi01_02_01_03Rule079TwoLinearPowersTimesQuadraticPowerReductionAtConstantAffinePower	=1031d077ef
-integration.rubi01_02_01_03Rule080TwoLinearPowersTimesQuadraticPowerReductionAtConstantAffinePower	=1031d077ef
-integration.rubi01_02_01_03Rule098LinearPowerTimesSqrtQuadraticOverSqrtLinearReductionAtConstantAffinePower	=1031d077ef
-integration.rubi01_02_01_03Rule018LinearPowerTimesLinearOverQuadraticReductionAsWritten	=7bac8aaa66
-integration.rubi01_02_01_03Rule070TwoLinearPowersTimesQuadraticPowerClosedFormAsWritten	=7bac8aaa66
-integration.rubi01_02_01_03Rule074TwoLinearPowersTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
-integration.rubi01_02_01_03Rule076TwoLinearPowersTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
-integration.rubi01_02_01_03Rule079TwoLinearPowersTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
-integration.rubi01_02_01_03Rule080TwoLinearPowersTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
-integration.rubi01_02_01_03Rule098LinearPowerTimesSqrtQuadraticOverSqrtLinearReductionAsWritten	=7bac8aaa66
-integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAtRepeatedQuadraticRoot	=2b77e63174
-integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAtConstantQuadratic	=87d9fa8f27
-integration.rubi01_02_01_02Rule061LinearPowerTimesQuadraticPowerReductionAtRepeatedQuadraticRoot	=2b77e63174
-integration.rubi01_02_01_02Rule061LinearPowerTimesQuadraticPowerReductionAtConstantQuadratic	=87d9fa8f27
-integration.rubi01_02_01_02Rule064LinearPowerTimesQuadraticPowerReductionAtRepeatedQuadraticRoot	=2b77e63174
-integration.rubi01_02_01_02Rule064LinearPowerTimesQuadraticPowerReductionAtConstantQuadratic	=87d9fa8f27
-integration.rubi01_02_01_02Rule073LinearPowerTimesQuadraticPowerReductionAtRepeatedQuadraticRoot	=2b77e63174
-integration.rubi01_02_01_02Rule073LinearPowerTimesQuadraticPowerReductionAtConstantQuadratic	=87d9fa8f27
-integration.rubi01_02_01_02Rule061LinearPowerTimesQuadraticPowerReductionAsWritten	=5045c90f0e
-integration.rubi01_02_01_02Rule064LinearPowerTimesQuadraticPowerReductionAsWritten	=5045c90f0e
-integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower	corrected: Pulls the defined stationary affine power out of an integral of the quadratic power.
-integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAsWritten	=5045c90f0e
 integration.rubi04_03_01_02Rule004SecOverSqrtOfLinearInTanSubstitutionStationary	corrected: integration.rubi04_03_01_02Rule004SecOverSqrtOfLinearInTanSubstitution. At zero slope the written formula divides by f.	result: with f=0 the secant divided by a square root is constant, so the replacement multiplies that constant by x. The integrand is unchanged.
 integration.rubi04_03_02_01Rule025SqrtOfLinearInTanOverSqrtOfLinearInTanSubstitutionStationary	corrected: integration.rubi04_03_02_01Rule025SqrtOfLinearInTanOverSqrtOfLinearInTanSubstitution. At zero slope the written formula divides by f.	result: with f=0 the quotient of two square roots is constant, so the replacement multiplies that constant by x. The integrand is unchanged.
 integration.rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionStationary	corrected: integration.rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReduction. At zero slope the written formula divides by f.	result: with f=0 the product of a power and a square root is constant, so the replacement multiplies that constant by x. The integrand is unchanged.
@@ -26661,43 +26642,6 @@ integration.rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewritingWithEqualSq
 integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingAsPrinted	residual: The written residual divides by a conjugate product that vanishes identically, although the input denominator is regular.
 integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummands	=bd1e85cd1c
 integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummandsFunctionFactor	=bd1e85cd1c
-integration.rubi01_01_01_02Rule029TwoLinearPowersReductionByBinomialOrderSplitting	=432ea6300b
-integration.rubi01_01_02_04Rule002XCubedTimesTwoQuadraticBinomialPowersClosedFormByOppositeBinomialSplitting	=fe88e260e5
-integration.rubi01_01_02_04Rule003XPowerTimesTwoQuadraticBinomialPowersClosedFormByOppositeBinomialSplitting	=fe88e260e5
-integration.rubi01_01_02_06Rule007XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReductionByDistributingTheWeight	=432ea6300b
-integration.rubi01_01_02_08Rule060XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionByBinomialOrderSplitting	=82da21b079
-integration.rubi01_01_02_08Rule077XTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	=a752f450f7
-integration.rubi01_01_02_08Rule077XTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=82da21b079
-integration.rubi01_01_02_08Rule100XPowerTimesLinearPowerOverQuadraticBinomialExpansionByBinomialOrderSplitting	=82da21b079
-integration.rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	=877994481c
-integration.rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=4ef365dc40
-integration.rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	=877994481c
-integration.rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=4ef365dc40
-integration.rubi01_01_02_11Rule006XPowerTimesPolynomialTimesQuadraticBinomialPowerReductionAsPrinted	=877994481c
-integration.rubi01_01_02_11Rule006XPowerTimesPolynomialTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=4ef365dc40
-integration.rubi01_01_02_12Rule011LinearPowerTimesPolynomialTimesQuadraticBinomialPowerReductionAsPrinted	=877994481c
-integration.rubi01_01_02_12Rule011LinearPowerTimesPolynomialTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=4ef365dc40
-integration.rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionAsWritten	refutation: Interpreting Rt as a real fractional power loses negative scales. The signed cube root covers those scales in a separate variant.	=3e49b8d686
-integration.rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionWithSignedCubeRoot	corrected: Use the signed real cube root, with only the two release relations.
-integration.rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReductionOnWrittenTest	refutation: At x = 1, take Pq = 1, a = b = 1 and p = −1/2. The source exists, but deg(Pq) + 2 p + 1 = 0.	=9b64b567d3
-integration.rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReductionOnWrittenTestByBinomialOrderSplitting	corrected: The replacement lowers only the binomial order and has no leading-degree divisor.
-integration.rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReductionOnWrittenTests	refutation: At x = 1, take Pq = 0, a = b = p = 1, n = 3. Every written test holds and the source is zero near one; the translated Expon is undefined. For nonzero Pq the written positive n,p imply n p + i + 1 > 0 for every summed index. No claim that Mathematica treats the zero-degree bound as undefined.	=9b64b567d3
-integration.rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReductionOnWrittenTestsByBinomialOrderSplitting	corrected: The order split does not inspect the polynomial degree, so it also admits the zero polynomial.
-integration.rubi01_01_03_08Rule010XPowerTimesPolynomialTimesBinomialPowerReductionOnWrittenTests	refutation: At x = 1, take Pq = 1, a = b = c = p = 1, n = 3 and m = −4. The source is regular but the i = 0 term divides by m + n p + 1 = 0.	=9b64b567d3
-integration.rubi01_01_03_08Rule010XPowerTimesPolynomialTimesBinomialPowerReductionOnWrittenTestsByBinomialOrderSplitting	corrected: The replacement lowers only the binomial order and does not divide by the summand orders.
-integration.rubi01_01_03_03Rule052TwoBinomialPowersReductionByBinomialOrderSplitting	corrected: Lower the first binomial order without dividing by n(p+q)+1.
-integration.rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial	=6735998b61
-integration.rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtZeroEvaluation	=f0e121443e
-integration.rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial	=6735998b61
-integration.rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtZeroEvaluation	=f0e121443e
-integration.rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial	=6735998b61
-integration.rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtZeroEvaluation	=f0e121443e
-integration.rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial	=6735998b61
-integration.rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtZeroEvaluation	=f0e121443e
-integration.rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted	=fafbe46c4c
-integration.rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept	=418d58b4ac
-integration.rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted	=fafbe46c4c
-integration.rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept	=418d58b4ac
 integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewritingAsPrinted	strengthened: integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewriting. Use the printed order selectors with the integer split parameter, without the additional sign condition on the scale.
 integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewritingAbsoluteMonomialRatio	corrected: integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewriting. Keep the signed source monomial in the exterior factor and use the absolute coordinate in the residual; the ratio is locally constant on the entire real source domain.
 integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingAsPrinted	strengthened: integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewriting. Use the printed order selectors with the integer split parameter, without the additional sign condition on the scale.
@@ -26829,6 +26773,201 @@ integration.rubi04_01_03_01Rule031ThreePowersOfLinearInSinClosedFormSineHalfAngl
 integration.rubi04_01_03_01Rule031ThreePowersOfLinearInSinClosedFormCosineHalfAngle	corrected: corrects integration.rubi04_01_03_01Rule031ThreePowersOfLinearInSinClosedForm: Use the rational chart on the nonzero cosine locus; the other chart covers the excluded points.
 integration.rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten	strengthened: integration.rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewriting. Use both printed order tests without testing the auxiliary integer-part value or requiring a positive scale.
 integration.rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten	strengthened: integration.rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting. Use both printed order tests without testing the auxiliary integer-part value or requiring a positive scale.
+integration.rubi01_02_01_02Version4_16Rule103LinearPowerTimesQuadraticPowerReductionAtReciprocalOrders	corrected: integration.rubi01_02_01_02Version4_16Rule103LinearPowerTimesQuadraticPowerReduction. At m=p=-1 and nonzero affine–quadratic resultant, split the rational integrand into fractions with separate denominators, without dividing by p+1.
+integration.rubi01_02_01_02Version4_16Rule104LinearPowerTimesQuadraticBinomialPowerReductionAtReciprocalOrders	corrected: integration.rubi01_02_01_02Version4_16Rule104LinearPowerTimesQuadraticBinomialPowerReduction. At m=p=-1 and nonzero affine–quadratic resultant, split the rational integrand into fractions with separate denominators, without dividing by p+1.
+integration.rubi01_02_01_03Rule006LinearPowerTimesLinearTimesQuadraticPowerReductionAtReciprocalOrders	corrected: integration.rubi01_02_01_03Rule006LinearPowerTimesLinearTimesQuadraticPowerReduction. At m=p=-1 and nonzero affine–quadratic resultant, split the rational integrand into fractions with separate denominators, without dividing by p+1.
+integration.rubi01_02_01_03Version4_16Rule040LinearPowerTimesLinearTimesQuadraticPowerClosedFormAtReciprocalOrders	corrected: integration.rubi01_02_01_03Version4_16Rule040LinearPowerTimesLinearTimesQuadraticPowerClosedForm. At m=p=-1 and nonzero affine–quadratic resultant, split the rational integrand into fractions with separate denominators, without dividing by p+1.
+integration.rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAtReciprocalOrders	corrected: integration.rubi01_02_01_03Version4_16Rule041LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm. At m=p=-1 and nonzero affine–quadratic resultant, split the rational integrand into fractions with separate denominators, without dividing by p+1.
+integration.rubi01_02_01_03Version4_16Rule044LinearPowerTimesLinearTimesQuadraticPowerReductionAtReciprocalOrders	corrected: integration.rubi01_02_01_03Version4_16Rule044LinearPowerTimesLinearTimesQuadraticPowerReduction. At m=p=-1 and nonzero affine–quadratic resultant, split the rational integrand into fractions with separate denominators, without dividing by p+1.
+integration.rubi01_02_01_03Version4_16Rule045LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionAtReciprocalOrders	corrected: integration.rubi01_02_01_03Version4_16Rule045LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction. At m=p=-1 and nonzero affine–quadratic resultant, split the rational integrand into fractions with separate denominators, without dividing by p+1.
+integration.rubi01_02_01_02Rule010LinearPowerTimesQuadraticPowerClosedFormAsWritten	strengthened: integration.rubi01_02_01_02Rule010LinearPowerTimesQuadraticPowerClosedForm. Use the written selectors of the release without the added divisors or nonzero tests; the literal formula is unchanged.
+integration.rubi01_02_01_02Rule010LinearPowerTimesQuadraticPowerClosedFormByLoweringQuadraticOrder	corrected: integration.rubi01_02_01_02Rule010LinearPowerTimesQuadraticPowerClosedForm. Lower the quadratic order by parts when e(m+2p+1) is nonzero. This uses neither the quadratic discriminant nor the affine–quadratic resultant as a divisor.
+integration.rubi01_02_01_02Rule010LinearPowerTimesQuadraticPowerClosedFormAtStationaryAffine	corrected: integration.rubi01_02_01_02Rule010LinearPowerTimesQuadraticPowerClosedForm. At zero affine slope, extract the unchanged constant affine power and integrate the remaining factors; the source supplies its definedness.
+integration.rubi01_02_01_02Rule065LinearPowerTimesQuadraticPowerReductionAsWritten	strengthened: integration.rubi01_02_01_02Rule065LinearPowerTimesQuadraticPowerReduction. Use the written selectors of the release without the added divisors or nonzero tests; the literal formula is unchanged.
+integration.rubi01_02_01_02Rule065LinearPowerTimesQuadraticPowerReductionByLoweringQuadraticOrder	corrected: integration.rubi01_02_01_02Rule065LinearPowerTimesQuadraticPowerReduction. Lower the quadratic order by parts when e(m+2p+1) is nonzero. This uses neither the quadratic discriminant nor the affine–quadratic resultant as a divisor.
+integration.rubi01_02_01_02Rule065LinearPowerTimesQuadraticPowerReductionAtStationaryAffine	corrected: integration.rubi01_02_01_02Rule065LinearPowerTimesQuadraticPowerReduction. At zero affine slope, extract the unchanged constant affine power and integrate the remaining factors; the source supplies its definedness.
+integration.rubi01_02_01_03Rule005LinearPowerTimesLinearTimesQuadraticPowerClosedFormAsWritten	strengthened: integration.rubi01_02_01_03Rule005LinearPowerTimesLinearTimesQuadraticPowerClosedForm. Use the written selectors of the release without the added divisors or nonzero tests; the literal formula is unchanged.
+integration.rubi01_02_01_03Rule005LinearPowerTimesLinearTimesQuadraticPowerClosedFormByLoweringQuadraticOrder	corrected: integration.rubi01_02_01_03Rule005LinearPowerTimesLinearTimesQuadraticPowerClosedForm. Lower the quadratic order by parts when e(m+2p+1) is nonzero. This uses neither the quadratic discriminant nor the affine–quadratic resultant as a divisor.
+integration.rubi01_02_01_03Rule005LinearPowerTimesLinearTimesQuadraticPowerClosedFormAtStationaryAffine	corrected: integration.rubi01_02_01_03Rule005LinearPowerTimesLinearTimesQuadraticPowerClosedForm. At zero affine slope, extract the unchanged constant affine power and integrate the remaining factors; the source supplies its definedness.
+integration.rubi01_02_01_03Rule048LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten	strengthened: integration.rubi01_02_01_03Rule048LinearPowerTimesLinearTimesQuadraticPowerReduction. Use the written selectors of the release without the added divisors or nonzero tests; the literal formula is unchanged.
+integration.rubi01_02_01_03Rule048LinearPowerTimesLinearTimesQuadraticPowerReductionByLoweringQuadraticOrder	corrected: integration.rubi01_02_01_03Rule048LinearPowerTimesLinearTimesQuadraticPowerReduction. Lower the quadratic order by parts when e(m+2p+1) is nonzero. This uses neither the quadratic discriminant nor the affine–quadratic resultant as a divisor.
+integration.rubi01_02_01_03Rule048LinearPowerTimesLinearTimesQuadraticPowerReductionAtStationaryAffine	corrected: integration.rubi01_02_01_03Rule048LinearPowerTimesLinearTimesQuadraticPowerReduction. At zero affine slope, extract the unchanged constant affine power and integrate the remaining factors; the source supplies its definedness.
+integration.rubi01_02_01_03Rule093QuadraticPowerOverTwoLinearsExpansionAtConstantFirstDenominator	=7df4ff11d5
+integration.rubi01_02_01_03Rule104OneOverProductOfLinearToThreeHalvesAndSqrtLinearAndSqrtQuadraticExpansionAtConstantFirstDenominator	=7df4ff11d5
+integration.rubi01_02_01_03Rule110LinearPowerTimesQuadraticPowerOverLinearExpansionAtConstantFirstDenominator	=7df4ff11d5
+integration.rubi01_02_01_03Rule093QuadraticPowerOverTwoLinearsExpansionAsWritten	=74ea43ddca
+integration.rubi01_02_01_03Rule104OneOverProductOfLinearToThreeHalvesAndSqrtLinearAndSqrtQuadraticExpansionAsWritten	=74ea43ddca
+integration.rubi01_02_01_03Rule110LinearPowerTimesQuadraticPowerOverLinearExpansionAsWritten	=74ea43ddca
+integration.rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtCenteredNonresonantOrder	=851ea7c0d3
+integration.rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReductionAtCenteredNonresonantOrder	=851ea7c0d3
+integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredNonresonantOrder	=851ea7c0d3
+integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredResonantOrder	corrected: Integrate the degree-minus-one centered product using the logarithm of the absolute affine value.
+integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredResonanceOnPositiveLogChart	corrected: Integrate the resonant centered product on the principal-log chart of the affine factor.
+integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredResonanceOnNegativeLogChart	corrected: Integrate the resonant centered product on the principal-log chart of the negative affine factor.
+integration.rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtZeroAffineOrder	corrected: Remove the affine power of order zero, leaving only the quadratic power in the residual integral.
+integration.rubi01_02_01_02Rule008LinearTimesQuadraticPowerClosedFormAsWritten	=492bd65b04
+integration.rubi01_02_01_02Rule008LinearTimesQuadraticPowerClosedFormAtConstantQuadratic	=7b48d54bbf
+integration.rubi01_02_01_02Rule008LinearTimesQuadraticPowerClosedFormAtAffineLogarithmicDerivative	corrected: At degree one and order minus one, extract d/b and leave the logarithmic derivative.
+integration.rubi01_02_01_02Rule008LinearTimesQuadraticPowerClosedFormAtQuadraticLogarithmicDerivative	corrected: At degree two and order minus one, extract e/(2c) and leave the logarithmic derivative.
+integration.rubi01_02_01_02Rule008LinearTimesQuadraticPowerClosedFormUsingQuadraticCoefficient	corrected: Use e/(2c) for the shifted-power primitive without dividing by the linear coefficient.
+integration.rubi01_02_01_02Rule003LinearTimesQuadraticPowerReductionAsWritten	=492bd65b04
+integration.rubi01_02_01_02Rule003LinearTimesQuadraticPowerReductionAtConstantQuadratic	=7b48d54bbf
+integration.rubi01_02_01_02Rule003LinearTimesQuadraticPowerReductionAtRepeatedRootLogarithm	corrected: Use log of the absolute quadratic and the rational boundary term at order minus one.
+integration.rubi01_02_01_02Rule003LinearTimesQuadraticPowerReductionAtMinusOneWithLogarithmicDerivative	corrected: Keep the logarithmic derivative as a residual, without imposing a logarithm cut.
+integration.rubi01_02_01_02Rule026LinearPowerTimesQuadraticPowerClosedFormAsWritten	=492bd65b04
+integration.rubi01_02_01_02Rule026LinearPowerTimesQuadraticPowerClosedFormAtConstantAffinePower	=2bdc505ff8
+integration.rubi01_02_01_02Rule026LinearPowerTimesQuadraticPowerClosedFormAtMinusOneByCommonRootCancellation	corrected: Cancel the common root, leaving e squared times a constant or linear reciprocal.
+integration.rubi01_02_01_02Rule026LinearPowerTimesQuadraticPowerClosedFormAtProportionalLinearPowers	corrected: The proportional affine powers with opposite orders give a locally constant product.
+integration.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormAsWritten	=492bd65b04
+integration.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormAtConstantQuadratic	corrected: Extract the stationary quadratic power; the residual is the unchanged affine power.
+integration.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormAtConstantAffinePower	=2bdc505ff8
+integration.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormAtCenteredNonresonantOrder	corrected: Use the homogeneous derivative without changing either principal power.
+integration.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormAtCenteredResonantOrder	corrected: Use the logarithm of the absolute affine factor at resonance.
+integration.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormAtCenteredResonanceOnPositiveLogChart	corrected: Use the logarithm of the affine factor where it is off the cut.
+integration.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormAtCenteredResonanceOnNegativeLogChart	corrected: Use the logarithm of minus the affine factor where that argument is off the cut.
+integration.rubi01_02_01_03Rule070TwoLinearPowersTimesQuadraticPowerClosedFormAtConstantSecondAffinePower	=d29db79616
+integration.rubi01_02_01_03Rule074TwoLinearPowersTimesQuadraticPowerReductionAtConstantSecondAffinePower	=d29db79616
+integration.rubi01_02_01_03Rule076TwoLinearPowersTimesQuadraticPowerReductionAtConstantSecondAffinePower	=d29db79616
+integration.rubi01_02_01_03Rule079TwoLinearPowersTimesQuadraticPowerReductionAtConstantSecondAffinePower	=d29db79616
+integration.rubi01_02_01_04Version4_16Rule016TwoLinearPowersTimesQuadraticPowerClosedFormAsWritten	=ddc48fbf3e
+integration.rubi01_02_01_04Version4_16Rule016TwoLinearPowersTimesQuadraticPowerClosedFormAtConstantFirstAffinePower	=965c92f52e
+integration.rubi01_02_01_04Version4_16Rule016TwoLinearPowersTimesQuadraticPowerClosedFormAtConstantSecondAffinePower	=21fb4fa8b2
+integration.rubi01_02_01_04Version4_16Rule017TwoLinearPowersTimesQuadraticBinomialPowerClosedFormAsWritten	=ddc48fbf3e
+integration.rubi01_02_01_04Version4_16Rule017TwoLinearPowersTimesQuadraticBinomialPowerClosedFormAtConstantFirstAffinePower	=965c92f52e
+integration.rubi01_02_01_04Version4_16Rule017TwoLinearPowersTimesQuadraticBinomialPowerClosedFormAtConstantSecondAffinePower	=21fb4fa8b2
+integration.rubi01_02_01_04Version4_16Rule024TwoLinearPowersTimesQuadraticPowerReductionAsWritten	=ddc48fbf3e
+integration.rubi01_02_01_04Version4_16Rule024TwoLinearPowersTimesQuadraticPowerReductionAtConstantFirstAffinePower	=965c92f52e
+integration.rubi01_02_01_04Version4_16Rule024TwoLinearPowersTimesQuadraticPowerReductionAtConstantSecondAffinePower	=21fb4fa8b2
+integration.rubi01_02_01_04Version4_16Rule025TwoLinearPowersTimesQuadraticBinomialPowerReductionAsWritten	=ddc48fbf3e
+integration.rubi01_02_01_04Version4_16Rule025TwoLinearPowersTimesQuadraticBinomialPowerReductionAtConstantFirstAffinePower	=965c92f52e
+integration.rubi01_02_01_04Version4_16Rule025TwoLinearPowersTimesQuadraticBinomialPowerReductionAtConstantSecondAffinePower	=21fb4fa8b2
+integration.rubi01_02_01_04Version4_16Rule028TwoLinearPowersTimesQuadraticPowerReductionAsWritten	=ddc48fbf3e
+integration.rubi01_02_01_04Version4_16Rule028TwoLinearPowersTimesQuadraticPowerReductionAtConstantFirstAffinePower	=965c92f52e
+integration.rubi01_02_01_04Version4_16Rule028TwoLinearPowersTimesQuadraticPowerReductionAtConstantSecondAffinePower	=21fb4fa8b2
+integration.rubi01_02_01_04Version4_16Rule029TwoLinearPowersTimesQuadraticBinomialPowerReductionAsWritten	=ddc48fbf3e
+integration.rubi01_02_01_04Version4_16Rule029TwoLinearPowersTimesQuadraticBinomialPowerReductionAtConstantFirstAffinePower	=965c92f52e
+integration.rubi01_02_01_04Version4_16Rule029TwoLinearPowersTimesQuadraticBinomialPowerReductionAtConstantSecondAffinePower	=21fb4fa8b2
+integration.rubi01_02_01_04Version4_16Rule034TwoLinearPowersTimesQuadraticPowerReductionAsWritten	=ddc48fbf3e
+integration.rubi01_02_01_04Version4_16Rule034TwoLinearPowersTimesQuadraticPowerReductionAtConstantFirstAffinePower	=965c92f52e
+integration.rubi01_02_01_04Version4_16Rule034TwoLinearPowersTimesQuadraticPowerReductionAtConstantSecondAffinePower	=21fb4fa8b2
+integration.rubi01_02_01_04Version4_16Rule035TwoLinearPowersTimesQuadraticBinomialPowerReductionAsWritten	=ddc48fbf3e
+integration.rubi01_02_01_04Version4_16Rule035TwoLinearPowersTimesQuadraticBinomialPowerReductionAtConstantFirstAffinePower	=965c92f52e
+integration.rubi01_02_01_04Version4_16Rule035TwoLinearPowersTimesQuadraticBinomialPowerReductionAtConstantSecondAffinePower	=21fb4fa8b2
+integration.rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic	=3e8cdf97cf
+integration.rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic	=3e8cdf97cf
+integration.rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic	=3e8cdf97cf
+integration.rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic	=3e8cdf97cf
+integration.rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots	=0a2757ac31
+integration.rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots	=0a2757ac31
+integration.rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots	=0a2757ac31
+integration.rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots	=0a2757ac31
+integration.rubi01_02_01_01Rule017QuadraticPowerReductionByLoweringOrder	corrected: Lower the order instead of raising it. The written coefficient and order selectors already make the new divisor nonzero; there is no extra restriction on the original source.
+integration.rubi01_02_01_01Rule020OneOverSqrtQuadraticSubstitutionByRemovingRepeatedRadical	=b550357670
+integration.rubi01_02_01_02Rule062OneOverProductOfLinearAndSqrtQuadraticSubstitutionAsPrintedByRemovingRepeatedRadical	=b550357670
+integration.rubi01_02_01_02Rule067LinearTimesQuadraticPowerReductionAsPrintedByRaisingOrderAtRepeatedRoot	=20f869c76a
+integration.rubi01_02_01_03Rule044TwoLinearsTimesQuadraticPowerReductionAsPrintedByRaisingOrderAtRepeatedRoot	=20f869c76a
+integration.rubi01_02_01_03Rule047LinearPowerTimesLinearTimesQuadraticPowerReductionAsPrintedByRaisingOrderAtRepeatedRoot	=20f869c76a
+integration.rubi01_02_01_03Rule053LinearPowerTimesLinearTimesQuadraticPowerReductionAsPrintedByRaisingOrderAtRepeatedRoot	=20f869c76a
+integration.rubi01_02_01_02Rule066LinearOverQuadraticToThreeHalvesClosedFormAsPrintedByCenteringNumerator	corrected: At a repeated root, center the numerator of the primitive without changing the original denominator power.
+integration.rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrinted	=81e947b722
+integration.rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrintedByFactoringVariable	=044a565ddd
+integration.rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrintedByMergingProportionalPowers	=84b54f7781
+integration.rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrinted	=81e947b722
+integration.rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrintedByFactoringVariable	=044a565ddd
+integration.rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrintedByMergingProportionalPowers	=84b54f7781
+integration.rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingAsPrinted	=81e947b722
+integration.rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingAsPrintedByFactoringVariable	=044a565ddd
+integration.rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingAsPrintedByMergingProportionalPowers	=84b54f7781
+integration.rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingAsPrinted	=81e947b722
+integration.rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingAsPrintedByFactoringVariable	=044a565ddd
+integration.rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingAsPrintedByMergingProportionalPowers	=84b54f7781
+integration.rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingAsPrinted	=81e947b722
+integration.rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingAsPrintedByFactoringVariable	=044a565ddd
+integration.rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingAsPrintedByMergingProportionalPowers	=84b54f7781
+integration.rubi01_02_02_02Rule032XPowerOverQuarticTrinomialExpansionByCompletingTheSquare	=36cf0a9289
+integration.rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionByCompletingTheSquare	=36cf0a9289
+integration.rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionByCompletingTheSquare	=36cf0a9289
+integration.rubi01_02_02_04Rule039XPowerTimesQuadraticBinomialOverQuarticTrinomialExpansionByCompletingTheSquare	=36cf0a9289
+integration.rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionByCompletingTheSquare	=36cf0a9289
+integration.rubi01_02_03_02Rule025XPowerOverTrinomialExpansionByCompletingTheSquare	=36cf0a9289
+integration.rubi01_02_03_02Rule026XPowerOverTrinomialExpansionByCompletingTheSquare	=36cf0a9289
+integration.rubi01_02_03_02Rule034XPowerOverTrinomialExpansionByCompletingTheSquare	=36cf0a9289
+integration.rubi01_02_03_03Rule026BinomialOverTrinomialExpansionByCompletingTheSquare	=36cf0a9289
+integration.rubi01_02_03_03Rule032BinomialPowerOverTrinomialExpansionByCompletingTheSquare	=36cf0a9289
+integration.rubi01_02_03_04Rule043XPowerTimesBinomialOverTrinomialExpansionByCompletingTheSquare	=36cf0a9289
+integration.rubi01_02_03_04UnreleasedRule119XPowerTimesBinomialPowerOverTrinomialExpansionByCompletingTheSquare	=36cf0a9289
+integration.rubi01_02_03_05Rule019PolynomialOverTrinomialExpansionByCompletingTheSquare	=fde4b86c45
+integration.rubi01_02_03_06Rule024XPowerTimesPolynomialOverTrinomialExpansionByCompletingTheSquare	=fde4b86c45
+integration.rubi01_01_02_07Rule009LinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	=9ff9480ec5
+integration.rubi01_01_02_07Rule009LinearPowerTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=a08c2e5f47
+integration.rubi01_01_02_07Rule036LinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	=9ff9480ec5
+integration.rubi01_01_02_07Rule036LinearPowerTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=a08c2e5f47
+integration.rubi01_01_01_02Rule004LinearPowerTimesLinearClosedFormAsPrinted	=41c44f7552
+integration.rubi01_01_01_02Rule018TwoLinearPowersReductionAsPrinted	=41c44f7552
+integration.rubi01_01_03_02Rule048XSquaredOverSqrtQuarticBinomialExpansionAsPrinted	=41c44f7552
+integration.rubi01_01_02_09Rule022TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted	=c70fb6c194
+integration.rubi01_01_02_09Rule022TwoLinearPowersOverQuadraticBinomialExpansionAsPrintedByBinomialOrderSplitting	=16e616022a
+integration.rubi01_01_02_09Rule042LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionAsPrinted	=c70fb6c194
+integration.rubi01_01_02_09Rule042LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=16e616022a
+integration.rubi01_01_02_09Rule081TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrinted	refutation: The translated auxiliary coefficients need not be defined on a regular source chart. The theorem is about those partial heads, not an evaluation of Mathematica.
+integration.rubi01_01_02_09Rule081TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=16e616022a
+integration.rubi01_01_02_09Rule103OneOverProductOfSqrtLinearAndLinearToThreeHalvesAndSqrtQuadraticBinomialExpansionAsPrinted	=c70fb6c194
+integration.rubi01_01_02_09Rule103OneOverProductOfSqrtLinearAndLinearToThreeHalvesAndSqrtQuadraticBinomialExpansionAsPrintedByLoweringThreeHalves	corrected: Lower the three-halves pole by differentiating the reciprocal root product without dividing by the determinant.
+integration.rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAsPrinted	=98b24a8218
+integration.rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAsPrintedByBinomialOrderSplitting	=b023de05e0
+integration.rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormAsPrinted	refutation: An affine divisor vanishes while the three source powers are regular. This refutes the translation only because the disjunction of SumSimplerQ selectors is not modeled.
+integration.rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormAsPrintedByBinomialOrderSplitting	=b023de05e0
+integration.rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedFormAsPrinted	=98b24a8218
+integration.rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedFormAsPrintedByBinomialOrderSplitting	=b023de05e0
+integration.rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormAsPrinted	=98b24a8218
+integration.rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormAsPrintedByBinomialOrderSplitting	=b023de05e0
+integration.rubi01_01_01_03Rule076ThreeLinearPowersClosedFormAsPrinted	=98b24a8218
+integration.rubi01_01_01_03Rule076ThreeLinearPowersClosedFormAsPrintedByBinomialOrderSplitting	=b023de05e0
+integration.rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormAsPrinted	=98b24a8218
+integration.rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormAsPrintedByBinomialOrderSplitting	=b023de05e0
+integration.rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedFormAsPrinted	=98b24a8218
+integration.rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedFormAsPrintedByBinomialOrderSplitting	=b023de05e0
+integration.rubi01_01_01_02Rule029TwoLinearPowersReductionByBinomialOrderSplitting	=432ea6300b
+integration.rubi01_01_02_04Rule002XCubedTimesTwoQuadraticBinomialPowersClosedFormByOppositeBinomialSplitting	=fe88e260e5
+integration.rubi01_01_02_04Rule003XPowerTimesTwoQuadraticBinomialPowersClosedFormByOppositeBinomialSplitting	=fe88e260e5
+integration.rubi01_01_02_06Rule007XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialReductionByDistributingTheWeight	=432ea6300b
+integration.rubi01_01_02_08Rule060XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionByBinomialOrderSplitting	=82da21b079
+integration.rubi01_01_02_08Rule077XTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	=a752f450f7
+integration.rubi01_01_02_08Rule077XTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=82da21b079
+integration.rubi01_01_02_08Rule100XPowerTimesLinearPowerOverQuadraticBinomialExpansionByBinomialOrderSplitting	=82da21b079
+integration.rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	=877994481c
+integration.rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=4ef365dc40
+integration.rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	=877994481c
+integration.rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=4ef365dc40
+integration.rubi01_01_02_11Rule006XPowerTimesPolynomialTimesQuadraticBinomialPowerReductionAsPrinted	=877994481c
+integration.rubi01_01_02_11Rule006XPowerTimesPolynomialTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=4ef365dc40
+integration.rubi01_01_02_12Rule011LinearPowerTimesPolynomialTimesQuadraticBinomialPowerReductionAsPrinted	=877994481c
+integration.rubi01_01_02_12Rule011LinearPowerTimesPolynomialTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=4ef365dc40
+integration.rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionAsWritten	refutation: Interpreting Rt as a real fractional power loses negative scales. The signed cube root covers those scales in a separate variant.	=3e49b8d686
+integration.rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionWithSignedCubeRoot	corrected: Use the signed real cube root, with only the two release relations.
+integration.rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReductionOnWrittenTest	refutation: At x = 1, take Pq = 1, a = b = 1 and p = −1/2. The source exists, but deg(Pq) + 2 p + 1 = 0.	=9b64b567d3
+integration.rubi01_01_02_10Rule006PolynomialTimesQuadraticBinomialPowerReductionOnWrittenTestByBinomialOrderSplitting	corrected: The replacement lowers only the binomial order and has no leading-degree divisor.
+integration.rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReductionOnWrittenTests	refutation: At x = 1, take Pq = 0, a = b = p = 1, n = 3. Every written test holds and the source is zero near one; the translated Expon is undefined. For nonzero Pq the written positive n,p imply n p + i + 1 > 0 for every summed index. No claim that Mathematica treats the zero-degree bound as undefined.	=9b64b567d3
+integration.rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReductionOnWrittenTestsByBinomialOrderSplitting	corrected: The order split does not inspect the polynomial degree, so it also admits the zero polynomial.
+integration.rubi01_01_03_08Rule010XPowerTimesPolynomialTimesBinomialPowerReductionOnWrittenTests	refutation: At x = 1, take Pq = 1, a = b = c = p = 1, n = 3 and m = −4. The source is regular but the i = 0 term divides by m + n p + 1 = 0.	=9b64b567d3
+integration.rubi01_01_03_08Rule010XPowerTimesPolynomialTimesBinomialPowerReductionOnWrittenTestsByBinomialOrderSplitting	corrected: The replacement lowers only the binomial order and does not divide by the summand orders.
+integration.rubi01_01_03_03Rule052TwoBinomialPowersReductionByBinomialOrderSplitting	corrected: Lower the first binomial order without dividing by n(p+q)+1.
+integration.rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial	=6735998b61
+integration.rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtZeroEvaluation	=f0e121443e
+integration.rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial	=6735998b61
+integration.rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtZeroEvaluation	=f0e121443e
+integration.rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial	=6735998b61
+integration.rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtZeroEvaluation	=f0e121443e
+integration.rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial	=6735998b61
+integration.rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtZeroEvaluation	=f0e121443e
+integration.rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted	=fafbe46c4c
+integration.rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept	=418d58b4ac
+integration.rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted	=fafbe46c4c
+integration.rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept	=418d58b4ac
+=3e17a0f1c8	corrected: Cancel the common quadratic factor using its polynomial cofactor; lower the quartic order without adding a branch condition.
+=90300153ba	corrected: Extract the inverse of the constant denominator. The source already requires d to be nonzero.
+=92d21e5d84	refutation: Take x = -1, f = -1, m = 1/2, n = 2, mn = -2, n2 = 4 and the remaining parameters one. The source uses f x = 1 but the printed residual requires the real square root of -1.
+=3d9b3d6be8	refutation: With a = -1, c = 1, m = 6, p = -2, and all other parameters one, the source at x = 2 is regular but the coefficient divides by zero.
 integration.rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted	refutation: With d = 0, m = -1, n2 = 2 and the remaining parameters one, the source at x = 1 is regular and the written coefficient divides by d e = 0.
 integration.rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting	corrected: Lower the numerator order while retaining the source quotient. The split covers the release selectors with no added condition.
 integration.rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingAsPrinted	=92d21e5d84
