@@ -28,7 +28,8 @@ abbrev nonpositiveQuadraticScale : Expr := .int 4 *ₑ .var "a" +ₑ
 def rubi01_02_01_02Rule082QuadraticPowerOverLinearRewritingAsWritten : CalculusRule :=
   { rubi01_02_01_02Rule082QuadraticPowerOverLinearRewriting with
     id := rubi01_02_01_02Rule082QuadraticPowerOverLinearRewriting.id ++ "AsWritten"
-    conditions := [.ge (.int 0) nonpositiveQuadraticScale, .int (.int 4 *ₑ .var "p")]
+    conditions := [.ge (.int 0) nonpositiveQuadraticScale, .int (.int 4 *ₑ .var "p"),
+      .ne (.var "b") (.int 0), .ne (.var "e") (.int 0), .ne (.var "p") (.int 0)]
     offCutComplex := [] }
 
 /-- Complete the square inside the existing power, without rescaling that power. -/

@@ -8,6 +8,8 @@ import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.QuarticRootFactors
 
+import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsOfWrittenNegativeDiscriminants -- shake: keep (proof discovery for the written real refutation)
+
 @[expose] public section
 noncomputable section
 
