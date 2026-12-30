@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules073To084OfXPowerTimesQuarticPowerOverQuadraticBinomial
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedVersion4_16Rules044To066OfXPowerWithQuadraticBinomialAndQuartic
+import Mathlib.Tactic.TypeStar
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain

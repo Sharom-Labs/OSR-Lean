@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules003To114AndVersion4_16Rules079To080
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules015To099
 import OSR.FractionalPower.RealCounterexample

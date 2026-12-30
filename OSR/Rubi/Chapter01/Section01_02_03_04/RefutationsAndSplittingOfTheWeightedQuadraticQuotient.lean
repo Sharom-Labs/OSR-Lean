@@ -1,10 +1,8 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules065To103OfXPowerWithFurtherReductions
 public import OSR.Toolkit.WeightedDegreeReductions
-import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.UndefinedWrittenResult
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

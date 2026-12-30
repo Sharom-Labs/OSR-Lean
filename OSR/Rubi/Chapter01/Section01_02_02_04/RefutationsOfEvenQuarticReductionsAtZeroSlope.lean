@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules003To022OfXPowerTimesPowersOfQuadraticBinomialAndQuartic
-import OSR.FractionalPower.RealCounterexample
 public import OSR.Rubi.Stated.Common
+import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section

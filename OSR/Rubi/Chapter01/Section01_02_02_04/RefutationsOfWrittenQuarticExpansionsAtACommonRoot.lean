@@ -3,10 +3,11 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules073To084OfXPowerTimesQuarticPowerOverQuadraticBinomial
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedVersion4_16Rules044To066OfXPowerWithQuadraticBinomialAndQuartic
-import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.UndefinedWrittenResult
+import Mathlib.Tactic.TypeStar
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.TrinomialDerivatives
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 
@@ -143,7 +144,9 @@ namespace OSR.Rubi
 open OSR OSR.Calculus WrittenQuarticExpansionsAtACommonRoot
 
 /-- Preserve only the written selectors for the displayed expansion. -/
-def rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule := asPrinted .trinomial
+def rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule :=
+  {asPrinted .trinomial with
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m:83" }
 
 /-- The displayed expansion uses no registered heads. -/
 def rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsPrinted.heads : List HeadSemantics := []
@@ -161,7 +164,9 @@ theorem rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinom
       rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsPrinted.heads .complex := as_printed_not_holds_complex .trinomial
 
 /-- Preserve only the written selectors for the displayed expansion. -/
-def rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule := asPrinted .binomial
+def rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule :=
+  {asPrinted .binomial with
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m:84" }
 
 /-- The displayed expansion uses no registered heads. -/
 def rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted.heads : List HeadSemantics := []
@@ -179,7 +184,9 @@ theorem rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomi
       rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted.heads .complex := as_printed_not_holds_complex .binomial
 
 /-- Preserve only the written selectors for the displayed expansion. -/
-def rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule := asPrinted .olderFour
+def rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule :=
+  {asPrinted .olderFour with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p:60" }
 
 /-- The displayed expansion uses no registered heads. -/
 def rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted.heads : List HeadSemantics := []
@@ -197,7 +204,9 @@ theorem rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuad
       rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted.heads .complex := as_printed_not_holds_complex .olderFour
 
 /-- Preserve only the written selectors for the displayed expansion. -/
-def rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule := asPrinted .olderTwo
+def rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule :=
+  {asPrinted .olderTwo with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p:62" }
 
 /-- The displayed expansion uses no registered heads. -/
 def rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted.heads : List HeadSemantics := []
