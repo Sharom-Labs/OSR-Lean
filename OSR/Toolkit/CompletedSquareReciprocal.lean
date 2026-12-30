@@ -2,7 +2,6 @@ module
 
 public import OSR.Toolkit.ExpandedFactors
 public import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 

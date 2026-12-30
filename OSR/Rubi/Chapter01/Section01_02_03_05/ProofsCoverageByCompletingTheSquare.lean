@@ -1,8 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_03_05.ProofsOfWrittenDiscriminants
-public import OSR.Toolkit.VariantCoverage
 public import OSR.Toolkit.CompletedSquareReciprocal
+public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 

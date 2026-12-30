@@ -1,8 +1,8 @@
 module
 
+public import OSR.Heads.Polynomial
 public import OSR.Rubi.Chapter01.Section01_02_01_09.StatedLocallyConstantFactor
 public import OSR.Toolkit.QuadraticPowersWithCommonScale
-public import OSR.Heads.Polynomial
 
 @[expose] public section
 

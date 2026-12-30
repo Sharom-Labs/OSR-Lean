@@ -1,9 +1,9 @@
 module
 
 public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.UndefinedWrittenResult
 public import OSR.Toolkit.VariantCoverage
 import OSR.Toolkit.InverseTangentSubstitution
-public import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 
