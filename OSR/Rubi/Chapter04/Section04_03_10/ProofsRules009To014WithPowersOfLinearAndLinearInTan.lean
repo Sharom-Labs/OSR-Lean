@@ -6,6 +6,7 @@ public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter04.Section04_03_10.ProofsTangentDoubleAngleWithoutAffineDivisor -- shake: keep (proof discovery)
 import OSR.Toolkit.ExponentialForm
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.UndefinedResults

@@ -5,6 +5,7 @@ public import OSR.Rubi.Chapter04.Section04_03_01_02.StatedRules001To034AndVersio
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsSecantRootAtStationaryPhase -- shake: keep (proof discovery)
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
