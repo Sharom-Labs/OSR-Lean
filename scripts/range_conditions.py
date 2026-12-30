@@ -26,7 +26,9 @@ def inst(e, fs, stack=frozenset(), total_vars=frozenset()):
         if isinstance(f, Function):
             if len(args) != 1:
                 raise Unsupported(f'non-unary function sample {name}')
-            body = substitute(inst(f.body, fs, stack | {name}, total_vars), f.x, args[0])
+            body = inst(f.body, fs, stack | {name}, total_vars)
+            if args[0] != ('var', f.x):
+                body = substitute(body, f.x, args[0])
         else:
             try:
                 q = Fraction(f)
@@ -251,6 +253,60 @@ def rational_function(e, x, env, real):
     return False
 
 
+def multiply_polynomials(a, b):
+    if len(a) + len(b) > 18:
+        raise Unsupported('rational-function degree exceeds the audit bound')
+    c = [0] * (len(a) + len(b) - 1)
+    for i, j in product(range(len(a)), range(len(b))):
+        c[i+j] += a[i] * b[j]
+    return c
+
+
+def rational_quotient(e, x, env, real):
+    """Formal numerator and denominator on the domain of the written expression."""
+    p = polynomial(e, x, env, real)
+    if p is not None:
+        return p, [1]
+    if e[0] == 'app2' and e[1] in ('mul', 'div', 'add', 'sub'):
+        op, l, r = e[1:]
+        a, b = rational_quotient(l, x, env, real)
+        c, d = rational_quotient(r, x, env, real)
+        if op == 'div':
+            if not any(c):
+                raise NoValue('division by an identically zero rational function')
+            c, d = d, c
+        den = multiply_polynomials(b, d)
+        if op in ('mul', 'div'):
+            return multiply_polynomials(a, c), den
+        sign = 1 if op == 'add' else -1
+        return [u + sign*v for u, v in zip_longest(multiply_polynomials(a, d),
+                multiply_polynomials(b, c), fillvalue=0)], den
+    if e[:2] == ('app1', 'neg'):
+        a, b = rational_quotient(e[2], x, env, real)
+        return [-c for c in a], b
+    if e[0] == 'pow' and x not in variables(e[2]):
+        n = value(e[2], env, real)
+        if integer(n) and 0 < abs(n) <= 16:
+            a, b = rational_quotient(e[1], x, env, real)
+            n = int(mp.nint(mp.re(n)))
+            if n < 0:
+                if not any(a):
+                    raise NoValue('negative power of an identically zero rational function')
+                a, b, n = b, a, -n
+            p, q = [1], [1]
+            for _ in range(n):
+                p, q = multiply_polynomials(p, a), multiply_polynomials(q, b)
+            return p, q
+    raise Unsupported('not a rational function of the integration variable')
+
+
+def quotient_constant(p, q):
+    """Recover the constant value of a formal rational expression, if any."""
+    i = next(i for i, z in enumerate(q) if z != 0)
+    k = (p[i] if i < len(p) else 0) / q[i]
+    return k if all(near(u, k * v) for u, v in zip_longest(p, q, fillvalue=0)) else None
+
+
 def simple_transcendental(e, x):
     """The concrete sin/exp charts (possibly with the inliner's domain guard)."""
     if e[:2] == ('app2', 'add') and e[3] == ('app2', 'mul', ('int', 0), ('var', x)):
@@ -290,12 +346,61 @@ def countable_fibres(e, x, env, real):
     return False
 
 
-def predicate(name, x, bodies, args, env, real, fs):
+def has_polynomial_pole(e, x, env, real):
+    """Find a denominator forced to vanish, without relying on a near-zero probe."""
+    if e[:2] == ('app2', 'div'):
+        den = e[3]
+    elif e[0] == 'pow' and e[2][0] == 'int' and e[2][1] < 0:
+        den = e[1]
+    else:
+        den = None
+    if den is not None:
+        p = polynomial(den, x, env, real)
+        if p is not None:
+            while len(p) > 1 and p[-1] == 0:
+                p.pop()
+            # A nonconstant complex polynomial, or an odd-degree real one,
+            # has a root. The strict inverse is undefined at that root even
+            # when the surrounding rational expression cancels the factor.
+            if p == [0] or (len(p) > 1 and not near(p[-1]) and (not real or len(p) % 2 == 0)):
+                return True
+    children = {'app1': e[2:], 'app2': e[2:], 'pow': e[1:]}.get(e[0], ())
+    return any(has_polynomial_pole(t, x, env, real) for t in children)
+
+
+def global_probes(real):
+    values = [mp.mpf(n) / d for n, d in ((0, 1), (1, 2), (-1, 2), (2, 1))]
+    if not real:
+        values.extend([mp.j / 2, 1 + mp.j / 2])
+    return values
+
+
+def predicate(name, x, bodies, args, env, real, fs, *, check_totality=True):
     if name == 'osr1#off_cut_complex' and real:
         return True
     bodies = [inst(e, fs, total_vars={x}) for e in bodies]
     params = [value(a, env, real, fs) for a in args]
     polys = [polynomial(e, x, env, real) for e in bodies]
+
+    if name in ('audit#RationalIdentity', 'audit#RationalConstant'):
+        # Rubi tests formal expressions. An exported OSR identity or constant
+        # predicate still requires total functions and never takes this branch.
+        try:
+            (a, b), *other = [rational_quotient(e, x, env, real) for e in bodies]
+        except NoValue:
+            return False
+        except Unsupported:
+            if name == 'audit#RationalConstant':
+                return predicate('osr1#constant', x, bodies, (), env, real, {})
+            try:
+                return predicate('osr1#identity', x, bodies, (), env, real, {}, check_totality=False)
+            except Unsupported:
+                raise Unsupported('written EqQ not resolved by rational identities or total formulas') from None
+        if other:
+            (c, d), = other
+            return all(near(u, v) for u, v in zip_longest(multiply_polynomials(a, d),
+                       multiply_polynomials(b, c), fillvalue=0))
+        return quotient_constant(a, b) is not None
 
     if name in ('osr1#defined_near', 'osr1#open_domain'):
         if entire(bodies[0], x, env, real) or open_domain(bodies[0], x, env, real):
@@ -342,17 +447,32 @@ def predicate(name, x, bodies, args, env, real, fs):
             return True
         if all(p is not None for p in polys):
             return all(near(c, d) for c, d in zip_longest(*polys, fillvalue=0))
-        # An everywhere-defined polynomial source gives an open neighborhood at each probe.
-        # A mismatch there refutes rewrites (unlike agreement, which allows gaps in its target).
-        if polys[0] is not None:
-            for t in map(mp.mpf, ('-1.23', '0', '1.37')):
+        if name == 'osr1#identity' and check_totality and any(has_polynomial_pole(e, x, env, real) for e in bodies):
+            return False
+        if name == 'osr1#agree':
+            try:
+                (p, q), (r, s) = [rational_quotient(e, x, env, real) for e in bodies]
+                return all(near(u, v) for u, v in zip_longest(multiply_polynomials(p, s),
+                           multiply_polynomials(r, q), fillvalue=0))
+            except NoValue:
+                # An identically zero divisor leaves no common domain.
+                return True
+            except Unsupported:
+                pass
+        # One unequal pair refutes identity and agreement, without needing
+        # either formula to be polynomial. For rewrites the source must have
+        # an open neighborhood, which a polynomial source supplies.
+        if name != 'osr1#rewrites' or polys[0] is not None:
+            for t in global_probes(real):
                 local = env | {x: t}
                 try:
                     if not near(value(a, local, real, varying={x}), value(b, local, real, varying={x})):
                         return False
                 except NoValue:
-                    if name != 'osr1#agree':
+                    if name == 'osr1#rewrites':
                         return False
+                except Unsupported:
+                    continue
     elif name == 'osr1#off_cut_complex':
         a, = bodies
         if x not in variables(a):
@@ -394,6 +514,15 @@ def predicate(name, x, bodies, args, env, real, fs):
         elif polys[0] is not None:
             return (len(polys[0]) == 1 if name == 'osr1#constant'
                     else not params or len(polys[0]) - 1 <= mp.re(params[0]))
+        if name == 'osr1#constant':
+            samples = []
+            for t in global_probes(real):
+                try:
+                    samples.append(value(bodies[0], env | {x: t}, real, varying={x}))
+                except (NoValue, Unsupported):
+                    continue
+                if not near(samples[-1], samples[0]):
+                    return False
     raise Unsupported(f'global predicate {name} for this function sample')
 
 

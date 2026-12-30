@@ -20,15 +20,16 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-theorem rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
-    Expr}
-    (hB : RestrictedIntegrandHasValueAndPowers I P rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting.conditions rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting.body F'
+theorem rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' : Expr} {cs : List Condition}
+    (hc0 : ∀ env, AllConditionsHold I P env cs → AllConditionsHold I P env rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting.conditions)
+    (hB : RestrictedIntegrandHasValueAndPowers I P cs rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting.body F'
       [((.var "x"), (.var "j")), ((.var "x"), (.var "n")), ((.var "x"), (.var "m")),
         ((.var "x"), (.app2 .mul (.var "j") (.var "p"))),
         ((.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))), (.var "p"))])
         :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting.conditions F' rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting.result rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting.integrals := by
+    ReductionHoldsForAllExponents I P "x" cs F' rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting.result rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting.integrals := by
   refine L.rewriting_holds_of_equal_logarithmic_derivatives hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hc := hc0 env hc
   have hF := hN.self_of_nhds
   simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
     and_true] at hz
@@ -171,6 +172,6 @@ theorem rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewri
 /-- Off the branch cuts of the new bases, over ℂ. -/
 theorem rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting.heads rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting .complex := .of_off_all_cuts (by decide) <|
   holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting.heads]) rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting_branch_cuts_thin_complex (.inl rfl)
-    fun E => rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting]))
+    fun E => rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (fun _ h => h) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_04_03Rule009XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting]))
 
 end OSR.Rubi

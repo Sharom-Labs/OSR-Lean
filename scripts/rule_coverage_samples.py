@@ -5,7 +5,7 @@ import random
 
 import mpmath as mp
 
-from range_conditions import holds, inst, polynomial
+from range_conditions import holds, inst, polynomial, rational_quotient
 from range_sampling import Sample, spec_value, symbols, walk
 from range_statements import Unsupported
 from range_values import IRRATIONAL, Function, NoValue, fraction, freeze, near, variables
@@ -29,8 +29,10 @@ def controls(conditions, params):
 def chosen_controls(conditions, params, rng):
     """Repair a single disjunct per clause; still check the original condition."""
     def choose(c):
-        while c[0] == 'or':
-            c = rng.choice(c[1:])
+        if c[0] == 'or':
+            return choose(rng.choice(c[1:]))
+        if c[0] == 'and':
+            return ('and', *map(choose, c[1:]))
         return c
     return [(c, names) for c, names in controls([choose(c) for c in conditions], params) if names]
 
@@ -101,10 +103,12 @@ def polynomial_fibres(d, fs, i):
 def project(proj, env, fs, real):
     """Solve an affine or quadratic slice; choose a signed offset for inequalities."""
     c, param = proj.condition, proj.parameter
-    if c[0] == 'eq':
-        for lhs, rhs in (c[1:], c[:0:-1]):
+    expr = difference(c)
+    target = mp.mpf(proj.offset) / 2 if c[0] in ('gt', 'ge', 'ne', 'int', 'nint') else 0
+    if c[0] in ('eq', 'ge', 'gt'):
+        for lhs, rhs in (c[1:], c[:0:-1]) if c[0] == 'eq' else (c[1:],):
             if freeze(lhs) == ('head', 'rubi1#Denominator', (('var', param),)) and rhs[0] == 'int':
-                denominator = rhs[1]
+                denominator = rhs[1] + (0 if c[0] == 'eq' else proj.route + int(c[0] == 'gt'))
                 if not 1 <= denominator <= 1000:
                     return False
                 # Every congruent numerator is coprime to the chosen denominator.
@@ -113,27 +117,62 @@ def project(proj, env, fs, real):
                 if IRRATIONAL in env:
                     env[IRRATIONAL] -= {param}
                 return True
-    expr = fold_coefficients(inst(difference(c), fs, total_vars=variables(c) | {
+    root_index = 1
+    if c[0] in ('int', 'nint') and freeze(expr)[:2] == ('app2', 'root'):
+        radicand, index = expr[2:]
+        if index[0] == 'int' and 1 <= index[1] <= 8 and target > 0:
+            # Build a positive root of the desired order rather than trying
+            # mostly nonsquare radicands. Check the actual written root below.
+            root_index = index[1]
+            expr, target = radicand, target ** root_index
+    expr = fold_coefficients(inst(expr, fs, total_vars=variables(c) | {
         e[2] for e in walk(c) if e[0] == 'bind'}))
     p = polynomial(expr, param, env, real)
-    if p is None or not 2 <= len(p) <= 3:
+    if p is None and c[0] in ('eq', 'int', 'nint'):
+        # Solve the numerator after bringing a rational condition to one side.
+        # A root at a pole is rejected by the original predicate below.
+        if c[0] != 'eq':
+            shift = ('app2', 'div', ('int', proj.offset ** root_index), ('int', 2 ** root_index))
+            expr = ('app2', 'sub', expr, shift)
+        p, _ = rational_quotient(expr, param, env, real)
+        target = 0
+    if p is None or not p or any(not mp.isfinite(z) for z in p):
         return False
-    if any(not mp.isfinite(z) for z in p) or near(p[-1]):
+    powers = [i for i, z in enumerate(p) if i and not near(z)]
+    if not powers:
         return False
-    target = mp.mpf(proj.offset) / 2 if c[0] in ('gt', 'ne', 'int', 'nint') else 0
-    if len(p) == 2:
-        a, b = p
-        candidates = [(target - a) / b]
-    else:
-        a, b, g = p
+    # A quadratic in p^k is a quadratic in one monomial, not a generic
+    # high-degree numerical root-finding problem.
+    stride = gcd(*powers)
+    if powers[-1] > 2 * stride:
+        return False
+    a, b = p[0], p[stride]
+    g = p[2 * stride] if 2 * stride < len(p) else 0
+    fibres = []
+    if not near(g):
         rad = b*b - 4*(a - target)*g
-        candidates = []
         if not real or rad >= 0:
-            candidates.append((-b + (-1 if proj.route else 1)*mp.sqrt(rad)) / (2*g))
+            fibres.extend((-b + sign * mp.sqrt(rad)) / (2*g) for sign in ((-1, 1) if proj.route else (1, -1)))
         if c[0] in ('gt', 'ge', 'ne'):
-            # A strict positive offset may be unreachable even though the
-            # polynomial is strictly positive near its vertex.
-            candidates.append(-b / (2*g))
+            # The requested offset can be unreachable even when the vertex
+            # satisfies the original strict or non-strict inequality.
+            fibres.append(-b / (2*g))
+    elif not near(b):
+        fibres.append((target - a) / b)
+    if real and stride % 2 == 0 and c[0] in ('gt', 'ge', 'ne'):
+        # A real even power ranges over [0, ∞); the endpoint may be the only
+        # viable fallback when the requested offset lies beyond that range.
+        fibres.append(mp.mpf(0))
+    candidates = []
+    for z in fibres:
+        if stride == 1:
+            candidates.append(z)
+        elif not real:
+            candidates.extend(mp.root(z, stride, (k + proj.route) % stride) for k in range(stride))
+        elif stride % 2 or z >= 0:
+            w = mp.sign(z) * mp.root(abs(z), stride)
+            candidates.extend((-w, w) if stride % 2 == 0 and proj.route else
+                              (w, -w) if stride % 2 == 0 else (w,))
     for y in candidates:
         trial = env | {param: mp.re(y) if real else y}
         if holds(c, trial, real, fs):
@@ -152,6 +191,58 @@ def concrete(x):
             add(sq(('app2', 'sub', v, ('int', 1))), ('int', 2)))
 
 
+def rational_chart_equations(name, a, b, i):
+    """A choice of fibre for written equality/constancy, not a test simplifier."""
+    if name == 'audit#RationalConstant':
+        return a, ('int', (i % 5) + 1)
+    if b == ('int', 0) and a[:2] == ('app2', 'add') and a[3][:3] == ('app2', 'mul', ('int', -1)):
+        a, b = a[2], a[3][3]
+    if a[0] == b[0] == 'pow' and a[2] == b[2] == ('int', 2):
+        return a[1], b[1] if i % 2 == 0 else ('app1', 'neg', b[1])
+    return a, b
+
+
+def solve_unary_chart(a, b, x, fs):
+    """Isolate one function value, holding the other concrete functions fixed."""
+    at_x = ('var', x)
+    targets = [e for e in walk(a) if e[0] == 'fn' and e[2] == (at_x,) and e[1] in fs]
+    for target in dict.fromkeys(targets):
+        f = target[1]
+        if sum(e[:2] == target[:2] for e in walk((a, b))) != 1:
+            continue
+        if (body := isolate_value(a, b, target)) is None:
+            continue
+        try:
+            # Freeze the other function samples so that assigning a later
+            # chart cannot make this one recursive.
+            body = inst(body, {k: v for k, v in fs.items() if k != f}, total_vars={x})
+        except Unsupported:
+            continue
+        return f, Function(x, body)
+
+
+def isolate_value(a, b, target):
+    """Solve for a syntactically unique occurrence through field operations."""
+    while a != target:
+        if a[:2] == ('app1', 'neg'):
+            a, b = a[2], ('app1', 'neg', b)
+            continue
+        if a[0] == 'pow' and a[2] == ('int', -1):
+            a, b = a[1], ('app2', 'div', ('int', 1), b)
+            continue
+        if a[0] != 'app2' or a[1] not in ('add', 'sub', 'mul', 'div'):
+            return None
+        op, u, v = a[1:]
+        if any(e == target for e in walk(u)):
+            a, b = u, ('app2', {'add': 'sub', 'sub': 'add', 'mul': 'div', 'div': 'mul'}[op], b, v)
+        else:
+            a = v
+            b = (('app2', 'sub', b, u) if op == 'add' else
+                 ('app2', 'sub', u, b) if op == 'sub' else
+                 ('app2', 'div', b, u) if op == 'mul' else ('app2', 'div', u, b))
+    return b
+
+
 def function_charts(d, fs, i):
     """Construct function samples demanded by an explicit identity or degree test."""
     x = d['x']
@@ -162,10 +253,30 @@ def function_charts(d, fs, i):
         return e[1] if e[0] == 'fn' and e[2] == (at_x,) and isinstance(fs.get(e[1]), Function) else None
 
     for c in d['conditions']:
-        if c[:2] in (('pred', 'osr1#identity'), ('pred', 'osr1#agree'), ('pred', 'osr1#rewrites')):
+        if c[:2] in (('pred', 'audit#RationalIdentity'), ('pred', 'audit#RationalConstant')):
+            a, *rest = map(freeze, c[3])
+            b = rest[0] if rest else ('int', 0)
+            if c[1] == 'audit#RationalConstant' and a[:2] == ('app2', 'mul') and a[3][0] == 'pow':
+                p, inv = a[2:]
+                q, order = inv[1:]
+                if p[0] == q[0] == 'pow' and p[2] == q[2] and order == ('int', -1):
+                    f, g = name(p[1]), name(q[1])
+                    if f and g:
+                        # The same base makes the quotient 1 for every order
+                        # where the original powers and quotient are defined.
+                        fs[f] = fs[g]
+                        continue
+            lhs, rhs = rational_chart_equations(c[1], a, b, i)
+            chart = solve_unary_chart(lhs, rhs, x, fs) or solve_unary_chart(rhs, lhs, x, fs)
+            if chart:
+                f, formula = chart
+                fs[f] = formula
+                continue
+        if c[:2] in (('pred', 'osr1#identity'), ('pred', 'osr1#agree'), ('pred', 'osr1#rewrites'),
+                     ('pred', 'audit#RationalIdentity')):
             a, b = map(freeze, c[3])
             for lhs, rhs in ((a, b), (b, a)):
-                if (c[1] == 'osr1#identity' and rhs == ('int', 0) and
+                if (c[1] in ('osr1#identity', 'audit#RationalIdentity') and rhs == ('int', 0) and
                         lhs[:2] == ('bind', 'rubi1#PolynomialRemainder') and
                         lhs[2] == x and lhs[4] == (at_x,)):
                     numerator, divisor = lhs[3]
@@ -184,17 +295,30 @@ def function_charts(d, fs, i):
                 j = sorted(fs).index(f) + 1
                 fs[f] = Function(x, ('app2', 'add', ('int', i % 5 + j*j),
                     ('app2', 'mul', ('int', j if i % 2 else -j), at_x)))
-        elif c[0] == 'eq':
-            for lhs, rhs in (c[1:], c[:0:-1]):
-                if freeze(lhs)[:2] != ('bind', 'rubi1#Expon') or rhs[0] != 'int' or not 0 <= rhs[1] <= 16:
+        elif c[0] in ('eq', 'ge', 'gt'):
+            pairs = (c[1:], c[:0:-1]) if c[0] == 'eq' else (c[1:],)
+            for lhs, rhs in pairs:
+                lhs = freeze(lhs)
+                if (lhs[:2] not in (('bind', 'rubi1#Expon'), ('bind', 'audit#ExponMin')) or
+                        rhs[0] != 'int' or not 0 <= rhs[1] <= 12):
                     continue
-                f = name(lhs[3][0])
-                if f:
-                    degree = rhs[1]
-                    leading = ('pow', at_x, ('int', degree)) if degree else ('int', 1)
+                b, = lhs[3]
+                if b[0] != 'fn' or not isinstance(fs.get(b[1]), Function) or len(b[2]) != 1:
+                    continue
+                arg, = b[2]
+                stride = (arg[2][1] if arg[:2] == ('pow', at_x) and arg[2][0] == 'int' else
+                          1 if arg == at_x else 0)
+                degree = rhs[1] + (int(c[0] == 'gt') + i % 3 if c[0] != 'eq' else 0)
+                if not 1 <= stride <= 16 or degree % stride:
+                    continue
+                degree //= stride
+                monomial = lambda j: ('pow', at_x, ('int', j)) if j else ('int', 1)
+                if lhs[1] == 'audit#ExponMin':
+                    tail = monomial(degree + 1 + i % 2)
+                else:
                     tail = ('int', 1 + i % 3) if degree < 2 or i % 2 else at_x
-                    fs[f] = Function(x, ('app2', 'add', leading, tail))
-                    break
+                fs[b[1]] = Function(x, ('app2', 'add', monomial(degree), tail))
+                break
     return fs
 
 
@@ -278,7 +402,7 @@ def seeds(d, real, n, *, refine=False, coupled=False, global_charts=False):
             start = (i // 5) % len(names0)
             names0 = names0[start:] + names0[:start]
             ints = (-8, -6, -4, -2, 0, 2, 4, 6, 8, 10, 12) if refine else (-2, 0, 2, 4, 6)
-            delta = {'gt': (2, 4, 1, 8)[i % 4] if refine else 2, 'ge': 0,
+            delta = {'gt': (2, 4, 1, 8)[i % 4] if refine else 2, 'ge': (0, 1, 2, 4)[i % 4] if refine else 0,
                      'ne': 1, 'int': ints[i % len(ints)], 'nint': (-3, -1, 1, 3)[i % 4]}.get(c[0], i % 7 - 3)
             recipes.append(tuple(Projection(c, p, i % 2, delta) for p in names0))
         holes = {h: '0' for h, _ in d['integrals']}

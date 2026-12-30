@@ -80,8 +80,10 @@ def range_notes(rows: list, rubi_tests: str, unconditional: bool = False) -> lis
             for name, value, other in (("ℝ", real, complex_), ("ℂ", complex_, real)):
                 # A reason that names no domain is that of the exact one, if only one is.
                 own = why if why.startswith(f"Over {name}") or not why.startswith("Over ") and (
-                    value == "exact" or other != "exact") else ""
-                if value == "exact" and unconditional:
+                    value.startswith("exact") or not other.startswith("exact")) else ""
+                if value == "exact, proved":
+                    out.append(f"range over {name}: exact, proved. {own}")
+                elif value == "exact" and unconditional:
                     out.append(f"range over {name}: holds for all parameters where both sides have a value. {own}")
                 elif value == NO_SAMPLE:
                     out.append(f"range over {name}: sufficient; no sample outside the condition.")

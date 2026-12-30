@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules002To056
 public import OSR.Toolkit.QuadraticBinomialRuleCopies
+public import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsQuadraticInterceptCoverage
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_01_02.Lemmas

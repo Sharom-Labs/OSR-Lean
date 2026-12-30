@@ -10,7 +10,7 @@ import mpmath as mp
 
 from check_ranges import TimeBudget, time_budget
 from range_sampling import Sample
-from resample_rule_coverage import NUMERICAL, build_source, trial
+from resample_rule_coverage import NUMERICAL, build_source, lead_chart, trial
 from rule_coverage_inventory import inventory, proven
 from rule_coverage_printed import Printed, bind_integer_parts
 from rule_coverage_terms import Compiled
@@ -39,10 +39,10 @@ def condition_families(families, rows):
     return work
 
 
-def replay(lead, printed, family, records):
+def replay(lead, printed, family, records, *, seconds=4):
     domain = lead['domain']
     try:
-        with time_budget(4), mp.workdps(120):
+        with time_budget(seconds), mp.workdps(120):
             source = build_source(printed, family, records)
             raw = lead['sample'] if 'sample' in lead else json.loads(lead['evidence'])
             sample = bind_integer_parts(source, Sample.from_dict(raw))
@@ -57,6 +57,10 @@ def replay(lead, printed, family, records):
                 group.append((uid, compiled))
             real = domain == 'real'
             verdict, detail = trial(source, sample, group, real, full=True)
+            if verdict in ('covered', 'outside'):
+                quality, diagnostic = lead_chart(source, sample, real)
+                if quality != 'matches':
+                    return quality, diagnostic, source['omitted_selectors']
             if verdict == 'outside':
                 env, t = sample.at_precision(source, real)
                 failures = {}
@@ -69,7 +73,7 @@ def replay(lead, printed, family, records):
                 detail['failed_exported_tests'] = failures
             return verdict, detail, source['omitted_selectors']
     except TimeBudget:
-        return 'replay unavailable', 'four-second replay budget exhausted', lead.get('selectors', [])
+        return 'replay unavailable', f'{seconds:g}-second replay budget exhausted', lead.get('selectors', [])
     except NUMERICAL as exc:
         return 'replay unavailable', str(exc), lead.get('selectors', [])
 
@@ -80,7 +84,10 @@ def main():
         p.add_argument(name, type=Path)
     p.add_argument('--layout', type=Path)
     p.add_argument('--overlay', type=Path)
+    p.add_argument('--seconds', type=float, default=4, help='maximum seconds per lead')
     a = p.parse_args()
+    if not 0 < a.seconds <= 20:
+        p.error('per-lead replay budget must be positive and at most 20 seconds')
     families, _, records = inventory(a.export, a.overlay, a.layout)
     families = {g.name: g for g in families}
     with a.condition_reviews.open(newline='') as f:
@@ -89,7 +96,7 @@ def main():
     with a.leads.open() as source, a.output.open('w') as dest:
         for lead in map(json.loads, source):
             key = (lead['rule'], lead['domain'])
-            verdict, detail, selectors = replay(lead, printed, families[key[0]], records)
+            verdict, detail, selectors = replay(lead, printed, families[key[0]], records, seconds=a.seconds)
             locators = sorted(work[key])
             owners = sorted({owner(loc) for loc in locators}) or ['A']
             lead.update(owners=owners, extra_condition_ids=locators,

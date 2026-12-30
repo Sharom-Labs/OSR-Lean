@@ -32,7 +32,6 @@ private theorem real_scale_pos_of_half_integer_arctanh (E : HeadInterpretation â
 /-- Drop the redundant logarithm test on the half-integer real source. -/
 def rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewritingOnHalfIntegerRealSource : CalculusRule := { rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting with
   id := "integration.rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewritingOnHalfIntegerRealSource"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m:42"
   conditions := rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting.conditions.eraseIdx 2 }
 
 noncomputable def rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewritingOnHalfIntegerRealSource.heads : List HeadSemantics := rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting.heads
@@ -70,7 +69,6 @@ theorem rubi07_03_04Rule042QuadraticBinomialPowerTimesPowerOfLinearInArctanhRewr
 /-- Drop the redundant logarithm test on the half-integer real source. -/
 def rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewritingOnHalfIntegerRealSource : CalculusRule := { rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting with
   id := "integration.rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewritingOnHalfIntegerRealSource"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.4 u (a+b arctanh(c x))^p.m:108"
   conditions := rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting.conditions.eraseIdx 2 }
 
 noncomputable def rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewritingOnHalfIntegerRealSource.heads : List HeadSemantics := rubi07_03_04Rule108XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewriting.heads

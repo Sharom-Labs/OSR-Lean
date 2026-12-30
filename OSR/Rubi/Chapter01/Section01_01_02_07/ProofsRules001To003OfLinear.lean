@@ -1,5 +1,6 @@
 module
 
+public import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsQuadraticCoefficientCoverage
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules001To016WithPowersOfLinearAndQuadraticBinomial
 import OSR.FractionalPower.PrincipalValues.Transfer
