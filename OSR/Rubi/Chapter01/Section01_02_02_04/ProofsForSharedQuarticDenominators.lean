@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsForDegenerateQuadraticDenominators
 public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules082To083OfXPowerAndQuadraticBinomialByExpansion
-public import OSR.Rubi.Chapter01.Section01_02_02_04.RefutationsOfWrittenQuarticExpansionsAtACommonRoot
+public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRefutingWrittenQuarticExpansionsAtACommonRoot
 import OSR.FractionalPower.PrincipalValues.Transfer -- shake: keep
 
 @[expose] public section
