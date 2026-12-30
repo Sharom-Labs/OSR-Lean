@@ -43,13 +43,13 @@ private theorem equalSlope {P : AnglePair K} (A : AngleCalculus P) (a b c x : K)
   exact (A.integrateTwoOrdered f g a b c x hb j k p q h h').congr
     (Eventually.of_forall fun y => by simp only [e, e'])
 
-/-- Coverage for a circular or hyperbolic pair. `headRegular` tests the original
+/-- Coverage for a circular or hyperbolic pair. `HeadRegular` tests the original
 quotient or reciprocal's denominator, and `PowerRegular` tests nonvanishing
 only for a negative exponent. The conclusion gives one function that works
 at every point of a neighborhood of `x`. -/
 theorem AngleCalculus.twoAngles {P : AnglePair K} (A : AngleCalculus P) (f g : AngleHead)
     (a b c d x : K) (m n : ℤ) (hslope : d = b ∨ d = -b)
-    (hsrc : ∀ᶠ y in 𝓝 x, P.headRegular f (a+b*y) ∧ P.headRegular g (c+d*y) ∧
+    (hsrc : ∀ᶠ y in 𝓝 x, P.HeadRegular f (a+b*y) ∧ P.HeadRegular g (c+d*y) ∧
       PowerRegular (P.head f (a+b*y)) m ∧ PowerRegular (P.head g (c+d*y)) n) :
     ∃ F : K → K, ∀ᶠ y in 𝓝 x, HasDerivAt F (P.head f (a+b*y)^m * P.head g (c+d*y)^n) y := by
   by_cases hb : b = 0
@@ -86,7 +86,7 @@ cosecant of `a+b*x` and `c+d*x`. Every integer order and both slope signs are
 covered, at every neighborhood where the original heads and powers exist. -/
 theorem twoAngleCircularReal (f g : AngleHead) (a b c d x : ℝ) (m n : ℤ)
     (hslope : d = b ∨ d = -b)
-    (hsrc : ∀ᶠ y in 𝓝 x, circularReal.headRegular f (a+b*y) ∧ circularReal.headRegular g (c+d*y) ∧
+    (hsrc : ∀ᶠ y in 𝓝 x, circularReal.HeadRegular f (a+b*y) ∧ circularReal.HeadRegular g (c+d*y) ∧
       PowerRegular (circularReal.head f (a+b*y)) m ∧ PowerRegular (circularReal.head g (c+d*y)) n) :
     ∃ F : ℝ → ℝ, ∀ᶠ y in 𝓝 x, HasDerivAt F (circularReal.head f (a+b*y)^m * circularReal.head g (c+d*y)^n) y :=
   circularReal_calculus.twoAngles f g a b c d x m n hslope hsrc
@@ -94,7 +94,7 @@ theorem twoAngleCircularReal (f g : AngleHead) (a b c d x : ℝ) (m n : ℤ)
 /-- The same six circular heads over ℂ, without a cut for integer powers. -/
 theorem twoAngleCircularComplex (f g : AngleHead) (a b c d x : ℂ) (m n : ℤ)
     (hslope : d = b ∨ d = -b)
-    (hsrc : ∀ᶠ y in 𝓝 x, circularComplex.headRegular f (a+b*y) ∧ circularComplex.headRegular g (c+d*y) ∧
+    (hsrc : ∀ᶠ y in 𝓝 x, circularComplex.HeadRegular f (a+b*y) ∧ circularComplex.HeadRegular g (c+d*y) ∧
       PowerRegular (circularComplex.head f (a+b*y)) m ∧ PowerRegular (circularComplex.head g (c+d*y)) n) :
     ∃ F : ℂ → ℂ, ∀ᶠ y in 𝓝 x,
       HasDerivAt F (circularComplex.head f (a+b*y)^m * circularComplex.head g (c+d*y)^n) y :=
@@ -104,7 +104,7 @@ theorem twoAngleCircularComplex (f g : AngleHead) (a b c d x : ℂ) (m n : ℤ)
 integer orders and equal or opposite slopes. -/
 theorem twoAngleHyperbolicReal (f g : AngleHead) (a b c d x : ℝ) (m n : ℤ)
     (hslope : d = b ∨ d = -b)
-    (hsrc : ∀ᶠ y in 𝓝 x, hyperbolicReal.headRegular f (a+b*y) ∧ hyperbolicReal.headRegular g (c+d*y) ∧
+    (hsrc : ∀ᶠ y in 𝓝 x, hyperbolicReal.HeadRegular f (a+b*y) ∧ hyperbolicReal.HeadRegular g (c+d*y) ∧
       PowerRegular (hyperbolicReal.head f (a+b*y)) m ∧ PowerRegular (hyperbolicReal.head g (c+d*y)) n) :
     ∃ F : ℝ → ℝ, ∀ᶠ y in 𝓝 x,
       HasDerivAt F (hyperbolicReal.head f (a+b*y)^m * hyperbolicReal.head g (c+d*y)^n) y :=
@@ -113,7 +113,7 @@ theorem twoAngleHyperbolicReal (f g : AngleHead) (a b c d x : ℝ) (m n : ℤ)
 /-- The same six hyperbolic heads over ℂ, including phases at which cosh vanishes. -/
 theorem twoAngleHyperbolicComplex (f g : AngleHead) (a b c d x : ℂ) (m n : ℤ)
     (hslope : d = b ∨ d = -b)
-    (hsrc : ∀ᶠ y in 𝓝 x, hyperbolicComplex.headRegular f (a+b*y) ∧ hyperbolicComplex.headRegular g (c+d*y) ∧
+    (hsrc : ∀ᶠ y in 𝓝 x, hyperbolicComplex.HeadRegular f (a+b*y) ∧ hyperbolicComplex.HeadRegular g (c+d*y) ∧
       PowerRegular (hyperbolicComplex.head f (a+b*y)) m ∧ PowerRegular (hyperbolicComplex.head g (c+d*y)) n) :
     ∃ F : ℂ → ℂ, ∀ᶠ y in 𝓝 x,
       HasDerivAt F (hyperbolicComplex.head f (a+b*y)^m * hyperbolicComplex.head g (c+d*y)^n) y :=

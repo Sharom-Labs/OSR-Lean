@@ -28,7 +28,7 @@ def AnglePair.head (P : AnglePair K) : AngleHead → K → K
 
 /-- Domain of the unpowered head, before any cancellations. In particular a
 reciprocal head's pole is excluded even when its outer order is nonnegative. -/
-def AnglePair.headRegular (P : AnglePair K) (f : AngleHead) (z : K) : Prop :=
+def AnglePair.HeadRegular (P : AnglePair K) (f : AngleHead) (z : K) : Prop :=
   match f with
   | .sin | .cos => True
   | .tan | .sec => P.C z ≠ 0
@@ -50,7 +50,7 @@ theorem AngleHead.nonnegative_order (f : AngleHead) (m : ℤ) :
 
 /-- The value and regularity of the normalized powers, on the original domain. -/
 theorem AnglePair.head_normal_form (P : AnglePair K) (f : AngleHead) (z : K) (m : ℤ)
-    (hf : P.headRegular f z) (hm : PowerRegular (P.head f z) m) :
+    (hf : P.HeadRegular f z) (hm : PowerRegular (P.head f z) m) :
     let e := f.orders m
     PowerRegular (P.S z) e.1 ∧ PowerRegular (P.C z) e.2 ∧
       P.head f z ^ m = P.pairedPower e.1 e.2 z := by

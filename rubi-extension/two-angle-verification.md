@@ -65,6 +65,15 @@ primitive abbreviates each affine angle to `u` or `v` and prints specialized
 coefficients to 18 significant digits. This is not a claim about the size
 of a fully expanded symbolic answer or the correctness of the reference.
 
+## Held-aside set (opened once after the freeze)
+
+The frozen rules at `99c0a9c` were used without tuning on the held-aside
+set. Of **68** problems, **54** belong to Part 1 (48 equal and 6 opposite
+slopes). All 54 passed at **324** points, without undefined chains or
+mismatches. The other 14 have different slopes and were not attempted.
+The largest collected primitive was case **74802** (37 terms, 514 sampled
+tokens versus 1 reference token). The general rational fallback was not used.
+
 ## Compatibility
 
 [`already-solved-precedence.tsv`](already-solved-precedence.tsv) lists
@@ -75,3 +84,9 @@ candidates identified by head/order and slope patterns, not necessarily the
 first global match. Rows with `-` claim only the placement argument. This
 can be regenerated with `scripts/check_two_angle_corpus.py --precedence`
 and the local `already-solved.json`.
+
+A separate numerical sanity check applied the proved chain to the 131
+Part 1-shaped compatibility rows: all passed, at 786 points. It says
+nothing about which rule Rubi would select. The 641 other compatibility
+rows are outside this derivative check (328 different slopes and 313
+not Part 1 products); their release paths are unchanged by placement.
