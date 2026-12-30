@@ -6,7 +6,7 @@ public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.ReadsDerivative
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter08.Section08_08.RefutationsOfLogPolylogProductAtCut -- shake: keep (export discovers the refutations here)
+import OSR.Rubi.Chapter08.Section08_08.ProofsAgainstLogPolylogProductAtCut -- shake: keep (export discovers the refutations here)
 import OSR.Toolkit.ElementaryDerivatives
 import OSR.Toolkit.PolyLogArcs
 import OSR.Toolkit.PowerSubstitution

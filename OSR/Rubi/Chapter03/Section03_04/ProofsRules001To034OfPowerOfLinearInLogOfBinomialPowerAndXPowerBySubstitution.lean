@@ -8,7 +8,7 @@ public import OSR.Toolkit.RootSubstitution
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter03.Section03_04.RefutationsOfWrittenDilogarithm -- shake: keep (export discovers this refutation here)
+import OSR.Rubi.Chapter03.Section03_04.ProofsAgainstWrittenDilogarithm -- shake: keep (export discovers this refutation here)
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.PolyLogArcs
 import OSR.Toolkit.PowerSubstitution

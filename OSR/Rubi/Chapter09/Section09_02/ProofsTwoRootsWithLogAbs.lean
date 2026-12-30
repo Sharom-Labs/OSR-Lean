@@ -118,7 +118,8 @@ theorem rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithLogAbs_holds_real
 /-- The printed affine tests, without assuming the written arctanh result has a value. -/
 def rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten : CalculusRule :=
   { rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept with
-    id := "integration.rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten" }
+    id := "integration.rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten"
+    offCutComplex := [] }
 
 def rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.heads : List HeadSemantics :=
   rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads
@@ -263,14 +264,10 @@ private theorem two_roots_complex_witness : ∃ E : HeadInterpretation ℂ,
 /-- With `u(z)=2+z` and `v(z)=1+z`, the uncut written statement fails at zero:
 its two roots are regular, but the displayed arctanh is on its moving cut. -/
 theorem rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten_not_holds_complex :
-    ¬ (∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.heads →
-      let S := CoverageReading.complex E
-      rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.HoldsOnDomain
-        (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
-        (S.defined rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten) S.condition rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.body) := by
+    ¬ rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.HoldsForAllExponentsWithHeads rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.heads .complex := by
   intro h
   obtain ⟨E, hE, hs, hbad⟩ := two_roots_complex_witness
-  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten) rfl (fun _ => 0) 0 hs.1 hs.2 ?_ (h E hE)
+  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten) rfl (fun _ => 0) 0 hs.1 hs.2 ?_ ((h.2 E hE).2.2)
   simpa only [Function.update_eq_self] using hbad
 
 end

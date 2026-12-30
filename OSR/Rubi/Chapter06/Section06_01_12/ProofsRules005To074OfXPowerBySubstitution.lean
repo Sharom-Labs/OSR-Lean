@@ -10,6 +10,7 @@ public import OSR.Toolkit.RootSubstitution
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter06.Section06_01_12.ProofsAgainstCoshIntegralAtNegativeArgument -- shake: keep (export discovers this refutation here)
 import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule029XPowerTimesSinhOfBinomialReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule030XPowerTimesCoshOfBinomialReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule038XPowerTimesPowerOfCoshOfBinomialReduction -- shake: keep (proof discovery)
@@ -21,7 +22,6 @@ import OSR.Rubi.Chapter06.Section06_01_12.ProofsRules031To033OfXPower -- shake: 
 import OSR.Rubi.Chapter06.Section06_01_12.ProofsRules034To037OfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter06.Section06_01_12.ProofsRules039To040OfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter06.Section06_01_12.ProofsRules048To050OfXPower -- shake: keep (proof discovery)
-import OSR.Rubi.Chapter06.Section06_01_12.RefutationsOfCoshIntegralAtNegativeArgument -- shake: keep (export discovers this refutation here)
 import OSR.Rubi.Chapter08.Section08_05.Lemmas
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes
