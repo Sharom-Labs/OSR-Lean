@@ -1,5 +1,6 @@
 import OSRExport.Catalogues
 import OSRExport.Integration
+import OSRExport.Tables
 import OSRExport.VariantCoverage
 import OSRExport.ExactConditionRange
 

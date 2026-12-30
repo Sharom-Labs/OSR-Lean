@@ -49,7 +49,8 @@ rebuilds every module that imports a changed one.  This check therefore
    files that `just export` writes to `generated/`; without them the landing runs it.
 
 `just verify-changed` builds the dependents too and audits the export.  It runs once, when
-changes are merged, for all of them together.  --plan stops after step 2.  BASE is `sharom/main`
+changes are merged, for all of them together.  What this script finds out about a text, it keeps in
+`.lake/remembered` for the same text (scripts/remembered.py).  --plan stops after step 2.  BASE is `sharom/main`
 by default, as for `verify-changed`.
 """
 from __future__ import annotations
@@ -57,8 +58,9 @@ from __future__ import annotations
 import argparse
 import bisect
 import functools
+import json
+import os
 import re
-import shutil
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -66,13 +68,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import builder
 import parameters_kept
+import remembered
 import rule_names
 sys.path.insert(0, str(Path(__file__).resolve().parent / "names"))
 import check as check_names
 from lean_source import blank
-from verify_changed import ROOT, changed_files, forbidden, git, resolve_base, run, step
+from verify_changed import ROOT, changed_files, files_at, forbidden, git, resolve_base, run, step
 
 LIMIT = 500
+MEMORY = remembered.Memory("check-mine", [__file__])  # what single texts say, for `remembered.of_text`
 MAX_LINES = 1000
 FEW = 10  # modules that name a changed rule: up to this number they are built
 IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?(OSR\S*)", re.M)
@@ -111,15 +115,21 @@ def too_long(old: dict[str, str], new: dict[str, str]) -> list[tuple[str, int, i
     return sorted((f, before, now) for f, before, now in sizes if now > max(before, MAX_LINES))
 
 
-def dependents(imports: dict[str, list[str]], start: str) -> set[str]:
-    """The modules that import `start`, directly or through others."""
+def users_of(imports: dict[str, list[str]]) -> dict[str, set[str]]:
+    """Each imported module -> the modules that import it themselves."""
     users = defaultdict(set)
     for m, used in imports.items():
         for x in used:
             users[x].add(m)
+    return users
+
+
+def dependents(imports: dict[str, list[str]], start: str, users: dict[str, set[str]] | None = None) -> set[str]:
+    """The modules that import `start`, directly or through others.  `users`: `users_of(imports)`, if it is there."""
+    users = users_of(imports) if users is None else users
     seen, todo = set(), [start]
     while todo:
-        for m in users[todo.pop()] - seen:
+        for m in users.get(todo.pop(), set()) - seen:
             seen.add(m)
             todo.append(m)
     return seen
@@ -140,9 +150,9 @@ def rechecked(imports: dict[str, list[str]], old_theorems: dict[str, int], edite
               ) -> tuple[int, list[tuple[int, str]]]:
     """How many old theorems are checked again if the `edited` modules change: in all, and for
     each edited module alone (a theorem can be counted under several of them)."""
-    everything, single = set(), []
+    everything, single, users = set(), [], users_of(imports)
     for m in edited:
-        reach = {m} | dependents(imports, m)
+        reach = {m} | dependents(imports, m, users)
         everything |= reach
         single.append((sum(old_theorems.get(x, 0) for x in reach), m))
     return sum(old_theorems.get(x, 0) for x in everything), sorted(single, reverse=True)
@@ -160,6 +170,18 @@ def last_namespace(text: str, at: int) -> str:
     return spaces[n - 1][1] if n else ""
 
 
+@remembered.of_text(MEMORY)
+def project_imports(text: str) -> list[str]:
+    """The modules of OSR and its tests that a file imports."""
+    return IMPORT.findall(text)
+
+
+@remembered.of_text(MEMORY)
+def theorem_count(text: str) -> int:
+    return len(THEOREM.findall(text))
+
+
+@remembered.of_text(MEMORY)
 def theorems(text: str) -> set[str]:
     """The full names of the theorems of a module, as data/layout-v2.tsv writes them."""
     out = set()
@@ -174,6 +196,7 @@ def declared(text: str) -> set[str]:
     return theorems(text) | rules(text).keys()
 
 
+@remembered.of_text(MEMORY)
 def declarations(text: str) -> dict[str, int]:
     """The full names of what a file declares, private names left out, and their lines.  This follows
     `namespace`, `section`, and `end`."""
@@ -307,6 +330,8 @@ def variant_modules(rows: list[str], changed: set[str], proved: dict[str, set[st
     fields = [c for c in (r.split("\t") for r in rows if not r.startswith(("#", "id\t"))) if len(c) > 5]
     bases = {c[0] for c in fields if c[4] in changed}
     out = set()
+    if not bases:
+        return out
     for rule, _, _, proofs, _, names, *_ in fields:
         if (rule_names.variant_of(rule, bases)
                 and proved.get(proofs, set()) & set(names.split())):
@@ -318,8 +343,11 @@ def naming_modules(changed: set[str], texts: dict[str, str], imports: dict[str, 
     """The modules (of `texts`, module -> text) that name one of the `changed` rules (full names) and import
     it, directly or through others, and are not Stated files: an old theorem there can be about the rule
     without being in its layout row."""
+    if not changed:
+        return set()
     stated = {m for m, text in texts.items() if ".Stated" in m and rules(text).keys() & changed}
-    near = set().union(*(dependents(imports, m) for m in stated))
+    users = users_of(imports)
+    near = set().union(*(dependents(imports, m, users) for m in stated))
     return {m for m, _, _ in still_named(changed, {m: texts[m] for m in near if m in texts and ".Stated" not in m})}
 
 
@@ -338,7 +366,8 @@ def rows_to_check(rows: list[str], old_rows: set[str], proved: dict[str, set[str
     return out
 
 
-# Runs the export's checks on some rows; {imports} and {ids} are filled in.
+# Runs the export's checks on some rows; {imports} and {rows} are filled in.  The rows stand in the text, not in a file that
+# Lean reads: so whoever knows the text and the imports knows the answer, and Loial need not run the same text again.
 ROW_CHECK = """import OSRExport.Discovery
 {imports}
 open Lean OSRExport.Discovery OSR.Calculus
@@ -367,28 +396,78 @@ def formProblems (r : CalculusRule) : List String :=
   if failed.isEmpty then [] else failed ++ found
 
 unsafe def checkRows : MetaM Unit := do
-  let ids := [{ids}]
-  let marked (path : System.FilePath) := do
-    IO.ofExcept <| (parseNoInstance (← IO.FS.readFile path)).mapError IO.userError
-  let rows ← readLayout "data/layout-v2.tsv"
-  let rows ← IO.ofExcept <| ((attachNoInstance rows (← marked "data/no-instance.tsv")).bind
-    (attachNoCommonDomain · (← marked "data/no-common-domain.tsv"))).mapError IO.userError
-  for row in rows do
-    if ids.contains row.id then
-      try
-        let problems := formProblems (← discoverRow row).rule
-        unless problems.isEmpty do throwError "{row.id}: {"; ".intercalate problems}"
-      catch e => logError e.toMessageData
+  let rows : List (List String × List OSR.Domain × List OSR.Domain) := [
+{rows}]
+  for (cells, noInstance, noCommonDomain) in rows do
+    let [id, sec, stated, proofs, decl, theorems] := cells | throwError "a row has {cells.length} fields: {cells}"
+    let theorems := ((theorems.splitOn " ").filter (!·.isEmpty)).map String.toName
+    let row : LayoutRow := { id, sec, theorems, noInstance, noCommonDomain, statedModule := stated.toName,
+                             proofsModule := proofs.toName, ruleDecl := decl.toName }
+    try
+      let problems := formProblems (← discoverRow row).rule
+      unless problems.isEmpty do throwError "{row.id}: {"; ".intercalate problems}"
+    catch e => logError e.toMessageData
 
 #eval checkRows
 """
 
 
-def row_check(rows: list[tuple[str, str, str]]) -> str:
-    """The Lean file that checks `rows` as the export does."""
+LAYOUT_COLUMNS = ["id", "section", "stated_module", "proofs_module", "rule_declaration", "theorems"]
+
+
+def cells_of(text: str) -> list[list[str]]:
+    """The cells of a table without empty lines and comments, as `OSRText.tableRows` reads them."""
+    return [line.split("\t") for line in text.replace("\r", "").split("\n") if line and not line.startswith("#")]
+
+
+def read_tables(layout: str, no_instance: str, no_common_domain: str
+                ) -> tuple[dict[str, list[str]], dict[str, list[str]], dict[str, list[str]]]:
+    """The rows of data/layout-v2.tsv by id, and the domains that the other two tables have for a rule.  What the
+    exporter refuses in these tables (OSRExport/Tables.lean and `attachNoInstance` in OSRExport/Discovery.lean) is a
+    ValueError with the same words."""
+    lines = cells_of(layout)
+    if not lines:
+        raise ValueError("layout: empty file")
+    if lines[0] != LAYOUT_COLUMNS:
+        raise ValueError(f"layout: header is {lines[0]}, expected {LAYOUT_COLUMNS}")
+    rows: dict[str, list[str]] = {}
+    for cells in lines[1:]:
+        if len(cells) != len(LAYOUT_COLUMNS):
+            raise ValueError(f"layout: a row has {len(cells)} fields, expected {len(LAYOUT_COLUMNS)}: {cells}")
+        if cells[0] in rows:
+            raise ValueError(f"layout: rule {cells[0]} is placed twice")
+        rows[cells[0]] = cells
+
+    def domains(text: str) -> dict[str, list[str]]:
+        out: dict[str, list[str]] = {}
+        for cells in cells_of(text)[1:]:
+            if len(cells) != 3:
+                raise ValueError(f"no-instance: expected three columns: {cells}")
+            i, domain, why = cells
+            if not why:
+                raise ValueError(f"no-instance: {i} has no reason")
+            if domain not in ("real", "complex"):
+                raise ValueError(f"no-instance: unknown domain {domain}")
+            out[i] = [domain, *out.get(i, [])]
+        return out
+
+    empty, apart = domains(no_instance), domains(no_common_domain)
+    if missing := sorted(empty.keys() - rows.keys()):
+        raise ValueError(f"no-instance: rule {missing[0]} is not in the layout")
+    if missing := sorted(apart.keys() - rows.keys()):
+        raise ValueError(f"no-common-domain: rule {missing[0]} is not in the layout")
+    if other := [i for i, d in apart.items() if d != ["real"]]:
+        raise ValueError(f"no-common-domain: {other[0]} is listed for another domain than real")
+    return rows, empty, apart
+
+
+def row_check(rows: list[tuple[str, str, str]], tables: tuple) -> str:
+    """The Lean file that checks `rows` as the export does.  `tables`: what `read_tables` gives."""
+    layout, empty, apart = tables
     modules = sorted({m for _, *used in rows for m in used})
-    return (ROW_CHECK.replace("{imports}", "\n".join(f"import {m}" for m in modules))
-            .replace("{ids}", ", ".join(f'"{i}"' for i, *_ in rows)))
+    texts = [f"    ([{', '.join(json.dumps(c, ensure_ascii=False) for c in layout[i])}], "
+             f"[{', '.join('.' + d for d in empty.get(i, []))}], [{', '.join('.' + d for d in apart.get(i, []))}])" for i, *_ in rows]
+    return ROW_CHECK.replace("{imports}", "\n".join(f"import {m}" for m in modules)).replace("{rows}", ",\n".join(texts))
 
 
 def rules(text: str) -> dict[str, str]:
@@ -469,18 +548,20 @@ def main(argv: list[str]) -> int:
     before = set(git("ls-tree", "-r", "--name-only", merge_base, "OSR", "OSRTest").split())
     edited = [f for f in lean if f in before]
 
-    sources = [str(p.relative_to(ROOT)) for top in ("OSR", "OSRTest") for p in (ROOT / top).rglob("*.lean")]
+    sources = [os.path.relpath(os.path.join(folder, name), ROOT) for top in ("OSR", "OSRTest")
+               for folder, _, names in os.walk(ROOT / top) for name in names if name.endswith(".lean")]
     imports, old_imports, old_theorems = {}, {}, {}
     old_texts = {}
     texts, old_names = {}, set()  # the text of each source; the theorems and rules of BASE in files that change
     old_rules: set[str] = set()   # those of OSR/Rubi, as in `proved`: a witness in OSRTest proves no rule
+    was = files_at(merge_base, [f for f in before if is_source(f) and (f in edited or not (ROOT / f).exists())])
     for f in filter(is_source, sources):
         text = texts[f] = (ROOT / f).read_text(encoding="utf-8")
-        imports[module(f)] = IMPORT.findall(text)
+        imports[module(f)] = project_imports(text)
         if f in before:
-            old = git("show", f"{merge_base}:{f}") if f in edited else text
-            old_theorems[module(f)] = len(THEOREM.findall(old))
-            old_imports[module(f)] = IMPORT.findall(old)
+            old = was[f] if f in edited else text
+            old_theorems[module(f)] = theorem_count(old)
+            old_imports[module(f)] = project_imports(old)
             if f in edited:
                 old_texts[f] = old
                 old_names |= (names := declared(old))
@@ -515,8 +596,8 @@ def main(argv: list[str]) -> int:
             return 1
         print(f"accepted: {a.accept_link}")
     for f in before:
-        if is_source(f) and not (ROOT / f).exists():
-            old_names |= (names := declared(git("show", f"{merge_base}:{f}")))
+        if f in was and f not in edited:
+            old_names |= (names := declared(was[f]))
             old_rules |= names if f.startswith("OSR/Rubi/") else set()
     if old_names:  # one that moved to another file is not removed
         removed = old_names - set().union(*map(declared, texts.values()))
@@ -532,8 +613,7 @@ def main(argv: list[str]) -> int:
         print("FAILED: Lean can't import two files that declare the same name. Rename one, or use the other one.")
         return 1
     layout = "data/layout-v2.tsv"
-    proved = {m: theorems((ROOT / f"{m.replace('.', '/')}.lean").read_text(encoding="utf-8"))
-              for m in imports if m.startswith("OSR.Rubi.")}
+    proved = {module(f): theorems(text) for f, text in texts.items() if f.startswith("OSR/Rubi/")}
     rows = (ROOT / layout).read_text(encoding="utf-8").splitlines()
     old_rows = set(git("show", f"{merge_base}:{layout}").splitlines())
     lost = out_of_reach(rows, old_rows, proved, imports, {module(f) for f in lean})
@@ -572,8 +652,8 @@ def main(argv: list[str]) -> int:
     changed, gone = set(), set()
     for f in before:
         if re.fullmatch(r"OSR/Rubi/Chapter\d+/Section\w+/Stated\w*\.lean", f) and (f in edited or not (ROOT / f).exists()):
-            now = (ROOT / f).read_text(encoding="utf-8") if f in edited else ""
-            old = git("show", f"{merge_base}:{f}")
+            now = texts[f] if f in edited else ""
+            old = was[f]
             changed |= changed_rules(old, now)
             gone |= rules(old).keys() - rules(now).keys()
     if gone:
@@ -599,7 +679,7 @@ def main(argv: list[str]) -> int:
         return 0
 
     step("forbidden tokens in added lines")
-    bad = [x for f in lean for x in forbidden(base, f)]
+    bad = forbidden(base, lean)
     if bad:
         print("\n".join(bad))
         print("FAILED: forbidden tokens")
@@ -620,7 +700,6 @@ def main(argv: list[str]) -> int:
     if run([sys.executable, "scripts/aggregate.py"]).returncode != 0:
         print("FAILED: scripts/aggregate.py")
         return 1
-    launcher = [found] if (found := shutil.which("one-lean")) else []
     if build and builder.build(build).returncode != 0:
         print("FAILED: build")
         if records:
@@ -650,11 +729,18 @@ def main(argv: list[str]) -> int:
 
     if anew := rows_to_check(rows, old_rows, proved, set(build)):
         step(f"the export's checks of {len(anew)} rules")
-        path = ROOT / ".lake" / "build" / "check_rows.lean"
-        path.write_text(row_check(anew), encoding="utf-8")
-        # The row checker imports Discovery and loads the native OSRText library.
-        if (run([*launcher, "lake", "build", "--log-level=error", "OSRExport.Discovery",
-                 "OSRText:shared"]).returncode != 0 or builder.lean(path).returncode != 0):
+        try:
+            tables = read_tables(*((ROOT / "data" / f"{t}.tsv").read_text(encoding="utf-8")
+                                   for t in ("layout-v2", "no-instance", "no-common-domain")))
+        except ValueError as e:
+            print(f"{e}\nFAILED: the export would refuse these rules")
+            return 1
+        if builder.build(["OSRExport.Discovery"]).returncode != 0:
+            print("FAILED: the export would refuse these rules")
+            return 1
+        answer = builder.check({"CheckRows": row_check(anew, tables)})["CheckRows"]
+        if not answer.ok:
+            print("\n".join(text for _, text in answer.lines) or answer.why)
             print("FAILED: the export would refuse these rules")
             return 1
 

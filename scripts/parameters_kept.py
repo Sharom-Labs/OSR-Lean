@@ -28,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rule_names  # noqa: E402
+from verify_changed import files_at  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FEW = 20
@@ -305,11 +306,13 @@ def report(base: str, samples: int = 100) -> bool:
     sections = {f.rsplit("/", 1)[0] for f in files}
     old, new, integer_powers = {}, {}, set()
     before = git("ls-tree", "-r", "--name-only", base, "--", *sorted(sections)).splitlines() if sections else []
+    here_before = [f for f in before if f.endswith(".lean") and f.rsplit("/", 1)[0] in sections]
+    then = files_at(base, [f for f in here_before if f in files])
     for s in sorted(sections):
         now = [str(p.relative_to(ROOT)) for p in (ROOT / s).glob("*.lean")]
         stated_first = lambda f: ("/Stated" not in f, f)
-        texts = [git("show", f"{base}:{f}") if f in files else (ROOT / f).read_text(encoding="utf-8")
-                 for f in sorted((f for f in before if f.startswith(s + "/")), key=stated_first) if f.endswith(".lean")]
+        texts = [then[f] if f in files else (ROOT / f).read_text(encoding="utf-8")
+                 for f in sorted((f for f in here_before if f.startswith(s + "/")), key=stated_first)]
         here = rules(texts)
         old |= here
         new |= rules([(ROOT / f).read_text(encoding="utf-8") for f in sorted(now, key=stated_first)])

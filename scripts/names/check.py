@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import re
-import subprocess
 import sys
 from functools import cache
 from pathlib import Path
@@ -18,6 +17,7 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(1, str(HERE.parent))
 import builder  # noqa: E402
+import remembered  # noqa: E402
 import style  # noqa: E402
 from lean_source import SCOPE, Source, conclusion, signature  # noqa: E402
 
@@ -76,19 +76,25 @@ def lean_text(modules: list[str]) -> str:
             .replace("{modules}", r"\n".join(modules), 1))
 
 
+DONE = re.compile(r": error: \d+ names checked, and some are wrong\s*$")
 UNKNOWN = re.compile(r": error: (\S+): `(\S+)` is not the name of a definition")
 UNKNOWN_NAMESPACE = re.compile(
     r": error: \S+: the namespace (\S+) is not in PascalCase, and there is no declaration with that name"
 )
 
 
+@remembered.of_text(remembered.Memory("names", lambda: remembered.scripts_of(__file__)))
+def declared_in(text: str) -> list[tuple[str, str]]:
+    """The full names in a Lean text, with their kinds."""
+    return [(d.name, d.kind) for d in Source(text).declarations]
+
+
 @cache
 def anywhere(root: Path = ROOT) -> tuple[set[str], set[str]]:
     """Names used in theorem names, and full declaration names for checking namespaces."""
-    sources = (Source(p.read_text(encoding="utf-8")) for top in TOPS for p in (root / top).rglob("*.lean"))
-    declarations = [d for s in sources for d in s.declarations]
-    short = style.constants(d.name.rpartition(".")[2] for d in declarations if d.kind not in ("theorem", "lemma"))
-    return short, {d.name for d in declarations}
+    found = [d for top in TOPS for p in (root / top).rglob("*.lean") for d in declared_in(p.read_text(encoding="utf-8"))]
+    short = style.constants(name.rpartition(".")[2] for name, kind in found if kind not in ("theorem", "lemma"))
+    return short, {name for name, _ in found}
 
 
 def wrong(output: str, definitions) -> list[str]:
@@ -113,15 +119,17 @@ def lean_check(files: list[str]) -> bool:
     """Whether Lean finds the names in these files right.  Tests may repeat each other's names, so each is alone."""
     modules = [f.removesuffix(".lean").replace("/", ".") for f in files]
     groups = [[m for m in modules if not m.startswith("OSRTest.")], *([m] for m in modules if m.startswith("OSRTest."))]
+    answers = builder.check({f"CheckNames{n or ''}": lean_text(group) for n, group in enumerate(filter(None, groups))})
     good = True
-    for group in filter(None, groups):
-        path = ROOT / ".lake" / "build" / "check_names.lean"
-        path.write_text(lean_text(group), encoding="utf-8")
-        done = builder.lean(path, stdout=subprocess.PIPE)
-        found = wrong(done.stdout, anywhere)
-        # without `names checked`, Lean did not get as far as the names
-        if found or "names checked" not in done.stdout:
-            print("\n".join(found) or done.stdout)
+    for answer in answers.values():
+        if answer.ok:
+            continue
+        # The last error of the script says that it got to its end.  Without it, Lean did not get as far as the names.
+        errors = [e for e in answer.errors if not DONE.search(e)]
+        found = wrong("\n".join(errors), anywhere)
+        if found or len(errors) == len(answer.errors):
+            # Without the place in the script, which is gone by now: the messages name the declaration.
+            print("\n".join(e.split(": error: ", 1)[1] for e in found or errors) or answer.why)
             good = False
     return good
 
