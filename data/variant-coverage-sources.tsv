@@ -121,3 +121,5 @@ integration.rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowe
 integration.rubi02_03Rule059ExpTimesPowerOfLinearInExpRewritingAsPrinted
 # §2.3 #23 (4.16.1 #20): keeps independence, d e=c f, IntegerQ[2 Simplify[(m+1)/n]], Not[IntegerQ[m]], f≠d and c e≠0; simplifies the scalar quotient only.
 integration.rubi02_03Rule023LinearPowerTimesExpOfBinomialInLinearRewritingAsPrinted
+# §2.3 #22 (4.16.1 #92): keeps independence, the local binding k=Denominator[n], IntegerQ[2(m+1)/n], the strict interval 0<(m+1)/n<5, and Not[IntegerQ[n]].
+integration.rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionAsPrinted
