@@ -1,7 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_07_07.ProofsSechWithConstantWeight
-public import OSR.Rubi.Chapter06.Section06_07_07.ProofsSechByRationalSubstitution
+public import OSR.Rubi.Chapter06.Section06_07_07.ProofsReciprocalHyperbolicRationalCharts
 public import OSR.Rubi.Chapter06.Section06_07_07.ProofsRule021ExpTimesSechPowerClosedForm
 public import OSR.Rubi.Chapter06.Section06_07_07.ProofsSechOnReflectedHypergeometricSlit
 public import OSR.Toolkit.VariantCoverage
@@ -47,7 +46,7 @@ theorem rubi06_07_07Rule021ExpTimesSechPowerClosedFormAsPrinted_covered_by_varia
             stationarySech, hN, hz, he]
       · refine ⟨rubi06_07_07Rule021ExpTimesSechPowerClosedFormByRationalSubstitutionWithConstantWeight, by simp, ?_, hD⟩
         intro c hc
-        simp [rubi06_07_07Rule021ExpTimesSechPowerClosedFormByRationalSubstitutionWithConstantWeight] at hc
+        simp [rubi06_07_07Rule021ExpTimesSechPowerClosedFormByRationalSubstitutionWithConstantWeight, reciprocalHyperbolicRationalChartWithConstantWeight] at hc
         rcases hc with rfl | rfl | rfl <;>
           simp [CoverageReading.real, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
             FieldInterpretation.withHeadInterpretation, FieldInterpretation.real, intValue?_eq_some_iff, hN, hb, he]
@@ -81,7 +80,7 @@ theorem rubi06_07_07Rule021ExpTimesSechPowerClosedFormAsPrinted_covered_by_varia
       by_cases hi : ∃ j : ℤ, k = j
       · refine ⟨rubi06_07_07Rule021ExpTimesSechPowerClosedFormByRationalSubstitution, by simp, ?_, hD⟩
         intro c hc
-        simp [rubi06_07_07Rule021ExpTimesSechPowerClosedFormByRationalSubstitution] at hc
+        simp [rubi06_07_07Rule021ExpTimesSechPowerClosedFormByRationalSubstitution, reciprocalHyperbolicRationalChart] at hc
         rcases hc with rfl | rfl | rfl <;>
           simp [CoverageReading.real, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
             FieldInterpretation.withHeadInterpretation, FieldInterpretation.real, intValue?_eq_some_iff,
@@ -99,7 +98,8 @@ theorem rubi06_07_07Rule021ExpTimesSechPowerClosedFormAsPrinted_covered_by_varia
             PowerExtension.realWithHeads, PowerExtension.real, Real.rpow_neg_one,
             mul_inv_rev, mul_assoc, k, he, show 0 < env "F" from hF] using hi
 
-private theorem one_add_inv_on_slit_of_one_add_off_slit {z : ℂ} (hz : 1 + z ≠ 0)
+/-- If `1 + z` is on the cut and nonzero, `1 + 1/z` is off the cut. -/
+theorem one_add_inv_on_slit_of_one_add_off_slit {z : ℂ} (hz : 1 + z ≠ 0)
     (ho : 1 + z ∉ Complex.slitPlane) : 1 + z⁻¹ ∈ Complex.slitPlane := by
   rw [Complex.mem_slitPlane_iff, not_or] at ho
   have hi : z.im = 0 := by simpa using not_ne_iff.mp ho.2
@@ -178,7 +178,7 @@ theorem rubi06_07_07Rule021ExpTimesSechPowerClosedFormAsPrinted_covered_by_varia
       by_cases hi : ∃ j : ℤ, k = j
       · refine ⟨rubi06_07_07Rule021ExpTimesSechPowerClosedFormByRationalSubstitution, by simp, ?_, hD⟩
         intro c hc
-        simp [rubi06_07_07Rule021ExpTimesSechPowerClosedFormByRationalSubstitution] at hc
+        simp [rubi06_07_07Rule021ExpTimesSechPowerClosedFormByRationalSubstitution, reciprocalHyperbolicRationalChart] at hc
         rcases hc with rfl | rfl | rfl <;>
           (sech_complex_data; first | exact ⟨n, hn⟩ | exact he | rw [hk]; exact ⟨⟨hF, he⟩, hi⟩)
       · let Z (v : ℂ) := 1 + Complex.exp (2 * u v)
