@@ -24,11 +24,11 @@ private theorem regular_sources : ∀ᶠ t : ℝ in 𝓝 0, 0 < 1+t ∧ 0 < 1+t+
   ((show ContinuousAt (fun t : ℝ => 1+t) 0 by fun_prop).eventually (lt_mem_nhds (by norm_num))).and
   ((show ContinuousAt (fun t : ℝ => 1+t+t^2) 0 by fun_prop).eventually (lt_mem_nhds (by norm_num)))
 
-private noncomputable def sample_closed (s : String) : ℝ :=
+private noncomputable def sampleClosed (s : String) : ℝ :=
   if s = "m" then -1/2 else if s = "p" then -3/4 else 1
 
 local macro "read_closed" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
-  `(tactic| real_defined [rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm, sample_closed,
+  `(tactic| real_defined [rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm, sampleClosed,
     FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads,
     PowerExtension.real, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Expr.args, $ts,*])
 
@@ -39,7 +39,7 @@ theorem rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm_not_holds
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let r := rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm
-  apply not_holdsOnDomain_of_closed_form_undefined (r := r) rfl sample_closed 0
+  apply not_holdsOnDomain_of_closed_form_undefined (r := r) rfl sampleClosed 0
     (I := FieldInterpretation.real.withHeadInterpretation E) (P := PowerExtension.realWithHeads E)
     ?_ ?_ ?_ (h.2 E hE)
   · read_closed [r]
@@ -55,10 +55,10 @@ def rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAsWritten : Ca
       .ne (.var "e") (.int 0), .ne (.var "b") (.int 0), .ne (.var "c") (.int 0)]
     offCutComplex := [] }
 
-private noncomputable def sample_subst (s : String) : ℝ := if s = "m" then 1/2 else 1
+private noncomputable def sampleSubst (s : String) : ℝ := if s = "m" then 1/2 else 1
 
 local macro "read_subst" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
-  `(tactic| real_defined [rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAsWritten, rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitution, sample_subst,
+  `(tactic| real_defined [rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAsWritten, rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitution, sampleSubst,
     CoverageReading.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads,
     FieldInterpretation.real, PowerExtension.real, intValue?_eq_some_iff, List.head!, $ts,*])
 
@@ -67,7 +67,7 @@ The coordinate contains the real square root of `-3` and has no value. -/
 theorem rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAsWritten_not_holds_real :
     ¬ rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAsWritten.HoldsForAllExponents .real := by
   let r := rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAsWritten
-  refine not_holdsOnDomain_of_substitution_auxiliary_undefined (r := r) rfl sample_subst 0 ?_ ?_
+  refine not_holdsOnDomain_of_substitution_auxiliary_undefined (r := r) rfl sampleSubst 0 ?_ ?_
     r.integrals.head! (List.mem_cons_self ..) r.substs.head!.2 rfl ?_
   · read_subst [r]
   · filter_upwards [regular_sources] with t ⟨hl, hq⟩
@@ -85,7 +85,7 @@ theorem rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionByAffineSq
 /-- The matched slope is nonzero and the half-order affine power forces the coordinate to be positive. -/
 theorem rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAsWritten_covered_by_variants_real :
     CalculusRule.CoveredByVariants rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionAsWritten [] [rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitutionByAffineSquareRoot] .real := by
-  refine ⟨by simp, ?_, ⟨.none, sample_subst, 0, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨.none, sampleSubst, 0, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · simp only [List.mem_singleton]
     rintro r rfl
     exact ⟨rfl, rfl, rfl⟩
