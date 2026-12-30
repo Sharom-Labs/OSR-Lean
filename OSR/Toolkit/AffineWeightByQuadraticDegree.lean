@@ -21,23 +21,23 @@ abbrev mul := Expr.app2 .mul
 abbrev inv (B : Expr) := Expr.pow B (z (-1))
 abbrev x := v "x"
 abbrev q := add (v "a") (mul (v "b") x)
-abbrev quadratic := add q (mul (v "c") (.pow x (z 2)))
+abbrev quadraticBase := add q (mul (v "c") (.pow x (z 2)))
 abbrev p := v "p"
 abbrev firstSlope := mul (v "e") (inv (v "b"))
 abbrev secondSlope := mul (v "g") (inv (v "b"))
 abbrev firstIntercept := add (v "d") (mul (mul (z (-1)) (v "a")) firstSlope)
 abbrev secondIntercept := add (v "f") (mul (mul (z (-1)) (v "a")) secondSlope)
 abbrev originalPower := Expr.pow q p
-abbrev raisedPower := Expr.pow q (add p (z 1))
-abbrev twiceRaisedPower := Expr.pow q (add p (z 2))
+abbrev raisedOnce := Expr.pow q (add p (z 1))
+abbrev raisedTwice := Expr.pow q (add p (z 2))
 
 abbrev firstWeight := add (v "d") (mul (v "e") x)
 abbrev secondWeight := add (v "f") (mul (v "g") x)
-abbrev source := mul (mul firstWeight secondWeight) (.pow quadratic p)
+abbrev source := mul (mul firstWeight secondWeight) (.pow quadraticBase p)
 abbrev linearTests := [Condition.eq (v "c") (z 0), .ne (v "b") (z 0)]
 abbrev linearResult := add (add (mul (mul firstIntercept secondIntercept) (v "I1"))
       (mul (add (mul firstIntercept secondSlope) (mul firstSlope secondIntercept)) (v "I2"))) (mul (mul firstSlope secondSlope) (v "I3"))
-abbrev linearIntegrals := [("I1", originalPower), ("I2", raisedPower), ("I3", twiceRaisedPower)]
+abbrev linearIntegrals := [("I1", originalPower), ("I2", raisedOnce), ("I3", raisedTwice)]
 
 private theorem affine_coordinates {K : Type} [Field K] (a b d e t : K) (hb : b ≠ 0) :
     d+e*t = (d-a*(e*b⁻¹)) + (e*b⁻¹)*(a+b*t) := by
@@ -54,22 +54,22 @@ theorem degree_one {K : Type} [RCLike K]
       v, z, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue] using hc
   obtain ⟨hc, hb⟩ := hcs
   have h : P.powDefined R (env "p") := by
-    simpa [source, firstWeight, secondWeight, mul, add, quadratic, q, p, x, v, z,
+    simpa [source, firstWeight, secondWeight, mul, add, quadraticBase, q, p, x, v, z,
       TermIsDefined, exprValue, Expr.closed, Expr.varList, Function.update, hc, R] using ht
   have h₁ := L.shift 1 1 h (v := R) (e := env "p"+1) (r := W*R) rfl (by push_cast; ring) (by simp [W])
   have h₂ := L.shift 1 2 h (v := R) (e := env "p"+2) (r := W*R^2) rfl (by push_cast; ring) (by simp [W])
   have hvals : P.pow R (env "p"+1) = W*R ∧ P.pow R (env "p"+2) = W*R^2 := ⟨h₁.2, h₂.2⟩
   refine ⟨?_, ?_, ?_⟩
   · simpa [linearIntegrals,
-      AllIntegrandsDefined, TermIsDefined, exprValue, originalPower, raisedPower, twiceRaisedPower, q, x, p, add, mul, v, z,
+      AllIntegrandsDefined, TermIsDefined, exprValue, originalPower, raisedOnce, raisedTwice, q, x, p, add, mul, v, z,
       Expr.closed, Expr.varList, Function.update, R] using And.intro h (And.intro h₁.1 h₂.1)
   · simp [linearResult, linearIntegrals,
       firstIntercept, secondIntercept, firstSlope, secondSlope, v, z, add, mul, inv, TermIsDefined, exprValue, assignmentWithIntegrals, hb]
   · have hd := affine_coordinates (env "a") (env "b") (env "d") (env "e") t hb
     have hf := affine_coordinates (env "a") (env "b") (env "f") (env "g") t hb
     dsimp only [R, W] at hvals
-    simp [source, firstWeight, secondWeight, quadratic, linearResult, linearIntegrals,
-      firstIntercept, secondIntercept, firstSlope, secondSlope, originalPower, raisedPower, twiceRaisedPower, v, z, x, p, q, add, mul, inv, assignmentWithIntegrals,
+    simp [source, firstWeight, secondWeight, quadraticBase, linearResult, linearIntegrals,
+      firstIntercept, secondIntercept, firstSlope, secondSlope, originalPower, raisedOnce, raisedTwice, v, z, x, p, q, add, mul, inv, assignmentWithIntegrals,
       exprValue, Function.update, hc, hvals.1, hvals.2]
     rw [hd, hf]
     ring
@@ -84,8 +84,8 @@ abbrev remainderLinear := add (add (mul (v "e") (v "f")) (mul (v "d") (v "g")))
 abbrev quadraticTests := [Condition.ne (v "c") (z 0)]
 abbrev quadraticResult := add (add (mul quadraticScale (v "I1")) (mul remainderConstant (v "I2")))
   (mul remainderLinear (v "I3"))
-abbrev quadraticIntegrals := [("I1", Expr.pow quadratic (add p (z 1))), ("I2", Expr.pow quadratic p),
-  ("I3", mul x (Expr.pow quadratic p))]
+abbrev quadraticIntegrals := [("I1", Expr.pow quadraticBase (add p (z 1))), ("I2", Expr.pow quadraticBase p),
+  ("I3", mul x (Expr.pow quadraticBase p))]
 
 private theorem divide_weight {K : Type} [Field K] (a b c d e f g t : K) (hc : c ≠ 0) :
     (d+e*t)*(f+g*t) = (e*g*c⁻¹)*(a+b*t+c*t^2) + (d*f-(e*g*c⁻¹)*a) +
@@ -95,7 +95,7 @@ private theorem divide_weight {K : Type} [Field K] (a b c d e f g t : K) (hc : c
 
 local macro "read_affine_weights" l:Lean.Parser.Tactic.location : tactic =>
   `(tactic| simp [source, firstWeight, secondWeight, quadraticScale, remainderConstant, remainderLinear,
-    quadraticResult, quadraticIntegrals, quadratic, q, x, p, v, z, add, mul, inv, AllIntegrandsDefined,
+    quadraticResult, quadraticIntegrals, quadraticBase, q, x, p, v, z, add, mul, inv, AllIntegrandsDefined,
     TermIsDefined, exprValue, Expr.closed, Function.update, assignmentWithIntegrals] $l)
 
 /-- There is no discriminant or exponent divisor in the degree-two chart. -/
@@ -138,7 +138,7 @@ theorem degree_zero {K : Type} [RCLike K]
   refine ⟨by simp [constantIntegrals, firstWeight, secondWeight, TermIsDefined, AllIntegrandsDefined, mul, add, v, x], ?_, ?_⟩
   · simpa [constantResult, p, v, mul, TermIsDefined, Expr.closed, exprValue,
       assignmentWithIntegrals] using h
-  · simp [source, constantResult, constantIntegrals, firstWeight, secondWeight, quadratic, q, x, p, v, z,
+  · simp [source, constantResult, constantIntegrals, firstWeight, secondWeight, quadraticBase, q, x, p, v, z,
       add, mul, exprValue, Function.update, assignmentWithIntegrals, hb, hc, mul_left_comm, mul_comm, mul_assoc]
 
 end OSR.Toolkit.AffineWeightByQuadraticDegree

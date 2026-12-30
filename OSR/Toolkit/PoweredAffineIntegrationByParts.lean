@@ -19,19 +19,19 @@ namespace OSR.Toolkit.PoweredAffineIntegrationByParts
 open OSR.Calculus OSR.FractionalPower
 open AffineQuadraticReciprocals
 
-abbrev firstAffine := line (v "d") (v "e")
-abbrev secondAffine := line (v "f") (v "g")
-abbrev quadratic := quad (v "b")
+abbrev firstBase := line (v "d") (v "e")
+abbrev secondBase := line (v "f") (v "g")
+abbrev quadraticBase := quad (v "b")
 abbrev x := v "x"
 abbrev m := v "m"
 abbrev n := v "n"
 abbrev p := v "p"
-abbrev firstPower := Expr.pow firstAffine m
-abbrev secondPower := Expr.pow secondAffine n
-abbrev quadraticPower := Expr.pow quadratic p
-abbrev shiftedD := Expr.pow firstAffine (add m (i 1))
-abbrev shiftedE := Expr.pow secondAffine (add n (i (-1)))
-abbrev shiftedQ := Expr.pow quadratic (add p (i (-1)))
+abbrev firstPower := Expr.pow firstBase m
+abbrev secondPower := Expr.pow secondBase n
+abbrev quadraticPower := Expr.pow quadraticBase p
+abbrev shiftedD := Expr.pow firstBase (add m (i 1))
+abbrev shiftedE := Expr.pow secondBase (add n (i (-1)))
+abbrev shiftedQ := Expr.pow quadraticBase (add p (i (-1)))
 abbrev qPrime := add (v "b") (mul (mul (i 2) (v "c")) x)
 abbrev divisor := mul (v "e") (add m (i 1))
 abbrev regularTests := [Condition.ne divisor (i 0)]
@@ -44,7 +44,7 @@ abbrev regularIntegrals := [("I1", remainder)]
 
 local macro "read_parts" l:Lean.Parser.Tactic.location : tactic =>
   `(tactic| simp [regularTests, source, term, remainder, divisor, shiftedD, shiftedE, shiftedQ,
-    firstPower, secondPower, quadraticPower, firstAffine, secondAffine, quadratic, quad, line, AffineQuadraticReciprocals.sq, qPrime, x, m, n, p, v, i, inv, mul, add,
+    firstPower, secondPower, quadraticPower, firstBase, secondBase, quadraticBase, quad, line, AffineQuadraticReciprocals.sq, qPrime, x, m, n, p, v, i, inv, mul, add,
     TermIsDefined, exprValue, Expr.closed, Function.update, AllConditionsHold, ConditionHolds] $l)
 
 /-- The three powered factors retain their original branches. -/
@@ -68,7 +68,7 @@ theorem moving {K : Type} [RCLike K] {I : FieldInterpretation K} {P : PowerExten
   have hQs := L'.defined_of_eq_add_int (-1) hQ (q := env "p" + -1) (by push_cast; rfl)
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   rotate_left
-  · simpa [term, divisor, shiftedD, secondPower, quadraticPower, firstAffine, secondAffine, quadratic, quad, line, AffineQuadraticReciprocals.sq,
+  · simpa [term, divisor, shiftedD, secondPower, quadraticPower, firstBase, secondBase, quadraticBase, quad, line, AffineQuadraticReciprocals.sq,
       m, n, p, v, i, inv, add, mul, exprValue, Expr.closed, Function.update, k] using hA
   · simpa [i, exprValue] using hasDerivAt_const t (1 : K)
   · read_parts at ⊢

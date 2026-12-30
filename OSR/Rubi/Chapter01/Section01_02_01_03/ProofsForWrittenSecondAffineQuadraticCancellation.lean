@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
-public import OSR.Toolkit.SecondAffineQuadraticCancellation
+public import OSR.Toolkit.SecondAffineCancellation
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
@@ -11,8 +11,8 @@ import OSR.Toolkit.UndefinedWrittenResult
 
 /-! # The written range at the second affine root
 
-A regular source point can have a vanishing second resultant even
-when both source orders are nonintegral. The
+A regular source point can have a vanishing second resultant, with
+both orders nonintegral. The
 literal result is then undefined independently of the residual
 primitive values. Polynomial cancellation and constant extraction
 cover those parameters without changing the source.
@@ -21,7 +21,7 @@ cover those parameters without changing the source.
 namespace OSR.Rubi
 
 open OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
-open OSR.FractionalPower.RealCounterexample OSR.Toolkit.SecondAffineQuadraticCancellation
+open OSR.FractionalPower.RealCounterexample OSR.Toolkit.SecondAffineCancellation
 
 private noncomputable def sample {K : Type} [Field K] (s : String) : K :=
   if s = "a" ∨ s = "e" ∨ s = "f" then 0 else if s = "m" then 1/2 else if s = "n" then -3/2 else 1
@@ -39,7 +39,7 @@ local macro "read_complex" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
     assignmentWithIntegralValues, List.lookup, List.head!])
 
 local macro "read_real" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
-  `(tactic| real_defined [$ts,*, CoverageReading.real, PowerExtension.realWithHeads,
+  `(tactic| real_defined [$ts,*, CoverageReading.real, PowerExtension.realWithHeads, FieldInterpretation.real,
     FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff])
 
 private theorem real_sources : ∀ᶠ t : ℝ in 𝓝 1, 0 < t ∧ 0 < t+t^2 ∧ 0 < t^2 := by
@@ -50,9 +50,10 @@ private theorem complex_sources : ∀ᶠ t : ℂ in 𝓝 1, t ∈ Complex.slitPl
     t+t^2 ∈ Complex.slitPlane ∧ t^2 ∈ Complex.slitPlane := by
   have h₁ : ContinuousAt (fun t : ℂ => t+t^2) 1 := by fun_prop
   have h₂ : ContinuousAt (fun t : ℂ => t^2) 1 := by fun_prop
-  have h₀ : ∀ᶠ t : ℂ in 𝓝 1, t ∈ Complex.slitPlane :=
-    Complex.isOpen_slitPlane.mem_nhds (by simp)
-  exact h₀.and ((h₁.eventually (Complex.isOpen_slitPlane.mem_nhds (Or.inl (by norm_num)))).and
+  have ht : ∀ᶠ t : ℂ in 𝓝 1, t ∈ Complex.slitPlane :=
+    Complex.isOpen_slitPlane.mem_nhds (.inl (by norm_num))
+  exact ht.and
+    ((h₁.eventually (Complex.isOpen_slitPlane.mem_nhds (Or.inl (by norm_num)))).and
       (h₂.eventually (Complex.isOpen_slitPlane.mem_nhds (Or.inl (by norm_num)))))
 
 /-- Restore the written selectors without changing the literal conclusion. -/
@@ -66,13 +67,14 @@ def rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted : Calcu
 def rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor : CalculusRule :=
   { rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion with
     id := rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion.id ++ "AtSharedSecondFactor"
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:99"
     conditions := movingTests true
     result := movingResult
     integrals := [("I1", movingResidual true)] }
 
 theorem rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor_holds_real :
     rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor.HoldsForAllExponents .real :=
-  .of_off_all_cuts_real (moving InterpretationLaws.real true)
+  moving InterpretationLaws.real true
 
 theorem rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor_holds_complex :
     rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor.HoldsForAllExponents .complex :=
@@ -82,13 +84,14 @@ theorem rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecon
 def rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor : CalculusRule :=
   { rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion with
     id := rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion.id ++ "AtStationarySecondFactor"
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:99"
     conditions := stationaryTests
     result := stationaryResult
     integrals := [("I1", stationaryResidual true)] }
 
 theorem rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor_holds_real :
     rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor.HoldsForAllExponents .real :=
-  .of_off_all_cuts_real (stationary InterpretationLaws.real true)
+  stationary InterpretationLaws.real true
 
 theorem rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor_holds_complex :
     rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor.HoldsForAllExponents .complex :=
@@ -100,9 +103,9 @@ theorem rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted_not
   · intro i hi
     simp only [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with (rfl | rfl) <;> rfl
-  · read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg]
-    exact ⟨fun k hk => half_ne_int 1 (by decide) (by norm_num) k ((intValue?_eq_some_iff _ _).1 hk),
-      fun k hk => half_ne_int (-3) (by decide) (by norm_num) k ((intValue?_eq_some_iff _ _).1 hk)⟩
+  · read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, sqE, neg,
+      half_ne_int (u := (1/2 : ℝ)) 1 (by decide) (by norm_num),
+        half_ne_int (u := (-(3/2) : ℝ)) (-3) (by decide) (by norm_num)]
   · filter_upwards [real_sources] with t ⟨ht, hq, hq'⟩
     read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, sample, ht, hq, hq', ht.ne', hq.ne', hq'.ne']
   · intro Φ
@@ -114,9 +117,9 @@ theorem rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted_cov
   refine ⟨by simp, ?_, ⟨.none, (sample : String → ℝ), 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg]
-    exact ⟨fun k hk => half_ne_int 1 (by decide) (by norm_num) k ((intValue?_eq_some_iff _ _).1 hk),
-      fun k hk => half_ne_int (-3) (by decide) (by norm_num) k ((intValue?_eq_some_iff _ _).1 hk)⟩
+  · read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, sqE, neg,
+      half_ne_int (u := (1/2 : ℝ)) 1 (by decide) (by norm_num),
+        half_ne_int (u := (-(3/2) : ℝ)) (-3) (by decide) (by norm_num)]
   · filter_upwards [real_sources] with t ⟨ht, hq, hq'⟩
     read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, sample, ht, hq, hq', ht.ne', hq.ne', hq'.ne']
   · intro E _ env t ht
@@ -125,11 +128,11 @@ theorem rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted_cov
       · refine ⟨rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, by simp, ?_, ht.2⟩
         read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, stationaryTests, g, v, z, hg]
       · refine ⟨rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, by simp, ?_, ht.2⟩
-        read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg, hg, hr, mul_assoc]
-        linear_combination hr
+        read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg]
+        simpa [mul_assoc] using hr
     · refine ⟨rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, by simp, ?_, ht.2⟩
-      read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, hr, add_assoc, add_left_comm, add_comm, mul_assoc]
-      exact fun h => hr (by linear_combination h)
+      read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion]
+      simpa [mul_assoc, add_assoc, add_left_comm, add_comm] using hr
 
 /-- The printed inverse of the second resultant is undefined at an interior source point. -/
 theorem rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted_not_holds_complex : ¬ rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted.HoldsForAllExponents .complex := by
@@ -137,9 +140,9 @@ theorem rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted_not
   · intro i hi
     simp only [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with (rfl | rfl) <;> rfl
-  · read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg,
-      half_ne_int (u := (1/2 : ℂ)) 1 (by decide) (by norm_num)]
-    exact half_ne_int (-3) (by decide) (by norm_num)
+  · read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, sqE, neg,
+      half_ne_int (u := (1/2 : ℂ)) 1 (by decide) (by norm_num),
+        half_ne_int (u := (-(3/2) : ℂ)) (-3) (by decide) (by norm_num)]
   · filter_upwards [complex_sources] with t ⟨ht, hq, hq'⟩
     read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, sample, ht, hq, hq', Complex.slitPlane_ne_zero ht, Complex.slitPlane_ne_zero hq, Complex.slitPlane_ne_zero hq']
   · intro Φ
@@ -151,9 +154,9 @@ theorem rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted_cov
   refine ⟨by simp, ?_, ⟨.none, (sample : String → ℂ), 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg,
-      half_ne_int (u := (1/2 : ℂ)) 1 (by decide) (by norm_num)]
-    exact half_ne_int (-3) (by decide) (by norm_num)
+  · read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, sqE, neg,
+      half_ne_int (u := (1/2 : ℂ)) 1 (by decide) (by norm_num),
+        half_ne_int (u := (-(3/2) : ℂ)) (-3) (by decide) (by norm_num)]
   · filter_upwards [complex_sources] with t ⟨ht, hq, hq'⟩
     read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, sample, ht, hq, hq', Complex.slitPlane_ne_zero ht, Complex.slitPlane_ne_zero hq, Complex.slitPlane_ne_zero hq']
   · intro E _ env t ht
@@ -162,10 +165,10 @@ theorem rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted_cov
       · refine ⟨rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, by simp, ?_, ht.2⟩
         read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, stationaryTests, g, v, z, hg]
       · refine ⟨rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, by simp, ?_, ht.2⟩
-        read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg, hg, hr, mul_assoc]
-        linear_combination hr
+        read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg]
+        simpa [mul_assoc] using hr
     · refine ⟨rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, by simp, ?_, ht.2⟩
-      read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, hr, add_assoc, add_left_comm, add_comm, mul_assoc]
-      exact fun h => hr (by linear_combination h)
+      read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion]
+      simpa [mul_assoc, add_assoc, add_left_comm, add_comm] using hr
 
 end OSR.Rubi
