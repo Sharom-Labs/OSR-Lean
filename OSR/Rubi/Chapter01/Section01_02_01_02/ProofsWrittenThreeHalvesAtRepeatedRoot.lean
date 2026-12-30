@@ -50,7 +50,7 @@ local macro "read_real" "[" hs:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
 
 local macro "read_complex" "[" hs:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
   `(tactic| norm_num [rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReductionAsWritten, rubi01_02_01_02Rule028LinearPowerOverQuadraticToThreeHalvesReduction, sample, CoverageReading.complex, PowerExtension.complexWithHeads,
-    FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, 
+    FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
     PowerExtension.complex, ConditionHoldsWithPrincipalValues, HasValueOffCuts, PrincipalDomain.complex,
     evalWithPowers, Complex.cpow_natCast, Complex.cpow_neg_one, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
     Function.update, intValue?_eq_some_iff, List.head!, $hs,*])

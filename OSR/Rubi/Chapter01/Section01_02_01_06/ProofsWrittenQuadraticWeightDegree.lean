@@ -138,7 +138,7 @@ local macro "read_degree_real" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tacti
     CoverageReading.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads,
     HeadInterpretation.ofList, lookupMeaning, Heads.isPolynomial, Heads.isPolynomialMeaning, Heads.IsPolynomialFunction,
     Heads.polynomialCoefficient, Heads.polynomialCoefficientMeaning, Heads.polynomialDegree, Heads.polynomialDegreeMeaning,
-    Heads.natValue?, one_polynomial, degree, leading, weight, 
+    Heads.natValue?, one_polynomial, degree, leading, weight,
     DefinedSomewhereWithPowers, evalBodiesAsFunctionsWithPowers, DefinedArgumentsWithPowers, evalArgumentsWithPowers,
     DefinedSomewhere, evalBodies, evalBodiesAsFunctions, eval, Defined, DefinedArguments, evalArguments, Expr.args, Function.update,
     assignmentWithIntegralValues, intValue?_eq_some_iff, $ts,*])

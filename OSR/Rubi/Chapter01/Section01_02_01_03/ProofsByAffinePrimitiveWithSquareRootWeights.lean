@@ -30,23 +30,23 @@ abbrev mul := Expr.app2 .mul
 abbrev inv (a : Expr) := a.pow (z (-1))
 abbrev sqrt (a : Expr) := Expr.app2 .root a (z 2)
 abbrev x := v "x"
-abbrev A := add (v "d") (mul (v "e") x)
-abbrev N := add (v "f") (mul (v "g") x)
-abbrev Q := add (add (v "a") (mul (v "b") x)) (mul (v "c") (x.pow (z 2)))
+abbrev firstBase := add (v "d") (mul (v "e") x)
+abbrev numeratorBase := add (v "f") (mul (v "g") x)
+abbrev quadraticBase := add (add (v "a") (mul (v "b") x)) (mul (v "c") (x.pow (z 2)))
 abbrev m := v "m"
 abbrev rate := mul (v "e") (add m (z 1))
 abbrev conditions : List Condition := [.ne rate (z 0), .or (.ne (v "f") (z 0)) (.ne (v "g") (z 0))]
 abbrev body (numerator : Bool) :=
-  if numerator then mul (mul (A.pow m) (sqrt N)) (inv (sqrt Q))
-  else mul (A.pow m) (inv (mul (sqrt N) (sqrt Q)))
+  if numerator then mul (mul (firstBase.pow m) (sqrt numeratorBase)) (inv (sqrt quadraticBase))
+  else mul (firstBase.pow m) (inv (mul (sqrt numeratorBase) (sqrt quadraticBase)))
 abbrev raised (numerator : Bool) :=
-  if numerator then mul (mul (A.pow (add m (z 1))) (sqrt N)) (inv (sqrt Q))
-  else mul (A.pow (add m (z 1))) (inv (mul (sqrt N) (sqrt Q)))
+  if numerator then mul (mul (firstBase.pow (add m (z 1))) (sqrt numeratorBase)) (inv (sqrt quadraticBase))
+  else mul (firstBase.pow (add m (z 1))) (inv (mul (sqrt numeratorBase) (sqrt quadraticBase)))
 abbrev result (numerator : Bool) := add (mul (inv rate) (raised numerator)) (mul (z (-1)) (v "I1"))
 abbrev residual (numerator : Bool) := mul (mul (inv rate) (raised numerator))
   (mul (inv (z 2))
-    (add (mul (z (if numerator then 1 else -1)) (mul (v "g") (inv N)))
-      (mul (z (-1)) (mul (add (v "b") (mul (mul (z 2) (v "c")) x)) (inv Q)))))
+    (add (mul (z (if numerator then 1 else -1)) (mul (v "g") (inv numeratorBase)))
+      (mul (z (-1)) (mul (add (v "b") (mul (mul (z 2) (v "c")) x)) (inv quadraticBase)))))
 
 private def template (numerator : Bool) : CalculusRule :=
   { rubi01_02_01_03Rule109LinearPowerTimesSqrtLinearOverSqrtQuadraticReduction with
@@ -56,7 +56,7 @@ variable {K : Type} [NontriviallyNormedField K] [CharZero K]
     {I : FieldInterpretation K} {P : PowerExtension I}
 
 local macro "read_roots" loc:Lean.Parser.Tactic.location : tactic =>
-  `(tactic| simp only [body, raised, result, residual, conditions, rate, v, z, add, mul, inv, sqrt, A, N, Q, x, m,
+  `(tactic| simp only [body, raised, result, residual, conditions, rate, v, z, add, mul, inv, sqrt, firstBase, numeratorBase, quadraticBase, x, m,
     Bool.false_eq_true, false_and, false_or, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined,
     exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
