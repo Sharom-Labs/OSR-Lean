@@ -574,3 +574,5 @@ integration.rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingWithOppositeSineEndp
 integration.rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewritingWithOppositeSineEndpoint	real	instance	Take a = −1, b = −2, c = −π/2, d = 1 and x = 0. Both the source radicand and its positive endpoint normalization equal 1.
 integration.rubi04_01_03_01Rule005TwoPowersOfLinearInSinTimesLinearInSinClosedFormAtZeroSlope	real	instance	Set f=e=0, a=b=c=A=B=m=n=1 and d=−1. The source is 1 at x=0 and is locally defined.
 integration.rubi04_01_03_01Rule005TwoPowersOfLinearInSinTimesLinearInSinClosedFormAtZeroSlope	complex	instance	Set f=e=0, a=b=c=A=B=m=n=1 and d=−1. The source is 1 at x=0 and is locally defined.
+integration.rubi04_01_03_01Rule005TwoPowersOfLinearInSinTimesLinearInSinClosedFormHalfAngleForm	real	instance	Take a=b=c=f=A=1, d=−1, B=e=x=0, m=1, n=−2; both sine bases are 1 and the chart is defined.
+integration.rubi04_01_03_01Rule005TwoPowersOfLinearInSinTimesLinearInSinClosedFormHalfAngleForm	complex	instance	Take a=b=c=f=A=1, d=−1, B=e=x=0, m=1, n=−2; both sine bases are 1 and the chart is defined.
