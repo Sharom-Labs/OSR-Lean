@@ -37,7 +37,7 @@ local macro "read_complex" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
     assignmentWithIntegralValues, List.lookup, List.head!])
 
 local macro "read_real" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
-  `(tactic| real_defined [$ts,*, CoverageReading.real, PowerExtension.realWithHeads, FieldInterpretation.real,
+  `(tactic| real_defined [$ts,*, CoverageReading.real, PowerExtension.realWithHeads,
     FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff])
 
 private theorem real_sources : ∀ᶠ t : ℝ in 𝓝 1, 0 < t ∧ 0 < t+t^2 ∧ 0 < t^2 := by
@@ -48,10 +48,9 @@ private theorem complex_sources : ∀ᶠ t : ℂ in 𝓝 1, t ∈ Complex.slitPl
     t+t^2 ∈ Complex.slitPlane ∧ t^2 ∈ Complex.slitPlane := by
   have h₁ : ContinuousAt (fun t : ℂ => t+t^2) 1 := by fun_prop
   have h₂ : ContinuousAt (fun t : ℂ => t^2) 1 := by fun_prop
-  have ht : ∀ᶠ t : ℂ in 𝓝 1, t ∈ Complex.slitPlane :=
-    Complex.isOpen_slitPlane.mem_nhds (.inl (by norm_num))
-  exact ht.and
-    ((h₁.eventually (Complex.isOpen_slitPlane.mem_nhds (Or.inl (by norm_num)))).and
+  have h₀ : ∀ᶠ t : ℂ in 𝓝 1, t ∈ Complex.slitPlane :=
+    Complex.isOpen_slitPlane.mem_nhds (by simp)
+  exact h₀.and ((h₁.eventually (Complex.isOpen_slitPlane.mem_nhds (Or.inl (by norm_num)))).and
       (h₂.eventually (Complex.isOpen_slitPlane.mem_nhds (Or.inl (by norm_num)))))
 
 /-- The printed inverse of the second resultant is undefined at an interior source point. -/
@@ -60,9 +59,9 @@ theorem rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAs
   · intro i hi
     simp only [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with (rfl | rfl) <;> rfl
-  · read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, sqE, neg,
-      half_ne_int (u := (1/2 : ℝ)) 1 (by decide) (by norm_num),
-        half_ne_int (u := (-(3/2) : ℝ)) (-3) (by decide) (by norm_num)]
+  · read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg]
+    exact ⟨fun k hk => half_ne_int 1 (by decide) (by norm_num) k ((intValue?_eq_some_iff _ _).1 hk),
+      fun k hk => half_ne_int (-3) (by decide) (by norm_num) k ((intValue?_eq_some_iff _ _).1 hk)⟩
   · filter_upwards [real_sources] with t ⟨ht, hq, hq'⟩
     read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, sample, ht, hq, hq', ht.ne', hq.ne', hq'.ne']
   · intro Φ
@@ -74,9 +73,9 @@ theorem rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAs
   refine ⟨by simp, ?_, ⟨.none, (sample : String → ℝ), 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, sqE, neg,
-      half_ne_int (u := (1/2 : ℝ)) 1 (by decide) (by norm_num),
-        half_ne_int (u := (-(3/2) : ℝ)) (-3) (by decide) (by norm_num)]
+  · read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg]
+    exact ⟨fun k hk => half_ne_int 1 (by decide) (by norm_num) k ((intValue?_eq_some_iff _ _).1 hk),
+      fun k hk => half_ne_int (-3) (by decide) (by norm_num) k ((intValue?_eq_some_iff _ _).1 hk)⟩
   · filter_upwards [real_sources] with t ⟨ht, hq, hq'⟩
     read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, sample, ht, hq, hq', ht.ne', hq.ne', hq'.ne']
   · intro E _ env t ht
@@ -85,11 +84,11 @@ theorem rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAs
       · refine ⟨rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, by simp, ?_, ht.2⟩
         read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, stationaryTests, g, v, z, hg]
       · refine ⟨rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, by simp, ?_, ht.2⟩
-        read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg]
-        simpa [mul_assoc] using hr
+        read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg, hg, hr, mul_assoc]
+        linear_combination hr
     · refine ⟨rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, by simp, ?_, ht.2⟩
-      read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion]
-      simpa [mul_assoc, add_assoc, add_left_comm, add_comm] using hr
+      read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, hr, add_assoc, add_left_comm, add_comm, mul_assoc]
+      exact fun h => hr (by linear_combination h)
 
 /-- The printed inverse of the second resultant is undefined at an interior source point. -/
 theorem rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted_not_holds_complex : ¬ rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted.HoldsForAllExponents .complex := by
@@ -97,9 +96,9 @@ theorem rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAs
   · intro i hi
     simp only [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with (rfl | rfl) <;> rfl
-  · read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, sqE, neg,
-      half_ne_int (u := (1/2 : ℂ)) 1 (by decide) (by norm_num),
-        half_ne_int (u := (-(3/2) : ℂ)) (-3) (by decide) (by norm_num)]
+  · read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg,
+      half_ne_int (u := (1/2 : ℂ)) 1 (by decide) (by norm_num)]
+    exact half_ne_int (-3) (by decide) (by norm_num)
   · filter_upwards [complex_sources] with t ⟨ht, hq, hq'⟩
     read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, sample, ht, hq, hq', Complex.slitPlane_ne_zero ht, Complex.slitPlane_ne_zero hq, Complex.slitPlane_ne_zero hq']
   · intro Φ
@@ -111,9 +110,9 @@ theorem rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAs
   refine ⟨by simp, ?_, ⟨.none, (sample : String → ℂ), 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, sqE, neg,
-      half_ne_int (u := (1/2 : ℂ)) 1 (by decide) (by norm_num),
-        half_ne_int (u := (-(3/2) : ℂ)) (-3) (by decide) (by norm_num)]
+  · read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, sample, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg,
+      half_ne_int (u := (1/2 : ℂ)) 1 (by decide) (by norm_num)]
+    exact half_ne_int (-3) (by decide) (by norm_num)
   · filter_upwards [complex_sources] with t ⟨ht, hq, hq'⟩
     read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted, rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, sample, ht, hq, hq', Complex.slitPlane_ne_zero ht, Complex.slitPlane_ne_zero hq, Complex.slitPlane_ne_zero hq']
   · intro E _ env t ht
@@ -122,11 +121,11 @@ theorem rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAs
       · refine ⟨rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, by simp, ?_, ht.2⟩
         read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, stationaryTests, g, v, z, hg]
       · refine ⟨rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, by simp, ?_, ht.2⟩
-        read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg]
-        simpa [mul_assoc] using hr
+        read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg, hg, hr, mul_assoc]
+        linear_combination hr
     · refine ⟨rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, by simp, ?_, ht.2⟩
-      read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion]
-      simpa [mul_assoc, add_assoc, add_left_comm, add_comm] using hr
+      read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, hr, add_assoc, add_left_comm, add_comm, mul_assoc]
+      exact fun h => hr (by linear_combination h)
 
 /-- The printed inverse of the second resultant is undefined at an interior source point. -/
 theorem rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted_not_holds_real : ¬ rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted.HoldsForAllExponents .real := by
@@ -134,9 +133,9 @@ theorem rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExp
   · intro i hi
     simp only [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted, rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with (rfl | rfl) <;> rfl
-  · read_real [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted, rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, sample, v, z, a, b, c, f, g, n, add, mul, sqE, neg,
-      half_ne_int (u := (1/2 : ℝ)) 1 (by decide) (by norm_num),
-        half_ne_int (u := (-(3/2) : ℝ)) (-3) (by decide) (by norm_num)]
+  · read_real [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted, rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, sample, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg]
+    exact ⟨fun k hk => half_ne_int 1 (by decide) (by norm_num) k ((intValue?_eq_some_iff _ _).1 hk),
+      fun k hk => half_ne_int (-3) (by decide) (by norm_num) k ((intValue?_eq_some_iff _ _).1 hk)⟩
   · filter_upwards [real_sources] with t ⟨ht, hq, hq'⟩
     read_real [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted, rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, sample, ht, hq, hq', ht.ne', hq.ne', hq'.ne']
   · intro Φ
@@ -148,9 +147,9 @@ theorem rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExp
   refine ⟨by simp, ?_, ⟨.none, (sample : String → ℝ), 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · read_real [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted, rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, sample, v, z, a, b, c, f, g, n, add, mul, sqE, neg,
-      half_ne_int (u := (1/2 : ℝ)) 1 (by decide) (by norm_num),
-        half_ne_int (u := (-(3/2) : ℝ)) (-3) (by decide) (by norm_num)]
+  · read_real [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted, rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, sample, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg]
+    exact ⟨fun k hk => half_ne_int 1 (by decide) (by norm_num) k ((intValue?_eq_some_iff _ _).1 hk),
+      fun k hk => half_ne_int (-3) (by decide) (by norm_num) k ((intValue?_eq_some_iff _ _).1 hk)⟩
   · filter_upwards [real_sources] with t ⟨ht, hq, hq'⟩
     read_real [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted, rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, sample, ht, hq, hq', ht.ne', hq.ne', hq'.ne']
   · intro E _ env t ht
@@ -159,9 +158,11 @@ theorem rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExp
       · refine ⟨rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtStationarySecondFactor, by simp, ?_, ht.2⟩
         read_real [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtStationarySecondFactor, stationaryTests, g, v, z, hg]
       · refine ⟨rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtSharedSecondFactor, by simp, ?_, ht.2⟩
-        read_real [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg, hr, mul_assoc]
+        read_real [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg, hg, hr, mul_assoc]
+
     · refine ⟨rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, by simp, ?_, ht.2⟩
       read_real [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, hr, add_assoc, add_left_comm, add_comm, mul_assoc]
+
 
 /-- The printed inverse of the second resultant is undefined at an interior source point. -/
 theorem rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted_not_holds_complex : ¬ rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted.HoldsForAllExponents .complex := by
@@ -169,9 +170,9 @@ theorem rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExp
   · intro i hi
     simp only [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted, rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with (rfl | rfl) <;> rfl
-  · read_complex [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted, rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, sample, v, z, a, b, c, f, g, n, add, mul, sqE, neg,
-      half_ne_int (u := (1/2 : ℂ)) 1 (by decide) (by norm_num),
-        half_ne_int (u := (-(3/2) : ℂ)) (-3) (by decide) (by norm_num)]
+  · read_complex [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted, rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, sample, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg,
+      half_ne_int (u := (1/2 : ℂ)) 1 (by decide) (by norm_num)]
+    exact half_ne_int (-3) (by decide) (by norm_num)
   · filter_upwards [complex_sources] with t ⟨ht, hq, hq'⟩
     read_complex [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted, rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, sample, ht, hq, hq', Complex.slitPlane_ne_zero ht, Complex.slitPlane_ne_zero hq, Complex.slitPlane_ne_zero hq']
   · intro Φ
@@ -183,9 +184,9 @@ theorem rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExp
   refine ⟨by simp, ?_, ⟨.none, (sample : String → ℂ), 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · read_complex [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted, rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, sample, v, z, a, b, c, f, g, n, add, mul, sqE, neg,
-      half_ne_int (u := (1/2 : ℂ)) 1 (by decide) (by norm_num),
-        half_ne_int (u := (-(3/2) : ℂ)) (-3) (by decide) (by norm_num)]
+  · read_complex [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted, rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, sample, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg,
+      half_ne_int (u := (1/2 : ℂ)) 1 (by decide) (by norm_num)]
+    exact half_ne_int (-3) (by decide) (by norm_num)
   · filter_upwards [complex_sources] with t ⟨ht, hq, hq'⟩
     read_complex [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted, rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, sample, ht, hq, hq', Complex.slitPlane_ne_zero ht, Complex.slitPlane_ne_zero hq, Complex.slitPlane_ne_zero hq']
   · intro E _ env t ht
@@ -194,8 +195,10 @@ theorem rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExp
       · refine ⟨rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtStationarySecondFactor, by simp, ?_, ht.2⟩
         read_complex [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtStationarySecondFactor, stationaryTests, g, v, z, hg]
       · refine ⟨rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtSharedSecondFactor, by simp, ?_, ht.2⟩
-        read_complex [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg, hr, mul_assoc]
+        read_complex [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, squareExpr, neg, hg, hr, mul_assoc]
+
     · refine ⟨rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, by simp, ?_, ht.2⟩
       read_complex [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, hr, add_assoc, add_left_comm, add_comm, mul_assoc]
+
 
 end OSR.Rubi

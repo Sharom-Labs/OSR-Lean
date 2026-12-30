@@ -1,5 +1,6 @@
 import OSR.Toolkit.ExactConditionRange
 import OSRExport.Discovery
+import OSRText.Table
 
 /-! Verification of `exact, proved` range rows. -/
 

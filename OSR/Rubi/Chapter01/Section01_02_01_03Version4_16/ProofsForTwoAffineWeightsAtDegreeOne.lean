@@ -1,10 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.ProofsForTwoAffineQuadraticOrderResonance
-public import OSR.Toolkit.AffineWeightByQuadraticDegree
-public import OSR.Toolkit.VariantCoverage
+public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules001To026WithPowersOfLinear
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 
@@ -25,142 +25,85 @@ namespace OSR.Rubi
 
 open OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
-open AffineWeightByQuadraticDegree
+namespace TwoAffineWeightsAtDegreeOne
+
+abbrev v := Expr.var
+abbrev z := Expr.int
+abbrev add := Expr.app2 .add
+abbrev mul := Expr.app2 .mul
+abbrev inv (B : Expr) := Expr.pow B (z (-1))
+abbrev x := v "x"
+abbrev q := add (v "a") (mul (v "b") x)
+abbrev quadratic := add q (mul (v "c") (.pow x (z 2)))
+abbrev p := v "p"
+abbrev slope₁ := mul (v "e") (inv (v "b"))
+abbrev slope₂ := mul (v "g") (inv (v "b"))
+abbrev intercept₁ := add (v "d") (mul (mul (z (-1)) (v "a")) slope₁)
+abbrev intercept₂ := add (v "f") (mul (mul (z (-1)) (v "a")) slope₂)
+abbrev power₀ := Expr.pow q p
+abbrev power₁ := Expr.pow q (add p (z 1))
+abbrev power₂ := Expr.pow q (add p (z 2))
+
+end TwoAffineWeightsAtDegreeOne
+
+open TwoAffineWeightsAtDegreeOne
 
 /-- Change the result only: the polynomial in the affine radicand shifts the residual orders. -/
 def rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne : CalculusRule :=
   { rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm with
     id := rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm.id ++ "AtDegreeOne"
-    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:13"
     shape := .antiderivRec
-    conditions := linearTests
-    result := linearResult
-    integrals := linearIntegrals }
+    conditions := [.eq (v "c") (z 0), .ne (v "b") (z 0)]
+    result := add (add (mul (mul intercept₁ intercept₂) (v "I1"))
+      (mul (add (mul intercept₁ slope₂) (mul slope₁ intercept₂)) (v "I2"))) (mul (mul slope₁ slope₂) (v "I3"))
+    integrals := [("I1", power₀), ("I2", power₁), ("I3", power₂)] }
+
+private theorem affine_coordinates {K : Type} [Field K] (a b d e t : K) (hb : b ≠ 0) :
+    d+e*t = (d-a*(e*b⁻¹)) + (e*b⁻¹)*(a+b*t) := by
+  field_simp <;> ring
+
+private theorem degree_one_holds {K : Type} [RCLike K]
+    {I : FieldInterpretation K} {P : PowerExtension I} (L : InterpretationLaws I P) :
+    let r := rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne
+    ReductionHoldsForAllExponents I P "x" r.conditions r.body r.result r.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc t ht => ?_
+  let R := env "a" + env "b"*t
+  let W := P.pow R (env "p")
+  have hcs : env "c" = 0 ∧ env "b" ≠ 0 := by
+    simpa [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne,
+      v, z, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue] using hc
+  obtain ⟨hc, hb⟩ := hcs
+  have h : P.powDefined R (env "p") := by
+    simpa [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne,
+      rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm,
+      TermIsDefined, exprValue, Expr.closed, Expr.varList, Function.update, hc, R] using ht
+  have h₁ := L.shift 1 1 h (v := R) (e := env "p"+1) (r := W*R) rfl (by push_cast; ring) (by simp [W])
+  have h₂ := L.shift 1 2 h (v := R) (e := env "p"+2) (r := W*R^2) rfl (by push_cast; ring) (by simp [W])
+  have hvals : P.pow R (env "p"+1) = W*R ∧ P.pow R (env "p"+2) = W*R^2 := ⟨h₁.2, h₂.2⟩
+  refine ⟨?_, ?_, ?_⟩
+  · simpa [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne,
+      AllIntegrandsDefined, TermIsDefined, exprValue, power₀, power₁, power₂, q, x, p, add, mul, v, z,
+      Expr.closed, Expr.varList, Function.update, R] using And.intro h (And.intro h₁.1 h₂.1)
+  · simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne,
+      intercept₁, intercept₂, slope₁, slope₂, v, z, add, mul, inv, TermIsDefined, exprValue, assignmentWithIntegrals, hb]
+  · have hd := affine_coordinates (env "a") (env "b") (env "d") (env "e") t hb
+    have hf := affine_coordinates (env "a") (env "b") (env "f") (env "g") t hb
+    dsimp only [R, W] at hvals
+    simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne,
+      rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm,
+      intercept₁, intercept₂, slope₁, slope₂, power₀, power₁, power₂, v, z, x, p, q, add, mul, inv, assignmentWithIntegrals,
+      exprValue, Function.update, hc, hvals.1, hvals.2]
+    rw [hd, hf]
+    ring
 
 /-- There is no extra order condition on the degree-one chart. -/
 theorem rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne_holds_real :
     rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne.HoldsForAllExponents .real :=
-  degree_one InterpretationLaws.real
+  .of_off_all_cuts_real (degree_one_holds InterpretationLaws.real)
 
 /-- Integer shifts of the same affine base preserve the complex branch. -/
 theorem rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne_holds_complex :
     rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) (degree_one InterpretationLaws.complex)
-
-open OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
-open OSR.FractionalPower.RealCounterexample
-
-private noncomputable def witness {K : Type} [Field K] (s : String) : K :=
-  if s = "p" then -3/2 else if s = "b" ∨ s = "g" then 0 else 1
-
-private theorem real_witness : ∀ᶠ t : ℝ in 𝓝 1, 0 < 1+t^2 :=
-  Filter.Eventually.of_forall fun t => by positivity
-
-private theorem complex_witness : ∀ᶠ t : ℂ in 𝓝 1, 1+t^2 ∈ Complex.slitPlane := by
-  have h : ContinuousAt (fun t : ℂ => 1+t^2) 1 := by fun_prop
-  exact h.eventually (Complex.isOpen_slitPlane.mem_nhds (Or.inl (by norm_num)))
-
-local macro "read_complex" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
-  `(tactic| norm_num [$ts,*, ConditionHoldsWithPrincipalValues, HasValueOffCuts, Function.update,
-    evalWithPowers, FieldInterpretation.complex, intValue?_eq_some_iff, CoverageReading.complex, FieldInterpretation.withHeadInterpretation,
-    PowerExtension.complexWithHeads, Expr.variesWith, Expr.varList,
-    CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, PrincipalDomain.complex,
-    PowerExtension.complex, Complex.cpow_natCast, Complex.cpow_neg_one])
-
-
-/-- The written balance at the resonant order forces the leading weight to vanish. -/
-private theorem weight_leading_zero {K : Type} [Field K] [CharZero K]
-    {a b c d e f g p : K} (hΔ : b^2 + -(4*a*c) ≠ 0) (hp : 2*p+3=0)
-    (hbal : b^2*e*g*(p+2) + -(2*a*c*e*g) + c*(2*c*d*f + -(b*(e*f+d*g)))*(2*p+3)=0) :
-    e*g = 0 := by
-  have heq : (b^2 + -(4*a*c))*(e*g) = 0 := by
-    linear_combination 2*hbal - (b^2*e*g + 2*c*(2*c*d*f + -(b*(e*f+d*g))))*hp
-  exact (mul_eq_zero.mp heq).resolve_left hΔ
-
-/-- The corrected cases and the literal formula cover the written source domain. -/
-theorem rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted []
-      [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormNondegenerate] .real := by
-  refine ⟨by simp, ?_, ⟨.none, (witness : String → ℝ), 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
-  · simp only [List.mem_cons, List.not_mem_nil, or_false]
-    rintro r (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · real_defined [CoverageReading.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm, witness]
-  · filter_upwards [real_witness] with t h
-    real_defined [CoverageReading.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm, witness, h, h.ne']
-  · intro E _ env t ht
-    have hΔ : env "b"^2 + -(4*env "a"*env "c") ≠ 0 := by
-      have h := ht.1 (.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)) (by simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted])
-      simpa [CoverageReading.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, evalWithPowers, PowerExtension.real,
-        PowerExtension.realWithHeads, Real.rpow_natCast, Int.cast_ofNat] using h.2.2
-    by_cases hc : env "c" = 0
-    · have hb : env "b" ≠ 0 := fun hb => hΔ (by simp [hb, hc])
-      refine ⟨rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne, by simp, ?_, ht.2⟩
-      real_defined [CoverageReading.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne, hc, hb]
-    by_cases hp : 2*env "p"+3 = 0
-    · have hbal : env "b"^2*env "e"*env "g"*(env "p"+2) + -(2*env "a"*env "c"*env "e"*env "g") +
-          env "c"*(2*env "c"*env "d"*env "f" + -(env "b"*(env "e"*env "f"+env "d"*env "g")))*(2*env "p"+3) = 0 := by
-        have h := ht.1 (.eq (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.var "e")) (.var "g")) (.app2 .add (.var "p") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "a")) (.var "c")) (.var "e")) (.var "g"))) (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g")))))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 3)))) (.int 0)) (by simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted])
-        simpa [CoverageReading.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, evalWithPowers, PowerExtension.real,
-          PowerExtension.realWithHeads, Real.rpow_natCast, Int.cast_neg, Int.cast_one, Int.cast_ofNat] using h.2.2
-      have hw := weight_leading_zero hΔ hp hbal
-      refine ⟨rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance, by simp, ?_, ht.2⟩
-      real_defined [CoverageReading.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance, hΔ, hp, hw]
-    · have hp₁ : env "p"+1 ≠ 0 := by
-        have h := ht.1 (.ne (.var "p") (.int (-1))) (by simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted])
-        intro hp₁
-        have hz : env "p" = -1 := by linear_combination hp₁
-        simp [CoverageReading.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, ConditionHoldsWithPowers, evalWithPowers, hz] at h
-      have hd := mul_ne_zero (mul_ne_zero (mul_ne_zero (two_ne_zero : (2 : ℝ) ≠ 0) (pow_ne_zero 2 hc)) hp₁) hp
-      refine ⟨rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormNondegenerate, by simp, ?_, ht.2⟩
-      intro cond h
-      simp only [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at h
-      rcases h with (rfl | rfl | rfl | rfl)
-      · exact ht.1 _ (by simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted])
-      · exact ht.1 _ (by simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted])
-      · exact ht.1 _ (by simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted])
-      · real_defined [CoverageReading.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, hd]
-
-/-- The corrected cases and the literal formula cover the written source domain. -/
-theorem rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted_covered_by_variants_complex :
-    CalculusRule.CoveredByVariants rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted []
-      [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormNondegenerate] .complex := by
-  refine ⟨by simp, ?_, ⟨.none, (witness : String → ℂ), 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
-  · simp only [List.mem_cons, List.not_mem_nil, or_false]
-    rintro r (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · read_complex [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm, witness]
-  · filter_upwards [complex_witness] with t h
-    read_complex [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm, witness, h, Complex.slitPlane_ne_zero h]
-  · intro E _ env t ht
-    have hΔ : env "b"^2 + -(4*env "a"*env "c") ≠ 0 := by
-      have h := ht.1 (.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)) (by simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted])
-      simpa [ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, evalWithPowers, PowerExtension.complex,
-        PowerExtension.complexWithHeads, Complex.cpow_natCast, Int.cast_ofNat] using h.2.2
-    by_cases hc : env "c" = 0
-    · have hb : env "b" ≠ 0 := fun hb => hΔ (by simp [hb, hc])
-      refine ⟨rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne, by simp, ?_, ht.2⟩
-      read_complex [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtDegreeOne, hc, hb]
-    by_cases hp : 2*env "p"+3 = 0
-    · have hbal : env "b"^2*env "e"*env "g"*(env "p"+2) + -(2*env "a"*env "c"*env "e"*env "g") +
-          env "c"*(2*env "c"*env "d"*env "f" + -(env "b"*(env "e"*env "f"+env "d"*env "g")))*(2*env "p"+3) = 0 := by
-        have h := ht.1 (.eq (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.var "e")) (.var "g")) (.app2 .add (.var "p") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "a")) (.var "c")) (.var "e")) (.var "g"))) (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g")))))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 3)))) (.int 0)) (by simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted])
-        simpa [ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, evalWithPowers, PowerExtension.complex,
-          PowerExtension.complexWithHeads, Complex.cpow_natCast, Int.cast_neg, Int.cast_one, Int.cast_ofNat] using h.2.2
-      have hw := weight_leading_zero hΔ hp hbal
-      refine ⟨rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance, by simp, ?_, ht.2⟩
-      read_complex [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance, hΔ, hp, hw]
-    · have hp₁ : env "p"+1 ≠ 0 := by
-        have h := ht.1 (.ne (.var "p") (.int (-1))) (by simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted])
-        intro hp₁
-        have hz : env "p" = -1 := by linear_combination hp₁
-        simpa [evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, hz] using h.2.2
-      have hd := mul_ne_zero (mul_ne_zero (mul_ne_zero (two_ne_zero : (2 : ℂ) ≠ 0) (pow_ne_zero 2 hc)) hp₁) hp
-      refine ⟨rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormNondegenerate, by simp, ?_, ht.2⟩
-      intro cond h
-      simp only [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at h
-      rcases h with (rfl | rfl | rfl | rfl)
-      · exact ht.1 _ (by simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted])
-      · exact ht.1 _ (by simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted])
-      · exact ht.1 _ (by simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted])
-      · read_complex [hd]
+  .of_off_all_cuts (by decide) (degree_one_holds InterpretationLaws.complex)
 
 end OSR.Rubi

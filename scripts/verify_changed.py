@@ -72,6 +72,26 @@ def resolve_base(base: str, explicit: bool) -> str:
              "for example `just verify-changed origin/main` (or `just check-mine origin/main`)")
 
 
+def files_at(revision: str, files) -> dict[str, str]:
+    """The texts of these files at a revision, all with one git process.  A file that it doesn't have is an error."""
+    files = list(files)
+    if not files:
+        return {}
+    out = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, capture_output=True, check=True,
+                         input="".join(f"{revision}:{f}\n" for f in files).encode()).stdout
+    texts, at = {}, 0
+    for f in files:
+        end = out.index(b"\n", at)
+        kind = out[at:end].split()[-2:]
+        if len(kind) != 2 or kind[0] != b"blob":
+            raise FileNotFoundError(f"{f} is not in {revision}")
+        size = int(kind[1])
+        # like `git show` with text=True, which reads every end of a line as \n
+        texts[f] = out[end + 1:end + 1 + size].decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+        at = end + 1 + size + 1
+    return texts
+
+
 def changed_files(base: str) -> list[str]:
     merge_base = git("merge-base", base, "HEAD").strip()
     tracked = git("diff", "--name-only", "--diff-filter=d", merge_base).split()
@@ -79,18 +99,28 @@ def changed_files(base: str) -> list[str]:
     return sorted(set(tracked) | set(untracked))
 
 
-def added_lines(base: str, path: str) -> list[tuple[int, str]]:
-    """The lines of `path` that are new since the merge base (all lines of an untracked file)."""
+def added_lines(base: str, paths: list[str]) -> dict[str, list[tuple[int, str]]]:
+    """For each path, the lines that are new since the merge base (all lines of an untracked file)."""
+    if not paths:
+        return {}
     merge_base = git("merge-base", base, "HEAD").strip()
-    if run(["git", "ls-files", "--error-unmatch", path], capture_output=True).returncode != 0:
-        return list(enumerate((ROOT / path).read_text(encoding="utf-8").splitlines(), 1))
-    out, n = [], 0
-    for line in git("diff", "-U0", merge_base, "--", path).splitlines():
-        if m := re.match(r"@@ -\S+ \+(\d+)", line):
-            n = int(m.group(1))
-        elif line.startswith("+") and not line.startswith("+++"):
-            out.append((n, line[1:]))
-            n += 1
+    tracked = set(git("ls-files", "-z", "--", *paths).split("\0"))
+    out = {p: [] if p in tracked else list(enumerate((ROOT / p).read_text(encoding="utf-8").split("\n"), 1)) for p in paths}
+    changed = [p for p in paths if p in tracked]
+    path, n, left = None, 0, 0
+    for line in (git("-c", "core.quotepath=false", "diff", "--no-ext-diff", "--no-renames", "--no-color", "--no-prefix",
+                     "-U0", merge_base, "--", *changed).split("\n") if changed else ()):
+        if left == 0 and line.startswith("diff --git "):
+            path = None
+        elif left == 0 and path is None and line.startswith("+++ "):
+            path = line[4:].rstrip("\t")
+        elif m := (re.match(r"@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", line) if left == 0 else None):
+            n, left = int(m[2]), int(m[1] or 1) + int(m[3] or 1)
+        elif left and line[:1] in ("+", "-"):
+            left -= 1
+            if line[0] == "+":
+                out[path].append((n, line[1:]))
+                n += 1
     return out
 
 
@@ -120,11 +150,16 @@ def without_comments(text: str) -> str:
     return "".join(out) + text[at:]
 
 
-def forbidden(base: str, path: str) -> list[str]:
-    """The added lines of a Lean file with something that a proof must not use.  Comments don't count;
+def forbidden(base: str, paths: list[str]) -> list[str]:
+    """The added lines of Lean files with something that a proof must not use.  Comments don't count;
     where they begin and end is read from the whole file."""
-    code = without_comments((ROOT / path).read_text(encoding="utf-8")).split("\n")
-    return [f"{path}:{n}: {text.strip()}" for n, text in added_lines(base, path) if FORBIDDEN.search(code[n - 1])]
+    out = []
+    for path, added in added_lines(base, paths).items():
+        text = (ROOT / path).read_text(encoding="utf-8")
+        if added and FORBIDDEN.search(text):  # leaving out the comments takes much longer than looking for a word
+            code = without_comments(text).split("\n")
+            out += [f"{path}:{n}: {line.strip()}" for n, line in added if FORBIDDEN.search(code[n - 1])]
+    return out
 
 
 def forbidden_after_renaming(base: str, path: str) -> list[str]:
@@ -171,7 +206,7 @@ def main(argv: list[str]) -> int:
     print(f"verify-changed: {len(files)} files changed since {base} ({len(lean)} Lean files)")
 
     step("forbidden tokens: file by file, after a renaming" if a.renamed else "forbidden tokens in added lines")
-    bad = [x for f in lean for x in (forbidden_after_renaming if a.renamed else forbidden)(base, f)]
+    bad = [x for f in lean for x in forbidden_after_renaming(base, f)] if a.renamed else forbidden(base, lean)
     if bad:
         print("\n".join(bad))
         print("FAILED: forbidden tokens")

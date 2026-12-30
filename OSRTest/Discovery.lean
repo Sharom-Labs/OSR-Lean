@@ -1,4 +1,5 @@
 import OSRExport.Discovery
+import OSRExport.Tables
 import OSRTest.Discovery.Proofs
 import OSRTest.Discovery.Proofs2
 import OSRTest.Discovery.Elsewhere

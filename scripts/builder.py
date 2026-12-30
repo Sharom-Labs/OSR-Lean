@@ -6,12 +6,14 @@ which Loial doesn't link.  Lake takes the modules that Loial has built as they a
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -32,6 +34,12 @@ def loial() -> str:
     sys.exit("Loial isn't installed: run just setup-loial, or set OSR_BUILDER=lake")
 
 
+def environment() -> dict[str, str]:
+    """For Loial: without the setting that only Lake needs (see `build`).  Loial starts one server for each set of Lake's
+    variables, and a server keeps up to two copies of Mathlib in memory; so all commands should have the same ones."""
+    return {k: v for k, v in os.environ.items() if k != "LAKE_ARTIFACT_CACHE"}
+
+
 def file_of(module: str) -> str:
     return module.replace(".", "/") + ".lean"
 
@@ -48,7 +56,66 @@ def build(modules: list[str] | None, **options) -> subprocess.CompletedProcess:
     if tool() == "loial":
         # Lake must not copy what Loial builds into its cache, which other checkouts share.
         os.environ["LAKE_ARTIFACT_CACHE"] = "false"
+        options = {"env": environment(), **options}
     return subprocess.run(command(modules), cwd=ROOT, text=True, **options)
+
+
+class Answer(NamedTuple):
+    """What Lean says about a file: the errors as `FILE:LINE:COLUMN: error: TEXT`."""
+    ok: bool
+    errors: list[str]
+    why: str = ""  # why the file was not checked
+    lines: list[tuple[int, str]] = []  # the errors as (line, text)
+    gaps: bool = False  # it is not ok, but only because of `sorry` or an axiom
+
+
+def check(texts: dict[str, str]) -> dict[str, Answer]:
+    """Check Lean texts that are not files of the project, name -> text.  Their OSR imports have to be built.
+
+    Loial does it, in a process that has Mathlib in memory already, and within the limit on cores that counts for all that it
+    runs.  It wants files of a library, so the texts are in OSRTest/Generated, which git ignores, while it checks them.
+    The same text with the same imports is not run again."""
+    folder = ROOT / "OSRTest" / "Generated"
+    folder.mkdir(parents=True, exist_ok=True)
+    paths = {name: folder / f"{name}.lean" for name in texts}
+    try:
+        for name, path in paths.items():
+            path.write_text(texts[name], encoding="utf-8")
+        if tool() == "lake":
+            out = {}
+            for name, path in paths.items():
+                done = lean(path, stdout=subprocess.PIPE)
+                errors = [b for b in re.split(r"\n(?=\S+:\d+:\d+: )", done.stdout) if ": error" in b]
+                out[name] = Answer(done.returncode == 0, errors, "" if errors or done.returncode == 0 else done.stdout)
+            return out
+        found = checked([*paths.values()])
+        return {name: found[path] for name, path in paths.items()}
+    finally:
+        for path in paths.values():
+            path.unlink(missing_ok=True)
+        if not any(folder.iterdir()):
+            folder.rmdir()
+
+
+def checked(files: list[Path], *options: str) -> dict[Path, Answer]:
+    """What `loial check` says about files of the project.  It runs their texts and replays no recorded proofs."""
+    done = subprocess.run([loial(), "check", "--json", *options, *map(str, files)], cwd=ROOT, env=environment(),
+                          stdout=subprocess.PIPE, text=True)
+    try:
+        answers = {(ROOT / f["file"]).resolve(): f for f in json.loads(done.stdout)["files"]}
+    except (ValueError, KeyError):
+        sys.exit(f"loial check did not finish: {done.stdout[-1500:]}")
+    out = {}
+    for path in files:
+        if (f := answers.get(path.resolve())) is None:
+            out[path] = Answer(False, [], "Loial says nothing about it")
+            continue
+        wrong = [m for m in f["messages"] if m["severity"] == "error"]
+        good = f["result"] in ("checked", "accepted")
+        out[path] = Answer(good, [f"{m['file']}:{m['line']}:{m['column']}: error: {m['text']}" for m in wrong],
+                           "" if good or wrong else f["reason"] or f["result"],
+                           [(m["line"], m["text"]) for m in wrong], not good and not wrong and bool(f["unproved"]))
+    return out
 
 
 def lean(path: Path, **options) -> subprocess.CompletedProcess:

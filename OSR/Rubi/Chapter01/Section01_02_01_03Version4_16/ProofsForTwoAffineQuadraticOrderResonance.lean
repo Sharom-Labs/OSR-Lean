@@ -24,7 +24,7 @@ namespace OSR.Rubi
 open OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 open OSR.FractionalPower.RealCounterexample
 
-namespace TwoAffineQuadraticResonance
+namespace TwoAffineQuadraticOrder
 
 abbrev v := Expr.var
 abbrev z := Expr.int
@@ -36,24 +36,23 @@ abbrev a := v "a"
 abbrev b := v "b"
 abbrev c := v "c"
 abbrev p := v "p"
-abbrev quadraticBase := add (add a (mul b x)) (mul c (.pow x (z 2)))
-abbrev Δ := add (.pow b (z 2)) (mul (mul (mul (z (-1)) (z 4)) a) c)
+abbrev quadratic := add (add a (mul b x)) (mul c (.pow x (z 2)))
+abbrev discriminant := add (.pow b (z 2)) (mul (mul (mul (z (-1)) (z 4)) a) c)
 abbrev m₂ := mul (v "e") (v "g")
 abbrev m₁ := add (mul (v "e") (v "f")) (mul (v "d") (v "g"))
 abbrev m₀ := mul (v "d") (v "f")
 abbrev order := add (mul (z 2) p) (z 3)
-abbrev u := mul (add (mul (mul (z 4) a) m₁) (mul (mul (z (-2)) b) m₀)) (inv Δ)
-abbrev w := mul (add (mul (mul (z 2) b) m₁) (mul (mul (z (-4)) c) m₀)) (inv Δ)
+abbrev u := mul (add (mul (mul (z 4) a) m₁) (mul (mul (z (-2)) b) m₀)) (inv discriminant)
+abbrev w := mul (add (mul (mul (z 2) b) m₁) (mul (mul (z (-4)) c) m₀)) (inv discriminant)
 
-end TwoAffineQuadraticResonance
+end TwoAffineQuadraticOrder
 
-open TwoAffineQuadraticResonance
+open TwoAffineQuadraticOrder
 
 /-- Keep the source, result, and only the actual written selectors. -/
 def rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPrinted : CalculusRule :=
   { rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm with
     id := rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm.id ++ "AsPrinted"
-    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:13"
     conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
     .eq (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.var "e")) (.var "g")) (.app2 .add (.var "p") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "a")) (.var "c")) (.var "e")) (.var "g"))) (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g")))))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 3)))) (.int 0),
     .ne (.var "p") (.int (-1))] }
@@ -62,51 +61,46 @@ def rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAsPr
 def rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance : CalculusRule :=
   { rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm with
     id := rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm.id ++ "AtOrderResonance"
-    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:13"
-    conditions := [.ne Δ (z 0), .eq m₂ (z 0), .eq order (z 0)]
-    result := mul (add u (mul w x)) (.pow quadraticBase (add p (z 1))) }
+    conditions := [.ne discriminant (z 0), .eq m₂ (z 0), .eq order (z 0)]
+    result := mul (add u (mul w x)) (.pow quadratic (add p (z 1))) }
 
-/-- Invert the two-by-two derivative coefficient map with determinant `-Δ/4`. -/
-private theorem resonance_coefficients {K : Type} [Field K] [CharZero K]
+/-- Invert the two-by-two derivative coefficient map with determinant `-discriminant/4`. -/
+theorem resonance_coefficients {K : Type} [Field K] [CharZero K]
     (a b c F G U V : K) (hΔ : b^2 - 4*a*c ≠ 0)
     (hu : U = (4*a*G - 2*b*F)/(b^2-4*a*c))
     (hv : V = (2*b*G - 4*c*F)/(b^2-4*a*c)) :
     V*a - U*b/2 = F ∧ V*b/2 - U*c = G := by
   subst U V
-  generalize hδ : b^2 - 4*a*c = δ at hΔ ⊢
-  constructor <;> field_simp [hΔ] <;> rw [← hδ] <;> ring
+  generalize hD : b^2 - 4*a*c = D at hΔ ⊢
+  constructor <;> field_simp <;> rw [← hD] <;> ring
 
 private theorem resonance_holds {K : Type} [NontriviallyNormedField K] [CharZero K]
     {I : FieldInterpretation K} {P : PowerExtension I} (L : PowerDerivativeLaws I P) :
     AntiderivativeHoldsForAllExponents I P "x" rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance.conditions
       rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm.body rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance.result := by
   intro env hc t ht
-  simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm, quadraticBase, Δ, m₂, order, v, z, a, b, c, p, x, add, mul,
+  simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm, quadratic, discriminant, m₂, order, v, z, a, b, c, p, x, add, mul,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, L.pow_two] at hc ht
-  simp only [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance, v, z, x, a, b, c, p, quadraticBase, Δ, u, w, add, mul,
-    inv, m₀, m₁, DefinedWithPowers, evalWithPowers, L.pow_two, L.pow_neg_one, Int.cast_ofNat,
-    Int.cast_neg, Int.cast_one, Function.update_of_ne, Function.update_self, String.reduceEq,
-    not_false_eq_true, true_and, and_true, Expr.closed, Bool.false_eq_true, false_and, false_or]
-  simp only [Function.update, ite_eq_right (by decide : "a" ≠ "x"), ite_eq_right (by decide : "b" ≠ "x"),
-    ite_eq_right (by decide : "c" ≠ "x"), ite_eq_right (by decide : "d" ≠ "x"), ite_eq_right (by decide : "e" ≠ "x"),
-    ite_eq_right (by decide : "f" ≠ "x"), ite_eq_right (by decide : "g" ≠ "x"), ite_eq_right (by decide : "p" ≠ "x")]
+  simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm,
+    rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance,
+    v, z, x, a, b, c, p, quadratic, discriminant, u, w, add, mul, inv, m₀, m₁, DefinedWithPowers,
+    evalWithPowers, L.pow_two, L.pow_neg_one, Function.update, Expr.closed]
   generalize env "a" = a₀, env "b" = b₀, env "c" = c₀, env "d" = d₀, env "e" = e₀,
     env "f" = f₀, env "g" = g₀, env "p" = p₀ at *
   obtain ⟨hΔ, h₂, hp⟩ := hc
-  have hΔ' : b₀^2 - 4*a₀*c₀ ≠ 0 := by convert hΔ using 1 <;> ring
+  have hΔ' : b₀^2 - 4*a₀*c₀ ≠ 0 := by convert hΔ using 1; ring
   let U := (4*a₀*(e₀*f₀+d₀*g₀)-2*b₀*(d₀*f₀))/(b₀^2-4*a₀*c₀)
   let V := (2*b₀*(e₀*f₀+d₀*g₀)-4*c₀*(d₀*f₀))/(b₀^2-4*a₀*c₀)
   obtain ⟨hU, hV⟩ := resonance_coefficients a₀ b₀ c₀ (d₀*f₀) (e₀*f₀+d₀*g₀) U V hΔ' rfl rfl
-  have hq := ht.self_of_nhds
+  have hq : P.powDefined ((fun u => a₀ + b₀*u + c₀*u^2) t) p₀ := ht.self_of_nhds
   have hqn := L.ne_zero _ _ hq
-  have hpow := hasDerivAt_pow_add_one L (f := fun y => a₀+b₀*y+c₀*y^2) hq (hasDerivAt_trinomial a₀ b₀ c₀ t)
+  have hpow := hasDerivAt_pow_add_one (f := fun u => a₀+b₀*u+c₀*u^2) L hq (hasDerivAt_trinomial a₀ b₀ c₀ t)
   have hder := (hasDerivAt_line U V t).mul hpow
   have hpoly : V*(a₀+b₀*t+c₀*t^2) + (U+V*t)*(p₀+1)*(b₀+2*c₀*t) =
       (d₀+e₀*t)*(f₀+g₀*t) := by
     have hp' : p₀+1 = -(1/2) := by linear_combination (1/2 : K) * hp
     rw [hp']
-    have hm₂ := mul_eq_zero.mpr h₂
-    linear_combination hU + t*hV - t^2*hm₂
+    linear_combination hU + t*hV - t^2*(mul_eq_zero.mpr h₂)
   have hU' : (4*a₀*(e₀*f₀+d₀*g₀) + -(2*b₀*(d₀*f₀))) * (b₀^2 + -(4*a₀*c₀))⁻¹ = U := by
     simp only [U, div_eq_mul_inv]; congr 1 <;> ring
   have hV' : (2*b₀*(e₀*f₀+d₀*g₀) + -(4*c₀*(d₀*f₀))) * (b₀^2 + -(4*a₀*c₀))⁻¹ = V := by
@@ -115,12 +109,12 @@ private theorem resonance_holds {K : Type} [NontriviallyNormedField K] [CharZero
   simp [hΔ, Expr.closed]
   refine ⟨hdef, ?_⟩
   rw [hU', hV']
-  convert hder using 1
+  refine hder.congr_deriv ?_
   rw [L.pow_add_one _ hqn]
-  linear_combination -P.pow (a₀+b₀*t+c₀*t^2) p₀ * hpoly
+  linear_combination P.pow (a₀+b₀*t+c₀*t^2) p₀ * hpoly
 
 theorem rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance_holds_real : rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance.HoldsForAllExponents .real :=
-  resonance_holds PowerDerivativeLaws.real
+  .of_off_all_cuts_real (resonance_holds PowerDerivativeLaws.real)
 
 theorem rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance_holds_complex : rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance.HoldsForAllExponents .complex :=
   .of_off_all_cuts (by decide) (resonance_holds PowerDerivativeLaws.complex)
