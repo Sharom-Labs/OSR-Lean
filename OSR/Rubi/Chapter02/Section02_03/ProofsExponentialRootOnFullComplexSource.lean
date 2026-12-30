@@ -124,42 +124,42 @@ local macro "read_root_stationary" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : t
     Complex.cpow_neg_one, Complex.one_cpow, Complex.mem_slitPlane_iff, intValue?_eq_some_iff,
     two_thirds_not_int_cast])
 
-private def stationary_root_reading (B : HeadInterpretation ℂ) : HeadInterpretation ℂ :=
+private def stationaryRootReading (B : HeadInterpretation ℂ) : HeadInterpretation ℂ :=
   { B with fn := fun _ _ => 3, fnDefined := fun _ _ => True }
 
-private theorem stationary_root_reading_admits (B : HeadInterpretation ℂ)
+private theorem stationaryRootReading_admits (B : HeadInterpretation ℂ)
     (hB : B.Admits HeadSemantics.complex rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitution.heads) :
-    (stationary_root_reading B).Admits HeadSemantics.complex
+    (stationaryRootReading B).Admits HeadSemantics.complex
       rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitution.heads := by
   intro H hH m hm
   exact hB H hH m hm
 
 private theorem stationary_root_source (B : HeadInterpretation ℂ)
     (hB : B.Admits HeadSemantics.complex rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitution.heads) :
-    (CoverageReading.complex (stationary_root_reading B)).SourceAt
+    (CoverageReading.complex (stationaryRootReading B)).SourceAt
       rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionAsPrinted expRootStationarySample 0 := by
   let r := rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionAsPrinted
   refine ⟨?_, ?_⟩
   · intro c hc
-    have HD : DenominatorHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation (stationary_root_reading B)) :=
-      (stationary_root_reading_admits B hB) Heads.denominator (by simp [expRootRule, rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitution.heads]) _ rfl
+    have HD : DenominatorHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation (stationaryRootReading B)) :=
+      (stationaryRootReading_admits B hB) Heads.denominator (by simp [expRootRule, rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitution.heads]) _ rfl
     let q : ℚ := ⟨2, 3, by decide, by decide⟩
     have hq : expRootStationarySample "n" = (q : ℂ) := by
       norm_num [expRootStationarySample, q, Rat.cast_def]
-    have hd := HD.evalWithPowers_denominator_eq_den (P := PowerExtension.complexWithHeads (stationary_root_reading B)) hq
+    have hd := HD.evalWithPowers_denominator_eq_den (P := PowerExtension.complexWithHeads (stationaryRootReading B)) hq
     have hi : ∃ k : ℤ, (3 : ℂ) = (k : ℂ) := ⟨3, by norm_num⟩
     simp only [r, rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionAsPrinted,
       List.mem_cons, List.not_mem_nil, or_false] at hc
     rcases hc with rfl | rfl | rfl | rfl | rfl
-    · have heq : evalWithPowers (FieldInterpretation.complex.withHeadInterpretation (stationary_root_reading B))
-          (PowerExtension.complexWithHeads (stationary_root_reading B)) expRootStationarySample expRootDenominator = 3 := by
+    · have heq : evalWithPowers (FieldInterpretation.complex.withHeadInterpretation (stationaryRootReading B))
+          (PowerExtension.complexWithHeads (stationaryRootReading B)) expRootStationarySample expRootDenominator = 3 := by
         exact hd.2
-      refine ⟨by read_root_stationary [stationary_root_reading], ⟨⟨trivial, trivial⟩, hd.1.2⟩, ?_⟩
+      refine ⟨by read_root_stationary [stationaryRootReading], ⟨⟨trivial, trivial⟩, hd.1.2⟩, ?_⟩
       rw [heq]
-      read_root_stationary [stationary_root_reading]
+      read_root_stationary [stationaryRootReading]
     all_goals read_root_stationary [CoverageReading.complex, hi]
   · refine Eventually.of_forall fun z => ?_
-    read_root_stationary [r, stationary_root_reading, CoverageReading.complex]
+    read_root_stationary [r, stationaryRootReading, CoverageReading.complex]
 
 /-- `n=2/3`, `m=d=0`, `F=2`, and `a=b=c=1` match the release selector.
 The source is constant and has values at zero; the written multiplier divides by `d`. -/
@@ -168,8 +168,8 @@ theorem rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionAsPrint
       rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionAsPrinted.heads .complex := by
   intro h
   obtain ⟨B, hB⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
-  let E := stationary_root_reading B
-  have hE := stationary_root_reading_admits B hB
+  let E := stationaryRootReading B
+  have hE := stationaryRootReading_admits B hB
   let r := rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionAsPrinted
   have H := (h.2 E hE).2.2
   change r.HoldsOnDomain _ _ _ _ r.body at H
@@ -181,7 +181,7 @@ theorem rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionAsPrint
     subst i
     rfl
   · intro Φ
-    read_root_stationary [r, E, stationary_root_reading, CoverageReading.complex, assignmentWithSubstitutedIntegralValuesWithPowers,
+    read_root_stationary [r, E, stationaryRootReading, CoverageReading.complex, assignmentWithSubstitutedIntegralValuesWithPowers,
       substitutedValueAtWithPowers]
 
 /-- With a stationary affine base the unchanged source is constant. -/
@@ -224,8 +224,8 @@ theorem rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionAsPrint
   · obtain ⟨B, hB⟩ := exists_admits_of_allHeadsHaveMeaning HeadSemantics.complex
       rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionAsPrinted.heads
       rubi02_03Rule022LinearPowerTimesExpOfBinomialInLinearSubstitutionNondegenerate_holds_complex.1
-    exact ⟨stationary_root_reading B, expRootStationarySample, 0,
-      stationary_root_reading_admits B hB, stationary_root_source B hB⟩
+    exact ⟨stationaryRootReading B, expRootStationarySample, 0,
+      stationaryRootReading_admits B hB, stationary_root_source B hB⟩
   · intro E hE
     apply CoverageReading.coversAt_of_eq_or_ne (fun env => env "d")
     · intro env t h hd
