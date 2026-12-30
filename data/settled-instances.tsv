@@ -737,3 +737,5 @@ integration.rubi01_01_03_08Rule010XPowerTimesPolynomialTimesBinomialPowerReducti
 integration.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormOnFirstLogPhase	complex	instance	At x=0 take F=2, G=1, c=f=0, p=-1, and the other parameters one.
 integration.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormOnOtherLogPhase	complex	instance	At x=0 take F=1, G=2, c=f=0, p=-1, and the other parameters one.
 integration.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormAtStationaryValue	complex	instance	At x=0 take F=G=1, c=f=0, p=-1, and the other parameters one; the source is constantly 1/2.
+integration.rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionOnLogPhase	complex	instance	Take F=2, G=1, c=f=0, all other coefficients one and x=0. The source is finite and the selected logarithmic rate is nonzero.
+integration.rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionOnLogPhase	complex	instance	Take F=1, G=2, c=f=0, all other coefficients one and x=0. The source is finite and the selected logarithmic rate is nonzero.
