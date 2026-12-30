@@ -7445,6 +7445,27 @@
 =3d9b3d6be8	refutation: With a = -1, c = 1, m = 6, p = -2, and all other parameters one, the source at x = 2 is regular but the coefficient divides by zero.
 =6a2c7c4280	corrected: Use a signed half-angle coordinate and keep the fold inside the residual. The substitution has a nonzero derivative at the fold and needs neither a positive cosine-integral argument nor a nonzero integration point.
 =e22103e880	degenerate: With zero quadratic coefficient the source is constant, so multiply the source by x.
+=9c4f49333d	corrected: Divide out the common quadratic using an integer power shift.
+=8cb61553b5	corrected: Divide the affine numerator in x² by the affine weight denominator; the quartic radical stays unchanged.
+=12ccb6dcf9	corrected: Divide the rational weight on the same quartic radical; the written sign comparison already requires e to be nonzero.
+=9446a7a9a6	corrected: Factor out the original constant binomial power without dividing by its slope.
+=a48f9ebb91	corrected: Keep the original factors under the inverse coordinate and absorb the Jacobian in the residual without reading the polynomial degree.
+=202c284bc9	corrected: Pull out the constant weight denominator, which the source already forces to be nonzero, then split the numerator.
+=320c394878	corrected: Pull the stationary quadratic reciprocal out of the unchanged input.
+=380520d538	corrected: Pull the surviving coefficient outside the unchanged integral input.
+=0f77eeef3b	corrected: Raise the binomial order by parts without evaluating the quadratic at the binomial root.
+=aa236ffe18	corrected: Raise the homogeneous quadratic weight order; the source guarantees the new x divisor is nonzero.
+=b1b5a9180c	corrected: Raise the quadratic weight order without dividing by the quartic resultant.
+=2a92b00b52	corrected: Remove the quadratic denominator where it is constant or divides the quartic.
+=f78de773d5	refutation: A stationary binomial is allowed by the written selectors; the regular source does not prevent a zero divisor in the result.
+=ee6e9c0c29	refutation: At d = 0 and all other coefficients equal to one, the written result has no value on a neighborhood where the unchanged source is regular, over both fields.
+=12c518707f	refutation: The written result contains a reciprocal whose divisor vanishes despite the source being defined on a neighborhood.
+=05237fa194	result: Restore the printed polynomial and negative integral order tests; the literal divisor can vanish on this range.
+=8dbc8b2340	result: Restore the written polynomial and negative integral order selectors without the added degree-definedness test.
+=4044f60680	result: The printed elliptic Pi has no value at parameter one and amplitude beyond pi/2, on a regular source.
+=8fd2d3496f	strengthened: Record the literal parameter tests without the chart’s additional scale guards.
+=94572b170e	strengthened: The written degree balance supplies the leading coefficient’s definedness; retain the separate power and branch requirements.
+=26b2bc9ca7	strengthened: Use only the written parameter tests, with the source, residuals and result unchanged.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -27061,11 +27082,11 @@ integration.rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingAsPrinted
 integration.rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted	refutation: At x = 1, u = 3+x, v = -3-x, and m = 1/2, the regular source uses u = 4, but the written residual half power has base v = -4.
 integration.rubi01_02_03_04Rule111XPowerTimesTwoBinomialPowersRewritingAsPrinted	=92d21e5d84
 integration.rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingAsPrinted	=92d21e5d84
-integration.rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsPrinted	refutation: With a = -1, b = 2, c = 3, m = 6, p = -2, and all other parameters one, the source at x = 2 is regular but the coefficient divides by zero.
-integration.rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisor	corrected: The nonzero scalar divisor is the only independent hypothesis of the literal expansion. Definedness of the source supplies the other bases and both shifts of order are integral.	range: the statement has NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0] in place of RUBI's tests (NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; LtQ[p, -1]; GtQ[m, 0]) and of the nonzero parameters of its pattern. The published order and discriminant tests select the expansion but are not needed for the identity.	added: c d^2 - b d e + a e^2 ≠ 0, RUBI's rule can have no value without it	range over ℝ: sufficient; not known to be necessary. The source domain supplies the other bases, and shifting the orders by integers adds no branch restriction.	range over ℂ: sufficient; not known to be necessary. The source domain supplies the other bases, and shifting the orders by integers adds no branch restriction.
-integration.rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted	=3d9b3d6be8
-integration.rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted	=3d9b3d6be8
-integration.rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted	=3d9b3d6be8
+integration.rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsPrinted	refutation: With a = -1, b = 2, c = 3, m = 6, p = -2, and all other parameters one, the source at x = 2 is regular but the coefficient divides by zero.	=12c518707f
+integration.rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisor	strengthened: The nonzero scalar divisor is the only independent hypothesis of the literal expansion. Definedness of the source supplies the other bases and both shifts of order are integral.	range: the statement has NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0] in place of RUBI's tests (NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; LtQ[p, -1]; GtQ[m, 0]) and of the nonzero parameters of its pattern. The published order and discriminant tests select the expansion but are not needed for the identity.	added: c d^2 - b d e + a e^2 ≠ 0, RUBI's rule can have no value without it	range over ℝ: sufficient; not known to be necessary. The source domain supplies the other bases, and shifting the orders by integers adds no branch restriction.	range over ℂ: sufficient; not known to be necessary. The source domain supplies the other bases, and shifting the orders by integers adds no branch restriction.
+integration.rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted	=3d9b3d6be8	=12c518707f
+integration.rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted	=3d9b3d6be8	=12c518707f
+integration.rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted	=3d9b3d6be8	=12c518707f
 integration.rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted	refutation: At e = 0, m = 4, q = -2 and all other parameters one, x = 1 is a regular source point, but the result divides by a positive power of e. Separately, a = -1, c = d = e = 1 and x = 2 expose the zero-evaluation convention for a positive integral power with all scalar divisors nonzero.
 integration.rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted	refutation: At e = 0, m = -2, q = -2 and all other parameters one, x = 1 is a regular source point, but the result divides by a positive power of e. Separately, a = -1, c = d = e = 1 and x = 2 expose the zero-evaluation convention for a positive integral power with all scalar divisors nonzero.
 integration.rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtCommonRoot	=3e17a0f1c8
@@ -27178,3 +27199,74 @@ integration.rubi06_07_07Rule021ExpTimesSechPowerClosedFormOnReflectedHypergeomet
 integration.rubi06_07_07Rule022ExpTimesCschPowerClosedFormByRationalSubstitution	corrected: At integral transformed order, use the same rational exponential coordinate as for the weighted sech rule, with the denominator retaining the original csch pole. This does not evaluate a hypergeometric head.
 integration.rubi06_07_07Rule022ExpTimesCschPowerClosedFormByRationalSubstitutionWithConstantWeight	degenerate: The real exponential coordinate gives a rational residual while retaining the fixed weight and the original csch pole. No logarithm of the weight base is needed.
 integration.rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithReciprocalArctanh	For complex piecewise affine functions with nonzero cross-difference, use the reciprocal arctanh argument on its slit. Together the two arguments cover the written source.
+integration.rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAsPrinted	=f78de773d5
+integration.rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAsPrinted	=f78de773d5
+integration.rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAsPrinted	=f78de773d5
+integration.rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAsPrinted	=f78de773d5
+integration.rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionByPartsWithoutRootEvaluation	=0f77eeef3b
+integration.rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed	=9446a7a9a6
+integration.rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionByPartsWithoutRootEvaluation	=0f77eeef3b
+integration.rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed	=9446a7a9a6
+integration.rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionByPartsWithoutRootEvaluation	=0f77eeef3b
+integration.rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed	=9446a7a9a6
+integration.rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionByPartsWithoutRootEvaluation	=0f77eeef3b
+integration.rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed	=9446a7a9a6
+integration.rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten	=12c518707f
+integration.rubi01_02_02_04Version4_16Rule055XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsPrinted	=12c518707f
+integration.rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten	=12c518707f
+integration.rubi01_02_02_04Version4_16Rule058XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted	=12c518707f
+integration.rubi01_02_02_04Version4_16Rule057XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsPrinted	=12c518707f
+integration.rubi01_02_02_04Version4_16Rule056XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted	=12c518707f
+integration.rubi01_02_02_04Version4_16Rule055XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtZeroDenominatorIntercept	=380520d538
+integration.rubi01_02_02_04Version4_16Rule056XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtZeroDenominatorIntercept	=380520d538
+integration.rubi01_02_02_04Version4_16Rule057XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtZeroDenominatorIntercept	=380520d538
+integration.rubi01_02_02_04Version4_16Rule057XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantDenominator	=380520d538
+integration.rubi01_02_02_04Version4_16Rule058XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtZeroDenominatorIntercept	=380520d538
+integration.rubi01_02_02_04Version4_16Rule058XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantDenominator	=380520d538
+integration.rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionWithWrittenTestsAndResultant	strengthened: The literal reciprocal requires a nonzero resultant.
+integration.rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor	=2a92b00b52
+integration.rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor	=2a92b00b52
+integration.rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor	=2a92b00b52
+integration.rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor	=2a92b00b52
+integration.rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor	=9c4f49333d
+integration.rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor	=320c394878
+integration.rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor	=9c4f49333d
+integration.rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor	=320c394878
+integration.rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor	=9c4f49333d
+integration.rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor	=320c394878
+integration.rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor	=9c4f49333d
+integration.rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor	=320c394878
+integration.rubi01_02_02_07UnreleasedRule031QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormByRationalWeightDivision	=8cb61553b5
+integration.rubi01_02_02_07UnreleasedRule031QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormByConstantWeightSplit	=202c284bc9
+integration.rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormByRationalWeightDivision	=8cb61553b5
+integration.rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormByConstantWeightSplit	=202c284bc9
+integration.rubi01_02_02_07UnreleasedRule031QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted	=8fd2d3496f	=ee6e9c0c29
+integration.rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormAsPrinted	=8fd2d3496f	=ee6e9c0c29
+integration.rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansionAsPrinted	=26b2bc9ca7	complex-domain: The positive written product makes c nonzero; the constant principal square root then has a value without an added test.
+integration.rubi01_02_02_03Rule014QuadraticBinomialOverQuarticBinomialExpansionAsPrinted	=26b2bc9ca7	complex-domain: The positive written product makes e nonzero; if c vanishes, the whole source denominator vanishes by the proportionality test.
+integration.rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstitutionAsPrinted	=8dbc8b2340
+integration.rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstitutionByReciprocalWithoutDegree	=a48f9ebb91
+integration.rubi01_02_03_06Rule017XPowerTimesPolynomialTimesTrinomialPowerSubstitutionAsPrinted	=8dbc8b2340
+integration.rubi01_02_03_06Rule017XPowerTimesPolynomialTimesTrinomialPowerSubstitutionByReciprocalWithoutDegree	=a48f9ebb91
+integration.rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance	=94572b170e
+integration.rubi01_02_03_05Rule013PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance	=94572b170e
+integration.rubi01_02_03_05Rule014PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance	=94572b170e
+integration.rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReductionRaiseWeightAtZeroIntercept	=aa236ffe18
+integration.rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReductionRaiseWeightWithoutResultant	=b1b5a9180c
+integration.rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReductionAsPrinted	=05237fa194
+integration.rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReductionRaiseWeightAtZeroIntercept	=aa236ffe18
+integration.rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReductionRaiseWeightWithoutResultant	=b1b5a9180c
+integration.rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReductionAsPrinted	=05237fa194
+integration.rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted	=4044f60680
+integration.rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormByRationalWeightDivision	=12ccb6dcf9
+integration.rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted	=4044f60680
+integration.rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormByRationalWeightDivision	=12ccb6dcf9
+integration.rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted	result: The literal result has no value at a zero second resultant on a regular source.
+integration.rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor	corrected: Cancel the common affine factor of the quadratic denominator, shifting the power at its original base.
+integration.rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor	corrected: Pull the unchanged power of the stationary second affine factor out of the integral.
+integration.rubi01_02_01_03Rule043TwoLinearsTimesQuadraticPowerClosedFormAsPrinted	result: The printed order divisor can vanish at a regular source despite the written balance.
+integration.rubi01_02_01_03Rule043TwoLinearsTimesQuadraticPowerClosedFormAtQuadraticDegree	corrected: Divide the polynomial weight by the quadratic radicand and retain a linear remainder.
+integration.rubi01_02_01_03Rule043TwoLinearsTimesQuadraticPowerClosedFormAtAffineDegree	corrected: Express both weights in the affine radicand and raise its order by integers.
+integration.rubi01_02_01_03Rule043TwoLinearsTimesQuadraticPowerClosedFormAtConstantDegree	corrected: Extract the unchanged constant radicand power from the source.
+integration.rubi01_02_01_03Rule013TwoLinearPowersTimesQuadraticPowerReductionByIntegratingFirstPower	corrected: Integrate the first affine power by parts without dividing by the determinant of the two affine factors.
+integration.rubi01_02_01_03Rule013TwoLinearPowersTimesQuadraticPowerReductionAtStationaryFirstPower	corrected: Remove the unchanged power of the stationary first affine factor from the integral.
