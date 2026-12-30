@@ -351,7 +351,7 @@ noncomputable def rubiExtension03_04SplitReciprocalPole : CalculusRule where
 /-- Registered meanings of the heads in this rule. -/
 noncomputable def rubiExtension03_04SplitReciprocalPole.heads : List OSR.HeadSemantics := []
 
-/-- The circular even base with opposite imaginary phases. -/
+/-- The circular even base with opposite imaginary phases; no real: nums1#i has no real meaning. -/
 noncomputable def rubiExtension03_04CircularArcsinhPair : CalculusRule where
   id := "integration.rubiExtension03_04CircularArcsinhPair"
   shape := .antideriv
@@ -362,13 +362,13 @@ noncomputable def rubiExtension03_04CircularArcsinhPair : CalculusRule where
   independent := ["a", "b", "c", "u", "v", "p", "f", "g"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "u") (.var "g")) (.app2 .mul (.int (-1)) (.app2 .mul (.var "v") (.var "f")))) (.int 0), .gt (.var "f") (.int 0), .gt (.int 0) (.var "g"), .ne (.var "b") (.int 0), .ne (.var "c") (.int 0), .ne (.var "v") (.int 0), .ne (.var "p") (.int 0)]
   priority := 20
-  description := "The circular even base with opposite imaginary phases"
+  description := "The circular even base with opposite imaginary phases; no real: nums1#i has no real meaning"
   provenance := { method := .derived, sources := [] }
 
 /-- Registered meanings of the heads in this rule. -/
 noncomputable def rubiExtension03_04CircularArcsinhPair.heads : List OSR.HeadSemantics := [OSR.Heads.imaginaryUnit, OSR.Heads.polyLog]
 
-/-- The exterior reciprocal base with opposite imaginary roots. -/
+/-- The exterior reciprocal base with opposite imaginary roots; no real: nums1#i has no real meaning. -/
 noncomputable def rubiExtension03_04ExteriorArctanhPair : CalculusRule where
   id := "integration.rubiExtension03_04ExteriorArctanhPair"
   shape := .antideriv
@@ -379,13 +379,13 @@ noncomputable def rubiExtension03_04ExteriorArctanhPair : CalculusRule where
   independent := ["a", "b", "c", "u", "v", "p", "f", "g"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "u") (.var "g")) (.app2 .mul (.int (-1)) (.app2 .mul (.var "v") (.var "f")))) (.int 0), .gt (.int 0) (.var "f"), .ne (.var "b") (.int 0), .ne (.var "c") (.int 0), .ne (.var "v") (.int 0), .ne (.var "p") (.int 0), .ne (.var "g") (.int 0)]
   priority := 21
-  description := "The exterior reciprocal base with opposite imaginary roots"
+  description := "The exterior reciprocal base with opposite imaginary roots; no real: nums1#i has no real meaning"
   provenance := { method := .derived, sources := [] }
 
 /-- Registered meanings of the heads in this rule. -/
 noncomputable def rubiExtension03_04ExteriorArctanhPair.heads : List OSR.HeadSemantics := [OSR.Heads.imaginaryUnit, OSR.Heads.polyLog]
 
-/-- An affine simple pole and a conjugate pair of logarithmic roots. -/
+/-- An affine simple pole and a conjugate pair of logarithmic roots; no real: nums1#i has no real meaning. -/
 noncomputable def rubiExtension03_04SimplePoleConjugateRoots : CalculusRule where
   id := "integration.rubiExtension03_04SimplePoleConjugateRoots"
   shape := .antideriv
@@ -396,7 +396,7 @@ noncomputable def rubiExtension03_04SimplePoleConjugateRoots : CalculusRule wher
   independent := ["a", "b", "c", "f", "g", "p", "e", "h"]
   conditions := [.ne (.app2 .mul (.var "g") (.var "h")) (.int 0), .gt (.app2 .mul (.var "f") (.pow (.var "g") (.int (-1)))) (.int 0), .ne (.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.app2 .mul (.var "e") (.pow (.var "h") (.int (-1)))) (.int 2)))) (.int 0), .ne (.var "b") (.int 0), .ne (.var "c") (.int 0), .ne (.var "g") (.int 0), .ne (.var "p") (.int 0), .ne (.var "h") (.int 0)]
   priority := 22
-  description := "An affine simple pole and a conjugate pair of logarithmic roots"
+  description := "An affine simple pole and a conjugate pair of logarithmic roots; no real: nums1#i has no real meaning"
   provenance := { method := .derived, sources := [] }
 
 /-- Registered meanings of the heads in this rule. -/

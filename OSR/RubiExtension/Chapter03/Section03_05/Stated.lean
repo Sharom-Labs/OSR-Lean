@@ -9,7 +9,7 @@ namespace OSR.RubiExtension.Logarithms
 
 open OSR.Calculus
 
-/-- Unweighted affine Tan logarithm. -/
+/-- Unweighted affine Tan logarithm; no real: nums1#i has no real meaning. -/
 noncomputable def rubiExtension03_05TanLogExponentialBase : CalculusRule where
   id := "integration.rubiExtension03_05TanLogExponentialBase"
   shape := .antideriv
@@ -20,13 +20,13 @@ noncomputable def rubiExtension03_05TanLogExponentialBase : CalculusRule where
   independent := ["a", "b", "c", "d"]
   conditions := [.ne (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.head ⟨"nums1", "i"⟩ (.args []))))) (.int 0), .ne (.var "a") (.int 0), .ne (.var "b") (.int 0), .ne (.var "d") (.int 0)]
   priority := 0
-  description := "Unweighted affine Tan logarithm"
+  description := "Unweighted affine Tan logarithm; no real: nums1#i has no real meaning"
   provenance := { method := .derived, sources := [] }
 
 /-- Registered meanings of the heads in this rule. -/
 noncomputable def rubiExtension03_05TanLogExponentialBase.heads : List OSR.HeadSemantics := [OSR.Heads.imaginaryUnit, OSR.Heads.polyLog]
 
-/-- Positive affine power times an affine Tan logarithm. -/
+/-- Positive affine power times an affine Tan logarithm; no real: nums1#i has no real meaning. -/
 noncomputable def rubiExtension03_05TanLogExponentialWeight : CalculusRule where
   id := "integration.rubiExtension03_05TanLogExponentialWeight"
   shape := .antiderivRec
@@ -37,13 +37,13 @@ noncomputable def rubiExtension03_05TanLogExponentialWeight : CalculusRule where
   independent := ["e", "f", "m", "a", "b", "c", "d"]
   conditions := [.int (.var "m"), .gt (.var "m") (.int 0), .ne (.app2 .mul (.var "f") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.head ⟨"nums1", "i"⟩ (.args []))))) (.int 0), .ne (.var "f") (.int 0), .ne (.var "b") (.int 0), .ne (.var "d") (.int 0)]
   priority := 1
-  description := "Positive affine power times an affine Tan logarithm"
+  description := "Positive affine power times an affine Tan logarithm; no real: nums1#i has no real meaning"
   provenance := { method := .derived, sources := [] }
 
 /-- Registered meanings of the heads in this rule. -/
 noncomputable def rubiExtension03_05TanLogExponentialWeight.heads : List OSR.HeadSemantics := [OSR.Heads.imaginaryUnit]
 
-/-- Unweighted affine Cot logarithm. -/
+/-- Unweighted affine Cot logarithm; no real: nums1#i has no real meaning. -/
 noncomputable def rubiExtension03_05CotLogExponentialBase : CalculusRule where
   id := "integration.rubiExtension03_05CotLogExponentialBase"
   shape := .antideriv
@@ -54,13 +54,13 @@ noncomputable def rubiExtension03_05CotLogExponentialBase : CalculusRule where
   independent := ["a", "b", "c", "d"]
   conditions := [.ne (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.app2 .mul (.var "b") (.head ⟨"nums1", "i"⟩ (.args [])))))) (.int 0), .ne (.var "a") (.int 0), .ne (.var "b") (.int 0), .ne (.var "d") (.int 0)]
   priority := 2
-  description := "Unweighted affine Cot logarithm"
+  description := "Unweighted affine Cot logarithm; no real: nums1#i has no real meaning"
   provenance := { method := .derived, sources := [] }
 
 /-- Registered meanings of the heads in this rule. -/
 noncomputable def rubiExtension03_05CotLogExponentialBase.heads : List OSR.HeadSemantics := [OSR.Heads.imaginaryUnit, OSR.Heads.polyLog]
 
-/-- Positive affine power times an affine Cot logarithm. -/
+/-- Positive affine power times an affine Cot logarithm; no real: nums1#i has no real meaning. -/
 noncomputable def rubiExtension03_05CotLogExponentialWeight : CalculusRule where
   id := "integration.rubiExtension03_05CotLogExponentialWeight"
   shape := .antiderivRec
@@ -71,7 +71,7 @@ noncomputable def rubiExtension03_05CotLogExponentialWeight : CalculusRule where
   independent := ["e", "f", "m", "a", "b", "c", "d"]
   conditions := [.int (.var "m"), .gt (.var "m") (.int 0), .ne (.app2 .mul (.var "f") (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.app2 .mul (.var "b") (.head ⟨"nums1", "i"⟩ (.args [])))))) (.int 0), .ne (.var "f") (.int 0), .ne (.var "b") (.int 0), .ne (.var "d") (.int 0)]
   priority := 3
-  description := "Positive affine power times an affine Cot logarithm"
+  description := "Positive affine power times an affine Cot logarithm; no real: nums1#i has no real meaning"
   provenance := { method := .derived, sources := [] }
 
 /-- Registered meanings of the heads in this rule. -/
