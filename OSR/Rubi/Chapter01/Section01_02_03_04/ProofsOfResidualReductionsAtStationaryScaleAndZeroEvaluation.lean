@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_03_04.RefutationsOfFourWrittenResidualConstantRules
+public import OSR.Rubi.Stated.Common
 import Mathlib.Tactic.TypeStar
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionTwoIntegrals
@@ -149,7 +150,8 @@ open OSR.Calculus ResidualReductionsAtStationaryScaleAndZeroEvaluation
 def rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial : CalculusRule :=
   {stationary false true with
     conditions := (stationary false true).conditions
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:15" }
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:15"
+    provenance := OSR.Rubi.Stated.Common.releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#15" }
 
 theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial_holds_real :
     rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial.HoldsForAllExponents .real :=
@@ -163,7 +165,8 @@ theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReducti
 def rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtZeroEvaluation : CalculusRule :=
   {zeroEvaluation false true with
     conditions := (zeroEvaluation false true).conditions
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:15" }
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:15"
+    provenance := OSR.Rubi.Stated.Common.releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#15" }
 
 theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtZeroEvaluation_holds_real :
     rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtZeroEvaluation.HoldsForAllExponents .real :=
@@ -177,7 +180,8 @@ theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReducti
 def rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial : CalculusRule :=
   {stationary false false with
     conditions := (stationary false false).conditions
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:16" }
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:16"
+    provenance := OSR.Rubi.Stated.Common.releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#16" }
 
 theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial_holds_real :
     rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial.HoldsForAllExponents .real :=
@@ -191,7 +195,8 @@ theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryB
 def rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtZeroEvaluation : CalculusRule :=
   {zeroEvaluation false false with
     conditions := (zeroEvaluation false false).conditions
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:16" }
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:16"
+    provenance := OSR.Rubi.Stated.Common.releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#16" }
 
 theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtZeroEvaluation_holds_real :
     rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtZeroEvaluation.HoldsForAllExponents .real :=
@@ -205,7 +210,8 @@ theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtZeroEvaluat
 def rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial : CalculusRule :=
   {stationary true true with
     conditions := (stationary true true).conditions
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:17" }
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:17"
+    provenance := OSR.Rubi.Stated.Common.releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#17" }
 
 theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial_holds_real :
     rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial.HoldsForAllExponents .real :=
@@ -219,7 +225,8 @@ theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReducti
 def rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtZeroEvaluation : CalculusRule :=
   {zeroEvaluation true true with
     conditions := (zeroEvaluation true true).conditions
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:17" }
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:17"
+    provenance := OSR.Rubi.Stated.Common.releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#17" }
 
 theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtZeroEvaluation_holds_real :
     rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtZeroEvaluation.HoldsForAllExponents .real :=
@@ -233,7 +240,8 @@ theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReducti
 def rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial : CalculusRule :=
   {stationary true false with
     conditions := (stationary true false).conditions
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:18" }
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:18"
+    provenance := OSR.Rubi.Stated.Common.releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#18" }
 
 theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial_holds_real :
     rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial.HoldsForAllExponents .real :=
@@ -247,7 +255,8 @@ theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryB
 def rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtZeroEvaluation : CalculusRule :=
   {zeroEvaluation true false with
     conditions := (zeroEvaluation true false).conditions
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:18" }
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:18"
+    provenance := OSR.Rubi.Stated.Common.releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#18" }
 
 theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtZeroEvaluation_holds_real :
     rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtZeroEvaluation.HoldsForAllExponents .real :=
