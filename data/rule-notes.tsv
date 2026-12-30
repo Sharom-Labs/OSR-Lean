@@ -7220,60 +7220,6 @@
 =7219	refutation: With a=c=d=e=1 and b=2, the written result has a zero coefficient divisor even at x=0 where the source is regular.
 =7220	result: The centered quadratic doubles the logarithmic derivative of the affine factor. Keep both powers on their original sheets while replacing the singular result.
 =7221	added: b e - 2 c d = 0, RUBI's rule can fail without it
-=7222	strengthened: The substitution y = 1/x absorbs the inverse square of x in the Jacobian. The domain of the source already implies f x is nonzero, and no matching equation is needed on this exponent chart.
-=7223	strengthened: An identically zero radicand in the matched product gives the zero primitive on the source domain.
-=7224	range: restore the release selection tests without changing the integrand, the result, or the residual. A repeated quadratic leaves the source regular but makes the written residual undefined.
-=7225	range: restore the release selection tests without changing the integrand, the result, or the residual. The source is regular but the cosine integral in the written result has a negative real argument.
-=7226	strengthened: The absolute value removes the sign restriction on a/b whenever the source divisor is nonzero. The original nonzero b and d tests and the source exclusions are unchanged.
-=84d54c71cc	range: Restore the release coefficient balance without changing the integrand, result, or residual. An everywhere-defined stationary source can map to a target that lacks a neighborhood.
-=1f15ba284a	range: The release selection tests do not require a target neighborhood. The stationary source is defined everywhere but the written residual is not defined near its image.
-=f4317885bb	range: the statement has DefinedNearQ[u[x], Add[Multiply[f[x], g[x]], Multiply[0, Multiply[u[Multiply[f[x], g[x]]], Add[Multiply[Multiply[a, D[f[x], x]], g[x]], Multiply[Multiply[a, f[x]], D[g[x], x]]]]]]]
-=1121429458	strengthened: The target integrand only needs a full neighborhood at each image of a source neighborhood. Adding zero times the written source to the substitution restricts its domain without changing its value.
-=16156955e8	range: The printed degree equality makes the denominator polynomial have positive degree. Its leading coefficient is nonzero, and both leading coefficients exist. The three separate guards are not needed. Keep all original selectors.
-=58f784ad6f	range: Keep the printed tests. The source is regular at a = c = x = 1, b = 0 and d = −1, but the written result divides by a zero scale.
-=ffb1987124	range: The printed degree bound implies positive polynomial degree; the leading coefficient is nonzero and the preceding coefficient index is a natural number. The shift exists. The remaining selectors only control when Rubi chooses this substitution.
-=a130dc1495	range: The conditions already require a and b to be nonzero by the pattern. The constant complex square root of their quotient is defined and nonzero.
-=e4a0f8c0fa	range: A nonzero square root at the source forces d > 0 because its radicand is d (1 + c² x²). No test of Log[d] is needed. The printed Not[GtQ[d, 0]] is a rule-selection test; on that selected real slice the source is empty.
-=40dc70b848	range: The written noninteger and integer-order selectors imply half-integer q. Definedness of the real power in the source then forces a positive quadratic base; real arctanh forces 1 − c²x² > 0. Hence d > 0 without a logarithm test. The printed selector excluding positive d has no real source.
-=ae8a28282d	range: The quadratic is d times a nonnegative factor: 1 + c² x² is positive. A defined real power of that quadratic either has integer exponent or forces d > 0. No separate scale test is needed. The printed half-integer selector with Not[GtQ[d, 0]] has no real source.
-=62ba856332	range: The quadratic is d times a nonnegative factor: 1 − c² x² is nonnegative on the real inverse-sine or inverse-cosine domain. A defined real power of that quadratic either has integer exponent or forces d > 0. No separate scale test is needed. The printed half-integer selector with Not[GtQ[d, 0]] has no real source.
-=0fd0b1911a	range: The printed reduction divides by f(m+1) on the regular source at m = −1.
-=7c8ecca37b	range: The residual and the outer coefficient divide by the second determinant, which may vanish on a regular source.
-=4261fe4364	range: A phase shift of π passes the selectors but makes the cosecant coefficient undefined.
-=0b5db30c29	range: The printed substitution can divide by zero identically although the source is regular.
-=6b97719b61	range: The printed result divides by zero at zero curvature, even though the source is regular.
-=600818c253	range: At zero slope the written result divides by zero on a regular source.
-=83447b6d32	range: The printed denominator vanishes when m + n + 2 is zero, even on a regular source neighborhood.
-=d65530fb8c	range: Among integer orders satisfying the published selectors, m + n = 1 makes a written divisor zero at ordinary source points.
-=4fca3729af	range: Among integer orders satisfying the published selectors, m + n = 0 makes a written divisor zero at ordinary source points.
-=4dcc93cb5a	strengthened: The written residual uses the derivative of the inner function. Restrict the differentiability test to points where the printed power weight and the inverse function both have a value; do not change the integrand.
-=ee75a966b7	strengthened: On a nonempty source neighborhood with a=0 the sum in the source is 2*d*x^n. The replacement leaves the integrand unchanged and extracts 1/(2*d) from the reciprocal-monomial residual.
-=ab78682cdb	as printed: keep the original release tests and the written residual, without the added nonzero radicand constant.
-=2c629c8310	strengthened: The original tests are sufficient when the result uses the real logarithm of |x|; reflection covers negative x, without changing the integrand.
-=acfb052440	strengthened: Using the unscaled tangent or cotangent avoids the branch-sensitive extraction of the arbitrary constant f, with the integrand unchanged.
-=3a3ab85634	strengthened: A nonzero square root at the source forces d > 0 because its radicand is d (1 + c² x²). No test of Log[d] is needed. The printed Not[GtQ[d, 0]] is a rule-selection test; on that selected real slice the source is empty.
-=6da363aff9	strengthened: A rational half-angle substitution replaces the sine without affecting either powered base or dividing by the exponent sum.
-=06d83c85a1	strengthened: At m = −1, separate the simple pole with the constant numerator at x = 0. Subtract that constant from the exponential-trigonometric numerator of the other residual. Both residuals have a value on the whole original source.
-=1ee601bcc0	strengthened: At zero curvature or slope the source is constant, so multiply it by x.
-=4595dc929e	strengthened: At zero slope the source is constant. Its primitive is x times the same source on the existing domain.
-=007a6026d9	strengthened: At zero slope, multiply the constant source by x on its existing domain.
-=9d55f4b173	strengthened: For a constant source, multiply it by x, without extending its domain.
-=388aec5642	strengthened: For negative c b, negate the Fresnel phase scale and reverse the sine-integral contribution. This preserves the integrand and needs only the isolated exclusion x = 0 from the nonconstant half-angle chart.
-=eb2368b305	strengthened: For negative real curvature use its opposite under the Fresnel square root and the corresponding sine or cosine parity.
-=2f3bc6a8a6	strengthened: Normalize the residual radicand by |d|, a positive constant; extract 1/sqrt(|d|). The source domain is unchanged.
-=764637f008	strengthened: The exponential identity preserves the reciprocal trigonometric base exactly, before raising it to the original exponent. No hypergeometric parameter or additional cut is needed.
-=1a234bb8d4	strengthened: The printed degree bound implies positive polynomial degree; the leading coefficient is nonzero and the preceding coefficient index is a natural number. The shift exists. The remaining selectors only control when Rubi chooses this substitution. RUBI requires the degree to exceed two.
-=e41e21e8dc	strengthened: The quadratic is d times a nonnegative factor: 1 + c² x² is positive. A defined real power of that quadratic either has integer exponent or forces d > 0. No separate scale test is needed. The printed half-integer selector with Not[GtQ[d, 0]] has no real source.
-=9df0995b55	strengthened: The quadratic is d times a nonnegative factor: 1 − c² x² is nonnegative on the real inverse-sine or inverse-cosine domain. A defined real power of that quadratic either has integer exponent or forces d > 0. No separate scale test is needed. The printed half-integer selector with Not[GtQ[d, 0]] has no real source.
-=afbe4948fe	strengthened: The sine half-angle coordinate leaves both power bases intact and is regular wherever cosecant has a value.
-=6b5f4e9b44	strengthened: The tangent Jacobian preserves both powered bases and does not divide by the exponent sum.
-=d578d47d14	strengthened: The written noninteger and integer-order selectors imply half-integer q. Definedness of the real power in the source then forces a positive quadratic base; real arctanh forces 1 − c²x² > 0. Hence d > 0 without a logarithm test. The printed selector excluding positive d has no real source.
-=503818c1db	strengthened: Use a rational half-angle coordinate, keeping the original square-root base grouped. Only isolated zeros of cosine are excluded.
-=f6570ddfde	strengthened: Use a signed cube root in the residual and coefficient; the written fractional power has no real value for b/a < 0.
-=9c35f3c311	strengthened: Use the reciprocal of the common affine denominator as the substitution when the second determinant vanishes.
-=b441c4d630	strengthened: When either scale vanishes, multiply the constant integrand by x. Keep the same integrand and its existing domain.
-=16efa3c474	strengthened: Where the sine of the phase difference vanishes, reduce the product to one squared reciprocal times its signed cosine coefficient.
-=c45fb65acf	range: the statement has NeQ[d, 0] and NeQ[f, 0] in place of the nonzero parameters of its pattern. A nonzero complex curvature gives a nonzero principal square root, without a cut or sign test.
 =527a69e241	added: c d^2 - b d e + a e^2 = 0, RUBI's rule can fail without it
 =c2ca04f939	added: d g - e f = 0, RUBI's rule can fail without it
 =2b5622eea0	added: m + 2 p + 1 = 0, RUBI's rule can fail without it
@@ -7333,21 +7279,6 @@
 =524c1804ad	strengthened: When all three affine factors have the same root, raise the first order and keep the powers on their original branches.
 =e98c9ae80e	strengthened: When both affine roots divide the quadratic, raise the first affine power and lower the second in a one-residual recurrence. The powers keep their original branches.
 =1b0a19cd31	strengthened: When both affine roots divide the quadratic, shift the second affine power by one to obtain the primitive. The powers keep their original branches.
-=1ce719b221	range: The written residual contains x^m, which has no real value at e=x=-1 and m=1/2 although the source is defined near x=-1.
-=eda0761e26	strengthened: The two printed nonzero differences of squares force both endpoint sums to be nonzero. Over ℂ the principal square root of the resulting nonzero ratio exists and is nonzero.
-=8770ae9e27	refutation: The release has only independence tests. At d=0 and the other coefficients equal to one there are regular complex source points, but the written logarithm uses the reciprocal of c d.
-=02ada794d0	strengthened: The discriminant is constant in the integration variable. Its principal square root exists over the complexes even when it is zero or on the cut. The two written divisors still require nonzero d and e.
-=0f79a7a5a9	refutation: The regular source at F=1 has a zero logarithm and hence a zero written divisor.
-=6312e4a404	refutation: With G=H=1 and F=2 the exterior exponential rate is zero, but the integrand is regular near x=0. Inverting the written exterior rate gives no value.
-=11ca37c357	refutation: At x=0 both source weights have positive bases but the written Möbius coordinate is −1. Its residual power of order 1/2 has no real value.
-=f5db75c323	complex: The constant square root may take its principal value anywhere. The varying quadratic radicand must still have values on the source neighborhood.
-=33e882579e	strengthened: for each constant under a root, or under a power whose exponent need not be an integer, in the integrand or in a condition, there is a condition that it is off the cut (-∞, 0]; for a root it may also be 0, and for a power the exponent may also be an integer. Over ℂ the root and the power have their principal value on the cut too, and the parent formula now also handles principal square roots there.
-=545b84ba06	refutation: With a=i, b=e=1−i, c=0, n=p=1, and the signed slope d from the release test, the source has values near x=1. The written prefactor explicitly inverts 1+a²=0.
-=85eaea4ae6	refutation: With a=0, b=d=1, and c=πi the printed determinant is nonzero, but the result divides by sinh(πi)=0. The source is regular near x=1.
-=81c9926058	refutation: At x=2 the regular source has positive powered bases. The normalized residual has negative base −3 under a square root or order 1/2.
-=3b0e266eb8	corrected: The residual combines the two square roots into one quadratic root without dividing by the intercept product. The outer factor is removed.
-=93cf69d0a6	strengthened: The balance test is the only condition; the converted parent’s nonzero parameter and order selectors are not needed.
-=dcf2227521	range: At a = −1, b = −2, c = −π/2, d = 1 and x = 0, the source radicand is 1 but the original residual radicand is −1/3.
 =9da31a2170	audit: The release pattern already forces the degree to be defined.
 =d8c2993048	complex: The constant principal fourth root is defined since the matched coefficients are nonzero. No added square-root condition is needed.
 =e3cf879c7d	domain: The written nonintegrality of p and integrality of m + p imply that m + 2 p + 1 is nonzero.
@@ -7375,36 +7306,67 @@
 =33bbb685b7	result: Split the numerator using 1 + x² and 1 − x², retaining the source denominator. This exact real decomposition needs no root of the coefficient ratio and no change to the written selectors.
 =e4c6904508	strengthened: The two affine factors have the same root (their determinant is zero).
 =384200aa9e	strengthened: Use the written source selectors in place of the added restrictions on the original normalization.
-=fc80b27b03	result: the residual integrand has no real value when the positive source radicand is divided by a negative a + b.
-=e60849ac14	corrected: corrects integration.rubi04_01_03_01Rule009TwoPowersOfLinearInSinTimesLinearInSinClosedForm: Use a signed rational half-angle coordinate that can have a pole only at a zero of the first powered base. The printed squared-coefficient test chooses one of the two signs. Neither power is split and the exponent is not a divisor.
-=3a9a6b1861	result: At negative scale the residual introduces a negative radicand at a regular source point satisfying the printed selectors.
-=0df056c1d6	result: Negative affine bases with integral orders pass both printed equalities but have no real square roots in the written result.
-=7ae438f23e	result: The written residual contains a constant Atan2 that is undefined on its logarithmic cut, even though the printed tests and the source are satisfied.
-=6081e6284d	result: For negative scale and irrational weight at a negative source point, the reciprocal residual raises a negative real base to a noninteger power.
-=ec794f771b	result: The written result divides by zero at zero slope on a regular source neighborhood.
-=1710bb4f62	strengthened: the only additional condition is f ≠ 0. The two nonzero isotropic coefficients follow from the printed tests and the source domain.
-=898e8f6a53	result: At d=0 the printed isotropic selector can hold and the source can be regular, but the displayed result divides by d.
-=f30d2f4222	result: The printed selector admits a constant phase with nonzero radicand, but the result divides by the vanishing slope.
-=f3daff42fd	corrected: corrects integration.rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewriting: On the equal-squares locus, the nonzero sum forces the two summands to agree. Double the first summand instead of dividing by their conjugate product.
-=8dcc1ad15e	corrected: corrects integration.rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewriting: On the equal-squares locus, the nonzero sum forces the two summands to agree. Double the first summand instead of dividing by their conjugate product.
-=bd1e85cd1c	corrected: corrects integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewriting: On the equal-squares locus, the nonzero sum forces the two summands to agree. Double the first summand instead of dividing by their conjugate product.
-=8b4e450a7c	result: The selector permits both squared terms to match; the written prefactor raises a zero conjugate divisor to a negative integer.
-=cc147c2c8c	residual: The total argument function u can take value 2 at zero and 3 elsewhere. The arccosh source stays defined near zero but the written derivative residual has no value there.
-=d722ae062a	range: The selector c²=1 admits a=d=−1, b=c=x=1; the written real cosine-integral argument is −1/2 at this interior source point.
+=ab78682cdb	as printed: keep the original release tests and the written residual, without the added nonzero radicand constant.
+=f5db75c323	complex: The constant square root may take its principal value anywhere. The varying quadratic radicand must still have values on the source neighborhood.
+=3b0e266eb8	corrected: The residual combines the two square roots into one quadratic root without dividing by the intercept product. The outer factor is removed.
+=4261fe4364	range: A phase shift of π passes the selectors but makes the cosecant coefficient undefined.
+=4fca3729af	range: Among integer orders satisfying the published selectors, m + n = 0 makes a written divisor zero at ordinary source points.
+=d65530fb8c	range: Among integer orders satisfying the published selectors, m + n = 1 makes a written divisor zero at ordinary source points.
+=600818c253	range: At zero slope the written result divides by zero on a regular source.
+=58f784ad6f	range: Keep the printed tests. The source is regular at a = c = x = 1, b = 0 and d = −1, but the written result divides by a zero scale.
+=84d54c71cc	range: Restore the release coefficient balance without changing the integrand, result, or residual. An everywhere-defined stationary source can map to a target that lacks a neighborhood.
+=a130dc1495	range: The conditions already require a and b to be nonzero by the pattern. The constant complex square root of their quotient is defined and nonzero.
+=16156955e8	range: The printed degree equality makes the denominator polynomial have positive degree. Its leading coefficient is nonzero, and both leading coefficients exist. The three separate guards are not needed. Keep all original selectors.
+=83447b6d32	range: The printed denominator vanishes when m + n + 2 is zero, even on a regular source neighborhood.
+=0fd0b1911a	range: The printed reduction divides by f(m+1) on the regular source at m = −1.
+=6b97719b61	range: The printed result divides by zero at zero curvature, even though the source is regular.
+=0b5db30c29	range: The printed substitution can divide by zero identically although the source is regular.
+=1f15ba284a	range: The release selection tests do not require a target neighborhood. The stationary source is defined everywhere but the written residual is not defined near its image.
+=7c8ecca37b	range: The residual and the outer coefficient divide by the second determinant, which may vanish on a regular source.
+=1ce719b221	range: The written residual contains x^m, which has no real value at e=x=-1 and m=1/2 although the source is defined near x=-1.
+=59bb012035	range: restore the release selection tests without changing the integrand, the result, or the residual. A repeated quadratic leaves the source regular but makes the written residual undefined.
+=bd253d8c18	range: restore the release selection tests without changing the integrand, the result, or the residual. The source is regular but the cosine integral in the written result has a negative real argument.
+=f4317885bb	range: the statement has DefinedNearQ[u[x], Add[Multiply[f[x], g[x]], Multiply[0, Multiply[u[Multiply[f[x], g[x]]], Add[Multiply[Multiply[a, D[f[x], x]], g[x]], Multiply[Multiply[a, f[x]], D[g[x], x]]]]]]]
+=c45fb65acf	range: the statement has NeQ[d, 0] and NeQ[f, 0] in place of the nonzero parameters of its pattern. A nonzero complex curvature gives a nonzero principal square root, without a cut or sign test.
+=11ca37c357	refutation: At x=0 both source weights have positive bases but the written Möbius coordinate is −1. Its residual power of order 1/2 has no real value.
+=81c9926058	refutation: At x=2 the regular source has positive powered bases. The normalized residual has negative base −3 under a square root or order 1/2.
+=0f79a7a5a9	refutation: The regular source at F=1 has a zero logarithm and hence a zero written divisor.
+=8770ae9e27	refutation: The release has only independence tests. At d=0 and the other coefficients equal to one there are regular complex source points, but the written logarithm uses the reciprocal of c d.
+=6312e4a404	refutation: With G=H=1 and F=2 the exterior exponential rate is zero, but the integrand is regular near x=0. Inverting the written exterior rate gives no value.
+=85eaea4ae6	refutation: With a=0, b=d=1, and c=πi the printed determinant is nonzero, but the result divides by sinh(πi)=0. The source is regular near x=1.
+=545b84ba06	refutation: With a=i, b=e=1−i, c=0, n=p=1, and the signed slope d from the release test, the source has values near x=1. The written prefactor explicitly inverts 1+a²=0.
+=3a3ab85634	strengthened: A nonzero square root at the source forces d > 0 because its radicand is d (1 + c² x²). No test of Log[d] is needed. The printed Not[GtQ[d, 0]] is a rule-selection test; on that selected real slice the source is empty.
+=93cf69d0a6	strengthened: The balance test is the only condition; the converted parent’s nonzero parameter and order selectors are not needed.
+=02ada794d0	strengthened: The discriminant is constant in the integration variable. Its principal square root exists over the complexes even when it is zero or on the cut. The two written divisors still require nonzero d and e.
+=1a234bb8d4	strengthened: The printed degree bound implies positive polynomial degree; the leading coefficient is nonzero and the preceding coefficient index is a natural number. The shift exists. The remaining selectors only control when Rubi chooses this substitution. RUBI requires the degree to exceed two.
+=e41e21e8dc	strengthened: The quadratic is d times a nonnegative factor: 1 + c² x² is positive. A defined real power of that quadratic either has integer exponent or forces d > 0. No separate scale test is needed. The printed half-integer selector with Not[GtQ[d, 0]] has no real source.
+=9df0995b55	strengthened: The quadratic is d times a nonnegative factor: 1 − c² x² is nonnegative on the real inverse-sine or inverse-cosine domain. A defined real power of that quadratic either has integer exponent or forces d > 0. No separate scale test is needed. The printed half-integer selector with Not[GtQ[d, 0]] has no real source.
+=1121429458	strengthened: The target integrand only needs a full neighborhood at each image of a source neighborhood. Adding zero times the written source to the substitution restricts its domain without changing its value.
+=eda0761e26	strengthened: The two printed nonzero differences of squares force both endpoint sums to be nonzero. Over ℂ the principal square root of the resulting nonzero ratio exists and is nonzero.
+=d578d47d14	strengthened: The written noninteger and integer-order selectors imply half-integer q. Definedness of the real power in the source then forces a positive quadratic base; real arctanh forces 1 − c²x² > 0. Hence d > 0 without a logarithm test. The printed selector excluding positive d has no real source.
+=4dcc93cb5a	strengthened: The written residual uses the derivative of the inner function. Restrict the differentiability test to points where the printed power weight and the inverse function both have a value; do not change the integrand.
+=33e882579e	strengthened: for each constant under a root, or under a power whose exponent need not be an integer, in the integrand or in a condition, there is a condition that it is off the cut (-∞, 0]; for a root it may also be 0, and for a power the exponent may also be an integer. Over ℂ the root and the power have their principal value on the cut too, and the parent formula now also handles principal square roots there.
 =e3906e99cd	corrected: At base one, the primitive is the coordinate wherever the original source is defined. The exponent is not evaluated across any original pole.
 =1031d077ef	corrected: At zero affine slope, pull the powered constant out of the residual integral. No additional condition on the intercept is needed on the unchanged source.
+=2b77e63174	corrected: Integrates the quadratic power at a repeated root before differentiating the affine factor.
+=87d9fa8f27	corrected: Pulls the defined constant quadratic power out of an integral of the written affine power.
+=16d30dcb99	corrected: Split the affine power after an integer order shift. The source is unchanged; no order denominator or point exclusion is needed.
+=d82743132b	corrected: Split the first binomial power into two residual integrals after an integer order shift. The source is unchanged; no extra condition or source exclusion is needed.
+=705177c87c	strengthened: On the existing coefficient chart the two written integer tests imply that the order denominator is nonzero.
+=7bac8aaa66	strengthened: Records the printed formula under only the written tests, without adding nonzero shape-matching coefficients.
+=5045c90f0e	strengthened: Records the unmodified release formula and its literal selectors, without a discriminant or shape guard.
+=1c2d6f6e6f	strengthened: Removes nonzero parameter approximations without changing the printed result or residuals. All written coefficient and order selectors are retained.
+=bd51266762	strengthened: Removes nonzero parameter approximations without changing the printed result or residuals. The coverage proof uses a superset that omits Not[LtQ[q, -1]].
+=afd80ad26b	strengthened: Uses only the written coefficient and order selectors; the printed result and residuals are unchanged.
+=b6a8f1104e	strengthened: Uses the written degree bound instead of asking separately for a defined centering shift. The coverage proof works even without the remaining selection tests.
 =24cc35223f	corrected: Change the reduction to avoid determinant divisors while retaining the principal values of the original roots and powers.
 =4367f11277	corrected: Differentiate the weight and reciprocals of all three roots after raising the first affine order. The replacement adds no restriction to the release pattern and selectors.
 =47f8a4c435	corrected: Divide the polynomial by the first affine base, raise only its exponent, and retain the other factors in the residual. No additional restriction on the source parameters is needed.
 =0f62c09c7f	corrected: Divide the selected affine by the positive magnitude of d and preserve the original powered bases. No new source restriction is required.
-=2b77e63174	corrected: Integrates the quadratic power at a repeated root before differentiating the affine factor.
 =3ed4a7564e	corrected: Normalize by the positive magnitude of d, keeping the source domain and eliminating any need for a determinant or intercept restriction.
 =e444203f15	corrected: Normalize the selected affine factor by the positive magnitude of its slope d, preserving its zero set and its power or square-root domain. This changes the written normalization, but adds no restriction to the original affine pattern.
 =c688811dde	corrected: Normalize the selected affine factor by the positive magnitude of its slope f, preserving its zero set and its power or square-root domain. This changes the written normalization, but adds no restriction to the original affine pattern.
-=87d9fa8f27	corrected: Pulls the defined constant quadratic power out of an integral of the written affine power.
-=16d30dcb99	corrected: Split the affine power after an integer order shift. The source is unchanged; no order denominator or point exclusion is needed.
 =b5686a0131	corrected: Split the affine weight in the coordinate e + f x. This works without additional source restrictions.
-=d82743132b	corrected: Split the first binomial power into two residual integrals after an integer order shift. The source is unchanged; no extra condition or source exclusion is needed.
 =d928022075	corrected: Use the first square root as a real coordinate and integrate the two remaining factors as square roots of quadratic binomials. No sign or determinant condition is added to the source pattern.
 =8c43eef13c	range: the statement has GeQ[0, Multiply[Multiply[-1, f], Power[Add[Multiply[d, e], Multiply[Multiply[-1, c], f]], -1]]], NeQ[b, 0], NeQ[d, 0], and NeQ[f, 0] in place of RUBI's tests (Not[GtQ[Multiply[-1, f, Power[Add[Multiply[d, e], Multiply[-1, c, f]], -1]], 0]]) and of the nonzero parameters of its pattern. The numerical selectors in the OSR translation of the release, with its coefficient pattern.
 =b287070a53	refutation: At c = e = 2, all other coefficients 1, and x = 1, the numerical selector holds and the source is regular, but the result takes the square root of the fixed negative number −b/d = −1.
@@ -7417,15 +7379,24 @@
 =eaea12077a	refutation: At x = 0 with p = −1 − √2, b = 2 and all remaining coefficients and n equal to 1, the source integrand is regular near 0, but c f − d e is zero. Rubi also asks SumSimplerQ[p, 1]. This selector has no Lean interpretation; the refutation is of the translated rule, and does not certify Rubi’s selection.
 =704e94e27d	refutation: At x = 1 the source is regular while a written determinant divisor vanishes.
 =b599e05fb8	refutation: Take m = −2, A = 0, all slopes and the intercept a equal to 1, and exactly one of c, e, g equal to 1 and the other two equal to 2. At x = 0 all bases are positive and the integrand is defined on a neighborhood in either domain. The one vanishing determinant makes the written result undefined there.
-=705177c87c	strengthened: On the existing coefficient chart the two written integer tests imply that the order denominator is nonzero.
-=7bac8aaa66	strengthened: Records the printed formula under only the written tests, without adding nonzero shape-matching coefficients.
-=5045c90f0e	strengthened: Records the unmodified release formula and its literal selectors, without a discriminant or shape guard.
-=1c2d6f6e6f	strengthened: Removes nonzero parameter approximations without changing the printed result or residuals. All written coefficient and order selectors are retained.
-=bd51266762	strengthened: Removes nonzero parameter approximations without changing the printed result or residuals. The coverage proof uses a superset that omits Not[LtQ[q, -1]].
 =22bded01e4	strengthened: Use the source selectors without the determinant guard.
-=afd80ad26b	strengthened: Uses only the written coefficient and order selectors; the printed result and residuals are unchanged.
-=b6a8f1104e	strengthened: Uses the written degree bound instead of asking separately for a defined centering shift. The coverage proof works even without the remaining selection tests.
 =a88a4ff933	written: The positive written orders imply the degree denominator is strictly positive, so the unchanged result needs no additional guard.
+=e60849ac14	corrected: corrects integration.rubi04_01_03_01Rule009TwoPowersOfLinearInSinTimesLinearInSinClosedForm: Use a signed rational half-angle coordinate that can have a pole only at a zero of the first powered base. The printed squared-coefficient test chooses one of the two signs. Neither power is split and the exponent is not a divisor.
+=f3daff42fd	corrected: corrects integration.rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewriting: On the equal-squares locus, the nonzero sum forces the two summands to agree. Double the first summand instead of dividing by their conjugate product.
+=8dcc1ad15e	corrected: corrects integration.rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewriting: On the equal-squares locus, the nonzero sum forces the two summands to agree. Double the first summand instead of dividing by their conjugate product.
+=bd1e85cd1c	corrected: corrects integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewriting: On the equal-squares locus, the nonzero sum forces the two summands to agree. Double the first summand instead of dividing by their conjugate product.
+=cc147c2c8c	residual: The total argument function u can take value 2 at zero and 3 elsewhere. The arccosh source stays defined near zero but the written derivative residual has no value there.
+=898e8f6a53	result: At d=0 the printed isotropic selector can hold and the source can be regular, but the displayed result divides by d.
+=3a9a6b1861	result: At negative scale the residual introduces a negative radicand at a regular source point satisfying the printed selectors.
+=6081e6284d	result: For negative scale and irrational weight at a negative source point, the reciprocal residual raises a negative real base to a noninteger power.
+=0df056c1d6	result: Negative affine bases with integral orders pass both printed equalities but have no real square roots in the written result.
+=f30d2f4222	result: The printed selector admits a constant phase with nonzero radicand, but the result divides by the vanishing slope.
+=8b4e450a7c	result: The selector permits both squared terms to match; the written prefactor raises a zero conjugate divisor to a negative integer.
+=7ae438f23e	result: The written residual contains a constant Atan2 that is undefined on its logarithmic cut, even though the printed tests and the source are satisfied.
+=ec794f771b	result: The written result divides by zero at zero slope on a regular source neighborhood.
+=fc80b27b03	result: the residual integrand has no real value when the positive source radicand is divided by a negative a + b.
+=1710bb4f62	strengthened: the only additional condition is f ≠ 0. The two nonzero isotropic coefficients follow from the printed tests and the source domain.
+=d722ae062a	range: The selector c²=1 admits a=d=−1, b=c=x=1; the written real cosine-integral argument is −1/2 at this interior source point.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26181,18 +26152,18 @@ integration.rubi07_02_04Rule015XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinea
 integration.rubi07_02_04Rule016XPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionByReciprocalAtMinusTwo	corrected: corrects integration.rubi07_02_04Rule016XPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReduction: The substitution y = 1/x absorbs the inverse square of x in the Jacobian. The domain of the source already implies f x is nonzero, and no matching equation is needed on this exponent chart.
 integration.rubi07_02_04Rule015XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccoshReductionAtZeroRadicand	corrected: corrects integration.rubi07_02_04Rule015XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccoshReduction: An identically zero radicand in the matched product gives the zero primitive on the source domain.
 integration.rubi07_02_04Rule016XPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReductionAtZeroRadicand	corrected: corrects integration.rubi07_02_04Rule016XPowerTimesTwoSqrtsOfLinearTimesPowerOfLinearInArccoshReduction: An identically zero radicand in the matched product gives the zero primitive on the source domain.
-integration.rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionAsPrinted	=7224
-integration.rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted	=7224
-integration.rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionAsPrinted	=7224
-integration.rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionAsPrinted	=7224
-integration.rubi05_01_06Rule015OneOverLinearInArccosOfQuadraticBinomialClosedFormAsPrinted	=7225
-integration.rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAsPrinted	=7225
-integration.rubi05_01_06Rule024OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAsPrinted	=7225
-integration.rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAsPrinted	=7225
-integration.rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedFormAsPrinted	=7225
-integration.rubi07_02_06Rule009OneOverLinearInArccoshOfQuadraticBinomialClosedFormAsPrinted	=7225
-integration.rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormAsPrinted	=7225
-integration.rubi07_02_06Rule015OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormAsPrinted	=7225
+integration.rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionAsPrinted	=59bb012035
+integration.rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted	=59bb012035
+integration.rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionAsPrinted	=59bb012035
+integration.rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionAsPrinted	=59bb012035
+integration.rubi05_01_06Rule015OneOverLinearInArccosOfQuadraticBinomialClosedFormAsPrinted	=bd253d8c18
+integration.rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAsPrinted	=bd253d8c18
+integration.rubi05_01_06Rule024OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAsPrinted	=bd253d8c18
+integration.rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAsPrinted	=bd253d8c18
+integration.rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedFormAsPrinted	=bd253d8c18
+integration.rubi07_02_06Rule009OneOverLinearInArccoshOfQuadraticBinomialClosedFormAsPrinted	=bd253d8c18
+integration.rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormAsPrinted	=bd253d8c18
+integration.rubi07_02_06Rule015OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormAsPrinted	=bd253d8c18
 integration.rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedFormWithAbsoluteCoshIntegralArgument	corrected: corrects integration.rubi07_02_06Rule008OneOverLinearInArccoshOfQuadraticBinomialClosedForm: The absolute value removes the sign restriction on a/b whenever the source divisor is nonzero. The original nonzero b and d tests and the source exclusions are unchanged.
 integration.rubi07_02_06Rule009OneOverLinearInArccoshOfQuadraticBinomialClosedFormWithAbsoluteCoshIntegralArgument	corrected: corrects integration.rubi07_02_06Rule009OneOverLinearInArccoshOfQuadraticBinomialClosedForm: The absolute value removes the sign restriction on a/b whenever the source divisor is nonzero. The original nonzero b and d tests and the source exclusions are unchanged.
 integration.rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedFormWithAbsoluteCoshIntegralArgument	corrected: corrects integration.rubi07_02_06Rule014OneOverSquareOfLinearInArccoshOfQuadraticBinomialClosedForm: The absolute value removes the sign restriction on a/b whenever the source divisor is nonzero. The original nonzero b and d tests and the source exclusions are unchanged.
@@ -26629,6 +26600,41 @@ integration.rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewritingWithEqualSq
 integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingAsPrinted	residual: The written residual divides by a conjugate product that vanishes identically, although the input denominator is regular.
 integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummands	=bd1e85cd1c
 integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummandsFunctionFactor	=bd1e85cd1c
+integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewritingAsPrinted	strengthened: integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewriting. Use the printed order selectors with the integer split parameter, without the additional sign condition on the scale.
+integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewritingAbsoluteMonomialRatio	corrected: integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewriting. Keep the signed source monomial in the exterior factor and use the absolute coordinate in the residual; the ratio is locally constant on the entire real source domain.
+integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingAsPrinted	strengthened: integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewriting. Use the printed order selectors with the integer split parameter, without the additional sign condition on the scale.
+integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingAbsoluteMonomialRatio	corrected: integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewriting. Keep the signed source monomial in the exterior factor and use the absolute coordinate in the residual; the ratio is locally constant on the entire real source domain.
+integration.rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten	strengthened: integration.rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion. Keep only the release’s independence tests, with no determinant test.
+integration.rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionRepeatedFactors	corrected: integration.rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion. At a zero determinant, multiply the repeated-denominator integral by the locally constant ratio of the two original bases.
+integration.rubi01_01_03_05Rule012ThreeBinomialPowersExpansionAsWritten	strengthened: integration.rubi01_01_03_05Rule012ThreeBinomialPowersExpansion. Use exactly the written first and second order tests, without extra coefficient nonzero tests.
+integration.rubi01_01_03_05Rule012ThreeBinomialPowersExpansionOnSecondBase	corrected: integration.rubi01_01_03_05Rule012ThreeBinomialPowersExpansion. For proportional bases with a nonzero first slope, attach the combined order to the second base and raise the scale to the first, integer order.
+integration.rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingAsWritten	strengthened: integration.rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewriting. Restore the written selectors; source regularity gives the sign guard at the written noninteger coordinate order.
+integration.rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewritingAsWritten	strengthened: integration.rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting. Restore the written selectors; source regularity gives the sign guard at the written noninteger coordinate order.
+integration.rubi01_01_03_01Rule043BinomialPowerClosedFormAsWritten	strengthened: integration.rubi01_01_03_01Rule043BinomialPowerClosedForm. Keep the written selectors and no added domain guard on the result.
+integration.rubi01_01_03_02Rule103XPowerTimesBinomialPowerClosedFormAsWritten	strengthened: integration.rubi01_01_03_02Rule103XPowerTimesBinomialPowerClosedForm. Keep the written selectors and no added domain guard on the result.
+integration.rubi01_01_03_03Rule066TwoBinomialPowersClosedFormAsWritten	strengthened: integration.rubi01_01_03_03Rule066TwoBinomialPowersClosedForm. Keep the written selectors and no added domain guard on the result.
+integration.rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormAsWritten	strengthened: integration.rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedForm. Keep the written selectors and no added domain guard on the result.
+integration.rubi01_01_03_03Rule008TwoBinomialPowersClosedFormAsWritten	strengthened: integration.rubi01_01_03_03Rule008TwoBinomialPowersClosedForm. Use the written numerical selectors with no added domain guard.
+integration.rubi01_01_03_03Rule009TwoBinomialPowersClosedFormAsWritten	strengthened: integration.rubi01_01_03_03Rule009TwoBinomialPowersClosedForm. Use the written numerical selectors with no added domain guard.
+integration.rubi01_01_03_01Rule053BinomialPowerSubstitutionAsWritten	strengthened: integration.rubi01_01_03_01Rule053BinomialPowerSubstitution. Use the written numerical selectors with no added domain guard.
+integration.rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAsWritten	strengthened: integration.rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitution. Use the written numerical selectors with no added domain guard.
+integration.rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionOnPoweredCoordinate	corrected: integration.rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution. Substitute the powered affine form and keep the three binomial powers intact.
+integration.rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFactor	corrected: integration.rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction. Split the unpowered binomial by linearity without dividing by the order or changing the powered factors.
+integration.rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor	corrected: integration.rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction. Split the unpowered binomial by linearity without dividing by the order or changing the powered factors.
+integration.rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutUncombinedReciprocal	corrected: integration.rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut. Keep the original scaled and binomial power bases at the inverse coordinate, and put only the inverse-square Jacobian outside.
+integration.rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten	strengthened: integration.rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitution. Keep the written selectors and admit the zero-intercept case, without changing the formula.
+integration.rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionZeroInterceptPower	corrected: integration.rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitution. Integrate the unchanged homogeneous source off resonance by multiplying it by x and dividing by its order plus one.
+integration.rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionZeroInterceptResonance	corrected: integration.rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitution. At homogeneous resonance, extract the locally constant product of x and the unchanged source, leaving the reciprocal residual.
+integration.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitutionAsWritten	strengthened: integration.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitution. Keep the written selectors and admit the zero-intercept case, without changing the formula.
+integration.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitutionZeroInterceptPower	corrected: integration.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitution. Integrate the unchanged homogeneous source off resonance by multiplying it by x and dividing by its order plus one.
+integration.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitutionZeroInterceptResonance	corrected: integration.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitution. At homogeneous resonance, extract the locally constant product of x and the unchanged source, leaving the reciprocal residual.
+integration.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitutionAsWritten	strengthened: integration.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitution. Keep the written selectors and admit the zero-intercept case, without changing the formula.
+integration.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitutionZeroInterceptPower	corrected: integration.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitution. Integrate the unchanged homogeneous source off resonance by multiplying it by x and dividing by its order plus one.
+integration.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitutionZeroInterceptResonance	corrected: integration.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitution. At homogeneous resonance, extract the locally constant product of x and the unchanged source, leaving the reciprocal residual.
+integration.rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionAsWritten	strengthened: integration.rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction. Keep the written selectors without additional parameter restrictions.
+integration.rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionAsWritten	strengthened: integration.rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction. Keep the written selectors without additional parameter restrictions.
+integration.rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten	strengthened: integration.rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution. Keep the written selectors without additional parameter restrictions.
+integration.rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten	strengthened: integration.rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut. Keep the written selectors without additional parameter restrictions.
 integration.rubi07_02_03Rule005PowerOfLinearInArccoshOverSqrtQuadraticBinomialClosedFormAsPrinted	range: The written test permits b = 0, so the result has a zero divisor.
 integration.rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormAsPrinted	=d722ae062a
 integration.rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormWithAbsoluteCosIntegralArgument	corrected: corrects integration.rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedForm: Use Ci(|z|) to keep the argument positive without a shift bound; the result retains the original isolated exclusion x=0 and the nonzero angle scales.
@@ -26737,38 +26743,3 @@ integration.rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowe
 integration.rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingOnPositiveArgument	corrected: corrects integration.rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting: Keep the mixed power on the positive argument of the source logarithm, without splitting the signed affine power.
 integration.rubi02_03Rule059ExpTimesPowerOfLinearInExpRewritingAsPrinted	strengthened: integration.rubi02_03Rule059ExpTimesPowerOfLinearInExpRewriting. The negative intercept can leave the written residual without a real value.
 integration.rubi02_03Rule059ExpTimesPowerOfLinearInExpRewritingWithMagnitudeNormalization	corrected: corrects integration.rubi02_03Rule059ExpTimesPowerOfLinearInExpRewriting: normalize by the positive coefficient magnitude |a|+|b|, which is nonzero wherever the written source is defined.
-integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewritingAsPrinted	strengthened: integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewriting. Use the printed order selectors with the integer split parameter, without the additional sign condition on the scale.
-integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewritingAbsoluteMonomialRatio	corrected: integration.rubi01_01_04_02Rule005XPowerTimesPowerOfXPowerSumRewriting. Keep the signed source monomial in the exterior factor and use the absolute coordinate in the residual; the ratio is locally constant on the entire real source domain.
-integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingAsPrinted	strengthened: integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewriting. Use the printed order selectors with the integer split parameter, without the additional sign condition on the scale.
-integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingAbsoluteMonomialRatio	corrected: integration.rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewriting. Keep the signed source monomial in the exterior factor and use the absolute coordinate in the residual; the ratio is locally constant on the entire real source domain.
-integration.rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten	strengthened: integration.rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion. Keep only the release’s independence tests, with no determinant test.
-integration.rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionRepeatedFactors	corrected: integration.rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion. At a zero determinant, multiply the repeated-denominator integral by the locally constant ratio of the two original bases.
-integration.rubi01_01_03_05Rule012ThreeBinomialPowersExpansionAsWritten	strengthened: integration.rubi01_01_03_05Rule012ThreeBinomialPowersExpansion. Use exactly the written first and second order tests, without extra coefficient nonzero tests.
-integration.rubi01_01_03_05Rule012ThreeBinomialPowersExpansionOnSecondBase	corrected: integration.rubi01_01_03_05Rule012ThreeBinomialPowersExpansion. For proportional bases with a nonzero first slope, attach the combined order to the second base and raise the scale to the first, integer order.
-integration.rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingAsWritten	strengthened: integration.rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewriting. Restore the written selectors; source regularity gives the sign guard at the written noninteger coordinate order.
-integration.rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewritingAsWritten	strengthened: integration.rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting. Restore the written selectors; source regularity gives the sign guard at the written noninteger coordinate order.
-integration.rubi01_01_03_01Rule043BinomialPowerClosedFormAsWritten	strengthened: integration.rubi01_01_03_01Rule043BinomialPowerClosedForm. Keep the written selectors and no added domain guard on the result.
-integration.rubi01_01_03_02Rule103XPowerTimesBinomialPowerClosedFormAsWritten	strengthened: integration.rubi01_01_03_02Rule103XPowerTimesBinomialPowerClosedForm. Keep the written selectors and no added domain guard on the result.
-integration.rubi01_01_03_03Rule066TwoBinomialPowersClosedFormAsWritten	strengthened: integration.rubi01_01_03_03Rule066TwoBinomialPowersClosedForm. Keep the written selectors and no added domain guard on the result.
-integration.rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedFormAsWritten	strengthened: integration.rubi01_01_03_04Rule074XPowerTimesTwoBinomialPowersClosedForm. Keep the written selectors and no added domain guard on the result.
-integration.rubi01_01_03_03Rule008TwoBinomialPowersClosedFormAsWritten	strengthened: integration.rubi01_01_03_03Rule008TwoBinomialPowersClosedForm. Use the written numerical selectors with no added domain guard.
-integration.rubi01_01_03_03Rule009TwoBinomialPowersClosedFormAsWritten	strengthened: integration.rubi01_01_03_03Rule009TwoBinomialPowersClosedForm. Use the written numerical selectors with no added domain guard.
-integration.rubi01_01_03_01Rule053BinomialPowerSubstitutionAsWritten	strengthened: integration.rubi01_01_03_01Rule053BinomialPowerSubstitution. Use the written numerical selectors with no added domain guard.
-integration.rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitutionAsWritten	strengthened: integration.rubi01_01_03_01Version4_16Rule050BinomialPowerSubstitution. Use the written numerical selectors with no added domain guard.
-integration.rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionOnPoweredCoordinate	corrected: integration.rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution. Substitute the powered affine form and keep the three binomial powers intact.
-integration.rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFactor	corrected: integration.rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction. Split the unpowered binomial by linearity without dividing by the order or changing the powered factors.
-integration.rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor	corrected: integration.rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction. Split the unpowered binomial by linearity without dividing by the order or changing the powered factors.
-integration.rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutUncombinedReciprocal	corrected: integration.rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut. Keep the original scaled and binomial power bases at the inverse coordinate, and put only the inverse-square Jacobian outside.
-integration.rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten	strengthened: integration.rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitution. Keep the written selectors and admit the zero-intercept case, without changing the formula.
-integration.rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionZeroInterceptPower	corrected: integration.rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitution. Integrate the unchanged homogeneous source off resonance by multiplying it by x and dividing by its order plus one.
-integration.rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionZeroInterceptResonance	corrected: integration.rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitution. At homogeneous resonance, extract the locally constant product of x and the unchanged source, leaving the reciprocal residual.
-integration.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitutionAsWritten	strengthened: integration.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitution. Keep the written selectors and admit the zero-intercept case, without changing the formula.
-integration.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitutionZeroInterceptPower	corrected: integration.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitution. Integrate the unchanged homogeneous source off resonance by multiplying it by x and dividing by its order plus one.
-integration.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitutionZeroInterceptResonance	corrected: integration.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitution. At homogeneous resonance, extract the locally constant product of x and the unchanged source, leaving the reciprocal residual.
-integration.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitutionAsWritten	strengthened: integration.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitution. Keep the written selectors and admit the zero-intercept case, without changing the formula.
-integration.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitutionZeroInterceptPower	corrected: integration.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitution. Integrate the unchanged homogeneous source off resonance by multiplying it by x and dividing by its order plus one.
-integration.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitutionZeroInterceptResonance	corrected: integration.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitution. At homogeneous resonance, extract the locally constant product of x and the unchanged source, leaving the reciprocal residual.
-integration.rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionAsWritten	strengthened: integration.rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction. Keep the written selectors without additional parameter restrictions.
-integration.rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionAsWritten	strengthened: integration.rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction. Keep the written selectors without additional parameter restrictions.
-integration.rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten	strengthened: integration.rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution. Keep the written selectors without additional parameter restrictions.
-integration.rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten	strengthened: integration.rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut. Keep the written selectors without additional parameter restrictions.
