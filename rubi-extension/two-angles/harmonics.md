@@ -88,3 +88,23 @@ expression was counted merely for reaching a one-angle residual. This is
 not an unconditional solve count on complex cuts or at resonant slopes.
 Part 2 held-aside work is reserved for the end, after terminal ownership and
 coverage are settled.
+
+### Boundary for the shared B1 follow-up
+
+A nonzero harmonic of integer frequency `k=m-2*j` has rate `I*k*b`.
+For a reciprocal angular power the direct Gauss parameter is
+`N/2+k*b/(2*d)`. If it equals `-l` for an integer `l≥0`, then
+`b/d=-(2*l+N)/k` is rational. For the tangent-binomial route, the same
+argument gives `b/d=-2*l/k`. Thus nonzero-mode parameter resonance only
+arises at rational-ratio specializations, although the branch-cut problem
+also occurs at irrational ratios (for example `b/d=Sqrt[2]` with `V=-I`
+for cosecant). A reciprocal chart would cover that particular nonresonant
+point without a rational-ratio rule. This is not a claim that the
+rational-ratio shortcut has been implemented or that it would solve every
+branch automatically.
+
+In lane H's current `04_07.m`, the rules using a written `Csc` or `Sec`
+with the opposite basic head require that basic head to be present and its
+order nonzero. They do not bind to a lone reciprocal power. Lane H's
+integer-order tangent residuals already have the released path used above;
+no new same-angle normalization is needed to replay the work cases.
