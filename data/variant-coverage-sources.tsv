@@ -44,3 +44,5 @@ integration.rubi01_02_01_02Version4_16Rule032LinearPowerTimesQuadraticBinomialPo
 # Reciprocal quadratic recurrences: constant slope and the two moving charts.
 integration.rubi01_02_01_02Rule049LinearPowerOverQuadraticReductionAsWritten
 integration.rubi01_02_01_02Rule051LinearPowerOverQuadraticReductionAsWritten
+# Linear numerator with a reciprocal quadratic: stationary and moving affine cases.
+integration.rubi01_02_01_03Rule018LinearPowerTimesLinearOverQuadraticReductionAsWritten

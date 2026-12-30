@@ -2,49 +2,17 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
-public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.Statements
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.LogarithmicDerivative
+import OSR.Toolkit.ConstantAffinePower
 import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 
-namespace OSR.Toolkit
-
-open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-
-/-- With zero affine slope, the entire powered factor can leave the integral.
-Its definedness comes from the unchanged source, not a new guard on the intercept. -/
-theorem InterpretationLaws.reduction_holds_pull_constant_affine_power
-    {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
-    (L : InterpretationLaws I P) {p H : Expr}
-    (hp : ∀ (env : String → 𝕜) u, TermIsDefined I P (Function.update env "x" u) p = TermIsDefined I P env p)
-    (hv : ∀ (env : String → 𝕜) u, exprValue I P (Function.update env "x" u) p = exprValue I P env p)
-    (hpHole : containsNoIntegral ["I1"] (.pow (.var "d") p) = true) :
-    ReductionHoldsForAllExponents I P "x" [.eq (.var "e") (.int 0)]
-      (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) p) H)
-      (.app2 .mul (.pow (.var "d") p) (.var "I1")) [("I1", H)] := by
-  refine L.reduction_holds_of_factor_derivative_zero ⟨by decide, hpHole⟩ fun env hc t ht => ?_
-  have ht := ht.self_of_nhds
-  have he : env "e" = 0 := by simpa [AllConditionsHold, ConditionHolds, TermIsDefined, exprValue, Expr.closed] using hc
-  simp only [TermIsDefined, exprValue, Expr.closed, hp, hv, he, Function.update_of_ne, Function.update_self,
-    String.reduceEq, ne_eq, not_false_eq_true, zero_mul, add_zero, true_and, false_and, false_or] at ht
-  refine ⟨⟨ht.2, trivial⟩, ?_, ?_, ?_⟩
-  · simpa [TermIsDefined, exprValue, hp, hv, Expr.closed, Function.update_of_ne] using ht.1
-  · simpa [exprValue, hv, Expr.closed, Function.update_of_ne, String.reduceEq] using
-      (hasDerivAt_const t (exprValue I P env (.pow (.var "d") p)))
-  · simp [exprValue, hv, Expr.closed, Function.update_of_ne, he, String.reduceEq]
-
-end OSR.Toolkit
-
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology OSR.FractionalPower.RealCounterexample
-
-def quadraticPowerResidual (p : Expr) : Expr :=
-  .pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))
-    (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) p
 
 /-- At zero slope, take the unchanged constant affine power outside the integral. -/
 def rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtConstantAffinePower : CalculusRule :=
@@ -52,7 +20,7 @@ def rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtConstantAffi
     id := "integration.rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtConstantAffinePower"
     shape := .antiderivRec
     result := .app2 .mul (.pow (.var "d") (.var "m")) (.var "I1")
-    integrals := [("I1", quadraticPowerResidual (.var "p"))]
+    integrals := [("I1", .pow quadraticAPlusBTimesXPlusCTimesXSquared (.var "p"))]
     conditions := [.eq (.var "e") (.int 0)] }
 
 theorem rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtConstantAffinePower_holds_real :
@@ -68,7 +36,7 @@ def rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReductionAtConstantAffin
   { rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReduction with
     id := "integration.rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower"
     result := .app2 .mul (.pow (.var "d") (.var "m")) (.var "I1")
-    integrals := [("I1", quadraticPowerResidual (.var "p"))]
+    integrals := [("I1", .pow quadraticAPlusBTimesXPlusCTimesXSquared (.var "p"))]
     conditions := [.eq (.var "e") (.int 0)] }
 
 theorem rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower_holds_real :
@@ -84,7 +52,7 @@ def rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtConstantAffin
   { rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReduction with
     id := "integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower"
     result := .app2 .mul (.pow (.var "d") (.var "m")) (.var "I1")
-    integrals := [("I1", quadraticPowerResidual (.var "p"))]
+    integrals := [("I1", .pow quadraticAPlusBTimesXPlusCTimesXSquared (.var "p"))]
     conditions := [.eq (.var "e") (.int 0)] }
 
 theorem rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower_holds_real :

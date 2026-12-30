@@ -1,10 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsAtConstantAffinePowers
 public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRecurrencesAtSharedAffineRoots
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.ConstantAffinePower
 import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
@@ -18,7 +18,7 @@ def rubi01_02_01_02Rule049LinearPowerOverQuadraticReductionAtConstantAffinePower
   { rubi01_02_01_02Rule049LinearPowerOverQuadraticReduction with
     id := "integration.rubi01_02_01_02Rule049LinearPowerOverQuadraticReductionAtConstantAffinePower"
     result := .app2 .mul (.pow (.var "d") (.var "m")) (.var "I1")
-    integrals := [("I1", quadraticPowerResidual (.int (-1)))]
+    integrals := [("I1", .pow quadraticAPlusBTimesXPlusCTimesXSquared (.int (-1)))]
     conditions := [.eq (.var "e") (.int 0)] }
 
 theorem rubi01_02_01_02Rule049LinearPowerOverQuadraticReductionAtConstantAffinePower_holds_real :
@@ -34,7 +34,7 @@ def rubi01_02_01_02Rule051LinearPowerOverQuadraticReductionAtConstantAffinePower
   { rubi01_02_01_02Rule051LinearPowerOverQuadraticReduction with
     id := "integration.rubi01_02_01_02Rule051LinearPowerOverQuadraticReductionAtConstantAffinePower"
     result := .app2 .mul (.pow (.var "d") (.var "m")) (.var "I1")
-    integrals := [("I1", quadraticPowerResidual (.int (-1)))]
+    integrals := [("I1", .pow quadraticAPlusBTimesXPlusCTimesXSquared (.int (-1)))]
     conditions := [.eq (.var "e") (.int 0)] }
 
 theorem rubi01_02_01_02Rule051LinearPowerOverQuadraticReductionAtConstantAffinePower_holds_real :
