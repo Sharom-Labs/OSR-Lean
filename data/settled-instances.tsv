@@ -734,3 +734,6 @@ integration.rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReductionOnWritten
 integration.rubi01_01_03_07Rule005PolynomialTimesBinomialPowerReductionOnWrittenTestsByBinomialOrderSplitting	complex	instance	Pq(x)=1, a=b=c=1, n=3, p=1, m=0, x=1; the binomial base is 2 and all written selectors hold.
 integration.rubi01_01_03_08Rule010XPowerTimesPolynomialTimesBinomialPowerReductionOnWrittenTestsByBinomialOrderSplitting	real	instance	Pq(x)=1, a=b=c=1, n=3, p=1, m=0, x=1; the binomial base is 2 and all written selectors hold.
 integration.rubi01_01_03_08Rule010XPowerTimesPolynomialTimesBinomialPowerReductionOnWrittenTestsByBinomialOrderSplitting	complex	instance	Pq(x)=1, a=b=c=1, n=3, p=1, m=0, x=1; the binomial base is 2 and all written selectors hold.
+integration.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormOnFirstLogPhase	complex	instance	At x=0 take F=2, G=1, c=f=0, p=-1, and the other parameters one.
+integration.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormOnOtherLogPhase	complex	instance	At x=0 take F=1, G=2, c=f=0, p=-1, and the other parameters one.
+integration.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormAtStationaryValue	complex	instance	At x=0 take F=G=1, c=f=0, p=-1, and the other parameters one; the source is constantly 1/2.

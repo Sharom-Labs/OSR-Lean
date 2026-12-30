@@ -201,3 +201,5 @@ integration.rubi01_02_03_04Rule043XPowerTimesBinomialOverTrinomialExpansionAsPri
 integration.rubi01_02_03_04UnreleasedRule119XPowerTimesBinomialPowerOverTrinomialExpansionAsPrinted
 integration.rubi01_02_03_05Rule019PolynomialOverTrinomialExpansionAsPrinted
 integration.rubi01_02_03_06Rule024XPowerTimesPolynomialOverTrinomialExpansionAsPrinted
+# §2.3 #58 (4.16.1 #51): keeps independence and Or[ILtQ[p, 0], GtQ[a, 0]] in both releases.
+integration.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormAsPrinted
