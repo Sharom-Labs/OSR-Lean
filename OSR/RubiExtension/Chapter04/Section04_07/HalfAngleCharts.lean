@@ -1,11 +1,10 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import OSR.RubiExtension.Chapter04.Section04_07.AnglePairs
-public import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

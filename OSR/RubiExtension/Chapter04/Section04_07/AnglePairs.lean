@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Lemma
 
 @[expose] public section
 

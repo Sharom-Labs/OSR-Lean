@@ -1,11 +1,10 @@
 module
 
-public import OSR.RubiExtension.Chapter04.Section04_07.TerminalPrimitives
+public import OSR.RubiExtension.Chapter04.Section04_07.LocalPrimitives
+public import OSR.RubiExtension.Chapter04.Section04_07.PairedPowerRecurrences
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
+import OSR.RubiExtension.Chapter04.Section04_07.TerminalPrimitives
 
 @[expose] public section
 

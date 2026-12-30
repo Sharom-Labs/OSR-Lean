@@ -4,7 +4,6 @@ public import OSR.RubiExtension.Chapter06.Section06_07.Statements
 import OSR.RubiExtension.Chapter04.Section04_07.AnglePairs
 import OSR.RubiExtension.Chapter04.Section04_07.TwoDenominatorSplit
 import OSR.Toolkit.LinearCombinationSums
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

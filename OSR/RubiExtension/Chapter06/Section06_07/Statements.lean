@@ -1,6 +1,5 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Binomial
 public import OSR.Heads.Sum
 

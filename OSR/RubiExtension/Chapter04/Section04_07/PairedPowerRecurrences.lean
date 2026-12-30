@@ -1,10 +1,8 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import OSR.RubiExtension.Chapter04.Section04_07.AnglePairs
-public import Mathlib.Analysis.Calculus.Deriv.ZPow
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Calculus.Deriv.ZPow
 
 @[expose] public section
 

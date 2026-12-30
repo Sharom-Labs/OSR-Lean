@@ -1,9 +1,8 @@
 module
 
-public import OSR.RubiExtension.Chapter04.Section04_07.TwoDenominatorIntegrals
+public import OSR.RubiExtension.Chapter04.Section04_07.OneAngleIntegrals
 public import OSR.RubiExtension.Chapter04.Section04_07.TwoAngleNormalization
-import Mathlib.Analysis.Calculus.Deriv.Linear
-import Mathlib.Tactic.Ring
+public import OSR.RubiExtension.Chapter04.Section04_07.TwoDenominatorIntegrals
 
 @[expose] public section
 

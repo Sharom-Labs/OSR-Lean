@@ -1,8 +1,8 @@
 module
 
-import OSR.RubiExtension.Chapter04.Section04_07.Coverage
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Tactic.NormNum
+import OSR.RubiExtension.Chapter04.Section04_07.Coverage
 
 /-! # Domain examples for two-angle coverage -/
 

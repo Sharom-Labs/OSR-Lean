@@ -2,7 +2,6 @@ module
 
 public import OSR.RubiExtension.Chapter04.Section04_07.LocalPrimitives
 public import OSR.RubiExtension.Chapter04.Section04_07.PairedPowerRecurrences
-import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 

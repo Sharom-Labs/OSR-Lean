@@ -1,7 +1,6 @@
 module
 
 public import OSR.RubiExtension.Chapter04.Section04_07.OneDenominator
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

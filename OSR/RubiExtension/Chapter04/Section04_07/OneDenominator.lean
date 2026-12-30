@@ -1,11 +1,8 @@
 module
 
-public import OSR.RubiExtension.Chapter04.Section04_07.OneAngleIntegrals
-public import OSR.RubiExtension.Chapter04.Section04_07.NumeratorExpansion
 public import OSR.RubiExtension.Chapter04.Section04_07.DenominatorPairs
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Tactic.Ring
+public import OSR.RubiExtension.Chapter04.Section04_07.OneAngleIntegrals
+import OSR.RubiExtension.Chapter04.Section04_07.NumeratorExpansion
 
 @[expose] public section
 

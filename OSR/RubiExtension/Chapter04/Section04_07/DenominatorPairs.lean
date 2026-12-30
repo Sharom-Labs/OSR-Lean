@@ -1,8 +1,7 @@
 module
 
 public import OSR.RubiExtension.Chapter04.Section04_07.AnglePairs
-public import OSR.RubiExtension.Chapter04.Section04_07.TwoDenominatorSplit
-import Mathlib.Tactic.Ring
+import OSR.RubiExtension.Chapter04.Section04_07.TwoDenominatorSplit
 
 @[expose] public section
 

@@ -1,8 +1,9 @@
 module
 
-public import Mathlib.Data.Nat.Choose.Sum
-public import Mathlib.Algebra.GroupWithZero.Units.Basic
-import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Tactic.TypeStar
 
 @[expose] public section

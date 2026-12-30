@@ -1,8 +1,6 @@
 module
 
 public import OSR.RubiExtension.Chapter04.Section04_07.PairedPowerRecurrences
-public import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

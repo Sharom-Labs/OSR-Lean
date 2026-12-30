@@ -1,6 +1,5 @@
 module
 
-public import OSR.RubiExtension.Chapter04.Section04_07.DenominatorPairs
 public import OSR.RubiExtension.Chapter04.Section04_07.PairedPowerRecurrences
 
 @[expose] public section

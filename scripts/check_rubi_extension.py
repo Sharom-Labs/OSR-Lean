@@ -51,8 +51,8 @@ def render(entries):
     if not entries or len({r[1][0] for r in entries}) != len(entries):
         raise ValueError('missing or duplicate Rubi extension IDs')
     imports = sorted({HEADS[h][1] for _, (_, _, d) in entries for h in d['heads']})
-    lines = ['module', '', 'public import OSR.HeadSemantics',
-             *(f'public import {m}' for m in imports), '', '@[expose] public section', '',
+    lines = ['module', '',
+             *(f'public import {m}' for m in (imports or ['OSR.HeadSemantics'])), '', '@[expose] public section', '',
              '/-! # Two affine angles: Rubi-facing statements', '',
              'Generated from `rubi-extension/*.m` by `scripts/check_rubi_extension.py --write`. -/', '',
              'namespace OSR.RubiExtension', '', 'open OSR OSR.Calculus', '']

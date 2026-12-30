@@ -1,8 +1,7 @@
 module
 
-public import OSR.RubiExtension.Chapter04.Section04_07.Statements
 public import OSR.RubiExtension.Chapter04.Section04_07.AnglePairs
-import Mathlib.Tactic.Ring
+public import OSR.RubiExtension.Chapter04.Section04_07.Statements
 
 @[expose] public section
 

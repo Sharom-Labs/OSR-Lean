@@ -1,11 +1,10 @@
 module
 
+public import OSR.RubiExtension.Chapter04.Section04_07.LocalPrimitives
 public import OSR.RubiExtension.Chapter04.Section04_07.OneAngleReduction
-public import OSR.RubiExtension.Chapter04.Section04_07.HalfAngleCharts
+public import OSR.RubiExtension.Chapter04.Section04_07.PairedPowerRecurrences
 import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
+import OSR.RubiExtension.Chapter04.Section04_07.HalfAngleCharts
 
 @[expose] public section
 

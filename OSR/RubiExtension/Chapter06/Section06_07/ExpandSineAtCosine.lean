@@ -3,8 +3,6 @@ module
 public import OSR.RubiExtension.Chapter06.Section06_07.Statements
 import OSR.RubiExtension.Chapter04.Section04_07.AnglePairs
 import OSR.Toolkit.LinearCombinationSums
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 
