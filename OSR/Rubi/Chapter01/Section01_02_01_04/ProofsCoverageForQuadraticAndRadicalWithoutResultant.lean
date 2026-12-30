@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsForQuadraticAndRadicalWithoutResultant
+import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsWithPrincipalValues
 
 @[expose] public section
 noncomputable section
