@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -13,6 +14,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(1, str(Path(__file__).resolve().parent.parent))
 import check_mine  # noqa: E402
+import remembered  # noqa: E402
 import parameters_kept  # noqa: E402
 import claims  # noqa: E402
 import condition_work  # noqa: E402
@@ -39,6 +41,56 @@ def om(symbol: str, *args) -> dict:
     return {"kind": "OMA", "applicant": {"kind": "OMS", "cd": cd, "name": name}, "arguments": [
         a if isinstance(a, dict) else {"kind": "OMI", "integer": a} if isinstance(a, int)
         else {"kind": "OMV", "name": a} for a in args]}
+
+
+class Remembered(unittest.TestCase):
+    def test_a_result_is_kept_until_the_text_or_the_script_changes(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(remembered, "FOLDER", Path(d)):
+            script, calls = Path(d) / "script.py", []
+            script.write_text("1")
+
+            def run(*texts: str) -> list[int]:
+                memory = remembered.Memory("test", [script])
+                size = remembered.of_text(memory)(lambda text: calls.append(text) or len(text))
+                out = [size(t) for t in texts]
+                memory.save()
+                return out
+            self.assertEqual(run("a", "bb", "a"), [1, 2, 1])
+            self.assertEqual(run("a", "bb", "ccc"), [1, 2, 3])
+            self.assertEqual(calls, ["a", "bb", "ccc"])
+            script.write_text("2")
+            run("a")
+            self.assertEqual(calls, ["a", "bb", "ccc", "a"])
+            (Path(d) / "test.pickle").write_bytes(b"no pickle")
+            self.assertEqual(run("a"), [1])
+
+    def test_scripts_that_decide_a_result(self):
+        names = {p.name for p in remembered.scripts_of(state_rubi_rules.__file__)}
+        self.assertLessEqual({"state_rubi_rules.py", "rule_translation.py", "rubi_shapes.py", "exponents.py", "range_data.py"}, names)
+
+
+class TextsOfGit(unittest.TestCase):
+    def test_old_texts_and_added_lines(self):
+        """Read with one git process each: the texts at a revision, and the new lines with their numbers."""
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(verify_changed, "ROOT", Path(d)):
+            def git(*args):
+                subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@example.org", *args], cwd=d, check=True, capture_output=True)
+            files = {"a.lean": "one\n++ two\n-- three\nfour\n", "b.lean": "ü\r\nb", "c.lean": ""}
+            for f, text in files.items():
+                (Path(d) / f).write_bytes(text.encode())
+            git("init", "-q")
+            git("add", "a.lean", "b.lean", "c.lean")
+            git("commit", "-qm", "x")
+            self.assertEqual(verify_changed.files_at("HEAD", files), files | {"b.lean": "ü\nb"})
+            with self.assertRaises(FileNotFoundError):
+                verify_changed.files_at("HEAD", ["a.lean", "gone.lean"])
+            (Path(d) / "a.lean").write_text("one\n++ sorry\nfour\n++ b/b.lean\ndiff --git x y\n")
+            (Path(d) / "new.lean").write_text("-- sorry\nsorry\n")
+            added = verify_changed.added_lines("HEAD", ["a.lean", "b.lean", "new.lean"])
+            self.assertEqual(added["a.lean"], [(2, "++ sorry"), (4, "++ b/b.lean"), (5, "diff --git x y")])
+            self.assertEqual(added["b.lean"], [])
+            self.assertEqual(added["new.lean"][:2], [(1, "-- sorry"), (2, "sorry")])
+            self.assertEqual(verify_changed.forbidden("HEAD", ["a.lean", "new.lean"]), ["a.lean:2: ++ sorry", "new.lean:2: sorry"])
 
 
 class ExtraConditions(unittest.TestCase):
@@ -695,15 +747,39 @@ class CheckMine(unittest.TestCase):
         self.assertEqual(check_mine.naming_modules({"OSR.R.S1.rule1"}, texts, imports), {"S1.Proofs1", "S2.Proofs1"})
         self.assertEqual(check_mine.naming_modules({"OSR.R.S1.rule2"}, texts, imports), set())
 
+    def test_tables_that_the_export_refuses(self):
+        """`read_tables` stops where OSRExport/Tables.lean and OSRExport/Discovery.lean do, with the same words."""
+        header, row, marks = "\t".join(check_mine.LAYOUT_COLUMNS), "r\t1\tS\tP\tR.r\tR.r_real", "id\tdomain\treason\n"
+        good = f"# x\r\n{header}\n\n{row}\n"
+        self.assertEqual(check_mine.read_tables(good, marks + "r\treal\twhy", marks), ({"r": row.split("\t")}, {"r": ["real"]}, {}))
+        for tables, words in (
+                (("# x\n", marks, marks), "layout: empty file"),
+                ((row, marks, marks), "layout: header is"),
+                ((f"{good}{row}\n", marks, marks), "layout: rule r is placed twice"),
+                ((f"{good}s\t1\n", marks, marks), "layout: a row has 2 fields, expected 6"),
+                ((good, marks + "r\treal", marks), "no-instance: expected three columns"),
+                ((good, marks + "r\treal\t", marks), "no-instance: r has no reason"),
+                ((good, marks + "r\tboolean\twhy", marks), "no-instance: unknown domain boolean"),
+                ((good, marks + "s\treal\twhy", marks), "no-instance: rule s is not in the layout"),
+                ((good, marks, marks + "s\treal\twhy"), "no-common-domain: rule s is not in the layout"),
+                ((good, marks, marks + "r\tcomplex\twhy"), "no-common-domain: r is listed for another domain")):
+            with self.assertRaises(ValueError) as e:
+                check_mine.read_tables(*tables)
+            self.assertIn(words, str(e.exception))
+
     def test_rows_to_check(self):
         rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{i}", f"OSR.R.{i}_real OSR.R.{i}_complex"))
                          for i, m in (("a", "P1"), ("b", "P1"), ("c", "P2"), ("d", "P3")))]
         proved = {"P1": {"OSR.R.a_real"}, "P2": {"OSR.R.c_real"}, "P3": {"OSR.R.d_real"}}
         found = check_mine.rows_to_check(rows, {rows[1], rows[2], rows[4]}, proved, {"P1", "P2"})
         self.assertEqual([i for i, *_ in found], ["a", "c"])
-        text = check_mine.row_check(found)
+        header = "\t".join(check_mine.LAYOUT_COLUMNS)
+        tables = check_mine.read_tables("\n".join([rows[0], header, *rows[1:]]), "id\tdomain\treason\nc\treal\twhy\nc\tcomplex\twhy\n",
+                                        "id\tdomain\treason\na\treal\twhy\n")
+        text = check_mine.row_check(found, tables)
         self.assertIn("import P1\nimport P2\nimport Stated\n", text)
-        self.assertIn('let ids := ["a", "c"]', text)
+        self.assertIn('(["a", "1", "Stated", "P1", "OSR.R.a", "OSR.R.a_real OSR.R.a_complex"], [], [.real]),\n', text)
+        self.assertIn('(["c", "1", "Stated", "P2", "OSR.R.c", "OSR.R.c_real OSR.R.c_complex"], [.complex, .real], [])]', text)
         for check in ("wellFormed", "residualIntegralsWellFormed", "excludedPointsWellFormed", "branchCutsWellFormed",
                       "conditionsWellFormed"):  # as the export
             self.assertIn(f"r.{check}, ", text)

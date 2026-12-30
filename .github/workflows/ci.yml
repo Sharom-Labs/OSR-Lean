@@ -48,6 +48,8 @@ jobs:
 
       - name: Check that names follow Mathlib's capitalization
         run: python3 scripts/names/test_names.py --lean && just check-names
+        env:
+          OSR_BUILDER: lake
 
       - name: Audit and export
         run: just export generated

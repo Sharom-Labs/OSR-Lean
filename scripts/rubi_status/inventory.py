@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import collections
 import sys
+import json
 import statement_content
 from extra_conditions import extra_text
+from remembered import digest
 
 from .codes import (CONTRIBUTING_URL, DOMAINS, INTEGER_ONLY, KINDS, LABELS, ORDER, RANK, REPO_URL,
                     ROOT, chapter_of, parse_legacy, section_key, split_section)
@@ -14,6 +16,17 @@ from .record_status import (branch_cuts, check_examined, content_status, counted
                             excluded_points, extension_name, first_finding, load_no_instance,
                             load_ranges, load_reasons, load_special_cases, load_special_points,
                             on_part_of_domain, only_with, record_status, uses_symbol, variant_only)
+
+# Where the class of a rule's exponents is kept (`remembered.Memory`); `state_rubi_rules.py --check` sets it.
+memory = None
+
+
+def class_of(rule: dict) -> str:
+    if memory is None:
+        return exponent_class(rule)
+    return memory.get(("exponents", digest(json.dumps([rule.get(k) for k in ("pattern", "replacement", "conditions")]))),
+                      lambda: exponent_class(rule))
+
 
 def build(export: dict, report: dict, rules: list, release_rules: list, issue_map: dict, commit: str,
           extensions: list | None = None):
@@ -75,7 +88,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
             unknown.append(f"{rule['id']} ({rule.get('legacy_id')})")
             continue
         st = {DOMAINS[v["domain"]]: v for v in rule["verification"]}
-        cls = exponent_class(rule)
+        cls = class_of(rule)
         status = {}
         for d in "RC":
             status[d] = record_status(st[d])

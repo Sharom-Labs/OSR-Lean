@@ -80,7 +80,9 @@ from rubi_state.compat import *  # keep imports through the original command mod
 
 from types import ModuleType
 
-from rubi_state import range_data, range_notes as range_note_tools
+import remembered  # noqa: E402
+from rubi_state import range_data, range_notes as range_note_tools, read_rules
+from rubi_status import inventory
 
 
 class _StateModule(ModuleType):
@@ -113,6 +115,9 @@ def main(argv=None) -> int:
     if missing:
         ap.error(f"{a.export} has no {' or '.join(missing)}: run `just export` first, or give the "
                  "directory of an export as the argument")
+    if a.check:
+        read_rules.memory = remembered.Memory("rule-data", lambda: remembered.scripts_of(__file__))
+        inventory.memory = remembered.Memory("exponents", lambda: remembered.scripts_of(inventory.__file__))
     targets, stated, unsupported, layout = generate(a.export)
     files = render_all(stated, unsupported, layout)
     if not stated:
