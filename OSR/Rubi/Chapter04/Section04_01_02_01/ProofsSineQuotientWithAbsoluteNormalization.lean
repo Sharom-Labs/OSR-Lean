@@ -43,7 +43,8 @@ def rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewriti
     integrals := [("osrIntegral1", inv normalized)]
     offCutComplex := [] }
 
-theorem rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingWithAbsoluteNormalization_holds_real : (rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingWithAbsoluteNormalization).HoldsForAllExponents .real := by
+theorem rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingWithAbsoluteNormalization_holds_real :
+    rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingWithAbsoluteNormalization.HoldsForAllExponents .real := by
   let L := InterpretationLaws.real
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc t hF => ?_
   simp [rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingWithAbsoluteNormalization, rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue,
