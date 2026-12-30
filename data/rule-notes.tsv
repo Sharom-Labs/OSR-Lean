@@ -7464,6 +7464,9 @@
 =05237fa194	result: Restore the printed polynomial and negative integral order tests; the literal divisor can vanish on this range.
 =12ccb6dcf9	corrected: Divide the rational weight on the same quartic radical; the written sign comparison already requires e to be nonzero.
 =4044f60680	result: The printed elliptic Pi has no value at parameter one and amplitude beyond pi/2, on a regular source.
+=93bba1bc66	corrected: Cancel the common affine factor of the quadratic denominator, shifting the power at its original base.
+=504eefb883	corrected: Pull the unchanged power of the stationary second affine factor out of the integral.
+=489ada9e57	result: The literal result has no value at a zero second resultant on a regular source.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -27149,3 +27152,12 @@ integration.rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomia
 integration.rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormByRationalWeightDivision	=12ccb6dcf9
 integration.rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted	=4044f60680
 integration.rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormByRationalWeightDivision	=12ccb6dcf9
+integration.rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted	=489ada9e57
+integration.rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor	=93bba1bc66
+integration.rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor	=504eefb883
+integration.rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAsPrinted	=489ada9e57
+integration.rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor	=93bba1bc66
+integration.rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor	=504eefb883
+integration.rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted	=489ada9e57
+integration.rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtSharedSecondFactor	=93bba1bc66
+integration.rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtStationarySecondFactor	=504eefb883
