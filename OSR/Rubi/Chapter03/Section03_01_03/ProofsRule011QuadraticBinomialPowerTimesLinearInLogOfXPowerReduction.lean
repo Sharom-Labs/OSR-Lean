@@ -9,6 +9,7 @@ import OSR.Rubi.Chapter03.Section03_01_03.ProofsRule010LinearPowerTimesPowerOfLi
 import OSR.Rubi.Chapter03.Section03_01_03.ProofsRules008To009OfPowerOfLinearInLogOfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_01_03.ProofsRules011To012OfLinearInLogOfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_01_03.ProofsRules013To021WithPowersOfLinearInLogOfX -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_03.RefutationsOfQuadraticWeightedLogsAtMovingCuts -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section
