@@ -45,14 +45,14 @@ abbrev r84 := rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadratic
 abbrev old60 := rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion
 abbrev old62 := rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion
 
-def atCommonRoot (tri : Bool) (r : CalculusRule) : CalculusRule :=
+def atCommonRoot (r : CalculusRule) (tri : Bool) : CalculusRule :=
   {r with
     id := r.id ++ "AtCommonRoot"
     conditions := [.ne (v "e") (z 0), .eq (divisor tri) (z 0)], result := v "I1",
     integrals := [("I1", m (m w (pow (q tri) (sub (v "p") (z 1)))) (cofactor tri))] }
 
 /-- If the denominator is stationary, use its constant inverse. -/
-def atStationary (tri : Bool) (r : CalculusRule) : CalculusRule :=
+def atStationary (r : CalculusRule) (tri : Bool) : CalculusRule :=
   {r with
     id := r.id ++ "AtStationaryBinomial"
     conditions := [.eq (v "e") (z 0)]
@@ -80,7 +80,7 @@ variable {K : Type} [NontriviallyNormedField K] [CharZero K]
   {I : FieldInterpretation K} {P : PowerExtension I}
 
 private theorem holds_of_laws (L : InterpretationLaws I P) (tri : Bool) :
-    let r := atCommonRoot tri (if tri then r83 else r84)
+    let r := atCommonRoot (if tri then r83 else r84) tri
     r.HoldsForIntegrandWithPowers I P r.body := by
   cases tri <;> refine L.one_integral_reduction_holds fun env hc t hF => ?_
   all_goals
@@ -111,7 +111,7 @@ private theorem holds_of_laws (L : InterpretationLaws I P) (tri : Bool) :
       simpa only [zero_sub] using cancel h hQ hB
 
 private theorem stationary_of_laws (L : InterpretationLaws I P) (tri : Bool) :
-    let r := atStationary tri (if tri then r83 else r84)
+    let r := atStationary (if tri then r83 else r84) tri
     r.HoldsForIntegrandWithPowers I P r.body := by
   cases tri <;> refine L.one_integral_reduction_holds fun env hc t hF => ?_
   all_goals
@@ -131,7 +131,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit QuarticQuotientsAtACommonR
 
 /-- Cancel the shared root using the cofactor at nonzero quadratic slope. -/
 def rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtCommonRoot : CalculusRule :=
-  atCommonRoot true r83
+  QuarticQuotientsAtACommonRoot.atCommonRoot rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion true
 
 theorem rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtCommonRoot_holds_real :
     rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtCommonRoot.HoldsForAllExponents .real :=
@@ -143,7 +143,7 @@ theorem rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinom
 
 /-- Cancel the shared root using the cofactor at nonzero quadratic slope. -/
 def rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtCommonRoot : CalculusRule :=
-  atCommonRoot false r84
+  QuarticQuotientsAtACommonRoot.atCommonRoot rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion false
 
 theorem rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtCommonRoot_holds_real :
     rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtCommonRoot.HoldsForAllExponents .real :=
@@ -155,7 +155,7 @@ theorem rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomi
 
 /-- Cancel the shared root using the cofactor at nonzero quadratic slope. -/
 def rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtCommonRoot : CalculusRule :=
-  atCommonRoot false old60
+  QuarticQuotientsAtACommonRoot.atCommonRoot rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion false
 
 theorem rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtCommonRoot_holds_real :
     rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtCommonRoot.HoldsForAllExponents .real :=
@@ -167,7 +167,7 @@ theorem rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuad
 
 /-- Cancel the shared root using the cofactor at nonzero quadratic slope. -/
 def rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtCommonRoot : CalculusRule :=
-  atCommonRoot false old62
+  QuarticQuotientsAtACommonRoot.atCommonRoot rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion false
 
 theorem rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtCommonRoot_holds_real :
     rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtCommonRoot.HoldsForAllExponents .real :=
@@ -179,7 +179,7 @@ theorem rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuad
 
 /-- Extract the constant inverse on the stationary-denominator chart. -/
 def rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtStationaryBinomial : CalculusRule :=
-  atStationary true r83
+  QuarticQuotientsAtACommonRoot.atStationary rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion true
 
 theorem rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtStationaryBinomial_holds_real :
     rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtStationaryBinomial.HoldsForAllExponents .real :=
@@ -191,7 +191,7 @@ theorem rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinom
 
 /-- Extract the constant inverse on the stationary-denominator chart. -/
 def rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtStationaryBinomial : CalculusRule :=
-  atStationary false r84
+  QuarticQuotientsAtACommonRoot.atStationary rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion false
 
 theorem rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtStationaryBinomial_holds_real :
     rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtStationaryBinomial.HoldsForAllExponents .real :=
@@ -203,7 +203,7 @@ theorem rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomi
 
 /-- Extract the constant inverse on the stationary-denominator chart. -/
 def rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtStationaryBinomial : CalculusRule :=
-  atStationary false old60
+  QuarticQuotientsAtACommonRoot.atStationary rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion false
 
 theorem rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtStationaryBinomial_holds_real :
     rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtStationaryBinomial.HoldsForAllExponents .real :=
@@ -215,7 +215,7 @@ theorem rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuad
 
 /-- Extract the constant inverse on the stationary-denominator chart. -/
 def rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtStationaryBinomial : CalculusRule :=
-  atStationary false old62
+  QuarticQuotientsAtACommonRoot.atStationary rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion false
 
 theorem rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtStationaryBinomial_holds_real :
     rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtStationaryBinomial.HoldsForAllExponents .real :=
