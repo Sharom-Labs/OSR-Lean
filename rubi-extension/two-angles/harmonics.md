@@ -49,3 +49,42 @@ replay differentiates the parsed result numerically at six regular points
 It does not run Wolfram or claim that the released selectors themselves
 check all the formula's domain conditions. Examples are from Nasser M.
 Abbasi's [12000.org collection](https://12000.org/).
+
+## Release audit for the 29 work cases
+
+The literal replay runs the listed release patterns and B0, not a generic
+symbolic or numerical integrator. Numeric evaluation of `Hypergeometric2F1`
+is only for checking the derivative of an already written terminal.
+
+| Released rules | Literal scope and conditions |
+|---|---|
+| §4.7.7 #11–12 | Integer tangent/cotangent powers. #11 matches both tangent work cases. Its `ExpandIntegrand` expands the two affine binomials in the common exponential. The resulting terms close by §2.3 #1 (nonzero exponential rate) and #58 (Gauss chart, not an unconditional terminal). #12 has the opposite pole sign and is not reached by these work inputs. |
+| §4.7.7 #17–18 | Lower positive secant/cosecant order by two for `n>2` and `λ²+(n−2)²*d²≠0`, with exponential rate `λ`. Terminal #15–16 handles equality in that test for `n>2`. The literal paths on the symbolic work inputs take #17–18 where applicable. |
+| §4.7.7 #21, #23 | Shifted forms with explicit quarter-period shifts. Not needed for the work rows; the phase factor and argument absorb the same `k*Pi`, so they do not furnish a reciprocal chart. |
+| §4.7.7 #22, #24 | Secant and cosecant terminals at integer residual order `N`. Require `d≠0`, `α=N/2+λ/(2*I*d)` not a nonpositive integer, and respectively `-E^(2*I*V)` or `E^(2*I*V)` off `[1,+∞)`. In particular `2*I*d*α` cannot vanish. These are conditions of the **written result**, not all tested by the released Rubi selectors. |
+| Zero harmonic | Deactivate by §4.1.0.1 #1. The released `UnifyInertTrigFunction` maps a lone secant power to cosecant at `V+Pi/2`. Use §4.5.1.1 #1/#2/#4 or §4.3.1.1 #1/#3, with released linear powers for the elementary residuals. The written `ArcTanh` and `Log` must stay off their cuts. |
+
+For #58 in this replay, the binomial power is `p<0`, the affine exponential
+rate `λ` is nonzero, and the Gauss second parameter `λ/(2*I*d)` must not be
+a nonpositive integer. Its argument is the signed exponential for that
+binomial (minus the exponential for tangent). These restrictions, those
+in the table, and the original source domain are checked on the returned
+expression, not by comparing it with a stored answer. An example on the
+cut (`V=-I` for the order-one cosecant form) and an order-one resonance
+(`λ=-3*I*d`) show why this is **conditional closure**, not full coverage of
+all regular source points or all slope specializations. Lane H's written
+same-angle product and linear-combination rules do not match a single
+secant/cosecant power there; neither #17–18 nor their zero-test variants
+apply at order one. No duplicate B1 rule or rational-ratio shortcut is
+introduced here.
+
+```sh
+python3 scripts/check_two_angle_harmonics.py /path/to/two-angles/work.json --expect 29
+```
+
+All **29 of 29** work expressions closed on the stated charts: 17 cosecant,
+10 secant, and 2 tangent cases, at **174** derivative checkpoints. No work
+expression was counted merely for reaching a one-angle residual. This is
+not an unconditional solve count on complex cuts or at resonant slopes.
+Part 2 held-aside work is reserved for the end, after terminal ownership and
+coverage are settled.

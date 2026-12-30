@@ -135,6 +135,7 @@ def eval_term(tree, env):
         return h == 'And'
     a = [eval_term(t, env) for t in a]
     h = env.get(h, h)
+    if callable(h): return h(*a)
     if h == 'Add': return add(*a)
     if h in ('Multiply', 'Dist', 'Star'): return mul(*(a[:2] if h != 'Multiply' else a))
     if h == 'Power': return power(*a)
@@ -216,9 +217,8 @@ def match(p, t, env):
         if at(t, 'Power'):
             for e in match(args[0], t[1], env):
                 yield from assume(args[1], t[2], e)
-        else:
-            for e in match(args[0], t, env):
-                yield from assume(args[1], 1, e)
+        for e in match(args[0], t, env):
+            yield from assume(args[1], 1, e)
         return
     if not isinstance(t, tuple) or len(t) != len(p):
         return
@@ -229,9 +229,10 @@ def match(p, t, env):
 
 
 class Downvalues:
-    def __init__(self, rules, trace):
+    def __init__(self, rules, trace, *, utilities=None):
         self.rules = [(r.id, freeze(r.pattern[1]), freeze(r.result), freeze(r.guards)) for r in rules]
         self.trace = trace
+        self.utilities = utilities or {}
         self.active = set()
         self.solved = {}
 
@@ -250,7 +251,7 @@ class Downvalues:
             if at(body, 'Add'):
                 return add(*(self.solve(s, terminal) for s in body[1:]))
             for key, pattern, rhs, guards in self.rules:
-                for env in match(pattern, body, {'x': 'x'}):
+                for env in match(pattern, body, {'x': 'x', **self.utilities}):
                     good = eval_term(guards, env)
                     if good is True:
                         self.trace[key] += 1
