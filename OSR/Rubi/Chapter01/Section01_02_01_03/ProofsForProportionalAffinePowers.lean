@@ -22,7 +22,7 @@ local notation "parentRule" => rubi01_02_01_03Rule003TwoLinearPowersTimesQuadrat
 
 /-- The written selector only equates the cross products of the affine coefficients. -/
 def rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewritingAsPrinted : CalculusRule :=
-  { parentRule with
+  { rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewriting with
     id := rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewriting.id ++ "AsPrinted"
     conditions := [.eq (.app2 .add (.app2 .mul (.var "e") (.var "f"))
       (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)]

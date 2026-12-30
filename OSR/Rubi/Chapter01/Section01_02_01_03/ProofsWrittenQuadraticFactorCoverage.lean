@@ -10,10 +10,12 @@ import OSR.Toolkit.UndefinedWrittenResult
 namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-/-- Register the existing statement as the written release rule; neither its tests nor its result change. -/
+/-- Retain the written result and make the matched affine slope explicit. -/
 def rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingAsWritten : CalculusRule :=
   { rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewriting with
-    id := "integration.rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingAsWritten" }
+    id := "integration.rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingAsWritten"
+    conditions := rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewriting.conditions ++
+      [.ne (.var "e") (.int 0)] }
 
 local notation "written" => rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingAsWritten
 local notation "ordinary" => rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingNondegenerate
