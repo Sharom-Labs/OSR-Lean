@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.LinearCombination
+public import OSR.HeadSemantics
+import OSR.Toolkit.LinearCombination
 
 /-! # Real scales determined by the source domain
 

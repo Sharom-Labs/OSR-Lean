@@ -2,12 +2,11 @@ module
 
 
 public import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsAffineThreeBinomialExpansionsWithoutOrderSelectors
-import OSR.FractionalPower.PrincipalValues.Refutations
-import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.UndefinedWrittenResult
-import OSR.Toolkit.LinearCombination
-
 public import OSR.Toolkit.VariantCoverage
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.UndefinedWrittenResult
 
 /-! # The integer-order factor when two binomials are proportional -/
 

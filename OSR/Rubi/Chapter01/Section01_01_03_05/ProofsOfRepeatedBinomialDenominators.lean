@@ -1,12 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRules002To009OfBinomialByExpansion
-import OSR.Toolkit.LogarithmicDerivative
+public import OSR.Rubi.Chapter01.Section01_01_03_05.StatedRules001To018
 public import OSR.Toolkit.VariantCoverage
-import OSR.Toolkit.UndefinedWrittenResult
-import OSR.FractionalPower.RealCounterexample
-import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.LogarithmicDerivative
+import OSR.Toolkit.UndefinedWrittenResult
 
 /-! # Partial fractions at a repeated binomial denominator -/
 

@@ -4,9 +4,9 @@ public import OSR.Rubi.Chapter01.Section01_01_04_02.StatedRules005To019
 public import OSR.Toolkit.AbsoluteMonomialNormalization
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.UndefinedWrittenResult
-import OSR.Toolkit.RealScaleFromNonintegerCoordinateOrder
 import OSR.Rubi.Chapter01.Section01_01_04_02.ProofsRules005To019OfXPowerAndPowerOfXPowerSumByRewriting
+import OSR.Toolkit.RealScaleFromNonintegerCoordinateOrder
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 
