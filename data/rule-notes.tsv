@@ -7385,6 +7385,10 @@
 =1710bb4f62	strengthened: the only additional condition is f ≠ 0. The two nonzero isotropic coefficients follow from the printed tests and the source domain.
 =898e8f6a53	result: At d=0 the printed isotropic selector can hold and the source can be regular, but the displayed result divides by d.
 =f30d2f4222	result: The printed selector admits a constant phase with nonzero radicand, but the result divides by the vanishing slope.
+=f3daff42fd	corrected: corrects integration.rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewriting: On the equal-squares locus, the nonzero sum forces the two summands to agree. Double the first summand instead of dividing by their conjugate product.
+=8dcc1ad15e	corrected: corrects integration.rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewriting: On the equal-squares locus, the nonzero sum forces the two summands to agree. Double the first summand instead of dividing by their conjugate product.
+=bd1e85cd1c	corrected: corrects integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewriting: On the equal-squares locus, the nonzero sum forces the two summands to agree. Double the first summand instead of dividing by their conjugate product.
+=8b4e450a7c	result: The selector permits both squared terms to match; the written prefactor raises a zero conjugate divisor to a negative integer.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26394,3 +26398,12 @@ integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedFormAtZeroSlope	
 integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedFormHalfAngleForm	corrected: corrects integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm: At nonzero slope substitute the tangent of the half angle, keeping the radicand as one value and imposing no elliptic path restriction.
 integration.rubi04_05_10Rule001LinearPowerTimesCscReductionAtZeroPhaseSlope	corrected: corrects integration.rubi04_05_10Rule001LinearPowerTimesCscReduction: When fz vanishes in the scalar statement, cosecant is constant and the affine power integrates directly. This claim does not establish that the original Mathematica pattern matches an evaluated zero.
 integration.rubi04_05_10Rule003LinearPowerTimesCscReductionAtZeroPhaseSlope	corrected: corrects integration.rubi04_05_10Rule003LinearPowerTimesCscReduction: When fz vanishes in the scalar statement, cosecant is constant and the affine power integrates directly. This claim does not establish that the original Mathematica pattern matches an evaluated zero.
+integration.rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewritingAsPrinted	=8b4e450a7c
+integration.rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewritingWithEqualSquaredSummands	=f3daff42fd
+integration.rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewritingWithEqualSquaredSummandsFunctionFactor	=f3daff42fd
+integration.rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewritingAsPrinted	=8b4e450a7c
+integration.rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewritingWithEqualSquaredSummands	=8dcc1ad15e
+integration.rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewritingWithEqualSquaredSummandsFunctionFactor	=8dcc1ad15e
+integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingAsPrinted	residual: The written residual divides by a conjugate product that vanishes identically, although the input denominator is regular.
+integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummands	=bd1e85cd1c
+integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummandsFunctionFactor	=bd1e85cd1c

@@ -616,3 +616,15 @@ integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedFormHalfAngleFor
 integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedFormHalfAngleForm	complex	instance	Take a=2, b=1, c=π/2, d=1, x=0. The source radicand equals 3.
 integration.rubi04_05_10Rule001LinearPowerTimesCscReductionAtZeroPhaseSlope	complex	instance	Take c=d=f=m=1, e=π/2, fz=x=0, k=2. The cosecant and the affine weight both equal 1.
 integration.rubi04_05_10Rule003LinearPowerTimesCscReductionAtZeroPhaseSlope	complex	instance	Take c=d=f=m=1, e=π/2, fz=x=0. The cosecant and the affine weight both equal 1.
+integration.rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewritingWithEqualSquaredSummands	real	instance	Take a=c=0, b=d=e=f=n=x=1, m=-1, and u=1. Both weighted roots equal 1.
+integration.rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewritingWithEqualSquaredSummands	complex	instance	Take a=c=0, b=d=e=f=n=x=1, m=-1, and u=1. Both weighted roots equal 1.
+integration.rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewritingWithEqualSquaredSummandsFunctionFactor	real	instance	Take a=c=0, b=d=e=f=n=x=1, m=-1, and u identically 1. Both weighted roots equal 1.
+integration.rubi09_03Rule010FunctionTimesPowerOfSqrtBinomialRewritingWithEqualSquaredSummandsFunctionFactor	complex	instance	Take a=c=0, b=d=e=f=n=x=1, m=-1, and u identically 1. Both weighted roots equal 1.
+integration.rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewritingWithEqualSquaredSummands	real	instance	Take a=c=0, b=d=e=f=n=x=1, m=-1, and u=1. Both weighted roots equal 1.
+integration.rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewritingWithEqualSquaredSummands	complex	instance	Take a=c=0, b=d=e=f=n=x=1, m=-1, and u=1. Both weighted roots equal 1.
+integration.rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewritingWithEqualSquaredSummandsFunctionFactor	real	instance	Take a=c=0, b=d=e=f=n=x=1, m=-1, and u identically 1. Both weighted roots equal 1.
+integration.rubi09_03Rule011FunctionTimesPowerOfSqrtBinomialRewritingWithEqualSquaredSummandsFunctionFactor	complex	instance	Take a=c=0, b=d=e=f=n=x=1, m=-1, and u identically 1. Both weighted roots equal 1.
+integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummands	real	instance	Take a=b=c=m=x=1, n=2, and u=1. Both denominator summands equal 1.
+integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummands	complex	instance	Take a=b=c=m=x=1, n=2, and u=1. Both denominator summands equal 1.
+integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummandsFunctionFactor	real	instance	Take a=b=c=m=x=1, n=2, and u identically 1. Both denominator summands equal 1.
+integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummandsFunctionFactor	complex	instance	Take a=b=c=m=x=1, n=2, and u identically 1. Both denominator summands equal 1.
