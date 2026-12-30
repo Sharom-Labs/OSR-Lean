@@ -123,7 +123,9 @@ def rubi01_02_01_05Rule048LinearOverProductOfQuadraticAndSqrtQuadraticExpansionA
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q:54" }
 
 /-- Split the original denominator without evaluating the pair's resultant. -/
-def rubi01_02_01_05Rule048LinearOverProductOfQuadraticAndSqrtQuadraticExpansionSplitDenominator : CalculusRule := splitDenominator .both
+def rubi01_02_01_05Rule048LinearOverProductOfQuadraticAndSqrtQuadraticExpansionSplitDenominator : CalculusRule :=
+  { splitDenominator .both with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q:54" }
 
 /-- For denominator `1+x²` and radicand `2+i*x+x²`, the resultant is zero
 while the source with `g = h = 1` is regular near `x = 0`. -/
@@ -134,7 +136,9 @@ theorem rubi01_02_01_05Rule048LinearOverProductOfQuadraticAndSqrtQuadraticExpans
     rubi01_02_01_05Rule048LinearOverProductOfQuadraticAndSqrtQuadraticExpansionSplitDenominator.HoldsForAllExponents .complex := split_holds_complex .both
 
 /-- Normalize the nonconstant affine denominator to the new coordinate. -/
-def rubi01_02_01_05Rule048LinearOverProductOfQuadraticAndSqrtQuadraticExpansionAffineDenominatorCoordinate : CalculusRule := affineDenominator false
+def rubi01_02_01_05Rule048LinearOverProductOfQuadraticAndSqrtQuadraticExpansionAffineDenominatorCoordinate : CalculusRule :=
+  { affineDenominator false with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q:54" }
 
 theorem rubi01_02_01_05Rule048LinearOverProductOfQuadraticAndSqrtQuadraticExpansionAffineDenominatorCoordinate_holds_complex :
     rubi01_02_01_05Rule048LinearOverProductOfQuadraticAndSqrtQuadraticExpansionAffineDenominatorCoordinate.HoldsForAllExponents .complex := affine_holds_complex false
@@ -150,7 +154,9 @@ def rubi01_02_01_05Rule049LinearOverProductOfQuadraticBinomialAndSqrtQuadraticEx
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q:55" }
 
 /-- Split the original denominator without evaluating the pair's resultant. -/
-def rubi01_02_01_05Rule049LinearOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator : CalculusRule := splitDenominator .firstBinomial
+def rubi01_02_01_05Rule049LinearOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator : CalculusRule :=
+  { splitDenominator .firstBinomial with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q:55" }
 
 /-- For denominator `1+x²` and radicand `2+i*x+x²`, the resultant is zero
 while the source with `g = h = 1` is regular near `x = 0`. -/
@@ -170,7 +176,9 @@ def rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomialEx
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q:56" }
 
 /-- Split the original denominator without evaluating the pair's resultant. -/
-def rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionSplitDenominator : CalculusRule := splitDenominator .secondBinomial
+def rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionSplitDenominator : CalculusRule :=
+  { splitDenominator .secondBinomial with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q:56" }
 
 /-- For denominator `2+i*x+x²` and radicand `1+x²`, the resultant is zero
 while the source with `g = h = 1` is regular near `x = 0`. -/
@@ -181,7 +189,9 @@ theorem rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomi
     rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionSplitDenominator.HoldsForAllExponents .complex := split_holds_complex .secondBinomial
 
 /-- Normalize the nonconstant affine denominator to the new coordinate. -/
-def rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAffineDenominatorCoordinate : CalculusRule := affineDenominator true
+def rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAffineDenominatorCoordinate : CalculusRule :=
+  { affineDenominator true with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q:56" }
 
 theorem rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAffineDenominatorCoordinate_holds_complex :
     rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAffineDenominatorCoordinate.HoldsForAllExponents .complex := affine_holds_complex true
