@@ -121,6 +121,9 @@ private theorem reciprocal_sample_conditions :
     monomial_heads [ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
       polynomialOfFunction_one, isPolynomialFunction_one, reciprocalCutSample,
       FieldInterpretation.complex, PowerExtension.complexWithHeads]
+  intro q hq
+  have hq' := congrArg Complex.im hq
+  norm_num at hq'
 
 private theorem reciprocal_sample_source :
     ∀ᶠ z : ℂ in 𝓝 (-1), DefinedWithPowers
