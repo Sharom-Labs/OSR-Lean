@@ -29,7 +29,7 @@ def rubi01_01_03_01Rule043BinomialPowerClosedFormAsWritten : CalculusRule :=
       let u := Expr.pow (.var "n") (.int (-1))
       let v := Expr.app2 .add u (.var "p")
       [.or (.int (.var "p")) (.gt (.var "a") (.int 0)),
-          .or (.nint (.var "p")) (.ge (.int 0) (.var "p")),
+        .or (.nint (.var "p")) (.ge (.int 0) (.var "p")),
         .nint u, .or (.nint v) (.ge v (.int 0))] }
 
 noncomputable def rubi01_01_03_01Rule043BinomialPowerClosedFormAsWritten.heads : List HeadSemantics :=
