@@ -594,3 +594,5 @@ integration.rubi04_01_04_01Rule002SinPowerTimesQuadraticBinomialInSinClosedFormA
 integration.rubi04_01_04_01Rule002SinPowerTimesQuadraticBinomialInSinClosedFormAtOrderMinusOne	complex	instance	Take b=C=1, A=x=0, m=−1, e=π/2 and f=1. The source has value 1.
 integration.rubi04_01_06Rule007SqrtOfLinearInCosAndSinRewritingInLaurentForm	complex	instance	Take a=2, b=−1, c=d=x=0, e=1. The source radicand and the Laurent radicand are both 1.
 integration.rubi04_01_06Rule017OneOverSqrtOfLinearInCosAndSinRewritingInLaurentForm	complex	instance	Take a=2, b=−1, c=d=x=0, e=1. The source radicand and the Laurent radicand are both 1.
+integration.rubi04_01_12Rule063XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithUnsplitWeight	real	instance	Take a=e=b=d=1, c=n=m=0, p=1 and x=1. The source and reciprocal residual are both positive.
+integration.rubi04_01_12Rule064XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithUnsplitWeight	real	instance	Take a=e=b=d=1, c=n=m=0, p=1 and x=1. The source and reciprocal residual are both positive.
