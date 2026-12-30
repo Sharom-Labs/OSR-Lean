@@ -71,11 +71,11 @@ def rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten : CalculusR
     id := rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion.id ++ "AsWritten"
     conditions := [] }
 
-private theorem repeatedSampleReal : ∀ᶠ v : ℝ in 𝓝 1, 0 < 1 + v :=
+private theorem repeated_sample_real : ∀ᶠ v : ℝ in 𝓝 1, 0 < 1 + v :=
   (show Continuous (fun v : ℝ => 1 + v) by fun_prop).continuousAt.eventually
     (lt_mem_nhds (by norm_num))
 
-private theorem repeatedSampleComplex : ∀ᶠ v : ℂ in 𝓝 1, 1 + v ∈ Complex.slitPlane :=
+private theorem repeated_sample_complex : ∀ᶠ v : ℂ in 𝓝 1, 1 + v ∈ Complex.slitPlane :=
   (show Continuous (fun v : ℂ => 1 + v) by fun_prop).continuousAt.eventually_mem
     (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
 
@@ -95,7 +95,7 @@ theorem rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten_not_hol
     simp [r, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten] at hi
     rcases hi with rfl | rfl <;> rfl
   · real_defined [r, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten, FieldInterpretation.real]
-  · filter_upwards [repeatedSampleReal, lt_mem_nhds (zero_lt_one : (0 : ℝ) < 1)] with v hv hx
+  · filter_upwards [repeated_sample_real, lt_mem_nhds (zero_lt_one : (0 : ℝ) < 1)] with v hv hx
     real_defined [r, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten, hv, hx, hv.ne', (mul_pos hv hv).ne']
   · intro Φ
     real_defined [r, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten, FieldInterpretation.real, PowerExtension.real]
@@ -109,7 +109,7 @@ theorem rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten_not_hol
     simp [r, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten] at hi
     rcases hi with rfl | rfl <;> rfl
   · readRepeatedComplex [r, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten]
-  · filter_upwards [repeatedSampleComplex, Complex.isOpen_slitPlane.mem_nhds (by simp : (1 : ℂ) ∈ Complex.slitPlane)] with v hv hx
+  · filter_upwards [repeated_sample_complex, Complex.isOpen_slitPlane.mem_nhds (by simp : (1 : ℂ) ∈ Complex.slitPlane)] with v hv hx
     have hn := Complex.slitPlane_ne_zero hv
     readRepeatedComplex [r, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten, hv, hx, hn, mul_ne_zero hn hn]
   · intro Φ
@@ -126,7 +126,7 @@ theorem rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten_covered
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
   · simp [rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten]
-  · filter_upwards [repeatedSampleReal, lt_mem_nhds (zero_lt_one : (0 : ℝ) < 1)] with v hv hx
+  · filter_upwards [repeated_sample_real, lt_mem_nhds (zero_lt_one : (0 : ℝ) < 1)] with v hv hx
     real_defined [CoverageReading.real, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion, PowerExtension.realWithHeads,
       FieldInterpretation.withHeadInterpretation, hv, hx, hv.ne', (mul_pos hv hv).ne']
   · intro E _ env t h
@@ -144,7 +144,7 @@ theorem rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten_covered
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
   · simp [rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten]
-  · filter_upwards [repeatedSampleComplex, Complex.isOpen_slitPlane.mem_nhds (by simp : (1 : ℂ) ∈ Complex.slitPlane)] with v hv hx
+  · filter_upwards [repeated_sample_complex, Complex.isOpen_slitPlane.mem_nhds (by simp : (1 : ℂ) ∈ Complex.slitPlane)] with v hv hx
     have hn := Complex.slitPlane_ne_zero hv
     readRepeatedComplex [rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion, rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionAsWritten, hv, hx, hn, mul_ne_zero hn hn]
   · intro E _ env t h

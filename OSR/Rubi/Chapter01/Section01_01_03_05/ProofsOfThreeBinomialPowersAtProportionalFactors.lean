@@ -42,7 +42,7 @@ def rubi01_01_03_05Rule012ThreeBinomialPowersExpansionOnSecondBase : CalculusRul
     integrals := [("I1", .app2 .mul (.pow (binomial "c" "d") (.app2 .add (.var "q") (.var "p")))
       (.pow (binomial "e" "f") (.var "r")))] }
 
-private theorem expansionOnSecondBase {𝕜 : Type} [NontriviallyNormedField 𝕜]
+private theorem expansion_on_second_base {𝕜 : Type} [NontriviallyNormedField 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
     let R := rubi01_01_03_05Rule012ThreeBinomialPowersExpansionOnSecondBase
     ReductionHoldsForAllExponents I P "x" R.conditions R.body R.result R.integrals := by
@@ -72,17 +72,17 @@ private theorem expansionOnSecondBase {𝕜 : Type} [NontriviallyNormedField �
 
 theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionOnSecondBase_holds_real :
     rubi01_01_03_05Rule012ThreeBinomialPowersExpansionOnSecondBase.HoldsForAllExponents .real :=
-  expansionOnSecondBase InterpretationLaws.real
+  expansion_on_second_base InterpretationLaws.real
 
 theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionOnSecondBase_holds_complex :
     rubi01_01_03_05Rule012ThreeBinomialPowersExpansionOnSecondBase.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) (expansionOnSecondBase InterpretationLaws.complex)
+  .of_off_all_cuts (by decide) (expansion_on_second_base InterpretationLaws.complex)
 
-private theorem samplePowerReal : ∀ᶠ v : ℝ in 𝓝 1, 0 < 1 + v :=
+private theorem power_sample_real : ∀ᶠ v : ℝ in 𝓝 1, 0 < 1 + v :=
   (show Continuous (fun v : ℝ => 1 + v) by fun_prop).continuousAt.eventually
     (lt_mem_nhds (by norm_num))
 
-private theorem samplePowerComplex : ∀ᶠ v : ℂ in 𝓝 1, 1 + v ∈ Complex.slitPlane :=
+private theorem power_sample_complex : ∀ᶠ v : ℂ in 𝓝 1, 1 + v ∈ Complex.slitPlane :=
   (show Continuous (fun v : ℂ => 1 + v) by fun_prop).continuousAt.eventually_mem
     (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
 
@@ -112,7 +112,7 @@ theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionAsWritten_not_holds_re
     simp [R, rubi01_01_03_05Rule012ThreeBinomialPowersExpansionAsWritten, rubi01_01_03_05Rule012ThreeBinomialPowersExpansion] at hi
     rcases hi with rfl | rfl <;> rfl
   · readPowerReal [R, powerWitness, FieldInterpretation.real]
-  · filter_upwards [samplePowerReal, lt_mem_nhds (zero_lt_one : (0 : ℝ) < 1)] with v hv hx
+  · filter_upwards [power_sample_real, lt_mem_nhds (zero_lt_one : (0 : ℝ) < 1)] with v hv hx
     readPowerReal [R, hv, hx, hv.ne']
   · intro Φ
     readPowerReal [R, powerWitness, FieldInterpretation.real, PowerExtension.real]
@@ -127,7 +127,7 @@ theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionAsWritten_covered_by_v
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro R (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
   · readPowerReal [powerWitness, FieldInterpretation.real]
-  · filter_upwards [samplePowerReal, lt_mem_nhds (zero_lt_one : (0 : ℝ) < 1)] with v hv hx
+  · filter_upwards [power_sample_real, lt_mem_nhds (zero_lt_one : (0 : ℝ) < 1)] with v hv hx
     readPowerReal [hv, hx, hv.ne']
   · intro E _ env t h
     by_cases hb : env "b" = 0
@@ -151,7 +151,7 @@ theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionAsWritten_not_holds_co
     simp [R, rubi01_01_03_05Rule012ThreeBinomialPowersExpansionAsWritten, rubi01_01_03_05Rule012ThreeBinomialPowersExpansion] at hi
     rcases hi with rfl | rfl <;> rfl
   · readPowerComplex [R, powerWitness, FieldInterpretation.complex]
-  · filter_upwards [samplePowerComplex, Complex.isOpen_slitPlane.mem_nhds (by simp : (1 : ℂ) ∈ Complex.slitPlane)] with v hv hx
+  · filter_upwards [power_sample_complex, Complex.isOpen_slitPlane.mem_nhds (by simp : (1 : ℂ) ∈ Complex.slitPlane)] with v hv hx
     readPowerComplex [R, powerWitness, hv, hx, Complex.slitPlane_ne_zero hv]
   · intro Φ
     readPowerComplex [R, powerWitness, FieldInterpretation.complex, PowerExtension.complex]
@@ -166,7 +166,7 @@ theorem rubi01_01_03_05Rule012ThreeBinomialPowersExpansionAsWritten_covered_by_v
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro R (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
   · readPowerComplex [powerWitness, FieldInterpretation.complex]
-  · filter_upwards [samplePowerComplex, Complex.isOpen_slitPlane.mem_nhds (by simp : (1 : ℂ) ∈ Complex.slitPlane)] with v hv hx
+  · filter_upwards [power_sample_complex, Complex.isOpen_slitPlane.mem_nhds (by simp : (1 : ℂ) ∈ Complex.slitPlane)] with v hv hx
     readPowerComplex [powerWitness, hv, hx, Complex.slitPlane_ne_zero hv]
   · intro E _ env t h
     by_cases hb : env "b" = 0
