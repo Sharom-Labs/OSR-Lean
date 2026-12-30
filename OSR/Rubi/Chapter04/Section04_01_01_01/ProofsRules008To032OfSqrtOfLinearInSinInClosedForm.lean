@@ -6,6 +6,7 @@ public import OSR.Toolkit.Elliptic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsLinearSineAtAForbiddenEllipticPath
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.EllipticReal
 import OSR.Toolkit.RealRootSigns
@@ -454,5 +455,15 @@ theorem rubi04_01_01_01Rule009OneOverSqrtSinClosedFormWithReducedAmplitude_holds
   field_simp
 
 end
+
+/-- At `a=1`, `b=2` and phase `5π/2`, the real elliptic path crosses a negative radicand although the source is positive. -/
+theorem rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm_not_holds_real :
+    ¬ rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm.heads .real :=
+  rubi04_01_01_01Rule023SqrtOfLinearInSinClosedForm_path_counterexample
+
+/-- At `a=1`, `b=2` and phase `5π/2`, the real elliptic path crosses a negative radicand although the source is positive. -/
+theorem rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm_not_holds_real :
+    ¬ rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm.heads .real :=
+  rubi04_01_01_01Rule031OneOverSqrtOfLinearInSinClosedForm_path_counterexample
 
 end OSR.Rubi
