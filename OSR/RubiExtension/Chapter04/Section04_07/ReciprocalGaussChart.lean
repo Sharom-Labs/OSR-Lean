@@ -2,8 +2,6 @@ module
 
 public import OSR.Toolkit.Hypergeometric2F1
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 
