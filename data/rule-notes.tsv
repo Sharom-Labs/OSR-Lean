@@ -27168,3 +27168,5 @@ integration.rubi01_02_01_03Rule043TwoLinearsTimesQuadraticPowerClosedFormAsPrint
 integration.rubi01_02_01_03Rule043TwoLinearsTimesQuadraticPowerClosedFormAtQuadraticDegree	corrected: Divide the polynomial weight by the quadratic radicand and retain a linear remainder.
 integration.rubi01_02_01_03Rule043TwoLinearsTimesQuadraticPowerClosedFormAtAffineDegree	corrected: Express both weights in the affine radicand and raise its order by integers.
 integration.rubi01_02_01_03Rule043TwoLinearsTimesQuadraticPowerClosedFormAtConstantDegree	corrected: Extract the unchanged constant radicand power from the source.
+integration.rubi01_02_01_03Rule013TwoLinearPowersTimesQuadraticPowerReductionByIntegratingFirstPower	corrected: Integrate the first affine power by parts without dividing by the determinant of the two affine factors.
+integration.rubi01_02_01_03Rule013TwoLinearPowersTimesQuadraticPowerReductionAtStationaryFirstPower	corrected: Remove the unchanged power of the stationary first affine factor from the integral.
