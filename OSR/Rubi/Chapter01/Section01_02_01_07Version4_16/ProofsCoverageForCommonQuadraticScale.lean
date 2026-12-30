@@ -66,7 +66,7 @@ private theorem rule003_regular_witness (E : HeadInterpretation ℝ) :
     read_scale [rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingAsPrinted, atWrittenConditions, rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting, ht, hQ] at ⊢
 
 /-- At `x = 1`, take `a = c = d = 0`, `b = 1`, `p = -3/2`, and `q = 1/2`.
-The source is defined nearby, but the written prefactor divides by a power of the zero second quadratic. -/
+The source is defined nearby, but the written prefactor contains `a⁻¹`, which has no value. -/
 theorem rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingAsPrinted_not_holds_real :
     ¬ rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingAsPrinted.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingAsPrinted.heads .real := by
   intro h
@@ -133,7 +133,7 @@ private theorem rule004_regular_witness (E : HeadInterpretation ℝ) :
     read_scale [rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingAsPrinted, atWrittenConditions, rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting, ht, hQ] at ⊢
 
 /-- At `x = 1`, take `a = c = d = 0`, `b = 1`, `p = -3/2`, and `q = 1/2`.
-The source is defined nearby, but the written prefactor divides by a power of the zero second quadratic. -/
+The source is defined nearby, but the written prefactor contains `a⁻¹`, which has no value. -/
 theorem rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingAsPrinted_not_holds_real :
     ¬ rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingAsPrinted.HoldsForAllExponentsWithHeads rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingAsPrinted.heads .real := by
   intro h

@@ -76,7 +76,7 @@ private theorem rule003_regular_witness (E : HeadInterpretation ℝ) :
     read_scale [rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrinted, atWrittenConditions, rubi01_02_01_04Rule003TwoQuadraticPowersRewriting, ht, hQ] at ⊢
 
 /-- At `x = 1`, take `a = c = d = 0`, `b = 1`, `p = -3/2`, and `q = 1/2`.
-The source is defined nearby, but the written prefactor divides by a power of the zero second quadratic. -/
+The source is defined nearby, but the written prefactor contains `a⁻¹`, which has no value. -/
 theorem rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrinted_not_holds_real :
     ¬ rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrinted.HoldsForAllExponentsWithHeads rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrinted.heads .real := by
   intro h
