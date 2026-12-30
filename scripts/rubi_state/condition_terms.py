@@ -191,10 +191,13 @@ def literal(lit, ctx: Ctx) -> tuple:
             raise Unsupported("PiecewiseLinearQ", "the readings write one condition per function")
         return ("pred", rubi_readings.PREDICATES[h], ctx.x, [c(f) for f in fs], [])
     if h == "ConstQ":
-        return ("pred", "osr1#constant", ctx.x, [c(a[0])], [])
+        name = "audit#RationalConstant" if ctx.numerical_checks else "osr1#constant"
+        return ("pred", name, ctx.x, [c(a[0])], [])
     if ctx.v2 and h in ("EqQ", "NeQ"):
         l, r = c(a[0]), c(a[1])
         if ctx.x in expr_vars(l) + expr_vars(r):
+            if h == "EqQ" and ctx.numerical_checks:
+                return ("pred", "audit#RationalIdentity", ctx.x, [l, r], [])
             if h == "EqQ" and ctx.agree and not (total(l, ctx.x, set()) and total(r, ctx.x, set())):
                 return ("pred", "osr1#agree", ctx.x, [l, r], [])
             if h == "EqQ":
@@ -220,6 +223,15 @@ def literal(lit, ctx: Ctx) -> tuple:
             return acc
     if h == "NeQ": return ("ne", c(a[0]), c(a[1]))
     if h == "EqQ": return ("eq", c(a[0]), c(a[1]))
+    if ctx.numerical_checks and h in ("GtQ", "LtQ", "GeQ", "LeQ", "PosQ", "NegQ", "NotPosQ", "NotNegQ"):
+        def scalar(t):
+            e = c(t)
+            if ctx.x in expr_vars(e):
+                return ("bind", "audit#ConstantValue", ctx.x, [e], [])
+            return e
+        k = "ge" if h in ("GeQ", "LeQ", "NotPosQ", "NotNegQ") else "gt"
+        l, r = scalar(a[0]), scalar(a[1]) if len(a) == 2 else zero
+        return (k, r, l) if h in ("LtQ", "LeQ", "NegQ", "NotPosQ") else (k, l, r)
     if h == "GtQ": return ("gt", c(a[0]), c(a[1]))
     if h == "LtQ": return ("gt", c(a[1]), c(a[0]))
     if h == "GeQ": return ("ge", c(a[0]), c(a[1]))

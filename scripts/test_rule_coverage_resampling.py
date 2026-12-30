@@ -7,8 +7,8 @@ import mpmath as mp
 from range_conditions import holds, predicate
 from range_sampling import Sample
 from range_values import Function, value
-from report_resampled_coverage import NOT_FOUND, ORIGINAL, UNKNOWN, candidates, lead_key, revised
-from resample_rule_coverage import new_result
+from report_resampled_coverage import EMPTY_REAL, NOT_FOUND, NUMERICAL_LEAD, ORIGINAL, UNKNOWN, candidates, lead_key, revised
+from resample_rule_coverage import lead_chart, new_result
 from rule_coverage_printed import bind_integer_parts, numerical_translation
 from rule_coverage_samples import Projection, assignment, chart_points, chosen_controls, concrete, function_charts
 from rule_coverage_terms import Compiled, remap
@@ -16,6 +16,23 @@ from test_rule_coverage import app, fn, omi, omv
 
 
 class DirectedSampling(unittest.TestCase):
+    def test_lead_must_match_beyond_an_accidental_point_of_contact(self):
+        x = ('var', 'x')
+        d = dict(x='x', body=x, result=x, integrals=[], substs=[], conditions=[],
+                 excluded=[], offCutReal=[], offCutComplex=[])
+        with mp.workdps(120):
+            self.assertEqual(lead_chart(d, Sample({}, {}, '1'), True)[0], 'rejected lead')
+            d['body'] = ('int', 1)
+            self.assertEqual(lead_chart(d, Sample({}, {}, '1'), True)[0], 'matches')
+
+    def test_lead_rejects_a_wrong_tiny_derivative(self):
+        x = ('var', 'x')
+        small = ('pow', ('int', 10), ('int', -18))
+        d = dict(x='x', body=small, result=('app2', 'mul', x, ('app2', 'mul', ('int', 2), small)),
+                 integrals=[], substs=[], conditions=[], excluded=[], offCutReal=[], offCutComplex=[])
+        with mp.workdps(120):
+            self.assertEqual(lead_chart(d, Sample({}, {}, '1'), True)[0], 'rejected lead')
+
     def test_constructs_a_nonzero_discriminant_equality_instance(self):
         a, b, c = map(lambda p: ('var', p), 'abc')
         condition = ('eq', ('pow', b, ('int', 2)), ('app2', 'mul', ('int', 4), ('app2', 'mul', a, c)))
@@ -23,6 +40,49 @@ class DirectedSampling(unittest.TestCase):
         env = assignment({}, seed, [(Projection(condition, 'c', 0, 0),)], True)
         self.assertEqual(env['c'], mp.mpf('4.5'))
         self.assertTrue(holds(condition, env, True, {}))
+
+    def test_constructs_rational_equality_and_monomial_fibres(self):
+        p = ('var', 'p')
+        den = ('app2', 'add', p, ('int', 2))
+        ratio = ('app2', 'div', p, den)
+        rational = ('eq', ratio, ('app2', 'div', ('int', 3), ('int', 5)))
+        fourth = ('eq', ('pow', p, ('int', 4)), ('int', 16))
+        seed = Sample({'p': '1'}, {}, '0')
+        for c, expected in ((rational, 3), (fourth, -2)):
+            with self.subTest(condition=c):
+                env = assignment({}, seed, [(Projection(c, 'p', 1, 0),)], True)
+                self.assertTrue(holds(c, env, True, {}))
+                self.assertAlmostEqual(env['p'], expected)
+
+    def test_constructs_interior_to_a_non_strict_sign_constraint(self):
+        a = ('var', 'a')
+        sign = ('ge', ('int', 0), a)
+        seed = Sample({'a': '2'}, {}, '0')
+        env = assignment({}, seed, [(Projection(sign, 'a', 0, 2),)], True)
+        self.assertLess(env['a'], 0)
+        self.assertTrue(holds(sign, env, True, {}))
+
+    def test_constructs_integer_square_root_and_denominator_region(self):
+        a = ('var', 'a')
+        root = ('int', ('app2', 'root', ('app2', 'sub', a, ('int', 1)), ('int', 2)))
+        denominator = ('gt', ('head', 'rubi1#Denominator', (a,)), ('int', 3))
+        seed = Sample({'a': '2/3'}, {}, '0')
+        for c, offset in ((root, 6), (denominator, -1)):
+            with self.subTest(condition=c):
+                env = assignment({}, seed, [(Projection(c, 'a', 0, offset),)], True)
+                self.assertTrue(holds(c, env, True, {}))
+
+    def test_constancy_chart_uses_other_concrete_functions(self):
+        x = ('var', 'x')
+        u, v, w = [('fn', name, (x,)) for name in ('u', 'v', 'w')]
+        diff = ('bind', 'calculus1#diff', 'x', (w,), (x,))
+        den = ('app2', 'mul', v, diff)
+        c = ('pred', 'audit#RationalConstant', 'x', [('app2', 'div', u, den)], [])
+        seed = {'u': Function('x', x), 'v': Function('x', ('int', 3)),
+                'w': Function('x', ('pow', x, ('int', 3)))}
+        fs = function_charts(dict(x='x', conditions=[c]), seed, 2)
+        self.assertTrue(holds(c, {}, True, fs))
+        self.assertEqual(value(u, {'x': mp.mpf(2)}, True, fs), 108)
 
     def test_coupled_equalities_try_another_parameter_instead_of_undoing_a_constraint(self):
         a, b = ('var', 'a'), ('var', 'b')
@@ -59,6 +119,49 @@ class DirectedSampling(unittest.TestCase):
         sine = Function('x', ('app1', 'sin', x))
         self.assertTrue(state(d, Sample({}, {'u': sine}, '1'), True))
 
+    def test_checks_written_zero_coefficient_despite_implicit_nonzero_match(self):
+        src = ('Int[Add[a_, Multiply[b_, x_]], x_symbol]', '{FreeQ[{a,b},x], EqQ[a,0]}',
+               'Int[Multiply[b,x],x]')
+        d = numerical_translation(src)
+        self.assertIn(['NeQ', 'a', 0], d['syntactic'])
+        self.assertTrue(all(holds(c, {'a': 0, 'b': 2}, True, {}) for c in d['conditions']))
+        self.assertFalse(all(holds(c, {'a': 1, 'b': 2}, True, {}) for c in d['conditions']))
+
+    def test_written_rational_identity_does_not_certify_exported_total_identity(self):
+        x = ('var', 'x')
+        rx = ('app2', 'div', x, x)
+        for real in (True, False):
+            for name, expected in [('audit#RationalIdentity', True), ('osr1#agree', True), ('osr1#identity', False)]:
+                with self.subTest(domain=real, predicate=name):
+                    self.assertEqual(predicate(name, 'x', [rx, ('int', 1)], [], {}, real, {}), expected)
+        self.assertFalse(predicate('audit#RationalIdentity', 'x', [rx, x], [], {}, True, {}))
+        self.assertFalse(predicate('audit#RationalConstant', 'x',
+            [('app2', 'div', x, ('int', 0))], [], {}, True, {}))
+
+    def test_global_transcendental_guards_can_be_refuted_on_concrete_functions(self):
+        x = ('var', 'x')
+        f = ('fn', 'u', (x,))
+        sine = ('app1', 'sin', x)
+        fs = {'u': Function('x', sine)}
+        for real in (True, False):
+            self.assertFalse(predicate('osr1#constant', 'x', [f], [], {}, real, fs))
+            for name in ('osr1#identity', 'osr1#agree'):
+                self.assertTrue(predicate(name, 'x', [f, sine], [], {}, real, fs))
+                self.assertFalse(predicate(name, 'x', [f, ('app1', 'exp', x)], [], {}, real, fs))
+
+    def test_constructs_rational_charts_from_a_squared_equality(self):
+        x = ('var', 'x')
+        f = ('fn', 'u', (x,))
+        reciprocal = ('app2', 'div', ('int', 2), ('app2', 'add', x, ('int', 1)))
+        square = lambda v: ('pow', v, ('int', 2))
+        test = ('pred', 'audit#RationalIdentity', 'x',
+                [square(('app2', 'sub', ('int', 1), f)), square(reciprocal)], [])
+        seed = {'u': Function('x', x)}
+        pos, neg = [function_charts(dict(x='x', conditions=[test]), seed.copy(), i) for i in (0, 1)]
+        for fs in (pos, neg):
+            self.assertTrue(holds(test, {}, True, fs))
+        self.assertNotEqual(value(f, {'x': mp.mpf(2)}, True, pos), value(f, {'x': mp.mpf(2)}, True, neg))
+
     def test_inert_trig_test_supplies_a_concrete_sine(self):
         from rule_coverage_selectors import numerical_inputs
         src, omitted = numerical_inputs(('Int[F_[Add[a_, x_]], x_symbol]',
@@ -76,6 +179,19 @@ class DirectedSampling(unittest.TestCase):
         captures, functions = next(maps(origin, variant, {}, {}, True, set()))
         env, fs = remap({None: {'a'}, 'a': mp.mpf(2)}, {}, {'b': captures['b'][1]}, functions, True)
         self.assertAlmostEqual(value(variant[1], env | {'y': mp.mpf(1)}, True, fs), mp.sin(3))
+
+    def test_ordered_test_reads_a_constant_affine_determinant(self):
+        from range_sampling import state
+        src = ('Int[Multiply[u_,v_],x_symbol]', '{PiecewiseLinearQ[u,v,x]}',
+               'With[{Set[a,D[u,x]],Set[b,D[v,x]]},'
+               'Condition[Int[Multiply[u,v],x],PosQ[Add[Multiply[b,u],Multiply[-1,a,v]]]]]')
+        d = numerical_translation(src)
+        d.update(excluded=[], offCutReal=[], offCutComplex=[])
+        x = ('var', 'x')
+        linear = Function('x', x)
+        shifted = Function('x', ('app2', 'add', x, ('int', 1)))
+        self.assertFalse(state(d, Sample({}, {'u': shifted, 'v': linear}, '2'), False))
+        self.assertTrue(state(d, Sample({}, {'u': linear, 'v': shifted}, '2'), False))
 
     def test_both_piecewise_linear_arguments_have_to_pass(self):
         from range_sampling import state
@@ -227,6 +343,21 @@ class DirectedSampling(unittest.TestCase):
         self.assertTrue(c.covers(origin, {None: {'u', 'v'}, 'u': 3, 'v': -2}, {}, True, 1))
         self.assertFalse(c.covers(origin, {None: {'u', 'v'}, 'u': 3, 'v': 2}, {}, True, 1))
 
+    def test_exported_pattern_uses_exact_specialization_of_source_coefficients(self):
+        from check_rule_coverage import union
+        x = omv('x')
+        square = app('arith1', 'power', x, omi(2))
+        integral = app('calculus1', 'int', fn('x', square))
+        rule = dict(pattern=integral, replacement=fn('x', integral), full=['complex'], integer=[], conditions=[])
+        c = Compiled(rule, align_roles=True)
+        t = ('var', 't')
+        source = ('t', ('app2', 'add', ('app2', 'mul', ('var', 'a'), ('app1', 'sin', t)),
+                        ('app2', 'mul', ('var', 'b'), ('fn', 'P', (t,)))))
+        fs = {'P': Function('t', ('pow', t, ('int', 2)))}
+        env = {None: {'a', 'b'}, 'a': 0, 'b': 1}
+        self.assertEqual(union([('candidate', c)], source, env, fs, False, 1)[0], 'covered')
+        self.assertEqual(union([('candidate', c)], source, env | {'a': mp.mpf('1e-90')}, fs, False, 1)[0], 'unknown')
+
     def test_exported_scalar_role_can_capture_a_product_of_constants(self):
         x, a = map(omv, ['x', 'a'])
         integral = app('calculus1', 'int', fn('x', app('arith1', 'times', a, x)))
@@ -262,6 +393,26 @@ class DirectedSampling(unittest.TestCase):
                 fs = {'u': Function('x', ('pow', x, ('int', degree)))}
                 self.assertEqual(holds(c, {}, True, fs), (degree % 2 == 0) == positive)
 
+    def test_reads_a_local_inert_trig_factor_through_its_active_chart(self):
+        from rule_coverage_selectors import numerical_inputs
+        src = ('Int[F_[Add[a_,Multiply[b_,x_]]],x_symbol]', '{FreeQ[{a,b},x], InertTrigQ[F]}',
+               'With[{Set[v,ActivateTrig[F[Add[a,Multiply[b,x]]]]]}, Int[NonfreeFactors[v,x],x]]')
+        prepared, _ = numerical_inputs(src)
+        d = numerical_translation(prepared)
+        self.assertAlmostEqual(value(d['integrals'][0][1], {'a': 1, 'b': 2, 'x': 1}, False), mp.sin(3))
+        self.assertFalse(all(holds(c, {'a': 1, 'b': -2}, False, {}) for c in d['conditions']))
+
+    def test_existing_special_functions_respect_their_exported_domains(self):
+        from range_values import NoValue, head
+        self.assertAlmostEqual(head('rubi1#LogGamma', [mp.mpf(3)], True), mp.log(2))
+        with self.assertRaises(NoValue):
+            head('rubi1#LogGamma', [-1], True)
+        with self.assertRaises(NoValue):
+            head('rubi1#LogIntegral', [1], False)
+        self.assertAlmostEqual(head('rubi1#HypergeometricPFQ', [0, mp.mpf('0.5')], True), mp.exp(mp.mpf('0.5')))
+        with self.assertRaises(NoValue):
+            head('rubi1#HypergeometricPFQ', [1, 1, 0, mp.mpf('0.5')], True)
+
     def test_free_factor_is_read_only_on_the_positive_affine_trig_chart(self):
         from rule_coverage_selectors import numerical_inputs
         src = ('Int[sin[Add[a_, Multiply[b_, x_]]], x_symbol]', '{FreeQ[{a,b}, x]}',
@@ -271,6 +422,48 @@ class DirectedSampling(unittest.TestCase):
         d = numerical_translation(prepared)
         self.assertTrue(all(holds(c, {'a': 1, 'b': 2}, False, {}) for c in d['conditions']))
         self.assertFalse(all(holds(c, {'a': 1, 'b': -2}, False, {}) for c in d['conditions']))
+
+    def test_finite_module_uses_the_printed_root_on_the_unit_fibre(self):
+        from rule_coverage_selectors import numerical_inputs
+        from resample_rule_coverage import lead_chart
+        src = ('Int[Multiply[a_, x_], x_symbol]', '{FreeQ[a, x]}',
+               'Module[{Set[r, Numerator[Rt[a, 2]]], k, u}, '
+               'CompoundExpression[Set[u, Int[Multiply[r, k, x], x]], '
+               'Multiply[Power[3, -1], Sum[u, {k, 1, 2}]]]]')
+        prepared, omitted = numerical_inputs(src, program_charts=True)
+        self.assertFalse(omitted)
+        d = numerical_translation(prepared)
+        d.update(excluded=[], offCutReal=[], offCutComplex=[])
+        with mp.workdps(120):
+            seed = Sample({'a': '1'}, {}, '2', {h: '0' for h, _ in d['integrals']})
+            self.assertTrue(all(holds(c, {'a': 1}, True, {}) for c in d['conditions']))
+            self.assertFalse(all(holds(c, {'a': 4}, True, {}) for c in d['conditions']))
+            self.assertEqual(lead_chart(d, seed, True)[0], 'matches')
+
+    def test_conditional_module_checks_its_quotient_on_the_whole_chart(self):
+        from range_sampling import state
+        from rule_coverage_selectors import numerical_inputs
+        src = ('Int[u_, x_symbol]', '{True}',
+               'Module[{q}, Condition[Multiply[q, Power[x, 2]], '
+               'And[Not[FalseQ[Set[q, DerivativeDivides[Power[x, 2], u, x]]]]]]]')
+        prepared, omitted = numerical_inputs(src, program_charts=True)
+        self.assertTrue(omitted)
+        d = numerical_translation(prepared)
+        d.update(excluded=[], offCutReal=[], offCutComplex=[])
+        x = ('var', 'x')
+        linear = Function('x', ('app2', 'mul', ('int', 6), x))
+        square = Function('x', ('app2', 'mul', ('int', 6), ('pow', x, ('int', 2))))
+        with mp.workdps(120):
+            matching = Sample({}, {'u': linear}, '1')
+            self.assertFalse(state(d, matching, True))
+            self.assertEqual(lead_chart(d, matching, True)[0], 'matches')
+            self.assertTrue(state(d, Sample({}, {'u': square}, '1'), True))
+
+    def test_module_chart_leaves_a_free_summation_index_unsupported(self):
+        from rule_coverage_programs import locally_initialized_module
+        from status_inventory import parse_full_form
+        module = parse_full_form('Module[{k, u}, CompoundExpression[Set[u, k], Add[u, Sum[u, {k, 1, 2}]]]]')
+        self.assertEqual(locally_initialized_module(module), module)
 
     def test_rhs_condition_relaxes_only_the_selector(self):
         from rule_coverage_selectors import numerical_inputs
@@ -342,6 +535,67 @@ class DirectedSampling(unittest.TestCase):
         self.assertEqual(got['verdict'], NOT_FOUND)
         self.assertEqual(got['comparable samples'], 1)
         self.assertIn('cut-free-variant', got['reason'])
+        outside = {'replay_120': 'outside', 'replay_detail': {'failed_exported_tests': {
+            'signed-variant': [{'false guard': ['gt', ['var', 'p'], ['int', 0]]}]}}}
+        got = revised(old, None, {lead_key(lead): outside})
+        self.assertEqual(got['verdict'], UNKNOWN)
+        self.assertIn('signed-variant: {"false guard":["gt",["var","p"],["int",0]]}', got['reason'])
+        outside['replay_detail']['excluded'] = ['signed-variant', 'unresolved-variant']
+        self.assertEqual(revised(old, None, {lead_key(lead): outside})['verdict'], UNKNOWN)
+        outside['replay_detail']['excluded'] = ['signed-variant']
+        got = revised(old, None, {lead_key(lead): outside})
+        self.assertEqual(got['verdict'], NUMERICAL_LEAD)
+        self.assertIn('not a proof of a gap', got['reason'])
+
+    def test_incompatible_real_squares_are_not_a_failed_search(self):
+        from rule_coverage_empty import empty_real
+        a, b = ('var', 'a'), ('var', 'b')
+        zero = ('int', 0)
+        square = lambda e: ('pow', e, ('int', 2))
+        isotropic = ('eq', ('app2', 'add', square(a), square(b)), zero)
+        nonzero = ('ne', b, zero)
+        self.assertIsNone(empty_real([isotropic]))  # a = b = 0 works
+        self.assertIsNone(empty_real([isotropic, ('or', nonzero, ('eq', a, zero))]))
+        certificate = empty_real([isotropic, nonzero])
+        old = dict(verdict=UNKNOWN, reason='no sample', witness='', domain='real', section='4.1',
+                   **{'original rule': 'rule'})
+        result = new_result() | dict(status='empty real chart', empty_certificate=certificate)
+        row = revised(old, result)
+        self.assertEqual(row['verdict'], EMPTY_REAL)
+        self.assertEqual(row['comparable samples'], 0)
+        self.assertEqual(certificate['impossible real comparison'], isotropic)
+
+    def test_polynomial_quotient_roles_preserve_the_sample(self):
+        from check_rule_coverage import union
+        t = omv('t')
+        p, q = ({'kind': 'OMA', 'applicant': omv(role), 'arguments': [t]} for role in ('P', 'Q'))
+        body = app('arith1', 'times', p, app('arith1', 'power', q, omi(-1)))
+        integral = app('calculus1', 'int', fn('t', body))
+        target = dict(pattern=integral, replacement=fn('t', integral), full=['real'], integer=[],
+                      conditions=[app('rubi1', 'PolyQ', fn('t', z)) for z in (p, q)])
+        variants = [('quotient', Compiled(target, align_roles=True))]
+        x = ('var', 'x')
+        expr = ('fn', 'R', [x])
+        p, q = (('app2', 'add', x, ('int', k)) for k in (2, 3))
+        fs = {'R': Function('x', ('app2', 'div', p, q))}
+        origin = 'x', expr
+        self.assertEqual(union(variants, origin, {None: set()}, fs, True, mp.mpf(1))[0], 'covered')
+        self.assertEqual(union(variants, origin, {None: set()}, fs, True, mp.mpf(-3))[0], 'unknown')
+        fs['R'] = Function('x', ('app1', 'sin', x))
+        self.assertEqual(union(variants, origin, {None: set()}, fs, True, mp.mpf(1))[0], 'unknown')
+
+    def test_written_constant_quotient_role_is_not_a_pointwise_division(self):
+        from rule_coverage_alignment import guarded_roles
+        x = ('var', 'x')
+        u = ('fn', 'u', (x,))
+        ratio = ('app2', 'mul', u, ('pow', x, ('int', -1)))
+        guard = ('pred', 'audit#RationalConstant', 'x', (ratio,), ())
+        fs = {'u': Function('x', ('app2', 'mul', ('int', 3), x))}
+        (_, mapped), env = guarded_roles(u, 'x', [guard], {}, fs, True, mp.mpf(2))
+        self.assertNotEqual(mapped, u)
+        self.assertEqual(value(mapped, env | {'x': mp.mpf(4)}, True, fs), 12)
+        fs['u'] = Function('x', ('pow', x, ('int', 2)))
+        self.assertEqual(guarded_roles(u, 'x', [guard], {}, fs, True, mp.mpf(2)), (('x', u), {}))
 
     def test_finite_search_does_not_claim_original_coverage(self):
         old = dict(verdict=UNKNOWN, reason='old budget', witness='', domain='real', section='1.1',

@@ -66,6 +66,16 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
     if nonzero or not v2:
         conditions_nz, nonzero_notes = rubi_shapes.nonzero(rubi_pattern, P, constraints, R, x,
                                                            ctx.funcs, ctx.linear)
+        if numerical_checks:
+            # Mathematica cannot bind a required summand to zero after
+            # canonicalization, but the printed algebra can explicitly ask
+            # for zero. Compare on that fibre without claiming a Rubi match.
+            def contradicts(c):
+                _, v, n = c
+                return isinstance(v, str) and (['EqQ', v, n] in constraints or
+                                               ['EqQ', n, v] in constraints)
+            st.syntactic.extend(c for c in conditions_nz if contradicts(c))
+            conditions_nz = [c for c in conditions_nz if not contradicts(c)]
         constraints = constraints + conditions_nz
     if earlier:
         constraints = constraints + [si.parse_full_form(earlier[0])]

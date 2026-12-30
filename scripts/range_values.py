@@ -229,6 +229,31 @@ def head(symbol, a, real):
         s, a0 = a
         require(not near(s, 1) and mp.re(a0) > tol(), 'Hurwitz zeta pole or parameter outside the right half-plane')
         return mp.zeta(s, a0)
+    if name == 'LogGamma':
+        z, = a
+        require(z > tol() if real else slit(z), 'LogGamma argument outside its domain')
+        return mp.loggamma(z)
+    if name == 'LogIntegral':
+        z, = a
+        require(z > tol() if real else slit(z), 'LogIntegral argument outside the logarithm domain')
+        w = mp.log(z)
+        require(not near(w) if real else slit(w), 'LogIntegral logarithm outside the Ei domain')
+        return mp.ei(w)
+    if name == 'HypergeometricPFQ':
+        p, *args, z = a
+        require(integer(p) and mp.re(p) >= 0, 'HypergeometricPFQ needs a natural upper-parameter count')
+        n = int(mp.re(p))
+        upper, lower = args[:n], args[n:]
+        nonpole = lambda z: not (integer(z) and mp.re(z) <= 0)
+        require(len(upper) == n and all(map(nonpole, lower)), 'HypergeometricPFQ arity or lower-parameter pole')
+        if n > len(lower):
+            require(n == 3 and len(lower) == 2, 'HypergeometricPFQ outside the implemented orders')
+            a0, s, u = upper
+            c, d = lower
+            require(near(a0, 1) and near(u, s) and near(c, s + mp.mpf('0.5')) and near(d, s + 1)
+                    and nonpole(s) and nonpole(s - mp.mpf('0.5')) and slit(1-z),
+                    'HypergeometricPFQ outside the implemented 3F2 chart')
+        return mp.hyper(upper, lower, z)
     if name == 'PolyGamma':
         n, z = a
         require(integer(n), 'PolyGamma requires an integer order')
@@ -389,9 +414,27 @@ def value(e, env, real, functions=None, varying=frozenset(), principal=True):
         if not mp.isfinite(answer) or (real and not near(mp.im(answer))):
             raise Unsupported(f'nonfinite or nonreal result from {args[0]}')
         return mp.re(answer) if real else answer
+    if kind == 'bind' and args[0] == 'audit#ConstantValue':
+        from range_conditions import inst, quotient_constant, rational_quotient
+        _, x, (body,), () = args
+        const = quotient_constant(*rational_quotient(inst(body, functions, total_vars={x}), x, env, real))
+        if const is None:
+            raise Unsupported('ordered Rubi test is not constant in the concrete function chart')
+        return const
     if kind == 'bind' and args[0] == 'calculus1#diff':
         _, x, (body,), (at,) = args
         p = ev(at)
+        # For a polynomial chart, take the coefficient derivative directly.
+        from range_conditions import inst, polynomial
+        try:
+            coeffs = polynomial(inst(body, functions, total_vars={x}), x, env, real)
+        except Unsupported:
+            coeffs = None
+        if coeffs is not None:
+            acc = mp.mpf(0)
+            for j in range(len(coeffs) - 1, 0, -1):
+                acc = acc * p + j * coeffs[j]
+            return acc
         step = mp.mpf(10) ** -(mp.mp.dps // 3)
         f = lambda t: value(body, env | {x: t}, real, functions, varying | {x}, False)
         center = f(p)
@@ -400,17 +443,17 @@ def value(e, env, real, functions=None, varying=frozenset(), principal=True):
         if any(abs(j - slopes[0]) > mp.sqrt(step) * (1 + abs(slopes[0])) for j in slopes[1:]):
             raise Unsupported('cannot evaluate calculus1#diff near a possible cusp or cut')
         return mp.fsum(slopes) / len(slopes)
-    if kind == 'bind' and args[0] in ('rubi1#Coeff', 'rubi1#Expon',
+    if kind == 'bind' and args[0] in ('rubi1#Coeff', 'rubi1#Expon', 'audit#ExponMin',
                                          'rubi1#PolynomialQuotient', 'rubi1#PolynomialRemainder'):
         from range_conditions import inst, polynomial
         sym, x, bodies, params = args
         polys = [polynomial(inst(b, functions), x, env, real) for b in bodies]
         if any(p is None for p in polys):
             raise Unsupported(f'{sym}: function sample not recognized as a polynomial')
-        if sym.endswith('#Expon'):
+        if sym in ('rubi1#Expon', 'audit#ExponMin'):
             p, = polys
             require(any(p), 'Expon is undefined for the zero polynomial')
-            return mp.mpf(len(p) - 1)
+            return mp.mpf(next(j for j, z in enumerate(p) if z) if sym == 'audit#ExponMin' else len(p) - 1)
         if sym.endswith('#Coeff'):
             p, = polys
             k, = map(ev, params)
