@@ -24,8 +24,8 @@ open OSR.Rubi.WeightedReductionsUnderIrrationalOrderSelectors
 
 noncomputable abbrev n : ℝ := Real.sqrt 2
 
-private def sample {K : Type*} [Field K] (N : K) (k : String) : K :=
-  if k = "n" then N else if k = "n2" then 2*N else if k = "a" then 0 else if k = "p" then -2 else 1
+private def sample {K : Type*} [Field K] (N A : K) (k : String) : K :=
+  if k = "n" then N else if k = "n2" then 2*N else if k = "a" then A else if k = "p" then -2 else 1
 
 private theorem irr_real : ¬ ∃ q : ℚ, n = (q : ℝ) := by
   rintro ⟨q, hq⟩
@@ -69,8 +69,8 @@ theorem as_printed_not_holds_real (tri : Bool) : ¬ (asPrinted tri).HoldsForAllE
   all_goals
     have hOn := (h.2 (HeadInterpretation.none : HeadInterpretation ℝ) (by simp [HeadInterpretation.Admits]))
     first
-    | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted false) rfl ?_ (sample n) 1 ?_ ?_ ?_ hOn
-    | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted true) rfl ?_ (sample n) 1 ?_ ?_ ?_ hOn
+    | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted false) rfl ?_ (sample n 0) 1 ?_ ?_ ?_ hOn
+    | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted true) rfl ?_ (sample n 0) 1 ?_ ?_ ?_ hOn
   all_goals first
   | (intro i hi; simp [asPrinted, original, r91, r92, rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReduction, rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction] at hi; subst i; rfl)
   | (have hi : ∃ k : ℤ, (-1 : ℝ) = k := ⟨-1, by norm_num⟩; read_irr_real [irr_real, hi]; done)
@@ -87,8 +87,8 @@ theorem as_printed_not_holds_complex (tri : Bool) : ¬ (asPrinted tri).HoldsForA
   all_goals
     have hOn := (h.2 (HeadInterpretation.none : HeadInterpretation ℂ) (by simp [HeadInterpretation.Admits])).2.2
     first
-    | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted false) rfl ?_ (sample (n : ℂ)) 1 ?_ ?_ ?_ hOn
-    | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted true) rfl ?_ (sample (n : ℂ)) 1 ?_ ?_ ?_ hOn
+    | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted false) rfl ?_ (sample (n : ℂ) 0) 1 ?_ ?_ ?_ hOn
+    | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted true) rfl ?_ (sample (n : ℂ) 0) 1 ?_ ?_ ?_ hOn
   all_goals first
   | (intro i hi; simp [asPrinted, original, r91, r92, rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReduction, rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction] at hi; subst i; rfl)
   | (have hi : ∃ k : ℤ, (-1 : ℂ) = k := ⟨-1, by norm_num⟩; read_irr_complex [irr_complex, hi]; done)
@@ -101,6 +101,30 @@ theorem as_printed_not_holds_complex (tri : Bool) : ¬ (asPrinted tri).HoldsForA
      have hp : ∃ k : ℤ, (-2 : ℂ) = k := ⟨-2, by norm_num⟩
      read_irr_complex [h1', h2', h3', hxcut, hp])
   | (intro Φ; read_irr_complex []; done)
+
+/-- Both widened selectors admit `n = √2`, `p = -2` and all coefficients one. -/
+theorem printed_selector_has_real_instance (tri : Bool) :
+    let r := printedWithNonzeroIntercept tri
+    ∃ env : String → ℝ,
+      (∀ c ∈ r.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real env c) ∧
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real env r.body := by
+  refine ⟨sample n 1, ?_, ?_⟩
+  · have hi : ∃ k : ℤ, (-1 : ℝ) = k := ⟨-1, by norm_num⟩
+    cases tri <;> read_irr_real [printedWithNonzeroIntercept, intercept, irr_real, hi] <;> done
+  · cases tri <;> read_irr_real [printedWithNonzeroIntercept, Real.one_rpow] <;> done
+
+/-- The same instance lies off the principal cuts over `ℂ`. -/
+theorem printed_selector_has_complex_instance (tri : Bool) :
+    let r := printedWithNonzeroIntercept tri
+    ∃ env : String → ℂ,
+      (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues FieldInterpretation.complex
+        PowerExtension.complex .complex env c) ∧
+      HasValueOffCuts FieldInterpretation.complex PowerExtension.complex .complex r.varyingVariables env r.body := by
+  refine ⟨sample (n : ℂ) 1, ?_, ?_⟩
+  · have hi : ∃ k : ℤ, (-1 : ℂ) = k := ⟨-1, by norm_num⟩
+    cases tri <;> read_irr_complex [printedWithNonzeroIntercept, intercept, irr_complex, hi] <;> done
+  · have hp : ∃ k : ℤ, (-2 : ℂ) = k := ⟨-2, by norm_num⟩
+    cases tri <;> read_irr_complex [printedWithNonzeroIntercept, Complex.one_cpow, hp] <;> done
 
 end OSR.Rubi.WrittenIrrationalOrderReductionsAtZeroIntercept
 
