@@ -103,10 +103,18 @@ def trig_constant(head, x):
     return (head, x)
 
 
+def deferred_condition(t, env):
+    if isinstance(t, tuple) and t[0] in ('And', 'Or', 'Not'):
+        return (t[0], *(deferred_condition(a, env) for a in t[1:]))
+    return eval_term(t, env)
+
+
 def eval_term(tree, env):
     if not isinstance(tree, tuple):
         return env.get(tree, tree)
     h, *a = tree
+    if h == 'ConditionalExpression':
+        return h, eval_term(a[0], env), deferred_condition(a[1], env)
     if h == 'With':
         bindings, body = a
         local = {k: eval_term(v, env) for _, k, v in bindings[1:]}
@@ -255,7 +263,7 @@ class Downvalues:
                     good = eval_term(guards, env)
                     if good is True:
                         self.trace[key] += 1
-                        ans = self.resolve(eval_term(rhs, env), terminal)
+                        ans = self.rule_result(key, body, self.resolve(eval_term(rhs, env), terminal))
                         self.solved[body] = ans
                         return ans
                     if good is not False:
@@ -265,6 +273,9 @@ class Downvalues:
             return ans
         finally:
             self.active.remove(body)
+
+    def rule_result(self, key, body, result):
+        return result
 
     def resolve(self, t, terminal):
         if at(t, 'Int'):

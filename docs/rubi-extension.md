@@ -9,7 +9,9 @@ scripts/check_rubi_extension.py` to check the ledger and statements. See
 **Two affine angles.** For equal or opposite slopes, the circular and
 hyperbolic rules combine proportional bases, split two poles in a closed sum,
 and expand about the remaining angle. The complex different-slope rule expands
-integer sine and cosine numerators into finite harmonics.
+integer sine and cosine numerators into finite harmonics. A shared complex
+reciprocal Gauss chart closes lone exponential secant and cosecant powers
+on the released cut when the Gauss parameters are admissible.
 [Part 1 verification](../rubi-extension/two-angles/two-angle-verification.md) ·
 [Part 2](../rubi-extension/two-angles/harmonics.md).
 

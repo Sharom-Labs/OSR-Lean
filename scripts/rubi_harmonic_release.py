@@ -6,6 +6,7 @@ normalized with an extra integration rule.
 """
 from math import comb
 
+from rubi_extension_reciprocal import ID as RECIPROCAL_ID
 from rubi_extension_match import Downvalues, add, at, eval_term, expand_linear, free_of, integer, match, mul, power
 
 
@@ -88,6 +89,17 @@ class ReleaseReplay(Downvalues):
             'RemoveContent': remove_content, 'DeactivateTrig': deactivate,
             'FunctionOfTrigOfLinearQ': lambda u, x: deactivate(u, x, check=True),
         })
+        self.reciprocal = next((entry[1:] for entry in self.rules if entry[0] == RECIPROCAL_ID), None)
+        self.rules = [entry for entry in self.rules if entry[0] != RECIPROCAL_ID]
+
+    def rule_result(self, key, body, result):
+        if self.reciprocal and key in ('release:4.7.7#22', 'release:4.7.7#24'):
+            pattern, rhs, guard = self.reciprocal
+            for env in match(pattern, body, {'x': 'x'}):
+                if eval_term(guard, env) is True:
+                    # A replay node, not an additional Rubi or Lean head.
+                    return ('GaussChartChoice', result, eval_term(rhs, env))
+        return result
 
     def resolve(self, t, terminal):
         if at(t, 'Subst'):

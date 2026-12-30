@@ -19,6 +19,7 @@ import mpmath as mp
 
 from check_rubi_extension import ROOT, WrittenRule, read_rules
 from rubi_extension_harmonics import ID
+from rubi_extension_reciprocal import ID as RECIPROCAL_ID
 from rubi_extension_match import eval_term, freeze
 from check_two_angle_corpus import classify, parse
 from rubi_restated import term
@@ -52,6 +53,42 @@ def unresolved(body):
     raise OpenResidual(f'no selected rule for {body}')
 
 
+def nonpositive_integer(z):
+    return near_zero(mp.im(z)) and near_zero(mp.re(z)-mp.nint(mp.re(z))) and mp.re(z) <= 0
+
+
+def near_zero(z):
+    return abs(z) <= mp.eps*16
+
+
+def gauss_cut(z):
+    return near_zero(mp.im(z)) and mp.re(z) >= 1
+
+
+def gauss_head(expr):
+    if isinstance(expr, tuple):
+        if expr[0] == 'Hypergeometric2F1':
+            yield expr
+        else:
+            for a in expr[1:]:
+                yield from gauss_head(a)
+
+
+def select_charts(expr, env, x, trace):
+    """Choose at the centre, then keep that local formula throughout differentiation."""
+    if not isinstance(expr, tuple):
+        return expr
+    h, *args = expr
+    if h == 'GaussChartChoice':
+        direct, reciprocal = args
+        _, _, q, _, z = next(gauss_head(direct))
+        if not nonpositive_integer(numeric(q, env, x)) and gauss_cut(numeric(z, env, x)):
+            trace[RECIPROCAL_ID] += 1
+            return reciprocal
+        return direct
+    return (h, *(select_charts(a, env, x, trace) for a in args))
+
+
 def numeric(expr, env, x):
     """Check the domain of every subexpression before using its value."""
     if isinstance(expr, (int, Fraction)):
@@ -59,14 +96,30 @@ def numeric(expr, env, x):
     if not isinstance(expr, tuple):
         return x if expr == 'x' else env[expr]
     h, *args = expr
+    if h == 'ConditionalExpression':
+        body, condition = args
+        if not numeric(condition, env, x):
+            raise OpenResidual('reciprocal chart domain is not satisfied')
+        return numeric(body, env, x)
+    if h == 'Element' and args[1] == 'Integers':
+        z = numeric(args[0], env, x)
+        return near_zero(mp.im(z)) and near_zero(mp.re(z)-mp.nint(mp.re(z)))
     a = [numeric(t, env, x) for t in args]
+    if h == 'And': return all(a)
+    if h == 'Or': return any(a)
+    if h == 'Not': return not a[0]
+    if h == 'Less': return a[0] < a[1]
+    if h == 'LessEqual': return near_zero(mp.im(a[0])) and mp.re(a[0]) <= a[1]
+    if h == 'Unequal': return not near_zero(a[0]-a[1])
+    if h == 'Arg': return mp.arg(a[0])
+    if h == 'Abs': return abs(a[0])
     if h == 'Hypergeometric2F1':
         n, alpha, gamma, z = a
         if abs(gamma-alpha-1) > mp.eps*16:
             raise OpenResidual('unsupported Gauss parameter relation')
-        if abs(mp.im(alpha)) <= mp.eps*16 and abs(mp.re(alpha)-mp.nint(mp.re(alpha))) <= mp.eps*16 and mp.re(alpha) <= 0:
+        if nonpositive_integer(alpha):
             raise OpenResidual('nonpositive integer Gauss parameter')
-        if abs(mp.im(z)) <= mp.eps*16 and mp.re(z) >= 1:
+        if gauss_cut(z):
             raise OpenResidual('Gauss argument on [1,+∞)')
         def gauss_param(t, value):
             return (t.numerator, t.denominator) if isinstance(t, (int, Fraction)) else value
@@ -108,21 +161,25 @@ def numeric(expr, env, x):
     return funcs[h](*a)
 
 
-def witness(source, result):
+def check_derivative(source, result, env, x, trace):
+    want = numeric(source, env, x)
+    primitive = select_charts(result, env, x, trace)
+    f = lambda y: numeric(primitive, env, y)
+    f(x)
+    step = mp.mpf('1e-26')
+    got = (f(x+step)-f(x-step))/(2*step)
+    if abs(got-want) > mp.mpf('1e-45')*max(1, abs(want)):
+        raise OpenResidual(f'derivative mismatch at {x}: {mp.nstr(got-want)}')
+
+
+def witness(source, result, trace):
     """The derivatives are numerical checks, not proofs of nonresonance."""
     points = 0
     for params in (('0.83', '1.30', '0.28', '0.69'), ('0.37', '0.91', '0.42', '0.56')):
         exact = dict(zip('abcd', map(Fraction, params)))
         density, primitive = (eval_term(t, exact) for t in (source, result))
         for x in (mp.mpf('0.63'), mp.mpf('0.71'), mp.mpc('0.72', '0.9')):
-            def f(y):
-                return numeric(primitive, {'E': +mp.e, 'I': mp.j, 'Pi': +mp.pi}, y)
-            want = numeric(density, {'E': +mp.e, 'I': mp.j, 'Pi': +mp.pi}, x)
-            f(x)
-            step = mp.mpf('1e-26')
-            got = (f(x+step)-f(x-step))/(2*step)
-            if abs(got-want) > mp.mpf('1e-45')*max(1, abs(want)):
-                raise OpenResidual(f'derivative mismatch at {x}: {mp.nstr(got-want)}')
+            check_derivative(density, primitive, {'E': +mp.e, 'I': mp.j, 'Pi': +mp.pi}, x, trace)
             points += 1
     return points
 
@@ -131,7 +188,7 @@ def run_case(integrand, rules):
     source = eval_term(freeze(term(integrand)), {})
     trace = Counter()
     result = ReleaseReplay(rules, trace).solve(source, unresolved)
-    return trace, result, witness(source, result)
+    return trace, result, witness(source, result, trace)
 
 
 def rules_to_replay():
@@ -142,7 +199,7 @@ def rules_to_replay():
               ('1.1.1.1', (23, 30)), ('4.1.0.1', (1,)))
     for section, numbers in groups:
         yield from release_rules(section, numbers)
-    yield from (r for r in read_rules() if r.id == ID)
+    yield from (r for r in read_rules() if r.id in (ID, RECIPROCAL_ID))
 
 
 def main():

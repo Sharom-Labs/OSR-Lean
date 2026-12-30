@@ -34,6 +34,7 @@ The last condition in particular excludes the source pole. For example, at
 admissible. At `b=3*d` the negative mode instead has second parameter `-1`,
 so the original #24 result does **not** justify a solve for that mode. At
 `V=-I` the argument is `E^2` on the cut, even though the source is regular.
+The complementary chart below covers `V=-I` at nonresonant slopes.
 The complex slit theorem for the written #24 is in
 `OSR/Rubi/Chapter04/Section04_07_07/ProofsCosecantOnHypergeometricSlit.lean`.
 
@@ -75,8 +76,7 @@ cut (`V=-I` for the order-one cosecant form) and an order-one resonance
 all regular source points or all slope specializations. Lane H's written
 same-angle product and linear-combination rules do not match a single
 secant/cosecant power there; neither #17–18 nor their zero-test variants
-apply at order one. No duplicate B1 rule or rational-ratio shortcut is
-introduced here.
+apply at order one.
 
 ```sh
 python3 scripts/check_two_angle_harmonics.py /path/to/two-angles/work.json --expect 29
@@ -86,25 +86,75 @@ All **29 of 29** work expressions closed on the stated charts: 17 cosecant,
 10 secant, and 2 tangent cases, at **174** derivative checkpoints. No work
 expression was counted merely for reaching a one-angle residual. This is
 not an unconditional solve count on complex cuts or at resonant slopes.
-Part 2 held-aside work is reserved for the end, after terminal ownership and
-coverage are settled.
+The Part 2 holdout is reserved for the final report.
 
-### Boundary for the shared B1 follow-up
+## B1: reciprocal chart shared with the exponentials family
 
-A nonzero harmonic of integer frequency `k=m-2*j` has rate `I*k*b`.
-For a reciprocal angular power the direct Gauss parameter is
-`N/2+k*b/(2*d)`. If it equals `-l` for an integer `l≥0`, then
-`b/d=-(2*l+N)/k` is rational. For the tangent-binomial route, the same
-argument gives `b/d=-2*l/k`. Thus nonzero-mode parameter resonance only
-arises at rational-ratio specializations, although the branch-cut problem
-also occurs at irrational ratios (for example `b/d=Sqrt[2]` with `V=-I`
-for cosecant). A reciprocal chart would cover that particular nonresonant
-point without a rational-ratio rule. This is not a claim that the
-rational-ratio shortcut has been implemented or that it would solve every
-branch automatically.
+For a lone `E^(r*x)*G[V]^n`, write `V=c+d*x`, with positive integer `n`
+and `d≠0`. For `Sec`, take `(s,K)=(-1,2)`; for `Csc`, take `(s,K)=(1,2*I)`.
+The released Gauss argument is `z=s*E^(2*I*V)` and its second parameter is
+`α=n/2+r/(2*I*d)`. Use the reciprocal `w=s*E^(-2*I*V)=1/z`, with
+`p=r-I*n*d` and `β=p/(-2*I*d)=n-α`. The new literal result is
 
-In lane H's current `04_07.m`, the rules using a written `Csc` or `Sec`
-with the opposite basic head require that basic head to be present and its
-order nonzero. They do not bind to a lone reciprocal power. Lane H's
-integer-order tangent residuals already have the released path used above;
-no new same-angle normalization is needed to replay the work cases.
+```text
+K^n*E^(-I*n*V)*E^(r*x)/p*Hypergeometric2F1[n,β,1+β,w]
+```
+
+Its domain is exactly the prescribed Gauss chart: `β` is not a nonpositive
+integer and `w` is off `[1,+∞)`. The first restriction already implies
+`p≠0`; the second excludes the source pole, without any restriction on
+`r` or a separate source-domain premise. The `.m` rule puts these local
+conditions in `ConditionalExpression`, not a symbolic `Int` selector
+that would be asked to decide a cut in a free integration variable. It
+uses `Arg` and `Abs` for the cut and introduces no special-function head.
+The Lean theorem `reciprocal_gauss_chart_holds_complex` differentiates this
+formula, with integer powers and no unwritten branch assumptions.
+
+**Dispatch.** Keep all constructive release routes first. At written
+§4.7.7 #22 or #24, retain the released formula on its valid chart. If its
+argument is on the cut and `α` is admissible, try the new literal terminal
+with its own chart guard. An unmodified release dispatcher does not check
+that cut; simply appending this downvalue to it would not repair the result.
+The Python replay makes this local choice at the centre of each derivative
+check and differentiates that same formula nearby. It does not splice two
+primitives into one or assert that their constants agree on overlap.
+
+**Coverage.** `gauss_chart_coverage` and `gauss_direct_eq_one_iff_pole`
+prove that the reciprocal argument is off-cut whenever the released
+argument is on the cut and the input is not at an angular pole. In fact
+`z>1` there, so `0<w<1`. With both parameters admissible, the charts cover
+every regular point. If `β` is a nonpositive integer and `α` is admissible,
+only the direct chart is used: the remaining regular points are exactly
+`z>1`. If `α` is a nonpositive integer, the dispatcher leaves that
+specialization open under B2 instead of trying to repair it with B1.
+Poles at `z=1` are not regular points. This is a coverage result for the
+lone `Sec`/`Csc` terminal, not for tangent or zero-frequency terminals.
+The replay regression checks both heads at irrational `b/d=Sqrt[2]`,
+including both harmonics of 74589 on the direct cut.
+
+### Resonance belongs to B2
+
+For a nonzero harmonic `k=m-2*j`, `r=I*k*b`. If `α=-l` or `β=-l` for a
+nonnegative integer `l`, then `b/d=-(2*l+n)/k` or `(2*l+n)/k`, respectively
+(`gauss_harmonic_resonance_ratio` in Lean). The tangent-binomial parameter
+`r/(2*I*d)` gives `b/d=-2*l/k` when it resonates. These ratios are rational;
+the elementary rational-slope route is open, with no new rule. In 74589
+at `b=3*d`, `n=1`, the negative harmonic has `α=-1` even at regular points
+such as `V=1/2`. The positive harmonic has `β=-1`, so it cannot use the
+reciprocal chart at `V=-I`. Lane H does not provide a lone secant/cosecant
+terminal on that chart; this is the shared extension, not a second copy.
+
+### Two failures in the written Rubi release (not posted)
+
+Both examples are literal matches of the pinned Rubi 4.17.3.0 §4.7.7 #24;
+its selector tests `FreeQ` and integer order but not either missing domain
+condition. These are failures of the written result at regular source
+points, independently of what a Wolfram kernel might return for boundary
+values or whether a broader dispatcher selects a different rule first.
+
+| Failure | Input and written result | Regular point where the derivative fails |
+|---|---|---|
+| Gauss argument on the cut | `E^(I*x)*Csc[x-I]` → `-E^(I*(x-I))*E^(I*x)*Hypergeometric2F1[1,1,2,E^(2*I*(x-I))]` | `x=0`, argument `E^2`. Off the cut the result is `E^(-1)*Log[1-E^(2+2*I*x)]`. The two real one-sided limits of this expression differ by `-2*Pi*I/E` (right minus left), so no assigned principal boundary value makes it differentiable at zero. |
+| Nonpositive Gauss parameter | `E^(-3*I*x)*Csc[x+I]` → `E^(I*(x+I))*E^(-3*I*x)*Hypergeometric2F1[1,-1,0,E^(2*I*(x+I))]` | `x=0`, argument `E^(-2)` inside the disk. The sum with parameters `(1,q;q+1)` has the series coefficients `q/(q+j)`. At `q=-1` the `j=1` term gives a nonzero residue `-E^(-2)` and no other term has that pole. The primitive is undefined, hence has no derivative there. |
+
+No Wolfram Engine or Mathematica run was used for either reproduction.

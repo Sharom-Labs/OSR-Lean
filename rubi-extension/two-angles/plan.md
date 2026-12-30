@@ -3,8 +3,8 @@
 - [Part 1](two-angle-verification.md): equal and opposite slopes, over ℝ and ℂ.
 - [Part 2 proposal](plan-2.md) and [release audit](harmonics.md): different
   slopes, finite harmonics over ℂ. The work cases close on the audited
-  charts. The complementary chart and resonance fallback await an ownership
-  decision; the one-time Part 2 held-aside run is still pending.
+  charts. The shared reciprocal chart covers regular nonresonant secant and
+  cosecant cut points. The elementary rational-ratio route stays open.
 
 ## Wolfram Engine
 
