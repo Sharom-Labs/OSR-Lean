@@ -92,7 +92,7 @@ theorem rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrint
   rfl
 
 theorem rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrinted_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrinted rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrinted.heads [rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrintedByFactoringVariable, rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrintedByMergingProportionalPowers] .real := by
+    CalculusRule.CoveredByVariants rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrinted [] [rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrintedByFactoringVariable, rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrintedByMergingProportionalPowers] .real := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩

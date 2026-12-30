@@ -90,7 +90,7 @@ theorem rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrinted_not_holds_rea
   rfl
 
 theorem rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrinted_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrinted rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrinted.heads [rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrintedByFactoringVariable, rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrintedByMergingProportionalPowers] .real := by
+    CalculusRule.CoveredByVariants rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrinted [] [rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrintedByFactoringVariable, rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrintedByMergingProportionalPowers] .real := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
