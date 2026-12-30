@@ -5,6 +5,8 @@ public import OSR.Toolkit.AbsoluteMonomialNormalization
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.UndefinedWrittenResult
+import OSR.Toolkit.RealScaleFromNonintegerCoordinateOrder
+import OSR.Rubi.Chapter01.Section01_01_04_02.ProofsRules005To019OfXPowerAndPowerOfXPowerSumByRewriting
 
 @[expose] public section
 
@@ -201,5 +203,36 @@ theorem rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingAsPrinted_cove
     exact ⟨rfl, rfl, rfl⟩
   · intro E _ env t h
     exact ⟨rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingAbsoluteMonomialRatio, by simp, by simp [rubi01_01_04_02Rule019XPowerTimesPowerOfXPowerSumRewritingAbsoluteMonomialRatio], h.2⟩
+
+/-- Restore the release selectors, with `IntPart` represented by an
+arbitrary integer split, and without the added guard on the scale. -/
+def rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingAsWritten : CalculusRule :=
+  { rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewriting with
+    id := rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewriting.id ++ "AsWritten"
+    conditions := [.int (.fn "k" (.args [(.var "m")])), .nint (.var "n"),
+      .nint (.var "p"), .ne (.var "n") (.var "j"),
+      .int (.app2 .div (.var "j") (.var "n")),
+      .ne (.var "m") (.int (-1)), .int (.app2 .div (.var "n") (.app2 .add (.var "m") (.int 1)))] }
+
+def rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingAsWritten.heads : List HeadSemantics := []
+
+/-- The written noninteger coordinate order forces `x>0` on the source.
+The printed scaled monomial then supplies the old sign guard itself. -/
+theorem rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingAsWritten_holds_real :
+    rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingAsWritten.HoldsForAllExponentsWithHeads
+      rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingAsWritten.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingAsWritten.heads], fun E hE => ?_⟩
+  intro env hc t ht
+  have hp := ht.self_of_nhds
+  have hold := (rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewriting_holds_real).2 E
+    (show E.Admits HeadSemantics.real rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewriting.heads from by
+      simpa [rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewriting.heads, rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingAsWritten.heads] using hE)
+  refine hold env ?_ t ht
+  simp [rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewritingAsWritten, rubi01_01_04_02Rule015XPowerTimesPowerOfXPowerSumRewriting, ConditionHoldsWithPowers,
+    DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real,
+    Function.update, intValue?_eq_some_iff] at hc hp ⊢
+  have hsv := signed_scale_from_noninteger_coordinate_order E (c := env "c") (x := t) (m := env "m")
+    (n := env "n") (by tauto) hp.2.1.2 hp.1
+  tauto
 
 end OSR.Rubi
