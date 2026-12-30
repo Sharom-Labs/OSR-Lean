@@ -7337,6 +7337,7 @@
 =eda0761e26	strengthened: The two printed nonzero differences of squares force both endpoint sums to be nonzero. Over ℂ the principal square root of the resulting nonzero ratio exists and is nonzero.
 =8770ae9e27	refutation: The release has only independence tests. At d=0 and the other coefficients equal to one there are regular complex source points, but the written logarithm uses the reciprocal of c d.
 =02ada794d0	strengthened: The discriminant is constant in the integration variable. Its principal square root exists over the complexes even when it is zero or on the cut. The two written divisors still require nonzero d and e.
+=0f79a7a5a9	refutation: The regular source at F=1 has a zero logarithm and hence a zero written divisor.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26075,3 +26076,8 @@ integration.rubi05_05_01Rule012LinearInArccscOverLinearReductionAsPrinted	=8770a
 integration.rubi05_05_01Rule012LinearInArccscOverLinearReductionWithoutRedundantRootTest	=02ada794d0
 integration.rubi07_05_01Rule011LinearInArcsechOverLinearReductionAsPrinted	=8770ae9e27
 integration.rubi07_05_01Rule011LinearInArcsechOverLinearReductionWithoutRedundantRootTest	=02ada794d0
+integration.rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormAsPrinted	=0f79a7a5a9
+integration.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAsPrinted	=0f79a7a5a9
+integration.rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAsPrinted	=0f79a7a5a9
+integration.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormWithWrittenDivisors	strengthened: The nonzero written square-root divisor implies F ≠ 1. Use the written divisor tests and no separate base-versus-one test.
+integration.rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithWrittenDivisor	strengthened: The first constant root always has a principal complex value, including zero and the negative real ray. Retain nonzero only for the divisor root.
