@@ -1,15 +1,12 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter04.Section04_01_07.StatedRules009To014
+public import OSR.Rubi.Chapter04.Section04_01_07.ProofsEllipticSineIntegralsOnWrittenPath
+public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter04.Section04_01_07.ProofsRules009To014OfSqrtOfQuadraticBinomialInSinInClosedForm -- shake: keep (the export discovers the existing complex proof here)
-import OSR.Toolkit.RealEllipticPathWitness
 import OSR.Toolkit.BranchCuts
-
 import OSR.Toolkit.FoldedSineAmplitude
-public import OSR.Toolkit.VariantCoverage
-public import OSR.Rubi.Chapter04.Section04_01_07.ProofsEllipticSineIntegralsOnWrittenPath
+import OSR.Toolkit.RealEllipticPathWitness
 
 @[expose] public section
 
@@ -132,7 +129,7 @@ theorem rubi04_01_07Rule009SqrtOfQuadraticBinomialInSinClosedFormWithFoldedPhase
     rw [hrad] at hv
     exact nonneg_of_mul_nonneg_right hv ha
   have hchart : ∀ᶠ v in 𝓝 t, Real.cos (θ v) ≠ 0 ∧ RealEllipticDomain (Real.arctan (Real.tan (θ v))) m :=
-    (eventually_eventually_nhds.2 hpos).mono fun v hv => foldedSineRadicand hm hf hv
+    (eventually_eventually_nhds.2 hpos).mono fun v hv => folded_sine_radicand hm hf hv
   have ht := hchart.self_of_nhds.1
   constructor
   · filter_upwards [hchart] with v hv
@@ -146,12 +143,12 @@ theorem rubi04_01_07Rule009SqrtOfQuadraticBinomialInSinClosedFormWithFoldedPhase
       ⟨⟨hv.1, .inr (.inr ⟨ha.ne', -1, by norm_num⟩)⟩, hpd⟩⟩
   · have hθ : HasDerivAt θ (env "f") t := by
       simpa [θ] using ((hasDerivAt_id' t).const_mul (env "f")).const_add (env "e")
-    have hφ := (foldedSineAmplitude ht).1.comp t hθ
+    have hφ := (folded_sine_amplitude ht).1.comp t hθ
     have hval (φ k : ℝ) : E.head ⟨"rubi1", "EllipticE"⟩ [φ, k] = realEllipticE φ k := H.val φ k
     have hg := (hasDerivAt_realEllipticE (Real.arctan (Real.tan (θ t))) m).comp t hφ
     have he := (hg.const_mul (√(env "a") * (env "f")⁻¹)).congr_deriv
       (show _ = √(env "a" + env "b" * Real.sin (θ t) ^ 2) by
-        rw [(foldedSineAmplitude ht).2, hrad, Real.sqrt_mul ha.le]; field_simp)
+        rw [(folded_sine_amplitude ht).2, hrad, Real.sqrt_mul ha.le]; field_simp)
     simpa [rubi04_01_07Rule009SqrtOfQuadraticBinomialInSinClosedFormWithFoldedPhase, rubi04_01_07Rule009SqrtOfQuadraticBinomialInSinClosedFormAsPrinted, rubi04_01_07Rule009SqrtOfQuadraticBinomialInSinClosedForm, evalWithPowers,
       hval, evalArgumentsWithPowers, Function.update, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
       PowerExtension.realWithHeads, PowerExtension.real, Real.rpow_neg_one, Real.rpow_two, θ, m] using he

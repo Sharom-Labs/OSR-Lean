@@ -1,10 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_00_03.StatedRules001To014
-import OSR.FractionalPower.PrincipalValues.Transfer
 public import OSR.Toolkit.VariantCoverage
-import OSR.Toolkit.RealPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section

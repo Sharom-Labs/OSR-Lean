@@ -2,10 +2,9 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedLocallyConstantFactor
 public import OSR.Toolkit.VariantCoverage
-import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.WeightedDegreeReductions
-import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.RealPowerValues
+import OSR.Toolkit.WeightedDegreeReductions
 
 @[expose] public noncomputable section
 namespace OSR.Rubi

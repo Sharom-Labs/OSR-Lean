@@ -1,15 +1,14 @@
 module
 
-public import OSR.Toolkit.EllipticWrittenDomain
+public import OSR.Heads.EllipticF
 import OSR.Toolkit.EllipticReal
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
 @[expose] public section
 namespace OSR.Toolkit
 open OSR.Heads Filter Topology
 
 /-- Wrap the phase into `(-π/2, π/2)` without changing the squared sine or local derivative. -/
-theorem foldedSineAmplitude {θ : ℝ} (hc : Real.cos θ ≠ 0) :
+theorem folded_sine_amplitude {θ : ℝ} (hc : Real.cos θ ≠ 0) :
     HasDerivAt (fun x : ℝ => Real.arctan (Real.tan x)) 1 θ ∧
       Real.sin (Real.arctan (Real.tan θ)) ^ 2 = Real.sin θ ^ 2 := by
   have hsum : 1 + Real.tan θ ^ 2 = (Real.cos θ ^ 2)⁻¹ := by
@@ -24,7 +23,7 @@ theorem foldedSineAmplitude {θ : ℝ} (hc : Real.cos θ ≠ 0) :
     field_simp
 
 /-- When `m > 1`, a locally nonnegative sine radicand is strictly positive and its phase can be folded. -/
-theorem foldedSineRadicand {m e f t : ℝ} (hm : 1 < m) (hf : f ≠ 0)
+theorem folded_sine_radicand {m e f t : ℝ} (hm : 1 < m) (hf : f ≠ 0)
     (h : ∀ᶠ v in 𝓝 t, 0 ≤ 1 - m * Real.sin (e + f * v) ^ 2) :
     Real.cos (e + f * t) ≠ 0 ∧ RealEllipticDomain (Real.arctan (Real.tan (e + f * t))) m := by
   have hc : Real.cos (e + f * t) ≠ 0 := by
@@ -35,7 +34,7 @@ theorem foldedSineRadicand {m e f t : ℝ} (hm : 1 < m) (hf : f ≠ 0)
     rw [hs, mul_one] at h1
     linarith
   refine ⟨hc, realEllipticDomain_of_abs_le (Real.neg_pi_div_two_lt_arctan _).le (Real.arctan_lt_pi_div_two _).le ?_⟩
-  rw [(foldedSineAmplitude hc).2]
+  rw [(folded_sine_amplitude hc).2]
   by_contra! h0
   have hEq := le_antisymm h0 h.self_of_nhds
   have hs : Real.sin (e + f * t) ≠ 0 := by

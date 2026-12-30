@@ -1,6 +1,6 @@
 module
-public import OSR.Toolkit.VariantCoverage
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules001To027ByExpansion
+public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.ComplexSquareRoots
 

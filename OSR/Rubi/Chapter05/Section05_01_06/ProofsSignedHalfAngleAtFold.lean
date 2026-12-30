@@ -1,17 +1,12 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Toolkit.VariantCoverage
-public import OSR.Rubi.Chapter05.Section05_01_06.ProofsAtNegativeCosineIntegralArguments
 public import OSR.Rubi.Chapter05.Section05_01_06.ProofsArcsinAtNegativeCosIntegral
-public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules014To025
-import OSR.Toolkit.BranchCutConstants
+public import OSR.Rubi.Chapter05.Section05_01_06.ProofsAtNegativeCosineIntegralArguments
+public import OSR.Toolkit.VariantCoverage
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import OSR.Toolkit.ConstantPrimitive
 import OSR.Toolkit.InverseSecantSubstitution
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.ReductionFormula
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
 @[expose] public section
 

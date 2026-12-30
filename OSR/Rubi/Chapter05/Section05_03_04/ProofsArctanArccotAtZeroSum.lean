@@ -1,17 +1,12 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules121To161WithLogarithmsAndGeneralForms
-import OSR.Toolkit.UndefinedWrittenResult
+public import OSR.Toolkit.VariantCoverage
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.ComplexArctanDerivative
-import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.InverseSecantSubstitution
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.BranchCutConstants
-public import OSR.Toolkit.VariantCoverage
-import OSR.ComplexArctan
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 namespace OSR.Rubi
@@ -27,20 +22,20 @@ def rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAndLine
 private noncomputable def oppositeArctanSample (s : String) : ℂ :=
   if s = "a" then (Real.pi : ℂ) / 4 else if s = "b" then -1 else 1
 
-private theorem oppositeArctanSampleValues :
+private theorem opposite_arctan_sample_values :
     let t : ℂ := (Real.sqrt 3 : ℝ)
     ComplexFunctions.arctan t = (Real.pi : ℂ) / 3 ∧
     ComplexFunctions.arctan t⁻¹ = (Real.pi : ℂ) / 6 := by
   simp [← ComplexFunctions.ofReal_arctan, ← Complex.ofReal_inv, Real.arctan_sqrt_three, Real.arctan_inv_sqrt_three]
 
 set_option linter.unusedSimpArgs false in
-private theorem oppositeArctanSampleSource :
+private theorem opposite_arctan_sample_source :
     let t : ℂ := (Real.sqrt 3 : ℝ)
     ∀ᶠ z in 𝓝 t, HasValueOffCuts FieldInterpretation.complex PowerExtension.complex PrincipalDomain.complex
       rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAndLinearInArctanClosedFormAsPrinted.varyingVariables (Function.update oppositeArctanSample "x" z)
       rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAndLinearInArctanClosedFormAsPrinted.body := by
   intro t
-  obtain ⟨hT, hU⟩ := oppositeArctanSampleValues
+  obtain ⟨hT, hU⟩ := opposite_arctan_sample_values
   change ComplexFunctions.arctan t = _ at hT
   change ComplexFunctions.arctan t⁻¹ = _ at hU
   have h0 : t ≠ 0 := by
@@ -79,7 +74,7 @@ theorem rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAnd
     ¬ rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAndLinearInArctanClosedFormAsPrinted.HoldsForAllExponents .complex := by
   intro h
   let t : ℂ := (Real.sqrt 3 : ℝ)
-  obtain ⟨hT, hU⟩ := oppositeArctanSampleValues
+  obtain ⟨hT, hU⟩ := opposite_arctan_sample_values
   change ComplexFunctions.arctan t = _ at hT
   change ComplexFunctions.arctan t⁻¹ = _ at hU
   refine not_holdsOnDomain_of_closed_form_undefined
@@ -89,7 +84,7 @@ theorem rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAnd
       rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAndLinearInArctanClosedForm,
       oppositeArctanSample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, PrincipalDomain.complex,
       FieldInterpretation.complex, PowerExtension.complex, evalWithPowers, Complex.cpow_natCast, intValue?_eq_some_iff]
-  · exact oppositeArctanSampleSource
+  · exact opposite_arctan_sample_source
   · norm_num [rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAndLinearInArctanClosedFormAsPrinted,
       rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAndLinearInArctanClosedForm, oppositeArctanSample,
       HasValueOffCuts, PrincipalDomain.complex, FieldInterpretation.complex, PowerExtension.complex, evalWithPowers,
@@ -171,7 +166,7 @@ theorem rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAnd
     rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAndLinearInArctanClosedFormAsPrinted.CoveredByVariants [] [rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAndLinearInArctanClosedFormByArctanSubstitution] .complex := by
   refine ⟨by simp, by decide, ?_, ?_⟩
   · refine ⟨.none, oppositeArctanSample, ((Real.sqrt 3 : ℝ) : ℂ), by simp [HeadInterpretation.Admits],
-      ?_, oppositeArctanSampleSource⟩
+      ?_, opposite_arctan_sample_source⟩
     norm_num [CoverageReading.complex, rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAndLinearInArctanClosedFormAsPrinted, rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAndLinearInArctanClosedForm, oppositeArctanSample,
       ConditionHoldsWithPrincipalValues, HasValueOffCuts, PrincipalDomain.complex, FieldInterpretation.complex,
       FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, PowerExtension.complex,

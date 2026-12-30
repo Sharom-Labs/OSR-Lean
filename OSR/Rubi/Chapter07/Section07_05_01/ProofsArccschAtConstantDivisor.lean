@@ -1,16 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_05_01.StatedRules001To036
 public import OSR.Toolkit.VariantCoverage
-import OSR.Toolkit.UndefinedWrittenResult
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.ExponentialInverseHyperbolic
-import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.InverseHyperbolicSecant
-import OSR.Toolkit.ReductionScale
-import OSR.Toolkit.SubstitutionPowers
-import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 namespace OSR.Rubi
