@@ -11518,3 +11518,15 @@ integration.rubi01_01_01_03Version4_16Rule047OneOverThreeSqrtsOfLinearRewritingA
 integration.rubi01_01_01_03Version4_16Rule047OneOverThreeSqrtsOfLinearRewritingAsPrintedBySlopeMagnitude	written	NeQ[d, 0]	-	-	The selected affine slope is already nonzero in the v4.16 pattern.
 integration.rubi01_01_01_03Version4_16Rule048OneOverThreeSqrtsOfLinearRewritingAsPrinted	*	-	-	-	The written mathematical selectors and the nonzero coefficients of the v4.16 pattern.
 integration.rubi01_01_01_03Version4_16Rule048OneOverThreeSqrtsOfLinearRewritingAsPrintedBySlopeMagnitude	written	NeQ[f, 0]	-	-	The selected affine slope is already nonzero in the v4.16 pattern.
+integration.rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormAsPrinted	*	-	-	-	The written mathematical selectors and nonzero slopes.
+integration.rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormBySquareRootCoordinate	written	NeQ[b, 0]	-	-	The first slope is already nonzero on the source pattern.
+integration.rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormAsPrinted	*	-	-	-	The written mathematical selectors and nonzero slopes.
+integration.rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormBySquareRootCoordinate	written	NeQ[b, 0]	-	-	The first slope is already nonzero on the source pattern.
+integration.rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormAsPrinted	*	-	-	-	The written mathematical selectors and nonzero slopes.
+integration.rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormBySquareRootCoordinate	written	NeQ[b, 0]	-	-	The first slope is already nonzero on the source pattern.
+integration.rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormAsPrinted	*	-	-	-	The written mathematical selectors and nonzero slopes.
+integration.rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormBySquareRootCoordinate	written	NeQ[b, 0]	-	-	The first slope is already nonzero on the source pattern.
+integration.rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormAsPrinted	*	-	-	-	The written mathematical selectors and nonzero slopes.
+integration.rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormBySquareRootCoordinate	written	NeQ[b, 0]	-	-	The first slope is already nonzero on the source pattern.
+integration.rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormAsPrinted	*	-	-	-	The written mathematical selectors and nonzero slopes.
+integration.rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormBySquareRootCoordinate	written	NeQ[b, 0]	-	-	The first slope is already nonzero on the source pattern.

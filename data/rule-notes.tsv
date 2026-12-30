@@ -7366,6 +7366,9 @@
 =eaea12077a	refutation: At x = 0 with p = −1 − √2, b = 2 and all remaining coefficients and n equal to 1, the source integrand is regular near 0, but c f − d e is zero. Rubi also asks SumSimplerQ[p, 1]. This selector has no Lean interpretation; the refutation is of the translated rule, and does not certify Rubi’s selection.
 =3ed4a7564e	corrected: Normalize by the positive magnitude of d, keeping the source domain and eliminating any need for a determinant or intercept restriction.
 =55e0ce51be	refutation: At e = 2, all other coefficients 1, and x = 0, the source is regular but the residual takes the square root of −(1+x).
+=d928022075	corrected: Use the first square root as a real coordinate and integrate the two remaining factors as square roots of quadratic binomials. No sign or determinant condition is added to the source pattern.
+=b287070a53	refutation: At c = e = 2, all other coefficients 1, and x = 1, the numerical selector holds and the source is regular, but the result takes the square root of the fixed negative number −b/d = −1.
+=b45f596022	refutation: At c = e = 2, all other coefficients 1, and x = 1, the numerical selector holds and the source is regular, but the result takes the square root of the fixed negative number −b/d = −1. Rubi’s two SimplerQ tests have no Lean interpretation; this proves the failure of the algebraic translation but does not certify Rubi’s selection.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26376,3 +26379,15 @@ integration.rubi01_01_01_03Version4_16Rule047OneOverThreeSqrtsOfLinearRewritingA
 integration.rubi01_01_01_03Version4_16Rule047OneOverThreeSqrtsOfLinearRewritingAsPrintedBySlopeMagnitude	=3ed4a7564e
 integration.rubi01_01_01_03Version4_16Rule048OneOverThreeSqrtsOfLinearRewritingAsPrinted	refutation: With every coefficient 1 and x = 0, the source is regular while the residual divides by b e − a f = 0.
 integration.rubi01_01_01_03Version4_16Rule048OneOverThreeSqrtsOfLinearRewritingAsPrintedBySlopeMagnitude	corrected: Normalize by the positive magnitude of f, keeping the source domain and eliminating any need for a determinant or intercept restriction.
+integration.rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormAsPrinted	=b287070a53
+integration.rubi01_01_01_03Rule046OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormBySquareRootCoordinate	=d928022075
+integration.rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormAsPrinted	=b287070a53
+integration.rubi01_01_01_03Version4_16Rule041OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormBySquareRootCoordinate	=d928022075
+integration.rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormAsPrinted	=b287070a53
+integration.rubi01_01_01_03Rule047OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormBySquareRootCoordinate	=d928022075
+integration.rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormAsPrinted	=b287070a53
+integration.rubi01_01_01_03Version4_16Rule042OneOverProductOfSqrtXAndTwoSqrtsOfLinearClosedFormBySquareRootCoordinate	=d928022075
+integration.rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormAsPrinted	=b45f596022
+integration.rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormBySquareRootCoordinate	=d928022075
+integration.rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormAsPrinted	=b45f596022
+integration.rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormBySquareRootCoordinate	=d928022075
