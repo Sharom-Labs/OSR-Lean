@@ -78,14 +78,47 @@ theorem rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAbs
     (B := (factorsOfProduct (inverseHyperbolicScaleWeight false)))
     (by decide) (by decide) (by decide) (by decide)
 
-/-- The guarded reading of the written split and the magnitude rewrite have the same real source. -/
-theorem rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsPrintedAtUnitWeightOrder_covered_by_variants_real :
-    rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsPrintedAtUnitWeightOrder.CoveredByVariants rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsPrintedAtUnitWeightOrder.heads [rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAbsoluteMonomialRatio] .real := by
-  refine ⟨by simp, ?_, ⟨scaleWitness, negativeScaleEnv false, -1, ?_, negative_scale_source_false⟩, ?_⟩
+/-- The written selectors of both editions: positive integral `p`, and either
+`p = 1` or rational `m` and `n`. The auxiliary `k` is not a source test. -/
+def rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten : CalculusRule :=
+  { rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewriting with
+    id := rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewriting.id ++ "AsWritten"
+    legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 (d x)^m (a+b arctanh(c x^n))^p:17"
+    conditions := [.int (.var "p"), .gt (.var "p") (.int 0),
+      .or (.eq (.var "p") (.int 1)) (.rat (.var "m")),
+      .or (.eq (.var "p") (.int 1)) (.rat (.var "n"))]
+    offCutComplex := [] }
+
+def rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten.heads : List HeadSemantics := []
+
+private theorem written_scale_source_false :
+    (CoverageReading.real scaleWitness).SourceAt rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten (negativeScaleEnv false) (-1) := by
+  refine ⟨?_, negative_scale_source_false.2⟩
+  intro c hc
+  simp only [rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten, List.mem_cons, List.not_mem_nil, or_false] at hc
+  rcases hc with rfl | rfl | rfl | rfl <;>
+    real_defined [FieldInterpretation.real, DefinedArgumentsWithPowers, CoverageReading.real,
+      negativeScaleEnv, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, integral_one]
+
+/-- At `d=x=-1, m=1/2, n=b=0, a=2, p=1` the residual has no real value. -/
+theorem rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten_not_holds_real :
+    ¬ rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten.HoldsForAllExponentsWithHeads rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten.heads .real := by
+  intro h
+  have hr := h.2 scaleWitness (by simp [rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten.heads, HeadInterpretation.Admits])
+  refine not_holdsOnDomain_of_reduction_residual_undefined (r := rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten) rfl (negativeScaleEnv false) (-1)
+    written_scale_source_false.1 written_scale_source_false.2
+    ("I1", rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten.integrals[0]!.2) (by simp [rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten, rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewriting]) ?_ hr
+  real_defined [FieldInterpretation.real, DefinedArgumentsWithPowers, CoverageReading.real, rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten, rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewriting, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads,
+    negativeScaleEnv, half_not_integer, Real.rpow_zero, integral_zero, integral_one]
+
+/-- The magnitude rewrite covers the real source for every written selector value. -/
+theorem rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten_covered_by_variants_real :
+    rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten.CoveredByVariants [] [rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAbsoluteMonomialRatio] .real := by
+  refine ⟨by simp, ?_, ⟨scaleWitness, negativeScaleEnv false, -1, ?_, written_scale_source_false⟩, ?_⟩
   · intro v hv
     obtain rfl := List.mem_singleton.1 hv
     exact ⟨rfl, rfl, rfl⟩
-  · simp [rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsPrintedAtUnitWeightOrder.heads, HeadInterpretation.Admits]
+  · simp [rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten.heads, HeadInterpretation.Admits]
   · intro E _ env t h
     exact ⟨rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAbsoluteMonomialRatio, List.mem_singleton_self _, by simp [rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAbsoluteMonomialRatio, absoluteMonomialRewrite], h.2⟩
 
@@ -139,14 +172,47 @@ theorem rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAbs
     (B := (factorsOfProduct (inverseHyperbolicScaleWeight true)))
     (by decide) (by decide) (by decide) (by decide)
 
-/-- The guarded reading of the written split and the magnitude rewrite have the same real source. -/
-theorem rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsPrintedAtUnitWeightOrder_covered_by_variants_real :
-    rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsPrintedAtUnitWeightOrder.CoveredByVariants rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsPrintedAtUnitWeightOrder.heads [rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAbsoluteMonomialRatio] .real := by
-  refine ⟨by simp, ?_, ⟨scaleWitness, negativeScaleEnv true, -1, ?_, negative_scale_source_true⟩, ?_⟩
+/-- The written selectors of both editions: positive integral `p`, and either
+`p = 1` or rational `m` and `n`. The auxiliary `k` is not a source test. -/
+def rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten : CalculusRule :=
+  { rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting with
+    id := rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting.id ++ "AsWritten"
+    legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 (d x)^m (a+b arctanh(c x^n))^p:18"
+    conditions := [.int (.var "p"), .gt (.var "p") (.int 0),
+      .or (.eq (.var "p") (.int 1)) (.rat (.var "m")),
+      .or (.eq (.var "p") (.int 1)) (.rat (.var "n"))]
+    offCutComplex := [] }
+
+def rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten.heads : List HeadSemantics := []
+
+private theorem written_scale_source_true :
+    (CoverageReading.real scaleWitness).SourceAt rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten (negativeScaleEnv true) (-1) := by
+  refine ⟨?_, negative_scale_source_true.2⟩
+  intro c hc
+  simp only [rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten, List.mem_cons, List.not_mem_nil, or_false] at hc
+  rcases hc with rfl | rfl | rfl | rfl <;>
+    real_defined [FieldInterpretation.real, DefinedArgumentsWithPowers, CoverageReading.real,
+      negativeScaleEnv, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, integral_one]
+
+/-- At `d=x=-1, m=1/2, n=b=0, a=2, p=1` the residual has no real value. -/
+theorem rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten_not_holds_real :
+    ¬ rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten.HoldsForAllExponentsWithHeads rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten.heads .real := by
+  intro h
+  have hr := h.2 scaleWitness (by simp [rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten.heads, HeadInterpretation.Admits])
+  refine not_holdsOnDomain_of_reduction_residual_undefined (r := rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten) rfl (negativeScaleEnv true) (-1)
+    written_scale_source_true.1 written_scale_source_true.2
+    ("I1", rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten.integrals[0]!.2) (by simp [rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten, rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting]) ?_ hr
+  real_defined [FieldInterpretation.real, DefinedArgumentsWithPowers, CoverageReading.real, rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten, rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewriting, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads,
+    negativeScaleEnv, half_not_integer, Real.rpow_zero, integral_zero, integral_one]
+
+/-- The magnitude rewrite covers the real source for every written selector value. -/
+theorem rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten_covered_by_variants_real :
+    rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten.CoveredByVariants [] [rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAbsoluteMonomialRatio] .real := by
+  refine ⟨by simp, ?_, ⟨scaleWitness, negativeScaleEnv true, -1, ?_, written_scale_source_true⟩, ?_⟩
   · intro v hv
     obtain rfl := List.mem_singleton.1 hv
     exact ⟨rfl, rfl, rfl⟩
-  · simp [rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsPrintedAtUnitWeightOrder.heads, HeadInterpretation.Admits]
+  · simp [rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten.heads, HeadInterpretation.Admits]
   · intro E _ env t h
     exact ⟨rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAbsoluteMonomialRatio, List.mem_singleton_self _, by simp [rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAbsoluteMonomialRatio, absoluteMonomialRewrite], h.2⟩
 

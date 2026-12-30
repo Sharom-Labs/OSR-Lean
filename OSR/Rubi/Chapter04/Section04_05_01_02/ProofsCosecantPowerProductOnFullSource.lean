@@ -4,6 +4,7 @@ public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPower
 public import OSR.Toolkit.RationalHalfAngle
 public import OSR.Toolkit.StationaryTangent
 public import OSR.Toolkit.VariantCoverage
+public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsCosecantAffineProductByMagnitude
 import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules077To085OfCscPower
 import OSR.Toolkit.ConstantPrimitive
 import OSR.Toolkit.SubstitutionValues
@@ -108,5 +109,19 @@ theorem rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAsPrinted_
       simp [CoverageReading.complex, ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
         DefinedWithPowers, evalWithPowers, hf]
 
+
+/-- The two positive residual bases are defined on every original real source neighborhood. -/
+theorem rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAsPrinted_covered_by_variants_real :
+    rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAsPrinted.CoveredByVariants [] [rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingByMagnitude] .real := by
+  refine ⟨by simp, by decide, ?_, ?_⟩
+  · let E : HeadInterpretation ℝ := .none
+    let env : String → ℝ := fun s => if s = "e" then Real.pi / 2 else if s = "a" ∨ s = "d" ∨ s = "n" then 1 else 0
+    refine ⟨E, env, 0, by simp [HeadInterpretation.Admits], ?_⟩
+    norm_num [rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAsPrinted, rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewriting, CoverageReading.SourceAt, CoverageReading.real,
+      ConditionHoldsWithPowers, evalWithPowers, DefinedWithPowers, FieldInterpretation.real,
+      FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, PowerExtension.real,
+      RealFunctions.csc, Real.rpow_two, intValue?_eq_some_iff, env]
+  · intro E _ env t ht
+    exact ⟨rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingByMagnitude, List.mem_singleton_self _, by simp [rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingByMagnitude], ht.2⟩
 
 end OSR.Rubi

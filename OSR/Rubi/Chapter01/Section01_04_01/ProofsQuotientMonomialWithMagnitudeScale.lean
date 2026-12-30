@@ -79,7 +79,7 @@ theorem rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewriti
 
 /-- The corrected magnitude normalization covers all real source neighborhoods. -/
 theorem rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingAsPrinted_covered_by_variants_real :
-    rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingAsPrinted.CoveredByVariants rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingAsPrinted.heads [rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingAbsoluteMonomialRatio] .real := by
+    rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingAsPrinted.CoveredByVariants [] [rubi01_04_01Rule063XPowerTimesPowerOfQuotientOfBinomialByBinomialRewritingAbsoluteMonomialRatio] .real := by
   refine ⟨by simp, ?_, ⟨HeadInterpretation.none, differentScales, 1, ?_, monomial_quotient_written_source _⟩, ?_⟩
   · intro v hv
     obtain rfl := List.mem_singleton.1 hv
