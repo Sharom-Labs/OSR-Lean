@@ -7439,6 +7439,10 @@
 =418d58b4ac	strengthened: The literal recurrence is defined with a nonzero intercept. The selector itself excludes n=0 and p+1=0.
 =42ba77e859	verification: The translated rule already requires a nonrational n, which excludes zero. Both domains are now proved without the redundant nonzero-order test.
 =41c44f7552	written: The source selectors already imply nonvanishing of the written divisor.
+=3e17a0f1c8	corrected: Cancel the common quadratic factor using its polynomial cofactor; lower the quartic order without adding a branch condition.
+=90300153ba	corrected: Extract the inverse of the constant denominator. The source already requires d to be nonzero.
+=92d21e5d84	refutation: Take x = -1, f = -1, m = 1/2, n = 2, mn = -2, n2 = 4 and the remaining parameters one. The source uses f x = 1 but the printed residual requires the real square root of -1.
+=3d9b3d6be8	refutation: With a = -1, c = 1, m = 6, p = -2, and all other parameters one, the source at x = 2 is regular but the coefficient divides by zero.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26964,10 +26968,6 @@ integration.rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductio
 integration.rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept	=418d58b4ac
 integration.rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted	=fafbe46c4c
 integration.rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept	=418d58b4ac
-=3e17a0f1c8	corrected: Cancel the common quadratic factor using its polynomial cofactor; lower the quartic order without adding a branch condition.
-=90300153ba	corrected: Extract the inverse of the constant denominator. The source already requires d to be nonzero.
-=92d21e5d84	refutation: Take x = -1, f = -1, m = 1/2, n = 2, mn = -2, n2 = 4 and the remaining parameters one. The source uses f x = 1 but the printed residual requires the real square root of -1.
-=3d9b3d6be8	refutation: With a = -1, c = 1, m = 6, p = -2, and all other parameters one, the source at x = 2 is regular but the coefficient divides by zero.
 integration.rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted	refutation: With d = 0, m = -1, n2 = 2 and the remaining parameters one, the source at x = 1 is regular and the written coefficient divides by d e = 0.
 integration.rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting	corrected: Lower the numerator order while retaining the source quotient. The split covers the release selectors with no added condition.
 integration.rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingAsPrinted	=92d21e5d84
@@ -26976,7 +26976,7 @@ integration.rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSub
 integration.rubi01_02_03_04Rule111XPowerTimesTwoBinomialPowersRewritingAsPrinted	=92d21e5d84
 integration.rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingAsPrinted	=92d21e5d84
 integration.rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsPrinted	refutation: With a = -1, b = 2, c = 3, m = 6, p = -2, and all other parameters one, the source at x = 2 is regular but the coefficient divides by zero.
-integration.rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisor	corrected: The nonzero scalar divisor is the only independent hypothesis of the literal expansion. Definedness of the source supplies the other bases and both shifts of order are integral.
+integration.rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisor	corrected: The nonzero scalar divisor is the only independent hypothesis of the literal expansion. Definedness of the source supplies the other bases and both shifts of order are integral.	range: the statement has NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0] in place of RUBI's tests (NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; LtQ[p, -1]; GtQ[m, 0]) and of the nonzero parameters of its pattern. The published order and discriminant tests select the expansion but are not needed for the identity.	added: c d^2 - b d e + a e^2 ≠ 0, RUBI's rule can have no value without it	range over ℝ: sufficient; not known to be necessary. The source domain supplies the other bases, and shifting the orders by integers adds no branch restriction.	range over ℂ: sufficient; not known to be necessary. The source domain supplies the other bases, and shifting the orders by integers adds no branch restriction.
 integration.rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted	=3d9b3d6be8
 integration.rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted	=3d9b3d6be8
 integration.rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted	=3d9b3d6be8
