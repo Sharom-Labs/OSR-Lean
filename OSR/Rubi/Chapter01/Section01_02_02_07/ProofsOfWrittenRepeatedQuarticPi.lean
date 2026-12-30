@@ -270,7 +270,9 @@ open OSR OSR.Calculus OSR.FractionalPower WrittenRepeatedQuarticPi
 
 /-- The written release selectors and unchanged outer elliptic formula. -/
 def rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted : CalculusRule :=
-  writtenSelectors rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm false
+  { writtenSelectors rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm false with
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m:13"
+    conditions := writtenTests false }
 
 noncomputable def rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted.heads : List OSR.HeadSemantics := [Heads.ellipticPi]
 
@@ -308,7 +310,9 @@ theorem rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAnd
 
 /-- The written release selectors and unchanged outer elliptic formula. -/
 def rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted : CalculusRule :=
-  writtenSelectors rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm true
+  { writtenSelectors rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm true with
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m:15"
+    conditions := writtenTests true }
 
 noncomputable def rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted.heads : List OSR.HeadSemantics := [Heads.ellipticPi]
 
