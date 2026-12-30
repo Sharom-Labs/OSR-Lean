@@ -13,6 +13,7 @@ import re
 
 from names.lean_source import Source, conclusion, signature, signature_end
 from rubi_extension_angles import conclusion as angle_conclusion, lean_definitions, match_schema
+import rubi_extension_harmonics as harmonics
 from rubi_restated import term
 from rubi_shapes import rewrite
 from rubi_state.lean_terms import ff, lean_cond, lean_expr, lean_str
@@ -185,16 +186,27 @@ def fields_of(source, decl):
             for key, value in zip(parts[1::2], parts[2::2], strict=True)}
 
 
+def check_definitions(index, definitions):
+    for short, expected in definitions.items():
+        name = 'OSR.RubiExtension.' + short
+        if name not in index:
+            raise ValueError(f'{name}: missing typed Rubi definition')
+        source, decl = index[name]
+        written = without_lean_comments(source.text[decl.at + len(decl.short):decl.end])
+        if decl.kind != 'def' or compact(written) != compact(expected):
+            raise ValueError(f'{name}: differs from the typed Rubi translation')
+
+
 def check_statement(index, rule, data, row):
     translated = translated_fields(data) if data is not None else None
-    schema = match_schema(rule) if translated is None else None
-    if schema:
-        for short, expected in lean_definitions(schema[1]).items():
-            name = 'OSR.RubiExtension.' + short
-            source, decl = index[name]
-            written = without_lean_comments(source.text[decl.at + len(decl.short):decl.end])
-            if decl.kind != 'def' or compact(written) != compact(expected):
-                raise ValueError(f'{name}: differs from the typed Rubi translation')
+    harmonic = rule.id == harmonics.ID
+    schema = match_schema(rule) if translated is None and not harmonic else None
+    if harmonic:
+        if row['lean_real']:
+            raise ValueError(f'{rule.id}: harmonic statement is complex-only')
+        check_definitions(index, harmonics.DEFINITIONS)
+    elif schema:
+        check_definitions(index, lean_definitions(schema[1]))
     for domain in ('real', 'complex'):
         name = row['lean_' + domain]
         if domain == 'real' and not name:
@@ -204,7 +216,7 @@ def check_statement(index, rule, data, row):
         source, decl = index[name]
         binders, prop = conclusion(without_lean_comments(signature(source, decl)))
         if translated is None:
-            expected = angle_conclusion(*schema, domain)
+            expected = harmonics.PROPOSITION if harmonic else angle_conclusion(*schema, domain)
             if binders or compact(prop) != compact(expected):
                 raise ValueError(f'{name}: expected {expected}')
             continue
@@ -266,7 +278,11 @@ def check(root, write=False):
         seen.add(r.id)
         # Optional blanks select syntax; the two-angle identities are valid on
         # their mathematical domain even when Mathematica simplifies a factor.
-        data = None if match_schema(r) else translate_rule(r, pattern_domain=r.path.name not in ('4.7.m', '6.7.m'))
+        if r.id == harmonics.ID:
+            harmonics.check_rubi(r)
+            data = None
+        else:
+            data = None if match_schema(r) else translate_rule(r, pattern_domain=r.path.name not in ('4.7.m', '6.7.m'))
         entries.append((priority, r, data))
     if not seen or seen != rows.keys():
         raise ValueError(f'ledger IDs with no rule: {sorted(rows.keys() - seen)}')

@@ -37,6 +37,11 @@ def mul(*args):
                 factors[a[1]] += a[2]
             else:
                 factors[a] += 1
+    i_turns, i_factor = divmod(factors.pop('I', 0), 2)
+    if i_turns % 2:
+        constant = -constant
+    if i_factor:
+        factors['I'] = 1
     if constant == 0:
         return 0
     terms = ([] if constant == 1 else [constant]) + [power(a, n) for a, n in factors.items() if n]
@@ -73,6 +78,8 @@ def power(a, b):
         return 1
     if b == 1:
         return a
+    if a == 'I' and isinstance(b, int):
+        return (1, 'I', -1, ('Multiply', -1, 'I'))[b % 4]
     if isinstance(a, Number) and isinstance(b, int):
         return Fraction(a) ** b
     if isinstance(b, int) and at(a, 'Power') and isinstance(a[2], int):
@@ -131,6 +138,7 @@ def eval_term(tree, env):
     if h == 'Add': return add(*a)
     if h in ('Multiply', 'Dist', 'Star'): return mul(*(a[:2] if h != 'Multiply' else a))
     if h == 'Power': return power(*a)
+    if h == 'Log' and a == ['E']: return 1
     if h == 'Total': return add(*a[0][1:])
     if h == 'FreeQ': return free_of(*a)
     if h == 'MemberQ': return a[1] in a[0][1:]

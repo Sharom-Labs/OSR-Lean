@@ -74,3 +74,11 @@ Int[u_.*F_[a_.+b_.*x_]^m_.*G_[c_.+d_.*x_]^n_.,x_Symbol] :=
     (-1)^r*Int[u*Sin[a+b*x]^p*Cos[a+b*x]^q*Sin[-c+b*x]^r*Cos[-c+b*x]^s,x]] /;
   FreeQ[{u,a,b,c,d,m,n},x] &&
   MemberQ[{Sin,Cos,Tan,Cot,Sec,Csc},F] && MemberQ[{Sin,Cos,Tan,Cot,Sec,Csc},G] && IntegersQ[m,n] && NeQ[b,0] && EqQ[d,-b]
+
+(* integration.rubiExtension04_07ExpandDifferentSlopeHarmonics *)
+Int[u_.*F_[a_.+b_.*x_]^m_.*G_[c_.+d_.*x_]^n_.,x_Symbol] :=
+  With[{q=Switch[F,Sin,-1,Cos,1],k=Switch[F,Sin,I,Cos,1]},
+    u/(2*k)^m*Total[Table[Binomial[m,j]*q^j*E^(I*(m-2*j)*a)*
+      Int[E^(I*(m-2*j)*b*x)*G[c+d*x]^n,x],{j,0,m}]]] /;
+  FreeQ[{u,a,b,c,d,m,n},x] && MemberQ[{Sin,Cos},F] && MemberQ[{Sec,Csc,Tan},G] &&
+  IGtQ[m,0] && IGtQ[n,0] && NeQ[b,0] && NeQ[d,0] && NeQ[d,b] && NeQ[d,-b]
