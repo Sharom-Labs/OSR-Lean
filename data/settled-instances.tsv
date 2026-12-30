@@ -642,3 +642,9 @@ integration.rubi06_07_07Rule022ExpTimesCschPowerClosedFormAtConstantPhaseWithVar
 integration.rubi06_07_07Rule022ExpTimesCschPowerClosedFormAtConstantPhaseWithVaryingWeight	complex	instance	Take F=exp(1), a=e=0, b=c=d=n=1, x=0. The source is regular and its exponential rate is 1.
 integration.rubi06_07_07Rule022ExpTimesCschPowerClosedFormAtConstantPhaseWithConstantWeight	real	instance	Take F=b=c=d=n=1, a=e=x=0. The phase is 1 and the exponential weight is constant.
 integration.rubi06_07_07Rule022ExpTimesCschPowerClosedFormAtConstantPhaseWithConstantWeight	complex	instance	Take F=b=c=d=n=1, a=e=x=0. The phase is 1 and the exponential weight is constant.
+integration.rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormAtConstantPhase	real	instance	Take a=2, b=g=1, e=f=p=x=0, m=−1; both sources have positive power bases and the source equals 1/2.
+integration.rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormAtConstantPhase	complex	instance	Take a=2, b=g=1, e=f=p=x=0, m=−1; both sources have positive power bases and the source equals 1/2.
+integration.rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormWithHalfAngleSubstitution	real	instance	Take a=2, b=f=g=1, e=p=x=0, m=−1; the new coordinate is 1 and its derivative is nonzero.
+integration.rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormWithHalfAngleSubstitution	complex	instance	Take a=2, b=f=g=1, e=p=x=0, m=−1; the new coordinate is 1 and its derivative is nonzero.
+integration.rubi06_07_07Rule022ExpTimesCschPowerClosedFormOnReflectedHypergeometricSlit	real	instance	Take F=e=n=1, a=b=c=x=0 and d=1. The reflected parameter is 1/2 and the new Gauss argument exp(−2) lies strictly below one.
+integration.rubi06_07_07Rule022ExpTimesCschPowerClosedFormOnReflectedHypergeometricSlit	complex	instance	Take F=e=n=1, a=b=c=x=0 and d=1. The reflected parameter is 1/2 and the new Gauss argument exp(−2) lies strictly below one.
