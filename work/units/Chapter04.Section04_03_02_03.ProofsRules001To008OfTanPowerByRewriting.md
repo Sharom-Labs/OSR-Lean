@@ -23,8 +23,7 @@ result:     Star[Multiply[Power[Multiply[g, Tan[Add[e, Multiply[f, x]]]], n], Po
 - Rule: `integration.rubi04_03_02_03Rule004TanPowerTimesTwoPowersOfLinearInTanRewritingNondegenerate`. Current proof: `OSR.Rubi.rubi04_03_02_03Rule004TanPowerTimesTwoPowersOfLinearInTanRewritingNondegenerate_holds_real`.
 - Review: `Or[IntegerQ[Multiply[p, q]], Or[IntegerQ[Multiply[Add[q, -1], Power[2, -1]]], Not[IntegerQ[q]]]]`; `Or[IntegerQ[Multiply[p, q]], Or[IntegerQ[Multiply[Add[q, -1], Power[2, -1]]], GtQ[g, 0]]]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.1.3.5 #2, `OSR.Rubi.rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion_holds_real` in `OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRules002To009OfBinomialByExpansion` (similarity 0.67).
-  Reason: For all other parameters the result has no value.
+- Closest exact range: 2.3 #35, `OSR.Rubi.rubi02_03Rule035ExpOfBinomialInLinearOverTwoLinearsSubstitution_holds_real` in `OSR.Rubi.Chapter02.Section02_03.ProofsRules017To109BySubstitution` (similarity 0.65).
 
 ```
 pattern:    Int[Multiply[Power[Multiply[g., Power[tan[Add[e., Multiply[f., x_]]], q_]], p_], Power[Add[a., Multiply[b., tan[Add[e., Multiply[f., x_]]]]], m.], Power[Add[c_, Multiply[d., tan[Add[e., Multiply[f., x_]]]]], n.]], x_symbol]

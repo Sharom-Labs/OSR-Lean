@@ -10,8 +10,7 @@ Worked examples: [prove a rule](https://github.com/Sharom-Labs/OSR-Lean/blob/mai
 - Review: `EqQ[Add[Power[a, 2], Power[b, 2]], 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
 - Range note: The formula also holds if f = 0 and tan e = 0. Over ℝ the condition leaves only a = b = 0.
-- Closest exact range: 1.1.3.5 #2, `OSR.Rubi.rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansion_holds_complex` in `OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRules002To009OfBinomialByExpansion` (similarity 0.71).
-  Reason: For all other parameters the result has no value.
+- Closest exact range: 1.1.2.8 #88, `OSR.Rubi.rubi01_01_02_08Rule088LinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialExpansion_holds_complex` in `OSR.Rubi.Chapter01.Section01_01_02_08.ProofsRules088To093WithPowersOfLinearAndQuadraticBinomial` (similarity 0.7).
 
 ```
 pattern:    Int[Multiply[Add[c., Multiply[d., x_]], Power[Sqrt[Add[a_, Multiply[b., tan[Add[e., Multiply[f., x_]]]]]], -1]], x_symbol]
