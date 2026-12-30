@@ -14,7 +14,7 @@ local notation "atRoot" => rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarti
 
 /-- The written sign tests and the condition on the coefficient of the first residual. -/
 def rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten : CalculusRule :=
-  { ordinary with
+  { rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansion with
     id := "integration.rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten"
     conditions := [.gt (.int 0) (.var "a"), .gt (.var "c") (.int 0),
       .ne (.app2 .add (.app2 .mul (.var "c") (.var "d"))
@@ -24,7 +24,7 @@ def rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWri
 
 local notation "written" => rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten
 
-private theorem sameQuarticSource : ∀ r ∈ [ordinary, atRoot],
+private theorem same_quartic_source : ∀ r ∈ [ordinary, atRoot],
     r.x = (written).x ∧ r.body = (written).body ∧ r.independent = (written).independent := by
   simp only [List.mem_cons, List.not_mem_nil, or_false]
   rintro r (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
@@ -44,7 +44,7 @@ local macro "readQuartic" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
 theorem rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten_covered_by_variants_real :
     CalculusRule.CoveredByVariants written [] [ordinary, atRoot] .real := by
   let env : String → ℝ := fun s => if s = "a" then -1 else 1
-  refine ⟨by simp, sameQuarticSource, ⟨.none, env, 2, by simp [HeadInterpretation.Admits], ?_⟩, ?_⟩
+  refine ⟨by simp, same_quartic_source, ⟨.none, env, 2, by simp [HeadInterpretation.Admits], ?_⟩, ?_⟩
   · refine ⟨?_, ?_⟩
     · readQuartic [env]
     · have hn : ∀ᶠ v : ℝ in 𝓝 2, 0 < -1 + v ^ 4 :=
@@ -66,7 +66,7 @@ theorem rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionA
 theorem rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten_covered_by_variants_complex :
     CalculusRule.CoveredByVariants written [] [ordinary, atRoot] .complex := by
   let env : String → ℂ := fun s => if s = "a" then -1 else 1
-  refine ⟨by simp, sameQuarticSource, ⟨.none, env, 2, by simp [HeadInterpretation.Admits], ?_⟩, ?_⟩
+  refine ⟨by simp, same_quartic_source, ⟨.none, env, 2, by simp [HeadInterpretation.Admits], ?_⟩, ?_⟩
   · refine ⟨?_, ?_⟩
     · readQuartic [env, ComplexFunctions.sqrt, Complex.cpow_one]
     · have hn : ∀ᶠ v : ℂ in 𝓝 2, (-1 + v ^ 4) ∈ Complex.slitPlane :=
@@ -82,5 +82,37 @@ theorem rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionA
     refine ⟨atRoot, by simp, ?_, h.2⟩
     have hc0 : env "c" ≠ 0 := fun hz => by simp [hz] at hc'
     readQuartic [hc0]
+
+/-- The written signs suffice for the unchanged real expansion. -/
+theorem rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten.heads written .real := by
+  have h := rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionWithDefinedAdditiveRoot_holds_real
+  refine ⟨h.1, fun E hE env hc => h.2 E hE env ?_⟩
+  intro c hmem
+  simp only [rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionWithDefinedAdditiveRoot, List.mem_cons, List.not_mem_nil, or_false] at hmem
+  have ha := (hc _ List.mem_cons_self).2.2
+  have hc' := (hc _ (List.mem_cons_of_mem _ List.mem_cons_self)).2.2
+  have ha₀ : env "a" < 0 := by
+    simpa [evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real] using ha
+  have hc₀ : 0 < env "c" := by
+    simpa [evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real] using hc'
+  have hp : env "a" * env "c" ≤ 0 := (mul_neg_of_neg_of_pos ha₀ hc₀).le
+  rcases hmem with rfl | rfl <;> readQuartic [hp, hc₀.ne']
+
+/-- The written signs suffice also when constant radicals have complex principal values. -/
+theorem rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten.heads written .complex := by
+  have h := rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionWithDefinedAdditiveRoot_holds_complex
+  refine ⟨h.1, fun E hE => ⟨?_, ?_, ?_⟩⟩
+  · simp [rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten, rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansion]
+  · simp [rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten, rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansion]
+  · intro env hc
+    refine (h.2 E hE).2.2 env ?_
+    intro c hmem
+    simp only [rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionWithDefinedAdditiveRoot, List.mem_cons, List.not_mem_nil, or_false] at hmem
+    have hc' : 0 < (env "c").re := by
+      simpa [evalWithPowers] using (hc _ (List.mem_cons_of_mem _ List.mem_cons_self)).2.2.2.2
+    have hc0 : env "c" ≠ 0 := fun hz => by simp [hz] at hc'
+    rcases hmem with rfl | rfl <;> readQuartic [hc0]
 
 end OSR.Rubi
