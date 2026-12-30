@@ -3,10 +3,12 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRule027
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules024To048
+public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules027To047
 public import OSR.Toolkit.LocallyConstantScale
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Toolkit.LinearCombinationNear
 import OSR.Toolkit.LocallyConstantOffCut
+import OSR.Toolkit.WeightedDegreeReductions
 
 @[expose] public noncomputable section
 
@@ -148,5 +150,20 @@ theorem rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewritingWit
   norm_num [rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewritingWithDefinedQuadraticRoots, rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewritingAnyCoefficients, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
     DefinedArgumentsWithPowers, evalArgumentsWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
     PowerExtension.complexWithHeads, PowerExtension.complex, Function.update, intValue?_eq_some_iff, Complex.mem_slitPlane_iff]
+
+open OSR.FractionalPower.RealCounterexample
+
+/-- At unit coefficients, `n = 1`, `p = -1`, the source is positive near one, but the residual takes the real square root of `-1`. This is a refutation of the translated statement without `NiceSqrtQ`. -/
+theorem rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewriting_not_holds_real :
+    ¬ rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewriting.HoldsForAllExponents .real := by
+  let r := rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewriting
+  let env : String → ℝ := fun k => if k = "p" then -1 else 1
+  refine not_holdsOnDomain_of_reduction_residual_undefined (r := r) rfl env 1 ?_ ?_ r.integrals[0]! ?_ ?_
+  · real_defined [r, rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewriting, env, intValue?_eq_some_iff]
+  · filter_upwards [real_bases_near_one 1, real_bases_near_one 2] with v ⟨_, hA, _⟩ ⟨_, hQ, _⟩
+    simp only [pow_one] at hA
+    real_defined [r, rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewriting, env, Function.update, FieldInterpretation.real, PowerExtension.real, Real.rpow_natCast, intValue?_eq_some_iff, hA, hQ]
+  · simp [r, rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewriting]
+  · real_defined [r, rubi01_01_02_07Rule027LinearPowerTimesQuadraticBinomialPowerRewriting, env, Function.update, intValue?_eq_some_iff]
 
 end OSR.Rubi

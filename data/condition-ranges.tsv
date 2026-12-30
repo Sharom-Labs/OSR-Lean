@@ -11703,3 +11703,4 @@ integration.rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPo
 integration.rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Written release selectors and pattern conditions, with no added restrictions.
 integration.rubi01_01_02_11Rule006XPowerTimesPolynomialTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Written release selectors and pattern conditions, with no added restrictions.
 integration.rubi01_01_02_12Rule011LinearPowerTimesPolynomialTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Written release selectors and pattern conditions, with no added restrictions.
+integration.rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionWithSignedCubeRoot	written	NeQ[b c - a d, 0]; EqQ[8 b c + a d, 0]	sufficient	-	The two written relations imply a nonzero cubic scale; no new restriction is needed.

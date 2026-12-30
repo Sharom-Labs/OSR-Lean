@@ -2,7 +2,11 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRule041
+public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsWithPrincipalValues
+import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.WeightedDegreeReductions
 
 @[expose] public section
 noncomputable section
@@ -105,5 +109,47 @@ theorem rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinom
     FieldInterpretation.complex, PowerExtension.complex, Function.update, FieldInterpretation.withHeadInterpretation,
     PowerExtension.complexWithHeads, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Complex.cpow_natCast,
     Complex.cpow_neg_one, Complex.mul_re, Complex.mul_im, intValue?_eq_some_iff, ComplexFunctions.sqrt]
+
+open OSR.FractionalPower.RealCounterexample
+
+/-- At `x = 1`, choose `a = 2`, `b = c = d = 1`. The source is regular, but the residual uses the real square root of `-1`. -/
+theorem rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansion_not_holds_real :
+    ¬ rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansion.HoldsForAllExponents .real := by
+  let r := rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansion
+  let env : String → ℝ := fun k => if k = "a" then 2 else 1
+  refine not_holdsOnDomain_of_reduction_residual_undefined (r := r) rfl env 1 ?_ ?_ r.integrals[0]! ?_ ?_
+  · real_defined [r, rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansion, env, intValue?_eq_some_iff]
+  · filter_upwards [real_bases_near_one 4] with v ⟨_, hA, hQ⟩
+    have hs := (Real.sqrt_pos.2 hQ).ne'
+    real_defined [r, rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansion, env, Function.update, FieldInterpretation.real, PowerExtension.real, Real.rpow_natCast, intValue?_eq_some_iff, hA.le, hQ.le, hA.ne', hQ.ne', hs]
+  · simp [r, rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansion]
+  · real_defined [r, rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansion, env, Function.update, intValue?_eq_some_iff]
+
+/-- The written selectors imply that the constant principal root is nonzero. -/
+theorem rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansion_holds_complex :
+    rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansion.HoldsForAllExponents .complex := by
+  intro env hcs t hF
+  have hw := rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionAnyCoefficients_holds_complex
+  refine hw env ?_ t hF
+  intro c hc
+  have hd : env "d" ≠ 0 := by
+    simpa only [evalWithPowers, Int.cast_zero] using (hcs (.ne (.var "d") (.int 0)) (by simp [rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansion])).2.2
+  have hc' : env "c" ≠ 0 := by
+    simpa only [evalWithPowers, Int.cast_zero] using (hcs (.ne (.var "c") (.int 0)) (by simp [rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansion])).2.2
+  have hroot : ComplexFunctions.sqrt (-(env "d" * (env "c")⁻¹)) ≠ 0 := by
+    rw [ne_eq, complex_sqrt_eq_zero]
+    exact (neg_ne_zero.2 (mul_ne_zero hd (inv_ne_zero hc')))
+  simp only [rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionAnyCoefficients, List.mem_cons, List.not_mem_nil, or_false] at hc
+  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl
+  any_goals solve
+    | apply hcs
+      simp [rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansion, rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansion]
+  complex_defined [hc', hroot, intValue?_eq_some_iff]
+
+/-- Over the reals the constant root only needs to be defined, not nonzero. -/
+theorem rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionWithDefinedRoot_holds_real :
+    rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionWithDefinedRoot.HoldsForAllExponentsWithHeads rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionWithDefinedRoot.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionWithDefinedRoot.heads], fun E _ =>
+    rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionWithDefinedRoot_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
 
 end OSR.Rubi
