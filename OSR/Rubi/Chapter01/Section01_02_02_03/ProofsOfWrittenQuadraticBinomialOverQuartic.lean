@@ -107,15 +107,15 @@ theorem rubi01_02_02_03Rule014QuadraticBinomialOverQuarticBinomialExpansionAsPri
     rubi01_02_02_03Rule014QuadraticBinomialOverQuarticBinomialExpansion_holds_complex
   exact h
 
-noncomputable abbrev sample : String → ℂ := fun _ => 1
+noncomputable abbrev binomialQuarticSample : String → ℂ := fun _ => 1
 
 /-- A nonvacuous written source: `(1+x²)/(1+x⁴)` near `1`. -/
 theorem quadratic_binomial_over_quartic_written_source :
     (CoverageReading.complex HeadInterpretation.none).SourceAt
-      rubi01_02_02_03Rule014QuadraticBinomialOverQuarticBinomialExpansionAsPrinted sample 1 := by
+      rubi01_02_02_03Rule014QuadraticBinomialOverQuarticBinomialExpansionAsPrinted binomialQuarticSample 1 := by
   constructor
   · norm_num [CoverageReading.complex, rubi01_02_02_03Rule014QuadraticBinomialOverQuarticBinomialExpansionAsPrinted,
-      tests, proportional, de, a, c, d, e, sample, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
+      tests, proportional, de, a, c, d, e, binomialQuarticSample, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
       Expr.variesWith, Expr.varList, Expr.closed, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
       evalWithPowers, PrincipalDomain.complex, PowerExtension.complexWithHeads, Complex.cpow_ofNat,
       intValue?_eq_some_iff]
@@ -125,7 +125,7 @@ theorem quadratic_binomial_over_quartic_written_source :
     filter_upwards [hn] with t ht
     have h0 := Complex.slitPlane_ne_zero ht
     norm_num [CoverageReading.complex, rubi01_02_02_03Rule014QuadraticBinomialOverQuarticBinomialExpansionAsPrinted,
-      parent, rubi01_02_02_03Rule014QuadraticBinomialOverQuarticBinomialExpansion, sample,
+      parent, rubi01_02_02_03Rule014QuadraticBinomialOverQuarticBinomialExpansion, binomialQuarticSample,
       HasValueOffCuts, evalWithPowers, Expr.closed, FieldInterpretation.complex,
       FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, Complex.cpow_ofNat,
       Function.update, intValue?_eq_some_iff, CalculusRule.varyingVariables,
