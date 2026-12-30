@@ -33,7 +33,7 @@ private abbrev innerPoly (I : FieldInterpretation K) : PartialFunction K :=
 private abbrev evenPoly (I : FieldInterpretation K) : PartialFunction K :=
   ⟨num I, fun t => I.ext.fnDefined "P4x" [t^2]⟩
 
-private abbrev degreeBound (I : FieldInterpretation K) : Prop :=
+private abbrev DegreeBound (I : FieldInterpretation K) : Prop :=
   I.lt (I.ext.bind Heads.polynomialDegree.sym [(innerPoly I).val] []) 2 ∨
     2 = I.ext.bind Heads.polynomialDegree.sym [(innerPoly I).val] []
 
@@ -41,7 +41,7 @@ private theorem coefficients_from_tests (LP : PolynomialLawsNearPoint I P)
     (hP : I.ext.GivesMeaning Heads.isPolynomial.sym Heads.isPolynomialMeaning)
     (hC : I.ext.GivesMeaning Heads.polynomialCoefficient.sym Heads.polynomialCoefficientMeaning)
     (hX : I.ext.GivesMeaning Heads.polynomialDegree.sym Heads.polynomialDegreeMeaning)
-    (hpoly : I.ext.pred Heads.isPolynomial.sym [innerPoly I] []) (hdegree : degreeBound I) :
+    (hpoly : I.ext.pred Heads.isPolynomial.sym [innerPoly I] []) (hdegree : DegreeBound I) :
     ∃ k0 k2 k4 : K,
       (I.ext.bindDefined Heads.polynomialCoefficient.sym [evenPoly I] [0] ∧
         I.ext.bind Heads.polynomialCoefficient.sym [num I] [0] = k0) ∧
@@ -74,8 +74,8 @@ theorem chart_holds_of_laws (LP : PolynomialLawsNearPoint I P)
   have hpoly : I.ext.pred Heads.isPolynomial.sym [innerPoly I] [] := by
     cases full <;> simpa [innerPoly, Heads.isPolynomial, evalBodiesAsFunctionsWithPowers,
       evalWithPowers, evalArgumentsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers] using hc.1.2.2
-  have hdegree : degreeBound I := by
-    cases full <;> simpa [degreeBound, innerPoly, Heads.polynomialDegree, exprValue, evalWithPowers, evalBodies,
+  have hdegree : DegreeBound I := by
+    cases full <;> simpa [DegreeBound, innerPoly, Heads.polynomialDegree, exprValue, evalWithPowers, evalBodies,
       evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers, evalArgumentsWithPowers, eval, evalArguments] using hc.2.1.2.2
   have hden : s ≠ 0 := by
     cases full <;> cases homogeneous <;>
