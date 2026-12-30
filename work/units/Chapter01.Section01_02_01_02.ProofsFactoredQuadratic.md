@@ -40,7 +40,8 @@ result:     With[{Set[q, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]}, Star[
 - Review: `NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]`; `NeQ[e, 0]`; `NeQ[c, 0]`; `Or[IntegerQ[p], GtQ[0, c]]`; `Or[IntegerQ[p], GtQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]]`; `Defined[Rt[Multiply[Multiply[-1, a], c], 2]]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
 - Range note: For the other parameters see the variants with absolute values and off the branch cuts.
-- Closest exact range: 1.2.1.2 #15, `OSR.Rubi.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower` (similarity 0.68).
+- Closest exact range: 1.2.1.2 #92, `OSR.Rubi.rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitution_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsHalfRoot` (similarity 0.67).
+  Reason: Over ℂ see the variant off the branch cuts.
 
 ```
 pattern:    Int[Multiply[Power[Add[d_, Multiply[e., x_]], m_], Power[Add[a_, Multiply[c., Power[x_, 2]]], p_]], x_symbol]

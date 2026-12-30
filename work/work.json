@@ -1,5 +1,5 @@
 {
- "commit": "c40e03e2",
+ "commit": "0c86a83f",
  "units": {
   "Chapter01.Section01_01_01_01.ProofsRules009To013OfFunctionByRewriting": {
    "unit": "Chapter01.Section01_01_01_01.ProofsRules009To013OfFunctionByRewriting",
@@ -10911,20 +10911,20 @@
      "task": "make the condition exact",
      "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
      "difficulty": "medium",
-     "score": 0.649,
+     "score": 0.663,
      "similar": {
-      "rule": "1.2.1.2 #15",
-      "id": "integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower",
+      "rule": "1.2.1.2 #92",
+      "id": "integration.rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitution",
+      "theorem": "OSR.Rubi.rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitution_holds_real",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsHalfRoot",
       "condition": [
-       "EqQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0]",
-       "NeQ[c, 0]",
-       "NeQ[Add[p, 1], 0]",
-       "NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]"
+       "GtQ[a, 0]",
+       "GtQ[0, c]",
+       "NeQ[Add[Multiply[c, d], Multiply[-1, a, e, Rt[Multiply[-1, c, Power[a, -1]], 2]]], 0]",
+       "Or[IntegerQ[m], GtQ[0, Add[Multiply[c, d], Multiply[-1, a, e, Rt[Multiply[-1, c, Power[a, -1]], 2]]]]]"
       ],
-      "range_reason": "",
-      "similarity": 0.68,
+      "range_reason": "Over ℂ see the variant off the branch cuts.",
+      "similarity": 0.67,
       "same_family": false
      },
      "conditions_under_review": [
@@ -12445,12 +12445,12 @@
      "task": "make the condition exact",
      "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
      "difficulty": "medium",
-     "score": 0.585,
+     "score": 0.596,
      "similar": {
-      "rule": "1.2.1.2 #15",
-      "id": "integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower",
+      "rule": "1.2.1.2 #60",
+      "id": "integration.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction",
+      "theorem": "OSR.Rubi.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction_holds_real",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower",
       "condition": [
        "EqQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0]",
        "NeQ[c, 0]",
@@ -12458,7 +12458,7 @@
        "NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]"
       ],
       "range_reason": "",
-      "similarity": 0.83,
+      "similarity": 0.81,
       "same_family": false
      },
      "conditions_under_review": [
@@ -12485,12 +12485,12 @@
      "task": "make the condition exact",
      "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
      "difficulty": "medium",
-     "score": 0.585,
+     "score": 0.596,
      "similar": {
-      "rule": "1.2.1.2 #15",
-      "id": "integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_complex",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower",
+      "rule": "1.2.1.2 #60",
+      "id": "integration.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction",
+      "theorem": "OSR.Rubi.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction_holds_complex",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower",
       "condition": [
        "EqQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0]",
        "NeQ[c, 0]",
@@ -12498,7 +12498,7 @@
        "NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]"
       ],
       "range_reason": "",
-      "similarity": 0.83,
+      "similarity": 0.81,
       "same_family": false
      },
      "conditions_under_review": [
@@ -22590,20 +22590,17 @@
      "task": "make the condition exact",
      "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
      "difficulty": "medium",
-     "score": 0.662,
+     "score": 0.673,
      "similar": {
-      "rule": "1.2.1.2 #15",
-      "id": "integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_complex",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower",
+      "rule": "1.2.3.3 #20",
+      "id": "integration.rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion",
+      "theorem": "OSR.Rubi.rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion_holds_complex",
+      "module": "OSR.Rubi.Chapter01.Section01_02_03_03.ProofsWithPrincipalValuesByRotation",
       "condition": [
-       "EqQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0]",
-       "NeQ[c, 0]",
-       "NeQ[Add[p, 1], 0]",
-       "NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]"
+       "Defined[Power[Multiply[c, Power[a, -1]], Power[6, -1]]]"
       ],
       "range_reason": "",
-      "similarity": 0.66,
+      "similarity": 0.65,
       "same_family": false
      },
      "conditions_under_review": [
@@ -52850,12 +52847,12 @@
      "task": "make the condition exact",
      "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
      "difficulty": "medium",
-     "score": 0.57,
+     "score": 0.593,
      "similar": {
-      "rule": "1.2.1.2 #15",
-      "id": "integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower",
+      "rule": "1.2.1.2 #60",
+      "id": "integration.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction",
+      "theorem": "OSR.Rubi.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction_holds_real",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower",
       "condition": [
        "EqQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0]",
        "NeQ[c, 0]",
@@ -52863,7 +52860,7 @@
        "NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]"
       ],
       "range_reason": "",
-      "similarity": 0.84,
+      "similarity": 0.79,
       "same_family": false
      },
      "conditions_under_review": [
@@ -52877,47 +52874,6 @@
      "pattern": "Int[Multiply[Power[Add[c_, Multiply[d., Power[x_, 2]]], p_], Power[E, Multiply[n., Atan[Multiply[a., x_]]]]], x_symbol]",
      "conditions": "{FreeQ[{a, c, d, n}, x], EqQ[d, Multiply[Power[a, 2], c]], LtQ[p, -1], Not[IntegerQ[Multiply[ImaginaryI, n]]], NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0], IntegerQ[Multiply[2, p]]}",
      "result": "Add[Multiply[Add[n, Multiply[-1, 2, a, Add[p, 1], x]], Power[Add[c, Multiply[d, Power[x, 2]]], Add[p, 1]], Power[E, Multiply[n, Atan[Multiply[a, x]]]], Power[Multiply[a, c, Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]]], -1]], Star[Multiply[2, Add[p, 1], Add[Multiply[2, p], 3], Power[Multiply[c, Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]]], -1]], Int[Multiply[Power[Add[c, Multiply[d, Power[x, 2]]], Add[p, 1]], Power[E, Multiply[n, Atan[Multiply[a, x]]]]], x]]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "5.3.6 #23",
-     "numbering": "release",
-     "id": "integration.rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction",
-     "declaration": "OSR.Rubi.rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction",
-     "domain": "real",
-     "open": [
-      "R"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.591,
-     "similar": {
-      "rule": "1.2.1.2 #15",
-      "id": "integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower",
-      "condition": [
-       "EqQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0]",
-       "NeQ[c, 0]",
-       "NeQ[Add[p, 1], 0]",
-       "NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]"
-      ],
-      "range_reason": "",
-      "similarity": 0.82,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[d, Multiply[Power[a, 2], c]]",
-      "NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]",
-      "NeQ[a, 0]",
-      "NeQ[d, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction_holds_real",
-     "pattern": "Int[Multiply[Power[x_, 2], Power[Add[c_, Multiply[d., Power[x_, 2]]], p_], Power[E, Multiply[n., Atan[Multiply[a., x_]]]]], x_symbol]",
-     "conditions": "{FreeQ[{a, c, d, n}, x], EqQ[d, Multiply[Power[a, 2], c]], LtQ[p, -1], Not[IntegerQ[Multiply[ImaginaryI, n]]], NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0], IntegerQ[Multiply[2, p]]}",
-     "result": "Add[Multiply[-1, Add[n, Multiply[-1, 2, Add[p, 1], a, x]], Power[Add[c, Multiply[d, Power[x, 2]]], Add[p, 1]], Power[E, Multiply[n, Atan[Multiply[a, x]]]], Power[Multiply[a, d, Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]]], -1]], Star[Multiply[Add[Power[n, 2], Multiply[-1, 2, Add[p, 1]]], Power[Multiply[d, Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]]], -1]], Int[Multiply[Power[Add[c, Multiply[d, Power[x, 2]]], Add[p, 1]], Power[E, Multiply[n, Atan[Multiply[a, x]]]]], x]]]"
     },
     {
      "kind": "condition",
@@ -52963,6 +52919,47 @@
      "pattern": "Int[Multiply[Power[x_, 2], Power[Add[c_, Multiply[d., Power[x_, 2]]], p.], Power[E, Multiply[n., Atan[Multiply[a., x_]]]]], x_symbol]",
      "conditions": "{FreeQ[{a, c, d, n}, x], EqQ[d, Multiply[Power[a, 2], c]], EqQ[Add[Power[n, 2], Multiply[-1, 2, Add[p, 1]]], 0], Not[IntegerQ[Multiply[ImaginaryI, n]]]}",
      "result": "Multiply[-1, Add[1, Multiply[-1, a, n, x]], Power[Add[c, Multiply[d, Power[x, 2]]], Add[p, 1]], Power[E, Multiply[n, Atan[Multiply[a, x]]]], Power[Multiply[a, d, n, Add[Power[n, 2], 1]], -1]]"
+    },
+    {
+     "kind": "condition",
+     "rule": "5.3.6 #23",
+     "numbering": "release",
+     "id": "integration.rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction",
+     "declaration": "OSR.Rubi.rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction",
+     "domain": "real",
+     "open": [
+      "R"
+     ],
+     "task": "make the condition exact",
+     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
+     "difficulty": "medium",
+     "score": 0.613,
+     "similar": {
+      "rule": "1.2.1.2 #60",
+      "id": "integration.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction",
+      "theorem": "OSR.Rubi.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction_holds_real",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower",
+      "condition": [
+       "EqQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0]",
+       "NeQ[c, 0]",
+       "NeQ[Add[p, 1], 0]",
+       "NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]"
+      ],
+      "range_reason": "",
+      "similarity": 0.78,
+      "same_family": false
+     },
+     "conditions_under_review": [
+      "EqQ[d, Multiply[Power[a, 2], c]]",
+      "NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]",
+      "NeQ[a, 0]",
+      "NeQ[d, 0]"
+     ],
+     "range_hint": "",
+     "current_proof": "OSR.Rubi.rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction_holds_real",
+     "pattern": "Int[Multiply[Power[x_, 2], Power[Add[c_, Multiply[d., Power[x_, 2]]], p_], Power[E, Multiply[n., Atan[Multiply[a., x_]]]]], x_symbol]",
+     "conditions": "{FreeQ[{a, c, d, n}, x], EqQ[d, Multiply[Power[a, 2], c]], LtQ[p, -1], Not[IntegerQ[Multiply[ImaginaryI, n]]], NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0], IntegerQ[Multiply[2, p]]}",
+     "result": "Add[Multiply[-1, Add[n, Multiply[-1, 2, Add[p, 1], a, x]], Power[Add[c, Multiply[d, Power[x, 2]]], Add[p, 1]], Power[E, Multiply[n, Atan[Multiply[a, x]]]], Power[Multiply[a, d, Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]]], -1]], Star[Multiply[Add[Power[n, 2], Multiply[-1, 2, Add[p, 1]]], Power[Multiply[d, Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]]], -1]], Int[Multiply[Power[Add[c, Multiply[d, Power[x, 2]]], Add[p, 1]], Power[E, Multiply[n, Atan[Multiply[a, x]]]]], x]]]"
     },
     {
      "kind": "condition",

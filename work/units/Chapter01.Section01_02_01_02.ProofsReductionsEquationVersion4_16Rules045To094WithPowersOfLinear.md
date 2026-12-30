@@ -113,7 +113,7 @@ result:     Add[Multiply[-1, Power[Add[d, Multiply[e, x]], Add[m, 1]], Add[Multi
 - Rule: `integration.rubi01_02_01_02Version4_16Rule094LinearPowerTimesQuadraticBinomialPowerReduction`. Current proof: `OSR.Rubi.rubi01_02_01_02Version4_16Rule094LinearPowerTimesQuadraticBinomialPowerReduction_holds_real`.
 - Review: `NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]`; `EqQ[Add[m, Multiply[2, p], 2], 0]`; `NeQ[Add[Multiply[2, p], 1], 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.2 #15, `OSR.Rubi.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower` (similarity 0.83).
+- Closest exact range: 1.2.1.2 #60, `OSR.Rubi.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower` (similarity 0.81).
 
 ```
 pattern:    Int[Multiply[Power[Add[d_, Multiply[e., x_]], m_], Power[Add[a_, Multiply[c., Power[x_, 2]]], p_]], x_symbol]
@@ -126,7 +126,7 @@ result:     Add[Multiply[-1, Power[Add[d, Multiply[e, x]], Add[m, 1]], Add[Multi
 - Rule: `integration.rubi01_02_01_02Version4_16Rule094LinearPowerTimesQuadraticBinomialPowerReduction`. Current proof: `OSR.Rubi.rubi01_02_01_02Version4_16Rule094LinearPowerTimesQuadraticBinomialPowerReduction_holds_complex`.
 - Review: `NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]`; `EqQ[Add[m, Multiply[2, p], 2], 0]`; `NeQ[Add[Multiply[2, p], 1], 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.2 #15, `OSR.Rubi.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower` (similarity 0.83).
+- Closest exact range: 1.2.1.2 #60, `OSR.Rubi.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower` (similarity 0.81).
 
 ```
 pattern:    Int[Multiply[Power[Add[d_, Multiply[e., x_]], m_], Power[Add[a_, Multiply[c., Power[x_, 2]]], p_]], x_symbol]

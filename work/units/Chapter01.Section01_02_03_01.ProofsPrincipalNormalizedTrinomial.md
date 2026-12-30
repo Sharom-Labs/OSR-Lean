@@ -9,7 +9,7 @@ Worked examples: [prove a rule](https://github.com/Sharom-Labs/OSR-Lean/blob/mai
 - Rule: `integration.rubi01_02_03_01Rule008TrinomialPowerRewriting`. Current proof: `OSR.Rubi.rubi01_02_03_01Rule008TrinomialPowerRewriting_holds_complex`.
 - Review: `EqQ[n2, Multiply[2, n]]`; `Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]`; `NeQ[a, 0]`; `NeQ[c, 0]`; `NeQ[n, 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.2 #15, `OSR.Rubi.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower` (similarity 0.66).
+- Closest exact range: 1.2.3.3 #20, `OSR.Rubi.rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_03_03.ProofsWithPrincipalValuesByRotation` (similarity 0.65).
 
 ```
 pattern:    Int[Power[Add[a_, Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2.]]], p_], x_symbol]

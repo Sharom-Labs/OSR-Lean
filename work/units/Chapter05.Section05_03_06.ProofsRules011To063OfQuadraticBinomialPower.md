@@ -9,25 +9,12 @@ Worked examples: [prove a rule](https://github.com/Sharom-Labs/OSR-Lean/blob/mai
 - Rule: `integration.rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction`. Current proof: `OSR.Rubi.rubi05_03_06Rule012QuadraticBinomialPowerTimesExpOfArctanReduction_holds_real`.
 - Review: `EqQ[d, Multiply[Power[a, 2], c]]`; `NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]`; `NeQ[a, 0]`; `NeQ[c, 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.2 #15, `OSR.Rubi.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower` (similarity 0.84).
+- Closest exact range: 1.2.1.2 #60, `OSR.Rubi.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower` (similarity 0.79).
 
 ```
 pattern:    Int[Multiply[Power[Add[c_, Multiply[d., Power[x_, 2]]], p_], Power[E, Multiply[n., Atan[Multiply[a., x_]]]]], x_symbol]
 Rubi tests: {FreeQ[{a, c, d, n}, x], EqQ[d, Multiply[Power[a, 2], c]], LtQ[p, -1], Not[IntegerQ[Multiply[ImaginaryI, n]]], NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0], IntegerQ[Multiply[2, p]]}
 result:     Add[Multiply[Add[n, Multiply[-1, 2, a, Add[p, 1], x]], Power[Add[c, Multiply[d, Power[x, 2]]], Add[p, 1]], Power[E, Multiply[n, Atan[Multiply[a, x]]]], Power[Multiply[a, c, Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]]], -1]], Star[Multiply[2, Add[p, 1], Add[Multiply[2, p], 3], Power[Multiply[c, Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]]], -1]], Int[Multiply[Power[Add[c, Multiply[d, Power[x, 2]]], Add[p, 1]], Power[E, Multiply[n, Atan[Multiply[a, x]]]]], x]]]
-```
-
-### 5.3.6 #23 (release), real — make the condition exact (medium)
-
-- Rule: `integration.rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction`. Current proof: `OSR.Rubi.rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction_holds_real`.
-- Review: `EqQ[d, Multiply[Power[a, 2], c]]`; `NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]`; `NeQ[a, 0]`; `NeQ[d, 0]`.
-- Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.2 #15, `OSR.Rubi.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower` (similarity 0.82).
-
-```
-pattern:    Int[Multiply[Power[x_, 2], Power[Add[c_, Multiply[d., Power[x_, 2]]], p_], Power[E, Multiply[n., Atan[Multiply[a., x_]]]]], x_symbol]
-Rubi tests: {FreeQ[{a, c, d, n}, x], EqQ[d, Multiply[Power[a, 2], c]], LtQ[p, -1], Not[IntegerQ[Multiply[ImaginaryI, n]]], NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0], IntegerQ[Multiply[2, p]]}
-result:     Add[Multiply[-1, Add[n, Multiply[-1, 2, Add[p, 1], a, x]], Power[Add[c, Multiply[d, Power[x, 2]]], Add[p, 1]], Power[E, Multiply[n, Atan[Multiply[a, x]]]], Power[Multiply[a, d, Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]]], -1]], Star[Multiply[Add[Power[n, 2], Multiply[-1, 2, Add[p, 1]]], Power[Multiply[d, Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]]], -1]], Int[Multiply[Power[Add[c, Multiply[d, Power[x, 2]]], Add[p, 1]], Power[E, Multiply[n, Atan[Multiply[a, x]]]]], x]]]
 ```
 
 ### 5.3.6 #22 (release), real — make the condition exact (medium)
@@ -41,6 +28,19 @@ result:     Add[Multiply[-1, Add[n, Multiply[-1, 2, Add[p, 1], a, x]], Power[Add
 pattern:    Int[Multiply[Power[x_, 2], Power[Add[c_, Multiply[d., Power[x_, 2]]], p.], Power[E, Multiply[n., Atan[Multiply[a., x_]]]]], x_symbol]
 Rubi tests: {FreeQ[{a, c, d, n}, x], EqQ[d, Multiply[Power[a, 2], c]], EqQ[Add[Power[n, 2], Multiply[-1, 2, Add[p, 1]]], 0], Not[IntegerQ[Multiply[ImaginaryI, n]]]}
 result:     Multiply[-1, Add[1, Multiply[-1, a, n, x]], Power[Add[c, Multiply[d, Power[x, 2]]], Add[p, 1]], Power[E, Multiply[n, Atan[Multiply[a, x]]]], Power[Multiply[a, d, n, Add[Power[n, 2], 1]], -1]]
+```
+
+### 5.3.6 #23 (release), real — make the condition exact (medium)
+
+- Rule: `integration.rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction`. Current proof: `OSR.Rubi.rubi05_03_06Rule023XSquaredTimesQuadraticBinomialPowerTimesExpOfArctanReduction_holds_real`.
+- Review: `EqQ[d, Multiply[Power[a, 2], c]]`; `NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]`; `NeQ[a, 0]`; `NeQ[d, 0]`.
+- Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
+- Closest exact range: 1.2.1.2 #60, `OSR.Rubi.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower` (similarity 0.78).
+
+```
+pattern:    Int[Multiply[Power[x_, 2], Power[Add[c_, Multiply[d., Power[x_, 2]]], p_], Power[E, Multiply[n., Atan[Multiply[a., x_]]]]], x_symbol]
+Rubi tests: {FreeQ[{a, c, d, n}, x], EqQ[d, Multiply[Power[a, 2], c]], LtQ[p, -1], Not[IntegerQ[Multiply[ImaginaryI, n]]], NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0], IntegerQ[Multiply[2, p]]}
+result:     Add[Multiply[-1, Add[n, Multiply[-1, 2, Add[p, 1], a, x]], Power[Add[c, Multiply[d, Power[x, 2]]], Add[p, 1]], Power[E, Multiply[n, Atan[Multiply[a, x]]]], Power[Multiply[a, d, Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]]], -1]], Star[Multiply[Add[Power[n, 2], Multiply[-1, 2, Add[p, 1]]], Power[Multiply[d, Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]]], -1]], Int[Multiply[Power[Add[c, Multiply[d, Power[x, 2]]], Add[p, 1]], Power[E, Multiply[n, Atan[Multiply[a, x]]]]], x]]]
 ```
 
 ### 5.3.6 #60 (release), real — make the condition exact (medium)
