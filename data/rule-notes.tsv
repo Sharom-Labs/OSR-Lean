@@ -26100,3 +26100,5 @@ integration.rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLine
 integration.rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted	=545b84ba06
 integration.rubi06_07_09Rule088TwoSechsExpansionAsPrinted	=85eaea4ae6
 integration.rubi06_07_09Rule089TwoCschsExpansionAsPrinted	=85eaea4ae6
+integration.rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted	refutation: At x=1, choose p identically zero, a=−1, c=2 and the other parameters one. The source is regular near the point, but the written result divides by p q = 0.
+integration.rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionAsPrinted	refutation: At x=1, choose a=0, m=−2, c=−1 and the other parameters one. The source is regular near the point, but the written result contains 0 raised to the power −1.
