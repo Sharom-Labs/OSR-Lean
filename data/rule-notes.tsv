@@ -26379,3 +26379,4 @@ integration.rubi04_03_02_01Rule026TwoPowersOfLinearInTanReductionTangentCoordina
 integration.rubi04_03_02_01Rule029TwoPowersOfLinearInTanReductionAsPrinted	=ec794f771b
 integration.rubi04_03_02_01Rule029TwoPowersOfLinearInTanReductionAtZeroSlope	corrected: corrects integration.rubi04_03_02_01Rule029TwoPowersOfLinearInTanReduction: The source is locally constant at zero slope, so multiply it by x.
 integration.rubi04_03_02_01Rule029TwoPowersOfLinearInTanReductionTangentCoordinate	corrected: corrects integration.rubi04_03_02_01Rule029TwoPowersOfLinearInTanReduction: Keep both power bases intact in the tangent coordinate and divide by the full Jacobian.
+integration.rubi04_03_02_01UnreleasedRule057LinearInTanOverSqrtOfLinearInTanExpansionWithPrintedDiscriminant	generalized: The printed test a²+b² ≠ 0 already makes its square root defined and nonzero, by positivity over the reals and the principal square root of a constant over the complex numbers.

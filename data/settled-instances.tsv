@@ -604,3 +604,5 @@ integration.rubi04_03_02_01Rule026TwoPowersOfLinearInTanReductionAtZeroSlope	com
 integration.rubi04_03_02_01Rule026TwoPowersOfLinearInTanReductionTangentCoordinate	complex	instance	Take a=c=1, b=i, d=e=x=0, m=2, n=−2 and f=1. The source value at x=0 is 1.
 integration.rubi04_03_02_01Rule029TwoPowersOfLinearInTanReductionAtZeroSlope	complex	instance	Take a=c=1, b=i, d=e=x=0, m=2, n=−2 and f=0. The source value at x=0 is 1.
 integration.rubi04_03_02_01Rule029TwoPowersOfLinearInTanReductionTangentCoordinate	complex	instance	Take a=c=1, b=i, d=e=x=0, m=2, n=−2 and f=1. The source value at x=0 is 1.
+integration.rubi04_03_02_01UnreleasedRule057LinearInTanOverSqrtOfLinearInTanExpansionWithPrintedDiscriminant	real	instance	Take a=b=c=1, d=e=x=0 and f=1. The source value at x=0 is 1 and the squared radius is 2.
+integration.rubi04_03_02_01UnreleasedRule057LinearInTanOverSqrtOfLinearInTanExpansionWithPrintedDiscriminant	complex	instance	Take a=b=c=1, d=e=x=0 and f=1. The source value at x=0 is 1 and the squared radius is 2.
