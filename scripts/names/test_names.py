@@ -12,6 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
+import builder  # noqa: E402
 import check  # noqa: E402
 import code_edits  # noqa: E402
 import rename  # noqa: E402
@@ -179,11 +180,11 @@ class Compiled(unittest.TestCase):
                 "theorem halfAngle_notMem_empty : halfAngle ∉ (∅ : Set ℝ) := by simp\n"
                 "structure Pair where\n  X_odd : Nat\ninstance odd_instance : Inhabited Pair := ⟨⟨0⟩⟩\nend OSR.Good\n")
         unknown = "namespace OSR.Good\ntheorem quarterAngle_eq : True := trivial\nend OSR.Good\n"
-        path = ROOT / ".lake/build/test_check_names.lean"
-        path.write_text(f"{body}\n{BAD_FILE}\n{good}\n{unknown}\nrun_meta {call.replace('{modules}', '')}", encoding="utf-8")
-        out = subprocess.run(["lake", "env", "lean", str(path)], cwd=ROOT, capture_output=True, text=True).stdout
+        answer = builder.check({"CheckBadNames": f"{body}\n{BAD_FILE}\n{good}\n{unknown}\nrun_meta {call.replace('{modules}', '')}"})
+        out = "\n".join(answer["CheckBadNames"].errors)
         found = set(re.findall(r"error: (OSR\.[\w.]+): ", out))
-        self.assertEqual(found, {*(f"OSR.toolkit.{n}" for n in BAD_NAMES), "OSR.Good.quarterAngle_eq"}, out)
+        self.assertEqual(found, {*(f"OSR.toolkit.{n}" for n in BAD_NAMES), "OSR.Good.quarterAngle_eq"}, out or answer["CheckBadNames"].why)
+        self.assertRegex(out, check.DONE)
 
 
 if __name__ == "__main__":

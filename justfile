@@ -36,7 +36,7 @@ setup-loial:
 [positional-arguments]
 build *args: gen
 	@case "{{builder}}" in \
-	  loial) "{{just_executable()}}" setup-loial && exec "{{loial}}" build "$@" ;; \
+	  loial) "{{just_executable()}}" setup-loial && exec env -u LAKE_ARTIFACT_CACHE "{{loial}}" build "$@" ;; \
 	  lake) exec lake build "$@" ;; \
 	  *) echo "OSR_BUILDER is '{{builder}}', but it has to be loial or lake" >&2; exit 2 ;; \
 	esac
@@ -151,7 +151,7 @@ status export="generated" commit=`git rev-parse --short HEAD`:
 	python3 scripts/lemma_index.py
 
 # Mathlib's capitalization in every name (CONTRIBUTING.md, "Names").  --text: only what needs no build.
-check-names *options:
+check-names *options: setup-builder
 	python3 scripts/names/check.py --all {{options}}
 
 # Everything CI runs, built with Lake.

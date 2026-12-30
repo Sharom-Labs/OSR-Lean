@@ -19,14 +19,26 @@ from .read_rules import translate_rule
 from .symbols import HEADS
 
 
+@cache
+def text_of(path: pathlib.Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+@cache
+def files_of(folder: pathlib.Path) -> list[pathlib.Path]:
+    return sorted(folder.glob("*.lean"))
+
+
 def stated_rule(row: list[str]) -> tuple[pathlib.Path, str, str]:
     """The file, the text, and the conditions of a rule's statement, from its row in
     data/layout-v2.tsv."""
     name = row[4].rsplit(".", 1)[-1]
     files = [ROOT / (module.replace(".", "/") + ".lean") for module in (row[2], row[3])]
     # A variant can be stated with its proof, or in another file of the section.
-    for path in files + sorted(set(files[0].parent.glob("*.lean")) - set(files)):
-        text = path.read_text(encoding="utf-8")
+    for path in files + [f for f in files_of(files[0].parent) if f not in files]:
+        text = text_of(path)
+        if f"def {name} : CalculusRule" not in text:  # much faster than the expressions below, which all have it
+            continue
         for form in (r" where\n(?:(?!\n\n).)*?\n  conditions := (\[.*?\])\n  \w+ :=.*?(?=\n\n)",
                      r" :=\s*\{ ?[\w.]+ with(?:(?!\n\n).)*? conditions := (.*?) ?\}(?=\n\n)"):
             if m := re.search(rf"^(?:@\[.*?\] )?def {re.escape(name)} : CalculusRule{form}", text, re.M | re.S):
@@ -180,8 +192,8 @@ def legacy_id(row: list[str], text: str) -> str:
     legacy = re.search(r'legacyId := some (?:s!)?"([^"]*)"', text)[1]
     if name := re.search(r"\{([\w.]+)\}", legacy):
         section = (ROOT / (row[2].replace(".", "/") + ".lean")).parent
-        found = (re.search(rf'def {re.escape(name[1])} : String := "([^"]*)"', f.read_text(encoding="utf-8"))
-                 for f in sorted(section.glob("*.lean")))
+        found = (re.search(rf'def {re.escape(name[1])} : String := "([^"]*)"', text_of(f))
+                 for f in files_of(section))
         legacy = legacy.replace(name[0], next(m[1] for m in found if m))
     return legacy
 
