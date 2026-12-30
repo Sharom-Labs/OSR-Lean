@@ -20,8 +20,8 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewritingAtIntegralDoubleOrder : CalculusRule :=
   { rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting with
     id := "integration.rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewritingAtIntegralDoubleOrder"
-    conditions := .int (.app2 .mul (.int 2) (.var "p")) :: rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting.conditions
-    offCutComplex := rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting.offCutComplex.drop 1 }
+    offCutComplex := rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting.offCutComplex.drop 1
+    conditions := .int (.app2 .mul (.int 2) (.var "p")) :: rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewriting.conditions }
 
 def rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewritingAtIntegralDoubleOrder.heads : List HeadSemantics := []
 
@@ -61,8 +61,8 @@ theorem rubi05_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanRewritingAt
 def rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewritingAtIntegralDoubleOrder : CalculusRule :=
   { rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewriting with
     id := "integration.rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewritingAtIntegralDoubleOrder"
-    conditions := .int (.app2 .mul (.int 2) (.var "p")) :: rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewriting.conditions
-    offCutComplex := rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewriting.offCutComplex.drop 1 }
+    offCutComplex := rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewriting.offCutComplex.drop 1
+    conditions := .int (.app2 .mul (.int 2) (.var "p")) :: rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewriting.conditions }
 
 def rubi05_03_06Rule066FunctionTimesQuadraticBinomialPowerTimesExpOfArccotRewritingAtIntegralDoubleOrder.heads : List HeadSemantics := []
 

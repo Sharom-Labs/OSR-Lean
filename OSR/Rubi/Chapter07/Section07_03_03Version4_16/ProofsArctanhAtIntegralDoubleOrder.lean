@@ -20,8 +20,8 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingAtIntegralDoubleOrder : CalculusRule :=
   { rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting with
     id := "integration.rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingAtIntegralDoubleOrder"
-    conditions := .int (.app2 .mul (.int 2) (.var "p")) :: rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.conditions
-    offCutComplex := rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.offCutComplex.drop 1 }
+    offCutComplex := rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.offCutComplex.drop 1
+    conditions := .int (.app2 .mul (.int 2) (.var "p")) :: rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewriting.conditions }
 
 def rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingAtIntegralDoubleOrder.heads : List HeadSemantics := []
 
@@ -61,8 +61,8 @@ private theorem rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExp
 def rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorAtIntegralDoubleOrder : CalculusRule :=
   { rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactor with
     id := "integration.rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorAtIntegralDoubleOrder"
-    conditions := rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingAtIntegralDoubleOrder.conditions
-    offCutComplex := rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingAtIntegralDoubleOrder.offCutComplex }
+    offCutComplex := rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingAtIntegralDoubleOrder.offCutComplex
+    conditions := rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingAtIntegralDoubleOrder.conditions }
 
 def rubi07_03_03Version4_16Rule038FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorAtIntegralDoubleOrder.heads : List HeadSemantics := []
 
