@@ -7,7 +7,6 @@ import OSR.Rubi.Chapter01.Section01_02_03_05.ProofsQuadraticLogReductionWithPrin
 import OSR.Rubi.Chapter01.Section01_02_03_05.ProofsWithPrincipalValuesByRotation
 
 @[expose] public section
-noncomputable section
 
 /-! # Leading coefficient on the written degree balance
 
@@ -27,7 +26,7 @@ abbrev parent : Form → CalculusRule
   | .atanh => rubi01_02_03_05Rule013PolynomialTimesQuadraticPowerReduction
   | .atan => rubi01_02_03_05Rule014PolynomialTimesQuadraticPowerReduction
 
-abbrev heads : List HeadSemantics := [isPolynomial, polynomialCoefficient, polynomialDegree]
+noncomputable abbrev heads : List HeadSemantics := [isPolynomial, polynomialCoefficient, polynomialDegree]
 
 abbrev balance : Condition := .eq
   (.app2 .add (.app2 .add (degree "Pq" "x") (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0)
@@ -102,7 +101,7 @@ def rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionAtWrittenDegreeB
     conditions := (atBalance rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReduction).conditions
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:15" }
 
-def rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance.heads : List HeadSemantics := PolynomialDegreeBalance.heads
+noncomputable def rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance.heads : List HeadSemantics := PolynomialDegreeBalance.heads
 
 theorem rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance_holds_complex :
     rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance.heads .complex :=
@@ -114,7 +113,7 @@ def rubi01_02_03_05Rule013PolynomialTimesQuadraticPowerReductionAtWrittenDegreeB
     conditions := (atBalance rubi01_02_03_05Rule013PolynomialTimesQuadraticPowerReduction).conditions
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:16" }
 
-def rubi01_02_03_05Rule013PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance.heads : List HeadSemantics := PolynomialDegreeBalance.heads
+noncomputable def rubi01_02_03_05Rule013PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance.heads : List HeadSemantics := PolynomialDegreeBalance.heads
 
 theorem rubi01_02_03_05Rule013PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance_holds_complex :
     rubi01_02_03_05Rule013PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule013PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance.heads .complex :=
@@ -126,7 +125,7 @@ def rubi01_02_03_05Rule014PolynomialTimesQuadraticPowerReductionAtWrittenDegreeB
     conditions := (atBalance rubi01_02_03_05Rule014PolynomialTimesQuadraticPowerReduction).conditions
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:17" }
 
-def rubi01_02_03_05Rule014PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance.heads : List HeadSemantics := PolynomialDegreeBalance.heads
+noncomputable def rubi01_02_03_05Rule014PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance.heads : List HeadSemantics := PolynomialDegreeBalance.heads
 
 theorem rubi01_02_03_05Rule014PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance_holds_complex :
     rubi01_02_03_05Rule014PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance.HoldsForAllExponentsWithHeads rubi01_02_03_05Rule014PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance.heads .complex :=

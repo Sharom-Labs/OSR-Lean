@@ -285,6 +285,7 @@ def rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrt
     integrals := previous.integrals
     offCutComplex := [] }
 
+/-- At `x = 2` the source is regular, but the printed elliptic Pi has parameter one and its integration path crosses a pole. -/
 theorem rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted_not_holds_real :
     ¬ rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted.heads .real :=
   asPrinted_not_holds_real false
@@ -296,6 +297,7 @@ theorem rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAnd
     rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted.CoveredByVariants rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted.heads [rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormByRationalWeightDivision] .real :=
   covered_real false
 
+/-- At `x = 2` the source is regular, but the printed elliptic Pi has parameter one and its integration path crosses a pole. -/
 theorem rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted_not_holds_complex :
     ¬ rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted.heads .complex :=
   asPrinted_not_holds_complex false
@@ -325,6 +327,7 @@ def rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrt
     integrals := previous.integrals
     offCutComplex := [] }
 
+/-- At `x = 2` the source is regular, but the printed elliptic Pi has parameter one and its integration path crosses a pole. -/
 theorem rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted_not_holds_real :
     ¬ rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted.heads .real :=
   asPrinted_not_holds_real true
@@ -336,6 +339,7 @@ theorem rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAnd
     rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted.CoveredByVariants rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted.heads [rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormByRationalWeightDivision] .real :=
   covered_real true
 
+/-- At `x = 2` the source is regular, but the printed elliptic Pi has parameter one and its integration path crosses a pole. -/
 theorem rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted_not_holds_complex :
     ¬ rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted.heads .complex :=
   asPrinted_not_holds_complex true

@@ -53,9 +53,9 @@ theorem leading_coefficient_defined (E : HeadInterpretation K) {f : PartialFunct
   exact (coefficient_head_eq_polynomial_coeff hC hf _ rfl).1
 
 abbrev weight (name x : String) : Expr := .fn name (.args [.var x])
-noncomputable abbrev degree (name x : String) : Expr := .bind polynomialDegree.sym x (.args [weight name x]) (.args [])
-noncomputable abbrev leadingCoefficient (name x : String) : Expr :=
-  .bind polynomialCoefficient.sym x (.args [weight name x]) (.args [degree name x])
+abbrev degree (name x : String) : Expr := .bind ⟨"rubi1", "Expon"⟩ x (.args [weight name x]) (.args [])
+abbrev leadingCoefficient (name x : String) : Expr :=
+  .bind ⟨"rubi1", "Coeff"⟩ x (.args [weight name x]) (.args [degree name x])
 
 /-- A selector evaluating the degree already ensures the nested coefficient
     has a value; no second condition on the polynomial is required. -/

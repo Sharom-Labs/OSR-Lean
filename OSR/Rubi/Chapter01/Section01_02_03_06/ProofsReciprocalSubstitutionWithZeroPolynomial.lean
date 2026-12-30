@@ -6,7 +6,6 @@ public import OSR.Toolkit.PolynomialDegreeAtZero
 public import OSR.Toolkit.VariantCoverage
 
 @[expose] public section
-noncomputable section
 
 /-! # The zero polynomial in two written reciprocal substitutions -/
 
@@ -22,7 +21,7 @@ abbrev v := Expr.var
 abbrev z := Expr.int
 abbrev times := Expr.app2 .mul
 abbrev plus := Expr.app2 .add
-abbrev polyTest := Condition.pred Heads.isPolynomial.sym "x" (.args [weight "Pq" "x"]) (.args [])
+abbrev polyTest := Condition.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [weight "Pq" "x"]) (.args [])
 abbrev disc := plus (.pow (v "b") (z 2)) (times (times (times (z (-1)) (z 4)) (v "a")) (v "c"))
 abbrev writtenTests (weighted : Bool) := [polyTest, .eq (v "n2") (times (z 2) (v "n")),
   .ne disc (z 0), .int (v "n"), .gt (z 0) (v "n"), if weighted then .nrat (v "m") else .int (v "m")]
@@ -42,8 +41,8 @@ private theorem zeroFns_admit {K : Type} [Zero K] {E : HeadInterpretation K}
   intro p hp m hm
   cases m <;> exact hE p hp _ hm
 
-private abbrev complexField (E : HeadInterpretation ℂ) := FieldInterpretation.complex.withHeadInterpretation (zeroFns E)
-private abbrev complexPower (E : HeadInterpretation ℂ) := PowerExtension.complexWithHeads (zeroFns E)
+private noncomputable abbrev complexField (E : HeadInterpretation ℂ) := FieldInterpretation.complex.withHeadInterpretation (zeroFns E)
+private noncomputable abbrev complexPower (E : HeadInterpretation ℂ) := PowerExtension.complexWithHeads (zeroFns E)
 private abbrev C (E : HeadInterpretation ℂ) := (CoverageReading.complex (zeroFns E)).condition
 private abbrev D (E : HeadInterpretation ℂ) (r : CalculusRule) := (CoverageReading.complex (zeroFns E)).defined r
 private abbrev zeroPartial : PartialFunction ℂ := ⟨fun _ => 0, fun _ => True⟩
@@ -66,7 +65,7 @@ private theorem sample_no_degree (E : HeadInterpretation ℂ) (hE : E.Admits Hea
   have hn := ((hX.2 _ _).1 hb).2
   exact hn (Heads.polynomialOfFunction_eq (p := 0) fun _ => by simp [zeroPartial])
 
-private abbrev sample (weighted : Bool) (name : String) : ℂ :=
+private noncomputable abbrev sample (weighted : Bool) (name : String) : ℂ :=
   if name = "n" then -1 else if name = "n2" then -2 else if name = "b" then 0
   else if name = "m" then (if weighted then Complex.I else 1) else 1
 
@@ -127,10 +126,10 @@ theorem written_not_holds_complex (weighted : Bool) :
       have hg := (hG i hi).2.self_of_nhds
       exact sample_no_degree E hE _ _ hg.1.1.1.2.1
 
-private abbrev realSample (name : String) : ℝ :=
+private noncomputable abbrev realSample (name : String) : ℝ :=
   if name = "n" then -1 else if name = "n2" then -2 else if name = "b" then 0 else 1
-private abbrev realField (E : HeadInterpretation ℝ) := FieldInterpretation.real.withHeadInterpretation (zeroFns E)
-private abbrev realPower (E : HeadInterpretation ℝ) := PowerExtension.realWithHeads (zeroFns E)
+private noncomputable abbrev realField (E : HeadInterpretation ℝ) := FieldInterpretation.real.withHeadInterpretation (zeroFns E)
+private noncomputable abbrev realPower (E : HeadInterpretation ℝ) := PowerExtension.realWithHeads (zeroFns E)
 private abbrev Cr (E : HeadInterpretation ℝ) := ConditionHoldsWithPowers (realField E) (realPower E)
 private abbrev Dr (E : HeadInterpretation ℝ) := DefinedWithPowers (realField E) (realPower E)
 
