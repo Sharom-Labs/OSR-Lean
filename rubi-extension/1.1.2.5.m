@@ -1,4 +1,6 @@
-(* Extends 1.1.2.5.m (Three quadratic binomials); these rules are not part of released Rubi. *)
+(* Extends Rubi 1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/
+   1.1.2.5 (a+b x^2)^p (c+d x^2)^q (e+f x^2)^r.m.
+   These rules are not part of released Rubi. *)
 
 (* Collect proportional factors without splitting a principal power across a cut. *)
 (* integration.rubiExtension01_01_02CollectUnweightedBinomialPole *)

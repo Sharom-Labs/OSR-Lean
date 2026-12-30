@@ -1,4 +1,6 @@
-(* Extends 1.1.2.6.m (x^m (a+b x^2)^p (c+d x^2)^q (e+f x^2)^r); these rules are not part of released Rubi. *)
+(* Extends Rubi 1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/
+   1.1.2.6 (g x)^m (a+b x^2)^p (c+d x^2)^q (e+f x^2)^r.m.
+   These rules are not part of released Rubi. *)
 
 (* Fallback after the released rules; the unconditional Unintegrable rule follows. *)
 (* Collect proportional factors without splitting a principal power across a cut. *)
