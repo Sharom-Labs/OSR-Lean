@@ -23,7 +23,7 @@ result:     Star[Multiply[Power[Multiply[c, Tan[Add[a, Multiply[b, x]]]], m], Po
 - Rule: `integration.rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingNondegenerate`. Current proof: `OSR.Rubi.rubi04_07_01Rule002FunctionTimesTanPowerTimesCosPowerRewritingNondegenerate_holds_real`.
 - Review: `Or[IntegerQ[m], Not[IntegerQ[n]]]`; `Or[IntegerQ[m], GtQ[c, 0]]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.2 #62, `OSR.Rubi.rubi01_02_01_02Rule062OneOverProductOfLinearAndSqrtQuadraticSubstitution_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsSubstitutions` (similarity 0.69).
+- Closest exact range: 1.1.3.4 #71, `OSR.Rubi.rubi01_01_03_04Rule071XPowerOverTwoBinomialsExpansion_holds_real` in `OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRules042To071OfTwoBinomialsAndXPowerByExpansion` (similarity 0.66).
   Reason: For all other parameters the result has no value.
 
 ```

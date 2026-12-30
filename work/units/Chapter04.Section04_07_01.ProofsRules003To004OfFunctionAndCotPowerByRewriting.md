@@ -9,8 +9,8 @@ Worked examples: [prove a rule](https://github.com/Sharom-Labs/OSR-Lean/blob/mai
 - Rule: `integration.rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingNondegenerate`. Current proof: `OSR.Rubi.rubi04_07_01Rule003FunctionTimesCotPowerTimesSinPowerRewritingNondegenerate_holds_real`.
 - Review: `Or[IntegerQ[m], Not[IntegerQ[n]]]`; `Or[IntegerQ[m], GtQ[c, 0]]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.2 #62, `OSR.Rubi.rubi01_02_01_02Rule062OneOverProductOfLinearAndSqrtQuadraticSubstitution_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsSubstitutions` (similarity 0.69).
-  Reason: For all other parameters the result has no value.
+- Closest exact range: 4.1.4.1 #5, `OSR.Rubi.rubi04_01_04_01Rule005SinPowerTimesQuadraticBinomialInSinReduction_holds_real` in `OSR.Rubi.Chapter04.Section04_01_04_01.ProofsRules004To005OfSinPowerAndQuadraticBinomialInSin` (similarity 0.68).
+  Reason: If a power with an integer exponent also has its usual value at base 0, the rule needs b ≠ 0 as well; integration.rubi04_01_04_01Rule005SinPowerTimesQuadraticBinomialInSinReductionNondegenerate states that.
 
 ```
 pattern:    Int[Multiply[u_, Power[Multiply[c., cot[Add[a., Multiply[b., x_]]]], m.], Power[Multiply[d., sin[Add[a., Multiply[b., x_]]]], n.]], x_symbol]
@@ -23,8 +23,8 @@ result:     Star[Multiply[Power[Multiply[c, Cot[Add[a, Multiply[b, x]]]], m], Po
 - Rule: `integration.rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingNondegenerate`. Current proof: `OSR.Rubi.rubi04_07_01Rule004FunctionTimesCotPowerTimesCosPowerRewritingNondegenerate_holds_real`.
 - Review: `Or[IntegerQ[m], GtQ[c, 0]]`; `Or[IntegerQ[m], Not[IntegerQ[n]]]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.2 #62, `OSR.Rubi.rubi01_02_01_02Rule062OneOverProductOfLinearAndSqrtQuadraticSubstitution_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsSubstitutions` (similarity 0.67).
-  Reason: For all other parameters the result has no value.
+- Closest exact range: 4.1.4.1 #5, `OSR.Rubi.rubi04_01_04_01Rule005SinPowerTimesQuadraticBinomialInSinReduction_holds_real` in `OSR.Rubi.Chapter04.Section04_01_04_01.ProofsRules004To005OfSinPowerAndQuadraticBinomialInSin` (similarity 0.66).
+  Reason: If a power with an integer exponent also has its usual value at base 0, the rule needs b ≠ 0 as well; integration.rubi04_01_04_01Rule005SinPowerTimesQuadraticBinomialInSinReductionNondegenerate states that.
 
 ```
 pattern:    Int[Multiply[u_, Power[Multiply[c., cot[Add[a., Multiply[b., x_]]]], m.], Power[Multiply[d., cos[Add[a., Multiply[b., x_]]]], n.]], x_symbol]
