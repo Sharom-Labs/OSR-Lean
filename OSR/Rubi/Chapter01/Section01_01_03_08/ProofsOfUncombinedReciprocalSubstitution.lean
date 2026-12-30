@@ -2,11 +2,11 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_08.ProofsReciprocalPolynomialPatterns
 public import OSR.Toolkit.VariantCoverage
-import OSR.FractionalPower.PrincipalValues.Transfer
+import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
+import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.MonomialHeadWitness
 import OSR.Toolkit.ReciprocalSubstitution
-import OSR.Toolkit.SubstitutionDomain
 
 /-! # Reciprocal substitution without distributing nonintegral powers
 

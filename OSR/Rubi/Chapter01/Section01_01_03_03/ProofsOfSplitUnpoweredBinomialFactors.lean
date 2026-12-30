@@ -3,7 +3,6 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.SubstitutionDomain
 
