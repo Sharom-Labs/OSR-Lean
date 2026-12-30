@@ -20,13 +20,16 @@ from .terms import Ctx, _add, _mul, subst_term, vname
 
 def translate(pattern: str, conditions: str, result: str, v2: bool = False,
               shapes: bool = False, earlier: tuple | None = None, nonzero: bool = False,
-              readings: str = "", tests: bool = True, numerical_checks: bool = False) -> dict:
+              readings: str = "", tests: bool = True, numerical_checks: bool = False, *, pattern_domain: bool = True) -> dict:
     """One rule of the vendored lists -> rule data, or Unsupported.  With `v2`, the core v2
     readings (docs/core-v2.md) are used as well; with `shapes`, also those of Rubi's structural
     tests (scripts/rubi_shapes.py), and with `readings`, the rule's legacy id, those of
     scripts/rubi_readings.py.  Every rule gets the conditions of `rubi_shapes.nonzero`
     (`nonzero`, set here), and `earlier`, its `case_condition`.  (The older rules that were
     proved without these conditions keep their stronger statements: scripts/nonzero.)
+
+    `pattern_domain=False` (core v2) states the algebra on its full domain, without
+    adding nonzero/one restrictions due only to Mathematica pattern canonicalization.
 
     `numerical_checks` defers the static totality, polynomial and rationality
     checks to an evaluator of an actual sample; it is not for generating rules.
@@ -63,7 +66,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
         ctx.funcs = find_funcs(P, constraints, ctx)
         if shaped:
             ctx.funcs |= shaped.functions | shaped.witnesses
-    if nonzero or not v2:
+    if (nonzero and pattern_domain) or not v2:
         conditions_nz, nonzero_notes = rubi_shapes.nonzero(rubi_pattern, P, constraints, R, x,
                                                            ctx.funcs, ctx.linear)
         if numerical_checks:
@@ -206,7 +209,7 @@ def translate(pattern: str, conditions: str, result: str, v2: bool = False,
     heads_used = sorted(heads, key=head_order.index)
     if v2 and not nonzero:
         return translate(pattern, conditions, result, v2, shapes, earlier, nonzero=True, readings=readings,
-                         tests=tests, numerical_checks=numerical_checks)
+                         tests=tests, numerical_checks=numerical_checks, pattern_domain=pattern_domain)
     domains = [d for d in ("real", "complex") if all(d in HEADS[h][2] for h in heads_used)]
     if not domains:
         raise Unsupported("domains", "heads with no domain in common: " + ", ".join(heads_used))

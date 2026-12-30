@@ -1,43 +1,20 @@
-# Rubi extension rules
+# Proposed Rubi extensions
 
-These rules fill gaps without changing the imported release rules. They have
-extension IDs (`integration.rubiExtension…`) and are listed separately in
-[`data/rubi-extension.tsv`](../data/rubi-extension.tsv), not in the Rubi release
-counts. The ledger records each rule's placement, Lean proofs, measure, tests,
-and upstream status. The Wolfram Language renderings are in
-[`rubi-extension/`](../rubi-extension/); the Lean statements and proofs live in
-`OSR/RubiExtension/`.
+These rules are not part of released Rubi. [`data/rubi-extension.tsv`](../data/rubi-extension.tsv)
+is the common ledger for the proposed `.m` rules, their placement, real and
+complex Lean proofs, termination, and verification. Run `python3
+scripts/check_rubi_extension.py` to check the ledger and statements. See
+[the record format](../rubi-extension/README.md) before adding a family.
 
-Rubi's selectors describe when a rule is tried. Each proof also records the
-local domain on which the written expressions are differentiated. In
-particular, an expansion of a principal logarithm or a principal power is
-not an identity across a cut, and a canceled denominator does not enlarge
-the original domain. Where a released rule already applies productively it
-keeps precedence.
+**Two affine angles.** Equal or opposite slopes and integer powers of circular
+or hyperbolic heads. The rules combine proportional bases, split two poles in a
+closed sum, and expand about the remaining angle. [Coverage and verification](../rubi-extension/two-angles/two-angle-verification.md).
 
-The first logarithm rules cover a single logarithm whose argument contains a
-power of the same quadratic as the weight. The monomial order moves toward
-zero, and the other residual has no logarithm. At first monomial order the
-rule closes directly. See the [worked instance and guard examples](../rubi-extension/logarithms/first-rules.md).
+**Three binomials.** Pole-order reductions and elliptic terminals for the
+three-binomial family (Rubi §§1.1.2.5–6). Family notes go in `rubi-extension/three-binomials/`.
 
-The [quadratic continuation](../rubi-extension/logarithms/quadratic-rules.md)
-includes the half-integral order recurrences, terminal `ArcSinh` and
-`ArcTanh` forms, and rational parts and simple-pole closures. Translated theorem
-statements are regenerated from the Rubi source, rather than maintained as
-an independent copy of the formulas. The rule bundle is separate from the
-proofs of chart coverage; a local derivative on one chart does not certify
-dispatch on every regular source point. Three terminal formulas use an explicit pair
-of opposite imaginary scales or root letters. Their complex proofs require no
-projection; the ledger records the missing typed real interpretation.
+**Logarithms.** Weighted logarithmic forms, including quadratics at shared roots
+and affine Möbius-logarithm quotients. Family notes go in `rubi-extension/logarithms/`.
 
-The [Möbius logarithm quotient rules](../rubi-extension/logarithms/mobius-rules.md)
-match the two terms together, preserving the written branch of the denominator
-logarithm. The stationary ratio reduces to a constant times an inverse square.
-
-The [inverse cube-root closure](../rubi-extension/logarithms/cube-root-rules.md)
-uses the released rationalization, parts and rational expansion rules,
-adding a real-chart alternative for the last affine-letter pole.
-
-The [exponential logarithms](../rubi-extension/logarithms/exponential-rules.md)
-keep the original principal log and send polynomially weighted residuals
-to the released exponential polylogarithm rules.
+**Trinomials.** Factorization and elliptic reductions for quadratic trinomials
+and even quartics (Rubi §§1.2.2.3–4). Family notes go in `rubi-extension/trinomials/`.

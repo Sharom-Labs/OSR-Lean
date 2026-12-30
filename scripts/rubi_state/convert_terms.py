@@ -285,4 +285,4 @@ def conv_v2(head: str, args: list, t, ctx: Ctx, in_result: bool, point):
         elif len(vals) != 1:
             raise Unsupported(head, f"{head} with {len(args)} arguments")
         return chain("mul", [c(a) for a in vals])
-    return rubi_shapes.convert(head, args, c) if ctx.shapes else None
+    return rubi_shapes.convert(head, args, c) if ctx.shapes or head == "Sum" else None

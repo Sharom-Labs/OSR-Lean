@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-_TOKEN = re.compile(r"\s*(\d+|[A-Za-z][A-Za-z0-9]*_?|.)")
+_TOKEN = re.compile(r"\s*(&&|\|\||\d+|[A-Za-z][A-Za-z0-9]*(?:_\.?)?|.)")
 
 
 def term(text: str):
@@ -28,7 +28,7 @@ def term(text: str):
     def many(close):
         out = []
         while toks[pos] != close:
-            out.append(total())
+            out.append(assignment())
             if toks[pos] == ",":
                 take()
         take(close)
@@ -37,7 +37,7 @@ def term(text: str):
     def atom():
         t = take()
         if t == "(":
-            e = total()
+            e = disjunction()
             take(")")
         elif t == "{":
             e = ["List", *many("}")]
@@ -73,7 +73,28 @@ def term(text: str):
             xs.append(["Multiply", -1, product()] if take() == "-" else product())
         return xs[0] if len(xs) == 1 else ["Add", *xs]
 
-    e = total()
+    def conjunction():
+        xs = [total()]
+        while toks[pos] == "&&":
+            take()
+            xs.append(total())
+        return xs[0] if len(xs) == 1 else ["And", *xs]
+
+    def disjunction():
+        xs = [conjunction()]
+        while toks[pos] == "||":
+            take()
+            xs.append(conjunction())
+        return xs[0] if len(xs) == 1 else ["Or", *xs]
+
+    def assignment():
+        lhs = disjunction()
+        if toks[pos] == "=":
+            take()
+            return ["Set", lhs, total()]
+        return lhs
+
+    e = assignment()
     take("")
     return e
 
