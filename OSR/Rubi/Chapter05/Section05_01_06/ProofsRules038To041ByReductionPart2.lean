@@ -1,8 +1,7 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules038To041
+public import OSR.Rubi.Chapter05.Section05_01_06.ProofsInverseTrigAtADiscontinuousArgument -- shake: keep
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReductionDerivative
 import Mathlib.Data.String.Basic

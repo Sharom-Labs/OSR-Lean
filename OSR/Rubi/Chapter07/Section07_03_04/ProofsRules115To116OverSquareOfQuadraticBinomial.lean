@@ -1,11 +1,13 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Toolkit.ExpressionAbbreviations
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules109To127WithPowersOfQuadraticBinomial
 public import OSR.Toolkit.LinearCombination
-import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.PrincipalValues.VaryingCuts
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsWithPrincipalValuesByRotation
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 noncomputable section
@@ -196,5 +198,115 @@ theorem rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSqua
 theorem rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionNondegenerate_holds_complex : rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
 
 end
+
+section PrintedSquaredQuadraticArctanh
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- The printed nonzero coefficients already guarantee a nonzero principal square root. -/
+theorem rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion_holds_complex : rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion.HoldsForAllExponents .complex := by
+  have H := rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAnyCoefficients_holds_complex
+  change rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAnyCoefficients.HoldsOnDomain _ _ _ _ rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAnyCoefficients.body at H
+  change rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion.HoldsOnDomain _ _ _ _ rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion.body
+  intro env hc x hx
+  apply H env ?_ x hx
+  intro c h
+  change c ∈ rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion.conditions ++ [_] at h
+  obtain h | h := List.mem_append.mp h
+  · exact hc c h
+  obtain rfl := List.mem_singleton.mp h
+  have hd := (hc (.ne (.var "d") (.int 0)) (by simp [rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion])).2.2
+  have he := (hc (.ne (.var "e") (.int 0)) (by simp [rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion])).2.2
+  norm_num [evalWithPowers] at hd he
+  let q := -1 * env "e" * (env "d")⁻¹
+  have hq : q ≠ 0 := by simp [q, hd, he]
+  have hR := complex_root_sq .none q
+  change FieldInterpretation.complex.root q 2 ^ 2 = q at hR
+  have hh : FieldInterpretation.complex.root q 2 ≠ 0 := by
+    intro hh
+    apply hq
+    simpa [hh] using hR.symm
+  norm_num [ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith, Expr.varList,
+    evalWithPowers, FieldInterpretation.complex, PrincipalDomain.complex, intValue?_eq_some_iff,
+    show ∃ k : ℤ, (2 : ℂ) = k from ⟨2, by norm_num⟩, hd, q, FieldInterpretation.withHeadInterpretation] at hh ⊢
+  simpa only [PowerExtension.complex, Complex.cpow_neg_one] using hh
+
+/-- With `d = e = 1`, the real source has a value but the written residual contains `√(-1)`. -/
+theorem rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion_not_holds_real : ¬ rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion.HoldsForAllExponents .real := by
+  let env : String → ℝ := fun _ => 1
+  refine not_holdsOnDomain_of_reduction_residual_undefined (r := rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion) rfl
+    env (1 / 2 : ℝ) ?_ ?_ (rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion.integrals[0]) List.mem_cons_self ?_
+  · intro c hc
+    simp only [rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl <;>
+      norm_num [rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion, DefinedWithPowers, DefinedArgumentsWithPowers, ConditionHoldsWithPowers, evalWithPowers, evalArgumentsWithPowers, Function.update, FieldInterpretation.real, PowerExtension.real, env, intValue?_eq_some_iff, show ∃ k : ℤ, (1 : ℝ) = k from ⟨1, by norm_num⟩]
+  · have hnear : ∀ᶠ v in 𝓝 (1 / 2 : ℝ), (0 : ℝ) < v ∧ v < 1 := Ioo_mem_nhds (by norm_num) (by norm_num)
+    filter_upwards [hnear] with v hv
+    have hx : 0 < v := by linarith [hv.1]
+    have hq : 1 + v ^ 2 ≠ 0 := by positivity
+    have hp : 0 < 1 + Real.artanh (v) := by
+      have := Real.artanh_nonneg (show 0 ≤ (v : ℝ) by positivity)
+      linarith
+    norm_num [rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion, DefinedWithPowers, DefinedArgumentsWithPowers, ConditionHoldsWithPowers, evalWithPowers, evalArgumentsWithPowers, Function.update, FieldInterpretation.real, PowerExtension.real, env, FieldInterpretation.fn, FieldInterpretation.fnDefined, hx.ne', hq, Real.rpow_neg_one, hp, hv.2, show -1 < v by linarith]
+  · norm_num [rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansion, DefinedWithPowers, DefinedArgumentsWithPowers, ConditionHoldsWithPowers, evalWithPowers, evalArgumentsWithPowers, Function.update, FieldInterpretation.real, PowerExtension.real, env, intValue?_eq_some_iff]
+
+end PrintedSquaredQuadraticArctanh
+
+section PrintedSquaredQuadraticArccoth
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- The printed nonzero coefficients already guarantee a nonzero principal square root. -/
+theorem rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion_holds_complex : rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion.HoldsForAllExponents .complex := by
+  have H := rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAnyCoefficients_holds_complex
+  change rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAnyCoefficients.HoldsOnDomain _ _ _ _ rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAnyCoefficients.body at H
+  change rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion.HoldsOnDomain _ _ _ _ rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion.body
+  intro env hc x hx
+  apply H env ?_ x hx
+  intro c h
+  change c ∈ rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion.conditions ++ [_] at h
+  obtain h | h := List.mem_append.mp h
+  · exact hc c h
+  obtain rfl := List.mem_singleton.mp h
+  have hd := (hc (.ne (.var "d") (.int 0)) (by simp [rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion])).2.2
+  have he := (hc (.ne (.var "e") (.int 0)) (by simp [rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion])).2.2
+  norm_num [evalWithPowers] at hd he
+  let q := -1 * env "e" * (env "d")⁻¹
+  have hq : q ≠ 0 := by simp [q, hd, he]
+  have hR := complex_root_sq .none q
+  change FieldInterpretation.complex.root q 2 ^ 2 = q at hR
+  have hh : FieldInterpretation.complex.root q 2 ≠ 0 := by
+    intro hh
+    apply hq
+    simpa [hh] using hR.symm
+  norm_num [ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith, Expr.varList,
+    evalWithPowers, FieldInterpretation.complex, PrincipalDomain.complex, intValue?_eq_some_iff,
+    show ∃ k : ℤ, (2 : ℂ) = k from ⟨2, by norm_num⟩, hd, q, FieldInterpretation.withHeadInterpretation] at hh ⊢
+  simpa only [PowerExtension.complex, Complex.cpow_neg_one] using hh
+
+/-- With `d = e = 1`, the real source has a value but the written residual contains `√(-1)`. -/
+theorem rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion_not_holds_real : ¬ rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion.HoldsForAllExponents .real := by
+  let env : String → ℝ := fun _ => 1
+  refine not_holdsOnDomain_of_reduction_residual_undefined (r := rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion) rfl
+    env (2 : ℝ) ?_ ?_ (rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion.integrals[0]) List.mem_cons_self ?_
+  · intro c hc
+    simp only [rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl <;>
+      norm_num [rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion, DefinedWithPowers, DefinedArgumentsWithPowers, ConditionHoldsWithPowers, evalWithPowers, evalArgumentsWithPowers, Function.update, FieldInterpretation.real, PowerExtension.real, env, intValue?_eq_some_iff, show ∃ k : ℤ, (1 : ℝ) = k from ⟨1, by norm_num⟩]
+  · have hnear : ∀ᶠ v in 𝓝 (2 : ℝ), (1 : ℝ) < v ∧ v < 3 := Ioo_mem_nhds (by norm_num) (by norm_num)
+    filter_upwards [hnear] with v hv
+    have hx : 0 < v := by linarith [hv.1]
+    have hq : 1 + v ^ 2 ≠ 0 := by positivity
+    have hp : 0 < 1 + Real.artanh (v⁻¹) := by
+      have := Real.artanh_nonneg (show 0 ≤ (v⁻¹ : ℝ) by positivity)
+      linarith
+    have hi : v⁻¹ < 1 := by simpa using (inv_lt_one_of_one_lt₀ hv.1)
+    have hj : -1 < v⁻¹ := by
+      have : 0 < v⁻¹ := by positivity
+      linarith
+    norm_num [rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion, DefinedWithPowers, DefinedArgumentsWithPowers, ConditionHoldsWithPowers, evalWithPowers, evalArgumentsWithPowers, Function.update, FieldInterpretation.real, PowerExtension.real, env, FieldInterpretation.fn, FieldInterpretation.fnDefined, hx.ne', hq, Real.rpow_neg_one, hp, hi, hj]
+  · norm_num [rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansion, DefinedWithPowers, DefinedArgumentsWithPowers, ConditionHoldsWithPowers, evalWithPowers, evalArgumentsWithPowers, Function.update, FieldInterpretation.real, PowerExtension.real, env, intValue?_eq_some_iff]
+
+end PrintedSquaredQuadraticArccoth
 
 end OSR.Rubi

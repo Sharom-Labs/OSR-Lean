@@ -27,12 +27,19 @@ STRUCTURAL = ('shape: ', 'polynomial in a power: ', 'replacement: ', 'sum: ', 'u
 # printed expression by a corrected one. A DerivativeDivides chart binds its
 # quotient to a scalar and supplies the exact multiple of the derivative.
 DIVIDES = ("derivative: RUBI's DerivativeDivides[",)
+# These readings substitute equal wildcards, normalize an exact arithmetic
+# expression, or restore derivative order information lost in the vendor TSV.
+EXACT_READINGS = ("equal terms: RUBI's EqQ[", "expansion: RUBI's PolynomialDivide returns an equal term",
+                  "factorial: RUBI's z! is Gamma[z + 1]",
+                  "proportional terms: RUBI's LinearPairQ[",
+                  "function: RUBI's F stands for any function; it is stated as a function metavariable F.",
+                  "restated: derivative of a function: the converted rule list lost RUBI's Derivative[")
 
 
 def numerical_translation(src, legacy=None):
     attempts = [({}, ()), ({'shapes': True}, STRUCTURAL)]
     if legacy:
-        attempts.append(({'readings': legacy}, STRUCTURAL + DIVIDES))
+        attempts.append(({'readings': legacy}, STRUCTURAL + DIVIDES + EXACT_READINGS))
     errors = []
     for kwargs, allowed in attempts:
         try:
@@ -64,11 +71,25 @@ class Printed:
         # No rule-specific correction or extra condition from Lean is used.
         # Only the numerical audit may validate totality on concrete samples.
         relaxed = []
-        if allow_selectors:
-            src, relaxed = numerical_inputs(src)
+        restricted_program = False
+        legacy = f'rubi@{rubi.RELEASE}:{path}:{n}' if release else f'rubi:{path}:{n}'
         try:
-            legacy = f'rubi@{rubi.RELEASE}:{path}:{n}' if release else f'rubi:{path}:{n}'
-            d = numerical_translation(src, legacy) if allow_selectors else rubi.translate(*src, v2=True)
+            if allow_selectors:
+                prepared, relaxed = numerical_inputs(src)
+                try:
+                    d = numerical_translation(prepared, legacy)
+                except rubi.Unsupported as exc:
+                    chart, chart_relaxed = numerical_inputs(src, program_charts=True)
+                    if chart == prepared:
+                        raise
+                    try:
+                        d = numerical_translation(chart, legacy)
+                    except rubi.Unsupported as chart_exc:
+                        raise rubi.Unsupported(exc.what, f'{exc.detail}; concrete program chart: {chart_exc}') from chart_exc
+                    relaxed = chart_relaxed
+                    restricted_program = True
+            else:
+                d = rubi.translate(*src, v2=True)
         except rubi.Unsupported as exc:
             detail = f': {exc.detail}' if exc.detail else ''
             raise Unsupported(f'printed formula: {exc}{detail}') from exc
@@ -86,8 +107,9 @@ class Printed:
             raise Unsupported('printed formula has unmodeled syntactic or heuristic tests')
         # The structured FunctionOfQ reading exposes a concrete composition,
         # but Rubi's syntactic recognizer need not accept that composition.
-        omitted += [note for note in d['shapes'] if note.startswith(('function of a term: ', *DIVIDES))]
-        return dict(d, excluded=[], offCutReal=[], offCutComplex=[], omitted_selectors=omitted)
+        omitted += [note for note in d['shapes'] if note.startswith(('function of a term: ', *DIVIDES, EXACT_READINGS[-1]))]
+        return dict(d, excluded=[], offCutReal=[], offCutComplex=[], omitted_selectors=omitted,
+                    restricted_program=restricted_program)
 
 
 def rebase(src, dst, sample, real):

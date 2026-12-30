@@ -3,6 +3,7 @@ module
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.Registry
+public import OSR.Rubi.Chapter05.Section05_05_02.ProofsReciprocalInverseAtADiscontinuousArgument -- shake: keep
 public import OSR.Rubi.Chapter05.Section05_05_02.StatedRules019To022
 public import OSR.Toolkit.MathlibImports
 

@@ -2,6 +2,7 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_02Version4_16.StatedVersion4_16Rules001To018
+public import OSR.Toolkit.SourceImageDomain
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter09.Section09_02Version4_16.SourceImageSubstitutions
@@ -185,13 +186,6 @@ theorem rubi09_02Version4_16Rule018FunctionOfTwoFunctionPowersTimesTwoFunctionPo
       (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Version4_16Rule018FunctionOfTwoFunctionPowersTimesTwoFunctionPowersTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage.heads]) hE)
       (definedNearHeadHasItsMeaning_complex (by simp [rubi09_02Version4_16Rule018FunctionOfTwoFunctionPowersTimesTwoFunctionPowersTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage.heads]) hE)⟩
 
-/-- Constant inner functions; `u` has an isolated extra domain point at `-2`. -/
-noncomputable def sourceImageSample (𝕜 : Type) [RCLike 𝕜] : HeadInterpretation 𝕜 := {
-  HeadInterpretation.ofList [(⟨"calculus1", "diff"⟩, Heads.derivativeMeaning),
-    (⟨"osr1", "defined_near"⟩, Heads.definedNearMeaning)] with
-  fn := fun s xs => if s = "u" then 2 + xs.headD 0 else 1
-  fnDefined := fun s xs => if s = "u" then 0 < RCLike.re (xs.headD 0) ∨ xs.headD 0 = -2 else True }
-
 /-- The same instance works for all seven variants. -/
 def sourceImageRules : List CalculusRule := [
   rubi09_02Version4_16Rule012FunctionOfProductOfFunctionPowerAndFunctionTimesFunctionPowerTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage,
@@ -201,9 +195,6 @@ def sourceImageRules : List CalculusRule := [
   rubi09_02Version4_16Rule016FunctionOfTwoFunctionPowersTimesTwoFunctionPowersTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage,
   rubi09_02Version4_16Rule017FunctionOfTwoFunctionPowersTimesTwoFunctionPowersTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage,
   rubi09_02Version4_16Rule018FunctionOfTwoFunctionPowersTimesTwoFunctionPowersTimesSumOfDerivativeAndFunctionSubstitutionOnSourceImage]
-
-def sourceImageSampleEnv {𝕜 : Type} [Zero 𝕜] [One 𝕜] (s : String) : 𝕜 :=
-  if s = "a" || s = "b" then 1 else 0
 
 private theorem sourceImageRules_sample_aux {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (K : PowerDerivativeLaws I P) (hI : I.ext = sourceImageSample 𝕜)

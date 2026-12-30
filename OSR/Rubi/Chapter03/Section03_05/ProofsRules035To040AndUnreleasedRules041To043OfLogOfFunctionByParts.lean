@@ -1,18 +1,12 @@
 module
 
-public import OSR.FractionalPower.LiteralPowers
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules001To043AndUnreleasedRule042
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules020To040AndUnreleasedRules041To043
-public import OSR.Toolkit.LawsWithHeads
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.ReductionDerivative
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.ReductionScale
-public import OSR.Toolkit.ThreeIntegrals
+import OSR.FractionalPower.LiteralPowers
+import OSR.Rubi.Chapter03.Section03_05.ProofsSharedLogarithmsAsWritten
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.SharedIntegrals
 import OSR.Toolkit.ThreeIntegrals
@@ -600,5 +594,15 @@ theorem rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsD
       (differentiableHeadHasItsMeaning_real (by simp [rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsDifferentiableFunction.heads]) hE)⟩
 
 end
+
+/-- With `u(z)=z` and `v(z)=0`, the written primitive jumps at `z=-1` even though both residuals have values. -/
+theorem rubi03_05Rule038FunctionTimesLogOfFunctionByParts_not_holds_complex :
+    ¬ rubi03_05Rule038FunctionTimesLogOfFunctionByParts.HoldsForAllExponentsWithHeads rubi03_05Rule038FunctionTimesLogOfFunctionByParts.heads .complex :=
+  rubi03_05Rule038FunctionTimesLogOfFunctionByParts_cut_counterexample
+
+/-- With `u(z)=z` and `v(z)=0`, the written primitive jumps at `z=-1` even though both residuals have values. -/
+theorem rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByParts_not_holds_complex :
+    ¬ rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByParts.HoldsForAllExponentsWithHeads rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByParts.heads .complex :=
+  rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByParts_cut_counterexample
 
 end OSR.Rubi

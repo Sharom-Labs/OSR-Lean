@@ -17,17 +17,13 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Toolkit.ComposedReductionSlopes Filter Topology
 
 /-- A test of the displayed slope on the source neighborhoods. -/
-private theorem product_slope_chart {E : HeadInterpretation ℂ} {env : String → ℂ} {t : ℂ} {F A J : Expr}
-    (rd : DerivativeHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation E))
-    (hR : ReadsRewrites (FieldInterpretation.complex.withHeadInterpretation E))
+private theorem product_slope_chart {𝕜 : Type} [NontriviallyNormedField 𝕜]
+    {I : FieldInterpretation 𝕜} {P : PowerExtension I} {env : String → 𝕜} {t : 𝕜} {F A J : Expr}
+    (K : PowerDerivativeLaws I P) (rd : DerivativeHeadHasItsMeaning I) (hR : ReadsRewrites I)
     (hl : hasOnlyIntegerLiteralExponents A = true)
-    (hc : ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
-      (PowerExtension.complexWithHeads E) env
+    (hc : ConditionHoldsWithPowers I P env
       (zeroOnSource F (.app2 .add (diffX A) (.app2 .mul (.int (-1)) J))))
-    (hF : ∀ᶠ v in 𝓝 t, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
-      (PowerExtension.complexWithHeads E) (Function.update env "x" v) F) :
-    let I := FieldInterpretation.complex.withHeadInterpretation E
-    let P := PowerExtension.complexWithHeads E
+    (hF : ∀ᶠ v in 𝓝 t, DefinedWithPowers I P (Function.update env "x" v) F) :
     let e := Function.update env "x"
     (∀ᶠ v in 𝓝 t, DefinedWithPowers I P (e v) A) ∧
     (∀ᶠ v in 𝓝 t, DefinedWithPowers I P (e v) J) ∧
@@ -35,7 +31,7 @@ private theorem product_slope_chart {E : HeadInterpretation ℂ} {env : String �
   have h := zero_on_source hR hc hF
   have ht := h.self_of_nhds
   have eq := sub_eq_zero.mp (by simpa [evalWithPowers, sub_eq_add_neg] using ht.2)
-  obtain ⟨dA, sA⟩ := read_slope (PowerDerivativeLaws.complexWithHeads E) hl rd ht.1.1 eq
+  obtain ⟨dA, sA⟩ := read_slope K hl rd ht.1.1 eq
   exact ⟨dA, h.mono (fun _ hv => hv.1.2.2), sA⟩
 
 /-- Keep the literal product reduction wherever the whole product has the required slope. -/
@@ -57,7 +53,25 @@ theorem rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposed
   have rd := derivativeHeadHasItsMeaning_complex (by simp [rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposedChart.heads]) hE
   have hR := reads_rewrites_complex (by simp [rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposedChart.heads]) hE
   have K := PowerDerivativeLaws.complexWithHeads E
-  obtain ⟨dF, dJ, dA⟩ := product_slope_chart rd hR (by decide) (hc _ List.mem_cons_self) hF
+  obtain ⟨dF, dJ, dA⟩ := product_slope_chart K rd hR (by decide) (hc _ List.mem_cons_self) hF
+  simp [rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposedChart, rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReduction,
+    DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, diffX, Expr.args,
+    assignmentWithIntegralValues, K.pow_neg_one, K.pow_two, rd.val, rd.dom, evalBodies, evalBodiesAsFunctions,
+    eval, evalArguments, Defined, DefinedArguments, DefinedSomewhere] at hF dJ dF dA ⊢
+  refine ⟨?_, fun Φ hΦ₁ hΦ₂ => ⟨dF, ?_⟩⟩
+  · tauto
+  refine (((dA.fun_sub hΦ₁).fun_sub hΦ₂).congr_of_eventuallyEq (.of_forall fun x => by simp [sub_eq_add_neg])).congr_deriv ?_
+  ring
+
+theorem rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposedChart_holds_real :
+    rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposedChart.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE env hc t hF => ?_⟩
+  have rd := derivativeHeadHasItsMeaning_real (by simp [rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposedChart.heads]) hE
+  have hR := reads_rewrites_real (by simp [rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposedChart.heads]) hE
+  have K := PowerDerivativeLaws.realWithHeads E
+  obtain ⟨dF, dJ, dA⟩ := product_slope_chart K rd hR (by decide) (hc _ List.mem_cons_self) hF
   simp [rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReductionOnComposedChart, rubi05_03_07Rule076ArctanOfFunctionTimesLogOfFunctionReduction,
     DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, diffX, Expr.args,
     assignmentWithIntegralValues, K.pow_neg_one, K.pow_two, rd.val, rd.dom, evalBodies, evalBodiesAsFunctions,
@@ -86,7 +100,25 @@ theorem rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposed
   have rd := derivativeHeadHasItsMeaning_complex (by simp [rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposedChart.heads]) hE
   have hR := reads_rewrites_complex (by simp [rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposedChart.heads]) hE
   have K := PowerDerivativeLaws.complexWithHeads E
-  obtain ⟨dF, dJ, dA⟩ := product_slope_chart rd hR (by decide) (hc _ List.mem_cons_self) hF
+  obtain ⟨dF, dJ, dA⟩ := product_slope_chart K rd hR (by decide) (hc _ List.mem_cons_self) hF
+  simp [rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposedChart, rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReduction,
+    DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, diffX, Expr.args,
+    assignmentWithIntegralValues, K.pow_neg_one, K.pow_two, rd.val, rd.dom, evalBodies, evalBodiesAsFunctions,
+    eval, evalArguments, Defined, DefinedArguments, DefinedSomewhere] at hF dJ dF dA ⊢
+  refine ⟨?_, fun Φ hΦ₁ hΦ₂ => ⟨dF, ?_⟩⟩
+  · tauto
+  refine (((dA.fun_add hΦ₁).fun_sub hΦ₂).congr_of_eventuallyEq (.of_forall fun x => by simp [sub_eq_add_neg])).congr_deriv ?_
+  ring
+
+theorem rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposedChart_holds_real :
+    rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposedChart.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE env hc t hF => ?_⟩
+  have rd := derivativeHeadHasItsMeaning_real (by simp [rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposedChart.heads]) hE
+  have hR := reads_rewrites_real (by simp [rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposedChart.heads]) hE
+  have K := PowerDerivativeLaws.realWithHeads E
+  obtain ⟨dF, dJ, dA⟩ := product_slope_chart K rd hR (by decide) (hc _ List.mem_cons_self) hF
   simp [rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReductionOnComposedChart, rubi05_03_07Rule077ArccotOfFunctionTimesLogOfFunctionReduction,
     DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, diffX, Expr.args,
     assignmentWithIntegralValues, K.pow_neg_one, K.pow_two, rd.val, rd.dom, evalBodies, evalBodiesAsFunctions,
@@ -115,7 +147,25 @@ theorem rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPart
   have rd := derivativeHeadHasItsMeaning_complex (by simp [rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
   have hR := reads_rewrites_complex (by simp [rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
   have K := PowerDerivativeLaws.complexWithHeads E
-  obtain ⟨dF, dJ, dA⟩ := product_slope_chart rd hR (by decide) (hc _ List.mem_cons_self) hF
+  obtain ⟨dF, dJ, dA⟩ := product_slope_chart K rd hR (by decide) (hc _ List.mem_cons_self) hF
+  simp [rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart, rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByParts,
+    DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, diffX, Expr.args,
+    assignmentWithIntegralValues, K.pow_neg_one, K.pow_two, rd.val, rd.dom, evalBodies, evalBodiesAsFunctions,
+    eval, evalArguments, Defined, DefinedArguments, DefinedSomewhere] at hF dJ dF dA hΦ ⊢
+  refine ⟨?_, dF, ?_⟩
+  · tauto
+  refine ((((dA.fun_mul hΦ.1).fun_sub hΦ.2.1).fun_sub hΦ.2.2).congr_of_eventuallyEq (.of_forall fun x => by simp [sub_eq_add_neg])).congr_deriv ?_
+  ring
+
+theorem rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart_holds_real :
+    rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE env hc t hF Φ hΦ => ?_⟩
+  have rd := derivativeHeadHasItsMeaning_real (by simp [rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
+  have hR := reads_rewrites_real (by simp [rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
+  have K := PowerDerivativeLaws.realWithHeads E
+  obtain ⟨dF, dJ, dA⟩ := product_slope_chart K rd hR (by decide) (hc _ List.mem_cons_self) hF
   simp [rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart, rubi05_03_07Rule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByParts,
     DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, diffX, Expr.args,
     assignmentWithIntegralValues, K.pow_neg_one, K.pow_two, rd.val, rd.dom, evalBodies, evalBodiesAsFunctions,
@@ -144,7 +194,25 @@ theorem rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPart
   have rd := derivativeHeadHasItsMeaning_complex (by simp [rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
   have hR := reads_rewrites_complex (by simp [rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
   have K := PowerDerivativeLaws.complexWithHeads E
-  obtain ⟨dF, dJ, dA⟩ := product_slope_chart rd hR (by decide) (hc _ List.mem_cons_self) hF
+  obtain ⟨dF, dJ, dA⟩ := product_slope_chart K rd hR (by decide) (hc _ List.mem_cons_self) hF
+  simp [rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart, rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByParts,
+    DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, diffX, Expr.args,
+    assignmentWithIntegralValues, K.pow_neg_one, K.pow_two, rd.val, rd.dom, evalBodies, evalBodiesAsFunctions,
+    eval, evalArguments, Defined, DefinedArguments, DefinedSomewhere] at hF dJ dF dA hΦ ⊢
+  refine ⟨?_, dF, ?_⟩
+  · tauto
+  refine ((((dA.fun_mul hΦ.1).fun_add hΦ.2.1).fun_sub hΦ.2.2).congr_of_eventuallyEq (.of_forall fun x => by simp [sub_eq_add_neg])).congr_deriv ?_
+  ring
+
+theorem rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart_holds_real :
+    rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE env hc t hF Φ hΦ => ?_⟩
+  have rd := derivativeHeadHasItsMeaning_real (by simp [rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
+  have hR := reads_rewrites_real (by simp [rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
+  have K := PowerDerivativeLaws.realWithHeads E
+  obtain ⟨dF, dJ, dA⟩ := product_slope_chart K rd hR (by decide) (hc _ List.mem_cons_self) hF
   simp [rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart, rubi05_03_07Rule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByParts,
     DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, diffX, Expr.args,
     assignmentWithIntegralValues, K.pow_neg_one, K.pow_two, rd.val, rd.dom, evalBodies, evalBodiesAsFunctions,
@@ -173,7 +241,25 @@ theorem rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunc
   have rd := derivativeHeadHasItsMeaning_complex (by simp [rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
   have hR := reads_rewrites_complex (by simp [rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
   have K := PowerDerivativeLaws.complexWithHeads E
-  obtain ⟨dF, dJ, dA⟩ := product_slope_chart rd hR (by decide) (hc _ List.mem_cons_self) hF
+  obtain ⟨dF, dJ, dA⟩ := product_slope_chart K rd hR (by decide) (hc _ List.mem_cons_self) hF
+  simp [rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart, rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByParts,
+    DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, diffX, Expr.args,
+    assignmentWithIntegralValues, K.pow_neg_one, K.pow_two, rd.val, rd.dom, evalBodies, evalBodiesAsFunctions,
+    eval, evalArguments, Defined, DefinedArguments, DefinedSomewhere] at hF dJ dF dA hΦ ⊢
+  refine ⟨?_, dF, ?_⟩
+  · tauto
+  refine ((((dA.fun_mul hΦ.1).fun_sub hΦ.2.1).fun_sub hΦ.2.2).congr_of_eventuallyEq (.of_forall fun x => by simp [sub_eq_add_neg])).congr_deriv ?_
+  ring
+
+theorem rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart_holds_real :
+    rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE env hc t hF Φ hΦ => ?_⟩
+  have rd := derivativeHeadHasItsMeaning_real (by simp [rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
+  have hR := reads_rewrites_real (by simp [rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
+  have K := PowerDerivativeLaws.realWithHeads E
+  obtain ⟨dF, dJ, dA⟩ := product_slope_chart K rd hR (by decide) (hc _ List.mem_cons_self) hF
   simp [rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByPartsOnComposedChart, rubi05_03_07UnreleasedRule078FunctionTimesArctanOfFunctionTimesLogOfFunctionByParts,
     DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, diffX, Expr.args,
     assignmentWithIntegralValues, K.pow_neg_one, K.pow_two, rd.val, rd.dom, evalBodies, evalBodiesAsFunctions,
@@ -202,7 +288,25 @@ theorem rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunc
   have rd := derivativeHeadHasItsMeaning_complex (by simp [rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
   have hR := reads_rewrites_complex (by simp [rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
   have K := PowerDerivativeLaws.complexWithHeads E
-  obtain ⟨dF, dJ, dA⟩ := product_slope_chart rd hR (by decide) (hc _ List.mem_cons_self) hF
+  obtain ⟨dF, dJ, dA⟩ := product_slope_chart K rd hR (by decide) (hc _ List.mem_cons_self) hF
+  simp [rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart, rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByParts,
+    DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, diffX, Expr.args,
+    assignmentWithIntegralValues, K.pow_neg_one, K.pow_two, rd.val, rd.dom, evalBodies, evalBodiesAsFunctions,
+    eval, evalArguments, Defined, DefinedArguments, DefinedSomewhere] at hF dJ dF dA hΦ ⊢
+  refine ⟨?_, dF, ?_⟩
+  · tauto
+  refine ((((dA.fun_mul hΦ.1).fun_add hΦ.2.1).fun_sub hΦ.2.2).congr_of_eventuallyEq (.of_forall fun x => by simp [sub_eq_add_neg])).congr_deriv ?_
+  ring
+
+theorem rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart_holds_real :
+    rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE env hc t hF Φ hΦ => ?_⟩
+  have rd := derivativeHeadHasItsMeaning_real (by simp [rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
+  have hR := reads_rewrites_real (by simp [rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart.heads]) hE
+  have K := PowerDerivativeLaws.realWithHeads E
+  obtain ⟨dF, dJ, dA⟩ := product_slope_chart K rd hR (by decide) (hc _ List.mem_cons_self) hF
   simp [rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByPartsOnComposedChart, rubi05_03_07UnreleasedRule079FunctionTimesArccotOfFunctionTimesLogOfFunctionByParts,
     DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, diffX, Expr.args,
     assignmentWithIntegralValues, K.pow_neg_one, K.pow_two, rd.val, rd.dom, evalBodies, evalBodiesAsFunctions,

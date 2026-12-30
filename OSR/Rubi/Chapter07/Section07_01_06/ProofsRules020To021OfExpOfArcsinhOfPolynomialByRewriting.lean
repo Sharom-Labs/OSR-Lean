@@ -1,7 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter07.Section07_01_06.StatedRules019To021AndUnreleasedRule021
+public import OSR.Rubi.Chapter07.Section07_01_06.ProofsArcsinhAtADiscontinuousArgument -- shake: keep
 public import OSR.Toolkit.LinearCombinationFunctions
 import OSR.FractionalPower.PrincipalValues.Transfer
 

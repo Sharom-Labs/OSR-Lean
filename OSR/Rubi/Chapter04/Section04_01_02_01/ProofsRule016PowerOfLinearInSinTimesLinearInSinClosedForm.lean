@@ -2,15 +2,15 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
-public import OSR.Toolkit.ExpressionAbbreviations
+public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules014To031OfTwoPowersOfLinearInSin
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To013OfTwoPowersOfLinearInSin
-import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules014To031OfTwoPowersOfLinearInSin
 import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules032To047OfTwoPowersOfLinearInSin
 import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules048To061OfTwoPowersOfLinearInSin
 import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules062To102WithHalfPowersOfLinearInSin
+import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.Trigonometric
@@ -375,6 +375,57 @@ theorem rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedFormNondeg
 
 theorem rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedFormNondegenerate_holds_complex : rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedFormNondegenerate.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
   rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_derivatives
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+/-- The original tests already imply the nonzero written divisor. -/
+theorem rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm_holds_real :
+    rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm.HoldsForAllExponents .real := by
+  refine CalculusRule.HoldsOffAllCuts.real_of_implied_conditions
+    (r := rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm) (cs := rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedFormNondegenerate.conditions) ?_ ?_
+  · intro env h c hc
+    simp only [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedFormNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl | rfl
+    · exact h _ (by simp [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm])
+    · exact h _ (by simp [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm])
+    · exact h _ (by simp [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm])
+    · have hf := h (.ne (.var "f") (.int 0)) (by simp [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm])
+      have ha := h (.ne (.var "a") (.int 0)) (by simp [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm])
+      have hd := h (.ne (.var "d") (.int 0)) (by simp [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm])
+      have he := h (.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.var "m")) (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "m") (.int 1)))) (.int 0)) (by simp [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm])
+      norm_num [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real] at hf ha hd he ⊢
+      refine ⟨hf, fun hz => ?_⟩
+      have hm : env "m" = -1 := by linear_combination hz
+      rw [hm] at he
+      simp at he
+      exact he.elim ha hd
+  · exact rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedFormNondegenerate_holds_real
+
+/-- The original tests already imply the nonzero written divisor. -/
+theorem rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm_holds_complex :
+    rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm.HoldsForAllExponents .complex := by
+  intro env h
+  refine rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedFormNondegenerate_holds_complex env ?_
+  intro c hc
+  simp only [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedFormNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hc
+  rcases hc with rfl | rfl | rfl | rfl
+  · exact h _ (by simp [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm])
+  · exact h _ (by simp [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm])
+  · exact h _ (by simp [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm])
+  · have hf := h (.ne (.var "f") (.int 0)) (by simp [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm])
+    have ha := h (.ne (.var "a") (.int 0)) (by simp [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm])
+    have hd := h (.ne (.var "d") (.int 0)) (by simp [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm])
+    have he := h (.eq (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.var "m")) (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "m") (.int 1)))) (.int 0)) (by simp [rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm])
+    norm_num [ConditionHoldsWithPrincipalValues, HasValueOffCuts, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex] at hf ha hd he ⊢
+    refine ⟨hf, fun hz => ?_⟩
+    have hm : env "m" = -1 := by linear_combination hz
+    rw [hm] at he
+    simp at he
+    exact he.elim ha hd
 
 end
 

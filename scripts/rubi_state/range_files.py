@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from functools import cache
 import pathlib
 import re
 import rule_notes
+from nonzero.lean_files import Block, split
+from range_statements import tokens
 from . import range_data, range_notes as range_note_tools
 
 from .config import ROOT
@@ -38,6 +41,140 @@ def stated_rule(row: list[str]) -> tuple[pathlib.Path, str, str]:
     raise ValueError(f"{row[0]} has no statement in a form that {RANGES_PATH.name} can change")
 
 
+class WrittenRules:
+    """Read a written variant's constructor without parsing it for replacement."""
+
+    def __init__(self, rows: dict[str, list[str]]) -> None:
+        self.rows = {row[4]: row for row in rows.values()}
+        self.blocks = cache(self.read_blocks)
+        self.declaration = cache(self.find_declaration)
+
+    @staticmethod
+    def read_blocks(path: pathlib.Path) -> list[Block]:
+        return split(path.read_text(encoding="utf-8"), path) if path.is_file() else []
+
+    def find_declaration(self, name: str) -> Block:
+        row = self.rows[name]
+        paths = [ROOT / (module.replace(".", "/") + ".lean") for module in row[2:4]]
+        paths = dict.fromkeys([*paths, *sorted(paths[0].parent.glob("*.lean"))])
+        found = [b for path in paths for b in self.blocks(path) if b.kind == "def" and b.name == name
+                 and self.constructor(list(tokens(b.text)), name, parameters=False) is not None]
+        if len(found) != 1:
+            raise ValueError(f"{row[0]}: expected one written CalculusRule declaration, found {len(found)}")
+        return found[0]
+
+    @staticmethod
+    def constructor(words: list[str], name: str, *, parameters: bool = True) -> list[str] | None:
+        """The expression following the result type of a rule or a rule helper."""
+        names = {name, name.rsplit(".", 1)[-1], name.removeprefix("OSR.Rubi.")}
+        for i, word in enumerate(words[:-1]):
+            if word != "def" or words[i+1].removeprefix("_root_.") not in names:
+                continue
+            depth = 0
+            for j in range(i+2, len(words)-2):
+                if words[j] == ":" and depth == 0:
+                    if (words[j+1] in {"CalculusRule", "OSR.Calculus.CalculusRule"}
+                            and words[j+2] in {":=", "where"}):
+                        return words[j+3:]
+                    return None
+                if not parameters:
+                    return None
+                depth += int(words[j] in {"(", "[", "{"}) - int(words[j] in {")", "]", "}"})
+            break
+        return None
+
+    @staticmethod
+    def resolve(token: str, block: Block, names) -> str | None:
+        ns, opened = block.scope
+        parts = ns.split(".") if ns else []
+        if token.startswith("_root_."):
+            return token[7:] if token[7:] in names else None
+        candidates = [".".join([*parts[:i], token]) for i in range(len(parts), -1, -1)]
+        return next((n for n in [*candidates, *(f"{n}.{token}" for n in opened)] if n in names), None)
+
+    def helper(self, token: str, block: Block) -> Block | None:
+        """A constructor helper can be defined locally or in a directly imported module."""
+        imports = re.findall(r"^(?:public )?import ([\w.]+)",
+                             block.path.read_text(encoding="utf-8"), re.M)
+        paths = [block.path, *(ROOT / (module.replace(".", "/") + ".lean") for module in imports)]
+        helpers = {b.name: b for path in dict.fromkeys(paths) for b in self.blocks(path)
+                   if b.kind == "def" and b.name.rsplit(".", 1)[-1] == token.rsplit(".", 1)[-1]}
+        helper = helpers.get(self.resolve(token, block, helpers))
+        if helper is None:
+            return None
+        words = list(tokens(helper.text))
+        head = words[words.index("def")+2:]
+        body = self.constructor(words, helper.name)
+        # Only follow constructors that actually update their first rule argument.
+        if (head[:1] == ["("] and head[2:4] == [":", "CalculusRule"] and body is not None
+                and any(body[i:i+3] == ["{", head[1], "with"] for i in range(len(body)-2))):
+            return helper
+        return None
+
+    @staticmethod
+    def explicit_fields(body: list[str]) -> tuple[bool | None, bool]:
+        """An absent conditions field is distinct from an explicit empty list."""
+        fields = {word: i+2 for i, word in enumerate(body[:-1])
+                  if word in {"conditions", "legacyId"} and body[i+1] == ":="
+                  and (i == 0 or body[i-1] != "let")}
+        has_legacy = "legacyId" in fields
+        if (i := fields.get("conditions")) is None:
+            return None, has_legacy
+        while body[i:i+1] == ["("]:
+            i += 1
+        if body[i:i+2] == ["[", "]"]:
+            i += 2
+            while body[i:i+1] == [")"]:
+                i += 1
+            # An empty list can also be the left operand of a nonempty append.
+            return body[i:i+1] == ["++"] and body[i+1:i+3] != ["[", "]"], has_legacy
+        return bool(body[i:]), has_legacy
+
+    def fields(self, block: Block, seen: frozenset[str] = frozenset()) -> tuple[bool, bool]:
+        """Whether the constructor sets nonempty conditions and has a legacy locator."""
+        if block.name in seen:
+            return False, False
+        body = self.constructor(list(tokens(block.text)), block.name) or []
+        has_conditions, has_legacy = self.explicit_fields(body)
+        if has_conditions is not None and has_legacy:
+            return has_conditions, has_legacy
+
+        # Record updates can retain a registered parent's fields. Some written variants
+        # call a rule constructor with that parent as its first argument instead.
+        updates = [i+1 for i in range(len(body)-2) if body[i] == "{" and body[i+2] == "with"]
+        parent = next((p for i in updates if (p := self.resolve(body[i], block, self.rows))), None)
+        helper = None
+        if parent is None:
+            args = body[1:] if body[:1] == ["{"] else body
+            if len(args) >= 2:
+                parent = self.resolve(args[1], block, self.rows)
+                if parent is not None:
+                    helper = self.helper(args[0], block)
+                    # A reference in an unrelated expression is not inheritance.
+                    if helper is None:
+                        parent = None
+        seen = seen | {block.name}
+        if has_conditions is None and helper is not None:
+            helper_body = self.constructor(list(tokens(helper.text)), helper.name) or []
+            has_conditions, helper_legacy = self.explicit_fields(helper_body)
+            has_legacy |= helper_legacy
+        if has_conditions is None and parent is not None:
+            has_conditions, _ = self.fields(self.declaration(parent), seen)
+        return bool(has_conditions), has_legacy or parent is not None
+
+    def validate(self, row: list[str], ranges, findings: list[str]) -> None:
+        rid = row[0]
+        if not all(test == "written" and guard.strip() not in {"", "-"} and reason.strip() not in {"", "-"}
+                   for test, guard, _, _, reason in ranges):
+            raise ValueError(f"{RANGES_PATH.name}: invalid written conditions for {rid}: "
+                             "all rows must be written and give a condition and a reason")
+        if not any(note.startswith(("strengthened:", "corrected:", "result:")) for note in findings):
+            raise ValueError(f"{RANGES_PATH.name}: invalid written conditions for {rid}: missing variant finding")
+        has_conditions, has_legacy = self.fields(self.declaration(row[4]))
+        if not has_conditions or not has_legacy:
+            missing = "nonempty conditions" if not has_conditions else "legacyId or registered parent"
+            raise ValueError(f"{RANGES_PATH.name}: invalid written conditions for {rid}: missing {missing}")
+
 def legacy_id(row: list[str], text: str) -> str:
     """The legacyId in the text of a statement; `s!"{name}:2"` has the string `name` of a file of the section."""
     legacy = re.search(r'legacyId := some (?:s!)?"([^"]*)"', text)[1]
@@ -66,7 +203,7 @@ def with_heads(files: dict, path: pathlib.Path, name: str) -> None:
 def ranged_files(files: dict, layout: list[list[str]]) -> None:
     """Add to `files` the statements and notes that data/condition-ranges.tsv changes."""
     rows = {c[0]: c for c in layout}
-    declarations = {c[4].rsplit(".", 1)[-1] for c in layout}
+    written = WrittenRules(rows)
     list_idx = load_tsv_index(ROOT / "data" / "rubi-rules.tsv")
     rel_idx = load_tsv_index(ROOT / "data" / "rubi-release-rules.tsv")
     notes = rule_notes.read()
@@ -76,17 +213,10 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
     for i, rs in range_data.RANGES.items():
         if i not in rows:
             raise ValueError(f"{RANGES_PATH.name}: no such rule: {i}")
-        path, text, old = stated_rule(rows[i])
         if any(r[0] == "written" for r in rs):
-            # Written variant guards belong to the Lean statement, not the release
-            # translator. A record update can inherit its registered parent’s legacy ID.
-            parent = re.search(r" :=\s*\{ ?([\w.]+) with\b", text)
-            inherits = parent and parent[1].rsplit(".", 1)[-1] in declarations
-            if (not any(x.startswith("strengthened:") for x in notes.get(i, []))
-                    or not all(r[0] == "written" and r[1] != "-" and r[4] for r in rs)
-                    or old == "[]" or ("legacyId" not in text and not inherits)):
-                raise ValueError(f"{RANGES_PATH.name}: invalid written conditions for {i}")
+            written.validate(rows[i], rs, notes.get(i, []))
             continue
+        path, text, old = stated_rule(rows[i])
         main = text if "legacyId" in text else stated_rule(rows[i.removesuffix("Nondegenerate")])[1]
         legacy = legacy_id(rows[i], main)
         where, n = legacy.split(":", 1)[1].rsplit(":", 1)

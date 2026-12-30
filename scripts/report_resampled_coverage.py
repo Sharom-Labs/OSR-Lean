@@ -12,6 +12,8 @@ import sqlite3
 ORIGINAL = 'covered by the original'
 NOT_FOUND = 'nothing found outside'
 UNKNOWN = 'cant be evaluated'
+NUMERICAL_LEAD = 'numerical lead outside'
+EMPTY_REAL = 'no admissible real parameters'
 COUNT = re.compile(r'(\d+) sample\(s\) covered by at least one proved variant')
 
 
@@ -24,7 +26,7 @@ def blockers(result):
     if not result:
         return 'Condition-directed pass not recorded for this row.'
     observed = ', '.join(f'{k}: {n}' for k, n in sorted(result['observed'].items())) or 'no trials completed'
-    common = sorted(result['blocked'].items(), key=lambda p: (-p[1], p[0]))[:3]
+    common = sorted(((k, n) for k, n in result['blocked'].items() if k), key=lambda p: (-p[1], p[0]))[:3]
     detail = '; '.join(f'{message} ({n})' for message, n in common)
     trail = ', '.join(f'{phase}: {status} (cursor {start}–{end})'
                       for phase, status, start, end in result['passes'])
@@ -46,6 +48,33 @@ def candidates(row, result):
         yield dict(base, source='directed scan', qualification=qualification, **lead)
 
 
+def replay_reason(review):
+    verdict = review.get('replay_120')
+    if verdict is None:
+        return '120-digit replay not recorded'
+    detail = review['replay_detail']
+    if verdict == 'outside' and isinstance(detail, dict):
+        checks = []
+        for variant, failures in detail.get('failed_exported_tests', {}).items():
+            if failures:
+                diagnostic = json.dumps(failures[0], separators=(',', ':'))
+                checks.append(f'{variant}: {diagnostic}')
+        if checks:
+            return '120-digit replay outside the certified union; failing export tests: ' + '; '.join(checks)
+    return f'120-digit replay: {verdict}; {detail}'
+
+
+def evaluated_outside(review):
+    """Require a reproducible exclusion for every certified variant, not merely a failed match."""
+    detail = review.get('replay_detail')
+    if review.get('replay_120') != 'outside' or not isinstance(detail, dict):
+        return False
+    failed = detail.get('failed_exported_tests', {})
+    return bool(failed) and set(detail.get('excluded', ())) == failed.keys() and all(
+        guards and all(isinstance(g, dict) and g.get('false guard') for g in guards)
+        for guards in failed.values())
+
+
 def revised(row, result, reviews=None):
     row = dict(row)
     old = baseline_count(row)
@@ -58,30 +87,54 @@ def revised(row, result, reviews=None):
         row.update(verdict=ORIGINAL, witness='', reason='Certified original: ' + result['original'])
         return row
     why = blockers(result)
-    open_leads, covered = [], set()
+    open_leads, replay_reasons, covered, rejected = [], [], set(), []
+    evaluated = 0
     for lead in candidates(row, result):
         review = (reviews or {}).get(lead_key(lead), {})
         if review.get('replay_120') == 'covered':
             covered.add(review['replay_detail'])
+        elif review.get('replay_120') == 'rejected lead':
+            rejected.append(review['replay_detail'])
         else:
             open_leads.append(lead)
+            replay_reasons.append(replay_reason(review))
+            evaluated += evaluated_outside(review)
+    if rejected and result:
+        # The scan deduplicates outside samples by their exclusion tests.
+        # A rejected representative does not justify counting other samples
+        # with that signature. Keep covered trials and validated witnesses.
+        new = min(new, result['covered'] + evaluated)
+        row['comparable samples'] = max(old, new)
     if open_leads:
         first = open_leads[0]
         witness = first.get('evidence') or json.dumps(first['sample'], separators=(',', ':'))
-        row.update(verdict=UNKNOWN, witness=witness,
-                   reason=f'{len(open_leads)} candidate(s) still require a disposition. {why}')
+        verified = evaluated == len(open_leads)
+        row.update(verdict=NUMERICAL_LEAD if verified else UNKNOWN, witness=witness,
+                   reason=(f'{evaluated} numerical lead(s) outside the certified union; not a proof of a gap. '
+                           if verified else f'{len(open_leads) - evaluated} candidate(s) lack a comparable replay. ')
+                          + f'{why}. ' + ' | '.join(dict.fromkeys(replay_reasons)))
         if any(a.get('qualification') for a in open_leads):
             row['reason'] += ' Rubi may not use the rule at a candidate with an omitted selector.'
     elif row['comparable samples'] or covered:
+        previous_reason = row['reason']
         row.update(verdict=NOT_FOUND, witness='')
         row['comparable samples'] = max(row['comparable samples'], int(bool(covered)))
         row['reason'] = (f'Finite numerical search, not a proof. Directed scan: {why}. '
                          f'Previous pool: {old} comparable; directed pool: {new} comparable.')
+        if result is None and previous_reason:
+            row['reason'] += f' Previous audit: {previous_reason}'
         if covered:
             row['reason'] += ' The replayed candidates are covered by: ' + ', '.join(sorted(covered)) + '.'
             row['proved variants'] = ', '.join(dict.fromkeys(filter(None, [row['proved variants'], *sorted(covered)])))
+    elif result and result['status'] == 'empty real chart':
+        row.update(verdict=EMPTY_REAL, reason=json.dumps(result['empty_certificate'], separators=(',', ':')))
     elif result:
         row.update(verdict=UNKNOWN, reason=f'{why}. Previous audit: {row["reason"]}')
+    if rejected:
+        points = ', '.join(str(r['x']) for r in rejected)
+        row['reason'] += (f' Discarded {len(rejected)} candidate(s): directional derivative checks on the '
+                          f'written chart fail at 120 digits at x = {points}.')
+
     if row['verdict'] == NOT_FOUND and row['comparable samples'] < 20:
         row['reason'] += (f' Fewer than 20 comparable samples ({row["comparable samples"]}); '
                           f'directed pass evidence: {why}.')

@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules042To043AndUnreleasedRules042To043
 public import OSR.Toolkit.ComposedReductionSlopes
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 
 @[expose] public section
@@ -38,6 +39,21 @@ theorem rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsOnCompose
   · intro ρ
     simp [rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart, rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByParts, sharedResult, evalWithPowers, DefinedWithPowers, mul_assoc]
 
+theorem rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart_holds_complex :
+    rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE => ?_⟩
+  apply holds_shared_on_slopes (PowerDerivativeLaws.complexWithHeads E)
+    (derivativeHeadHasItsMeaning_complex (by simp [rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart.heads]) hE)
+    (reads_rewrites_complex (by simp [rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart.heads]) hE)
+    List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self) (by decide) (by decide)
+  · intro B hB
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hB
+    rcases hB with rfl | rfl | rfl | rfl | rfl <;> decide
+  · intro ρ
+    simp [rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart, rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByParts, sharedResult, evalWithPowers, DefinedWithPowers, mul_assoc]
+
 /-- Apply integration by parts on the local chart of the displayed composed factor. -/
 def rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart : CalculusRule :=
   { rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByParts with
@@ -57,6 +73,21 @@ theorem rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsOnCompose
   apply holds_shared_on_slopes (PowerDerivativeLaws.realWithHeads E)
     (derivativeHeadHasItsMeaning_real (by simp [rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart.heads]) hE)
     (reads_rewrites_real (by simp [rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart.heads]) hE)
+    List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self) (by decide) (by decide)
+  · intro B hB
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hB
+    rcases hB with rfl | rfl | rfl | rfl | rfl <;> decide
+  · intro ρ
+    exact ⟨Iff.rfl, rfl⟩
+
+theorem rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart_holds_complex :
+    rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE => ?_⟩
+  apply holds_shared_on_slopes (PowerDerivativeLaws.complexWithHeads E)
+    (derivativeHeadHasItsMeaning_complex (by simp [rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart.heads]) hE)
+    (reads_rewrites_complex (by simp [rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart.heads]) hE)
     List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self) (by decide) (by decide)
   · intro B hB
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hB
@@ -90,6 +121,21 @@ theorem rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPart
   · intro ρ
     exact ⟨Iff.rfl, rfl⟩
 
+theorem rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart_holds_complex :
+    rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE => ?_⟩
+  apply holds_shared_on_slopes (PowerDerivativeLaws.complexWithHeads E)
+    (derivativeHeadHasItsMeaning_complex (by simp [rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart.heads]) hE)
+    (reads_rewrites_complex (by simp [rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsOnComposedChart.heads]) hE)
+    List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self) (by decide) (by decide)
+  · intro B hB
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hB
+    rcases hB with rfl | rfl | rfl | rfl | rfl <;> decide
+  · intro ρ
+    exact ⟨Iff.rfl, rfl⟩
+
 /-- Apply integration by parts on the local chart of the displayed composed factor. -/
 def rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart : CalculusRule :=
   { rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByParts with
@@ -109,6 +155,21 @@ theorem rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPart
   apply holds_shared_on_slopes (PowerDerivativeLaws.realWithHeads E)
     (derivativeHeadHasItsMeaning_real (by simp [rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart.heads]) hE)
     (reads_rewrites_real (by simp [rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart.heads]) hE)
+    List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self) (by decide) (by decide)
+  · intro B hB
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hB
+    rcases hB with rfl | rfl | rfl | rfl | rfl <;> decide
+  · intro ρ
+    exact ⟨Iff.rfl, rfl⟩
+
+theorem rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart_holds_complex :
+    rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE => ?_⟩
+  apply holds_shared_on_slopes (PowerDerivativeLaws.complexWithHeads E)
+    (derivativeHeadHasItsMeaning_complex (by simp [rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart.heads]) hE)
+    (reads_rewrites_complex (by simp [rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsOnComposedChart.heads]) hE)
     List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self) (by decide) (by decide)
   · intro B hB
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hB

@@ -1,18 +1,12 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.LiteralPowers
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Registry
-public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules003To079AndUnreleasedRules076To079
-public import OSR.Toolkit.LawsWithHeads
+public import OSR.Rubi.Chapter05.Section05_03_07.ProofsInverseTangentLogProductsAtADiscontinuousArgument -- shake: keep
+public import OSR.Rubi.Chapter05.Section05_03_07.ProofsInverseTrigAtADiscontinuousArgument -- shake: keep
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionDerivative
-public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.LiteralPowers
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.ReductionFormula

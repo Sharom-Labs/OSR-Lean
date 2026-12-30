@@ -1,9 +1,11 @@
 """Numerical comparison may ignore rule-selection tests, never arithmetic tests."""
 from rubi_reading.context import TESTS, VALUES
+from rule_coverage_programs import binary_log_chart, conditional_divisions, equal_function_roles, finite_program
 from rubi_shapes import MATCH_TESTS, SHAPES, heads, rewrite, walk
 from rubi_state.boolean_tests import is_heuristic
 from rubi_state.lean_terms import ff
 from rubi_state.symbols import FORM_TESTS, GUARDS, INTEGRABILITY, OPTIONS
+from rubi_state.terms import subst_term
 from status_inventory import parse_full_form
 
 
@@ -24,7 +26,10 @@ def relax(t, omitted, extra, neg=False):
             return [head, *arms]
         known = isinstance(head, str) and head in TESTS | FORM_TESTS | GUARDS | INTEGRABILITY | MATCH_TESTS | extra
         option = head == 'TrueQ' and len(args) == 1 and isinstance(args[0], str) and args[0] in OPTIONS
-        if known or option or is_heuristic(t):
+        # A negative independence test only asks that Rubi avoid an earlier
+        # branch: the point evaluator still treats the wildcard as a function.
+        moving = neg and head == 'FreeQ' and len(args) == 2 and all(isinstance(a, str) for a in args)
+        if known or option or moving or is_heuristic(t):
             omitted.append(['Not', t] if neg else t)
             return 'True'
     return ['Not', t] if neg else t
@@ -100,20 +105,55 @@ def inert_sine_chart(pattern, conditions, result):
     return rewrite(pattern, specialize), rewrite(['List', *remaining], specialize), rewrite(rewrite(result, specialize), activate)
 
 
-def numerical_inputs(src):
-    """Read the same pattern and RHS, peeling only inert Identity wrappers."""
+def numerical_inputs(src, *, program_charts=False):
+    """Read the printed expression, optionally on exact fibres of helpers."""
     omitted = []
     p, tests, result = inert_sine_chart(*(parse_full_form(v) for v in src))
     # FunctionOfQ is structural when a substitution depends on the
     # decomposition it finds. Otherwise this test only chooses a rule.
     extra = {'FunctionOfQ', 'FunctionOfExponentialQ'} if not heads(result) & {
         'SubstFor', 'FunctionOfTrig', 'FunctionOfExponential'} else set()
-    c = relax(tests, omitted, extra)
+    if isinstance(tests, list) and tests[0] == 'List':
+        # For a PiecewiseLinearQ formula the concrete affine chart covers
+        # the calculation on one piece, not Rubi's selection of that piece.
+        piecewise = {(v, c[-1]) for c in tests[1:] if isinstance(c, list) and
+                     c[0] == 'PiecewiseLinearQ' and isinstance(c[-1], str)
+                     for v in c[1:-1] if isinstance(v, str)}
+        kept = ['List']
+        for c in tests[1:]:
+            if (isinstance(c, list) and c[:1] == ['Not'] and len(c) == 2 and
+                    isinstance(c[1], list) and c[1][:1] == ['LinearQ'] and len(c[1]) == 3 and
+                    all(isinstance(v, str) for v in c[1][1:]) and tuple(c[1][1:]) in piecewise):
+                omitted.append(c)
+            else:
+                kept.append(c)
+        tests = kept
+    x = p[2].split('_')[0] if isinstance(p, list) and len(p) == 3 and isinstance(p[2], str) else None
     chart = []
+    if program_charts and x is not None:
+        result, chart = finite_program(result, x)
+        result, guessed_recognizers = conditional_divisions(result, x)
+        omitted.extend(guessed_recognizers)
+        if guessed_recognizers:
+            p, tests, result = equal_function_roles(p, tests, result, x)
+        if isinstance(tests, list) and tests[:1] == ['List']:
+            tests = ['List', *map(binary_log_chart, tests[1:])]
+    c = relax(tests, omitted, extra)
 
     def embedded(t):
         if not isinstance(t, list):
             return t
+        if x is not None and t[0] == 'With' and len(t) == 3 and isinstance(t[1], list) and t[1][:1] == ['List']:
+            locals0 = t[1][1:]
+            if (locals0 and all(isinstance(a, list) and a[:1] == ['Set'] and len(a) == 3 and
+                               isinstance(a[1], str) and positive_trig_factors(a[2], x)
+                               for a in locals0) and not heads(t[2]) & {'With', 'Module', 'Block', 'Sum'}):
+                # These are scalar-free trig expressions, not shared integral
+                # values. Expose their functions to the FreeFactors chart.
+                return rewrite(subst_term(t[2], {a[1]: a[2] for a in locals0}), embedded)
+        if t[0] == 'ActivateTrig' and len(t) == 2 and isinstance(t[1], str):
+            # All concrete wildcard functions in this scanner are active.
+            return t[1]
         if t[0] in ('FreeFactors', 'NonfreeFactors') and len(t) == 3 and isinstance(t[2], str):
             if guards := positive_trig_factors(t[1], t[2]):
                 chart.extend(g for g in guards if g not in chart)
