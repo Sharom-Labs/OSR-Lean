@@ -10,6 +10,7 @@ import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionRule
+import OSR.Rubi.Chapter03.Section03_05.RefutationsOfLogarithmResidualsAtJumps -- shake: keep (export discovers these refutations here)
 
 @[expose] public section
 noncomputable section
