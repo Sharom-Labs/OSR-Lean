@@ -77,6 +77,8 @@ private theorem rule002_regular_witness (E : HeadInterpretation ℝ) :
     have hL : 0 < 1 + t := by linarith
     read_scale [rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrinted, atWrittenConditions, releaseLinearWeight, rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewriting, ht, hQ, hL] at ⊢
 
+/-- At `x = 1`, take `a = c = d = 0`, `b = 1`, `p = -3/2`, and `q = 1/2`.
+The source is defined nearby, but the written prefactor divides by a power of the zero second quadratic. -/
 theorem rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrinted_not_holds_real :
     ¬ rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrinted.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrinted.heads .real := by
   intro h

@@ -78,6 +78,8 @@ private theorem rule002_regular_witness (E : HeadInterpretation ℝ) (hE : E.Adm
       h1.eventually (lt_mem_nhds (show (0 : ℝ) < _ by norm_num))] with t ht hQ
     read_scale [rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingAsPrinted, atWrittenConditions, rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting, ht, hQ] at ⊢
 
+/-- At `x = 1`, take `a = c = d = 0`, `b = 1`, `p = -3/2`, and `q = 1/2`.
+The source is defined nearby, but the written prefactor divides by a power of the zero second quadratic. -/
 theorem rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingAsPrinted_not_holds_real :
     ¬ rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingAsPrinted.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingAsPrinted.heads .real := by
   intro h
