@@ -7415,6 +7415,9 @@
 =0a2757ac31	strengthened: On the nonzero-discriminant chart, the written tests imply the denominator and polynomial conditions of the ordinary reduction. The source and printed result are unchanged.
 =b550357670	corrected: On the repeated-root chart, use the quadratic slope divided by the original square root as a locally constant coefficient. The residual is rational and no extra point is excluded.
 =20f869c76a	corrected: At a repeated root, raise the quadratic order using the nonvanishing slope and differentiate the affine weight in the residual.
+=044a565ddd	corrected: Factor the common magnitude of the variable, retaining both affine powers and the original weight.
+=84b54f7781	corrected: The source forces a positive scale on the proportional chart; its power replaces the integer-part coefficient.
+=81e947b722	refutation: Both constant terms can be zero even when both quadratic powers are defined on a neighborhood. The negative integer part makes the written prefactor undefined.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26695,3 +26698,18 @@ integration.rubi01_02_01_03Rule044TwoLinearsTimesQuadraticPowerReductionAsPrinte
 integration.rubi01_02_01_03Rule047LinearPowerTimesLinearTimesQuadraticPowerReductionAsPrintedByRaisingOrderAtRepeatedRoot	=20f869c76a
 integration.rubi01_02_01_03Rule053LinearPowerTimesLinearTimesQuadraticPowerReductionAsPrintedByRaisingOrderAtRepeatedRoot	=20f869c76a
 integration.rubi01_02_01_02Rule066LinearOverQuadraticToThreeHalvesClosedFormAsPrintedByCenteringNumerator	corrected: At a repeated root, center the numerator of the primitive without changing the original denominator power.
+integration.rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrinted	=81e947b722
+integration.rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrintedByFactoringVariable	=044a565ddd
+integration.rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrintedByMergingProportionalPowers	=84b54f7781
+integration.rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrinted	=81e947b722
+integration.rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrintedByFactoringVariable	=044a565ddd
+integration.rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrintedByMergingProportionalPowers	=84b54f7781
+integration.rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingAsPrinted	=81e947b722
+integration.rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingAsPrintedByFactoringVariable	=044a565ddd
+integration.rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingAsPrintedByMergingProportionalPowers	=84b54f7781
+integration.rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingAsPrinted	=81e947b722
+integration.rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingAsPrintedByFactoringVariable	=044a565ddd
+integration.rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingAsPrintedByMergingProportionalPowers	=84b54f7781
+integration.rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingAsPrinted	=81e947b722
+integration.rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingAsPrintedByFactoringVariable	=044a565ddd
+integration.rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingAsPrintedByMergingProportionalPowers	=84b54f7781
