@@ -11471,3 +11471,4 @@ integration.rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithRecip
 integration.rubi08_07Rule005LinearPowerTimesZetaReductionAtZeroOrder	written	EqQ[s, 0]; NeQ[d, 0]; NeQ[Add[m, 1], 0]	-	-	The case uses the same integrand as the printed rule.
 integration.rubi08_07Rule005LinearPowerTimesZetaReductionOffZeroOrder	written	NeQ[s, 1]; NeQ[s, 2]; LtQ[m, -1]; NeQ[d, 0]; NeQ[s, 0]	-	-	The case uses the same integrand as the printed rule.
 integration.rubi08_07Rule005LinearPowerTimesZetaReductionAtZeroSlope	written	EqQ[d, 0]	-	-	The case uses the same integrand as the printed rule.
+integration.rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAtZeroFrequency	written	EqQ[a, 0]; EqQ[d, 0]	-	-	The printed relation ac=d yields this case when the frequency a is zero. The original source denominator is then constant and must be defined.

@@ -1,10 +1,11 @@
 module
 
-public import OSR.Calculus
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules080To100WithSquareOfSumOfSinOrCosAndX
 public import OSR.Toolkit.MiscellaneousTrigonometric
 import Mathlib.Tactic.Linter.Style
-import OSR.FractionalPower.Semantics
+import OSR.FractionalPower.LiteralPowers
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.SymbolicDerivative.ComplexLaws
 import OSR.SymbolicDerivative.OneIntegral
@@ -207,6 +208,42 @@ theorem rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReduction_not_holds_c
     simp [rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReduction, Defined, eval, FieldInterpretation.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_neg_one]
     simpa [neg_mul] using hw
   · simp [rubi04_07_09Rule080XSquaredOverSquareOfSumOfSinAndXReduction, Defined, eval, FieldInterpretation.complex, Toolkit.intValue_zero, Toolkit.intValue_one, Toolkit.intValue_two, Toolkit.intValue_neg_one, Complex.sin_pi]
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+
+private theorem lift_corrected (K : PowerDerivativeLaws I P) (h : AntiderivativeHoldsUnderConditions I "x"
+    rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected.conditions rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected.body rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected.result) :
+    AntiderivativeHoldsForAllExponents I P "x" rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected.conditions rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected.body rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected.result := by
+  let q := rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected
+  have b (ρ : String → 𝕜) := evalWithPowers_eq_and_definedWithPowers_iff_of_hasOnlyIntegerLiteralExponents K ρ
+    (e := q.body) (by decide)
+  have g (ρ : String → 𝕜) := evalWithPowers_eq_and_definedWithPowers_iff_of_hasOnlyIntegerLiteralExponents K ρ
+    (e := q.result) (by decide)
+  intro env hc t hF
+  have hs : ∀ c ∈ q.conditions, c.Holds I env := by
+    intro c hm
+    have hh := hc c hm
+    simp only [q, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrectedTemplate, List.mem_cons, List.not_mem_nil, or_false] at hm
+    rcases hm with rfl | rfl <;>
+      simpa [ConditionHoldsWithPowers, Condition.Holds, evalWithPowers, DefinedWithPowers, eval, Defined,
+        K.pow_two, (I.toInt?_eq _ _).2 (show (2 : 𝕜) = ((2 : ℤ) : 𝕜) by norm_num)] using hh
+  have hh := h env hs t (hF.mono fun v hv => (b _).2.1.mp hv)
+  exact ⟨hh.1.mono (fun v hv => (g _).2.1.mpr hv), by
+    rw [(b _).1.1]
+    exact hh.2.congr_of_eventuallyEq (.of_forall fun v => (g _).1.1)⟩
+
+
+theorem rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected_holds_real : rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected.HoldsForAllExponents .real :=
+  lift_corrected PowerDerivativeLaws.real rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected_holds_real_integer_exponents
+
+theorem rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected_holds_complex : rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected.HoldsForAllExponents .complex :=
+  .of_off_all_cuts (by decide) (lift_corrected PowerDerivativeLaws.complex rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected_holds_complex_integer_exponents)
 
 end
 
