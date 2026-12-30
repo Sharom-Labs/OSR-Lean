@@ -1,6 +1,8 @@
 module
 
 public import OSR.RubiExtension.Chapter04.Section04_07.PairedPowerRecurrences
+import Mathlib.Data.Nat.Choose.Sum -- shake: keep (`add_pow`)
+import Mathlib.Tactic.Ring -- shake: keep (`ring`)
 
 @[expose] public section
 
@@ -18,7 +20,7 @@ variable {K : Type} [NontriviallyNormedField K]
 
 /-- Both orders of the other angle are nonnegative, so addition and finite
 binomial expansion remove that angle. The anchor orders may be any integers. -/
-theorem AnglePair.expandNumerator (P : AnglePair K) (δ z : K) (p q : ℕ) (m n : ℤ)
+theorem AnglePair.expand_numerator (P : AnglePair K) (δ z : K) (p q : ℕ) (m n : ℤ)
     (hm : PowerRegular (P.S z) m) (hn : PowerRegular (P.C z) n) :
     P.S (δ+z)^p * P.C (δ+z)^q * P.pairedPower m n z =
       ∑ i ∈ range (p+1), ∑ j ∈ range (q+1),

@@ -13,7 +13,7 @@ open OSR OSR.Calculus Filter Topology
 
 /-- At any orders for which the powers are defined, proportional sines combine.
 The factor is the cosine of the phase difference, not an assumed sign. -/
-theorem AnglePair.alignedSines {K : Type} [Field K] (P : AnglePair K) (a b c x : K)
+theorem AnglePair.aligned_sines {K : Type} [Field K] (P : AnglePair K) (a b c x : K)
     (m n : ℤ) (hδ : P.S (a-c) = 0)
     (hm : m < 0 → P.S (a+b*x) ≠ 0) (hn : n < 0 → P.S (c+b*x) ≠ 0) :
     (m+n < 0 → P.S (c+b*x) ≠ 0) ∧
@@ -56,7 +56,7 @@ private theorem aligned_sines_holds {K : Type} [NontriviallyNormedField K] [Char
   have point (v : K) (hu : (I.ext.fnDefined "u" [v] ∧
       (m < 0 → P.S (env "a" + env "b" * v) ≠ 0)) ∧
       (n < 0 → P.S (env "c" + env "b" * v) ≠ 0)) :=
-    P.alignedSines (env "a") (env "b") (env "c") v m n hδ hu.1.2 hu.2
+    P.aligned_sines (env "a") (env "b") (env "c") v m n hδ hu.1.2 hu.2
   simp only [rubiExtension04_07AlignedSines, List.mem_cons, List.not_mem_nil, or_false, forall_eq,
     Defined, DefinedArguments, eval, evalArguments, Expr.args, Function.update_self,
     Function.update_of_ne (by decide : "a" ≠ "x"), Function.update_of_ne (by decide : "b" ≠ "x"),

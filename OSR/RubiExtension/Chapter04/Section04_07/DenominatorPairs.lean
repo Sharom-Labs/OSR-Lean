@@ -34,7 +34,7 @@ def AnglePair.determinant (P : AnglePair K) (f g : AngleBase) (δ : K) : K :=
 
 /-- A zero determinant makes the first base a nonzero constant times the second.
 For mixed complex hyperbolic bases this constant need not be a real sign. -/
-theorem AnglePair.proportionalBases (P : AnglePair K) (f g : AngleBase) (δ : K)
+theorem AnglePair.proportional_bases (P : AnglePair K) (f g : AngleBase) (δ : K)
     (h : P.determinant f g δ = 0) :
     ∃ c : K, c ≠ 0 ∧ ∀ z, P.base f (δ+z) = c * P.base g z := by
   cases f <;> cases g
@@ -74,7 +74,7 @@ theorem AnglePair.bezout (P : AnglePair K) (f g : AngleBase) (u v : K) :
 
 /-- With a nonzero determinant, the `r+s`-term split removes one denominator
 in every term, for all three pairings and in either ordering. -/
-theorem AnglePair.splitDenominators (P : AnglePair K) (f g : AngleBase) (u v : K) (r s : ℕ)
+theorem AnglePair.split_denominators (P : AnglePair K) (f g : AngleBase) (u v : K) (r s : ℕ)
     (hr : 0 < r) (hs : 0 < s) (hf : P.base f u ≠ 0) (hg : P.base g v ≠ 0)
     (hD : P.determinant f g (u-v) ≠ 0) :
     let D := P.determinant f g (u-v)
@@ -83,6 +83,6 @@ theorem AnglePair.splitDenominators (P : AnglePair K) (f g : AngleBase) (u v : K
     P.base f u ^ (-(r : ℤ)) * P.base g v ^ (-(s : ℤ)) =
       ∑ i ∈ Finset.range (n+1), (n.choose i : K) * (L/D) ^ (i : ℤ) * (M/D) ^ ((n : ℤ)-i) *
         P.base f u ^ ((i : ℤ)-r) * P.base g v ^ ((n : ℤ)-i-s) :=
-  splitTwoDenominators_sum _ _ _ _ _ r s hr hs hf hg hD (P.bezout f g u v)
+  split_two_denominators_sum _ _ _ _ _ r s hr hs hf hg hD (P.bezout f g u v)
 
 end OSR.RubiExtension

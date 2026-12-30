@@ -23,7 +23,7 @@ variable {K : Type*} [Field K]
 /-- There are exactly `r+s` indexed residuals (before dropping zeros or combining terms).
 The first sum has only the `A` pole, and the second only the `B` pole.
 Only `A`, `B` and `D` must be nonzero; in particular `L` and `M` may vanish. -/
-theorem splitTwoDenominators (A B L M D : K) (r s : ℕ)
+theorem split_two_denominators (A B L M D : K) (r s : ℕ)
     (hr : 0 < r) (hs : 0 < s) (ha : A ≠ 0) (hb : B ≠ 0) (hd : D ≠ 0)
     (h : A * L + B * M = D) :
     let n := r + s - 1
@@ -62,7 +62,7 @@ theorem splitTwoDenominators (A B L M D : K) (r s : ℕ)
 
 /-- One sum with the same `r+s` terms. If `i < r` then `n-i-s ≥ 0`;
 otherwise `i-r ≥ 0`. Neither half introduces a new pole. -/
-theorem splitTwoDenominators_sum (A B L M D : K) (r s : ℕ)
+theorem split_two_denominators_sum (A B L M D : K) (r s : ℕ)
     (hr : 0 < r) (hs : 0 < s) (ha : A ≠ 0) (hb : B ≠ 0) (hd : D ≠ 0)
     (h : A * L + B * M = D) :
     let n := r + s - 1
@@ -72,7 +72,7 @@ theorem splitTwoDenominators_sum (A B L M D : K) (r s : ℕ)
   intro n
   have hn : n+1 = r+s := by dsimp [n]; omega
   rw [hn, ← sum_range_add_sum_Ico _ (show r ≤ r+s by omega)]
-  refine (splitTwoDenominators A B L M D r s hr hs ha hb hd h).trans (congrArg₂ (· + ·) ?_ ?_)
+  refine (split_two_denominators A B L M D r s hr hs ha hb hd h).trans (congrArg₂ (· + ·) ?_ ?_)
   · refine sum_congr rfl fun i hi => ?_
     have hi := mem_range.mp hi
     have e₁ : ((n-i : ℕ) : ℤ) = (n : ℤ)-i := by dsimp [n]; omega

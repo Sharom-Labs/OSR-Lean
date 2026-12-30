@@ -17,7 +17,7 @@ open Filter Topology
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]
 
 omit [CharZero K] in
-private theorem secOfSquareRoot (P : AnglePair K) (hS : ∀ x, HasDerivAt P.S (P.C x) x)
+private theorem sec_of_square_root (P : AnglePair K) (hS : ∀ x, HasDerivAt P.S (P.C x) x)
     (hC : ∀ x, HasDerivAt P.C (-P.k * P.S x) x) (hlog : HasLocalLog K)
     (l : K) (hl : l^2 = P.k) (hk : P.k ≠ 0) (x : K) (hx : P.C x ≠ 0) :
     LocalPrimitive (fun y => (P.C y)⁻¹) x := by
@@ -56,22 +56,22 @@ and the elementary terminal formulas. -/
 theorem AngleCalculus.integrate {P : AnglePair K} (A : AngleCalculus P) (m n : ℤ) (x : K)
     (hm : PowerRegular (P.S x) m) (hn : PowerRegular (P.C x) n) :
     LocalPrimitive (P.pairedPower m n) x :=
-  P.oneAngleReduction A.sinDeriv A.cosDeriv A.k_ne
-    (P.terminalPrimitive A.sinDeriv A.cosDeriv A.k_ne A.log A.secant) m n x hm hn
+  P.one_angle_reduction A.sinDeriv A.cosDeriv A.k_ne
+    (P.terminal_primitive A.sinDeriv A.cosDeriv A.k_ne A.log A.secant) m n x hm hn
 
 theorem circularReal_calculus : AngleCalculus circularReal := by
   have hC (x : ℝ) : HasDerivAt circularReal.C (-circularReal.k * circularReal.S x) x := by
     simpa [circularReal] using Real.hasDerivAt_cos x
   have hk : circularReal.k ≠ 0 := one_ne_zero
   exact ⟨Real.hasDerivAt_sin, hC, hk, hasLocalLog_real,
-    secOfSquareRoot circularReal Real.hasDerivAt_sin hC hasLocalLog_real 1 (one_pow 2) hk⟩
+    sec_of_square_root circularReal Real.hasDerivAt_sin hC hasLocalLog_real 1 (one_pow 2) hk⟩
 
 theorem circularComplex_calculus : AngleCalculus circularComplex := by
   have hC (x : ℂ) : HasDerivAt circularComplex.C (-circularComplex.k * circularComplex.S x) x := by
     simpa [circularComplex] using Complex.hasDerivAt_cos x
   have hk : circularComplex.k ≠ 0 := one_ne_zero
   exact ⟨Complex.hasDerivAt_sin, hC, hk, hasLocalLog_complex,
-    secOfSquareRoot circularComplex Complex.hasDerivAt_sin hC hasLocalLog_complex 1 (one_pow 2) hk⟩
+    sec_of_square_root circularComplex Complex.hasDerivAt_sin hC hasLocalLog_complex 1 (one_pow 2) hk⟩
 
 theorem hyperbolicReal_calculus : AngleCalculus hyperbolicReal := by
   refine ⟨Real.hasDerivAt_sinh, fun x => ?_, neg_ne_zero.mpr one_ne_zero, hasLocalLog_real, fun x _ => ?_⟩
@@ -87,6 +87,6 @@ theorem hyperbolicComplex_calculus : AngleCalculus hyperbolicComplex := by
     simpa [hyperbolicComplex] using Complex.hasDerivAt_cosh x
   have hk : hyperbolicComplex.k ≠ 0 := neg_ne_zero.mpr one_ne_zero
   exact ⟨Complex.hasDerivAt_sinh, hC, hk, hasLocalLog_complex,
-    secOfSquareRoot hyperbolicComplex Complex.hasDerivAt_sinh hC hasLocalLog_complex Complex.I Complex.I_sq hk⟩
+    sec_of_square_root hyperbolicComplex Complex.hasDerivAt_sinh hC hasLocalLog_complex Complex.I Complex.I_sq hk⟩
 
 end OSR.RubiExtension

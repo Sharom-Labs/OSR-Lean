@@ -38,7 +38,7 @@ variable [CharZero K] (P : AnglePair K) (hS : ∀ x, HasDerivAt P.S (P.C x) x)
 include hS hC
 
 /-- Differentiate `S^(m+1) C^(n+1)` and eliminate `C^2`. -/
-theorem AnglePair.pairedPower_sineStep (m n : ℤ) (x : K)
+theorem AnglePair.pairedPower_sine_step (m n : ℤ) (x : K)
     (hm : PowerRegular (P.S x) m) (hn : PowerRegular (P.C x) n) :
     HasDerivAt (P.pairedPower (m+1) (n+1))
       (((m : K)+1) * P.pairedPower m n x - P.k*((m : K)+(n : K)+2) * P.pairedPower (m+2) n x) x := by
@@ -59,11 +59,11 @@ theorem AnglePair.pairedPower_sineStep (m n : ℤ) (x : K)
     linear_combination -((m : K)+1)*A*B*hu
 
 /-- Differentiate the same product and eliminate `k*S^2`. -/
-theorem AnglePair.pairedPower_cosineStep (m n : ℤ) (x : K)
+theorem AnglePair.pairedPower_cosine_step (m n : ℤ) (x : K)
     (hm : PowerRegular (P.S x) m) (hn : PowerRegular (P.C x) n) :
     HasDerivAt (P.pairedPower (m+1) (n+1))
       (((m : K)+(n : K)+2) * P.pairedPower m (n+2) x - ((n : K)+1) * P.pairedPower m n x) x := by
-  convert P.pairedPower_sineStep hS hC m n x hm hn using 1
+  convert P.pairedPower_sine_step hS hC m n x hm hn using 1
   have h1 : P.S x ^ (m+2) = P.S x ^ m * P.S x ^ 2 := hm.add_nat 2
   have h2 : P.C x ^ (n+2) = P.C x ^ n * P.C x ^ 2 := hn.add_nat 2
   simp only [AnglePair.pairedPower, h1, h2]

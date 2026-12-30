@@ -21,25 +21,25 @@ private theorem affine_base_near (A : AngleCalculus P) (f : AngleBase) (a b x : 
     · exact continuous_iff_continuousAt.mpr fun y => (A.cosDeriv y).continuousAt
   exact (hd.continuousAt.comp (by fun_prop : ContinuousAt (fun y => a+b*y) x)).eventually_ne h
 
-private theorem oneDenominator (A : AngleCalculus P) (f g : AngleBase) (a b c x : K) (hb : b ≠ 0)
+private theorem one_denominator (A : AngleCalculus P) (f g : AngleBase) (a b c x : K) (hb : b ≠ 0)
     (m n : ℤ) (p q : ℕ) (hm : PowerRegular (P.base f (a+b*x)) m)
     (hn : PowerRegular (P.base g (c+b*x)) n) (h : 0 ≤ m ∨ 0 ≤ n) :
     LocalPrimitive (fun y => P.orderedPower f m p (a+b*y) * P.orderedPower g n q (c+b*y)) x := by
   rcases h with h | h
   · lift m to ℕ using h
-    exact A.integrateOrdered f g a b c x hb m p q n hn
+    exact A.integrate_ordered f g a b c x hb m p q n hn
   · lift n to ℕ using h
-    exact (A.integrateOrdered g f c b a x hb n q p m hm).congr
+    exact (A.integrate_ordered g f c b a x hb n q p m hm).congr
       (Eventually.of_forall fun _ => mul_comm _ _)
 
 /-- The zero-determinant chart uses a nonzero constant and the combined order.
 The old denominator's poles remain excluded by the hypotheses. -/
-theorem AngleCalculus.integrateProportional {P : AnglePair K} (A : AngleCalculus P)
+theorem AngleCalculus.integrate_proportional {P : AnglePair K} (A : AngleCalculus P)
     (f g : AngleBase) (a b c x : K) (hb : b ≠ 0) (m n : ℤ) (p q : ℕ)
     (hV : P.base g (c+b*x) ≠ 0) (hD : P.determinant f g (a-c) = 0) :
     LocalPrimitive (fun y => P.orderedPower f m p (a+b*y) * P.orderedPower g n q (c+b*y)) x := by
-  obtain ⟨k, -, hk⟩ := P.proportionalBases f g (a-c) hD
-  have h := (A.integrateOrdered f.other g a b c x hb p 0 q (m+n) (.inl hV)).const_mul (k^m)
+  obtain ⟨k, -, hk⟩ := P.proportional_bases f g (a-c) hD
+  have h := (A.integrate_ordered f.other g a b c x hb p 0 q (m+n) (.inl hV)).const_mul (k^m)
   refine h.congr ((affine_base_near A g c b x hV).mono fun y hy => ?_)
   have e : P.base f (a+b*y) = k * P.base g (c+b*y) := by
     simpa only [show a-c+(c+b*y) = a+b*y by ring] using hk (c+b*y)
@@ -70,7 +70,7 @@ private theorem right_coeff (f g : AngleBase) (u v : K) :
 
 /-- The nonzero-determinant chart introduces a closed sum of `r+s` terms,
 each in the one-denominator class. It does not recurse on two denominators. -/
-theorem AngleCalculus.integrateSplit {P : AnglePair K} (A : AngleCalculus P)
+theorem AngleCalculus.integrate_split {P : AnglePair K} (A : AngleCalculus P)
     (f g : AngleBase) (a b c x : K) (hb : b ≠ 0) (p q r s : ℕ) (hr : 0 < r) (hs : 0 < s)
     (hU : P.base f (a+b*x) ≠ 0) (hV : P.base g (c+b*x) ≠ 0) (hD : P.determinant f g (a-c) ≠ 0) :
     LocalPrimitive (fun y => P.orderedPower f (-(r : ℤ)) p (a+b*y) *
@@ -83,12 +83,12 @@ theorem AngleCalculus.integrateSplit {P : AnglePair K} (A : AngleCalculus P)
     apply LocalPrimitive.sum
     intro i _
     have horder : 0 ≤ (i : ℤ)-r ∨ 0 ≤ (N : ℤ)-i-s := by dsimp [N]; omega
-    exact (oneDenominator A f g a b c x hb _ _ _ _ (.inl hU) (.inl hV) horder).const_mul _
+    exact (one_denominator A f g a b c x hb _ _ _ _ (.inl hU) (.inl hV) horder).const_mul _
   refine hp.congr ((affine_base_near A f a b x hU).and (affine_base_near A g c b x hV) |>.mono fun y ⟨hu, hv⟩ => ?_)
   let u := a+b*y
   let v := c+b*y
   have e : u-v = a-c := by dsimp [u, v]; ring
-  have h := P.splitDenominators f g u v r s hr hs hu hv (by rwa [e])
+  have h := P.split_denominators f g u v r s hr hs hu hv (by rwa [e])
   simp only [e, left_coeff, right_coeff] at h
   change _ = ∑ i ∈ range (N+1), _ at h
   dsimp only [AnglePair.orderedPower]
@@ -111,23 +111,23 @@ theorem AngleCalculus.integrateSplit {P : AnglePair K} (A : AngleCalculus P)
 
 /-- Cover all ordered factors: dispatch one denominator first, then take the
 proportional or the nonproportional chart when both orders are negative. -/
-theorem AngleCalculus.integrateTwoOrdered {P : AnglePair K} (A : AngleCalculus P)
+theorem AngleCalculus.integrate_two_ordered {P : AnglePair K} (A : AngleCalculus P)
     (f g : AngleBase) (a b c x : K) (hb : b ≠ 0) (m n : ℤ) (p q : ℕ)
     (hm : PowerRegular (P.base f (a+b*x)) m) (hn : PowerRegular (P.base g (c+b*x)) n) :
     LocalPrimitive (fun y => P.orderedPower f m p (a+b*y) * P.orderedPower g n q (c+b*y)) x := by
   by_cases h : 0 ≤ m ∨ 0 ≤ n
-  · exact oneDenominator A f g a b c x hb m n p q hm hn h
+  · exact one_denominator A f g a b c x hb m n p q hm hn h
   have hnegm : m < 0 := lt_of_not_ge fun hz => h (.inl hz)
   have hnegn : n < 0 := lt_of_not_ge fun hz => h (.inr hz)
   have hU := hm.resolve_right (not_le.mpr hnegm)
   have hV := hn.resolve_right (not_le.mpr hnegn)
   by_cases hD : P.determinant f g (a-c) = 0
-  · exact A.integrateProportional f g a b c x hb m n p q hV hD
+  · exact A.integrate_proportional f g a b c x hb m n p q hV hD
   let r := (-m).toNat
   let s := (-n).toNat
   have er : -(r : ℤ) = m := by dsimp [r]; omega
   have es : -(s : ℤ) = n := by dsimp [s]; omega
   rw [← er, ← es]
-  exact A.integrateSplit f g a b c x hb p q r s (by dsimp [r]; omega) (by dsimp [s]; omega) hU hV hD
+  exact A.integrate_split f g a b c x hb p q r s (by dsimp [r]; omega) (by dsimp [s]; omega) hU hV hD
 
 end OSR.RubiExtension

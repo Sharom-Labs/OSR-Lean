@@ -67,7 +67,7 @@ private theorem split_sinecosinehyperbolic_holds {K : Type} [NontriviallyNormedF
     have sumEq : (∑ i ∈ Icc (0 : ℤ) w, F i) =
         I.ext.fn "u" [v] * P.S (α v) ^ m * P.C (β v) ^ n := by
       rw [Toolkit.sum_Icc_int, show ((w : ℤ)+1).toNat = w+1 by omega, ← er, ← es]
-      have e := splitTwoDenominators_sum (P.S (α v)) (P.C (β v)) (-P.S (β v)) (P.C (α v))
+      have e := split_two_denominators_sum (P.S (α v)) (P.C (β v)) (-P.S (β v)) (P.C (α v))
         (P.C δ) r s hr hs ha hb hδ (phase v)
       change _ = _ at e
       rw [mul_assoc, e, mul_sum]

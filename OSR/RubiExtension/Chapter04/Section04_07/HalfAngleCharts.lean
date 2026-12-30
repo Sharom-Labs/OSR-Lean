@@ -19,7 +19,7 @@ namespace OSR.RubiExtension
 variable {K : Type} [Field K] [CharZero K]
 
 /-- At any angle, at least one of the two chart divisors is nonzero. -/
-theorem halfAngleChart_exists (C : K) : ∃ ε : K, ε ^ 2 = 1 ∧ 1 + ε * C ≠ 0 := by
+theorem half_angle_chart_exists (C : K) : ∃ ε : K, ε ^ 2 = 1 ∧ 1 + ε * C ≠ 0 := by
   by_cases h : 1 + C = 0
   · refine ⟨-1, by simp, fun hn => ?_⟩
     have e : (2 : K) = 0 := by linear_combination h + hn
@@ -28,7 +28,7 @@ theorem halfAngleChart_exists (C : K) : ∃ ε : K, ε ^ 2 = 1 ∧ 1 + ε * C �
 
 /-- Rational values on either chart. The chart itself introduces no pole:
 `1 + k*t^2 = 2/(1+ε*C)`. -/
-theorem halfAngleValues (S C k ε : K) (hu : C^2 + k*S^2 = 1) (hε : ε^2 = 1)
+theorem half_angle_values (S C k ε : K) (hu : C^2 + k*S^2 = 1) (hε : ε^2 = 1)
     (hd : 1+ε*C ≠ 0) :
     let t := S/(1+ε*C)
     let Q := 1+k*t^2
@@ -62,7 +62,7 @@ open Filter Topology
 variable {F : Type} [NontriviallyNormedField F] [CharZero F]
 
 /-- The derivative of the chosen half-angle coordinate for an affine angle. -/
-theorem AnglePair.hasDerivAt_halfAngle (P : AnglePair F)
+theorem AnglePair.hasDerivAt_half_angle (P : AnglePair F)
     (hS : ∀ z, HasDerivAt P.S (P.C z) z)
     (hC : ∀ z, HasDerivAt P.C (-P.k * P.S z) z)
     (a b x ε : F) (hε : ε^2 = 1) (hd : 1+ε*P.C (a+b*x) ≠ 0) :
@@ -73,7 +73,7 @@ theorem AnglePair.hasDerivAt_halfAngle (P : AnglePair F)
     simpa using ((hasDerivAt_id x).const_mul b).const_add a
   have h := ((hS (a+b*x)).comp x hlin).div
     ((((hC (a+b*x)).comp x hlin).const_mul ε).const_add 1) hd
-  obtain ⟨hQ, -, -, -⟩ := halfAngleValues _ _ P.k ε (P.unit (a+b*x)) hε hd
+  obtain ⟨hQ, -, -, -⟩ := half_angle_values _ _ P.k ε (P.unit (a+b*x)) hε hd
   rw [show (1+P.k*(t x)^2) = 2/(1+ε*P.C (a+b*x)) from hQ]
   convert h using 1
   · rfl
@@ -93,7 +93,7 @@ theorem AnglePair.hasDerivAt_halfAngle (P : AnglePair F)
 /-- The rational fallback changes variables on a neighborhood of the
 requested point. A zero of a positive power requires no extra exclusion;
 the chart denominator and the Jacobian are nonzero at the source point. -/
-theorem AnglePair.halfAngleResidual (P : AnglePair F)
+theorem AnglePair.half_angle_residual (P : AnglePair F)
     (hS : ∀ z, HasDerivAt P.S (P.C z) z)
     (hC : ∀ z, HasDerivAt P.C (-P.k * P.S z) z)
     (a b x ε : F) (hb : b ≠ 0) (hε : ε^2 = 1) (hd : 1+ε*P.C (a+b*x) ≠ 0) (m n : ℤ) :
@@ -108,10 +108,10 @@ theorem AnglePair.halfAngleResidual (P : AnglePair F)
     simpa using ((hasDerivAt_id x).const_mul b).const_add a
   have hc := (((hC (a+b*x)).comp x lin).const_mul ε).const_add 1
   filter_upwards [hc.continuousAt.eventually_ne hd] with y hy
-  obtain ⟨_, hq, hs, hcos⟩ := halfAngleValues _ _ P.k ε (P.unit (a+b*y)) hε hy
+  obtain ⟨_, hq, hs, hcos⟩ := half_angle_values _ _ P.k ε (P.unit (a+b*y)) hε hy
   have he : ε ≠ 0 := fun h => by simp [h] at hε
   have hj : jac (t y) ≠ 0 := div_ne_zero (mul_ne_zero (mul_ne_zero he hb) hq) two_ne_zero
-  refine ⟨P.hasDerivAt_halfAngle hS hC a b y ε hε hy, hj, ?_⟩
+  refine ⟨P.hasDerivAt_half_angle hS hC a b y ε hε hy, hj, ?_⟩
   change (2*(t y)/Q (t y))^m * (ε*(1-P.k*(t y)^2)/Q (t y))^n / jac (t y) * jac (t y) = _
   rw [div_mul_cancel₀ _ hj, ← hs, ← hcos]
 

@@ -2,7 +2,7 @@
    have had their turn. This is not an Int downvalue. It returns the source
    unchanged when its two-head affine match fails. Reductions are valid on
    the original source domain; preparation does not fill canceled poles.
-   Lean: AnglePair.head_normal_form, AnglePair.reflect, AngleCalculus.twoAngles. *)
+   Lean: AnglePair.head_normal_form, AnglePair.reflect, AngleCalculus.two_angles. *)
 
 TwoAngleIntegerNormalForm[expr_, x_Symbol] := Module[
   {items, powers, heads, angles, slopes, constants, circular, odd, orders,

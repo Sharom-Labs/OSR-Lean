@@ -12,7 +12,7 @@ or `Sinh,Cosh`, and `κ` is respectively `1` or `−1`.
 | `Sin,Cos` | `(π/2,0,0)`, derivative `1` | `(π/6,0,0)`, derivative `2` |
 | `Sinh,Sinh` | `(0,0,1)`, derivative `1/sinh(1)^2` | `(1,0,1)`, derivative `1/(sinh(2)sinh(1))` |
 | `Cosh,Cosh` | `(0,0,1)`, derivative `1/cosh(1)^2` | `(1,0,0)`, derivative `1/cosh(1)` |
-| `Sinh,Cosh` | Not a Rubi rule: `cosh(a−c)=0` has no real solution. The complex proportional chart is proved by `AnglePair.proportionalBases`; e.g. `a=iπ/2,c=x=0` has `sinh(a)=i`. | `(1,0,0)`, derivative `1/sinh(1)` |
+| `Sinh,Cosh` | Not a Rubi rule: `cosh(a−c)=0` has no real solution. The complex proportional chart is proved by `AnglePair.proportional_bases`; e.g. `a=iπ/2,c=x=0` has `sinh(a)=i`. | `(1,0,0)`, derivative `1/sinh(1)` |
 
 **A2 determinant:** Set `a−c=π/3` for the circular same-kind cases and
 choose `c+x=π/2` for sine or `0` for cosine. The source is `2`, versus
