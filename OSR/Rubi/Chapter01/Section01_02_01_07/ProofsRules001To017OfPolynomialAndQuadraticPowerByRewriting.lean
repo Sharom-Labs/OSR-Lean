@@ -8,6 +8,7 @@ import OSR.Toolkit.PolynomialCoefficients
 import OSR.Toolkit.PolynomialReduction
 import OSR.Toolkit.ShiftedPowerProducts
 import OSR.Toolkit.SubstitutionRule
+import OSR.Rubi.Chapter01.Section01_02_01_07.ProofsWrittenWeightedCofactors -- shake: keep (export discovers the original refutations and coverage here)
 
 @[expose] public section
 noncomputable section
