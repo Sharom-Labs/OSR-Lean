@@ -1,0 +1,20 @@
+# Proposed Rubi extensions
+
+These rules are not part of released Rubi. [`data/rubi-extension.tsv`](../data/rubi-extension.tsv)
+is the common ledger for the proposed `.m` rules, their placement, real and
+complex Lean proofs, termination, and verification. Run `python3
+scripts/check_rubi_extension.py` to check the ledger and statements. See
+[the record format](../rubi-extension/README.md) before adding a family.
+
+**Two affine angles.** Equal or opposite slopes and integer powers of circular
+or hyperbolic heads. The rules combine proportional bases, split two poles in a
+closed sum, and expand about the remaining angle. [Coverage and verification](../rubi-extension/two-angles/two-angle-verification.md).
+
+**Three binomials.** Pole-order reductions and elliptic terminals for the
+three-binomial family (Rubi §§1.1.2.5–6). Family notes go in `rubi-extension/three-binomials/`.
+
+**Logarithms.** Weighted logarithmic forms, including quadratics at shared roots
+and affine Möbius-logarithm quotients. Family notes go in `rubi-extension/logarithms/`.
+
+**Trinomials.** Factorization and elliptic reductions for quadratic trinomials
+and even quartics (Rubi §§1.2.2.3–4). Family notes go in `rubi-extension/trinomials/`.

@@ -1,0 +1,32 @@
+# Record format for proposed Rubi extensions
+
+Start with the [overview](../docs/rubi-extension.md). Put family notes and
+local corpus-check instructions in `rubi-extension/<family>/`; do not copy
+Abbasi's database or its stored solutions into this repository.
+
+- Put proposed definitions in `rubi-extension/<section>.m`. The first comment
+  names the released Rubi rule file(s) that this extends and says the proposals
+  are not part of released Rubi. Give each `Int[...] := ... /; ...` one marker,
+  `(* integration.rubiExtension<section><RuleName> *)`. Use `x_` inside the
+  pattern and `x_Symbol` as the binder; bare `x` is valid in selectors and results.
+  An order with implicit value 1 is an optional blank (`n_.`), not `n_`.
+- Append one row per marker to [`data/rubi-extension.tsv`](../data/rubi-extension.tsv)
+  and sort by `id`, independently of Rubi's rule order. `rubi_file` is the
+  repository-relative `.m` path. `placement` locates the rule among the
+  **released** patterns; `gap` says what it adds; `measure` explains why it
+  ends; `tests` points to family evidence. `lean_real` and `lean_complex` are
+  fully qualified theorem names. Where there is no real theorem, leave that
+  cell empty and append `; no real: <reason>` to `gap`. Use `not offered`,
+  `offered <link>` or `merged` for `upstream_status`.
+- For ordinary rules, use an explicit `CalculusRule` declaration (translated
+  body, result, holes/substitutions and conditions) and state each theorem as
+  `rule.Holds… .real` or `rule.Holds… .complex`, without extra hypotheses.
+  Branch/domain restrictions belong in the rule statement, not untracked
+  assumptions on its proof. A family that needs a typed translation outside
+  the core fragment should add a statement reader to the common check, not a
+  second ledger or a standalone translation checker. See the finite-head
+  two-angle adapter for an example.
+
+Run `python3 scripts/check_rubi_extension.py` for the written definitions and
+`loial check -j 1` on the Lean proofs. The former checks statement agreement,
+not proof validity or which of the entire release's downvalues would win.
