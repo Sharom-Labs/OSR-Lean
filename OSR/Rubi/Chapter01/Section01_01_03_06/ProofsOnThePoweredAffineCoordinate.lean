@@ -90,30 +90,36 @@ private theorem half_not_int (j : ℤ) : (1 / 2 : ℝ) ≠ j := by
 
 open OSR.FractionalPower.RealCounterexample
 
+/-- The matched affine pair is proportional, with each slope nonzero. -/
+def rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten : CalculusRule :=
+  { rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution with
+    id := rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution.id ++ "AsWritten"
+    conditions := rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution.conditions.take 3 }
+
 /-- At `x=-1`, `u=-x` has a real square root, but the residual substitutes
 `v=x` for the powered coordinate. The remaining coefficients and orders
 are one except for the common binomial exponent `n=2`. -/
-theorem rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution_not_holds_real :
-    ¬ rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution.HoldsForAllExponents .real := by
+theorem rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten_not_holds_real :
+    ¬ rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten.HoldsForAllExponents .real := by
   intro hs
-  let r := rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution
+  let r := rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten
   change SubstitutionHoldsForAllExponents FieldInterpretation.real PowerExtension.real
     r.x r.conditions r.body r.result r.integrals r.substs at hs
-  dsimp only [r, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution] at hs
+  dsimp only [r, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution] at hs
   refine not_substitutionHoldsForAllExponents_of_new_integrand_undefined oppositeSlope (-1) ?_ ?_ ?_ hs
   · intro c hc
-    simp [rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution] at hc
-    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> real_defined [rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution, oppositeSlope]
+    simp [rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution] at hc
+    rcases hc with rfl | rfl | rfl <;> real_defined [rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution, oppositeSlope]
   · have hneg : ∀ᶠ x : ℝ in 𝓝 (-1), x < 0 := gt_mem_nhds (by norm_num)
     filter_upwards [hneg] with x hx
     have hB : 0 < 1 + x ^ 2 := by positivity
-    real_defined [rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution, oppositeSlope, hx, hB, Real.rpow_two]
+    real_defined [rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution, oppositeSlope, hx, hB, Real.rpow_two]
     exact Or.inr ⟨hx.ne, 2, by norm_num⟩
-  · real_defined [rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution, oppositeSlope, Real.rpow_two, half_not_int]
+  · real_defined [rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution, oppositeSlope, Real.rpow_two, half_not_int]
 
 /-- The powered-coordinate chart covers the full written real source range. -/
-theorem rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution []
+theorem rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten_covered_by_variants_real :
+    CalculusRule.CoveredByVariants rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten []
       [rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionOnPoweredCoordinate] .real := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · intro v hv
@@ -121,19 +127,19 @@ theorem rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubst
     exact ⟨rfl, rfl, rfl⟩
   · refine ⟨.none, oppositeSlope, -1, by simp [HeadInterpretation.Admits], ?_, ?_⟩
     · intro c hc
-      simp [rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution] at hc
-      rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-        real_defined [CoverageReading.real, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution, oppositeSlope,
+      simp [rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution] at hc
+      rcases hc with rfl | rfl | rfl <;>
+        real_defined [CoverageReading.real, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution, oppositeSlope,
           PowerExtension.realWithHeads, FieldInterpretation.withHeadInterpretation]
     · have hneg : ∀ᶠ x : ℝ in 𝓝 (-1), x < 0 := gt_mem_nhds (by norm_num)
       filter_upwards [hneg] with x hx
       have hB : 0 < 1 + x ^ 2 := by positivity
-      real_defined [CoverageReading.real, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution, oppositeSlope, hx, hB, Real.rpow_two,
+      real_defined [CoverageReading.real, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionAsWritten, rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution, oppositeSlope, hx, hB, Real.rpow_two,
         PowerExtension.realWithHeads, FieldInterpretation.withHeadInterpretation]
       exact Or.inr ⟨hx.ne, 2, by norm_num⟩
   · intro E _ env t h
     refine ⟨rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionOnPoweredCoordinate, by simp, ?_, h.2⟩
     intro c hc
-    exact h.1 c (List.mem_of_mem_take (by simpa only [rubi01_01_03_06Rule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitutionOnPoweredCoordinate] using hc))
+    exact h.1 c hc
 
 end OSR.Rubi

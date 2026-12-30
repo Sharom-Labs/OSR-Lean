@@ -74,15 +74,16 @@ theorem rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutio
   exact uncombined_reciprocal_holds (InterpretationLaws.complexWithHeads E)
 
 
-/-- The written order selectors and matched nonzero leading coefficient,
+/-- The written polynomial and order selectors,
 without a branch cut on the reciprocal coordinate. -/
-def rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten : CalculusRule :=
+def rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten : CalculusRule :=
   { rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut with
-    id := rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitution.id ++ "AsWritten"
+    id := rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut.id ++ "AsWritten"
+    conditions := rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut.conditions.take 4
     offCutComplex := [] }
 
-noncomputable def rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten.heads : List HeadSemantics :=
-  Heads.polynomialCoefficient :: rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitution.heads
+noncomputable def rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten.heads : List HeadSemantics :=
+  rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitution.heads
 
 private def reciprocalCutSample (s : String) : ℂ :=
   if s = "c" || s = "n" then -1 else if s = "a" then 2 else if s = "m" then Complex.I else 1
@@ -101,10 +102,10 @@ private theorem cut_imaginary_order_not_int (k : ℤ) : (Complex.I + 2) ≠ k :=
   norm_num at h'
 
 private theorem reciprocal_polynomial_witness_admits :
-    (monomialHeads (K := ℂ) 0).Admits HeadSemantics.complex rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten.heads := by
+    (monomialHeads (K := ℂ) 0).Admits HeadSemantics.complex rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten.heads := by
   intro k hk meaning hm
-  simp [rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten.heads, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitution.heads] at hk
-  rcases hk with rfl | rfl | rfl <;>
+  simp [rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten.heads, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitution.heads] at hk
+  rcases hk with rfl | rfl <;>
     simp [Heads.isPolynomial, Heads.polynomialDegree, Heads.polynomialCoefficient] at hm <;>
     subst meaning <;>
     simp [HeadInterpretation.GivesMeaning, monomialHeads, Heads.isPolynomial, Heads.polynomialDegree,
@@ -112,12 +113,12 @@ private theorem reciprocal_polynomial_witness_admits :
       Heads.polynomialCoefficientMeaning, Heads.polynomialDegreeMeaning, Heads.isPolynomialMeaning]
 
 private theorem reciprocal_sample_conditions :
-    ∀ c ∈ rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten.conditions,
+    ∀ c ∈ rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten.conditions,
       ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation (monomialHeads 0))
         (PowerExtension.complexWithHeads (monomialHeads 0)) reciprocalCutSample c := by
   intro c hc
-  simp only [rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut, List.mem_cons, List.not_mem_nil, or_false] at hc
-  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+  simp only [rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut, List.take_succ_cons, List.take_zero, List.mem_cons, List.not_mem_nil, or_false] at hc
+  rcases hc with rfl | rfl | rfl | rfl <;>
     monomial_heads [ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
       polynomialOfFunction_one, isPolynomialFunction_one, reciprocalCutSample,
       FieldInterpretation.complex, PowerExtension.complexWithHeads]
@@ -129,7 +130,7 @@ private theorem reciprocal_sample_source :
     ∀ᶠ z : ℂ in 𝓝 (-1), DefinedWithPowers
       (FieldInterpretation.complex.withHeadInterpretation (monomialHeads 0))
       (PowerExtension.complexWithHeads (monomialHeads 0)) (Function.update reciprocalCutSample "x" z)
-      rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten.body := by
+      rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten.body := by
   have h1 : ∀ᶠ z : ℂ in 𝓝 (-1), -z ∈ Complex.slitPlane :=
     (continuous_neg.continuousAt (x := (-1 : ℂ))).eventually_mem
       (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
@@ -138,30 +139,30 @@ private theorem reciprocal_sample_source :
       (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
   filter_upwards [h1, h2] with z hz hb
   have h0 : z ≠ 0 := by exact neg_ne_zero.mp (Complex.slitPlane_ne_zero hz)
-  monomial_heads [rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitution, DefinedWithPowers, reciprocalCutSample,
+  monomial_heads [rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitution, DefinedWithPowers, reciprocalCutSample,
     FieldInterpretation.complex, PowerExtension.complexWithHeads, Complex.cpow_neg_one,
     DefinedArgumentsWithPowers, hz, hb, h0]
   exact Or.inr ⟨-1, by norm_num⟩
 
 /-- With `Pq=1`, `n=-1`, `m=i`, `a=2`, `c=-1`, and `b=p=1`, the source is
 regular at `x=-1`. The literal residual requires `(-1)^(i+2)`. -/
-theorem rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten_not_holds_complex :
-    ¬ rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten.heads .complex := by
+theorem rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten_not_holds_complex :
+    ¬ rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten.HoldsForAllExponentsWithHeads rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten.heads .complex := by
   intro h
   refine new_integrand_defined_at (x := "x") h ⟨rfl, rfl, rfl⟩ rfl rfl
     reciprocal_polynomial_witness_admits rfl reciprocalCutSample ?_ (-1) ?_ ?_ ?_
-  · constants_off_cuts [rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitution, reciprocalCutSample,
+  · constants_off_cuts [rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitution, reciprocalCutSample,
       monomialHeads, Complex.mem_slitPlane_iff]
   · exact reciprocal_sample_conditions
   · exact reciprocal_sample_source
-  · monomial_heads [rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitution, DefinedWithPowers, reciprocalCutSample,
+  · monomial_heads [rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut, rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitution, DefinedWithPowers, reciprocalCutSample,
       FieldInterpretation.complex, PowerExtension.complexWithHeads, Complex.cpow_neg_one,
       Complex.mem_slitPlane_iff, cut_imaginary_order_not_int, DefinedArgumentsWithPowers,
       polynomialOfFunction_one, isPolynomialFunction_one]
 
 /-- The unchanged reciprocal integrand is covered even when the printed residual is on a cut. -/
-theorem rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten_covered_by_variants_complex :
-    rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten.CoveredByVariants rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten.heads
+theorem rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten_covered_by_variants_complex :
+    rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten.CoveredByVariants rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten.heads
       [rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutUncombinedReciprocal] .complex := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · intro v hv
@@ -172,11 +173,11 @@ theorem rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutio
     · intro c hc
       exact conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers
         (PrincipalValueLaws.complexWithHeads _) (by
-          have ht : rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten.conditions.all Condition.hasNoConstantBases = true := by decide
+          have ht : rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten.conditions.all Condition.hasNoConstantBases = true := by decide
           exact List.all_eq_true.mp ht c hc) (reciprocal_sample_conditions c hc)
     · exact reciprocal_sample_source.mono fun z hz =>
         hasValueOffCuts_of_definedWithPowers (PrincipalValueLaws.complexWithHeads _)
-          rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsWritten.varyingVariables hz
+          rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutAsWritten.varyingVariables hz
   · intro E _ env t h
     refine ⟨rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutUncombinedReciprocal, by simp,
       by simp [rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCutUncombinedReciprocal], ?_⟩

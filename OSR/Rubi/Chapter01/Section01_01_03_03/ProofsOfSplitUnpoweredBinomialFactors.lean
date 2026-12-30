@@ -115,110 +115,122 @@ private theorem covers_of_no_conditions {r v : CalculusRule}
     simpa only [CoverageReading.complex, hK, hE, same.1, undefinedAtZerosOf, undefinedOnBranchCutsOf]
       using h.2.mono (fun x hx => hV E (Function.update env r.x x) hx)
 
+/-- Keep the release selectors, without the added nonzero parameter tests. -/
+def rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionAsWritten : CalculusRule :=
+  { rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction with
+    id := rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction.id ++ "AsWritten"
+    conditions := rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction.conditions.take 3 }
+
 /-- The division-free split applies at every written real source point. -/
-theorem rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction [] [rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFactor] .real := by
+theorem rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionAsWritten_covered_by_variants_real :
+    CalculusRule.CoveredByVariants rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionAsWritten [] [rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFactor] .real := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · intro v hv
     obtain rfl := List.mem_singleton.1 hv
     exact ⟨rfl, rfl, rfl⟩
   · refine ⟨.none, splitSample, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩
     · intro c hc
-      simp [rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction] at hc
-      rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp [rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionAsWritten, rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction] at hc
+      rcases hc with rfl | rfl | rfl <;>
         real_defined [CoverageReading.real, splitSample, FieldInterpretation.withHeadInterpretation,
           PowerExtension.realWithHeads]
     · filter_upwards [real_samples_regular] with v ⟨hv, hb⟩
       have hP : 0 < 1 + v ^ 2 := by positivity
       have hQ : 0 < 2 + v := by positivity
-      real_defined [CoverageReading.real, splitSample, rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction, hv, hb, hP, hQ,
+      real_defined [CoverageReading.real, splitSample, rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionAsWritten, rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction, hv, hb, hP, hQ,
         Real.rpow_two, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads]
   · intro E _ env t h
     exact ⟨rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFactor, by simp, by simp [rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFactor, splitUnpoweredLastFactor], h.2⟩
 
 /-- The division-free split applies at every written complex source point. -/
-theorem rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction_covered_by_variants_complex :
-    CalculusRule.CoveredByVariants rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction [] [rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFactor] .complex := by
+theorem rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionAsWritten_covered_by_variants_complex :
+    CalculusRule.CoveredByVariants rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionAsWritten [] [rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFactor] .complex := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · intro v hv
     obtain rfl := List.mem_singleton.1 hv
     exact ⟨rfl, rfl, rfl⟩
   · refine ⟨.none, splitSample, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩
     · intro c hc
-      simp [rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction] at hc
-      rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp [rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionAsWritten, rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction] at hc
+      rcases hc with rfl | rfl | rfl <;>
         norm_num [CoverageReading.complex, splitSample, ConditionHoldsWithPrincipalValues,
           HasValueOffCuts, evalWithPowers, FieldInterpretation.complex,
           FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
           PowerExtension.complex, PrincipalDomain.complex, Complex.cpow_neg_one,
           Complex.cpow_ofNat, Complex.mem_slitPlane_iff]
     · filter_upwards [complex_samples_regular] with v ⟨hv, ha, hb, hc⟩
-      norm_num [CoverageReading.complex, splitSample, rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction, HasValueOffCuts,
+      norm_num [CoverageReading.complex, splitSample, rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionAsWritten, rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction, HasValueOffCuts,
         evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
         PowerExtension.complexWithHeads, PowerExtension.complex, PrincipalDomain.complex,
         Function.update, Expr.closed, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
         CalculusRule.residualIntegralHoles, Complex.cpow_ofNat, hv, ha, hb, hc]
   · intro E _
-    apply (covers_of_no_conditions (r := rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction)
+    apply (covers_of_no_conditions (r := rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionAsWritten)
       (v := rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFactor)
       ⟨rfl, rfl, rfl⟩ rfl rfl rfl rfl ?_).2 E
     intro D ρ h
     simpa [CoverageReading.complex, rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFactor,
-      splitUnpoweredLastFactor, rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction, HasValueOffCuts,
+      splitUnpoweredLastFactor, rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionAsWritten, rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction, HasValueOffCuts,
       CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
       List.map_cons, List.map_nil, List.any_cons, List.any_nil, List.contains_cons, List.contains_nil]
       using h
 
+/-- Keep the release selectors, without the added nonzero parameter tests. -/
+def rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionAsWritten : CalculusRule :=
+  { rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction with
+    id := rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction.id ++ "AsWritten"
+    conditions := rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction.conditions.take 4 }
+
 /-- The division-free split applies at every written real source point. -/
-theorem rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction [] [rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor] .real := by
+theorem rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionAsWritten_covered_by_variants_real :
+    CalculusRule.CoveredByVariants rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionAsWritten [] [rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor] .real := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · intro v hv
     obtain rfl := List.mem_singleton.1 hv
     exact ⟨rfl, rfl, rfl⟩
   · refine ⟨.none, splitSample, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩
     · intro c hc
-      simp [rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction] at hc
-      rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp [rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionAsWritten, rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction] at hc
+      rcases hc with rfl | rfl | rfl | rfl <;>
         real_defined [CoverageReading.real, splitSample, FieldInterpretation.withHeadInterpretation,
           PowerExtension.realWithHeads]
     · filter_upwards [real_samples_regular] with v ⟨hv, hb⟩
       have hP : 0 < 1 + v ^ 2 := by positivity
       have hQ : 0 < 2 + v := by positivity
-      real_defined [CoverageReading.real, splitSample, rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction, hv, hb, hP, hQ,
+      real_defined [CoverageReading.real, splitSample, rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionAsWritten, rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction, hv, hb, hP, hQ,
         Real.rpow_two, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads]
   · intro E _ env t h
     exact ⟨rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor, by simp, by simp [rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor, splitUnpoweredLastFactor], h.2⟩
 
 /-- The division-free split applies at every written complex source point. -/
-theorem rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction_covered_by_variants_complex :
-    CalculusRule.CoveredByVariants rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction [] [rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor] .complex := by
+theorem rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionAsWritten_covered_by_variants_complex :
+    CalculusRule.CoveredByVariants rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionAsWritten [] [rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor] .complex := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · intro v hv
     obtain rfl := List.mem_singleton.1 hv
     exact ⟨rfl, rfl, rfl⟩
   · refine ⟨.none, splitSample, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩
     · intro c hc
-      simp [rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction] at hc
-      rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp [rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionAsWritten, rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction] at hc
+      rcases hc with rfl | rfl | rfl | rfl <;>
         norm_num [CoverageReading.complex, splitSample, ConditionHoldsWithPrincipalValues,
           HasValueOffCuts, evalWithPowers, FieldInterpretation.complex,
           FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
           PowerExtension.complex, PrincipalDomain.complex, Complex.cpow_neg_one,
           Complex.cpow_ofNat, Complex.mem_slitPlane_iff]
     · filter_upwards [complex_samples_regular] with v ⟨hv, ha, hb, hc⟩
-      norm_num [CoverageReading.complex, splitSample, rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction, HasValueOffCuts,
+      norm_num [CoverageReading.complex, splitSample, rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionAsWritten, rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction, HasValueOffCuts,
         evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
         PowerExtension.complexWithHeads, PowerExtension.complex, PrincipalDomain.complex,
         Function.update, Expr.closed, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
         CalculusRule.residualIntegralHoles, Complex.cpow_ofNat, hv, ha, hb, hc]
   · intro E _
-    apply (covers_of_no_conditions (r := rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction)
+    apply (covers_of_no_conditions (r := rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionAsWritten)
       (v := rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor)
       ⟨rfl, rfl, rfl⟩ rfl rfl rfl rfl ?_).2 E
     intro D ρ h
     simpa [CoverageReading.complex, rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor,
-      splitUnpoweredLastFactor, rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction, HasValueOffCuts,
+      splitUnpoweredLastFactor, rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionAsWritten, rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction, HasValueOffCuts,
       CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
       List.map_cons, List.map_nil, List.any_cons, List.any_nil, List.contains_cons, List.contains_nil]
       using h
