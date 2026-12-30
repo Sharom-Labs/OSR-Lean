@@ -7411,6 +7411,7 @@
 =965c92f52e	corrected: Extract the stationary first affine power on the unchanged source.
 =21fb4fa8b2	corrected: Extract the stationary second affine power on the unchanged source.
 =ddc48fbf3e	strengthened: Keep the literal list selectors, the written result, and the residuals without additional matching guards.
+=3e8cdf97cf	corrected: At zero discriminant, raise the first quadratic order by integration by parts; the polynomial and second power remain unchanged in the source. This case adds no exclusion in the integration variable.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26675,3 +26676,7 @@ integration.rubi01_02_01_04Version4_16Rule034TwoLinearPowersTimesQuadraticPowerR
 integration.rubi01_02_01_04Version4_16Rule035TwoLinearPowersTimesQuadraticBinomialPowerReductionAsWritten	=ddc48fbf3e
 integration.rubi01_02_01_04Version4_16Rule035TwoLinearPowersTimesQuadraticBinomialPowerReductionAtConstantFirstAffinePower	=965c92f52e
 integration.rubi01_02_01_04Version4_16Rule035TwoLinearPowersTimesQuadraticBinomialPowerReductionAtConstantSecondAffinePower	=21fb4fa8b2
+integration.rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic	=3e8cdf97cf
+integration.rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic	=3e8cdf97cf
+integration.rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic	=3e8cdf97cf
+integration.rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic	=3e8cdf97cf
