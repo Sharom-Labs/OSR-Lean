@@ -32,12 +32,17 @@ local macro "sine_endpoint_sample" "[" ts:Lean.Parser.Tactic.simpLemma,+ "]" : t
     FieldInterpretation.withHeadInterpretation, FieldInterpretation.real, Function.update, realWithHeads_pow,
     pow_defined_iff_real, Real.rpow_neg_one, Real.sin_neg, intValue?_eq_some_iff])
 
-/-- The release requires unequal squared coefficients and a nonpositive upper endpoint. -/
-def rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingAsPrinted : CalculusRule :=
-  { rubi04_01_01_01Rule025SqrtOfLinearInSinRewriting with
-    id := "integration.rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingAsPrinted"
+/-- Build the original release chart without changing its source or result. -/
+def originalSineEndpointChart (r : CalculusRule) (id : String) : CalculusRule :=
+  { r with
+    id := id
     conditions := [.ge (.int 0) sineUpperEndpoint,
       .ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)] }
+
+/-- The release requires unequal squared coefficients and a nonpositive upper endpoint. -/
+def rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingAsPrinted : CalculusRule :=
+  originalSineEndpointChart rubi04_01_01_01Rule025SqrtOfLinearInSinRewriting
+    "integration.rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingAsPrinted"
 
 def rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingAsPrinted.heads : List HeadSemantics := []
 
@@ -51,14 +56,14 @@ theorem rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingAsPrinted_not_holds_real
   refine not_holdsOnDomain_of_reduction_residual_undefined (r := r) rfl negativeSineEndpointSample (0 : ℝ)
     ?_ ?_ r.integrals[0] (by simp [r, rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingAsPrinted, rubi04_01_01_01Rule025SqrtOfLinearInSinRewriting]) ?_ hD
   · intro x hx
-    simp only [r, rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingAsPrinted, List.mem_cons, List.not_mem_nil, or_false] at hx
+    simp only [r, rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingAsPrinted, originalSineEndpointChart, List.mem_cons, List.not_mem_nil, or_false] at hx
     rcases hx with rfl | rfl <;> sine_endpoint_sample [one_mul]
   · filter_upwards [positive_near_negative_sine] with x hx
     have hx' : 0 < -1 + -(2 * Real.sin (-(Real.pi / 2) + x)) := by linarith
     have hn : 2 * Real.sin (-(Real.pi / 2) + x) ≤ -1 := by linarith
     have hq := (Real.sqrt_pos.2 hx').ne'
-    sine_endpoint_sample [r, rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingAsPrinted, rubi04_01_01_01Rule025SqrtOfLinearInSinRewriting, hn, hq]
-  · sine_endpoint_sample [r, rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingAsPrinted, rubi04_01_01_01Rule025SqrtOfLinearInSinRewriting]
+    sine_endpoint_sample [r, originalSineEndpointChart, rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingAsPrinted, rubi04_01_01_01Rule025SqrtOfLinearInSinRewriting, hn, hq]
+  · sine_endpoint_sample [r, originalSineEndpointChart, rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingAsPrinted, rubi04_01_01_01Rule025SqrtOfLinearInSinRewriting]
 
 /-- Divide by the positive opposite endpoint rather than the nonpositive written endpoint. -/
 def rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingWithOppositeSineEndpoint : CalculusRule :=
@@ -103,10 +108,8 @@ theorem rubi04_01_01_01Rule025SqrtOfLinearInSinRewritingWithOppositeSineEndpoint
 
 /-- The release requires unequal squared coefficients and a nonpositive upper endpoint. -/
 def rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewritingAsPrinted : CalculusRule :=
-  { rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewriting with
-    id := "integration.rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewritingAsPrinted"
-    conditions := [.ge (.int 0) sineUpperEndpoint,
-      .ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)] }
+  originalSineEndpointChart rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewriting
+    "integration.rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewritingAsPrinted"
 
 def rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewritingAsPrinted.heads : List HeadSemantics := []
 
@@ -120,14 +123,14 @@ theorem rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewritingAsPrinted_not_hol
   refine not_holdsOnDomain_of_reduction_residual_undefined (r := r) rfl negativeSineEndpointSample (0 : ℝ)
     ?_ ?_ r.integrals[0] (by simp [r, rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewritingAsPrinted, rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewriting]) ?_ hD
   · intro x hx
-    simp only [r, rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewritingAsPrinted, List.mem_cons, List.not_mem_nil, or_false] at hx
+    simp only [r, rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewritingAsPrinted, originalSineEndpointChart, List.mem_cons, List.not_mem_nil, or_false] at hx
     rcases hx with rfl | rfl <;> sine_endpoint_sample [one_mul]
   · filter_upwards [positive_near_negative_sine] with x hx
     have hx' : 0 < -1 + -(2 * Real.sin (-(Real.pi / 2) + x)) := by linarith
     have hn : 2 * Real.sin (-(Real.pi / 2) + x) ≤ -1 := by linarith
     have hq := (Real.sqrt_pos.2 hx').ne'
-    sine_endpoint_sample [r, rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewritingAsPrinted, rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewriting, hn, hq]
-  · sine_endpoint_sample [r, rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewritingAsPrinted, rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewriting]
+    sine_endpoint_sample [r, originalSineEndpointChart, rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewritingAsPrinted, rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewriting, hn, hq]
+  · sine_endpoint_sample [r, originalSineEndpointChart, rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewritingAsPrinted, rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewriting]
 
 /-- Divide by the positive opposite endpoint rather than the nonpositive written endpoint. -/
 def rubi04_01_01_01Rule033OneOverSqrtOfLinearInSinRewritingWithOppositeSineEndpoint : CalculusRule :=
