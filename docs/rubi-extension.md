@@ -29,3 +29,7 @@ proofs of chart coverage; a local derivative on one chart does not certify
 dispatch on every regular source point. Three terminal formulas use an explicit pair
 of opposite imaginary scales or root letters. Their complex proofs require no
 projection; the ledger records the missing typed real interpretation.
+
+The [Möbius logarithm quotient rules](../rubi-extension/logarithms/mobius-rules.md)
+match the two terms together, preserving the written branch of the denominator
+logarithm. The stationary ratio reduces to a constant times an inverse square.

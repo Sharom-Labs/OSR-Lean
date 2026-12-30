@@ -528,12 +528,90 @@ open OSR.FractionalPower
     return text + '\nend OSR.RubiExtension.Logarithms\n'
 
 
+def check_files(args, outputs):
+    for path, content in outputs:
+        if args.write:
+            path.write_text(content)
+        elif not path.exists() or path.read_text() != content:
+            raise SystemExit(f'{path.relative_to(ROOT)} does not match the Rubi source; rerun with --write')
+
+
+def mobius_proof(key, d, dom):
+    name = key.split('.')[1]
+    ty = 'ℝ' if dom == 'real' else 'ℂ'
+    a, b = 'mobiusLinear a b x', 'mobiusLinear c d x'
+    reciprocal = name.endswith('Reciprocal')
+    u = f'{a} / {b}'
+    v = f'1 - {b} / {a}' if reciprocal else f'1 - {u}'
+    guard = lambda expr: f'0 < {expr}' if dom == 'real' else f'{expr} ∈ Complex.slitPlane'
+    ec, fc = ('a - c', 'b - d') if reciprocal else ('c - a', 'd - b')
+    if 'Stationary' in name:
+        ell = 'Real.log' if dom == 'real' else 'Complex.log'
+        local = '1 - (b/d)⁻¹' if reciprocal else '1 - b/d'
+        dom_hyp = (f'(hr : 0 < b/d) (hv : 0 < {local})' if dom == 'real' else
+                   f'(hr : b/d ≠ 0) (hv : {local} ≠ 0)')
+        nnz = "hr.ne'" if dom == 'real' else 'hr'
+        hv0 = "hv.ne'" if dom == 'real' else 'hv'
+        if reciprocal:
+            ne_one = f'fun h => {hv0} (by rw [h, inv_one, sub_self])'
+        else:
+            ne_one = f'fun h => {hv0} (by rw [h, sub_self])'
+        log_nz = ('real_log_nonzero_of_pos' if dom == 'real' else 'complex_log_nonzero_of_ne')
+        theorem = 'mobius_stationary_reciprocal' if reciprocal else 'mobius_stationary_direct'
+        return f'''theorem {name}_translated_{dom}
+    (a b c d e f k x : {ty}) (he : e = {ec}) (hf : f = {fc})
+    (hd : d ≠ 0) (hδ : mobiusDeterminant a b c d = 0) (hB : {b} ≠ 0)
+    {dom_hyp} :
+    HasDerivAt (fun t => {expanded(d['result'], ty, dom, 0, 't')})
+      {expanded(d['body'], ty, dom, 0, 'x')} x := by
+  subst e f
+  have h₁ : b/d ≠ 1 := {ne_one}
+  have h := {theorem} {ell} a b c d k x hd hδ hB {nnz} h₁ ({log_nz} hr h₁)
+  convert h using 1
+  · funext t
+    simp only [mobiusLinear, sub_eq_add_neg, div_eq_mul_inv, neg_mul, one_mul]
+  · simp only [mobiusLinear, sub_eq_add_neg, div_eq_mul_inv, neg_mul, one_mul]
+    ring_nf
+'''
+    return f'''theorem {name}_translated_{dom}
+    (a b c d e f k x : {ty}) (he : e = {ec}) (hf : f = {fc})
+    (hδ : mobiusDeterminant a b c d ≠ 0)
+    (hu : {guard(u)}) (hv : {guard(v)}) :
+    HasDerivAt (fun t => {expanded(d['result'], ty, dom, 0, 't')})
+      {expanded(d['body'], ty, dom, 0, 'x')} x := by
+  subst e f
+  have h := {name}_holds_{dom} a b c d k x hδ hu hv
+  convert h using 1
+  · funext t
+    simp [mobiusLinear, mobiusDeterminant, sub_eq_add_neg, div_eq_mul_inv, neg_mul]
+  · simp only [mobiusLinear, sub_eq_add_neg, div_eq_mul_inv, neg_mul, one_mul]
+    ring_nf
+'''
+
+
+def mobius_files(args, ledger):
+    items = list(translate_file(ROOT / 'rubi-extension/3.6.m'))
+    rows = {k: row for k, row in ledger.items() if k.startswith('integration.rubiExtension03_06')}
+    assert len(items) == len(rows) and {key for key, _ in items} == rows.keys(), 'ledger and source differ'
+    section = SECTION.parent / 'Section03_06'
+    header = '@[expose] public section\n\nnamespace OSR.RubiExtension.Logarithms\n\n'
+    end = '\nend OSR.RubiExtension.Logarithms\n'
+    stated = 'module\n\npublic import OSR.Core.Calculus\npublic import OSR.HeadSemantics\n\n' + header + 'open OSR.Calculus\n\n'
+    stated += '\n'.join(declaration(key, d, rows[key], i) for i, (key, d) in enumerate(items)) + end
+    translated = ('module\n\npublic import OSR.RubiExtension.Chapter03.Section03_06.MobiusStationary\n'
+                  'import Mathlib.Tactic.Ring\n\n') + header
+    translated += '\n'.join(mobius_proof(key, d, dom) for key, d in items for dom in ('real', 'complex')) + end
+    check_files(args, ((section / 'Stated.lean', stated), (section / 'Translated.lean', translated)))
+    return len(items)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--write', action='store_true', help='regenerate the Lean declarations')
     args = ap.parse_args()
     with (ROOT / 'data/rubi-extension.tsv').open() as f:
-        rows = {r['id']: r for r in csv.DictReader(f, delimiter='\t') if r['id'].startswith('integration.rubiExtension03_04')}
+        ledger = {r['id']: r for r in csv.DictReader(f, delimiter='\t')}
+    rows = {k: row for k, row in ledger.items() if k.startswith('integration.rubiExtension03_04')}
     items = list(translate_file(ROOT / 'rubi-extension/3.4.m'))
     assert len(items) == len(rows) and {key for key, _ in items} == rows.keys(), 'ledger and source differ'
     text = '''module
@@ -553,12 +631,9 @@ open OSR.Calculus
 '''
     text += '\n'.join(declaration(key, d, rows[key], i) for i, (key, d) in enumerate(items))
     text += '\nend OSR.RubiExtension.Logarithms\n'
-    for path, content in ((OUT, text), (SECTION / 'Translated.lean', proofs(items))):
-        if args.write:
-            path.write_text(content)
-        elif not path.exists() or path.read_text() != content:
-            raise SystemExit(f'{path.relative_to(ROOT)} does not match the Rubi source; rerun with --write')
-    print(f'{len(items)} extension rule declarations match the Rubi source')
+    check_files(args, ((OUT, text), (SECTION / 'Translated.lean', proofs(items))))
+    count = len(items) + mobius_files(args, ledger)
+    print(f'{count} extension rule declarations match the Rubi source')
 
 
 if __name__ == '__main__':
