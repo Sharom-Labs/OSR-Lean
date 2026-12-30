@@ -2,6 +2,7 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_03.StatedRules001To025
+public import OSR.Rubi.Chapter07.Section07_02_03.ProofsArccoshAtConstantWeight
 import OSR.Rubi.Chapter07.Section07_02_03.ProofsRules001To025OfPowerOfLinearInArccosh
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.UndefinedWrittenResult
@@ -73,11 +74,6 @@ theorem rubi07_02_03Rule005PowerOfLinearInArccoshOverSqrtQuadraticBinomialClosed
   · sample_value [rubi07_02_03Rule005PowerOfLinearInArccoshOverSqrtQuadraticBinomialClosedFormAsPrinted, rubi07_02_03Rule005PowerOfLinearInArccoshOverSqrtQuadraticBinomialClosedForm]
 
 /-- Keep the printed proportionality and exponent tests, without adding nonzero coefficients. -/
-def rubi07_02_03Rule006PowerOfLinearInArccoshOverTwoSqrtsOfLinearClosedFormAsPrinted : CalculusRule :=
-  { rubi07_02_03Rule006PowerOfLinearInArccoshOverTwoSqrtsOfLinearClosedForm with
-    id := rubi07_02_03Rule006PowerOfLinearInArccoshOverTwoSqrtsOfLinearClosedForm.id ++ "AsPrinted"
-    conditions := rubi07_02_03Rule006PowerOfLinearInArccoshOverTwoSqrtsOfLinearClosedForm.conditions.take 3 }
-
 /-- At `x = 2`, set `b = 0`, `a = c = n = 1`, and take the denominator radicands
     `1+x` and `x-1`. The source has a value, while the written answer divides by zero. -/
 theorem rubi07_02_03Rule006PowerOfLinearInArccoshOverTwoSqrtsOfLinearClosedFormAsPrinted_not_holds_complex : ¬ rubi07_02_03Rule006PowerOfLinearInArccoshOverTwoSqrtsOfLinearClosedFormAsPrinted.HoldsForAllExponents .complex := by

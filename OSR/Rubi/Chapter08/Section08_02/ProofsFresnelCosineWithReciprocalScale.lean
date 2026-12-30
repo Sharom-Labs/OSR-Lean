@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_02.StatedRules019To034OfExpSinOrCosTimesPowersOfFresnelSAndFresnelC
 public import OSR.Toolkit.ErrorIntegrals
+public import OSR.Rubi.Chapter08.Section08_02.ProofsFresnelCWithReciprocalScale
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
@@ -13,69 +14,12 @@ import OSR.Toolkit.HypergeometricIntegrals
 @[expose] public section
 noncomputable section
 
-/-! Cosine is even: use the chain-rule prefactor `1 / b` for either sign of the frequency. -/
+/-! At negative frequency, the written cosine/Fresnel primitive reverses the derivative. -/
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Filter Topology
 
-/-- The release lists only the squared-frequency test. -/
-def rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionAsPrinted : CalculusRule :=
-  { rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitution with
-    id := rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitution.id ++ "AsPrinted"
-    conditions := rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitution.conditions.take 1 }
-
-noncomputable def rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionAsPrinted.heads : List HeadSemantics := rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitution.heads
-
-/-- Retain the source and its squared-frequency test; only correct the prefactor. -/
-def rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale : CalculusRule :=
-  { rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionAsPrinted with
-    id := rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitution.id ++ "WithReciprocalScale",
-    result := .app2 .mul (.pow (.var "b") (.int (-1))) (.var "I1") }
-
-noncomputable def rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale.heads : List HeadSemantics := rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitution.heads
-
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
-
-/-- RUBI 8.2 #24 for either sign of the frequency, in any interpretation with these laws. -/
-theorem rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale_holds_of_laws (K : PowerDerivativeLaws I P)
-    (S : SignSymmetryLaws I) {G : 𝕜 → 𝕜} (hC : FresnelCHeadHasItsMeaning I G) (hG0 : G 0 = 0) :
-    SubstitutionHoldsForAllExponents I P "x" rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale.conditions rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale.body rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale.result rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale.integrals rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale.substs := by
-  intro env hcs t hF
-  simp [rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale, rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionAsPrinted, rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitution, List.take_succ_cons, List.take_zero, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, assignmentWithSubstitutedIntegralValuesWithPowers, substitutedValueAtWithPowers, hC.head, hC.dom, I.toInt?_eq,
-    K.pow_neg_one, K.pow_two, pow_four_of_powerDerivativeLaws K, S.rootPi, S.rootPi_ne, S.pi_ne, two_ne_zero_of_trigAndExpLaws]
-    at hcs hF ⊢
-  generalize env "d" = d, env "b" = b, env "n" = n at *
-  have hb : b ≠ 0 := by
-    intro hz
-    have h := K.ne_zero _ _ hF.self_of_nhds
-    exact h (by simp [hz, hG0])
-  have hd : d ^ 2 = (I.pi * 2⁻¹ * b ^ 2) ^ 2 := by
-    rwa [show (I.pi * 2⁻¹ * b ^ 2) ^ 2 = I.pi ^ 2 * (4 : 𝕜)⁻¹ * b ^ 4 by ring]
-  have hg := hC.comp (hasDerivAt_const_mul_self (b := b) (t := t))
-  beta_reduce at hg
-  have hcos : I.cos (I.pi * 2⁻¹ * (b * t) ^ 2) = I.cos (d * t ^ 2) := by
-    rw [show I.pi * 2⁻¹ * (b * t) ^ 2 = (I.pi * 2⁻¹ * b ^ 2) * t ^ 2 by ring]
-    rcases sq_eq_sq_iff_eq_or_eq_neg.1 hd with h | h
-    · rw [h]
-    · rw [h, neg_mul, S.cos_neg]
-  rw [hcos] at hg
-  refine ⟨eventually_nhds_pow_defined K hF.self_of_nhds, fun Φ H1 => ⟨by from_hyps, ?_⟩⟩
-  have H := H1.comp t hg
-  simp only [Function.comp_def] at H
-  deriv_sum
-  field_simp
-  ring
-
-/-- RUBI 8.2 #24 for either sign of the frequency, over ℝ. -/
-theorem rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale.heads rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale .real :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale.heads, rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitution.heads, Heads.fresnelC], fun E hE => rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (SignSymmetryLaws.real E)
-    (FresnelCHeadHasItsMeaning.real (by simp [rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale.heads, rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitution.heads]) hE) (by simp [Heads.realFresnelC])⟩
-
-/-- RUBI 8.2 #24 for either sign of the frequency, over ℂ. -/
-theorem rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale.heads rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale .complex := .of_off_all_cuts (by decide) <|
-  ⟨by simp [AllHeadsHaveMeaning, rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale.heads, rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitution.heads, Heads.fresnelC], fun E hE => rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (SignSymmetryLaws.complex E)
-    (FresnelCHeadHasItsMeaning.complex (by simp [rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale.heads, rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitution.heads]) hE) (by simpa [Heads.realFresnelC] using Heads.complexFresnelC_ofReal 0)⟩
-
 
 private theorem fresnel_cos_negative_wrong_slope (K : PowerDerivativeLaws I P) (S : SignSymmetryLaws I)
     {G : 𝕜 → 𝕜} (hC : FresnelCHeadHasItsMeaning I G) (hpow : P.powDefined (G (2⁻¹ : 𝕜)) 1)
