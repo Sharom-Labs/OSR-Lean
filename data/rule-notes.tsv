@@ -26087,3 +26087,4 @@ integration.rubi01_03_01Rule008PolynomialPowerSubstitutionAsPrinted	refutation: 
 integration.rubi01_04_03Rule010QuarticBinomialOverProductOfPolynomialInXSquaredAndSqrtOfPolynomialInXSquaredSubstitutionAsPrinted	refutation: Take u(t)=v(t)=t², A=0, B=1, x=1. The written residual denominator is identically zero while the source is nonzero and regular.
 integration.rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedFormAsPrinted	=6312e4a404
 integration.rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedFormAsPrinted	=6312e4a404
+integration.rubi03_02_03Rule016PowerOfLinearInLogOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted	refutation: Take A=b=d=f=0 and the other parameters one. Near x=1 the source is 1/x² and the written coordinate is one. The prefactor divides by C f = 0.
