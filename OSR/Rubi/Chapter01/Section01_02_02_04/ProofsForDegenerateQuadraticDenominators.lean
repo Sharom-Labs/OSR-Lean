@@ -109,8 +109,9 @@ def quarticSourceWithSelectors (r : CalculusRule) (suffix : String) (conditions 
 
 /-- Restore the selectors without treating degree or scale assumptions as written tests. -/
 def rubi01_02_02_04Version4_16Rule055XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule :=
-  quarticSourceWithSelectors rubi01_02_02_04Version4_16Rule055XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion "AsPrinted"
-    [degenerateQuarticDiscriminant, .gt (.var "p") (.int 0), .gt (.int (-2)) (.var "m")]
+  { quarticSourceWithSelectors rubi01_02_02_04Version4_16Rule055XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion "AsPrinted"
+    [degenerateQuarticDiscriminant, .gt (.var "p") (.int 0), .gt (.int (-2)) (.var "m")] with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p:55" }
 
 /-- Pull the surviving coefficient outside the integral on this denominator chart. -/
 def rubi01_02_02_04Version4_16Rule055XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtZeroDenominatorIntercept : CalculusRule :=
@@ -130,8 +131,9 @@ theorem rubi01_02_02_04Version4_16Rule055XPowerTimesQuarticTrinomialPowerOverQua
 
 /-- Restore the selectors without treating degree or scale assumptions as written tests. -/
 def rubi01_02_02_04Version4_16Rule056XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule :=
-  quarticSourceWithSelectors rubi01_02_02_04Version4_16Rule056XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion "AsPrinted"
-    [.gt (.var "p") (.int 0), .gt (.int (-2)) (.var "m")]
+  { quarticSourceWithSelectors rubi01_02_02_04Version4_16Rule056XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion "AsPrinted"
+    [.gt (.var "p") (.int 0), .gt (.int (-2)) (.var "m")] with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p:56" }
 
 /-- Pull the surviving coefficient outside the integral on this denominator chart. -/
 def rubi01_02_02_04Version4_16Rule056XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtZeroDenominatorIntercept : CalculusRule :=
@@ -151,8 +153,9 @@ theorem rubi01_02_02_04Version4_16Rule056XPowerTimesQuarticBinomialPowerOverQuad
 
 /-- Restore the selectors without treating degree or scale assumptions as written tests. -/
 def rubi01_02_02_04Version4_16Rule057XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule :=
-  quarticSourceWithSelectors rubi01_02_02_04Version4_16Rule057XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion "AsPrinted"
-    [degenerateQuarticDiscriminant, .gt (.var "p") (.int 0), .gt (.int 0) (.var "m")]
+  { quarticSourceWithSelectors rubi01_02_02_04Version4_16Rule057XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion "AsPrinted"
+    [degenerateQuarticDiscriminant, .gt (.var "p") (.int 0), .gt (.int 0) (.var "m")] with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p:57" }
 
 /-- Pull the surviving coefficient outside the integral on this denominator chart. -/
 def rubi01_02_02_04Version4_16Rule057XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtZeroDenominatorIntercept : CalculusRule :=
@@ -188,8 +191,9 @@ theorem rubi01_02_02_04Version4_16Rule057XPowerTimesQuarticTrinomialPowerOverQua
 
 /-- Restore the selectors without treating degree or scale assumptions as written tests. -/
 def rubi01_02_02_04Version4_16Rule058XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule :=
-  quarticSourceWithSelectors rubi01_02_02_04Version4_16Rule058XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion "AsPrinted"
-    [.gt (.var "p") (.int 0), .gt (.int 0) (.var "m")]
+  { quarticSourceWithSelectors rubi01_02_02_04Version4_16Rule058XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion "AsPrinted"
+    [.gt (.var "p") (.int 0), .gt (.int 0) (.var "m")] with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p:58" }
 
 /-- Pull the surviving coefficient outside the integral on this denominator chart. -/
 def rubi01_02_02_04Version4_16Rule058XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtZeroDenominatorIntercept : CalculusRule :=

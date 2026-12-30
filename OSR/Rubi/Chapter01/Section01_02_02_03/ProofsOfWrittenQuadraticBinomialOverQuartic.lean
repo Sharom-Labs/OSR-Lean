@@ -89,6 +89,7 @@ open WrittenQuadraticBinomialOverQuartic
 include `c ≠ 0` or the definedness of the principal square root. -/
 def rubi01_02_02_03Rule014QuadraticBinomialOverQuarticBinomialExpansionAsPrinted : CalculusRule :=
   { parent with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p:61"
     id := parent.id ++ "AsPrinted"
     conditions := tests }
 

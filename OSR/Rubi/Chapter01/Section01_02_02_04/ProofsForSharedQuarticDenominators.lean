@@ -112,8 +112,9 @@ open OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Toolkit.SharedQuarticDenom
 
 /-- Keep all written selectors, without shape-matching coefficient assumptions. -/
 def rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule :=
-  quarticSourceWithSelectors rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion "AsPrinted"
-    [.ne (add (sq b) (mul (mul (mul (z (-1)) (z 4)) a) c)) (z 0), .gt (z (-1)) p, .gt (v "m") (z 0)]
+  { quarticSourceWithSelectors rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion "AsPrinted"
+    [.ne (add (sq b) (mul (mul (mul (z (-1)) (z 4)) a) c)) (z 0), .gt (z (-1)) p, .gt (v "m") (z 0)] with
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m:83" }
 
 /-- Keep the original independence ordering as well as the original result. -/
 def rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionWithWrittenTestsAndResultant : CalculusRule :=
@@ -163,8 +164,9 @@ theorem rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinom
 
 /-- Keep all written selectors, without shape-matching coefficient assumptions. -/
 def rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule :=
-  quarticSourceWithSelectors rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion "AsPrinted"
-    [.gt (z (-1)) p, .gt (v "m") (z 0)]
+  { quarticSourceWithSelectors rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion "AsPrinted"
+    [.gt (z (-1)) p, .gt (v "m") (z 0)] with
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m:84" }
 
 /-- Reduce the same source integrand on this quadratic denominator chart. -/
 def rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor : CalculusRule :=

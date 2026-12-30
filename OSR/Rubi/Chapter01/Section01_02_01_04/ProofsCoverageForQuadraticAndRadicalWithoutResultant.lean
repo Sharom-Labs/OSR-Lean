@@ -118,7 +118,9 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit.QuadraticRadicalCharts QuadraticAndRadicalWithoutResultant
 
 /-- The historical range with the printed resultant divisor. -/
-def rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAsPrinted : CalculusRule := asPrinted .both
+def rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAsPrinted : CalculusRule :=
+  { asPrinted .both with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:24" }
 
 /-- Split the original denominator without evaluating the pair's resultant. -/
 def rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionSplitDenominator : CalculusRule := splitDenominator .both
@@ -143,7 +145,9 @@ theorem rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansion
         rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAffineDenominatorCoordinate] .complex := written_covered .both
 
 /-- The historical range with the printed resultant divisor. -/
-def rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionAsPrinted : CalculusRule := asPrinted .firstBinomial
+def rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionAsPrinted : CalculusRule :=
+  { asPrinted .firstBinomial with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:25" }
 
 /-- Split the original denominator without evaluating the pair's resultant. -/
 def rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator : CalculusRule := splitDenominator .firstBinomial
@@ -161,7 +165,9 @@ theorem rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticE
       [rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator] .complex := written_covered .firstBinomial
 
 /-- The historical range with the printed resultant divisor. -/
-def rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAsPrinted : CalculusRule := asPrinted .secondBinomial
+def rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAsPrinted : CalculusRule :=
+  { asPrinted .secondBinomial with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:26" }
 
 /-- Split the original denominator without evaluating the pair's resultant. -/
 def rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionSplitDenominator : CalculusRule := splitDenominator .secondBinomial

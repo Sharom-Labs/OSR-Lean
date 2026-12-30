@@ -141,7 +141,8 @@ open OSR OSR.Calculus OSR.FractionalPower ResidualWithoutRootEvaluation
 
 /-- Historical selectors and the unmodified printed result. -/
 def rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAsPrinted : CalculusRule :=
-  atWrittenConditions rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction true true
+  { atWrittenConditions rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction true true with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:21" }
 
 noncomputable def rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAsPrinted.heads : List HeadSemantics := []
 
@@ -195,7 +196,8 @@ theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReducti
 
 /-- Historical selectors and the unmodified printed result. -/
 def rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAsPrinted : CalculusRule :=
-  atWrittenConditions rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction true false
+  { atWrittenConditions rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction true false with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:22" }
 
 noncomputable def rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAsPrinted.heads : List HeadSemantics := []
 
@@ -249,7 +251,8 @@ theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAsPrinted_cov
 
 /-- Historical selectors and the unmodified printed result. -/
 def rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAsPrinted : CalculusRule :=
-  atWrittenConditions rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction false true
+  { atWrittenConditions rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction false true with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:23" }
 
 noncomputable def rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAsPrinted.heads : List HeadSemantics := []
 
@@ -303,7 +306,8 @@ theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReducti
 
 /-- Historical selectors and the unmodified printed result. -/
 def rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAsPrinted : CalculusRule :=
-  atWrittenConditions rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction false false
+  { atWrittenConditions rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction false false with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:24" }
 
 noncomputable def rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAsPrinted.heads : List HeadSemantics := []
 

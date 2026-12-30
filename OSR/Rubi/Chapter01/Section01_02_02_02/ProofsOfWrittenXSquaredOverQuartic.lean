@@ -60,6 +60,7 @@ open WrittenXSquaredOverQuartic
 /-- The 4.17.3.0 rule with its literal result and written selectors. -/
 def rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansionAsPrinted : CalculusRule :=
   { parent with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p:23"
     id := parent.id ++ "AsPrinted"
     conditions := tests }
 
