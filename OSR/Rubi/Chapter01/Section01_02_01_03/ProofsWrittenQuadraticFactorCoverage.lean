@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsQuadraticReleaseFactorSplit
 public import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsRule066TwoLinearPowersTimesQuadraticPowerRewriting
 public import OSR.Toolkit.VariantCoverage
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 
@@ -83,6 +84,43 @@ theorem quadratic066_factor_or_grouped_covered_by_variants_complex :
     rintro r (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
   · intro E _ env t h
     exact ⟨grouped, by simp, quadratic066_grouped E env t h⟩
+
+private noncomputable def cutWitness (s : String) : ℂ :=
+  if s = "c" then -1 else if s = "b" then 2 * Complex.I else if s = "e" then Complex.I
+  else if s = "p" then 1 / 2 else if s = "g" then 0 else 1
+
+local macro "read_cut_witness" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
+  `(tactic| norm_num [cutWitness, rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingAsWritten,
+    rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewriting, HasValueOffCuts,
+    ConditionHoldsWithPrincipalValues, evalWithPowers, Expr.closed, Expr.variesWith, Expr.varList,
+    CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, PrincipalDomain.complex,
+    FieldInterpretation.complex, PowerExtension.complex, Complex.cpow_natCast, Complex.cpow_neg_one,
+    Function.update, List.head!, $ts,*])
+
+/-- At `x = 2i`, the source's negative affine base has integer order.
+The written split instead raises a negative varying base to a half order. -/
+theorem rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingAsWritten_not_holds_complex :
+    ¬ rubi01_02_01_03Rule066TwoLinearPowersTimesQuadraticPowerRewritingAsWritten.HoldsForAllExponents .complex := by
+  let t := 2 * Complex.I
+  refine not_holdsOnDomain_of_reduction_residual_undefined (r := written) rfl cutWitness t ?_ ?_
+    (written).integrals.head! (by read_cut_witness []) ?_
+  · read_cut_witness [mul_assoc, Complex.I_sq, Complex.mem_slitPlane_iff]
+  · have hl : ∀ᶠ v in 𝓝 t, 1 + Complex.I * v ≠ 0 :=
+      (show ContinuousAt (fun v : ℂ => 1 + Complex.I * v) t by fun_prop).eventually_ne
+        (by simp [t, mul_left_comm, ← mul_assoc, Complex.I_sq]; ring_nf; norm_num [Complex.I_sq])
+    have hq : ∀ᶠ v in 𝓝 t, 1 + (2 * Complex.I) * v + -1 * v^2 ∈ Complex.slitPlane :=
+      (show ContinuousAt (fun v : ℂ => 1 + (2 * Complex.I) * v + -1 * v^2) t by fun_prop).eventually
+        (Complex.isOpen_slitPlane.mem_nhds (by dsimp [t]; ring_nf; norm_num [Complex.I_sq, Complex.mem_slitPlane_iff]))
+    filter_upwards [hl, hq] with v hl hq
+    read_cut_witness [hl, hq]
+    exact ⟨Or.inr ⟨1, by norm_num⟩, Or.inl (by simpa using hq)⟩
+  · have hhalf : ¬ ∃ k : ℤ, (1 / 2 : ℂ) = k := by
+      rintro ⟨k, hk⟩
+      have hk' : (1 / 2 : ℝ) = (k : ℝ) := by simpa using congrArg Complex.re hk
+      have h₂ : (2*k : ℤ) = 1 := by exact_mod_cast (show 2 * (k : ℝ) = 1 by linarith)
+      omega
+    read_cut_witness [t, Complex.I_sq, Complex.inv_I, Complex.mem_slitPlane_iff,
+      intValue?_eq_some_iff, hhalf]
 
 /-- Neither split principal power is licensed on this nonreal slope. -/
 theorem quadratic066_split_cases_do_not_cover_complex :
