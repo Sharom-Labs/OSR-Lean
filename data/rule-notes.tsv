@@ -7363,6 +7363,8 @@
 =2b77e63174	corrected: Integrates the quadratic power at a repeated root before differentiating the affine factor.
 =87d9fa8f27	corrected: Pulls the defined constant quadratic power out of an integral of the written affine power.
 =5045c90f0e	strengthened: Records the unmodified release formula and its literal selectors, without a discriminant or shape guard.
+=7df4ff11d5	corrected: Remove a stationary affine denominator factor by taking its constant inverse outside the residual integral.
+=74ea43ddca	strengthened: Record the unchanged formula under its literal release tests without a nonzero slope or determinant guard.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26374,3 +26376,9 @@ integration.rubi01_02_01_02Rule061LinearPowerTimesQuadraticPowerReductionAsWritt
 integration.rubi01_02_01_02Rule064LinearPowerTimesQuadraticPowerReductionAsWritten	=5045c90f0e
 integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower	corrected: Pulls the defined stationary affine power out of an integral of the quadratic power.
 integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAsWritten	=5045c90f0e
+integration.rubi01_02_01_03Rule093QuadraticPowerOverTwoLinearsExpansionAtConstantFirstDenominator	=7df4ff11d5
+integration.rubi01_02_01_03Rule104OneOverProductOfLinearToThreeHalvesAndSqrtLinearAndSqrtQuadraticExpansionAtConstantFirstDenominator	=7df4ff11d5
+integration.rubi01_02_01_03Rule110LinearPowerTimesQuadraticPowerOverLinearExpansionAtConstantFirstDenominator	=7df4ff11d5
+integration.rubi01_02_01_03Rule093QuadraticPowerOverTwoLinearsExpansionAsWritten	=74ea43ddca
+integration.rubi01_02_01_03Rule104OneOverProductOfLinearToThreeHalvesAndSqrtLinearAndSqrtQuadraticExpansionAsWritten	=74ea43ddca
+integration.rubi01_02_01_03Rule110LinearPowerTimesQuadraticPowerOverLinearExpansionAsWritten	=74ea43ddca
