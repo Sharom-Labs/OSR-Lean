@@ -17,7 +17,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 namespace OSR.Rubi
 open OSR OSR.Calculus OSR.Toolkit OSR.FractionalPower Filter Topology
 
-private theorem nonzero_quadratic_at_written_complex_point {a b c t : ℂ}
+theorem nonzero_quadratic_at_written_complex_point {a b c t : ℂ}
     (hn : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0)
     (hF : ∀ᶠ y in 𝓝 t, a+b*y+c*y^2 ∈ Complex.slitPlane ∨ a+b*y+c*y^2 = 0) :
     a+b*t+c*t^2 ∈ Complex.slitPlane := by
@@ -101,7 +101,7 @@ abbrev logRadicalComplexCut (repeated : Bool) (env : String → ℂ) (y : ℂ) :
   if repeated then 1+(logRadicalComplexU env y-1)*logRadicalComplexSlope env y/(2*env "e")
   else logRadicalComplexU env y
 
-private theorem complex_radical_log_slope (E : HeadInterpretation ℂ) (env : String → ℂ) {t : ℂ}
+theorem complex_radical_log_slope (E : HeadInterpretation ℂ) (env : String → ℂ) {t : ℂ}
     (ht : logRadicalComplexQ env t ∈ Complex.slitPlane) :
     HasDerivAt (logRadicalComplexU env) (logRadicalComplexSlope env t) t := by
   have hq : (FieldInterpretation.complex.withHeadInterpretation E).rootDefined (logRadicalComplexQ env t) 2 :=
@@ -109,7 +109,7 @@ private theorem complex_radical_log_slope (E : HeadInterpretation ℂ) (env : St
   exact (Section03_05.hasDerivAt_linear_add_sqrt_quadratic (d := env "d") (e := env "e") (f := env "f")
     (SquareRootLaws.complex E) hq (Complex.slitPlane_ne_zero ht)).2
 
-private theorem regular_complex_radical_log_slope_ne (env : String → ℂ) {t : ℂ}
+theorem regular_complex_radical_log_slope_ne (env : String → ℂ) {t : ℂ}
     (ht : logRadicalComplexQ env t ∈ Complex.slitPlane) (hf : env "f" ≠ 0)
     (hΔ : env "b"^2 - 4*env "a"*env "c" ≠ 0) (hu : logRadicalComplexU env t ≠ 0)
     (he : env "e"^2 = env "c"*env "f"^2) : logRadicalComplexSlope env t ≠ 0 := by
@@ -172,7 +172,7 @@ theorem repeated_complex_radical_log_cut_iff (E : HeadInterpretation ℂ) (env :
     have hD := (hasDerivAt_const t (logRadicalComplexU env t)).congr_of_eventuallyEq hc
     exact False.elim (mul_ne_zero two_ne_zero he0 (hm.unique hD))
 
-private theorem complex_radical_log_chart_local (E : HeadInterpretation ℂ) (repeated : Bool)
+theorem complex_radical_log_chart_local (E : HeadInterpretation ℂ) (repeated : Bool)
     (env : String → ℂ) {t : ℂ} (ht : logRadicalComplexQ env t ∈ Complex.slitPlane)
     (hu : logRadicalComplexU env t ≠ 0) (he : env "e"^2 = env "c"*env "f"^2)
     (ha : if repeated then env "e" ≠ 0 ∧ env "b"^2 - 4*env "a"*env "c" = 0
@@ -223,7 +223,7 @@ def logRadicalComplexChart (r : CalculusRule) (repeated weighted : Bool) : Calcu
     offCutComplex := [logRadicalChartCutExpr repeated]
     excluded := [] }
 
-private theorem complex_radical_cut_expr_domain (E : HeadInterpretation ℂ) (repeated weighted : Bool)
+theorem complex_radical_cut_expr_domain (E : HeadInterpretation ℂ) (repeated weighted : Bool)
     (env : String → ℂ) (y : ℂ) (hq : logRadicalComplexQ env y ∈ Complex.slitPlane) (he : repeated = true → env "e" ≠ 0) :
     let r := logRadicalComplexChart (foldSource weighted) repeated weighted
     HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
@@ -240,7 +240,7 @@ private theorem complex_radical_cut_expr_domain (E : HeadInterpretation ℂ) (re
     complex_log_radical [logRadicalComplexChart, logRadicalByDirectSlope, logRadicalChartCutExpr, logRadicalRepeatedCut, logRadicalSlopeNum, logRadicalU, logRadicalQ, logRadicalRoot, logRadicalComplexCut, logRadicalComplexSlope, logRadicalComplexU, logRadicalComplexQ, hq, h2, hs, he]
   all_goals ring
 
-private theorem hasDerivAt_complex_log_weight_primitive (E : HeadInterpretation ℂ) {g m t : ℂ}
+theorem hasDerivAt_complex_log_weight_primitive (E : HeadInterpretation ℂ) {g m t : ℂ}
     (h : (PowerExtension.complexWithHeads E).powDefined (g*t) m) (hm : m ≠ -1) :
     HasDerivAt (fun y : ℂ => (g*y)^(m+1)/(g*(m+1))) ((g*t)^m) t := by
   have K := PowerDerivativeLaws.complexWithHeads E
