@@ -18,6 +18,7 @@ def rubi04_01_03_01Rule005TwoPowersOfLinearInSinTimesLinearInSinClosedFormHalfAn
       .app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") s)) (.var "m"))
         (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") s)) (.var "n")))
         (.app2 .add (.var "A") (.app2 .mul (.var "B") s))) with
+    shape := .antiderivSubst
     conditions := rubi04_01_03_01Rule005TwoPowersOfLinearInSinTimesLinearInSinClosedForm.conditions.take 2 ++ [.ne (.var "f") (.int 0)] }
 
 private theorem opposed_sine_powers_half_angle_holds {𝕜 : Type} [RCLike 𝕜] [CharZero 𝕜]
