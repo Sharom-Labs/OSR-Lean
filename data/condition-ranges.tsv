@@ -11557,3 +11557,10 @@ integration.rubi01_01_02_09Rule042LinearPowerTimesLinearTimesQuadraticBinomialPo
 integration.rubi01_01_02_09Rule081TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Translated source selectors, with no added restrictions.
 integration.rubi01_01_02_09Rule103OneOverProductOfSqrtLinearAndLinearToThreeHalvesAndSqrtQuadraticBinomialExpansionAsPrinted	*	-	-	-	Translated source selectors, with no added restrictions.
 integration.rubi01_01_02_09Rule103OneOverProductOfSqrtLinearAndLinearToThreeHalvesAndSqrtQuadraticBinomialExpansionAsPrintedByLoweringThreeHalves	written	NeQ[f, 0]	-	-	The slope is nonzero on the source pattern.
+integration.rubi01_01_01_03Rule065ThreeLinearPowersClosedFormAsPrinted	*	-	-	-	Written mathematical selectors.
+integration.rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedFormAsPrinted	*	-	-	-	Written mathematical selectors.
+integration.rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedFormAsPrinted	*	-	-	-	Written mathematical selectors.
+integration.rubi01_01_01_03Rule074XPowerTimesTwoLinearPowersClosedFormAsPrinted	*	-	-	-	Written mathematical selectors.
+integration.rubi01_01_01_03Rule076ThreeLinearPowersClosedFormAsPrinted	*	-	-	-	Written mathematical selectors.
+integration.rubi01_01_01_03Version4_16Rule062XPowerTimesTwoLinearPowersClosedFormAsPrinted	*	-	-	-	Written mathematical selectors.
+integration.rubi01_01_01_03Version4_16Rule064ThreeLinearPowersClosedFormAsPrinted	*	-	-	-	Written mathematical selectors.
