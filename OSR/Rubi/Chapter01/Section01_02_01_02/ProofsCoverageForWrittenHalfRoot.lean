@@ -1,7 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsHalfRoot
+public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedHalfRoot
+public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules078To088AndUnreleasedRules129To137AndVersion4_16Rules001To002WithRootsOfQuadratic
 public import OSR.Toolkit.VariantCoverage
+import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsHalfRoot
 import OSR.Toolkit.BranchCuts
 
 @[expose] public section
@@ -21,7 +23,7 @@ def rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten : Calculu
 
 local notation "written" => rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten
 
-private theorem squareQuarter_ne_integer {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+private theorem square_quarter_ne_integer {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
     {m : 𝕜} (hm : m ^ 2 = (4 : 𝕜)⁻¹) (k : ℤ) : m ≠ k := by
   have hh : (1 / 2 : 𝕜) ^ 2 = (4 : 𝕜)⁻¹ := by norm_num [← div_pow]
   have hf : (m - 1 / 2) * (m + 1 / 2) = 0 := by linear_combination hm - hh
@@ -60,7 +62,7 @@ theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten_cover
     have hm' : env "m" ^ 2 = (4 : ℝ)⁻¹ := by
       simpa [evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real,
         PowerExtension.realWithHeads, PowerExtension.real, Real.rpow_natCast, one_div] using hm
-    have hn : ∀ k : ℤ, env "m" ≠ k := squareQuarter_ne_integer hm'
+    have hn : ∀ k : ℤ, env "m" ≠ k := square_quarter_ne_integer hm'
     readHalfRoot [hn]
 
 /-- The same written exponent test suffices on the complex source chart. -/
@@ -83,7 +85,41 @@ theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten_cover
     have hm' : env "m" ^ 2 = (4 : ℂ)⁻¹ := by
       simpa [evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
         PowerExtension.complexWithHeads, PowerExtension.complex, Complex.cpow_natCast, one_div] using hm
-    have hn : ∀ k : ℤ, env "m" ≠ k := squareQuarter_ne_integer hm'
+    have hn : ∀ k : ℤ, env "m" ≠ k := square_quarter_ne_integer hm'
+    readHalfRoot [hn]
+
+/-- The unchanged substitution holds under the literal half-order selector. -/
+theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads [] written .real := by
+  have h := rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution_holds_real
+  refine ⟨h.1, fun E hE env hc => h.2 E hE env ?_⟩
+  intro c hmem
+  simp only [rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution, List.mem_singleton] at hmem
+  subst c
+  have hm := (hc _ List.mem_cons_self).2.2
+  have hm' : env "m" ^ 2 = (4 : ℝ)⁻¹ := by
+    simpa [evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real,
+      PowerExtension.realWithHeads, PowerExtension.real, Real.rpow_natCast, one_div] using hm
+  have hn : ∀ k : ℤ, env "m" ≠ k := square_quarter_ne_integer hm'
+  readHalfRoot [hn]
+
+/-- The same written substitution holds over ℂ on its source chart. -/
+theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads [] written .complex := by
+  have h := rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution_holds_complex
+  refine ⟨h.1, fun E hE => ⟨?_, ?_, ?_⟩⟩
+  · simp [rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten, rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution]
+  · simp [rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten, rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution]
+  · intro env hc
+    refine (h.2 E hE).2.2 env ?_
+    intro c hmem
+    simp only [rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution, List.mem_singleton] at hmem
+    subst c
+    have hm := (hc _ List.mem_cons_self).2.2
+    have hm' : env "m" ^ 2 = (4 : ℂ)⁻¹ := by
+      simpa [evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
+        PowerExtension.complexWithHeads, PowerExtension.complex, Complex.cpow_natCast, one_div] using hm
+    have hn : ∀ k : ℤ, env "m" ≠ k := square_quarter_ne_integer hm'
     readHalfRoot [hn]
 
 end OSR.Rubi
