@@ -5,6 +5,7 @@ public import OSR.Toolkit.VariantCoverage
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter09.Section09_02.ProofsRule006OneOverProductOfFunctionAndSqrtFunctionClosedForm
+import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.PiecewiseLinear
 import OSR.Toolkit.PiecewiseLinearRoots
@@ -192,5 +193,86 @@ theorem rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten_covered_by_
     exact ⟨rfl, rfl, rfl⟩
   · obtain ⟨E, hE, hs, -⟩ := two_roots_real_witness
     exact ⟨E, fun _ => 0, 0, hE, hs⟩
+
+private theorem two_roots_complex_witness : ∃ E : HeadInterpretation ℂ,
+    E.Admits HeadSemantics.complex rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.heads ∧
+    (CoverageReading.complex E).SourceAt rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten (fun _ => 0) 0 ∧
+    ¬ (CoverageReading.complex E).defined rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten (fun _ => 0) rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.result := by
+  obtain ⟨D, hD⟩ := exists_admits_of_allHeadsHaveMeaning _ _
+    (by simp [AllHeadsHaveMeaning, rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads, Heads.derivative, Heads.piecewiseLinear,
+      Heads.differByPositiveReal, Heads.nowhereEqual] : AllHeadsHaveMeaning HeadSemantics.complex rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads)
+  let E : HeadInterpretation ℂ := { D with
+      fn := fun n args => (if n = "u" then 2 else 1) + args.headD 0
+      fnDefined := fun _ _ => True }
+  have hE : E.Admits HeadSemantics.complex rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads := by
+    intro h hh m hm
+    cases m <;> exact hD _ hh _ hm
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let rd := derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads]) hE
+  have hP := hE Heads.piecewiseLinear (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads]) _ rfl
+  have hA := hE Heads.differByPositiveReal (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads]) _ rfl
+  have hN := hE Heads.nowhereEqual (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads]) _ rfl
+  simp only [HeadInterpretation.GivesMeaning, Heads.piecewiseLinear, Heads.piecewiseLinearMeaning, Heads.differByPositiveReal,
+    Heads.differByPositiveRealMeaning, Heads.nowhereEqual, Heads.nowhereEqualMeaning] at hP hA hN
+  have d (c t : ℂ) : HasDerivAt (fun v => c + v) 1 t := (hasDerivAt_id' t).const_add c
+  have bd (c t : ℂ) : E.bindDefined ⟨"calculus1", "diff"⟩ [⟨(fun v => c + v), fun _ => True⟩] [t] :=
+    (rd.dom _ _).mpr ⟨.of_forall fun _ => trivial, (d c t).differentiableAt⟩
+  have bv (c t : ℂ) : E.bind ⟨"calculus1", "diff"⟩ [(fun v => c + v)] [t] = 1 :=
+    (rd.val _ _).trans (d c t).deriv
+  have K := (InterpretationLaws.complexWithHeads E).pow
+  dsimp [E] at bd bv hP hA hN
+  have hs : (CoverageReading.complex E).SourceAt rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten (fun _ => 0) 0 := by
+    refine ⟨?_, ?_⟩
+    · simp only [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten, rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept, rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm, CoverageReading.complex,
+        ConditionHoldsWithPrincipalValues, HaveValuesSomewhereOffCuts, HasValueOffCuts, ArgumentsHaveValuesOffCuts,
+        evalWithPowers, evalArgumentsWithPowers, evalBodiesOffCuts, evalBodiesAsFunctions, evalBodies,
+        eval, evalArguments, Defined, DefinedArguments, DefinedSomewhere, List.mem_cons, List.not_mem_nil, or_false,
+        forall_eq_or_imp, forall_eq, FieldInterpretation.withHeadInterpretation, Function.update_self, PrincipalDomain.complex, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+        Int.cast_neg, Int.cast_one, Int.cast_zero, K.pow_neg_one]
+      norm_num [E, bd, bv, hP, hA, hN, PowerExtension.complexWithHeads, PowerExtension.complex, Complex.mem_slitPlane_iff]
+      refine ⟨⟨1, one_ne_zero, d 2⟩, ⟨1, one_ne_zero, d 1⟩, ?_⟩
+      exact ⟨1, by norm_num, by norm_num⟩
+    · have ha : ∀ᶠ t : ℂ in 𝓝 0, -1 < t.re := by
+        exact Complex.continuous_re.continuousAt.eventually (lt_mem_nhds (by norm_num : (-1 : ℝ) < (0 : ℂ).re))
+      filter_upwards [ha] with t ht
+      have h1 : (1 + t : ℂ) ∈ Complex.slitPlane := by
+        apply Complex.mem_slitPlane_iff.mpr; left; simp; linarith
+      have h2 : (2 + t : ℂ) ∈ Complex.slitPlane := by
+        apply Complex.mem_slitPlane_iff.mpr; left; simp; linarith
+      have hn1 : ComplexFunctions.sqrt (1 + t) ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero h1))
+      have hn2 : ComplexFunctions.sqrt (2 + t) ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero h2))
+      norm_num [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten, rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept,
+        rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm, CoverageReading.complex,
+        HasValueOffCuts, ArgumentsHaveValuesOffCuts, evalWithPowers, evalArgumentsWithPowers, Expr.args, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
+        PrincipalDomain.complex, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+        CalculusRule.residualIntegralHoles, E, PowerExtension.complexWithHeads, intValue?_eq_some_iff, h1, h2, hn1, hn2]
+  refine ⟨E, hE, hs, ?_⟩
+  have root1 : ComplexFunctions.sqrt (1 : ℂ) = 1 := by simp [ComplexFunctions.sqrt]
+  have root2 : ComplexFunctions.sqrt (2 : ℂ) = (Real.sqrt 2 : ℂ) := by
+    simpa using (show ComplexFunctions.sqrt ((2 : ℝ) : ℂ) = (Real.sqrt 2 : ℂ) by
+      rw [ComplexFunctions.sqrt, Real.sqrt_eq_rpow, Complex.ofReal_cpow (by norm_num)]
+      congr 1
+      norm_num)
+  norm_num [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten, rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept,
+    rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm, CoverageReading.complex,
+    HasValueOffCuts, ArgumentsHaveValuesOffCuts, HaveValuesSomewhereOffCuts, evalWithPowers, evalArgumentsWithPowers,
+    FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, E, bd, bv,
+    PrincipalDomain.complex, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+    CalculusRule.residualIntegralHoles, K.pow_neg_one, PowerExtension.complexWithHeads,
+    evalBodies, evalBodiesAsFunctions, eval, evalArguments, DefinedSomewhere, Defined, DefinedArguments, Expr.args, root1, root2, intValue?_eq_some_iff, Complex.mem_slitPlane_iff]
+
+/-- With `u(z)=2+z` and `v(z)=1+z`, the uncut written statement fails at zero:
+its two roots are regular, but the displayed arctanh is on its moving cut. -/
+theorem rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten_not_holds_complex :
+    ¬ (∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.heads →
+      let S := CoverageReading.complex E
+      rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.HoldsOnDomain
+        (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+        (S.defined rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten) S.condition rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.body) := by
+  intro h
+  obtain ⟨E, hE, hs, hbad⟩ := two_roots_complex_witness
+  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten) rfl (fun _ => 0) 0 hs.1 hs.2 ?_ (h E hE)
+  simpa only [Function.update_eq_self] using hbad
+
 end
 end OSR.Rubi
