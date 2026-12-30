@@ -7460,6 +7460,7 @@
 =91ed0d7912	strengthened: Use the historical parameter tests without requiring a nonzero resultant.
 =a48f9ebb91	corrected: Keep the original factors under the inverse coordinate and absorb the Jacobian in the residual without reading the polynomial degree.
 =8dbc8b2340	result: Restore the written polynomial and negative integral order selectors without the added degree-definedness test.
+=94572b170e	strengthened: The written degree balance supplies the leading coefficient’s definedness; retain the separate power and branch requirements.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -27054,3 +27055,6 @@ integration.rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubsti
 integration.rubi01_02_03_06Rule015XPowerTimesPolynomialTimesTrinomialPowerSubstitutionByReciprocalWithoutDegree	=a48f9ebb91
 integration.rubi01_02_03_06Rule017XPowerTimesPolynomialTimesTrinomialPowerSubstitutionAsPrinted	=8dbc8b2340
 integration.rubi01_02_03_06Rule017XPowerTimesPolynomialTimesTrinomialPowerSubstitutionByReciprocalWithoutDegree	=a48f9ebb91
+integration.rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance	=94572b170e
+integration.rubi01_02_03_05Rule013PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance	=94572b170e
+integration.rubi01_02_03_05Rule014PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance	=94572b170e

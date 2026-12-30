@@ -52,6 +52,35 @@ theorem leading_coefficient_defined (E : HeadInterpretation K) {f : PartialFunct
 
 abbrev weight (name x : String) : Expr := .fn name (.args [.var x])
 noncomputable abbrev degree (name x : String) : Expr := .bind polynomialDegree.sym x (.args [weight name x]) (.args [])
+noncomputable abbrev leadingCoefficient (name x : String) : Expr :=
+  .bind polynomialCoefficient.sym x (.args [weight name x]) (.args [degree name x])
+
+/-- A selector evaluating the degree already ensures the nested coefficient
+    has a value; no second condition on the polynomial is required. -/
+theorem leading_coefficient_of_degree {I : FieldInterpretation K} {P : PowerExtension I}
+    (hX : I.ext.GivesMeaning polynomialDegree.sym polynomialDegreeMeaning)
+    (hC : I.ext.GivesMeaning polynomialCoefficient.sym polynomialCoefficientMeaning)
+    {env : String → K} {name x : String}
+    (h : DefinedWithPowers I P env (degree name x)) :
+    DefinedWithPowers I P env (leadingCoefficient name x) := by
+  let f : PartialFunction K := ⟨fun u => eval I (Function.update env x u) (weight name x),
+    fun u => Defined I (Function.update env x u) (weight name x)⟩
+  have hp := (hX.2 [f] []).1 h.2.2
+  exact ⟨⟨h, trivial⟩, h.2.1, (leading_coefficient_defined I.ext hX hC hp.1 hp.2).2⟩
+
+/-- The same implication for conditions read using complex principal values. -/
+theorem leading_coefficient_of_degree_principal {I : FieldInterpretation K} {P : PowerExtension I}
+    {V : PrincipalDomain K}
+    (hX : I.ext.GivesMeaning polynomialDegree.sym polynomialDegreeMeaning)
+    (hC : I.ext.GivesMeaning polynomialCoefficient.sym polynomialCoefficientMeaning)
+    {env : String → K} {name x : String} {varying : List String}
+    (h : HasValueOffCuts I P V varying env (degree name x)) :
+    HasValueOffCuts I P V varying env (leadingCoefficient name x) := by
+  let f : PartialFunction K := ⟨fun u => eval I (Function.update env x u) (weight name x),
+    fun u => Defined I (Function.update env x u) (weight name x)⟩
+  have hp := (hX.2 [f] []).1 h.2.2
+  exact ⟨⟨h, trivial⟩, h.2.1, (leading_coefficient_defined I.ext hX hC hp.1 hp.2).2⟩
+
 abbrev zeroTest (name x : String) : Condition :=
   .pred identicallyEqual.sym x (.args [weight name x, .int 0]) (.args [])
 
