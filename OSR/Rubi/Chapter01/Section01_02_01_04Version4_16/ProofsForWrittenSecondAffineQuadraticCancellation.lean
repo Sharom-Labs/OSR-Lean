@@ -26,7 +26,7 @@ private noncomputable def sample {K : Type} [Field K] (s : String) : K :=
 
 private theorem half_ne_int {K : Type} [NontriviallyNormedField K] [CharZero K] {u : K}
     (k : ℤ) (hk : ¬ (2 : ℤ) ∣ k) (hu : u * ((2 : ℤ) : K) = k) (j : ℤ) : u ≠ j :=
-  fun h => InterpretationLaws.not_exists_int_and_of_not_dvd (quadraticBase := fun _ => True) k 2 hk hu ⟨j, h, trivial⟩
+  fun h => InterpretationLaws.not_exists_int_and_of_not_dvd (Q := fun _ => True) k 2 hk hu ⟨j, h, trivial⟩
 
 local macro "read_complex" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
   `(tactic| norm_num [$ts,*, CoverageReading.complex, ConditionHoldsWithPrincipalValues, HasValueOffCuts,

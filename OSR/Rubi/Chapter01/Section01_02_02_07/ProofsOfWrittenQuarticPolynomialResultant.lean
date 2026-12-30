@@ -114,7 +114,7 @@ theorem not_holds_written_real (full : Bool) :
   refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted full)
     (I := FieldInterpretation.real.withHeadInterpretation (oneFunction E))
     (P := PowerExtension.realWithHeads (oneFunction E))
-    (weightBase := (CoverageReading.real (oneFunction E)).defined (asPrinted full))
+    (D := (CoverageReading.real (oneFunction E)).defined (asPrinted full))
     (C := (CoverageReading.real (oneFunction E)).condition)
     (by cases full <;> rfl) (integral_lookup full) sample 2 hs.1 hs.2 ?_ ?_
   · intro Φ bad
@@ -183,7 +183,7 @@ theorem not_holds_written_complex (full : Bool) :
   refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted full)
     (I := FieldInterpretation.complex.withHeadInterpretation (oneFunction E))
     (P := PowerExtension.complexWithHeads (oneFunction E))
-    (weightBase := (CoverageReading.complex (oneFunction E)).defined (asPrinted full))
+    (D := (CoverageReading.complex (oneFunction E)).defined (asPrinted full))
     (C := (CoverageReading.complex (oneFunction E)).condition)
     (by cases full <;> rfl) (integral_lookup full) sample 2 hs.1 hs.2 ?_ ?_
   · intro Φ bad
