@@ -215,12 +215,15 @@ theorem rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingRealForm_holds_rea
   · exact mul_inv_cancel_right₀ hW _
   · ring
 
-theorem rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_holds_complex_with_heads_aux {F' : Expr} (E : HeadInterpretation ℂ)
-    (hB : RestrictedIntegrandHasValueAndPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.conditions rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.body F'
+theorem rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_holds_complex_with_heads_aux {F' : Expr} {cs : List Condition} (E : HeadInterpretation ℂ)
+    (hc0 : ∀ env, AllConditionsHold (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env cs →
+      AllConditionsHold (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.conditions)
+    (hB : RestrictedIntegrandHasValueAndPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) cs rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.body F'
       [((.app1 .sin (.app2 .add (.app2 .mul (.var "d") (.pow (.int 2) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.int 2) (.int (-1)))))), (.app2 .mul (.int 2) (.var "n")))]) :
-    ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.conditions F' rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.result rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.integrals := by
+    ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" cs F' rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.result rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.integrals := by
   have L := InterpretationLaws.complexWithHeads E
   refine L.rewriting_holds_of_equal_logarithmic_derivatives hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hc := hc0 env hc
   have hF := hN.self_of_nhds
   simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true] at hz
   slope_values [rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts] at hc hF hz ⊢
@@ -257,6 +260,6 @@ theorem rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts
 
 theorem rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.heads rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["c"] (by decide) <|
   holdsOffAllCutsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts.heads]) rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
-    fun E => rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_holds_complex_with_heads_aux E (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts]))
+    fun E => rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts_holds_complex_with_heads_aux E (fun _ h => h) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_07_07Rule032ExpTimesPowerOfLinearInCosRewritingAwayFromBranchCuts]))
 
 end OSR.Rubi
