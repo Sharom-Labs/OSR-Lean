@@ -3,9 +3,13 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules002To018
 public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.Provenance -- shake: keep (used by exposed rule definitions)
+
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_03_01.ProofsSplitCardanoOnPrincipalChart -- shake: keep (export discovers the theorem here)
+import OSR.Toolkit.IntegerLiterals -- shake: keep (required by the older generic proofs)
+
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.MiscellaneousAlgebraic
 import OSR.Toolkit.WeakerConditions
