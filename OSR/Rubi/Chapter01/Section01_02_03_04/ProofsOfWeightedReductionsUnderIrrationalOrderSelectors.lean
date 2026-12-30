@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsWeightedPowersAtArbitraryOuterOrder
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.WithoutHeads
 
 @[expose] public section
 
@@ -154,42 +155,58 @@ end OSR.Rubi.WeightedReductionsUnderIrrationalOrderSelectors
 
 namespace OSR.Rubi
 
-open OSR.Calculus WeightedReductionsUnderIrrationalOrderSelectors
+open OSR.Calculus OSR.FractionalPower WeightedReductionsUnderIrrationalOrderSelectors
 
 theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReduction_holds_real :
-    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReduction.HoldsForAllExponents .real :=
-  original_holds_real true
+    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReduction.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReduction.heads .real :=
+  holdsOffAllCutsWithHeads_real_of_holds_f (by decide) (original_holds_real true)
 
 theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReduction_holds_complex :
-    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReduction.HoldsForAllExponents .complex :=
-  original_holds_complex true
+    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReduction.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReduction.heads .complex :=
+  .of_off_all_cuts (by decide) <| holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) <|
+    holdsOffAllCuts_of_holdsForAllExponents (by decide) (original_holds_complex true)
 
 theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction_holds_real :
-    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction.HoldsForAllExponents .real :=
-  original_holds_real false
+    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction.heads .real :=
+  holdsOffAllCutsWithHeads_real_of_holds_f (by decide) (original_holds_real false)
 
 theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction_holds_complex :
-    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction.HoldsForAllExponents .complex :=
-  original_holds_complex false
+    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction.heads .complex :=
+  .of_off_all_cuts (by decide) <| holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) <|
+    holdsOffAllCuts_of_holdsForAllExponents (by decide) (original_holds_complex false)
 
 def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept : CalculusRule := printedWithNonzeroIntercept true
 
+def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.heads : List OSR.HeadSemantics := []
+
 theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept_holds_real :
-    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.HoldsForAllExponents .real :=
-  printed_with_nonzero_intercept_holds_real true
+    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.heads .real :=
+  holdsOffAllCutsWithHeads_real_of_holds_f (by decide) (printed_with_nonzero_intercept_holds_real true)
 
 theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept_holds_complex :
-    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.HoldsForAllExponents .complex :=
-  printed_with_nonzero_intercept_holds_complex true
+    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.heads .complex :=
+  .of_off_all_cuts (by decide) <| holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) <|
+    holdsOffAllCuts_of_holdsForAllExponents (by decide) (printed_with_nonzero_intercept_holds_complex true)
 
 def rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept : CalculusRule := printedWithNonzeroIntercept false
 
+def rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.heads : List OSR.HeadSemantics := []
+
 theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept_holds_real :
-    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.HoldsForAllExponents .real :=
-  printed_with_nonzero_intercept_holds_real false
+    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.heads .real :=
+  holdsOffAllCutsWithHeads_real_of_holds_f (by decide) (printed_with_nonzero_intercept_holds_real false)
 
 theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept_holds_complex :
-    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.HoldsForAllExponents .complex :=
-  printed_with_nonzero_intercept_holds_complex false
+    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.heads .complex :=
+  .of_off_all_cuts (by decide) <| holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) <|
+    holdsOffAllCuts_of_holdsForAllExponents (by decide) (printed_with_nonzero_intercept_holds_complex false)
 
 end OSR.Rubi

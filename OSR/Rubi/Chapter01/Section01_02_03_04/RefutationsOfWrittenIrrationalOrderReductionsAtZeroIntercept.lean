@@ -39,14 +39,16 @@ local macro "read_irr_real" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =
   real_defined [$ts,*, asPrinted, original, r91, r92,
     rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReduction,
     rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction, sample, twice, discr, irr, ord, v, z, m, s,
-    Function.update, FieldInterpretation.real, PowerExtension.real, Real.rpow_intCast,
+    Function.update, FieldInterpretation.real, PowerExtension.real, FieldInterpretation.withHeadInterpretation,
+    PowerExtension.realWithHeads, Real.rpow_intCast,
     intValue?_eq_some_iff, Expr.closed, assignmentWithIntegralValues, List.lookup])
 
 local macro "read_irr_complex" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic => `(tactic|
   norm_num [$ts,*, *, asPrinted, original, r91, r92,
     rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReduction,
     rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction, sample, twice, discr, irr, ord, v, z, m, s,
-    Function.update, FieldInterpretation.complex, PowerExtension.complex, Complex.cpow_intCast,
+    Function.update, FieldInterpretation.complex, PowerExtension.complex, FieldInterpretation.withHeadInterpretation,
+    PowerExtension.complexWithHeads, Complex.cpow_intCast,
     Complex.cpow_natCast, Complex.cpow_neg_one, Complex.cpow_ne_zero_iff, Complex.mem_slitPlane_iff,
     ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.closed, intValue?_eq_some_iff,
     CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
@@ -62,10 +64,13 @@ private theorem complex_near : ∀ᶠ x : ℂ in 𝓝 1, x ∈ Complex.slitPlane
   · exact hn2.eventually (Complex.isOpen_slitPlane.mem_nhds (by simpa using h1))
   · exact (hn.add hn2).eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
 
-theorem as_printed_not_holds_real (tri : Bool) : ¬ (asPrinted tri).HoldsForAllExponents .real := by
-  cases tri <;> first
-  | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted false) rfl ?_ (sample n) 1 ?_ ?_ ?_
-  | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted true) rfl ?_ (sample n) 1 ?_ ?_ ?_
+theorem as_printed_not_holds_real (tri : Bool) : ¬ (asPrinted tri).HoldsForAllExponentsWithHeads [] .real := by
+  cases tri <;> intro h
+  all_goals
+    have hOn := (h.2 (HeadInterpretation.none : HeadInterpretation ℝ) (by simp [HeadInterpretation.Admits]))
+    first
+    | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted false) rfl ?_ (sample n) 1 ?_ ?_ ?_ hOn
+    | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted true) rfl ?_ (sample n) 1 ?_ ?_ ?_ hOn
   all_goals first
   | (intro i hi; simp [asPrinted, original, r91, r92, rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReduction, rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction] at hi; subst i; rfl)
   | (have hi : ∃ k : ℤ, (-1 : ℝ) = k := ⟨-1, by norm_num⟩; read_irr_real [irr_real, hi]; done)
@@ -77,10 +82,13 @@ theorem as_printed_not_holds_real (tri : Bool) : ¬ (asPrinted tri).HoldsForAllE
      read_irr_real [hx, h1, h2, h3]; done)
   | (intro Φ; read_irr_real []; done)
 
-theorem as_printed_not_holds_complex (tri : Bool) : ¬ (asPrinted tri).HoldsForAllExponents .complex := by
-  cases tri <;> first
-  | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted false) rfl ?_ (sample (n : ℂ)) 1 ?_ ?_ ?_
-  | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted true) rfl ?_ (sample (n : ℂ)) 1 ?_ ?_ ?_
+theorem as_printed_not_holds_complex (tri : Bool) : ¬ (asPrinted tri).HoldsForAllExponentsWithHeads [] .complex := by
+  cases tri <;> intro h
+  all_goals
+    have hOn := (h.2 (HeadInterpretation.none : HeadInterpretation ℂ) (by simp [HeadInterpretation.Admits])).2.2
+    first
+    | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted false) rfl ?_ (sample (n : ℂ)) 1 ?_ ?_ ?_ hOn
+    | refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted true) rfl ?_ (sample (n : ℂ)) 1 ?_ ?_ ?_ hOn
   all_goals first
   | (intro i hi; simp [asPrinted, original, r91, r92, rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReduction, rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction] at hi; subst i; rfl)
   | (have hi : ∃ k : ℤ, (-1 : ℂ) = k := ⟨-1, by norm_num⟩; read_irr_complex [irr_complex, hi]; done)
@@ -103,19 +111,35 @@ open OSR.Calculus WeightedReductionsUnderIrrationalOrderSelectors WrittenIrratio
 /-- The release's trinomial reduction has an unguarded intercept divisor. -/
 def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted : OSR.Calculus.CalculusRule := asPrinted true
 
-theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted_not_holds_real :
-    ¬ rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.HoldsForAllExponents .real := as_printed_not_holds_real true
+def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.heads : List OSR.HeadSemantics := []
 
+/-- With `n=√2`, `p=-2`, `a=0`, and the other coefficients one, the source is
+regular at `x=1` but the literal intercept divisor is zero. -/
+theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted_not_holds_real :
+    ¬ rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.heads .real := as_printed_not_holds_real true
+
+/-- With `n=√2`, `p=-2`, `a=0`, and the other coefficients one, the source is
+regular at `x=1` but the literal intercept divisor is zero. -/
 theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted_not_holds_complex :
-    ¬ rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.HoldsForAllExponents .complex := as_printed_not_holds_complex true
+    ¬ rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.heads .complex := as_printed_not_holds_complex true
 
 /-- The release's binomial reduction has the same unguarded divisor. -/
 def rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted : OSR.Calculus.CalculusRule := asPrinted false
 
-theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted_not_holds_real :
-    ¬ rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.HoldsForAllExponents .real := as_printed_not_holds_real false
+def rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.heads : List OSR.HeadSemantics := []
 
+/-- With `n=√2`, `p=-2`, `a=0`, and the other coefficients one, the source is
+regular at `x=1` but the literal intercept divisor is zero. -/
+theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted_not_holds_real :
+    ¬ rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.heads .real := as_printed_not_holds_real false
+
+/-- With `n=√2`, `p=-2`, `a=0`, and the other coefficients one, the source is
+regular at `x=1` but the literal intercept divisor is zero. -/
 theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted_not_holds_complex :
-    ¬ rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.HoldsForAllExponents .complex := as_printed_not_holds_complex false
+    ¬ rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.heads .complex := as_printed_not_holds_complex false
 
 end OSR.Rubi
