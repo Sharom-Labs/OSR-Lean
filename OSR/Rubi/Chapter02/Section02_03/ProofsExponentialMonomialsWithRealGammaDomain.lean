@@ -291,4 +291,189 @@ theorem rubi02_03Rule024LinearPowerTimesExpOfBinomialInLinearClosedFormWithUnspl
     CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule024LinearPowerTimesExpOfBinomialInLinearClosedFormWithUnsplitGammaPrefactorOffCut.heads rubi02_03Rule024LinearPowerTimesExpOfBinomialInLinearClosedFormWithUnsplitGammaPrefactorOffCut .complex := OSR.FractionalPower.holdsForAllExponentsWithHeads_of_doubled_exponents ["F"] ["a", "b"] (by decide) <|
   rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm_holds_off_all_cuts
 
+
+/-- At the representative of the negative affine ray `c+d*x = −1`, the written
+Gamma argument is positive. This tests the actual power, including the sign of
+odd integer orders, rather than inferring positivity from the base logarithm. -/
+def gammaPositiveAtNegativeUnit : Condition :=
+  .gt (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b"))
+    (.pow (.int (-1)) (.var "n"))) (.app1 .ln (.var "F"))) (.int 0)
+
+private theorem gamma_positive_chart_near_negative_unit (E : HeadInterpretation ℝ)
+    {F b c d n : ℝ} (hd : d ≠ 0) (hn : (PowerExtension.realWithHeads E).powDefined (-1) n)
+    (hz : 0 < -(b * (PowerExtension.realWithHeads E).pow (-1) n * Real.log F)) :
+    let x := (-1-c)/d
+    ∀ᶠ v in 𝓝 x, (PowerExtension.realWithHeads E).powDefined (c+d*v) n ∧
+      0 < -(b * (PowerExtension.realWithHeads E).pow (c+d*v) n * Real.log F) := by
+  let x := (-1-c)/d
+  have hU : c+d*x = -1 := by dsimp [x]; field_simp; ring
+  have hC : ContinuousAt (fun v : ℝ => c+d*v) x := by fun_prop
+  have K := PowerDerivativeLaws.realWithHeads E
+  have hXP : (PowerExtension.realWithHeads E).powDefined (c+d*x) n := hU ▸ hn
+  refine (hC.eventually (K.defined_nhds _ _ hXP)).and ?_
+  have hpow : ContinuousAt (fun v => (PowerExtension.realWithHeads E).pow (c+d*v) n) x :=
+    (K.deriv _ _ hXP).continuousAt.comp_of_eq hC rfl
+  have hc := ((hpow.const_mul b).mul_const (Real.log F)).neg
+  exact hc.eventually (lt_mem_nhds (a := 0) (by simpa [hU] using hz))
+
+/-- The written gamma primitive on its positive real argument chart, including
+odd orders on the negative affine ray. -/
+def rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay : CalculusRule :=
+  { rubi02_03Rule014ExpOfBinomialInLinearClosedForm with
+    id := "integration.rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay"
+    offCutComplex := []
+    offCutReal := rubi02_03Rule014ExpOfBinomialInLinearClosedForm.offCutComplex
+    conditions := gammaPositiveAtNegativeUnit :: rubi02_03Rule014ExpOfBinomialInLinearClosedForm.conditions }
+
+noncomputable def rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay.heads : List HeadSemantics :=
+  rubi02_03Rule014ExpOfBinomialInLinearClosedForm.heads
+
+theorem rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay_holds_real :
+    rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay.HoldsForAllExponentsWithHeads
+      rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay.heads .real :=
+  .of_off_all_cuts_real <| by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay.heads,
+    rubi02_03Rule014ExpOfBinomialInLinearClosedForm.heads, Heads.incompleteGamma], fun E hE => ⟨?_, ?_⟩⟩
+  · intro env hc _
+    have h := hc _ (List.mem_cons_self ..)
+    have hd := hc (.ne (.var "d") (.int 0)) (by simp [rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay,
+      rubi02_03Rule014ExpOfBinomialInLinearClosedForm])
+    simp [gammaPositiveAtNegativeUnit, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      FieldInterpretation.real, FieldInterpretation.withHeadInterpretation] at h hd
+    have hx := gamma_positive_chart_near_negative_unit E (c := env "c") hd h.1.1 (by simpa [neg_mul] using h.2)
+    refine ⟨_, hx.mono fun v hv => (definedWithPowers_undefinedOnBranchCutsOf_real _ _).2 ⟨?_, ?_⟩⟩
+    · simp [rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay, rubi02_03Rule014ExpOfBinomialInLinearClosedForm,
+        DefinedWithPowers, evalWithPowers, PowerExtension.realWithHeads, h.1.2]
+      exact hv.1
+    · simpa [rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay, rubi02_03Rule014ExpOfBinomialInLinearClosedForm,
+        DefinedWithPowers, evalWithPowers, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
+        hv.1, h.1.2, neg_mul] using hv.2
+  · change AntiderivativeHoldsForAllExponents _ _ "x" rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay.conditions
+      (undefinedOnBranchCutsOf rubi02_03Rule014ExpOfBinomialInLinearClosedForm.body rubi02_03Rule014ExpOfBinomialInLinearClosedForm.offCutComplex) rubi02_03Rule014ExpOfBinomialInLinearClosedForm.result
+    intro env hc t hF
+    rw [evalWithPowers_undefinedOnBranchCutsOf]
+    refine rubi02_03Rule014ExpOfBinomialInLinearClosedFormWithRealGammaDomain_local
+      (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E) (TrigAndExpLaws.realWithHeads E)
+      (ExponentialBaseLaws.real E) (Section08_06.IncompleteGammaDerivativeLaws.real (hE.of_single_head (by simp [rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay.heads,
+        rubi02_03Rule014ExpOfBinomialInLinearClosedForm.heads])))
+      (Section08_06.IncompleteGammaPowerLaws.real E) env (fun c hm => hc c (List.mem_cons_of_mem _ hm)) t ?_
+    refine hF.mono fun v hv => ?_
+    obtain ⟨hs, hz⟩ := (definedWithPowers_undefinedOnBranchCutsOf_real _ _).1 hv
+    exact ⟨hs, fun e he => let h := hz e he; ⟨h.1, .inl h.2, .inl h.2⟩⟩
+
+/-- At the same representative the extra affine weight must have a value.
+The written proportionality makes this equivalent to weight definedness anywhere on the negative ray. -/
+def gammaAffineWeightAtNegativeUnit : Condition := .defined
+  (.pow (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.pow (.var "d") (.int (-1)))) (.var "m"))
+
+/-- The written gamma primitive on its positive real argument chart, including
+odd orders on the negative affine ray. -/
+def rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay : CalculusRule :=
+  { rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm with
+    id := "integration.rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay"
+    offCutComplex := []
+    offCutReal := rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.offCutComplex
+    conditions := gammaPositiveAtNegativeUnit :: gammaAffineWeightAtNegativeUnit :: rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.conditions }
+
+noncomputable def rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay.heads : List HeadSemantics :=
+  rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.heads
+
+theorem rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay_holds_real :
+    rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay.HoldsForAllExponentsWithHeads
+      rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay.heads .real :=
+  .of_off_all_cuts_real <| by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay.heads,
+    rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.heads, Heads.incompleteGamma], fun E hE => ⟨?_, ?_⟩⟩
+  · intro env hc _
+    have h := hc _ (List.mem_cons_self ..)
+    have hw := hc _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))
+    have he := hc (.eq (.app2 .add (.app2 .mul (.var "d") (.var "e"))
+      (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0)) (by simp [rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay, rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm])
+    have hd := hc (.ne (.var "d") (.int 0)) (by simp [rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay,
+      rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm])
+    simp [gammaPositiveAtNegativeUnit, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      FieldInterpretation.real, FieldInterpretation.withHeadInterpretation] at h hd he
+    have K := PowerDerivativeLaws.realWithHeads E
+    simp [gammaAffineWeightAtNegativeUnit, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, K.pow_neg_one, hd] at hw
+    have hx := gamma_positive_chart_near_negative_unit E (c := env "c") hd h.1.1 (by simpa [neg_mul] using h.2)
+    let x := (-1 - env "c") / env "d"
+    have hAt : env "e" + env "f" * x = -(env "f" * (env "d")⁻¹) := by
+      dsimp [x]
+      field_simp
+      linear_combination he
+    have hC : ContinuousAt (fun v : ℝ => env "e" + env "f" * v) x := by fun_prop
+    have hwF := hC.eventually (K.defined_nhds _ _ (show (PowerExtension.realWithHeads E).powDefined
+      (env "e" + env "f" * x) (env "m") by rw [hAt]; exact hw.2))
+    refine ⟨x, (hx.and hwF).mono fun v ⟨hv, hW⟩ => (definedWithPowers_undefinedOnBranchCutsOf_real _ _).2 ⟨?_, ?_⟩⟩
+    · simp [rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay, rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm,
+        DefinedWithPowers, evalWithPowers, PowerExtension.realWithHeads, h.1.2]
+      exact ⟨hW, hv.1⟩
+    · simpa [rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay, rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm,
+        DefinedWithPowers, evalWithPowers, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
+        hv.1, h.1.2, neg_mul] using hv.2
+  · change AntiderivativeHoldsForAllExponents _ _ "x" rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay.conditions
+      (undefinedOnBranchCutsOf rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.body rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.offCutComplex) rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.result
+    intro env hc t hF
+    rw [evalWithPowers_undefinedOnBranchCutsOf]
+    refine rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormWithRealGammaDomain_local
+      (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E) (TrigAndExpLaws.realWithHeads E)
+      (ExponentialBaseLaws.real E) (Section08_06.IncompleteGammaDerivativeLaws.real (hE.of_single_head (by simp [rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay.heads,
+        rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm.heads])))
+      (Section08_06.IncompleteGammaPowerLaws.real E) env (fun c hm => hc c (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hm))) t ?_
+    refine hF.mono fun v hv => ?_
+    obtain ⟨hs, hz⟩ := (definedWithPowers_undefinedOnBranchCutsOf_real _ _).1 hv
+    exact ⟨hs, fun e he => let h := hz e he; ⟨h.1, .inl h.2, .inl h.2⟩⟩
+
+private theorem gamma_negative_unit_sample :
+    ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real (fun _ => 3) gammaPositiveAtNegativeUnit := by
+  have h := Real.log_pos (show (1 : ℝ) < 3 by norm_num)
+  norm_num [gammaPositiveAtNegativeUnit, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+    FieldInterpretation.real, PowerExtension.real, Real.rpow_natCast, Real.rpow_intCast, h]
+  exact ⟨3, by norm_num⟩
+
+theorem rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay_instance :
+    let r := rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real (fun _ => 3) c) ∧
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real
+      (Function.update (fun _ => 3) "x" (-2)) (undefinedOnBranchCutsOf r.body r.offCutReal) := by
+  have hlog := Real.log_pos (show (1 : ℝ) < 3 by norm_num)
+  refine ⟨?_, (definedWithPowers_undefinedOnBranchCutsOf_real _ _).2 ⟨?_, ?_⟩⟩
+  · intro c hc
+    simp only [rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay, rubi02_03Rule014ExpOfBinomialInLinearClosedForm, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with h | hc
+    · subst c; exact gamma_negative_unit_sample
+    rcases hc with h | h | h | h <;> subst c <;>
+      norm_num [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real]
+  · norm_num [rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay, rubi02_03Rule014ExpOfBinomialInLinearClosedForm, DefinedWithPowers, evalWithPowers, Function.update, PowerExtension.realWithHeads, PowerExtension.real]
+    exact ⟨3, by norm_num⟩
+  · simp only [rubi02_03Rule014ExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay, rubi02_03Rule014ExpOfBinomialInLinearClosedForm, List.mem_singleton]
+    rintro c rfl
+    norm_num [DefinedWithPowers, evalWithPowers, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
+      Function.update, PowerExtension.realWithHeads, Real.rpow_natCast, hlog]
+    exact ⟨3, by norm_num⟩
+
+theorem rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay_instance :
+    let r := rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real (fun _ => 3) c) ∧
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real
+      (Function.update (fun _ => 3) "x" (-2)) (undefinedOnBranchCutsOf r.body r.offCutReal) := by
+  have hlog := Real.log_pos (show (1 : ℝ) < 3 by norm_num)
+  refine ⟨?_, (definedWithPowers_undefinedOnBranchCutsOf_real _ _).2 ⟨?_, ?_⟩⟩
+  · intro c hc
+    simp only [rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay, rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with h | hc
+    · subst c; exact gamma_negative_unit_sample
+    rcases hc with h | h | h | h | h | h | h <;> subst c <;>
+      norm_num [gammaAffineWeightAtNegativeUnit, ConditionHoldsWithPowers, DefinedWithPowers,
+        evalWithPowers, FieldInterpretation.real, PowerExtension.real, Real.rpow_neg_one, intValue?_eq_some_iff]
+    exact ⟨3, by norm_num⟩
+  · norm_num [rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay, rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm, DefinedWithPowers, evalWithPowers, Function.update, PowerExtension.realWithHeads, PowerExtension.real]
+    exact ⟨3, by norm_num⟩
+  · simp only [rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedFormOnPositiveGammaChartFromNegativeRay, rubi02_03Rule025LinearPowerTimesExpOfBinomialInLinearClosedForm, List.mem_singleton]
+    rintro c rfl
+    norm_num [DefinedWithPowers, evalWithPowers, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
+      Function.update, PowerExtension.realWithHeads, Real.rpow_natCast, hlog]
+    exact ⟨3, by norm_num⟩
+
 end OSR.Rubi
