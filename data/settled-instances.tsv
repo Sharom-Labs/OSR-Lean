@@ -739,3 +739,5 @@ integration.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormOnOtherLogPhase	
 integration.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormAtStationaryValue	complex	instance	At x=0 take F=G=1, c=f=0, p=-1, and the other parameters one; the source is constantly 1/2.
 integration.rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionOnLogPhase	complex	instance	Take F=2, G=1, c=f=0, all other coefficients one and x=0. The source is finite and the selected logarithmic rate is nonzero.
 integration.rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionOnLogPhase	complex	instance	Take F=1, G=2, c=f=0, all other coefficients one and x=0. The source is finite and the selected logarithmic rate is nonzero.
+integration.rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionByClippedAffineLogs	real	instance	Take a=c=e=f=1, b=2, d=3, x=-1; both clipped affine logarithms have argument 2 at the join.
+integration.rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByClippedAffineLogs	real	instance	Take a=c=e=f=1, b=2, d=3, x=-1, g=1 and m=2; both clipped affine logarithms have argument 2 at the join.

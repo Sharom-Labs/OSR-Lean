@@ -155,6 +155,7 @@ theorem rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSe
 /-- Substitute the unwrapped logarithmic phase rather than exponentiating it. -/
 def rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionOnLogPhase : CalculusRule :=
   { expBinomialOnLogPhase rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitution firstExpOffset firstExpRate firstPhaseResidual "OnLogPhase" with
+    shape := .antiderivSubst
     legacyId := some "rubi:2 Exponentials/2.3 Miscellaneous exponentials:95"
     conditions := [.ne firstExpRate (.int 0)] }
 
@@ -186,6 +187,7 @@ theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSe
 /-- Substitute the unwrapped logarithmic phase rather than exponentiating it. -/
 def rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionOnLogPhase : CalculusRule :=
   { expBinomialOnLogPhase rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitution otherExpOffset otherExpRate otherPhaseResidual "OnLogPhase" with
+    shape := .antiderivSubst
     legacyId := some "rubi:2 Exponentials/2.3 Miscellaneous exponentials:96"
     conditions := [.ne otherExpRate (.int 0)] }
 
