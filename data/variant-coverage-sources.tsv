@@ -104,3 +104,9 @@ integration.rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritin
 integration.rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten
 # §2.3 #99: the written tests are precisely independence.
 integration.rubi02_03Rule099ExpOfLinearPowerClosedFormAsPrinted
+# §2.3 #89 (4.16.1 #74): keeps independence and Not[IntegerQ[Multiply[2, a, b, f, Log[F]]]].
+integration.rubi02_03Rule089ExpOfSquareOfLinearInLogOfLinearPowerRewritingAsPrinted
+# §2.3 #91 (4.16.1 #76): keeps independence and EqQ[Add[Multiply[e, g], Multiply[-1, d, h]], 0].
+integration.rubi02_03Rule091LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAsPrinted
+# §2.3 #59 (4.16.1 #52): keeps independence and Not[Or[ILtQ[p, 0], GtQ[a, 0]]], written over ℝ as p nonintegral or nonnegative, and a nonpositive.
+integration.rubi02_03Rule059ExpTimesPowerOfLinearInExpRewritingAsPrinted
