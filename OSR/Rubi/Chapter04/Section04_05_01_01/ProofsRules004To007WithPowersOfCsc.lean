@@ -9,6 +9,7 @@ import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04.Lemmas
+import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsCosecantAtNegativeScale
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.FactorReduction
 import OSR.Toolkit.HyperbolicDerivatives
@@ -286,3 +287,8 @@ theorem rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts_holds_complex : Ca
 end OSR.Rubi
 
 end
+
+/-- At `b=-1`, `c=-π/2`, `d=1` and `n=1/2` the real residual is undefined near zero. -/
+theorem OSR.Rubi.rubi04_05_01_01Rule006CscPowerRewriting_not_holds_real :
+    ¬ rubi04_05_01_01Rule006CscPowerRewriting.HoldsForAllExponents .real :=
+  rubi04_05_01_01Rule006CscPowerRewriting_negative_scale_counterexample

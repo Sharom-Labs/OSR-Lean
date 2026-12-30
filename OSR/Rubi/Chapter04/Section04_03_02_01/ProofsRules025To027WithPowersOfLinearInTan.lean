@@ -7,6 +7,7 @@ import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_03.Lemmas
 import OSR.Rubi.Chapter04.Section04_03_02_01.Lemmas
+import OSR.Rubi.Chapter04.Section04_03_02_01.ProofsTangentRootQuotientAtStationaryPhase -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To021WithProductsOfPowerAndLinearInTan
 import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules043To058WithExpansionsInTanOrCot
 import OSR.Toolkit.Tangent
