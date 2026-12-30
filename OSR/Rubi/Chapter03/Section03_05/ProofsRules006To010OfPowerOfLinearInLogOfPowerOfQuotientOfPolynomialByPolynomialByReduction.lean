@@ -17,6 +17,7 @@ public import OSR.Toolkit.ReductionDerivative
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter03.Section03_05.RefutationsOfPoweredLogarithmsByParts -- shake: keep (export discovers the refutations here)
 import OSR.Rubi.Chapter03.Section03_05.ProofsRule015LinearPowerTimesLogOfBinomialInExpReduction
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.ExponentialRules
