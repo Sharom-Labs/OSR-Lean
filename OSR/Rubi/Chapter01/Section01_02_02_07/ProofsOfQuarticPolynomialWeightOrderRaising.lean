@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_07.ProofsForQuarticPolynomialWeightOrderRaising
 public import OSR.Toolkit.LinearCombinationPolynomials
+public import OSR.Toolkit.ReductionGivenDerivative -- shake: keep (the proof re-elaborates its given-derivative recurrence)
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PolynomialCoefficients
