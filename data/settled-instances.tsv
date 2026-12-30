@@ -596,3 +596,11 @@ integration.rubi04_01_06Rule007SqrtOfLinearInCosAndSinRewritingInLaurentForm	com
 integration.rubi04_01_06Rule017OneOverSqrtOfLinearInCosAndSinRewritingInLaurentForm	complex	instance	Take a=2, b=−1, c=d=x=0, e=1. The source radicand and the Laurent radicand are both 1.
 integration.rubi04_01_12Rule063XPowerTimesPowerOfLinearInSinOfBinomialSubstitutionWithUnsplitWeight	real	instance	Take a=e=b=d=1, c=n=m=0, p=1 and x=1. The source and reciprocal residual are both positive.
 integration.rubi04_01_12Rule064XPowerTimesPowerOfLinearInCosOfBinomialSubstitutionWithUnsplitWeight	real	instance	Take a=e=b=d=1, c=n=m=0, p=1 and x=1. The source and reciprocal residual are both positive.
+integration.rubi04_03_01_02Rule004SecOverSqrtOfLinearInTanSubstitutionAtZeroSlope	complex	instance	Take a=c=1, b=i, d=e=x=0, m=2, n=−2 and f=0. The source value at x=0 is 1.
+integration.rubi04_03_01_02Rule004SecOverSqrtOfLinearInTanSubstitutionAtNonzeroSlope	complex	instance	Take a=c=1, b=i, d=e=x=0, m=2, n=−2 and f=1. The source value at x=0 is 1.
+integration.rubi04_03_02_01Rule025SqrtOfLinearInTanOverSqrtOfLinearInTanSubstitutionAtZeroSlope	complex	instance	Take a=c=1, b=i, d=e=x=0, m=2, n=−2 and f=0. The source value at x=0 is 1.
+integration.rubi04_03_02_01Rule025SqrtOfLinearInTanOverSqrtOfLinearInTanSubstitutionAtNonzeroSlope	complex	instance	Take a=c=1, b=i, d=e=x=0, m=2, n=−2 and f=1. The source value at x=0 is 1.
+integration.rubi04_03_02_01Rule026TwoPowersOfLinearInTanReductionAtZeroSlope	complex	instance	Take a=c=1, b=i, d=e=x=0, m=2, n=−2 and f=0. The source value at x=0 is 1.
+integration.rubi04_03_02_01Rule026TwoPowersOfLinearInTanReductionTangentCoordinate	complex	instance	Take a=c=1, b=i, d=e=x=0, m=2, n=−2 and f=1. The source value at x=0 is 1.
+integration.rubi04_03_02_01Rule029TwoPowersOfLinearInTanReductionAtZeroSlope	complex	instance	Take a=c=1, b=i, d=e=x=0, m=2, n=−2 and f=0. The source value at x=0 is 1.
+integration.rubi04_03_02_01Rule029TwoPowersOfLinearInTanReductionTangentCoordinate	complex	instance	Take a=c=1, b=i, d=e=x=0, m=2, n=−2 and f=1. The source value at x=0 is 1.
