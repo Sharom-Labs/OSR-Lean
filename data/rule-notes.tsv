@@ -7435,6 +7435,10 @@
 =202c284bc9	corrected: Pull out the constant weight denominator, which the source already forces to be nonzero, then split the numerator.
 =ee6e9c0c29	refutation: At d = 0 and all other coefficients equal to one, the written result has no value on a neighborhood where the unchanged source is regular, over both fields.
 =8fd2d3496f	strengthened: Record the literal parameter tests without the chart’s additional scale guards.
+=27a9a69c15	corrected: Split the denominator into its linear factors without changing the radicand or dividing by the pair’s resultant.
+=fa85db3984	corrected: Use the nonconstant affine denominator as coordinate and carry the same square-root branch through the inverse map.
+=aabe28de19	refutation: The square root of the resultant in the denominator is zero for the witness at x=0, although the original source remains defined nearby.
+=91ed0d7912	strengthened: Use the historical parameter tests without requiring a nonzero resultant.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26922,3 +26926,11 @@ integration.rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadra
 integration.rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormByConstantWeightSplit	=202c284bc9
 integration.rubi01_02_02_07UnreleasedRule031QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted	=8fd2d3496f	=ee6e9c0c29
 integration.rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormAsPrinted	=8fd2d3496f	=ee6e9c0c29
+integration.rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAsPrinted	=91ed0d7912	=aabe28de19
+integration.rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionSplitDenominator	=27a9a69c15
+integration.rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAffineDenominatorCoordinate	=fa85db3984
+integration.rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionAsPrinted	=91ed0d7912	=aabe28de19
+integration.rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator	=27a9a69c15
+integration.rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAsPrinted	=91ed0d7912	=aabe28de19
+integration.rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionSplitDenominator	=27a9a69c15
+integration.rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAffineDenominatorCoordinate	=fa85db3984
