@@ -7376,6 +7376,8 @@
 =a08c2e5f47	corrected: Split the quadratic order with no additional restriction.
 =9ff9480ec5	refutation: The written coefficient has a zero divisor near a regular source point.
 =41c44f7552	written: The source selectors already imply nonvanishing of the written divisor.
+=16e616022a	corrected: Split a nonclosed order without an additional domain restriction.
+=c70fb6c194	refutation: The printed coefficient has a zero divisor while the source stays regular.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26422,3 +26424,11 @@ integration.rubi01_01_02_07Rule036LinearPowerTimesQuadraticBinomialPowerReductio
 integration.rubi01_01_01_02Rule004LinearPowerTimesLinearClosedFormAsPrinted	=41c44f7552
 integration.rubi01_01_01_02Rule018TwoLinearPowersReductionAsPrinted	=41c44f7552
 integration.rubi01_01_03_02Rule048XSquaredOverSqrtQuarticBinomialExpansionAsPrinted	=41c44f7552
+integration.rubi01_01_02_09Rule022TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted	=c70fb6c194
+integration.rubi01_01_02_09Rule022TwoLinearPowersOverQuadraticBinomialExpansionAsPrintedByBinomialOrderSplitting	=16e616022a
+integration.rubi01_01_02_09Rule042LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionAsPrinted	=c70fb6c194
+integration.rubi01_01_02_09Rule042LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=16e616022a
+integration.rubi01_01_02_09Rule081TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrinted	refutation: The translated auxiliary coefficients need not be defined on a regular source chart. The theorem is about those partial heads, not an evaluation of Mathematica.
+integration.rubi01_01_02_09Rule081TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=16e616022a
+integration.rubi01_01_02_09Rule103OneOverProductOfSqrtLinearAndLinearToThreeHalvesAndSqrtQuadraticBinomialExpansionAsPrinted	=c70fb6c194
+integration.rubi01_01_02_09Rule103OneOverProductOfSqrtLinearAndLinearToThreeHalvesAndSqrtQuadraticBinomialExpansionAsPrintedByLoweringThreeHalves	corrected: Lower the three-halves pole by differentiating the reciprocal root product without dividing by the determinant.

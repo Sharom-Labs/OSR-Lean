@@ -11552,3 +11552,8 @@ integration.rubi01_01_02_07Rule036LinearPowerTimesQuadraticBinomialPowerReductio
 integration.rubi01_01_01_02Rule004LinearPowerTimesLinearClosedFormAsPrinted	*	-	-	-	Written source selectors; no added condition.
 integration.rubi01_01_01_02Rule018TwoLinearPowersReductionAsPrinted	*	-	-	-	Written source selectors; no added condition.
 integration.rubi01_01_03_02Rule048XSquaredOverSqrtQuarticBinomialExpansionAsPrinted	*	-	-	-	Written source selectors; no added condition.
+integration.rubi01_01_02_09Rule022TwoLinearPowersOverQuadraticBinomialExpansionAsPrinted	*	-	-	-	Translated source selectors, with no added restrictions.
+integration.rubi01_01_02_09Rule042LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Translated source selectors, with no added restrictions.
+integration.rubi01_01_02_09Rule081TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Translated source selectors, with no added restrictions.
+integration.rubi01_01_02_09Rule103OneOverProductOfSqrtLinearAndLinearToThreeHalvesAndSqrtQuadraticBinomialExpansionAsPrinted	*	-	-	-	Translated source selectors, with no added restrictions.
+integration.rubi01_01_02_09Rule103OneOverProductOfSqrtLinearAndLinearToThreeHalvesAndSqrtQuadraticBinomialExpansionAsPrintedByLoweringThreeHalves	written	NeQ[f, 0]	-	-	The slope is nonzero on the source pattern.
