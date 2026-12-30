@@ -628,3 +628,5 @@ integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithE
 integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummands	complex	instance	Take a=b=c=m=x=1, n=2, and u=1. Both denominator summands equal 1.
 integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummandsFunctionFactor	real	instance	Take a=b=c=m=x=1, n=2, and u identically 1. Both denominator summands equal 1.
 integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummandsFunctionFactor	complex	instance	Take a=b=c=m=x=1, n=2, and u identically 1. Both denominator summands equal 1.
+integration.rubi04_07_04Rule053CosPowerTimesSinClosedFormAtZeroSinePhase	real	zero	The case c = d = 0 of its rule, where the sine in the integrand is that of 0. The integrand has a value, for example at e = m = 1 and a = b = 0.
+integration.rubi04_07_04Rule053CosPowerTimesSinClosedFormAtZeroSinePhase	complex	zero	The case c = d = 0 of its rule, where the sine in the integrand is that of 0. The integrand has a value, for example at e = m = 1 and a = b = 0.
