@@ -7360,6 +7360,9 @@
 =ca7e6835f8	result: At zero affine slope, pull the powered constant out of the residual integral. No additional condition on the intercept is needed on the unchanged source.
 =7bac8aaa66	strengthened: Records the printed formula under only the written tests, without adding nonzero shape-matching coefficients.
 =1031d077ef	corrected: At zero affine slope, pull the powered constant out of the residual integral. No additional condition on the intercept is needed on the unchanged source.
+=2b77e63174	corrected: Integrates the quadratic power at a repeated root before differentiating the affine factor.
+=87d9fa8f27	corrected: Pulls the defined constant quadratic power out of an integral of the written affine power.
+=5045c90f0e	strengthened: Records the unmodified release formula and its literal selectors, without a discriminant or shape guard.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26359,3 +26362,15 @@ integration.rubi01_02_01_03Rule076TwoLinearPowersTimesQuadraticPowerReductionAsW
 integration.rubi01_02_01_03Rule079TwoLinearPowersTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
 integration.rubi01_02_01_03Rule080TwoLinearPowersTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
 integration.rubi01_02_01_03Rule098LinearPowerTimesSqrtQuadraticOverSqrtLinearReductionAsWritten	=7bac8aaa66
+integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAtRepeatedQuadraticRoot	=2b77e63174
+integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAtConstantQuadratic	=87d9fa8f27
+integration.rubi01_02_01_02Rule061LinearPowerTimesQuadraticPowerReductionAtRepeatedQuadraticRoot	=2b77e63174
+integration.rubi01_02_01_02Rule061LinearPowerTimesQuadraticPowerReductionAtConstantQuadratic	=87d9fa8f27
+integration.rubi01_02_01_02Rule064LinearPowerTimesQuadraticPowerReductionAtRepeatedQuadraticRoot	=2b77e63174
+integration.rubi01_02_01_02Rule064LinearPowerTimesQuadraticPowerReductionAtConstantQuadratic	=87d9fa8f27
+integration.rubi01_02_01_02Rule073LinearPowerTimesQuadraticPowerReductionAtRepeatedQuadraticRoot	=2b77e63174
+integration.rubi01_02_01_02Rule073LinearPowerTimesQuadraticPowerReductionAtConstantQuadratic	=87d9fa8f27
+integration.rubi01_02_01_02Rule061LinearPowerTimesQuadraticPowerReductionAsWritten	=5045c90f0e
+integration.rubi01_02_01_02Rule064LinearPowerTimesQuadraticPowerReductionAsWritten	=5045c90f0e
+integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower	corrected: Pulls the defined stationary affine power out of an integral of the quadratic power.
+integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAsWritten	=5045c90f0e
