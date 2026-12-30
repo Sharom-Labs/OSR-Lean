@@ -74,7 +74,7 @@ def byParts (r : CalculusRule) (full : Bool) : CalculusRule := { r with
 
 /-- The stationary replacement retains the two other powers literally. -/
 def atStationary (r : CalculusRule) (full : Bool) : CalculusRule := { r with
-  id := r.id ++ "AtStationaryBinomial"
+  id := r.id ++ "AtStationaryBinomialAsListed"
   conditions := stationaryTests
   result := mul (powE d q) (v "I1")
   integrals := [("I1", mul Xm (Qp full))]

@@ -150,7 +150,7 @@ def rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionBy
   byParts rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction true
 
 /-- Factor out the constant binomial power for `e=0`. -/
-def rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial : CalculusRule :=
+def rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed : CalculusRule :=
   atStationary rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction true
 
 /-- At `x = 1` the stationary witness `e = 0` gives a regular source,
@@ -163,14 +163,14 @@ theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReducti
     rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionByPartsWithoutRootEvaluation.HoldsForAllExponents .real :=
   (family_holds_real true true).1
 
-theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial_holds_real :
-    rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial.HoldsForAllExponents .real :=
+theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed_holds_real :
+    rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed.HoldsForAllExponents .real :=
   (family_holds_real true true).2
 
 theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAsPrinted_covered_by_variants_real :
     rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAsPrinted.CoveredByVariants []
       [rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionByPartsWithoutRootEvaluation,
-        rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial] .real :=
+        rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed] .real :=
   family_covered_real true true
 
 /-- At `x = 1` the stationary witness `e = 0` gives a regular source,
@@ -183,14 +183,14 @@ theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReducti
     rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionByPartsWithoutRootEvaluation.HoldsForAllExponents .complex :=
   (family_holds_complex true true).1
 
-theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial_holds_complex :
-    rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial.HoldsForAllExponents .complex :=
+theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed_holds_complex :
+    rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed.HoldsForAllExponents .complex :=
   (family_holds_complex true true).2
 
 theorem rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAsPrinted_covered_by_variants_complex :
     rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAsPrinted.CoveredByVariants []
       [rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionByPartsWithoutRootEvaluation,
-        rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial] .complex :=
+        rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed] .complex :=
   family_covered_complex true true
 
 /-- Historical selectors and the unmodified printed result. -/
@@ -204,7 +204,7 @@ def rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionByPartsWithoutRoo
   byParts rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction false
 
 /-- Factor out the constant binomial power for `e=0`. -/
-def rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial : CalculusRule :=
+def rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed : CalculusRule :=
   atStationary rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction false
 
 /-- At `x = 1` the stationary witness `e = 0` gives a regular source,
@@ -217,14 +217,14 @@ theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionByPartsWithou
     rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionByPartsWithoutRootEvaluation.HoldsForAllExponents .real :=
   (family_holds_real true false).1
 
-theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial_holds_real :
-    rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial.HoldsForAllExponents .real :=
+theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed_holds_real :
+    rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed.HoldsForAllExponents .real :=
   (family_holds_real true false).2
 
 theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAsPrinted_covered_by_variants_real :
     rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAsPrinted.CoveredByVariants []
       [rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionByPartsWithoutRootEvaluation,
-        rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial] .real :=
+        rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed] .real :=
   family_covered_real true false
 
 /-- At `x = 1` the stationary witness `e = 0` gives a regular source,
@@ -237,14 +237,14 @@ theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionByPartsWithou
     rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionByPartsWithoutRootEvaluation.HoldsForAllExponents .complex :=
   (family_holds_complex true false).1
 
-theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial_holds_complex :
-    rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial.HoldsForAllExponents .complex :=
+theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed_holds_complex :
+    rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed.HoldsForAllExponents .complex :=
   (family_holds_complex true false).2
 
 theorem rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAsPrinted_covered_by_variants_complex :
     rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAsPrinted.CoveredByVariants []
       [rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionByPartsWithoutRootEvaluation,
-        rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial] .complex :=
+        rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed] .complex :=
   family_covered_complex true false
 
 /-- Historical selectors and the unmodified printed result. -/
@@ -258,7 +258,7 @@ def rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionBy
   byParts rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction true
 
 /-- Factor out the constant binomial power for `e=0`. -/
-def rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial : CalculusRule :=
+def rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed : CalculusRule :=
   atStationary rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction true
 
 /-- At `x = 1` the stationary witness `e = 0` gives a regular source,
@@ -271,14 +271,14 @@ theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReducti
     rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionByPartsWithoutRootEvaluation.HoldsForAllExponents .real :=
   (family_holds_real false true).1
 
-theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial_holds_real :
-    rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial.HoldsForAllExponents .real :=
+theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed_holds_real :
+    rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed.HoldsForAllExponents .real :=
   (family_holds_real false true).2
 
 theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAsPrinted_covered_by_variants_real :
     rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAsPrinted.CoveredByVariants []
       [rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionByPartsWithoutRootEvaluation,
-        rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial] .real :=
+        rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed] .real :=
   family_covered_real false true
 
 /-- At `x = 1` the stationary witness `e = 0` gives a regular source,
@@ -291,14 +291,14 @@ theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReducti
     rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionByPartsWithoutRootEvaluation.HoldsForAllExponents .complex :=
   (family_holds_complex false true).1
 
-theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial_holds_complex :
-    rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial.HoldsForAllExponents .complex :=
+theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed_holds_complex :
+    rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed.HoldsForAllExponents .complex :=
   (family_holds_complex false true).2
 
 theorem rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAsPrinted_covered_by_variants_complex :
     rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAsPrinted.CoveredByVariants []
       [rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionByPartsWithoutRootEvaluation,
-        rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomial] .complex :=
+        rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed] .complex :=
   family_covered_complex false true
 
 /-- Historical selectors and the unmodified printed result. -/
@@ -312,7 +312,7 @@ def rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionByPartsWithoutRoo
   byParts rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction false
 
 /-- Factor out the constant binomial power for `e=0`. -/
-def rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial : CalculusRule :=
+def rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed : CalculusRule :=
   atStationary rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction false
 
 /-- At `x = 1` the stationary witness `e = 0` gives a regular source,
@@ -325,14 +325,14 @@ theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionByPartsWithou
     rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionByPartsWithoutRootEvaluation.HoldsForAllExponents .real :=
   (family_holds_real false false).1
 
-theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial_holds_real :
-    rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial.HoldsForAllExponents .real :=
+theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed_holds_real :
+    rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed.HoldsForAllExponents .real :=
   (family_holds_real false false).2
 
 theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAsPrinted_covered_by_variants_real :
     rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAsPrinted.CoveredByVariants []
       [rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionByPartsWithoutRootEvaluation,
-        rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial] .real :=
+        rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed] .real :=
   family_covered_real false false
 
 /-- At `x = 1` the stationary witness `e = 0` gives a regular source,
@@ -345,14 +345,14 @@ theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionByPartsWithou
     rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionByPartsWithoutRootEvaluation.HoldsForAllExponents .complex :=
   (family_holds_complex false false).1
 
-theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial_holds_complex :
-    rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial.HoldsForAllExponents .complex :=
+theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed_holds_complex :
+    rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed.HoldsForAllExponents .complex :=
   (family_holds_complex false false).2
 
 theorem rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAsPrinted_covered_by_variants_complex :
     rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAsPrinted.CoveredByVariants []
       [rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionByPartsWithoutRootEvaluation,
-        rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomial] .complex :=
+        rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed] .complex :=
   family_covered_complex false false
 
 end OSR.Rubi

@@ -100,7 +100,8 @@ private theorem lower_factor (K : PowerDerivativeLaws I P) {env : String ‚Üí ùï
   simp only [lowered, binomial, evalWithPowers, Int.cast_neg, Int.cast_one]
   ring
 
-private theorem splitOrder_reduction (K : PowerDerivativeLaws I P) (r : CalculusRule) (C : ProductContext)
+/-- The guarded split for an arbitrary field interpretation, including interpreted weight heads. -/
+theorem splitOrder_reduction (K : PowerDerivativeLaws I P) (r : CalculusRule) (C : ProductContext)
     (c d : String) (X Q : Expr) (hc : isConstantCoefficient "x" ["I1", "I2"] (.var c) = true)
     (hd : isConstantCoefficient "x" ["I1", "I2"] (.var d) = true)
     (hQ : Q.closed = false)
