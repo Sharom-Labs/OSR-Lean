@@ -37,8 +37,7 @@ result:     Add[Multiply[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]]
 - Rule: `integration.rubi01_02_01_04Version4_16Rule055TwoLinearPowersOverQuadraticExpansion`. Current proof: `OSR.Rubi.rubi01_02_01_04Version4_16Rule055TwoLinearPowersOverQuadraticExpansion_holds_real`.
 - Review: `NeQ[c, 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.4 #83, `OSR.Rubi.rubi01_02_01_04Version4_16Rule083OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitution_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.ProofsRootQuotient` (similarity 0.78).
-  Reason: Over ℂ see the variant off the branch cuts.
+- Closest exact range: 1.2.1.4 #12, `OSR.Rubi.rubi01_02_01_04Rule012TwoQuadraticPowersReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRules001To031` (similarity 0.75).
 
 ```
 pattern:    Int[Multiply[Power[Add[d., Multiply[e., x_]], m_], Power[Add[f., Multiply[g., x_]], n_], Power[Add[a., Multiply[b., x_], Multiply[c., Power[x_, 2]]], -1]], x_symbol]
