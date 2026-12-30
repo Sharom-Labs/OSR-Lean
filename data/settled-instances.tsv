@@ -638,3 +638,7 @@ integration.rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialC
 integration.rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormAtConstantAngle	complex	instance	Take a=c=x=1, b=0, d=−1. The arcsine reads zero at this interior source point and the integrand equals 1.
 integration.rubi06_07_07Rule022ExpTimesCschPowerClosedFormOnHypergeometricSlit	real	instance	Take F=e=n=1, a=b=c=x=0, d=−1. Then κ=1/2 and the 2F1 argument is exp(−2), strictly between zero and one.
 integration.rubi06_07_07Rule022ExpTimesCschPowerClosedFormOnHypergeometricSlit	complex	instance	Take F=e=n=1, a=b=c=x=0, d=−1. Then κ=1/2 and the 2F1 argument is exp(−2), strictly between zero and one.
+integration.rubi06_07_07Rule022ExpTimesCschPowerClosedFormAtConstantPhaseWithVaryingWeight	real	instance	Take F=exp(1), a=e=0, b=c=d=n=1, x=0. The source is regular and its exponential rate is 1.
+integration.rubi06_07_07Rule022ExpTimesCschPowerClosedFormAtConstantPhaseWithVaryingWeight	complex	instance	Take F=exp(1), a=e=0, b=c=d=n=1, x=0. The source is regular and its exponential rate is 1.
+integration.rubi06_07_07Rule022ExpTimesCschPowerClosedFormAtConstantPhaseWithConstantWeight	real	instance	Take F=b=c=d=n=1, a=e=x=0. The phase is 1 and the exponential weight is constant.
+integration.rubi06_07_07Rule022ExpTimesCschPowerClosedFormAtConstantPhaseWithConstantWeight	complex	instance	Take F=b=c=d=n=1, a=e=x=0. The phase is 1 and the exponential weight is constant.
