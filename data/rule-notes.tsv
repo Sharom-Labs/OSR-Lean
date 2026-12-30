@@ -7339,6 +7339,7 @@
 =02ada794d0	strengthened: The discriminant is constant in the integration variable. Its principal square root exists over the complexes even when it is zero or on the cut. The two written divisors still require nonzero d and e.
 =0f79a7a5a9	refutation: The regular source at F=1 has a zero logarithm and hence a zero written divisor.
 =6312e4a404	refutation: With G=H=1 and F=2 the exterior exponential rate is zero, but the integrand is regular near x=0. Inverting the written exterior rate gives no value.
+=11ca37c357	refutation: At x=0 both source weights have positive bases but the written Möbius coordinate is −1. Its residual power of order 1/2 has no real value.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26088,3 +26089,5 @@ integration.rubi01_04_03Rule010QuarticBinomialOverProductOfPolynomialInXSquaredA
 integration.rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedFormAsPrinted	=6312e4a404
 integration.rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedFormAsPrinted	=6312e4a404
 integration.rubi03_02_03Rule016PowerOfLinearInLogOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted	refutation: Take A=b=d=f=0 and the other parameters one. Near x=1 the source is 1/x² and the written coordinate is one. The prefactor divides by C f = 0.
+integration.rubi03_02_02Rule005TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitutionAsPrinted	=11ca37c357
+integration.rubi03_02_02Rule006TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersSubstitutionAsPrinted	=11ca37c357
