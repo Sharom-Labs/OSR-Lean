@@ -28,7 +28,7 @@ private noncomputable def sample {K : Type} [Field K] (s : String) : K :=
 
 private theorem half_ne_int {K : Type} [NontriviallyNormedField K] [CharZero K] {u : K}
     (k : ℤ) (hk : ¬ (2 : ℤ) ∣ k) (hu : u * ((2 : ℤ) : K) = k) (j : ℤ) : u ≠ j :=
-  fun h => InterpretationLaws.not_exists_int_and_of_not_dvd (Q := fun _ => True) k 2 hk hu ⟨j, h, trivial⟩
+  fun h => InterpretationLaws.not_exists_int_and_of_not_dvd (quadraticBase := fun _ => True) k 2 hk hu ⟨j, h, trivial⟩
 
 local macro "read_complex" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
   `(tactic| norm_num [$ts,*, CoverageReading.complex, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
@@ -128,7 +128,7 @@ theorem rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted_cov
       · refine ⟨rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, by simp, ?_, ht.2⟩
         read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, stationaryTests, g, v, z, hg]
       · refine ⟨rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, by simp, ?_, ht.2⟩
-        read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, R, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg]
+        read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg]
         simpa [mul_assoc] using hr
     · refine ⟨rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, by simp, ?_, ht.2⟩
       read_real [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion]
@@ -165,7 +165,7 @@ theorem rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAsPrinted_cov
       · refine ⟨rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, by simp, ?_, ht.2⟩
         read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, stationaryTests, g, v, z, hg]
       · refine ⟨rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, by simp, ?_, ht.2⟩
-        read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, R, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg]
+        read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg]
         simpa [mul_assoc] using hr
     · refine ⟨rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion, by simp, ?_, ht.2⟩
       read_complex [rubi01_02_01_03Rule023TwoLinearPowersOverQuadraticExpansion]

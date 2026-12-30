@@ -52,21 +52,21 @@ def reciprocalRule (weighted : Bool) : CalculusRule := { parent weighted with
 
 section Proof
 variable {K : Type} [NontriviallyNormedField K]
-variable {I : FieldInterpretation K} {P : PowerExtension I}
+variable {I : FieldInterpretation K} {polynomialExpr : PowerExtension I}
 
 private theorem body_is (weighted : Bool) : (parent weighted).body = bodyAt weighted x := by
   cases weighted <;> rfl
 
-private theorem source_ne (L : PowerDerivativeLaws I P) (weighted : Bool) (env : String → K) (u : K)
-    (hF : DefinedWithPowers I P (Function.update env "x" u) (bodyAt weighted x)) : u ≠ 0 := by
+private theorem source_ne (L : PowerDerivativeLaws I polynomialExpr) (weighted : Bool) (env : String → K) (u : K)
+    (hF : DefinedWithPowers I polynomialExpr (Function.update env "x" u) (bodyAt weighted x)) : u ≠ 0 := by
   exact L.ne_zero_of_variable_pow_occurs (f := bodyAt weighted x) "n" (by cases weighted <;> decide) hF
 
 /-- At reciprocal coordinates, evaluation and definedness reduce to the
 same unmodified source factors. The only new operation is division by the
 square of a nonzero coordinate. -/
 theorem body_at_inverse (weighted : Bool) {env : String → K} {u : K} (hu : u ≠ 0)
-    (hF : DefinedWithPowers I P (Function.update env "x" u) (bodyAt weighted x)) :
-    EqualValuesUpToFactor I P (u^2)⁻¹ (Function.update env "x" u)
+    (hF : DefinedWithPowers I polynomialExpr (Function.update env "x" u) (bodyAt weighted x)) :
+    EqualValuesUpToFactor I polynomialExpr (u^2)⁻¹ (Function.update env "x" u)
       (Function.update env "x" u⁻¹) (bodyAt weighted x) (residual weighted) := by
   intro _
   have hinv : u⁻¹ ≠ 0 := inv_ne_zero hu
@@ -76,17 +76,17 @@ theorem body_at_inverse (weighted : Bool) {env : String → K} {u : K} (hu : u �
       simpa [bodyAt, atInverse, x, v, z, add, mul, div, DefinedWithPowers,
         DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers,
         Expr.closed, hinv] using hF
-  · have he : evalWithPowers I P (Function.update env "x" u⁻¹) (bodyAt weighted atInverse) =
-        evalWithPowers I P (Function.update env "x" u) (bodyAt weighted x) := by
+  · have he : evalWithPowers I polynomialExpr (Function.update env "x" u⁻¹) (bodyAt weighted atInverse) =
+        evalWithPowers I polynomialExpr (Function.update env "x" u) (bodyAt weighted x) := by
       cases weighted <;>
         simp [bodyAt, atInverse, x, v, z, add, mul, div, evalWithPowers, evalArgumentsWithPowers]
-    change _ = (evalWithPowers I P (Function.update env "x" u⁻¹) (bodyAt weighted atInverse) /
+    change _ = (evalWithPowers I polynomialExpr (Function.update env "x" u⁻¹) (bodyAt weighted atInverse) /
       (u⁻¹ * u⁻¹)) * (u^2)⁻¹
     rw [he]
     field_simp [hu]
 
-theorem holds_of_laws [CompleteSpace K] (L : PowerDerivativeLaws I P) (weighted : Bool) :
-    SubstitutionHoldsForAllExponents I P "x" [] (parent weighted).body
+theorem holds_of_laws [CompleteSpace K] (L : PowerDerivativeLaws I polynomialExpr) (weighted : Bool) :
+    SubstitutionHoldsForAllExponents I polynomialExpr "x" [] (parent weighted).body
       (mul (z (-1)) (v "I1")) [("I1", residual weighted)] [("I1", coordinate)] := by
   rw [body_is]
   refine substitutionHoldsForAllExponents_reciprocal L (.inl rfl) (fun env _ u hF => ?_)

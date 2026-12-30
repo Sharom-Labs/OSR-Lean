@@ -42,8 +42,8 @@ private theorem zeroFns_admit {K : Type} [Zero K] {E : HeadInterpretation K}
   intro p hp m hm
   cases m <;> exact hE p hp _ hm
 
-private abbrev J (E : HeadInterpretation ℂ) := FieldInterpretation.complex.withHeadInterpretation (zeroFns E)
-private abbrev P (E : HeadInterpretation ℂ) := PowerExtension.complexWithHeads (zeroFns E)
+private abbrev jacobian (E : HeadInterpretation ℂ) := FieldInterpretation.complex.withHeadInterpretation (zeroFns E)
+private abbrev polynomialExpr (E : HeadInterpretation ℂ) := PowerExtension.complexWithHeads (zeroFns E)
 private abbrev C (E : HeadInterpretation ℂ) := (CoverageReading.complex (zeroFns E)).condition
 private abbrev D (E : HeadInterpretation ℂ) (r : CalculusRule) := (CoverageReading.complex (zeroFns E)).defined r
 private abbrev zeroPartial : PartialFunction ℂ := ⟨fun _ => 0, fun _ => True⟩
@@ -111,7 +111,7 @@ theorem written_not_holds_complex (weighted : Bool) :
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have hw := (h.2 (zeroFns E) (zeroFns_admit hE)).2.2
-  have hR : (asPrinted weighted).HoldsOnDomain (J E) (P E) (D E (asPrinted weighted)) (C E) (asPrinted weighted).body := by
+  have hR : (asPrinted weighted).HoldsOnDomain (jacobian E) (polynomialExpr E) (D E (asPrinted weighted)) (C E) (asPrinted weighted).body := by
     cases weighted <;> exact hw
   cases weighted with
   | false =>
@@ -129,10 +129,10 @@ theorem written_not_holds_complex (weighted : Bool) :
 
 private abbrev realSample (name : String) : ℝ :=
   if name = "n" then -1 else if name = "n2" then -2 else if name = "b" then 0 else 1
-private abbrev Jr (E : HeadInterpretation ℝ) := FieldInterpretation.real.withHeadInterpretation (zeroFns E)
-private abbrev Pr (E : HeadInterpretation ℝ) := PowerExtension.realWithHeads (zeroFns E)
-private abbrev Cr (E : HeadInterpretation ℝ) := ConditionHoldsWithPowers (Jr E) (Pr E)
-private abbrev Dr (E : HeadInterpretation ℝ) := DefinedWithPowers (Jr E) (Pr E)
+private abbrev reciprocalJacobian (E : HeadInterpretation ℝ) := FieldInterpretation.real.withHeadInterpretation (zeroFns E)
+private abbrev reciprocalPolynomial (E : HeadInterpretation ℝ) := PowerExtension.realWithHeads (zeroFns E)
+private abbrev Cr (E : HeadInterpretation ℝ) := ConditionHoldsWithPowers (reciprocalJacobian E) (reciprocalPolynomial E)
+private abbrev Dr (E : HeadInterpretation ℝ) := DefinedWithPowers (reciprocalJacobian E) (reciprocalPolynomial E)
 
 local macro "real_sample" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" loc:(Lean.Parser.Tactic.location)? : tactic =>
   `(tactic| norm_num [$ts,*, parent, asPrinted, writtenTests, times, plus, v, z, disc, realSample, zeroFns,
@@ -183,7 +183,7 @@ theorem written_not_holds_real :
     ¬ (asPrinted false).HoldsForAllExponentsWithHeads originalHeads .real := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
-  have hP : (asPrinted false).HoldsForIntegrandWithPowers (Jr E) (Pr E) (asPrinted false).body :=
+  have hP : (asPrinted false).HoldsForIntegrandWithPowers (reciprocalJacobian E) (reciprocalPolynomial E) (asPrinted false).body :=
     h.2 (zeroFns E) (zeroFns_admit hE)
   have hR := holdsForIntegrandWithPowers_iff.mp hP
   obtain ⟨hc, hF⟩ := sample_real_source E hE

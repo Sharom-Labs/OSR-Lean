@@ -36,7 +36,7 @@ abbrev a := v "a"
 abbrev b := v "b"
 abbrev c := v "c"
 abbrev p := v "p"
-abbrev Q := add (add a (mul b x)) (mul c (.pow x (z 2)))
+abbrev quadraticBase := add (add a (mul b x)) (mul c (.pow x (z 2)))
 abbrev Δ := add (.pow b (z 2)) (mul (mul (mul (z (-1)) (z 4)) a) c)
 abbrev m₂ := mul (v "e") (v "g")
 abbrev m₁ := add (mul (v "e") (v "f")) (mul (v "d") (v "g"))
@@ -64,7 +64,7 @@ def rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOr
     id := rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm.id ++ "AtOrderResonance"
     legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:13"
     conditions := [.ne Δ (z 0), .eq m₂ (z 0), .eq order (z 0)]
-    result := mul (add u (mul w x)) (.pow Q (add p (z 1))) }
+    result := mul (add u (mul w x)) (.pow quadraticBase (add p (z 1))) }
 
 /-- Invert the two-by-two derivative coefficient map with determinant `-Δ/4`. -/
 private theorem resonance_coefficients {K : Type} [Field K] [CharZero K]
@@ -81,9 +81,9 @@ private theorem resonance_holds {K : Type} [NontriviallyNormedField K] [CharZero
     AntiderivativeHoldsForAllExponents I P "x" rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance.conditions
       rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm.body rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance.result := by
   intro env hc t ht
-  simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm, Q, Δ, m₂, order, v, z, a, b, c, p, x, add, mul,
+  simp [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm, quadraticBase, Δ, m₂, order, v, z, a, b, c, p, x, add, mul,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, L.pow_two] at hc ht
-  simp only [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance, v, z, x, a, b, c, p, Q, Δ, u, w, add, mul,
+  simp only [rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm, rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormAtOrderResonance, v, z, x, a, b, c, p, quadraticBase, Δ, u, w, add, mul,
     inv, m₀, m₁, DefinedWithPowers, evalWithPowers, L.pow_two, L.pow_neg_one, Int.cast_ofNat,
     Int.cast_neg, Int.cast_one, Function.update_of_ne, Function.update_self, String.reduceEq,
     not_false_eq_true, true_and, and_true, Expr.closed, Bool.false_eq_true, false_and, false_or]

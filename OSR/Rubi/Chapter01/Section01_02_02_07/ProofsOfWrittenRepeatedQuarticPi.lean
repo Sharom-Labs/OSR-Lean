@@ -42,14 +42,14 @@ abbrev b := v "b"
 abbrev c := v "c"
 abbrev d := v "d"
 abbrev e := v "e"
-abbrev A := v "A"
-abbrev B := v "B"
+abbrev firstCoefficient := v "A"
+abbrev secondCoefficient := v "B"
 abbrev normRad := add (add (neg b) (mul (mul c d) (inv e))) (mul (mul a e) (inv d))
 abbrev signTest (hyperbolic : Bool) := if hyperbolic then Condition.gt (z 0) normRad else .gt normRad (z 0)
 abbrev writtenTests (hyperbolic : Bool) :=
   [Condition.ne (add (mul c (sq d)) (mul (mul (z (-1)) a) (sq e))) (z 0),
-    .gt (mul c (inv a)) (z 0), .eq (add (mul c (sq A)) (mul (mul (z (-1)) a) (sq B))) (z 0),
-    .gt (mul B (inv A)) (z 0), signTest hyperbolic]
+    .gt (mul c (inv a)) (z 0), .eq (add (mul c (sq firstCoefficient)) (mul (mul (z (-1)) a) (sq secondCoefficient))) (z 0),
+    .gt (mul secondCoefficient (inv firstCoefficient)) (z 0), signTest hyperbolic]
 
 /-- The identical body and result on the exact written sign tests. -/
 def writtenSelectors (r : CalculusRule) (hyperbolic : Bool) : CalculusRule := { r with
@@ -125,14 +125,14 @@ private theorem complex_source_near (hyperbolic : Bool) :
 
 local macro "read_sample_real" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" loc:(Lean.Parser.Tactic.location)? : tactic =>
   `(tactic| real_defined [$ts,*, parent, asPrinted, writtenSelectors, writtenTests, signTest, normRad, sample, scale,
-    v, z, a, b, c, d, e, A, B, add, mul, sq, inv, CoverageReading.real,
+    v, z, a, b, c, d, e, firstCoefficient, secondCoefficient, add, mul, sq, inv, CoverageReading.real,
     rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm,
     rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm,
     FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, evalArgumentsWithPowers] $[$loc]?)
 
 local macro "read_sample_complex" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" loc:(Lean.Parser.Tactic.location)? : tactic =>
   `(tactic| norm_num [$ts,*, parent, asPrinted, writtenSelectors, writtenTests, signTest, normRad, sample, scale,
-    v, z, a, b, c, d, e, A, B, add, mul, sq, inv, CoverageReading.complex,
+    v, z, a, b, c, d, e, firstCoefficient, secondCoefficient, add, mul, sq, inv, CoverageReading.complex,
     rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm,
     rubi01_02_02_07Rule015QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedForm,
     HasValueOffCuts, ArgumentsHaveValuesOffCuts, ConditionHoldsWithPrincipalValues,

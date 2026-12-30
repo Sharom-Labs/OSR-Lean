@@ -51,25 +51,25 @@ private theorem condition_imp {K : Type} {C : (String → K) → Condition → P
   · obtain rfl := List.mem_singleton.mp hs
     exact imp hb
 
-private abbrev complexCondition (E : HeadInterpretation ℂ) := ConditionHoldsWithPrincipalValues
+private abbrev ComplexCondition (E : HeadInterpretation ℂ) := ConditionHoldsWithPrincipalValues
   (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
   PrincipalDomain.complex
 
-private abbrev realCondition (E : HeadInterpretation ℝ) := ConditionHoldsWithPowers
+private abbrev RealCondition (E : HeadInterpretation ℝ) := ConditionHoldsWithPowers
   (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
 
 private theorem complex_conditions (form : Form) (E : HeadInterpretation ℂ)
     (hE : E.Admits HeadSemantics.complex heads) (env : String → ℂ)
-    (hc : ∀ s ∈ (atBalance (parent form)).conditions, complexCondition E env s) :
-    ∀ s ∈ (parent form).conditions, complexCondition E env s :=
+    (hc : ∀ s ∈ (atBalance (parent form)).conditions, ComplexCondition E env s) :
+    ∀ s ∈ (parent form).conditions, ComplexCondition E env s :=
   condition_imp form env hc fun hb =>
     leading_coefficient_of_degree_principal (hE polynomialDegree (by simp [heads]) _ rfl)
       (hE polynomialCoefficient (by simp [heads]) _ rfl) hb.1.1.1
 
 private theorem real_conditions (form : Form) (E : HeadInterpretation ℝ)
     (hE : E.Admits HeadSemantics.real heads) (env : String → ℝ)
-    (hc : ∀ s ∈ (atBalance (parent form)).conditions, realCondition E env s) :
-    ∀ s ∈ (parent form).conditions, realCondition E env s :=
+    (hc : ∀ s ∈ (atBalance (parent form)).conditions, RealCondition E env s) :
+    ∀ s ∈ (parent form).conditions, RealCondition E env s :=
   condition_imp form env hc fun hb =>
     leading_coefficient_of_degree (hE polynomialDegree (by simp [heads]) _ rfl)
       (hE polynomialCoefficient (by simp [heads]) _ rfl) hb.1.1.1

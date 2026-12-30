@@ -19,32 +19,32 @@ namespace OSR.Toolkit.PoweredAffineIntegrationByParts
 open OSR.Calculus OSR.FractionalPower
 open AffineQuadraticReciprocals
 
-abbrev D := line (v "d") (v "e")
-abbrev E := line (v "f") (v "g")
-abbrev Q := quad (v "b")
+abbrev firstBase := line (v "d") (v "e")
+abbrev secondBase := line (v "f") (v "g")
+abbrev quadraticBase := quad (v "b")
 abbrev x := v "x"
 abbrev m := v "m"
 abbrev n := v "n"
 abbrev p := v "p"
-abbrev U := Expr.pow D m
-abbrev V := Expr.pow E n
-abbrev W := Expr.pow Q p
-abbrev shiftedD := Expr.pow D (add m (i 1))
-abbrev shiftedE := Expr.pow E (add n (i (-1)))
-abbrev shiftedQ := Expr.pow Q (add p (i (-1)))
+abbrev firstPower := Expr.pow firstBase m
+abbrev secondPower := Expr.pow secondBase n
+abbrev quadraticPower := Expr.pow quadraticBase p
+abbrev shiftedD := Expr.pow firstBase (add m (i 1))
+abbrev shiftedE := Expr.pow secondBase (add n (i (-1)))
+abbrev shiftedQ := Expr.pow quadraticBase (add p (i (-1)))
 abbrev qPrime := add (v "b") (mul (mul (i 2) (v "c")) x)
 abbrev divisor := mul (v "e") (add m (i 1))
 abbrev regularTests := [Condition.ne divisor (i 0)]
-abbrev source := mul (mul U V) W
-abbrev term := mul (inv divisor) (mul (mul shiftedD V) W)
+abbrev source := mul (mul firstPower secondPower) quadraticPower
+abbrev term := mul (inv divisor) (mul (mul shiftedD secondPower) quadraticPower)
 abbrev remainder := mul (mul (i (-1)) (mul (inv divisor) shiftedD))
-  (add (mul (mul (mul n (v "g")) shiftedE) W) (mul V (mul (mul p qPrime) shiftedQ)))
+  (add (mul (mul (mul n (v "g")) shiftedE) quadraticPower) (mul secondPower (mul (mul p qPrime) shiftedQ)))
 abbrev regularResult := add term (mul (i 1) (v "I1"))
 abbrev regularIntegrals := [("I1", remainder)]
 
 local macro "read_parts" l:Lean.Parser.Tactic.location : tactic =>
   `(tactic| simp [regularTests, source, term, remainder, divisor, shiftedD, shiftedE, shiftedQ,
-    U, V, W, D, E, Q, quad, line, AffineQuadraticReciprocals.sq, qPrime, x, m, n, p, v, i, inv, mul, add,
+    firstPower, secondPower, quadraticPower, firstBase, secondBase, quadraticBase, quad, line, AffineQuadraticReciprocals.sq, qPrime, x, m, n, p, v, i, inv, mul, add,
     TermIsDefined, exprValue, Expr.closed, Function.update, AllConditionsHold, ConditionHolds] $l)
 
 /-- The three powered factors retain their original branches. -/
@@ -68,7 +68,7 @@ theorem moving {K : Type} [RCLike K] {I : FieldInterpretation K} {P : PowerExten
   have hQs := L'.defined_of_eq_add_int (-1) hQ (q := env "p" + -1) (by push_cast; rfl)
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   rotate_left
-  · simpa [term, divisor, shiftedD, V, W, D, E, Q, quad, line, AffineQuadraticReciprocals.sq,
+  · simpa [term, divisor, shiftedD, secondPower, quadraticPower, firstBase, secondBase, quadraticBase, quad, line, AffineQuadraticReciprocals.sq,
       m, n, p, v, i, inv, add, mul, exprValue, Expr.closed, Function.update, k] using hA
   · simpa [i, exprValue] using hasDerivAt_const t (1 : K)
   · read_parts at ⊢
@@ -87,7 +87,7 @@ theorem moving {K : Type} [RCLike K] {I : FieldInterpretation K} {P : PowerExten
 
 abbrev stationaryTests := [Condition.eq (v "e") (i 0)]
 abbrev stationaryResult := mul (.pow (v "d") m) (v "I1")
-abbrev stationaryIntegrals := [("I1", mul V W)]
+abbrev stationaryIntegrals := [("I1", mul secondPower quadraticPower)]
 
 /-- A stationary first factor can be removed without changing its power. -/
 theorem stationary {K : Type} [RCLike K] {I : FieldInterpretation K} {P : PowerExtension I}

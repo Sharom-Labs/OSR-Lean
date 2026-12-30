@@ -30,20 +30,20 @@ abbrev c := v "c"
 abbrev d := v "d"
 abbrev e := v "e"
 abbrev q := v "q"
-abbrev X₂ := powE x (z 2)
-abbrev X₄ := powE x (z 4)
-abbrev D := add d (mul e X₂)
-abbrev shifted := powE D (add q (z 1))
-abbrev Q (full : Bool) := add (if full then add a (mul b X₂) else a) (mul c X₄)
-abbrev S (full : Bool) := Expr.app2 .root (Q full) (z 2)
-abbrev N := Expr.fn "P4x" (.args [X₂])
-abbrev coeff (j : Int) := Expr.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [N]) (.args [z j])
-abbrev N' := add (mul (mul (z 2) (coeff 2)) x) (mul (mul (z 4) (coeff 4)) (powE x (z 3)))
-abbrev Q' (full : Bool) := if full then
+abbrev xSquare := powE x (z 2)
+abbrev xFourth := powE x (z 4)
+abbrev weightBase := add d (mul e xSquare)
+abbrev shifted := powE weightBase (add q (z 1))
+abbrev quarticBase (full : Bool) := add (if full then add a (mul b xSquare) else a) (mul c xFourth)
+abbrev radical (full : Bool) := Expr.app2 .root (quarticBase full) (z 2)
+abbrev polynomialWeight := Expr.fn "P4x" (.args [xSquare])
+abbrev coeff (j : Int) := Expr.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [polynomialWeight]) (.args [z j])
+abbrev polynomialWeightDerivative := add (mul (mul (z 2) (coeff 2)) x) (mul (mul (z 4) (coeff 4)) (powE x (z 3)))
+abbrev quarticDerivative (full : Bool) := if full then
   add (mul (mul (z 2) b) x) (mul (mul (z 4) c) (powE x (z 3)))
   else mul (mul (z 4) c) (powE x (z 3))
-abbrev H (full : Bool) := divE N (S full)
-abbrev H' (full : Bool) := divE (sub N' (mul N (divE (Q' full) (mul (z 2) (Q full))))) (S full)
+abbrev rootQuotient (full : Bool) := divE polynomialWeight (radical full)
+abbrev rootQuotientDerivative (full : Bool) := divE (sub polynomialWeightDerivative (mul polynomialWeight (divE (quarticDerivative full) (mul (z 2) (quarticBase full))))) (radical full)
 
 abbrev rule3 := rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReduction
 abbrev rule4 := rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReduction
@@ -57,11 +57,11 @@ def asPrinted (full : Bool) : CalculusRule := { parent full with
 
 abbrev den (homogeneous : Bool) := mul (mul (if homogeneous then z 2 else z (-2))
   (if homogeneous then e else d)) (add q (z 1))
-abbrev A (full homogeneous : Bool) := mul
-  (if homogeneous then divE (H full) x else mul x (H full)) shifted
+abbrev primitive (full homogeneous : Bool) := mul
+  (if homogeneous then divE (rootQuotient full) x else mul x (rootQuotient full)) shifted
 abbrev residual (full homogeneous : Bool) := mul shifted (if homogeneous then
-  sub (divE (H' full) x) (divE (H full) X₂)
-  else add (mul (add (mul (z 2) q) (z 3)) (H full)) (mul x (H' full)))
+  sub (divE (rootQuotientDerivative full) x) (divE (rootQuotient full) xSquare)
+  else add (mul (add (mul (z 2) q) (z 3)) (rootQuotient full)) (mul x (rootQuotientDerivative full)))
 
 /-- No resultant test. The source supplies every varying denominator except
 `x`; in the homogeneous chart the quadratic power supplies that too. -/
@@ -69,7 +69,7 @@ def raiseWeight (full homogeneous : Bool) : CalculusRule := { parent full with
   id := (parent full).id ++ (if homogeneous then "RaiseWeightAtZeroIntercept" else "RaiseWeightWithoutResultant")
   conditions := polynomialTests full ++
     (if homogeneous then [.eq d (z 0)] else []) ++ [.ne (den homogeneous) (z 0)]
-  result := add (mul (divE (z 1) (den homogeneous)) (A full homogeneous))
+  result := add (mul (divE (z 1) (den homogeneous)) (primitive full homogeneous))
     (mul (divE (z (-1)) (den homogeneous)) (v "I1"))
   integrals := [("I1", residual full homogeneous)]
   offCutReal := []

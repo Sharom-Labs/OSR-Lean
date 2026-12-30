@@ -26,7 +26,7 @@ private noncomputable def sample {K : Type} [Field K] (s : String) : K :=
 
 private theorem half_ne_int {K : Type} [NontriviallyNormedField K] [CharZero K] {u : K}
     (k : ℤ) (hk : ¬ (2 : ℤ) ∣ k) (hu : u * ((2 : ℤ) : K) = k) (j : ℤ) : u ≠ j :=
-  fun h => InterpretationLaws.not_exists_int_and_of_not_dvd (Q := fun _ => True) k 2 hk hu ⟨j, h, trivial⟩
+  fun h => InterpretationLaws.not_exists_int_and_of_not_dvd (quadraticBase := fun _ => True) k 2 hk hu ⟨j, h, trivial⟩
 
 local macro "read_complex" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
   `(tactic| norm_num [$ts,*, CoverageReading.complex, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
@@ -85,7 +85,7 @@ theorem rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAs
       · refine ⟨rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, by simp, ?_, ht.2⟩
         read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, stationaryTests, g, v, z, hg]
       · refine ⟨rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, by simp, ?_, ht.2⟩
-        read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, R, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg]
+        read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg]
         simpa [mul_assoc] using hr
     · refine ⟨rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, by simp, ?_, ht.2⟩
       read_real [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion]
@@ -122,7 +122,7 @@ theorem rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAs
       · refine ⟨rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, by simp, ?_, ht.2⟩
         read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtStationarySecondFactor, stationaryTests, g, v, z, hg]
       · refine ⟨rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, by simp, ?_, ht.2⟩
-        read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, R, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg]
+        read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg]
         simpa [mul_assoc] using hr
     · refine ⟨rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion, by simp, ?_, ht.2⟩
       read_complex [rubi01_02_01_04Version4_16Rule059TwoLinearPowersOverQuadraticExpansion]
@@ -159,7 +159,7 @@ theorem rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExp
       · refine ⟨rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtStationarySecondFactor, by simp, ?_, ht.2⟩
         read_real [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtStationarySecondFactor, stationaryTests, g, v, z, hg]
       · refine ⟨rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtSharedSecondFactor, by simp, ?_, ht.2⟩
-        read_real [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtSharedSecondFactor, movingTests, R, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg, hr, mul_assoc]
+        read_real [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg, hr, mul_assoc]
     · refine ⟨rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, by simp, ?_, ht.2⟩
       read_real [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, hr, add_assoc, add_left_comm, add_comm, mul_assoc]
 
@@ -194,7 +194,7 @@ theorem rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExp
       · refine ⟨rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtStationarySecondFactor, by simp, ?_, ht.2⟩
         read_complex [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtStationarySecondFactor, stationaryTests, g, v, z, hg]
       · refine ⟨rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtSharedSecondFactor, by simp, ?_, ht.2⟩
-        read_complex [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtSharedSecondFactor, movingTests, R, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg, hr, mul_assoc]
+        read_complex [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansionAtSharedSecondFactor, movingTests, resultant, v, z, a, b, c, f, g, n, add, mul, sqE, neg, hg, hr, mul_assoc]
     · refine ⟨rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, by simp, ?_, ht.2⟩
       read_complex [rubi01_02_01_04Version4_16Rule060TwoLinearPowersOverQuadraticBinomialExpansion, hr, add_assoc, add_left_comm, add_comm, mul_assoc]
 

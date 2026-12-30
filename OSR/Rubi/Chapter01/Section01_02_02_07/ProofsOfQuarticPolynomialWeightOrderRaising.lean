@@ -82,7 +82,7 @@ theorem chart_holds_of_laws (LP : PolynomialLawsNearPoint I P)
       simp only [s, raiseWeight, parent, rule3, rule4,
     rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReduction,
     rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReduction, polynomialTests, writtenTests,
-    A, den, residual, H, H', Q', Q, S, N, N', coeff, shifted, D, X₂, X₄,
+    primitive, den, residual, rootQuotient, rootQuotientDerivative, quarticDerivative, quarticBase, radical, polynomialWeight, polynomialWeightDerivative, coeff, shifted, weightBase, xSquare, xFourth,
     x, a, b, c, d, e, q, v, z, mul, add, sub, divE, powE,
     AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, DefinedArgumentsWithPowers,
     exprValue, evalWithPowers, evalArgumentsWithPowers, eval, evalArguments,
@@ -100,7 +100,7 @@ theorem chart_holds_of_laws (LP : PolynomialLawsNearPoint I P)
     cases full <;> simp only [raiseWeight, parent, rule3, rule4,
     rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReduction,
     rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReduction, polynomialTests, writtenTests,
-    A, den, residual, H, H', Q', Q, S, N, N', coeff, shifted, D, X₂, X₄,
+    primitive, den, residual, rootQuotient, rootQuotientDerivative, quarticDerivative, quarticBase, radical, polynomialWeight, polynomialWeightDerivative, coeff, shifted, weightBase, xSquare, xFourth,
     x, a, b, c, d, e, q, v, z, mul, add, sub, divE, powE,
     AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, DefinedArgumentsWithPowers,
     exprValue, evalWithPowers, evalArgumentsWithPowers, eval, evalArguments,
@@ -119,7 +119,7 @@ theorem chart_holds_of_laws (LP : PolynomialLawsNearPoint I P)
         exists_eq_left', Int.reduceLT, forall_const, raiseWeight, parent, rule3, rule4,
     rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReduction,
     rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReduction, polynomialTests, writtenTests,
-    A, den, residual, H, H', Q', Q, S, N, N', coeff, shifted, D, X₂, X₄,
+    primitive, den, residual, rootQuotient, rootQuotientDerivative, quarticDerivative, quarticBase, radical, polynomialWeight, polynomialWeightDerivative, coeff, shifted, weightBase, xSquare, xFourth,
     x, a, b, c, d, e, q, v, z, mul, add, sub, divE, powE,
     AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, DefinedArgumentsWithPowers,
     exprValue, evalWithPowers, evalArgumentsWithPowers, eval, evalArguments,
@@ -159,7 +159,7 @@ theorem chart_holds_of_laws (LP : PolynomialLawsNearPoint I P)
   refine ⟨(1/s)*(s*F+R), ?_, ?_, ?_, ?_⟩
   · have h := dB.const_mul (1/s)
     cases full <;> cases homogeneous <;>
-      simpa [A, den, H, Q, S, N, D, shifted, X₂, X₄, mul, add, divE, powE, z, v, x, q, d, e, a, b, c,
+      simpa [primitive, den, rootQuotient, quarticBase, radical, polynomialWeight, weightBase, shifted, xSquare, xFourth, mul, add, divE, powE, z, v, x, q, d, e, a, b, c,
         exprValue, evalWithPowers, evalArgumentsWithPowers, Expr.args, V, W, b₀, T, num, s, zpow_ofNat, div_eq_mul_inv, L.pow.pow_two, hp4]
         using h
   · exact L.hasDerivAt_zero_of_isConstantCoefficient (by cases homogeneous <;> decide) env t
@@ -171,7 +171,7 @@ theorem chart_holds_of_laws (LP : PolynomialLawsNearPoint I P)
         hden, hfn, hV1, hW, hS, hW0, h2.1, h4.1, ht0, raiseWeight, parent, rule3, rule4,
     rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReduction,
     rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReduction, polynomialTests, writtenTests,
-    A, den, residual, H, H', Q', Q, S, N, N', coeff, shifted, D, X₂, X₄,
+    primitive, den, residual, rootQuotient, rootQuotientDerivative, quarticDerivative, quarticBase, radical, polynomialWeight, polynomialWeightDerivative, coeff, shifted, weightBase, xSquare, xFourth,
     x, a, b, c, d, e, q, v, z, mul, add, sub, divE, powE,
     AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, DefinedArgumentsWithPowers,
     exprValue, evalWithPowers, evalArgumentsWithPowers, eval, evalArguments,
@@ -192,7 +192,7 @@ theorem chart_holds_of_laws (LP : PolynomialLawsNearPoint I P)
         zero_mul, add_zero, zpow_neg_one, raiseWeight, parent, rule3, rule4,
     rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReduction,
     rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReduction, polynomialTests, writtenTests,
-    A, den, residual, H, H', Q', Q, S, N, N', coeff, shifted, D, X₂, X₄,
+    primitive, den, residual, rootQuotient, rootQuotientDerivative, quarticDerivative, quarticBase, radical, polynomialWeight, polynomialWeightDerivative, coeff, shifted, weightBase, xSquare, xFourth,
     x, a, b, c, d, e, q, v, z, mul, add, sub, divE, powE,
     AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, DefinedArgumentsWithPowers,
     exprValue, evalWithPowers, evalArgumentsWithPowers, eval, evalArguments,

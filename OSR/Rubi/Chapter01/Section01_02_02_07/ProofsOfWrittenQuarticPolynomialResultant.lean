@@ -26,26 +26,26 @@ private theorem oneFunction_admits {K : Type} [One K] {E : HeadInterpretation K}
   intro p hp m hm
   cases m <;> exact h p hp _ hm
 
-private theorem polyOne {K : Type} [Field K] :
+private theorem poly_one {K : Type} [Field K] :
     Heads.IsPolynomialFunction (⟨fun _ => 1, fun _ => True⟩ : PartialFunction K) := by
   refine ⟨1, fun t => ⟨trivial, ?_⟩⟩
   simp
 
-private theorem polyOneDegree {K : Type} [Field K] [Infinite K] :
+private theorem poly_one_degree {K : Type} [Field K] [Infinite K] :
     Heads.polynomialOfFunction (fun _ : K => 1) = 1 :=
   Heads.polynomialOfFunction_eq (fun _ => by simp)
 
-private theorem witnessPolyTests {K : Type} [NontriviallyNormedField K] [CharZero K]
+private theorem witness_poly_tests {K : Type} [NontriviallyNormedField K] [CharZero K]
     {I : FieldInterpretation K} {P : PowerExtension I} {E : HeadInterpretation K}
     (he : I.ext = oneFunction E)
     (hP : I.ext.GivesMeaning Heads.isPolynomial.sym Heads.isPolynomialMeaning)
     (hX : I.ext.GivesMeaning Heads.polynomialDegree.sym Heads.polynomialDegreeMeaning)
     (hlt : I.lt 0 2) (full : Bool) :
     ∀ s ∈ polynomialTests full, ConditionHoldsWithPowers I P (sample : String → K) s := by
-  have hpoly := (hP [(⟨fun _ : K => 1, fun _ => True⟩ : PartialFunction K)] []).2 polyOne
+  have hpoly := (hP [(⟨fun _ : K => 1, fun _ => True⟩ : PartialFunction K)] []).2 poly_one
   have hdeg := hX.1 [fun _ : K => 1] []
   have hdom := (hX.2 [(⟨fun _ : K => 1, fun _ => True⟩ : PartialFunction K)] []).2
-    ⟨polyOne, by simp [polyOneDegree]⟩
+    ⟨poly_one, by simp [poly_one_degree]⟩
   intro s hs
   cases full <;>
     simp only [polynomialTests, parent, Bool.false_eq_true, ite_false, ite_true, rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReduction,
@@ -65,26 +65,26 @@ private theorem witnessPolyTests {K : Type} [NontriviallyNormedField K] [CharZer
         evalArgumentsWithPowers, eval, evalArguments, Defined, DefinedArguments,
         he, oneFunction, Expr.args] using hdom
     · have heval : I.ext.bind Heads.polynomialDegree.sym [fun _ : K => 1] [] = 0 := by
-        simpa [Heads.polynomialDegreeMeaning, polyOneDegree] using hdeg
+        simpa [Heads.polynomialDegreeMeaning, poly_one_degree] using hdeg
       have heval' : E.bind ⟨"rubi1", "Expon"⟩ [fun _ : K => 1] [] = 0 := by
         simpa [he, oneFunction, Heads.polynomialDegree] using heval
       simpa [evalWithPowers, evalArgumentsWithPowers, evalBodies, eval, evalArguments,
         he, oneFunction, Expr.args, heval'] using hlt
 
-private theorem witnessConditionsReal (E : HeadInterpretation ℝ) (hE : (oneFunction E).Admits HeadSemantics.real heads)
+private theorem witness_conditions_real (E : HeadInterpretation ℝ) (hE : (oneFunction E).Admits HeadSemantics.real heads)
     (full : Bool) : ∀ s ∈ (asPrinted full).conditions, (CoverageReading.real (oneFunction E)).condition sample s := by
   intro s hs
   simp only [asPrinted, writtenTests, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hs
   rcases hs with hs | rfl | rfl
-  · exact witnessPolyTests rfl (hE Heads.isPolynomial (by simp [heads]) _ rfl)
+  · exact witness_poly_tests rfl (hE Heads.isPolynomial (by simp [heads]) _ rfl)
       (hE Heads.polynomialDegree (by simp [heads]) _ rfl) (by change (0 : ℝ) < 2; norm_num) full s hs
   · real_defined [CoverageReading.real, q, v, sample, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
       intValue?_eq_some_iff]
   · real_defined [CoverageReading.real, q, v, z, sample, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation]
 
-private theorem witnessSourceReal (E : HeadInterpretation ℝ) (hE : (oneFunction E).Admits HeadSemantics.real heads)
+private theorem witness_source_real (E : HeadInterpretation ℝ) (hE : (oneFunction E).Admits HeadSemantics.real heads)
     (full : Bool) : (CoverageReading.real (oneFunction E)).SourceAt (asPrinted full) sample 2 := by
-  refine ⟨witnessConditionsReal E hE full, ?_⟩
+  refine ⟨witness_conditions_real E hE full, ?_⟩
   filter_upwards [quartic_order_raising_sample.2] with t ⟨hd, hQ⟩
   have hroot := real_root_ne_zero (u := -1+t^4) (by simpa using hQ)
   have hd' : 0 < (1 : ℝ) + t^2 := by simpa using hd
@@ -97,7 +97,7 @@ private theorem witnessSourceReal (E : HeadInterpretation ℝ) (hE : (oneFunctio
       PowerExtension.realWithHeads, DefinedArgumentsWithPowers, oneFunction, Function.update,
       Expr.args, hd', hQ', hQ'.le, hint, hroot, Real.rpow_natCast]
 
-private theorem integralLookup (full : Bool) : ∀ i ∈ (asPrinted full).integrals,
+private theorem integral_lookup (full : Bool) : ∀ i ∈ (asPrinted full).integrals,
     (asPrinted full).integrals.lookup i.1 = some i.2 := by
   cases full <;> intro i hi <;> simp [asPrinted, parent, rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReduction,
       rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReduction] at hi ⊢ <;> cases hi <;> rfl
@@ -109,23 +109,23 @@ theorem not_holds_written_real (full : Bool) :
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have he := oneFunction_admits hE
-  have hs := witnessSourceReal E he full
-  have H := h.2 (oneFunction E) he
+  have hs := witness_source_real E he full
+  have rootQuotient := h.2 (oneFunction E) he
   refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted full)
     (I := FieldInterpretation.real.withHeadInterpretation (oneFunction E))
     (P := PowerExtension.realWithHeads (oneFunction E))
-    (D := (CoverageReading.real (oneFunction E)).defined (asPrinted full))
+    (weightBase := (CoverageReading.real (oneFunction E)).defined (asPrinted full))
     (C := (CoverageReading.real (oneFunction E)).condition)
-    (by cases full <;> rfl) (integralLookup full) sample 2 hs.1 hs.2 ?_ ?_
+    (by cases full <;> rfl) (integral_lookup full) sample 2 hs.1 hs.2 ?_ ?_
   · intro Φ bad
     cases full <;> have hv := bad.1.2 <;>
       real_defined [CoverageReading.real, asPrinted, parent, rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReduction,
       rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReduction, sample,
         FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads,
         intValue?_eq_some_iff, Expr.closed, Function.update, Real.rpow_natCast] at hv
-  · cases full <;> exact H
+  · cases full <;> exact rootQuotient
 
-private theorem witnessSourceComplex (E : HeadInterpretation ℂ) (hE : (oneFunction E).Admits HeadSemantics.complex heads)
+private theorem witness_source_complex (E : HeadInterpretation ℂ) (hE : (oneFunction E).Admits HeadSemantics.complex heads)
     (full : Bool) : (CoverageReading.complex (oneFunction E)).SourceAt (asPrinted full) sample 2 := by
   constructor
   · intro s hs
@@ -137,7 +137,7 @@ private theorem witnessSourceComplex (E : HeadInterpretation ℂ) (hE : (oneFunc
           rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReduction,
       rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReduction, List.take_succ_cons, List.take_zero, List.mem_cons, List.not_mem_nil, or_false] at hs <;>
           rcases hs with rfl | rfl <;> decide
-      · exact witnessPolyTests rfl (hE Heads.isPolynomial (by simp [heads]) _ rfl)
+      · exact witness_poly_tests rfl (hE Heads.isPolynomial (by simp [heads]) _ rfl)
           (hE Heads.polynomialDegree (by simp [heads]) _ rfl) (by norm_num [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]) full s hs
     · norm_num [q, v, CoverageReading.complex, asPrinted, parent, rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReduction,
       rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReduction, sample,
@@ -178,14 +178,14 @@ theorem not_holds_written_complex (full : Bool) :
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have he := oneFunction_admits hE
-  have hs := witnessSourceComplex E he full
-  have H := (h.2 (oneFunction E) he).2.2
+  have hs := witness_source_complex E he full
+  have rootQuotient := (h.2 (oneFunction E) he).2.2
   refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted full)
     (I := FieldInterpretation.complex.withHeadInterpretation (oneFunction E))
     (P := PowerExtension.complexWithHeads (oneFunction E))
-    (D := (CoverageReading.complex (oneFunction E)).defined (asPrinted full))
+    (weightBase := (CoverageReading.complex (oneFunction E)).defined (asPrinted full))
     (C := (CoverageReading.complex (oneFunction E)).condition)
-    (by cases full <;> rfl) (integralLookup full) sample 2 hs.1 hs.2 ?_ ?_
+    (by cases full <;> rfl) (integral_lookup full) sample 2 hs.1 hs.2 ?_ ?_
   · intro Φ bad
     cases full <;> have hv := bad.1.2 <;> norm_num [CoverageReading.complex, asPrinted, parent, rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReduction,
         rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReduction, sample,
@@ -195,7 +195,7 @@ theorem not_holds_written_complex (full : Bool) :
       FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
       intValue?_eq_some_iff, Complex.cpow_ofNat, Complex.cpow_neg_one, Complex.add_re, Complex.add_im,
       Complex.mul_re, Complex.mul_im, Function.update, assignmentWithIntegralValues, List.lookup, oneFunction] at hv
-  · cases full <;> exact H
+  · cases full <;> exact rootQuotient
 
 private theorem nonzero_slope_of_source {K : Type} [NontriviallyNormedField K] [CharZero K]
     {I : FieldInterpretation K} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -216,7 +216,7 @@ theorem family_covered_real (full : Bool) :
   · have hh : AllHeadsHaveMeaning HeadSemantics.real heads := by
       simp [heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree]
     obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ hh
-    exact ⟨oneFunction E, sample, 2, oneFunction_admits hE, witnessSourceReal E (oneFunction_admits hE) full⟩
+    exact ⟨oneFunction E, sample, 2, oneFunction_admits hE, witness_source_real E (oneFunction_admits hE) full⟩
   · refine select_chart (.real E) full ?_ ?_ ?_ ?_ ?_
     · intro env t h
       have hv := (h.1 (.gt (z (-1)) q) (by simp [asPrinted, writtenTests])).2.2
@@ -240,7 +240,7 @@ theorem family_covered_complex (full : Bool) :
   · have hh : AllHeadsHaveMeaning HeadSemantics.complex heads := by
       simp [heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree]
     obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ hh
-    exact ⟨oneFunction E, sample, 2, oneFunction_admits hE, witnessSourceComplex E (oneFunction_admits hE) full⟩
+    exact ⟨oneFunction E, sample, 2, oneFunction_admits hE, witness_source_complex E (oneFunction_admits hE) full⟩
   · refine select_chart (.complex E) full ?_ ?_ ?_ ?_ ?_
     · intro env t h
       have hv := (h.1 (.gt (z (-1)) q) (by simp [asPrinted, writtenTests])).2.2.2.2
