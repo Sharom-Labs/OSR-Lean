@@ -8,8 +8,8 @@ The database and stored answers are not shipped here.
 - A0 treats both slopes zero as a constant, including zero orders. A1
   normalizes trig or hyperbolic reciprocal and quotient heads on the
   original source domain and reflects the second angle at the opposite
-  slope. `prepare-two-angles.m` describes the Rubi-side preparation; it
-  is not a new `Int` rule and is only used after the release dispatch.
+  slope. The four `.m` rules now perform these steps directly; see
+  [literal patterns, proof domains and no-loop argument](normalization.md).
 - A2 and A3 test a complementary determinant. The mixed hyperbolic
   zero-determinant case has no real instance, but its possibly imaginary
   multiplier is allowed in the complex coverage proof. A3 is a closed
@@ -28,7 +28,7 @@ The database and stored answers are not shipped here.
   checked separately. There is no half-angle exclusion in coverage.
 - Place these patterns in a **fallback phase**: try the unchanged release
   dispatcher on the original input first; only for an unresolved integral
-  apply preparation and the extension, and send one-angle residuals back
+  apply the `.m` extension patterns, and send one-angle residuals back
   to release terminal dispatch. This is stronger than hoping same-symbol
   Mathematica downvalues are tried in their textual insertion order. The
   `.m` snippets are proposed for §§4.7.9 and 6.7.9 in this phase, before
@@ -39,12 +39,15 @@ The database and stored answers are not shipped here.
 ## Work set
 
 `python3 scripts/check_two_angle_corpus.py /path/to/two-angles/work.json`
-(with `mpmath`) independently evaluates the original integrand and
-numerically differentiates the assembled A0–A5 antiderivative, not the
-stored answer. It uses 85 decimal digits, a scaled `1e-45` error tolerance,
-three points (negative and positive real, and complex), and two parameter
-assignments per integral. This checks the implementation of the proved
-chain; it is not an execution of the Rubi downvalues.
+(with `mpmath`) reads the two-angle `.m` patterns, selectors and results. The
+replay uses named blanks, literal `x_`, repeated bindings, `FreeQ`, and the
+defaults of optional `Plus`, `Times` and `Power` patterns. It checks each raw
+symbolic input before making two exact parameter substitutions. It does not
+execute Wolfram or choose among all of released Rubi's downvalues. The only
+extra two-angle step used is the released positive cosine rule (§4.7.9 #56),
+read from the release table. For numerical differentiation the one-angle
+residuals use the proved A5 primitive evaluator; no two-angle preparation or
+fallback is done there.
 
 | Scope | Cases | Result |
 |---|---:|---|
@@ -54,16 +57,15 @@ chain; it is not an execution of the Rubi downvalues.
 | Part 3, nonproducts | 18 | not attempted |
 | Total | 162 | 115 checked at 690 points |
 
-No undefined chains, excluded source points, or mismatches. The general
-half-angle rational fallback was used on **0 of 115**; the check supplies
-all one-angle terminals via the proved recurrences instead of calling an
-external one-angle solver. The largest A3 split had **8** residuals. The
-largest collected primitive was **74585**, with **34** terms and **468**
-lexical tokens in the sampled form, compared with **1** token in the stored
-reference. The size metric uses the same lexer on both forms; the sampled
-primitive abbreviates each affine angle to `u` or `v` and prints specialized
-coefficients to 18 significant digits. This is not a claim about the size
-of a fully expanded symbolic answer or the correctness of the reference.
+Each case was differentiated at two real points and one complex point for
+each parameter assignment (85 decimal digits, scaled tolerance `1e-45`).
+No undefined chains or mismatches, and **0 of 115** used the general
+half-angle rational fallback. The largest A3 split in the original proof
+chain had **8** residuals. Its largest collected primitive was **74585**,
+with **34** terms and **468** lexical tokens in the sampled form, compared
+with **1** token in the stored reference. These historical size figures
+used specialized coefficients (18 significant digits) and `u` or `v` for
+affine angles; they do not compare fully expanded symbolic answers.
 
 ## Held-aside set (opened once after the freeze)
 

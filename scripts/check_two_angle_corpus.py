@@ -1,23 +1,29 @@
 #!/usr/bin/env python3
-"""Differentiate the proved A0–A5 construction on a local Abbasi corpus.
+"""Replay literal two-angle Rubi downvalues on a local Abbasi corpus.
 
-Input: Nasser M. Abbasi's examples, https://12000.org/. Stored answers are
-used only for the size comparison. Run with Python and mpmath installed.
-This is not a Mathematica or Rubi pattern-engine run.
+Use Python with mpmath, and examples from https://12000.org/ (Nasser M. Abbasi).
+The only modelled pattern/evaluation constructs are those these rules use. This
+is not a full Rubi dispatcher; residual one-angle primitives are checked locally.
 """
 from __future__ import annotations
 
 import argparse
 import ast
+import csv
 from collections import Counter, defaultdict
 from fractions import Fraction
 from functools import cache
 import json
-from math import comb
 from pathlib import Path
 import re
 
 import mpmath as mp
+
+from check_rubi_extension import ROOT, WrittenRule, read_rules
+from rubi_extension_match import (Downvalues, at, eval_term, free_of, freeze, integer, match,
+                                  mul, add, power)
+from rubi_restated import term
+from rubi_status.rule_lists import parse_full_form
 
 HEADS = dict(zip(('Sin', 'Cos', 'Tan', 'Cot', 'Sec', 'Csc'),
                  ((1, 0), (0, 1), (1, -1), (-1, 1), (0, -1), (-1, 0))))
@@ -144,53 +150,6 @@ def scalar(q):
     return mp.mpf(q.numerator) / q.denominator if isinstance(q, Fraction) else q
 
 
-def chain(a, c, p, q, k, S, C):
-    """Collect A3 residuals, A4 expansions, then terminal expressions by angle."""
-    raw = Counter()
-
-    def expand(u, v, pp, qq, coef):
-        d = u-v
-        sd, cd = S(d), C(d)
-        for i in range(pp[0]+1):
-            for j in range(pp[1]+1):
-                f = comb(pp[0], i)*comb(pp[1], j)*sd**i*cd**(pp[0]-i+j)*(-k*sd)**(pp[1]-j)
-                raw[v, qq[0]+pp[0]-i+pp[1]-j, qq[1]+i+j] += coef*f
-
-    def one(u, v, pp, qq, coef):
-        if min(pp) >= 0:
-            expand(u, v, pp, qq, coef)
-        else:
-            assert min(qq) >= 0
-            expand(v, u, qq, pp, coef)
-
-    residuals = 0
-    if min(p) >= 0 or min(q) >= 0:
-        one(a, c, p, q, 1)
-    else:
-        f, g = p.index(min(p)), q.index(min(q))
-        r, s = -p[f], -q[g]
-        D = (S if f == g else C)(a-c)
-        if abs(D) < mp.eps * 8:
-            scale = C(a-c) if f == g else S(a-c) * (-k if f else 1)
-            pp, qq = list(p), list(q)
-            pp[f], qq[g] = 0, -(r+s)
-            one(a, c, pp, qq, scale**(-r))
-        else:
-            l, h = {(0, 0): (1, -1), (1, 1): (-1, 1), (0, 1): (k, 1), (1, 0): (1, k)}[f, g]
-            N = r+s-1
-            residuals = N+1
-            for i in range(N+1):
-                pp, qq = list(p), list(q)
-                pp[f], pp[1-f] = i-r, pp[1-f]+N-i
-                qq[g], qq[1-g] = N-i-s, qq[1-g]+i
-                one(a, c, pp, qq, comb(N, i)*(l/D)**i*(h/D)**(N-i))
-    out = Counter()
-    for (v, m, n), coef in raw.items():
-        for j, ratio in recurrence(k, m, n).items():
-            out[v, *j] += coef*scalar(ratio)
-    return {j: v for j, v in out.items() if abs(v) > mp.eps*64}, residuals
-
-
 def primitive(z, z0, tag, m, n, k, S, C):
     s, c, s0, c0 = S(z), C(z), S(z0), C(z0)
     if tag == 'M': return s**m*c**n
@@ -213,105 +172,108 @@ def primitive(z, z0, tag, m, n, k, S, C):
     raise AssertionError((tag, m, n))
 
 
-class UndefinedSource(ValueError):
-    pass
+def released_product_rule():
+    """Read the existing cosine product rule, not a new Part 1 reduction."""
+    with (ROOT/'data/rubi-release-rules.tsv').open() as file:
+        row, = (r for r in csv.DictReader(file, delimiter='\t')
+                if '/4.7.9 ' in r['section'] and r['rule'] == '56')
+    src = re.sub(r'\b([A-Za-z]\w*)\.(?=[,\]])', r'\1_.', row['pattern'])
+    lhs = parse_full_form(src.replace('x_symbol', 'x'))
+    rhs = parse_full_form(row['result'])
+    guards = parse_full_form(row['conditions'])
+    return WrittenRule('release:4.7.9#56', Path('data/rubi-release-rules.tsv'), lhs, rhs, ['And', *guards[1:]])
 
 
-def check_point(source, factors, orientation, v, x):
-    hyper = factors[0][0] in HYP
-    k, S, C = (-1, mp.sinh, mp.cosh) if hyper else (1, mp.sin, mp.cos)
-    v = {**v, 'Pi': mp.pi, **heads(S, C, hyper)}
-    try:
-        src = arithmetic(source, {**v, 'x': x})  # before canceling poles
-    except ZeroDivisionError as err:
-        raise UndefinedSource from err
-    angles = [tuple(scalar(arithmetic(t, {**v, 'x': j})) for j in (0, 1)) for _, t, _ in factors]
-    a, c = angles[0][0], angles[1][0]
-    b = angles[0][1]-a
-    powers = [tuple(order*i for i in HEADS[HYP.get(name, name)]) for name, _, order in factors]
-    sign = 1
-    if orientation == 'opposite':
-        c, sign = -c, (-1)**(powers[1][0] % 2)
-    if not b:
-        return mp.diff(lambda y: src*y, x), src, {}, 0
-    terms, residuals = chain(a, c, *powers, k, S, C)
-    def value(y):
-        return sign/b*mp.fsum(weight*primitive(v0+b*y, v0+b*x, tag, m, n, k, S, C)
-                             for (v0, tag, m, n), weight in terms.items())
-    return mp.diff(value, x, method='step', addprec=45), src, terms, residuals
+AFFINE = freeze(term('a_.+b_.*x_'))
 
 
-def size(s):
-    """Lexical tokens, including operators and delimiters, ignoring spaces."""
-    return len(re.findall(r'[A-Za-z][A-Za-z0-9]*|\d+(?:\.\d+)?|[^\s]', s))
+def terminal(body):
+    """Collect a residual only if it belongs to the released one-angle family.
+
+    The local A5 primitive evaluator below is separate from rule selection.
+    It is not permission to normalize or expand another two-angle product.
+    """
+    items = body[1:] if at(body, 'Multiply') else (body,)
+    constants, orders = [], Counter()
+    angle = family = None
+    for t in items:
+        if free_of(t, 'x'):
+            constants.append(t)
+            continue
+        f, n = t[1:] if at(t, 'Power') else (t, 1)
+        if not isinstance(f, tuple) or len(f) != 2 or f[0] not in ('Sin', 'Cos', 'Sinh', 'Cosh') or not integer(n):
+            raise ValueError(f'no elementary one-angle residual: {body}')
+        if angle is None:
+            angle, family = f[1], f[0].endswith('h')
+        if angle != f[1] or family != f[0].endswith('h'):
+            raise ValueError(f'unreduced two-angle residual: {body}')
+        orders[f[0][:3]] += int(n)
+    if angle is None:
+        return mul(*constants, ('Primitive', 0, 1, 'T', 0, 0, 1))
+    env = next((e for e in match(AFFINE, angle, {'x': 'x'})
+                if free_of(e['a'], 'x') and free_of(e['b'], 'x')), None)
+    if env is None:
+        raise ValueError(f'nonaffine residual: {angle}')
+    a, b = env['a'], env['b']
+    k = -1 if family else 1
+    out = [mul(coef, ('Primitive', a, b, tag, m, n, k))
+           for (tag, m, n), coef in recurrence(k, orders['Sin'], orders['Cos']).items()]
+    return mul(*constants, power(b, -1), add(*out))
 
 
-def render(terms, circular):
-    # Normalized, collected answer at a numeric parameter specialization.
-    # `u` and `v` stand for the two affine angles, including reflection.
-    names = dict(zip(sorted({key[0] for key in terms}, key=str), ('u', 'v')))
-    s, c = ('Sin', 'Cos') if circular else ('Sinh', 'Cosh')
-    result = []
-    for (a, tag, m, n), value in terms.items():
-        z = names[a]
-        S, C = f'{s}[{z}]', f'{c}[{z}]'
-        if tag == 'M':
-            term = '*'.join(head if e == 1 else f'{head}^{e}' for head, e in ((S,m),(C,n)) if e) or '1'
-        else:
-            term = {(-1,-1): f'Log[{S}/{C}]', (-1,0): f'Log[{S}/(1+{C})]', (-1,1): f'Log[{S}]',
-                    (0,-1): f'Log[(1+{S})/{C}]' if circular else f'ArcTan[{S}]', (0,0): z,
-                    (0,1): S, (1,-1): f'Log[{C}]', (1,0): C, (1,1): f'{S}^2/2'}[m,n]
-        result.append(f'{mp.nstr(value, 18)}*{term}')
-    return 'K*(' + '+'.join(result) + ')'
+def value(t, env, x, origin=None):
+    if isinstance(t, (int, Fraction)):
+        return scalar(t)
+    if t == 'x':
+        return x
+    if not isinstance(t, tuple):
+        return env[t]
+    h, *args = t
+    if h == 'Primitive':
+        a, b, tag, m, n, k = args
+        a, b = value(a, env, x), value(b, env, x)
+        S, C = (mp.sin, mp.cos) if k == 1 else (mp.sinh, mp.cosh)
+        return primitive(a+b*x, a+b*origin, tag, m, n, k, S, C)
+    args = [value(s, env, x, origin) for s in args]
+    if h == 'Add': return mp.fsum(args)
+    if h == 'Multiply': return mp.fprod(args)
+    if h == 'Power': return args[0] ** int(args[1])
+    return env[h](*args)
 
 
 def run(path):
     rows = json.loads(path.read_text())
-    counts = Counter()
-    largest = None
-    max_residuals = 0
+    rules = [r for r in read_rules() if r.path.name in ('4.7.m', '6.7.m')]
+    rules.append(released_product_rule())
+    counts, symbolic_trace = Counter(), Counter()
     failures = []
-    numbers = ('0.83', '1.30', '0.28', '0.69')
     for row in rows:
         source = parse(row['integrand'])
-        orientation, factors = classify(source)
+        orientation, factors = classify(source)  # counts only; no matcher inputs from here
         counts[orientation] += 1
         if factors is None:
             continue
-        status = 'pass'
-        point_count = 0
-        for phases in (numbers, ('0.37', '0.91', '0.37', '0.56')):
-            v = dict(zip('abcd', map(mp.mpf, phases)))
-            for point in (mp.mpf('-0.21'), mp.mpf('0.37'), mp.mpc('0.32', '0.24')):
-                try:
-                    derivative, expected, terms, remaining = check_point(source, factors, orientation, v, point)
-                except UndefinedSource:
-                    counts['source points excluded'] += 1
-                    continue
-                except (ArithmeticError, ValueError, KeyError) as err:
-                    status = 'undefined chain'
-                    failures.append((row['id'], str(err)))
-                    break
-                if abs(derivative-expected) > mp.mpf('1e-45')*max(1, abs(expected)):
-                    status = 'mismatch'
-                    failures.append((row['id'], str(point), mp.nstr(derivative-expected)))
-                    break
-                point_count += 1
-                max_residuals = max(max_residuals, remaining)
-                answer_size = size(render(terms, factors[0][0] not in HYP))
-                if largest is None or answer_size > largest['tokens']:
-                    largest = dict(id=row['id'], tokens=answer_size, terms=len(terms),
-                                   reference_tokens=size(row['answer']), split_residuals=remaining)
-            if status != 'pass':
-                break
-        if point_count < 3 and status == 'pass':
-            status = 'insufficient regular source samples'
-            failures.append((row['id'], status))
-        counts[status] += 1
-        counts['points checked'] += point_count
-    return dict(corpus=path.name, total=len(rows), counts=counts, max_split_residuals=max_residuals,
-                largest=largest, general_half_angle_fallback=0, failures=failures)
-
+        expr = freeze(term(row['integrand']))
+        env = {'Pi': mp.pi, **heads(mp.sin, mp.cos, False), **heads(mp.sinh, mp.cosh, True)}
+        try:
+            downvalues = Downvalues(rules, symbolic_trace)
+            downvalues.solve(eval_term(expr, {}), terminal)
+            for params in (('0.83', '1.30', '0.28', '0.69'), ('0.37', '0.91', '0.42', '0.56')):
+                exact = dict(zip('abcd', map(Fraction, params)))
+                result = Downvalues(rules, Counter()).solve(eval_term(expr, exact), terminal)
+                for point in (mp.mpf('-0.21'), mp.mpf('0.37'), mp.mpc('0.32', '0.24')):
+                    numeric = {**env, **exact}
+                    expected = arithmetic(source, {**numeric, 'x': point})
+                    actual = mp.diff(lambda x: value(result, env, x, point), point, method='step', addprec=45)
+                    if abs(actual-expected) > mp.mpf('1e-45')*max(1, abs(expected)):
+                        raise ValueError(f'derivative mismatch at {point}: {mp.nstr(actual-expected)}')
+                    counts['points checked'] += 1
+        except (ArithmeticError, KeyError, ValueError) as ex:
+            failures.append((row['id'], str(ex)))
+        else:
+            counts['pass'] += 1
+    return dict(corpus=path.name, total=len(rows), counts=counts, symbolic_trace=symbolic_trace,
+                general_half_angle_fallback=0, failures=failures)
 
 
 # Release locators for the adjacent specific patterns, not guessed winners

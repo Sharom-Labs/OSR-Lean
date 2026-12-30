@@ -1,28 +1,20 @@
-# Rubi extension: two affine angles, Part 1
+# Proposed Rubi extensions
 
-For the six circular heads (or the six hyperbolic heads), the product of
-integer powers at `a+b x` and `c+d x` has an elementary local primitive
-when `d=b` or `d=−b`. The four [Lean coverage theorems][coverage] include
-zero slopes and every neighborhood where the original heads and powers are
-defined, over ℝ and ℂ. Normalization never extends the source over a pole.
+These rules are not part of released Rubi. [`data/rubi-extension.tsv`](../data/rubi-extension.tsv)
+is the common ledger for the proposed `.m` rules, their placement, real and
+complex Lean proofs, termination, and verification. Run `python3
+scripts/check_rubi_extension.py` to check the ledger and statements. See
+[the record format](../rubi-extension/README.md) before adding a family.
 
-There are three Rubi-facing reductions: combine proportional bases (A2),
-split two nonproportional denominators (A3), and expand nonnegative numerator
-powers about the remaining denominator (A4). A3 expands
-`(A L / D + B M / D)^(r+s−1)=1` before introducing integrals: its `r+s`
-terms each have at most one angular pole. The zero-determinant mixed
-hyperbolic chart is needed over ℂ but is not exported as a real matching
-rule. Stationarity, reciprocal normalization, reflection, and chart choice
-are not separate `Int` downvalues. The terminal order is existing one-angle
-rules first, with a checked recurrence and half-angle chart behind them.
+**Two affine angles.** Equal or opposite slopes and integer powers of circular
+or hyperbolic heads. The rules combine proportional bases, split two poles in a
+closed sum, and expand about the remaining angle. [Coverage and verification](../rubi-extension/two-angles/two-angle-verification.md).
 
-The [ledger][ledger] lists placements, exact proofs, measures and witnesses.
-The `.m` files are a review bundle, not part of the shipped Rubi catalogue;
-`python3 scripts/check_rubi_extension.py` checks their statements against
-Lean. The [verification report][report] records the derivative check,
-answer sizes and release-first pattern argument. No Mathematica run or
-upstream offer was made.
+**Three binomials.** Pole-order reductions and elliptic terminals for the
+three-binomial family (Rubi §§1.1.2.5–6). Family notes go in `rubi-extension/three-binomials/`.
 
-[coverage]: ../OSR/RubiExtension/Chapter04/Section04_07/Coverage.lean
-[ledger]: ../data/rubi-extension.tsv
-[report]: ../rubi-extension/two-angle-verification.md
+**Logarithms.** Weighted logarithmic forms, including quadratics at shared roots
+and affine Möbius-logarithm quotients. Family notes go in `rubi-extension/logarithms/`.
+
+**Trinomials.** Factorization and elliptic reductions for quadratic trinomials
+and even quartics (Rubi §§1.2.2.3–4). Family notes go in `rubi-extension/trinomials/`.
