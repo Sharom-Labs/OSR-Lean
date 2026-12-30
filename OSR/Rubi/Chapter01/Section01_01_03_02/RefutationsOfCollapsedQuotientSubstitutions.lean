@@ -253,4 +253,37 @@ theorem rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten_not_
     real_defined [rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten, rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitution, A, hx]
   · real_defined [rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten, rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitution, A, Real.one_rpow, Real.rpow_neg_one]
 
+
+/-- Even with nonzero intercept, an odd coordinate power can send a regular
+real source to a negative quotient. With `m=1`, `n=3`, `p=1/3`, `a=2`, `b=1`
+and `x=-1`, the residual needs `(-1)^(-1/3)`. -/
+theorem rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten_not_holds_real_at_negative_quotient :
+    ¬ rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten.HoldsForAllExponents .real := by
+  intro h
+  let A : String → ℝ := fun s => if s = "a" then 2 else if s = "n" then 3
+    else if s = "p" then 1 / 3 else 1
+  change SubstitutionHoldsForAllExponents FieldInterpretation.real PowerExtension.real
+    "x" rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten.conditions rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten.body rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten.result rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten.integrals rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten.substs at h
+  have hP (z : ℝ) : PowerExtension.real.pow z 3 = z ^ 3 := Real.rpow_natCast z 3
+  have forget_sign (k : ℤ) : (-1 / 3 : ℝ) ≠ k := by
+    intro hk
+    have h1 : (-1 : ℝ) < k := by linarith
+    have h2 : (k : ℝ) < 0 := by linarith
+    exact (by omega : ¬(-1 < k ∧ k < 0)) ⟨by exact_mod_cast h1, by exact_mod_cast h2⟩
+  refine not_substitutionHoldsForAllExponents_of_new_integrand_undefined A (-1 : ℝ) ?_ ?_ ?_ h
+  · intro c hc
+    simp only [rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten, rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitution, List.take_succ_cons, List.take_zero, List.mem_singleton] at hc
+    subst c
+    real_defined [A]
+  · have hB : ∀ᶠ z : ℝ in 𝓝 (-1), 0 < 2 + z ^ 3 :=
+      (show ContinuousAt (fun z : ℝ => 2 + z ^ 3) (-1) by fun_prop).eventually
+        (lt_mem_nhds (by norm_num))
+    filter_upwards [hB, gt_mem_nhds (show (-1 : ℝ) < 0 by norm_num)] with z hz hneg
+    have h0 := ne_of_lt hneg
+    real_defined [rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten, rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitution, A, hP, hz, h0, hneg.not_gt,
+      show ∃ k : ℤ, (1 : ℝ) = k from ⟨1, by norm_num⟩,
+      show ∃ k : ℤ, (3 : ℝ) = k from ⟨3, by norm_num⟩]
+  · real_defined [rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionAsWritten, rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitution, A, hP]
+    simpa only [neg_div] using forget_sign
+
 end OSR.Rubi
