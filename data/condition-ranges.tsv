@@ -11547,3 +11547,8 @@ integration.rubi01_01_02_05Rule030OneOverProductOfQuadraticBinomialSquaredAndTwo
 integration.rubi01_01_03_01Rule003BinomialPowerReductionAsPrinted	*	-	-	-	Exact source selectors; the degree divisor is already positive.
 integration.rubi01_01_03_01Rule048TwoBinomialPowersReductionAsPrinted	*	-	-	-	Exact source selectors; the degree divisor is already positive.
 integration.rubi01_01_03_01Version4_16Rule007BinomialPowerReductionAsPrinted	*	-	-	-	Exact source selectors; the degree divisor is already positive.
+integration.rubi01_01_02_07Rule009LinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Written source selectors; no added condition.
+integration.rubi01_01_02_07Rule036LinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Written source selectors; no added condition.
+integration.rubi01_01_01_02Rule004LinearPowerTimesLinearClosedFormAsPrinted	*	-	-	-	Written source selectors; no added condition.
+integration.rubi01_01_01_02Rule018TwoLinearPowersReductionAsPrinted	*	-	-	-	Written source selectors; no added condition.
+integration.rubi01_01_03_02Rule048XSquaredOverSqrtQuarticBinomialExpansionAsPrinted	*	-	-	-	Written source selectors; no added condition.
