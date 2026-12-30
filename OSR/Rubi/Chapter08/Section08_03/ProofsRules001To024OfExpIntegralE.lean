@@ -17,6 +17,7 @@ import OSR.Toolkit.IntegralFunctionsAffine
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.OffLogLaws
 import OSR.Toolkit.SubstitutionRule
+import OSR.Rubi.Chapter08.Section08_03.RefutationsOfShiftedEiPowers -- shake: keep (export discovers the theorem here)
 
 @[expose] public section
 noncomputable section

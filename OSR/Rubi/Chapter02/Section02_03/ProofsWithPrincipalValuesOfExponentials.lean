@@ -25,6 +25,7 @@ import OSR.Rubi.Chapter02.Section02_03.ProofsRules072To097OfLinearInExpAndLinear
 import OSR.Rubi.Chapter02.Section02_03.ProofsRules078To102
 import OSR.Rubi.Chapter02.Section02_03.ProofsVaryingExponent
 import OSR.Toolkit.BranchCutShapes
+import OSR.Rubi.Chapter02.Section02_03.RefutationsOfFlattenedAffinePowers -- shake: keep (export discovers the theorem here)
 
 @[expose] public section
 

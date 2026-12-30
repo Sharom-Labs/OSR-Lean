@@ -10,6 +10,7 @@ import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.MiscellaneousAlgebraic
 import OSR.Toolkit.WeakerConditions
+import OSR.Rubi.Chapter01.Section01_03_01.ProofsSplitCardanoOnPrincipalChart -- shake: keep (export discovers the theorem here)
 
 @[expose] public section
 noncomputable section
