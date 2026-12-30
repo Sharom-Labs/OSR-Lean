@@ -5,7 +5,6 @@ import OSR.Toolkit.NoCommonDomain
 import OSR.Toolkit.OffCutThin
 import OSR.Registry
 import OSRExport.SettledHeads
-import OSRText.Table
 
 /-!
 # Name-based proof discovery (core v2)
@@ -63,7 +62,7 @@ def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
 /-! ## The layout file -/
 
-/-- The columns of `data/layout-v2.tsv`, in order. -/
+/-- The columns of `data/layout-v2.tsv`, in order (`OSRExport/Tables.lean` reads the file). -/
 def layoutColumns : List String :=
   ["id", "section", "stated_module", "proofs_module", "rule_declaration", "theorems"]
 
@@ -86,52 +85,6 @@ structure LayoutRow where
   noCommonDomain : List Domain := []
   deriving Inhabited, Repr, BEq
 
-/-- Parse the layout file: `#` lines are comments, the first other line is the header. -/
-def parseLayout (text : String) : Except String (Array LayoutRow) := do
-  match (OSRText.tableRows text).toList with
-  | [] => throw "layout: empty file"
-  | hdr :: rest =>
-    unless hdr.toList == layoutColumns do throw s!"layout: header is {hdr}, expected {layoutColumns}"
-    let mut out := #[]
-    let mut seen : Std.HashSet String := {}
-    for cells in rest do
-      match cells with
-      | #[id, sec, st, pf, decl, thms] =>
-        if seen.contains id then throw s!"layout: rule {id} is placed twice"
-        seen := seen.insert id
-        out := out.push { id, sec, statedModule := st.toName, proofsModule := pf.toName,
-                          ruleDecl := decl.toName,
-                          theorems := ((thms.splitOn " ").filter (!·.isEmpty)).map String.toName }
-      | _ => throw s!"layout: a row has {cells.size} fields, expected {layoutColumns.length}: {cells}"
-    return out
-
-def readLayout (path : System.FilePath) : IO (Array LayoutRow) := do
-  IO.ofExcept <| (parseLayout (← IO.FS.readFile path)).mapError IO.userError
-
-/-- Parse the notes file (format in `scripts/rule_notes.py`): the notes of each rule id. -/
-def parseNotes (text : String) : Except String (Std.HashMap String (List String)) := do
-  let rows := OSRText.tableRows text
-  let mut shared : Std.HashMap String String := {}
-  for row in rows do
-    if let some head := row[0]? then
-      if head.startsWith "=" then
-        let #[_, t] := row | throw s!"notes: a shared text needs two columns: {row}"
-        if let some old := shared[head]? then
-          unless old == t do throw s!"notes: {head} defines two different notes"
-        shared := shared.insert head t
-  let mut out : Std.HashMap String (List String) := {}
-  for row in rows do
-    if let head :: cells := row.toList then
-      unless head.startsWith "=" do
-        if out.contains head then throw s!"notes: rule {head} is listed twice"
-        out := out.insert head (← cells.mapM fun c =>
-          if c.startsWith "=" then
-            match shared.get? c with
-            | some t => pure t
-            | none => throw s!"notes: {head} uses undefined text {c}"
-          else pure c)
-  return out
-
 /-- The layout's rows with their notes; notes of a rule the layout does not have are an error. -/
 def attachNotes (rows : Array LayoutRow) (notes : Std.HashMap String (List String)) :
     Except String (Array LayoutRow) := do
@@ -139,18 +92,6 @@ def attachNotes (rows : Array LayoutRow) (notes : Std.HashMap String (List Strin
   for (id, _) in notes do
     unless ids.contains id do throw s!"notes: rule {id} is not in the layout"
   return rows.map fun r => { r with notes := notes.getD r.id [] }
-
-/-- Parse `data/no-instance.tsv` (id, domain, reason): the domains where a rule has no instance, so
-that a proof there would be vacuous.  `data/no-common-domain.tsv` has the same format. -/
-def parseNoInstance (text : String) : Except String (Std.HashMap String (List Domain)) := do
-  let mut out : Std.HashMap String (List Domain) := {}
-  for row in (OSRText.tableRows text).toList.drop 1 do
-    let #[id, dom, why] := row | throw s!"no-instance: expected three columns: {row}"
-    if why.isEmpty then throw s!"no-instance: {id} has no reason"
-    let some d := [Domain.real, .complex].find? (·.key == dom)
-      | throw s!"no-instance: unknown domain {dom}"
-    out := out.insert id (d :: out.getD id [])
-  return out
 
 /-- The layout's rows with the domains where they have no instance; a rule the layout does not have
 is an error. -/

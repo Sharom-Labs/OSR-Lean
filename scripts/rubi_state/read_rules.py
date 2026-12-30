@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import functools
+import pickle
 import re
 import rubi_readings
 import rubi_shapes
@@ -41,7 +42,29 @@ def translate_readings(src, legacy: str, reason: Unsupported, earlier: tuple | N
     return d
 
 
+# Where `translate_rule` keeps its results (`remembered.Memory`); `state_rubi_rules.py --check` sets it.
+memory = None
+
+
 def translate_rule(src, legacy: str, rule: str | None = None, tests: bool = True) -> dict:
+    """`translate_now`, or what it has found before for the same rule and the same rows of data/condition-ranges.tsv."""
+    if memory is None:
+        return translate_now(src, legacy, rule, tests)
+
+    def compute() -> bytes:
+        try:
+            return pickle.dumps((translate_now(src, legacy, rule, tests), None))
+        except Unsupported as u:
+            return pickle.dumps((None, (u.what, u.detail)))
+    ranges = range_data.RANGES.get(rule)
+    # Callers change the rule that they get, so each gets its own.
+    found, unsupported = pickle.loads(memory.get(("rule", *src, legacy, ranges and (rule, *ranges), tests), compute))
+    if unsupported:
+        raise Unsupported(*unsupported)
+    return found
+
+
+def translate_now(src, legacy: str, rule: str | None = None, tests: bool = True) -> dict:
     """The rule (pattern, conditions, result) as rule data, with the first readings that state it.
     With `rule`, its id, the tests that data/condition-ranges.tsv names are left out or replaced.
     Without `tests`, the condition that an earlier rule leaves to this one is left out too."""
@@ -184,7 +207,7 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
     dropped &= set(re.findall(r"\b([A-Za-z]\w*)[._]", pattern)) - {"x"}
     if dropped := sorted(dropped - set(re.findall(r"\b[A-Za-z]\w*\b", conditions))):
         conditions = conditions[:-1] + f", FreeQ[{{{', '.join(dropped)}}}, x]}}"
-    d = translate_rule((pattern, conditions, result), legacy, tests=not any(r[0] == "all" for r in range_data.RANGES[rule]))
+    d = translate_now((pattern, conditions, result), legacy, tests=not any(r[0] == "all" for r in range_data.RANGES[rule]))
     ctx = Ctx("x")
     ctx.v2, ctx.shapes, ctx.funcs = True, True, function_names([d["body"], d["result"], d["integrals"]])
 
