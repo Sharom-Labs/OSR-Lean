@@ -82,7 +82,7 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
             # translator. A record update can inherit its registered parent’s legacy ID.
             parent = re.search(r" :=\s*\{ ?([\w.]+) with\b", text)
             inherits = parent and parent[1].rsplit(".", 1)[-1] in declarations
-            if (not any(x.startswith("strengthened:") for x in notes.get(i, []))
+            if (not any(x.startswith(("strengthened:", "result:", "corrected:")) for x in notes.get(i, []))
                     or not all(r[0] == "written" and r[1] != "-" and r[4] for r in rs)
                     or old == "[]" or ("legacyId" not in text and not inherits)):
                 raise ValueError(f"{RANGES_PATH.name}: invalid written conditions for {i}")

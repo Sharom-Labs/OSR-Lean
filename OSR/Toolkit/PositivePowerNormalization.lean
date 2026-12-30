@@ -56,7 +56,6 @@ be nonzero. There is no further sign or order test. -/
 def normalized (r : CalculusRule) (cs : List Condition) (a p : String) (C : Context) (F : Expr) : CalculusRule :=
   {r with
     id := r.id ++ "PositivePowerScale"
-    legacyId := none
     conditions := cs
     result := .app2 .mul (C.factor (.pow (scale a) (.var p))) (.var "I1")
     integrals := [("I1", C.fill (.pow (radicand a F) (.var p)))]

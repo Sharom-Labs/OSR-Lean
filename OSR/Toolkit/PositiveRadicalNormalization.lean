@@ -172,7 +172,6 @@ private theorem radical_scaled (R : Radical) {env : String → ℝ} {a : String}
 def normalized (r : CalculusRule) (cs : List Condition) (a : String) (R : Radical) (C : Context) (F : Expr) : CalculusRule :=
   {r with
     id := r.id ++ "PositiveRadicalScale"
-    legacyId := none
     conditions := cs
     result := .app2 .mul (C.factor (R.apply (scale a))) (.var "I1")
     integrals := [("I1", C.fill (R.apply (radicand a F)))]

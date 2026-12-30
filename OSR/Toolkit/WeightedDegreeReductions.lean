@@ -49,7 +49,6 @@ nonconstant monomial `X` while the two binomial coefficients remain outside. -/
 def splitOrder (r : CalculusRule) (C : ProductContext) (c d : String) (X Q : Expr) : CalculusRule :=
   {r with
     id := r.id ++ "ByBinomialOrderSplitting"
-    legacyId := none
     result := .app2 .add (.app2 .mul (.var c) (.var "I1")) (.app2 .mul (.var d) (.var "I2"))
     integrals := [("I1", C.fill (lowered c d X Q)), ("I2", C.fill (.app2 .mul X (lowered c d X Q)))]
     excluded := []
