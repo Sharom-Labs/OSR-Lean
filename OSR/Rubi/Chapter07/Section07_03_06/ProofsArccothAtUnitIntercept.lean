@@ -2,6 +2,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedLocallyConstantFactor
 import OSR.Toolkit.UndefinedWrittenResult
+import OSR.Toolkit.BranchCuts
 import OSR.FractionalPower.WithExt
 
 @[expose] public noncomputable section
@@ -18,7 +19,8 @@ private def unitInterceptEnv (s : String) : ℂ :=
 def rubi07_03_06Rule086FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewritingAsPrinted : CalculusRule :=
   { rubi07_03_06Rule086FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewriting with
     id := "integration.rubi07_03_06Rule086FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewritingAsPrinted"
-    conditions := rubi07_03_06Rule086FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewriting.conditions.take 3 ++ rubi07_03_06Rule086FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewriting.conditions.drop 4
+    conditions := .nint (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))) ::
+      rubi07_03_06Rule086FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewriting.conditions.take 3
     offCutComplex := [] }
 
 def rubi07_03_06Rule086FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewritingAsPrinted.heads : List HeadSemantics := []
@@ -47,7 +49,7 @@ theorem rubi07_03_06Rule086FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearR
     simp only [rubi07_03_06Rule086FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewritingAsPrinted, rubi07_03_06Rule086FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewriting, List.take_succ_cons, List.take_zero, List.drop_succ_cons, List.drop_zero, List.cons_append,
       List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hc
     rcases hc with rfl | rfl | rfl | rfl <;>
-      intercept_simp [Complex.div_re, Complex.div_im]
+      intercept_simp [Complex.div_re, Complex.div_im, ← one_div, one_half_ne_int]
   · have hnear (f : ℂ → ℂ) (hf : ContinuousAt f 1) (h1 : f 1 ∈ Complex.slitPlane) :
         ∀ᶠ v in 𝓝 (1 : ℂ), f v ∈ Complex.slitPlane :=
       hf.eventually (Complex.isOpen_slitPlane.mem_nhds h1)
