@@ -15,7 +15,7 @@ local notation "offCut" => rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitu
 
 /-- The written rule specifies the two half-integer exponents, not every noninteger exponent. -/
 def rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten : CalculusRule :=
-  { ordinary with
+  { rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution with
     id := "integration.rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten"
     conditions := [.eq (.pow (.var "m") (.int 2)) (.app2 .div (.int 1) (.int 4))] }
 

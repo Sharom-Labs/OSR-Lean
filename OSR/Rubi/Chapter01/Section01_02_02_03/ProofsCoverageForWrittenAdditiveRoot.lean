@@ -14,7 +14,7 @@ local notation "atRoot" => rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarti
 
 /-- The written sign tests and the condition on the coefficient of the first residual. -/
 def rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten : CalculusRule :=
-  { ordinary with
+  { rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansion with
     id := "integration.rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten"
     conditions := [.gt (.int 0) (.var "a"), .gt (.var "c") (.int 0),
       .ne (.app2 .add (.app2 .mul (.var "c") (.var "d"))

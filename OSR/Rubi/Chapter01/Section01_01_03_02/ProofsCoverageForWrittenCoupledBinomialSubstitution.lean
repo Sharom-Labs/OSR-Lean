@@ -19,7 +19,7 @@ local notation "shiftedOrder" => Expr.app2 BinaryOperation.add (Expr.var "m") (E
 
 /-- The printed coefficient cancellation and double-order selector for #84. -/
 def rubi01_01_03_02Rule084XPowerTimesTwoBinomialPowersSubstitutionAsWritten : CalculusRule :=
-  { ordinary with
+  { rubi01_01_03_02Rule084XPowerTimesTwoBinomialPowersSubstitution with
     id := "integration.rubi01_01_03_02Rule084XPowerTimesTwoBinomialPowersSubstitutionAsWritten"
     conditions := [.eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1"))
       (.app2 .mul (.var "a1") (.var "b2"))) (.int 0),

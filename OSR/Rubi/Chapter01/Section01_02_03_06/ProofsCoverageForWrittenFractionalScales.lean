@@ -28,13 +28,13 @@ def trinomialFractionalScaleSelectors (sign : ℤ) : List Condition :=
 
 /-- The printed selectors for list rule #13, without the added sign test on the scale. -/
 def rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewritingAsWritten : CalculusRule :=
-  { plus with
+  { rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewriting with
     id := "integration.rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewritingAsWritten"
     conditions := trinomialFractionalScaleSelectors 1 }
 
 /-- The printed selectors for list rule #14, without the added sign test on the scale. -/
 def rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewritingAsWritten : CalculusRule :=
-  { minus with
+  { rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewriting with
     id := "integration.rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewritingAsWritten"
     conditions := trinomialFractionalScaleSelectors (-1) }
 

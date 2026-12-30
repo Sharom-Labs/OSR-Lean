@@ -15,7 +15,7 @@ local notation "positive" => rubi01_01_03_04Rule048XOverProductOfCubicBinomialAn
 
 /-- The two printed relations; neither imposes a positive scale for a root. -/
 def rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionAsWritten : CalculusRule :=
-  { ordinary with
+  { rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansion with
     id := "integration.rubi01_01_03_04Rule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansionAsWritten"
     conditions := (ordinary).conditions.take 2 }
 
