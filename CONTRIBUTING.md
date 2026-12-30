@@ -49,13 +49,9 @@ additional axioms. For example:
 just build -j 2 OSR/Rubi/Chapter07/Section07_01_01/ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean
 ```
 
-For quick scratch checks, install the resident checker once:
-
-```bash
-git clone https://github.com/Sharom-Labs/Angreal.git ../Angreal
-(cd ../Angreal && just build-checker)
-export ANGREAL_CHECK="$PWD/../Angreal/checker/.lake/build/bin/angreal-check"
-```
+`just check-file FILE` checks a file that you are working on, without writing
+compiled files. Loial keeps Mathlib and the imports in memory between runs, and
+runs an edited file again from the first changed command on.
 
 ## Claim a unit
 
@@ -203,7 +199,7 @@ without simplification. Read it, but don't edit it.
 
 ```bash
 just scratch integration.rubi07_01_01Rule001PowerOfLinearInArcsinhReduction real fractional
-just check-file .scratch/rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real.lean --resident
+just check-file .scratch/rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real.lean
 ```
 
 The first check fails and prints the goal. `HoldsForAllExponents .real`
@@ -244,7 +240,7 @@ A proof of the wrong statement is worse than no proof. These are hard rules:
 
 - No `sorry`, `admit`, `native_decide`, `axiom`, `opaque`, `implemented_by`,
   `extern`, `unsafe`, `macro`, `elab`, or `#eval`. Every theorem depends only on
-  `propext`, `Classical.choice`, and `Quot.sound`. The resident checker and the
+  `propext`, `Classical.choice`, and `Quot.sound`. Loial and the
   export audit enforce it.
 - Leave the parent statement and its `legacyId` unchanged. A strengthened
   variant keeps the exact integrand and result and adds conditions; a
@@ -303,7 +299,7 @@ Run these from the checkout root, replacing the example unit path with yours:
 ```bash
 FILE=OSR/Rubi/Chapter07/Section07_01_01/ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean
 just fix-imports "$FILE"
-just check-file "$FILE" --resident
+just check-file "$FILE"
 just check-mine origin/main
 just verify-changed origin/main
 ```

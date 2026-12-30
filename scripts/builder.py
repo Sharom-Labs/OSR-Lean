@@ -84,7 +84,7 @@ def check(texts: dict[str, str]) -> dict[str, Answer]:
         if tool() == "lake":
             out = {}
             for name, path in paths.items():
-                done = lean(path, stdout=subprocess.PIPE)
+                done = subprocess.run(["lake", "lean", str(path)], cwd=ROOT, stdout=subprocess.PIPE, text=True)
                 errors = [b for b in re.split(r"\n(?=\S+:\d+:\d+: )", done.stdout) if ": error" in b]
                 out[name] = Answer(done.returncode == 0, errors, "" if errors or done.returncode == 0 else done.stdout)
             return out
@@ -151,20 +151,6 @@ def admission() -> list[str]:
     """Wait until the machine has room for one more Lean process, if `one-lean` is there to say so.  For the few that
     don't run under Loial."""
     return [found, "--admit-only"] if (found := shutil.which("one-lean")) else []
-
-
-def lean(path: Path, **options) -> subprocess.CompletedProcess:
-    """Run Lean on a file outside the library whose imports are built.  `lake lean` first reads the whole project again
-    and repeats the stored messages, but only it sees modules that Lake keeps only in its artifact cache."""
-    import check_file  # it reads the options from lakefile.toml
-    import export
-    launcher = shutil.which("one-lean")
-    if tool() == "lake" or not (paths := check_file.lean_path()):
-        return subprocess.run([*([launcher] if launcher else []), "lake", "lean", str(path)], cwd=ROOT, text=True, **options)
-    # The machine code of OSRText: without it Lean interprets those modules, which takes several times as long.
-    native = export.text_library() if "OSRExport" in path.read_text(encoding="utf-8") else []
-    return subprocess.run([*([launcher, "--admit-only"] if launcher else []), "lean", *check_file.options(), *native, str(path)],
-                          cwd=ROOT, text=True, env={**os.environ, "LEAN_PATH": paths}, **options)
 
 
 def imports(module: str, seen: set[str]) -> set[str]:
