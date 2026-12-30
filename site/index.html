@@ -216,7 +216,8 @@ const pr=s=>s==='p'||s==='pv';
 const RANGE={exact:'conditions exact (sampled)',sufficient:'conditions sufficient'};
 const list=a=>a.length<3?a.join(' and '):`${a.slice(0,-1).join(', ')}, and ${a[a.length-1]}`;
 const constant=(r,d)=>{const x=r[d]==='cu'&&(r.recs||[]).find(x=>x[d]==='cu');return x&&x.cu.join()!=='u'?`<br><span class="small">Constant here: ${esc(list(x.cu))}</span>`:''};
-const range=(r,d)=>pr(r[d])?`<br><span class="dim small">${RANGE[r.g?.[d]]||'range not examined'}</span>`:'';
+const range=(r,d)=>{const p=r.exact_proofs?.[d];return !pr(r[d])||r.cases?.[d]?'':p?`<details class="small"><summary>Conditions exact, proved</summary><code>${esc(p.theorem)}</code></details>`:`<br><span class="dim small">${RANGE[r.g?.[d]]||'range not examined'}</span>`};
+const cases=(r,d)=>{const c=r.cases?.[d];return c?`<details class="small"><summary>Proved by cases</summary><code>${esc(c.theorem)}</code><ul>${c.variants.map(v=>`<li><code>${esc(v.theorem)}</code></li>`).join('')}</ul></details>`:''};
 const extra=(r,d)=>r.e?.[d]?`<br><span class="small"><a class="term" href="#def-e">Only with an extra condition</a>: ${esc(r.e[d])}</span>`:'';
 function render(){
   const q=$('q').value.trim().toLowerCase().replace(/\s*#\s*/g,'#'),ch=$('ch').value,fr=$('fr').value,fc=$('fc').value,sr=$('src').value,ex=$('ex').value,rg=$('rg').value;
@@ -236,7 +237,7 @@ function render(){
     const also=r.a?`<br><span class="dim small">also ${r.a.map(([k,i,n])=>`${esc(K[k])} ${i===r.s?'':'§'+esc(D.sections[i].num)+' '}#${n}`).join(', ')}</span>`:'';
     const where=[...new Set(recs.map(x=>x.w).filter(Boolean))].map(w=>`<br><span class="small">Stated only ${esc(w)}</span>`).join('');
     const none=[...new Set(recs.flatMap(x=>Object.entries(x.nc||{}).map(([d,w])=>`Not applicable over ${d==='R'?'ℝ':'ℂ'}: ${w}`)))].map(w=>`<br><span class="small">${esc(w)}</span>`).join('');
-    html+=`<tr><td data-l="Rule">${esc(s.num)} <b>#${r.n}</b>${r.k?` <span class="dim">(${esc(K[r.k])})</span>`:''}${r._r?' <span class="dim">(release only)</span>':''}${where}${none}${also}</td><td data-l="Over ℝ">${chip(r.R)}${constant(r,'R')}${extra(r,'R')}${range(r,'R')}</td><td data-l="Over ℂ">${chip(r.C)}${constant(r,'C')}${extra(r,'C')}${range(r,'C')}</td><td data-l="Records">${detail}</td></tr>`;
+    html+=`<tr><td data-l="Rule">${esc(s.num)} <b>#${r.n}</b>${r.k?` <span class="dim">(${esc(K[r.k])})</span>`:''}${r._r?' <span class="dim">(release only)</span>':''}${where}${none}${also}</td><td data-l="Over ℝ">${chip(r.R)}${constant(r,'R')}${extra(r,'R')}${cases(r,'R')}${range(r,'R')}</td><td data-l="Over ℂ">${chip(r.C)}${constant(r,'C')}${extra(r,'C')}${cases(r,'C')}${range(r,'C')}</td><td data-l="Records">${detail}</td></tr>`;
   }
   $('rows').innerHTML=html||'<tr><td colspan="4" class="dim">No rule matches.</td></tr>';
   $('pg').textContent=`Page ${fmt(page+1)} of ${fmt(pages)}`;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;

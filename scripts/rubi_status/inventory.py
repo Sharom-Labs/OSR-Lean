@@ -60,6 +60,12 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
     ranges = load_ranges()
     special_cases = {(i.removeprefix("integration."), d): case for (i, d), case in load_special_cases().items()}
     by_id = {rule["id"]: rule for rule in export["rules"]}
+    coverage = collections.defaultdict(dict)
+    for cert in report.get("variant_coverage", []):
+        coverage[cert["id"].removeprefix("integration.")][DOMAINS[cert["domain"]]] = cert
+    exact_proofs = collections.defaultdict(dict)
+    for cert in report.get("exact_condition_ranges", []):
+        exact_proofs[cert["id"].removeprefix("integration.")][DOMAINS[cert["domain"]]] = cert
     extra = {(i.removeprefix("integration."), d): x for i, rule in by_id.items() for d in "RC"
              if (x := extra_text(rule, by_id, d))}
     for rule in export["rules"]:
@@ -198,6 +204,16 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
             for d in "RC":
                 if row[d] in ("p", "pv", "pd", "cu") and (conditions := only_with(in_domain[d], extra, d)):
                     row["e"][d] = conditions
+            exact = {d: cert for rec in counted for d, cert in exact_proofs[rec["id"]].items()}
+            if exact:
+                row["exact_proofs"] = exact
+            cases = {d: cert for rec in counted for d, cert in coverage[rec["id"]].items()}
+            if cases:
+                row["cases"] = cases
+                for d in cases:
+                    row[d] = "p"
+                    row["e"].pop(d, None)
+                    row["g"].pop(d, None)
         elif whys:
             # A rule listed as unsupported (it uses a symbol or construct OSR has
             # no semantics for) is "unsupported"; the others need non-integer powers.
@@ -300,6 +316,10 @@ def compact(row: dict, sec_index: dict) -> dict:
         out["g"] = row["g"]
     if row.get("e"):
         out["e"] = row["e"]
+    if row.get("cases"):
+        out["cases"] = row["cases"]
+    if row.get("exact_proofs"):
+        out["exact_proofs"] = row["exact_proofs"]
     x = "".join(d for d in "RC" if row.get("x" + d))
     if x:
         out["x"] = x

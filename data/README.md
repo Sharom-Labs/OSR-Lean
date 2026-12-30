@@ -84,6 +84,15 @@ inventory. The board hides the affected proof units because claims cover
 whole files. Maintainers remove a reservation when the work is handed back.
 Contributors use `claims.tsv` for the actual proof-module claim.
 
+`variant-coverage-sources.tsv` lists statements whose integrand and tests were
+checked against the written Rubi rule. Register the written statement, never
+a stronger variant, before adding a coverage theorem. This list is not evidence
+of coverage: the exporter requires a theorem for each counted domain and a
+separate antiderivative proof for each named case. Over ℂ, “covers” means
+covering the source points off the principal cuts of radicands and arguments
+that vary with `x`, as in the antiderivative statements; it does not mean
+covering all complex `x`.
+
 ## Settled instances
 
 `settled-instances.tsv` has four tab-separated fields: rule id, domain

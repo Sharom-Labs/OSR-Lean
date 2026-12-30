@@ -105,6 +105,8 @@ def review_items(status, placements, rule_at, similarity, range_rows, root):
                 if key not in prooftable or rec.get("ext"):
                     prooftable[key] = (p, rec["t" + d])
         for d, domain in DOMAINS.items():
+            if d in row.get("cases", {}):
+                continue
             col = "RC".index(d)
             extra = row.get("e", {}).get(d, "")
             proofs = [(p, theorem) for (_, dom), (p, theorem) in prooftable.items() if dom == d]
@@ -114,7 +116,10 @@ def review_items(status, placements, rule_at, similarity, range_rows, root):
             def range_of(place):
                 return next((r[2 + col] for r in range_rows.get(place.id, ()) if r[0] == "*"), "")
 
-            exact_proofs = [(p, theorem) for p, theorem in proofs if range_of(p) == "exact"]
+            receipt = row.get("exact_proofs", {}).get(d, {})
+            exact_proofs = [(p, receipt["theorem"] if receipt.get("id") == p.id else theorem)
+                            for p, theorem in proofs if range_of(p) == "exact" or (
+                                range_of(p) == "exact, proved" and receipt.get("id") == p.id)]
             if exact_proofs:
                 p, theorem = min(exact_proofs, key=lambda pt: (len(pt[0].id), pt[0].id))
                 example = {"rule": f"{sec['num']} #{row['n']}", "id": p.id, "theorem": theorem,
